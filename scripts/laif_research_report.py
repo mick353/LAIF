@@ -34,7 +34,7 @@ from scripts.laif_reader_summaries import add_reader_summaries
 from scripts.laif_process_document import (
     ExtractionError, PreparedDocument, build_extraction_quality_profile, build_low_confidence_quote_candidates,
     build_quote_bank, build_verification_required_evidence, prepare_document,
-    safe_stem, sha256_file,
+    preferred_word_extractor, safe_stem, sha256_file,
 )
 
 SCHEMA = "laif.research-dossier.v1"
@@ -106,7 +106,9 @@ def _local_extractor(path: Path, preferred: str) -> str:
     if suffix not in expected:
         raise ResearchInputError("supported local formats: .txt, .md, .markdown, .docx, .pdf")
     if preferred == "auto-local":
-        preferred = expected[suffix]
+        preferred = preferred_word_extractor() if suffix == ".docx" else expected[suffix]
+    if suffix == ".docx" and preferred == "word-body":
+        return preferred
     if preferred != expected[suffix]:
         raise ResearchInputError(f"incorrect local extractor for {suffix}: use {expected[suffix]}")
     return preferred
@@ -116,12 +118,19 @@ def _prepare_local(path: Path, preferred: str, prepared: PreparedDocument | None
     try:
         return prepare_document(path, _local_extractor(path, preferred), reuse=prepared)
     except ExtractionError as exc:
-        raise ResearchInputError(str(exc)) from exc
+        raise ResearchInputError(
+            f"{exc} Open the original and confirm the text can be read. "
+            "Retain the original if a checked text export or transcription is needed."
+        ) from exc
 
 
 def _extract_local(path: Path, preferred: str):
     """Return only the extraction for callers reproducing a saved review session."""
-    return _prepare_local(path, preferred, None).extraction
+    requested = "pypdf" if preferred == "PyPDF2" else preferred
+    extraction = _prepare_local(path, requested, None).extraction
+    if extraction.extractor_used != preferred:
+        raise ResearchInputError(f"Saved extractor {preferred} differs from available extractor {extraction.extractor_used}.")
+    return extraction
 
 
 def _observations(text: str, records: list[dict], eligible: bool, limit: int) -> list[dict]:
@@ -154,6 +163,72 @@ def _observations(text: str, records: list[dict], eligible: bool, limit: int) ->
         if len(output) >= limit:
             break
     return output
+
+
+def _source_review(text, quality, quotes, low, verification, automatic, extraction):
+    """Explain an empty evidence inventory using recorded stages, without rescoring it."""
+    if quality.get("primary_quote_eligible"):
+        reason = "QUOTE_LOCATION_UNVERIFIED"
+        summary = "The quotation rule allowed primary evidence, but no exact passage entered this dossier."
+        action = "Check the proposed locations against the original and keep any discrepant wording out of citations."
+    elif (extraction.extraction_confidence == "low" or "\ufffd" in text
+          or (quality.get("extraction_quality_level") in {"limited", "poor"} and quality.get("damaged_token_density", 0) > 0)
+          or any(note.startswith("No extractable text on:") for note in extraction.warnings)):
+        reason = "EXTRACTION_NEEDS_INSPECTION"
+        summary = "The extraction has a reliability warning or signs of damaged or missing text."
+        action = "Compare the extracted wording with the original pages. If text is missing or garbled, keep the original and assess a checked transcription or a better text export as a separate source."
+    elif verification:
+        reason = "PASSAGES_REQUIRE_VERIFICATION"
+        summary = "The search retained passages for verification. They require inspection in the original before citation."
+        action = "Open the indicated passage in the original. Read the preceding and following clauses, check that the sentence is complete and record any exception."
+    elif low or quotes:
+        reason = "CANDIDATES_NOT_ADMITTED"
+        summary = "The search produced candidate passages. None qualified for the dossier's quotation inventory."
+        action = "Inspect the candidate locations in context. Check the actor, action, conditions and exceptions before recording a reading."
+    else:
+        reason = "NO_RETRIEVED_PASSAGES"
+        summary = "LAIF extracted text but its quotation search returned no candidate passages."
+        action = "Read the original sections that address the research question. Look for equivalent wording, cross-references and exceptions even when the search has no leads."
+
+    locations = {}
+    for record in [*verification, *low, *quotes]:
+        start, end = record.get("start_offset"), record.get("end_offset")
+        quote = record.get("exact_quote")
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
+                or not _nonblank(quote) or " ".join(text[start:end].split()) != " ".join(quote.split())):
+            continue
+        if (start, end) in locations:
+            continue
+        locations[(start, end)] = {
+            "start_char": start, "end_char": end, "start_line": text.count("\n", 0, start) + 1,
+            "end_line": text.count("\n", 0, end - 1) + 1,
+            "span_sha256": hashlib.sha256(text[start:end].encode("utf-8")).hexdigest(),
+        }
+        if record.get("extraction_issue_reason"):
+            locations[(start, end)]["inspection_note"] = record["extraction_issue_reason"].split(" / ", 1)[0]
+    rows = automatic["criteria"]
+    ordered_locations = [locations[key] for key in sorted(locations)]
+    line_count = text.count("\n") + 1
+    first = max(1, ordered_locations[0]["start_line"] - 1) if ordered_locations else 1
+    last = min(line_count, ordered_locations[0]["end_line"] + 1) if ordered_locations else min(line_count, 5)
+    return {
+        "reason": reason, "explanation": summary, "next_step": action,
+        "extraction_quality": quality.get("extraction_quality_level"),
+        "damaged_token_density": quality.get("damaged_token_density"),
+        "extraction_warnings": list(extraction.warnings), "extracted_lines": line_count,
+        "primary_quote_records": len(quotes), "low_confidence_records": len(low),
+        "verification_required_records": len(verification), "admitted_passages": 0,
+        "criterion_checks_held": sum(row["determination"] == "REVIEW_REQUIRED" for row in rows),
+        "criterion_checks_total": len(rows),
+        "candidate_locations": ordered_locations, "suggested_lines": [first, last],
+        "source_review_command": SOURCE_REVIEW_COMMAND.format(first=first, last=last),
+    }
+
+
+SOURCE_REVIEW_COMMAND = (
+    'python -X utf8 scripts/laif_research_review.py "YOUR_DOSSIER.research_data.json" '
+    '--verify-source "YOUR_ORIGINAL_FILE" --lines {first} {last}'
+)
 
 
 def _check_ids(raw: Any, allowed: set[str], label: str) -> list[str]:
@@ -296,8 +371,11 @@ def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: st
         limits.insert(0, "Only an excerpt or scope-unknown text was supplied: no document-wide absence claims are warranted.")
     if extraction.warnings:
         limits.append("Extraction warnings require manual review: " + "; ".join(extraction.warnings))
-    if not eligible or not observations:
-        limits.append("No primary-quote-grade evidence was admitted: analysis must abstain pending better source material.")
+    automatic = automatic_judge(text, evidence_eligible=eligible, source_scope=source_scope)
+    source_review = None
+    if not observations:
+        source_review = _source_review(text, quality, quotes, low, verification_required, automatic, extraction)
+        limits.append("Automatic findings that need an admitted quotation must abstain. Inspect the original in context.")
     return {
         "schema": SCHEMA,
         "status": "ANALYST_ANNOTATED_DRAFT" if findings or criteria_review else (
@@ -331,7 +409,8 @@ def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: st
         "evidence_manifest_sha256": manifest_sha,
         "reviewer_findings": findings,
         "criteria_review": criteria_review,
-        "automatic_criteria": automatic_judge(text, evidence_eligible=eligible, source_scope=source_scope),
+        "automatic_criteria": automatic,
+        **({"source_review": source_review} if source_review is not None else {}),
         "criteria_coverage": [
             {"criterion_id": key, **criterion,
              "finding_ids": [row["finding_id"] for row in findings if key in row["criterion_ids"]],
@@ -400,18 +479,51 @@ def render_markdown(dossier: dict) -> str:
         "",
     ]
     if not evidence:
-        lines += [
-            "**Abstention:** no quote-grade candidate passage was admitted. Obtain and inspect a better "
-            "source before forming findings.",
-            "",
-        ]
+        guide = dossier.get("source_review")
+        lines += ["**Abstention:** this dossier contains no admitted quotations.", ""]
+        if guide:
+            lines += [_md_text(guide["explanation"]), "",
+                      f"Extraction produced {source['extracted_characters']:d} characters across {guide['extracted_lines']:d} lines. "
+                      f"{guide['criterion_checks_held']:d} of {guide['criterion_checks_total']:d} automatic criterion checks "
+                      "require review. Wording matches below are leads for inspection.", "",
+                      "| Quotation stage | Records |", "| --- | ---: |",
+                      f"| Primary quotation records | {guide['primary_quote_records']:d} |",
+                      f"| Low-confidence retrieval records | {guide['low_confidence_records']:d} |",
+                      f"| Records requiring verification | {guide['verification_required_records']:d} |",
+                      f"| Passages admitted to this dossier | {guide['admitted_passages']:d} |", "",
+                      "A passage can appear at several stages. Each row counts its own records.", "",
+                      _md_text(guide["next_step"]), ""]
+            for location in guide["candidate_locations"]:
+                note = " " + _md_text(location["inspection_note"]) if location.get("inspection_note") else ""
+                lines.append(f"- Extracted lines {location['start_line']:d}–{location['end_line']:d}, "
+                             f"characters {location['start_char']:d}–{location['end_char']:d} (exclusive end).{note}")
+            if guide["candidate_locations"]:
+                lines.append("")
+        else:
+            lines += ["This saved dossier predates detailed quotation-stage diagnostics. Its empty inventory alone "
+                      "cannot establish why the search stopped. Inspect the original source in context.", ""]
+        first, last = guide["suggested_lines"] if guide else (1, 1)
+        command = SOURCE_REVIEW_COMMAND.format(first=int(first), last=int(last))
+        lines += ["Supply the saved dossier and original file paths to open these extracted lines. "
+                  "Change the two numbers to inspect another inclusive range, starting at line 1.",
+                  "", "```text", command, "```", "",
+                  "The command checks the original file, extracted text and saved quotations before showing the "
+                  "requested lines. Compare them with the original layout before citing a passage.", ""]
     for row in evidence:
         lines += [f"### {row['evidence_id']} — retrieval hint: {_md_text(row['category'])}", ""]
         lines += passage(row, row["evidence_id"], "research", source=dossier["source"]["file_name"])
         lines += ["This establishes only that the passage appears in the extracted text.", ""]
-    if dossier.get("automatic_criteria"):
+    automatic = dossier.get("automatic_criteria")
+    if automatic:
         from scripts.laif_auto_criteria import markdown as automatic_markdown
-        lines += automatic_markdown(dossier["automatic_criteria"])
+        if not evidence and automatic.get("evidence_eligible") is False:
+            # The generic rule summary recommends replacing even a readable source.
+            # Use the dossier's observed retrieval explanation for this presentation.
+            rows = [{**row, "reader_summary": "This criterion requires source review. "
+                     "Use the inspection steps above to examine any wording matches in context."}
+                    if row["determination"] == "REVIEW_REQUIRED" else row for row in automatic["criteria"]]
+            automatic = {**automatic, "criteria": rows}
+        lines += automatic_markdown(automatic)
     lines += ["## Analyst interpretations and counterevidence", ""]
     if not dossier["reviewer_findings"] and not dossier.get("criteria_review"):
         lines += [
@@ -494,7 +606,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--date", help="YYYY-MM-DD; provide for deterministic report dates")
     parser.add_argument("--criteria-template", action="store_true", help="include unfilled records for all eight LAIF criteria")
     parser.add_argument("--review-file", type=Path, help="Optional human analyst findings from prior review template")
-    parser.add_argument("--extractor", choices=("auto-local", "builtin", "python-docx", "pypdf"), default="auto-local")
+    parser.add_argument("--extractor", choices=("auto-local", "builtin", "python-docx", "word-body", "pypdf"), default="auto-local")
     parser.add_argument("--max-quotes", type=int, default=8, help="1–12 exact extracted passages")
     parser.add_argument("--output-dir", type=Path, default=Path("laif_outputs/research"))
     parser.add_argument("--preview", action="store_true", help="Print report without writing any file")
@@ -511,7 +623,9 @@ def main(argv: list[str] | None = None, *, prepared: PreparedDocument | None = N
                                 source_url=args.source_url, question=args.question, date=args.date,
                                 review_file=args.review_file, max_quotes=args.max_quotes, prepared=prepared)
         if args.require_evidence and not dossier["evidence"]:
-            raise ResearchInputError("no quote-grade evidence admitted; review is held")
+            guide = dossier["source_review"]
+            raise ResearchInputError("No quote-grade evidence admitted. " + guide["explanation"] + " " + guide["next_step"]
+                                     + " Use --preview without --require-evidence to inspect the guidance.")
         report = render_markdown(dossier)
         if args.preview:
             print(report)

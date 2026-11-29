@@ -27,7 +27,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from laif_engine.identity import toolchain_fingerprint
-from scripts.laif_process_document import ExtractionError, RUN_RECEIPT_SUFFIX, verify_assessment_receipt
+from scripts.laif_process_document import EXTRACTOR_CHOICES, ExtractionError, RUN_RECEIPT_SUFFIX, verify_assessment_receipt
 
 SUPPORTED_EXTENSIONS = (".txt", ".md", ".markdown", ".docx", ".pdf")
 ASSESSMENT_MODES = ("external_framework", "laif_native")
@@ -42,7 +42,6 @@ SECTOR_CHOICES = (
     "education_ai",
     "financial_services_ai",
 )
-EXTRACTOR_CHOICES = ("auto", "builtin", "docling", "markitdown", "python-docx", "pypdf")
 COMMIT_MODES = ("copy", "move", "archive")
 def _resolve_runner() -> Path:
     """Locate the single-document runner independently of the working directory.
