@@ -13,7 +13,7 @@ if __package__ in (None, ""):
 
 from scripts import laif_local_read as reader
 from scripts import laif_scan_local_readings as scanner
-from scripts.laif_review_local_reading import display
+from scripts.laif_review_local_reading import contextual_facts, display
 
 LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording",
           "MIXED": "both directions", "UNRESOLVED": "unresolved"}
@@ -85,8 +85,9 @@ def verify(record, path):
             method["broader_question"] == reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "Scan component differs from its recorded method or rubric.")
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
-    require(method["system_prompt_sha256"] == reader.sha(reader.INSTRUCTION.encode()) and
-            method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)) and method["max_overlap_lines"] == 1,
+    system, schema = reader.protocol_contract(method.get("reading_protocol", reader.ORIGINAL_PROTOCOL), cid)
+    require(method["system_prompt_sha256"] == reader.sha(system.encode()) and
+            method["answer_schema_sha256"] == reader.sha(reader.encoded(schema)) and method["max_overlap_lines"] == 1,
             "Unsupported prompt, answer schema or window method.")
     require(source["source_sha256"] == scanner.sha256_file(path) and source["source_bytes"] == path.stat().st_size
             and source["extractor"] == "builtin", "Original source bytes or extraction method differ.")
@@ -178,6 +179,9 @@ def review(record, path, window=None):
                 cue = review_cue(record["component_id"], witness, source_lines)
                 if cue:
                     lines.append(cue)
+            if window is not None:
+                passage = "".join(source_lines[row["start_line"] - 1:row["end_line"]])
+                lines.extend(contextual_facts(row["receipt"], passage))
         if window is not None:
             lines.append("Complete source context")
             for idx in range(row["start_line"] - 1, row["end_line"]):

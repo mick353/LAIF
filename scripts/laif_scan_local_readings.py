@@ -101,9 +101,8 @@ def verify_receipt(receipt, row, text, source, method):
     if any(receipt["source"][key] != value for key, value in expected.items()):
         raise IdentityError("Window does not match the planned source, extraction or passage.")
     opinion = receipt["reading"]
-    answer = {"label": opinion["label"], "reason": opinion["reader_reason"], "evidence": [
-        {"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
-    if reader.ground(answer, text[row["start_offset"]:row["end_offset"]], receipt["source"]) != opinion:
+    passage = text[row["start_offset"]:row["end_offset"]]
+    if reader.reproduce_reading(receipt, passage, receipt["source"]) != opinion:
         raise ValueError("Window witness could not be verified against the planned extraction.")
 
 
@@ -185,6 +184,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
+    reader.check_generation_support(protocol, component)
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -195,14 +195,15 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     options = dict(reader.OPTIONS)
     if gpu_layers is not None:
         options["num_gpu"] = gpu_layers
+    system, schema = reader.protocol_contract(protocol, component)
     method = {"runtime": "Ollama", "model": model, "model_digest": None, "version": None,
               "component_id": component, "component": reader.COMPONENTS[component][1], "options": options,
               "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
               "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
               "scanner_sha256": sha256_file(Path(__file__)),
-              "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
-              "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
+              "system_prompt_sha256": reader.sha(system.encode()),
+              "answer_schema_sha256": reader.sha(reader.encoded(schema))}
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
               "extracted_text_sha256": None, "extractor": "builtin",
               "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
