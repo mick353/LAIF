@@ -1,0 +1,93 @@
+"""Read a saved local second opinion alongside its source and optional LAIF dossier."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import unicodedata
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import laif_local_read as reader
+from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
+
+
+def display(value):
+    # Untrusted source and model text must not send control sequences to the terminal.
+    return "".join(c if c in "\n\t" or unicodedata.category(c) not in {"Cc", "Cf", "Zl", "Zp"}
+                   else ascii(c)[1:-1] for c in str(value))
+
+
+def review(record, path, dossier=None):
+    if record.get("schema") != "laif.local-documentary-reading.v1":
+        raise ValueError("Unknown reading format.")
+    if record.get("status") != "PROVISIONAL_REVIEW_REQUIRED":
+        raise ValueError("Only a provisional local reading can be opened.")
+    cid = record["component_id"]
+    criterion, label = reader.COMPONENTS[cid]
+    if record["component"] != label:
+        raise ValueError("The recorded component does not match the rubric.")
+    saved = record["source"]
+    _, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
+    for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
+        if current[key] != saved[key]:
+            raise ValueError(f"The source no longer matches the saved {key}.")
+    opinion = record["reading"]
+    answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
+              "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
+    if reader.ground(answer, passage, current) != opinion:
+        raise ValueError("The saved quotation, line, offsets or hash no longer match the source.")
+    descriptions = {"EXPLICIT": "The reader found wording that supplies this protection or power.",
+                    "CONTRARY": "The reader found wording that expressly withholds this protection or power.",
+                    "MIXED": "The reader found wording in both directions. Check where each applies.",
+                    "UNRESOLVED": "The reader could not settle this question from the selected passage."}
+    lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}–{saved['end_line']}",
+             f"Original source SHA-256 {current['source_sha256']}"]
+    if dossier is not None:
+        if dossier.get("schema") != DOSSIER_SCHEMA or any(dossier["source"].get(key) != current[key]
+                for key in ("source_sha256", "extracted_text_sha256")):
+            raise ValueError("The dossier and this local reading must use identical source bytes and extraction.")
+        auto = dossier.get("automatic_criteria") or {}
+        if dossier.get("primary_quote_grade") is not True or auto.get("evidence_eligible") is not True:
+            lines.extend(["", "The dossier withholds automatic findings for this source.",
+                          "Verify the source and its extraction before using a local opinion."])
+            return "\n".join(lines)
+        row = next((r for r in auto.get("criteria", []) if r["criterion_id"] == criterion), None)
+        if row is None:
+            raise ValueError("The corresponding criterion is missing from the dossier.")
+        lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
+    lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]],
+                  "Model explanation: " + opinion["reader_reason"]])
+    for item in opinion["witnesses"]:
+        lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
+                      *["  " + s for s in item["exact_quote"].splitlines()]])
+    lines.extend(["", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
+                  f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])
+    return display("\n".join(lines))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("reading", nargs="?", type=Path, help="Saved local reading JSON")
+    parser.add_argument("source", nargs="?", type=Path, help="Original UTF-8 text or Markdown")
+    parser.add_argument("--dossier", type=Path, help="Source-bound research_data.json from the evidence workflow")
+    parser.add_argument("--list-components", action="store_true", help="List questions with their component identifiers")
+    args = parser.parse_args()
+    if args.list_components:
+        print("\n".join(f"{cid}  {label}" for cid, (_, label) in reader.COMPONENTS.items()))
+        return
+    if args.reading is None or args.source is None:
+        parser.error("Supply the saved reading and its original source.")
+    try:
+        record = json.loads(args.reading.read_bytes())
+        dossier = json.loads(args.dossier.read_bytes()) if args.dossier else None
+        result = review(record, args.source, dossier)
+        sys.stdout.buffer.write((display(result) + "\n").encode("utf-8"))
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, TypeError, reader.ExtractionError) as exc:
+        parser.exit(2, f"Cannot verify local reading: {display(exc)}\n")
+
+
+if __name__ == "__main__":
+    main()

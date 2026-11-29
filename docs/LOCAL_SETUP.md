@@ -75,6 +75,24 @@ the printed resume command starts review later. If input ends during review,
 only completed passage decisions remain saved; resume from the same dossier
 without rerunning the guide into its nonempty output folder.
 
+### Ask for a local second reading of one passage
+
+Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
+
+Use a local Ollama server with a model already present on the machine. Supply its exact installed tag. The command connects directly to 127.0.0.1, rejects cloud model metadata and makes no download request. It accepts UTF-8 text and Markdown, up to 4,600 UTF-8 bytes per selected passage. Line numbers start at one. Select enough surrounding text to include the people involved, governing rule and exceptions.
+
+```powershell
+py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
+py -3 -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --model YOUR_INSTALLED_TAG --output reading.json
+py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
+```
+
+To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
+
+An express protection, an express denial, both directions, and unresolved wording are distinct outcomes. A missing, changed or ambiguous quotation rejects the proposed reading. Even an exact quotation can support the wrong interpretation. Read the surrounding clauses and compare the named actor, recipient, action and exceptions before using the opinion. The model explanation is provisional. Scores, authored reviews and Site records are separate. The packet tests reported for this feature cover selected subjects only.
+
+The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
+
 ### Resume a source-bound evidence review
 
 After an **evidence** run, use the printed Evidence JSON path and the same
