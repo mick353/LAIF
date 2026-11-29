@@ -341,7 +341,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -969,7 +969,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -1584,7 +1584,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -1868,7 +1868,17 @@
                 "component": "explanations of decisions or outputs",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "end_char": 9364,
+                    "exact_quote": "Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement.",
+                    "extracted_line": 41,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "polarity_reason": "Illustrative, historical or unusually long passage.",
+                    "quote_sha256": "7837909a3a5886e7429224163c8f9bdf71435076e033d1528b10bfba81a67648",
+                    "start_char": 9003
+                  }
+                ]
               },
               {
                 "component": "uncertainty and limitations",
@@ -1885,7 +1895,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
@@ -1895,7 +1905,7 @@
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations; access for affected people.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -2194,7 +2204,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -2776,7 +2786,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -3388,7 +3398,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -3964,7 +3974,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -4547,7 +4557,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -5168,7 +5178,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -5726,7 +5736,7 @@
                     "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
                     "extracted_line": 40,
                     "polarity": "QUALIFIED_MENTION",
-                    "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+                    "polarity_reason": "Revision wording is present. Check who can change which decision.",
                     "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
                     "start_char": 2004
                   }
@@ -5808,7 +5818,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -6106,5 +6116,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "92e69d0e0f28efbc"
+  "toolchain_fingerprint": "c2dd6803dc646659"
 }
