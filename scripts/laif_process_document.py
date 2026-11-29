@@ -14,6 +14,7 @@ import bisect
 import datetime as _dt
 import hashlib
 import html
+import importlib.util
 import functools
 import json
 import os
@@ -65,7 +66,7 @@ SECTOR_CHOICES = (
     "education_ai",
     "financial_services_ai",
 )
-EXTRACTOR_CHOICES = ("auto", "builtin", "docling", "markitdown", "python-docx", "pypdf")
+EXTRACTOR_CHOICES = ("auto", "builtin", "docling", "markitdown", "python-docx", "word-body", "pypdf")
 BUILTIN_EXTENSIONS = {".txt", ".md", ".markdown"}
 
 
@@ -189,26 +190,28 @@ def extract_python_docx(path: Path) -> ExtractionResult:
     return ExtractionResult(text="\n".join(parts), extractor_used="python-docx", extraction_confidence="medium")
 
 
+def preferred_word_extractor() -> str:
+    return "python-docx" if importlib.util.find_spec("docx") is not None else "word-body"
+
+
+def extract_word_body(path: Path) -> ExtractionResult:
+    from laif_engine.document_units import project
+
+    if path.suffix.lower() != ".docx":
+        raise ExtractionError("word-body requires a .docx file.")
+    text, mapping = project(path)
+    return ExtractionResult(text, "word-body", "medium", mapping["limitations"])
+
+
 def extract_pypdf(path: Path) -> ExtractionResult:
     if path.suffix.lower() != ".pdf":
         raise ExtractionError("pypdf extractor supports only .pdf files.")
-    reader_class = None
-    module_name = None
-    try:
-        from pypdf import PdfReader as reader_class  # type: ignore[assignment]
-        module_name = "pypdf"
-    except ImportError:
-        try:
-            from PyPDF2 import PdfReader as reader_class  # type: ignore[assignment]
-            module_name = "PyPDF2"
-        except ImportError as exc:
-            raise ExtractionError("pypdf extractor requested but neither pypdf nor PyPDF2 is installed.") from exc
+    from laif_engine.document_units import pdf_units
 
-    reader = reader_class(str(path))
-    pages = []
-    for page in reader.pages:
-        pages.append(page.extract_text() or "")
-    return ExtractionResult(text="\n".join(pages), extractor_used=module_name or "pypdf", extraction_confidence="medium")
+    units, backend, _ = pdf_units(path)
+    empty = [label for label, text in units if not text.strip()]
+    warnings = ["No extractable text on: " + ", ".join(empty)] if empty else []
+    return ExtractionResult("\n".join(text for _, text in units), backend.split()[0], "medium", warnings)
 
 
 def _attempt(name: str, func: Callable[[Path], ExtractionResult], path: Path) -> tuple[ExtractionResult | None, str | None]:
@@ -236,6 +239,7 @@ def extract_document(path: Path, extractor: str = "auto") -> ExtractionResult:
         "docling": extract_docling,
         "markitdown": extract_markitdown,
         "python-docx": extract_python_docx,
+        "word-body": extract_word_body,
         "pypdf": extract_pypdf,
     }
     if extractor in explicit_extractors:
@@ -244,6 +248,8 @@ def extract_document(path: Path, extractor: str = "auto") -> ExtractionResult:
             raise ExtractionError(error)
         return result
 
+    if extractor != "auto":
+        raise ExtractionError(f"Unknown extraction method: {extractor}")
     warnings: list[str] = []
     attempts: list[tuple[str, Callable[[Path], ExtractionResult]]] = []
     if suffix in BUILTIN_EXTENSIONS:
@@ -251,6 +257,7 @@ def extract_document(path: Path, extractor: str = "auto") -> ExtractionResult:
     attempts.extend((("docling", extract_docling), ("markitdown", extract_markitdown)))
     if suffix == ".docx":
         attempts.append(("python-docx", extract_python_docx))
+        attempts.append(("word-body", extract_word_body))
         attempts.append(("text-fallback", extract_text_fallback))
     if suffix == ".pdf":
         attempts.append(("pypdf", extract_pypdf))
