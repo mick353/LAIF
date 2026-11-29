@@ -513,9 +513,17 @@ def render_markdown(dossier: dict) -> str:
         lines += [f"### {row['evidence_id']} — retrieval hint: {_md_text(row['category'])}", ""]
         lines += passage(row, row["evidence_id"], "research", source=dossier["source"]["file_name"])
         lines += ["This establishes only that the passage appears in the extracted text.", ""]
-    if dossier.get("automatic_criteria"):
+    automatic = dossier.get("automatic_criteria")
+    if automatic:
         from scripts.laif_auto_criteria import markdown as automatic_markdown
-        lines += automatic_markdown(dossier["automatic_criteria"])
+        if not evidence and automatic.get("evidence_eligible") is False:
+            # The generic rule summary recommends replacing even a readable source.
+            # Use the dossier's observed retrieval explanation for this presentation.
+            rows = [{**row, "reader_summary": "This criterion requires source review. "
+                     "Use the inspection steps above to examine any wording matches in context."}
+                    if row["determination"] == "REVIEW_REQUIRED" else row for row in automatic["criteria"]]
+            automatic = {**automatic, "criteria": rows}
+        lines += automatic_markdown(automatic)
     lines += ["## Analyst interpretations and counterevidence", ""]
     if not dossier["reviewer_findings"] and not dossier.get("criteria_review"):
         lines += [

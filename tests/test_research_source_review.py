@@ -36,8 +36,11 @@ class DossierSourceReviewTests(unittest.TestCase):
         self.assertEqual(guide["criterion_checks_total"], 8)
         self.assertFalse(dossier["primary_quote_grade"])
         self.assertEqual(dossier["status"], "EVIDENCE_REVIEW_REQUIRED")
+        before = deepcopy(dossier["automatic_criteria"])
         report = research.render_markdown(dossier)
+        self.assertEqual(dossier["automatic_criteria"], before)
         self.assertIn("quotation search returned no candidate", report)
+        self.assertNotIn("Inspect or replace the source", report)
         self.assertNotIn("Obtain and inspect a better source", report)
         self.assertIn("--lines 1 2", report)
 
