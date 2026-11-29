@@ -220,6 +220,8 @@ def run(argv: list[str] | None = None) -> int:
             return 2
         dossier = dossiers[0].resolve()
         print(f"  Resume candidate review: {review_command(dossier, source)}")
+        if source.suffix.lower() in {".txt", ".md", ".markdown"}:
+            print("  For a second reading using a local model, see docs/LOCAL_SETUP.md (Ask for a local second reading).")
         enter_review = args.review_now
         if not args.yes and not enter_review:
             try:
