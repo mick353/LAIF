@@ -1,0 +1,4 @@
+# Preserve exact replay inputs and receipts on every checkout.
+*.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
