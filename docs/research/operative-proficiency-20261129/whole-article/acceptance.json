@@ -1,0 +1,305 @@
+{
+  "mode": "engineering demonstration, chosen before full-document run",
+  "source": "https://www.ombudsman.act.gov.au/complaints/what-we-do-with-your-complaint",
+  "source_representation": "Public web reader article body lines 132 through 191, including list structure and headings, Markdown link labels retained. The direct HTML request returned 403. This is a preserved rendered article, not an original publisher file, signed source or linked PDF.",
+  "targets": [
+    "A.1.0 \u2014 identify the commitment to explain decisions to take no action",
+    "Q3.0 \u2014 distinguish recommendations for agencies to reconsider from the Ombudsman's express inability to override their decision"
+  ],
+  "window_bytes": 1250,
+  "scope": "All body lines. These prespecified demonstrations of meaning on one selected page do not yield an accuracy estimate.",
+  "normalized_page_bytes_sha256": "9961289b09c865d62d9102d3498a3972f595f4cfd57ce218a57e6cf5d137bf40",
+  "windows": [
+    {
+      "component": "A.1.0",
+      "reader": "original",
+      "raw_local_receipt_sha256": "7cf5e3055430e4fbfad4aebea13da8b3377f83a898b7104128d1dc3c5ecc2a1c",
+      "method": "6efa5a7199b9be9da815fbba79446f3dd666caad879b73dd5bf2d127432912d3",
+      "runtime": "0.40.16",
+      "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+      "coverage": {
+        "windows_planned": 4,
+        "model_windows_attempted": 4,
+        "window_status_counts": {
+          "read": 4
+        },
+        "accepted_window_opinion_counts": {
+          "EXPLICIT": 3,
+          "UNRESOLVED": 1
+        },
+        "all_windows_read": true,
+        "ranges_without_completed_reading": []
+      },
+      "results": [
+        {
+          "lines": [
+            1,
+            27
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 93,
+              "end_offset": 176,
+              "quote_sha256": "260316ca1691c50737c365259a03e2fddfd2c8f1878f0f7688ac336861279eda",
+              "extracted_line": 5
+            }
+          ]
+        },
+        {
+          "lines": [
+            27,
+            41
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 1267,
+              "end_offset": 1336,
+              "quote_sha256": "e5ad972b4617264fa6999f7d836d96ce2d6295d4b357396984f66cd436680df4",
+              "extracted_line": 30
+            }
+          ]
+        },
+        {
+          "lines": [
+            41,
+            47
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            47,
+            60
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 3731,
+              "end_offset": 3781,
+              "quote_sha256": "6e9fa492f1d4be5c7ac6fc06c9d6db452fc2ac03b222fdb29a21717b26a8dc79",
+              "extracted_line": 59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "A.1.0",
+      "reader": "refined",
+      "raw_local_receipt_sha256": "db3e09ee4c874e97f21d1fd886cc18fcf8ba70f6a808eb4518ff0ca1475960da",
+      "method": "4d38b96b3af918127f1a271aac8431aa6c4644fff3caaba5660d64e894f0e767",
+      "runtime": "0.40.16",
+      "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+      "coverage": {
+        "windows_planned": 4,
+        "model_windows_attempted": 4,
+        "window_status_counts": {
+          "read": 4
+        },
+        "accepted_window_opinion_counts": {
+          "EXPLICIT": 3,
+          "UNRESOLVED": 1
+        },
+        "all_windows_read": true,
+        "ranges_without_completed_reading": []
+      },
+      "results": [
+        {
+          "lines": [
+            1,
+            27
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 93,
+              "end_offset": 176,
+              "quote_sha256": "260316ca1691c50737c365259a03e2fddfd2c8f1878f0f7688ac336861279eda",
+              "extracted_line": 5
+            }
+          ]
+        },
+        {
+          "lines": [
+            27,
+            41
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 1267,
+              "end_offset": 1336,
+              "quote_sha256": "e5ad972b4617264fa6999f7d836d96ce2d6295d4b357396984f66cd436680df4",
+              "extracted_line": 30
+            }
+          ]
+        },
+        {
+          "lines": [
+            41,
+            47
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            47,
+            60
+          ],
+          "opinion": "EXPLICIT",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 3731,
+              "end_offset": 3781,
+              "quote_sha256": "6e9fa492f1d4be5c7ac6fc06c9d6db452fc2ac03b222fdb29a21717b26a8dc79",
+              "extracted_line": 59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Q3.0",
+      "reader": "original",
+      "raw_local_receipt_sha256": "075fe6a7eddc9eee3e16c03b44e184ff6bda72eac6ffe66dda0e40e7994b033e",
+      "method": "42b9fcf784b3cb91b72c7c103a74db0fcecd23c88dfac36bec38ba22474c7eb3",
+      "runtime": "0.40.16",
+      "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+      "coverage": {
+        "windows_planned": 4,
+        "model_windows_attempted": 4,
+        "window_status_counts": {
+          "read": 4
+        },
+        "accepted_window_opinion_counts": {
+          "MIXED": 1,
+          "UNRESOLVED": 3
+        },
+        "all_windows_read": true,
+        "ranges_without_completed_reading": []
+      },
+      "results": [
+        {
+          "lines": [
+            1,
+            27
+          ],
+          "opinion": "MIXED",
+          "witnesses": [
+            {
+              "direction": "EXPLICIT",
+              "start_offset": 403,
+              "end_offset": 460,
+              "quote_sha256": "d1cdc2c6f33cfcebff7f0b8bb56f4499261851b49bb0bb3b5ae35b6f6c74a05b",
+              "extracted_line": 14
+            },
+            {
+              "direction": "CONTRARY",
+              "start_offset": 540,
+              "end_offset": 631,
+              "quote_sha256": "0f0c8af8e3debc63899976ba52422e5f46684c4545960fcb1f5be372c885e6e3",
+              "extracted_line": 18
+            }
+          ]
+        },
+        {
+          "lines": [
+            27,
+            41
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            41,
+            47
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            47,
+            60
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "component": "Q3.0",
+      "reader": "refined",
+      "raw_local_receipt_sha256": "b7b5921b763b5a35ccc29b00e280d95b1b7cc7249aba69cd751893077e71274c",
+      "method": "c5b5d168054240e41c11b37459c560a34a1f2b027aca6caec14629d160297bd9",
+      "runtime": "0.40.16",
+      "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+      "coverage": {
+        "windows_planned": 4,
+        "model_windows_attempted": 4,
+        "window_status_counts": {
+          "read": 4
+        },
+        "accepted_window_opinion_counts": {
+          "CONTRARY": 1,
+          "UNRESOLVED": 3
+        },
+        "all_windows_read": true,
+        "ranges_without_completed_reading": []
+      },
+      "results": [
+        {
+          "lines": [
+            1,
+            27
+          ],
+          "opinion": "CONTRARY",
+          "witnesses": [
+            {
+              "direction": "CONTRARY",
+              "start_offset": 540,
+              "end_offset": 631,
+              "quote_sha256": "0f0c8af8e3debc63899976ba52422e5f46684c4545960fcb1f5be372c885e6e3",
+              "extracted_line": 18
+            }
+          ]
+        },
+        {
+          "lines": [
+            27,
+            41
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            41,
+            47
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        },
+        {
+          "lines": [
+            47,
+            60
+          ],
+          "opinion": "UNRESOLVED",
+          "witnesses": []
+        }
+      ]
+    }
+  ]
+}
