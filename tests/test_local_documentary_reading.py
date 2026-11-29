@@ -171,3 +171,17 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
                 self.assertEqual([u["text"] for u in question["propositions"]],
                                  ["We give reasons.", "Sealed cases receive no reasons."])
                 self.assertNotIn("broader_question", question)
+
+    def test_new_generation_uses_only_the_four_purpose_tested_components(self):
+        supported = {"A.1.0", "A.1.2", "Q3.0", "A.2.2"}
+        self.assertEqual(set(reader.TARGET_QUESTIONS), supported)
+        with patch.object(reader, "request", side_effect=AssertionError("Unexpected local model call")):
+            for component in reader.COMPONENTS:
+                with self.subTest(component=component):
+                    reader.check_generation_support(reader.ORIGINAL_PROTOCOL, component)
+                    if component in supported:
+                        reader.check_generation_support(reader.EVIDENCE_PROTOCOL, component)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "--reading-profile standard"):
+                            reader.assess(self.path, component, "local:test", 11434,
+                                          protocol=reader.EVIDENCE_PROTOCOL)

@@ -31,6 +31,12 @@ The 29 November 2026 experiment used 102 model calls across three rounds. The fo
 
 The inputs are short, purposively selected excerpts. The same source can contribute several questions. The recorded model used local Ollama, one installed model digest, seed 42, temperature 0, an 8,192-token context, a 450-token output limit and GPU offload of 55 layers. Predictions describe this run on this computer. Source-wide scope, extraction coverage, different models and independent agreement require separate evidence. A publisher's account that it ran a test establishes what it reports having done. A quoted legal duty describes the rule in context, and an account of measured performance describes that particular measurement.
 
+## Scope offered to operators
+
+The 59 questions cover 56 distinct passage hashes and 13 of LAIF's 24 components. Among the four components with tailored facts, the archived and selected methods respectively matched 6/7 and 7/7 on explanations, 8/9 and 9/9 on access to reasons, 11/20 and 17/20 on revision powers, and 1/2 and 2/2 on checks for misleading behaviour. These are reused examples. The small counts, including only two misleading-behaviour questions, matter when interpreting the changes.
+
+Generic fact descriptions lost both previously correct judgments on justified exceptions, leaving 0/5. They lost the one previously correct judgment among two A.1.1 questions as well. Before opening prospective labels, we limited new fact-first generation to the four tailored components. Both PC commands direct operators to the standard profile for other questions. All 59 research outcomes remain in the public results. The offline viewer still understands earlier fact-first receipts for any component.
+
 ## Reopening earlier readings
 
 With the proposed viewer, 84 previously accepted C–F reading records reopened from their original bytes and verified their historical requests and evidence. Four originally unavailable readings had no accepted receipt to reopen. Six stored full-document scans of the ACT procedure also reopened with four windows each. An automated integration test additionally opens a fact-first reading offline, reuses its verified window after recovery without another generation, and detects an edited selection.

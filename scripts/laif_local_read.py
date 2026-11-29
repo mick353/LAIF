@@ -237,6 +237,13 @@ def propositions(passage):
     return result
 
 
+def check_generation_support(protocol, component):
+    # Historical request reconstruction is deliberately independent of today's generation choices.
+    if protocol == EVIDENCE_PROTOCOL and component not in TARGET_QUESTIONS:
+        raise ValueError(f"The evidence-first profile supports {', '.join(TARGET_QUESTIONS)}. "
+                         f"For {component}, choose --reading-profile standard.")
+
+
 def protocol_contract(protocol, component):
     if protocol in (ORIGINAL_PROTOCOL, PROTOCOL):
         return INSTRUCTION, SCHEMA
@@ -327,6 +334,7 @@ def make_payload(component, passage, model, options, protocol):
 def assess(path, component, model, port, first=None, last=None, gpu_layers=None, protocol=ORIGINAL_PROTOCOL):
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
+    check_generation_support(protocol, component)
     _, passage, source = read_passage(path, first, last)
     if model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("A local model is required.")

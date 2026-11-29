@@ -184,6 +184,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
+    reader.check_generation_support(protocol, component)
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:

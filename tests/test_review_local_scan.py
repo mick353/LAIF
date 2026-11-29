@@ -71,6 +71,24 @@ class ReviewLocalScanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reading_viewer.review(receipt, self.source)
 
+    def test_generic_generation_is_blocked_but_saved_fact_readings_open(self):
+        def transport(port, endpoint, data=None):
+            if endpoint != "generate":
+                return LocalTransport()(port, endpoint, data)
+            answer = {"facts": [{"kind": "related_activity_only", "units": [1]}],
+                      "reason": "This source leaves the selected component open."}
+            return {"model": MODEL, "done": True, "done_reason": "stop", "response": json.dumps(answer)}
+
+        with patch.object(reader, "request", side_effect=AssertionError("Unexpected model call")):
+            with self.assertRaisesRegex(ValueError, "--reading-profile standard"):
+                scanner.scan(self.source, "Q2.2", MODEL, protocol=reader.EVIDENCE_PROTOCOL)
+        # Build a generic receipt in the original frozen format, then use today's ordinary offline reviewers.
+        with (patch.object(reader, "check_generation_support"), patch.object(reader, "request", side_effect=transport)):
+            old = scanner.scan(self.source, "Q2.2", MODEL, protocol=reader.EVIDENCE_PROTOCOL)
+        with patch.object(reader, "request", side_effect=AssertionError("Unexpected model call")):
+            self.assertIn("related activity only", reading_viewer.review(old["windows"][0]["receipt"], self.source))
+            self.assertIn("related activity only", viewer.review(old, self.source, 1))
+
     def test_verify_historical_protocol(self):
         record = self.scan()
         receipt = record["windows"][0]["receipt"]
