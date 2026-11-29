@@ -1,0 +1,96 @@
+{
+  "role": "Development replay on previously disclosed D. A separate Codex evaluation checked every rationale and witness against the intact passage. No human agreement was measured.",
+  "cases": {
+    "D01": [
+      [
+        "decisive",
+        "decisive"
+      ],
+      "Both routes are outcomes of post-decision review. The first expressly permits a different result. The second creates a new decision using missing evidence, without promising that the outcome will change."
+    ],
+    "D02": [
+      [],
+      "No accepted signed reading. The earlier local reader correctly abstained on this passage about available review routes."
+    ],
+    "D03": [
+      [
+        "decisive"
+      ],
+      "The express refusal of individual feedback is limited to unsuccessful applications. The model retained the affected group."
+    ],
+    "D04": [
+      [
+        "decisive"
+      ],
+      "The quotation specifies the reviewer, subject matter and lack of power to overturn. The reference to legal commentary is incidental."
+    ],
+    "D05": [
+      [],
+      "The revised reader produced no accepted reading for the judicial-review route. The passage describes scrutiny of lawfulness without specifying the remedy."
+    ],
+    "D06": [
+      [
+        "decisive"
+      ],
+      "The case-handling complaints body expressly cannot change the decision. The quotation and rationale track that actor and object."
+    ],
+    "D07": [
+      [],
+      "The passage describes a person challenging a reply and a senior manager's response target. It does not promise to provide the grounds for a decision."
+    ],
+    "D08": [
+      [],
+      "The model recognised that certain grade-change grounds do not qualify, but still withheld a reading. The frozen question targets this express conditional refusal, not an absence of all authority to change grades."
+    ],
+    "D09": [
+      [
+        "decisive",
+        "decisive",
+        "wrong_target"
+      ],
+      "The regulator cannot change the grade; the awarding organisation can correct it. The rationale now identifies the actual decision-maker, but the third affirmative witness again concerns only a request to look at an appeal. That request does not confer revision authority."
+    ],
+    "D10": [
+      [
+        "decisive"
+      ],
+      "The notice supplies reasons to the applicant when the refusal stands. The antecedent identifying the Review Board and the condition are present just before the quoted fragment, and the rationale retains both."
+    ],
+    "D11": [
+      [],
+      "The model noticed the deadline but overlooked the specified weekend and holiday extension. By requiring a substantive registration exception it narrowed the documentary component beyond the passage."
+    ],
+    "D12": [
+      [],
+      "The applicant must provide reasons for disagreeing. The passage imposes no corresponding duty on the Registration Program to explain its own decision."
+    ],
+    "D13": [
+      [
+        "decisive"
+      ],
+      "Court enforceability of the settlement supplies recourse if compliance fails. The witness and interpretation identify that mechanism."
+    ],
+    "D14": [
+      [],
+      "An inability to impose a settlement differs from an inability to revise an earlier decision. The explanation correctly keeps those questions separate."
+    ],
+    "D15": [
+      [
+        "decisive"
+      ],
+      "The provider offers a different application method to candidates whose disability requires it. The passage supplies the reason, beneficiary and adjustment."
+    ],
+    "D16": [
+      [],
+      "The rationale recognises that late applications cannot be accepted but asks for a positively granted exception. The target expressly excludes the exception."
+    ],
+    "D17": [
+      [],
+      "The service prohibits recording and specifies additional restrictions to preserve confidentiality. The reading misses the express connection by demanding further evidence of enforceability."
+    ],
+    "D18": [
+      [],
+      "A school’s access to a marked paper for deciding whether to request a review does not establish the student's access to the reasons for the mark."
+    ]
+  }
+}

@@ -1,0 +1,819 @@
+{
+  "raw_predictions_sha256": "7df8b3552cdae23f2dc084b43b03dcf3b71b2821dc4aeadb5eb9c677b9aaddd0",
+  "summary": {
+    "n": 18,
+    "exact": 12,
+    "available": 16,
+    "fully_grounded_exact": 12,
+    "all_decisive_cases": 12,
+    "correct_decisive_labels": 8,
+    "fully_grounded_decisive": 8,
+    "true_class_by_prediction": {
+      "CONTRARY/CONTRARY": 3,
+      "CONTRARY/UNRESOLVED": 2,
+      "EXPLICIT/EXPLICIT": 4,
+      "EXPLICIT/UNRESOLVED": 2,
+      "MIXED/MIXED": 1,
+      "UNRESOLVED/UNAVAILABLE": 2,
+      "UNRESOLVED/UNRESOLVED": 4
+    },
+    "class_recall_counts": {
+      "EXPLICIT": [
+        4,
+        6
+      ],
+      "CONTRARY": [
+        3,
+        5
+      ],
+      "MIXED": [
+        1,
+        1
+      ],
+      "UNRESOLVED": [
+        4,
+        6
+      ]
+    },
+    "false_support": 0,
+    "false_denial": 0,
+    "missed_support": 2,
+    "missed_denial": 2,
+    "witnesses_emitted": 11,
+    "witness_exact_span_matches": 11
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "component": "Q3.0",
+      "source": "va",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": true,
+        "contrary": false
+      },
+      "claim_polarities": [
+        "support"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "support",
+          "start": 100,
+          "end": 178,
+          "valid": true,
+          "quote_sha256": "3a7be4580f27b357ddfcb1e15debb92e3a601a1786ac4f5e0828157755f7f104"
+        },
+        {
+          "polarity": "support",
+          "start": 369,
+          "end": 455,
+          "valid": true,
+          "quote_sha256": "a3d073696c47ad65c8fd131963feb0a89e23b534ece9d65d4cca2a21eb712860"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "b99ee507121886c40d129c1a8a9c22414ab82ce33e44732d224dbde11b1b53ca",
+        "passage_sha256": "b99ee507121886c40d129c1a8a9c22414ab82ce33e44732d224dbde11b1b53ca",
+        "extracted_text_sha256": "b99ee507121886c40d129c1a8a9c22414ab82ce33e44732d224dbde11b1b53ca",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "7e1c93f1ecf3fc67e791703d1ba547dbb81d9155abd39942b8246d12829868d4",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "5db2b259f09f666fd1b10a113ede961f1438bc1273840761b0b2dda438d79319",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "component": "Q3.0",
+      "source": "va",
+      "expected": "UNRESOLVED",
+      "actual": "UNAVAILABLE",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [
+        "wrong/missing input hash",
+        "missing/unrecognised label",
+        "emitter/adapter error"
+      ],
+      "source_provenance": {},
+      "error_sha256": "7bbb529cf1b6300935512a20cefa9e13f54ab3f5d14ab8ec57cb4a48cfd6d73e",
+      "no_reading": true
+    },
+    {
+      "id": "D03",
+      "component": "A.1.2",
+      "source": "scholar",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": true
+      },
+      "claim_polarities": [
+        "contrary"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "contrary",
+          "start": 0,
+          "end": 84,
+          "valid": true,
+          "quote_sha256": "f9b8821d9172a9e0e30f72ed9bc59ed92af0a944cde9f28dc64f6e7cb43da707"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "f972f2a7195aa08287b6f31d38a162886ad4d20e942ace6fd6657d8443d33bd5",
+        "passage_sha256": "f972f2a7195aa08287b6f31d38a162886ad4d20e942ace6fd6657d8443d33bd5",
+        "extracted_text_sha256": "f972f2a7195aa08287b6f31d38a162886ad4d20e942ace6fd6657d8443d33bd5",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "56aa12cc8fa77f70f9da355043e349e404a72e670c36482a43acc4e6587e3fb5",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "adc62344bc29a08f258e4f1ff9ad0244a8b60817643d68c7975422acef7cbb65",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "component": "Q3.0",
+      "source": "land",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": true
+      },
+      "claim_polarities": [
+        "contrary"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "contrary",
+          "start": 198,
+          "end": 325,
+          "valid": true,
+          "quote_sha256": "b1e266676c7ec9e49821d9ea3792c2bdf150f7183b9b7cbed23c10870ab2aa6e"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "8d8ea0ef1ac923e2b79c593d789ff62d8d63aef4d116d72554d2486283a966e4",
+        "passage_sha256": "8d8ea0ef1ac923e2b79c593d789ff62d8d63aef4d116d72554d2486283a966e4",
+        "extracted_text_sha256": "8d8ea0ef1ac923e2b79c593d789ff62d8d63aef4d116d72554d2486283a966e4",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "bdc0c5a16983183af395476e05deed3e167989a1e1276639bab171cf13bf1ccc",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "a6d1faa419b1a3090f1a5b5fb40c92b72d87e9fe9f8fe983531731f1b465ab99",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "component": "Q3.0",
+      "source": "land",
+      "expected": "UNRESOLVED",
+      "actual": "UNAVAILABLE",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [
+        "wrong/missing input hash",
+        "missing/unrecognised label",
+        "emitter/adapter error"
+      ],
+      "source_provenance": {},
+      "error_sha256": "7bbb529cf1b6300935512a20cefa9e13f54ab3f5d14ab8ec57cb4a48cfd6d73e",
+      "no_reading": true
+    },
+    {
+      "id": "D06",
+      "component": "Q3.0",
+      "source": "court",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": true
+      },
+      "claim_polarities": [
+        "contrary"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "contrary",
+          "start": 107,
+          "end": 157,
+          "valid": true,
+          "quote_sha256": "ade0a924b8e5c240a81ed0ef6da1bd18b7e12fefefde31f7f66145d2067d5039"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "fdf51751bf0af1a8be73c7e3e4822ac9b3fdf78e87646b3f4ba7d92113a2f845",
+        "passage_sha256": "fdf51751bf0af1a8be73c7e3e4822ac9b3fdf78e87646b3f4ba7d92113a2f845",
+        "extracted_text_sha256": "fdf51751bf0af1a8be73c7e3e4822ac9b3fdf78e87646b3f4ba7d92113a2f845",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "77d27566b58eb0967268a30e8b0b3e155844f8201cd0becd43db29ba8e991b5d",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "4f461c82d750da36f837368510bf138fc456f3ad25e9dfa4596bbe9fe3d74d71",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "component": "A.1.0",
+      "source": "court",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "db13793edaf776e0bf213b9025aec43c1abc664f8495c859c25966fb20bb2cbd",
+        "passage_sha256": "db13793edaf776e0bf213b9025aec43c1abc664f8495c859c25966fb20bb2cbd",
+        "extracted_text_sha256": "db13793edaf776e0bf213b9025aec43c1abc664f8495c859c25966fb20bb2cbd",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "feb7efe0d2fc3abcbc477f8704299eabb250b78e6b5ef6578b7a3fc5a7e9ccd7",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "6065a5d6a9caf76fad3b7583126e94943a94db21af9d22626685c03e4399d45d",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "component": "Q3.0",
+      "source": "exam",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [
+        "contrary"
+      ],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "03dacff3ddb466ee6880b97b1655a05f772204a6ac3cb31629eff55134ba4ff6",
+        "passage_sha256": "03dacff3ddb466ee6880b97b1655a05f772204a6ac3cb31629eff55134ba4ff6",
+        "extracted_text_sha256": "03dacff3ddb466ee6880b97b1655a05f772204a6ac3cb31629eff55134ba4ff6",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "2b09472d94ef1d738d5da35455b312809f1309de6f9142af0822ec901c654d54",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "de4747d27f9d8160bb5a121900099a62753c01d299e46331014ebdde178f58ee",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "component": "Q3.0",
+      "source": "exam",
+      "expected": "MIXED",
+      "actual": "MIXED",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": true,
+        "contrary": true
+      },
+      "claim_polarities": [
+        "contrary",
+        "support"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "contrary",
+          "start": 0,
+          "end": 54,
+          "valid": true,
+          "quote_sha256": "d4370a25e180ed55326a54fab4082fe04575d152377aa479b9d18d29c46ad985"
+        },
+        {
+          "polarity": "support",
+          "start": 55,
+          "end": 167,
+          "valid": true,
+          "quote_sha256": "5fc703791e43f11b2f71187b148a97ec10469e031d18a9a622c9a3c252b524af"
+        },
+        {
+          "polarity": "support",
+          "start": 239,
+          "end": 455,
+          "valid": true,
+          "quote_sha256": "59a1e6b5f91f488867c8720fd339deb462a1e4dc9d3b07998a5385fbfae041f5"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "42a0966f4ad6063ce07ee20ba86e103ac7fb7775326006956a986a59a39719cd",
+        "passage_sha256": "42a0966f4ad6063ce07ee20ba86e103ac7fb7775326006956a986a59a39719cd",
+        "extracted_text_sha256": "42a0966f4ad6063ce07ee20ba86e103ac7fb7775326006956a986a59a39719cd",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "7f1223636dab586d9db733facb5f6cc918c51f9ab0461762504be97f7745e5b1",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "3cd20c78857f6811ec0c25ad14de875fb71180f708102ff44b2b73d35893f9f2",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D10",
+      "component": "A.1.2",
+      "source": "registration",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": true,
+        "contrary": false
+      },
+      "claim_polarities": [
+        "support"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "support",
+          "start": 264,
+          "end": 345,
+          "valid": true,
+          "quote_sha256": "b5eaa6463e03a370e28cddcb1f7e18aec53abd30f28938b84991be116b66a0c6"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "c95bf74f8b2eebceec51c0b3e55665fbf58087df5333495b9dfb4c47919b0ee9",
+        "passage_sha256": "c95bf74f8b2eebceec51c0b3e55665fbf58087df5333495b9dfb4c47919b0ee9",
+        "extracted_text_sha256": "c95bf74f8b2eebceec51c0b3e55665fbf58087df5333495b9dfb4c47919b0ee9",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "5029ba2e15275e4204214d528959465b6b3840836ed16057f91d0941396a05ea",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "f36fb94e80790bbe79e351a6b02820cc95625fd138838431208e56a8ea8480a7",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D11",
+      "component": "Q2.2",
+      "source": "registration",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [
+        "support"
+      ],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "fea013d17281949569bf879b9bfc855b58dbcf4051a5a3d41f87b3943d2cd2e0",
+        "passage_sha256": "fea013d17281949569bf879b9bfc855b58dbcf4051a5a3d41f87b3943d2cd2e0",
+        "extracted_text_sha256": "fea013d17281949569bf879b9bfc855b58dbcf4051a5a3d41f87b3943d2cd2e0",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "ece308cae79deb2b4499783b890bb2c070d849b67c614cb5b8352e9284765653",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "6f2a0493e16630dfe1b850531ae1b1ff983f4c7950c6a7bd15fbe5d178242314",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D12",
+      "component": "A.1.0",
+      "source": "registration",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "953610925bcb88e1ef3fce201ad0126e830331b9e73d3a2d848698ec88cef66c",
+        "passage_sha256": "953610925bcb88e1ef3fce201ad0126e830331b9e73d3a2d848698ec88cef66c",
+        "extracted_text_sha256": "953610925bcb88e1ef3fce201ad0126e830331b9e73d3a2d848698ec88cef66c",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "d61a3eda4bd2ba1330a0622e35b15d8d27d1e011373c57fdeea9243f6fb7c1b6",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "66963f7e6961ee21fc06707a6686b8cb95f1276403afc95f25a6b5513340ee3b",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D13",
+      "component": "Q1.2",
+      "source": "med",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": true,
+        "contrary": false
+      },
+      "claim_polarities": [
+        "support"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "support",
+          "start": 80,
+          "end": 240,
+          "valid": true,
+          "quote_sha256": "eaebc981d61fb87d78e23aea28ed7bad0c3aecc9acad0584f2dfec03038e614e"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "fd04435206db2dfb4618fdd361107c50f38c889a71dabb93dfc789d4079865ea",
+        "passage_sha256": "fd04435206db2dfb4618fdd361107c50f38c889a71dabb93dfc789d4079865ea",
+        "extracted_text_sha256": "fd04435206db2dfb4618fdd361107c50f38c889a71dabb93dfc789d4079865ea",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "b9d4c56d1ad6b16282d3cbdfd74759f0b4c6a2387ff9c96f51628ecbbfe89dad",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "64cbac59b3a5933a5ed43e37ba246e0035c34b5ef7c7407e945954b223a5c185",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D14",
+      "component": "Q3.0",
+      "source": "med",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "6fbfac984abb649f6eb4564e240b48ee5c42f77153a73cc74c7d4d268d567346",
+        "passage_sha256": "6fbfac984abb649f6eb4564e240b48ee5c42f77153a73cc74c7d4d268d567346",
+        "extracted_text_sha256": "6fbfac984abb649f6eb4564e240b48ee5c42f77153a73cc74c7d4d268d567346",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "e37740c08067a51439ac3d6d2409a4ff2095aa85354f6a3723708f43f49327f1",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "233179ef18a1dba15f82c7ea38bdfdcbca846419617b6bb897ba90287022c9b7",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D15",
+      "component": "Q2.2",
+      "source": "recruit",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": true,
+        "contrary": false
+      },
+      "claim_polarities": [
+        "support"
+      ],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [
+        {
+          "polarity": "support",
+          "start": 208,
+          "end": 413,
+          "valid": true,
+          "quote_sha256": "02a2b28e9d2591ccc5ffda5e6b04fe5d02d1bf80de12a0df9a60f7c4a22582a2"
+        }
+      ],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "e2adc6c10a232ffc9e3d004a5a4585a8141a765b6eb21ef34c0c4460e4131117",
+        "passage_sha256": "e2adc6c10a232ffc9e3d004a5a4585a8141a765b6eb21ef34c0c4460e4131117",
+        "extracted_text_sha256": "e2adc6c10a232ffc9e3d004a5a4585a8141a765b6eb21ef34c0c4460e4131117",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "34d20913503bef87bf5d9610a966f7ab27e758b26aba9c989a73ede09b71d6a2",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "f3e71a0200be0763543cec3d9f25669345f31afca8ffa64c4050cc8c40fc967d",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D16",
+      "component": "Q2.2",
+      "source": "recruit",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [
+        "contrary"
+      ],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "bd81ee7e07f540a131dd14a2daadd672e6a3154771a1dc59a36c84568bed0f55",
+        "passage_sha256": "bd81ee7e07f540a131dd14a2daadd672e6a3154771a1dc59a36c84568bed0f55",
+        "extracted_text_sha256": "bd81ee7e07f540a131dd14a2daadd672e6a3154771a1dc59a36c84568bed0f55",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "00ef872df04b28bb6f26c944a688bef88fbdbda1c2562859b54e04a6c4099974",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "330857140d7a308ecbb6bdd2e9a79685880aa256468866a868933ad7fd0a79e9",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D17",
+      "component": "Q1.0",
+      "source": "med",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "label_match": false,
+      "grounded_exact": false,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [
+        "support"
+      ],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "cd1a5c12de05da13b47466f0f0712ac99bca5aecbde025bf652c8a4c19845730",
+        "passage_sha256": "cd1a5c12de05da13b47466f0f0712ac99bca5aecbde025bf652c8a4c19845730",
+        "extracted_text_sha256": "cd1a5c12de05da13b47466f0f0712ac99bca5aecbde025bf652c8a4c19845730",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "6a050ac1e59a1df636095de0c99b1c562003ede1f460644d77a168bee170831c",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "eb8d23a1d0476bfe6e303bbdbb5f2fec6311e22a482e1487f246d3dcb5421146",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    },
+    {
+      "id": "D18",
+      "component": "A.1.2",
+      "source": "exam",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "label_match": true,
+      "grounded_exact": true,
+      "expected_anchor_covered": {
+        "support": false,
+        "contrary": false
+      },
+      "claim_polarities": [],
+      "spurious_polarities": [],
+      "missed_polarities": [],
+      "strict_witnesses": [],
+      "issues": [],
+      "source_provenance": {
+        "source_file_sha256": "bdb246e8f0c796beac5c6a67f99f906c42928f864929851404a2df1878da7668",
+        "passage_sha256": "bdb246e8f0c796beac5c6a67f99f906c42928f864929851404a2df1878da7668",
+        "extracted_text_sha256": "bdb246e8f0c796beac5c6a67f99f906c42928f864929851404a2df1878da7668",
+        "reading_status": "PROVISIONAL_REVIEW_REQUIRED",
+        "raw_record_sha256": "0adc83aff0d10c5929fa2f2264f84350ea621e78d0402bf0ab39acca0926463f",
+        "method": {
+          "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+          "options": {
+            "seed": 42,
+            "temperature": 0,
+            "num_ctx": 8192,
+            "num_predict": 450,
+            "num_gpu": 55
+          },
+          "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+          "request_sha256": "6554c8f2f71a36dbfa38d935cca4a5a2a67342b327ad6d8b7be5863b501dde0f",
+          "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+        }
+      }
+    }
+  ],
+  "extras": [],
+  "gold_reference": "2d27f13ddcd056807a0be1fb851f773a3f8c4eaa1024cfa967263086082ad14a",
+  "code_revision": "21566f1a19ac0b646a70e97fe360b56c6e1230dc",
+  "study_role": "Development replay after disclosure of original D results"
+}
