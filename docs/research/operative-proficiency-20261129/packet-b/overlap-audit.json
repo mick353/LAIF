@@ -1,0 +1,19 @@
+{
+  "comparison": "Post-freeze source identity checks only. Source text or labels were never used to change the packet.",
+  "previous_external_index_sha256": "ac61fb546b03c4d850c255997644b07575cf390b1418ae88e94e4d1574cfdd26",
+  "previous_external_sources_sha256": "d4f253931f3458485e3a52c452a2ddd436c819ba2e909149240d8cf7ed7026b7",
+  "tracked_index_sha256": "8833a64c43f4b56d43e75ca5611b260834e4ebd8b9386f1e443f2929e68aba31",
+  "previous_external_row_count": 32,
+  "previous_external_exact_input_duplicates": [],
+  "same_US_Code_sections_across_release_editions": [
+    "B01",
+    "B03",
+    "B07"
+  ],
+  "targets_in_same_sections": 8,
+  "section_disjoint_rows": 15,
+  "section_disjoint_targets": 34,
+  "tracked_document_count": 5,
+  "exact_tracked_document_hash_match": [],
+  "limitation": "Different hashes do not exclude partial shared sentences, common legal text, enabling statutes/regulations, or unmeasured sources and model training. Section-level identity uses title and section in official House/GovInfo URLs. The tracked index records whole documents, not comparable per-passage hashes."
+}

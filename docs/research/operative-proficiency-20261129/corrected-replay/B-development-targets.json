@@ -1,0 +1,727 @@
+{
+  "natural": [
+    {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 0.0,
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 0.0,
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "GATED",
+      "eligible": false
+    },
+    {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false
+    }
+  ],
+  "direct": [
+    {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 0.0,
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 0.0,
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "CONTRARY",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    },
+    {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "strongest_anchor_fraction": 1.0,
+      "eligible": true
+    },
+    {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true
+    }
+  ]
+}

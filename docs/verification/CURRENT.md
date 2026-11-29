@@ -1,5 +1,9 @@
 # Current verified state
 
+## Documentary reading proficiency, 29 November 2026
+
+The [operative-reading study](../research/operative-proficiency-20261129/README.md) records three rule-development cycles and a prospective test of a local second reader. Corrected [draft #151](https://github.com/mick353/LAIF/pull/151), revision `cf44f039`, recovered express prohibitions and corrected a false credit for decision reversal. Its 22 whole-document runs preserved source identity and numerical scores. The exact Windows gate passed 743 tests with two Windows symlink skips. On previously unseen practical passages the corrected rules still identified none of twelve decisive judgments. An [opt-in local reader](https://github.com/mick353/LAIF/pull/168) identified six, with one misleading quotation in a correctly labelled result. The study includes all misses, withheld judgments and secondary testing. Both analytical approaches await dedicated review. The latest verified Workspace deployment is recorded below.
+
 ## Source eligibility and exact wording in the Workspace reader, 29 November 2026
 
 The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
