@@ -20,9 +20,15 @@ class ReviewLocalReadingTests(unittest.TestCase):
                        "source": source, "component_id": "A.1.0", "component": reader.COMPONENTS["A.1.0"][1],
                        "reading": reader.ground(answer, passage, source),
                        "method": {"model": "test:local", "model_digest": "f" * 64}}
+        self.record["method"].update({
+            "options": reader.OPTIONS, "reading_protocol": reader.PROTOCOL,
+            "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
+            "request_sha256": reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, "test:local", reader.OPTIONS)))})
         self.dossier = {"schema": DOSSIER_SCHEMA, "source": source, "primary_quote_grade": True,
                         "automatic_criteria": {"evidence_eligible": True,
-                                              "criteria": [{"criterion_id": "A.1", "determination": "PARTIAL_SUPPORT"}]}}
+                                              "extracted_text_sha256": source["extracted_text_sha256"],
+                                              "criteria": [{"criterion_id": "A.1", "determination": "PARTIAL_SUPPORT",
+                                                            "components": [{"component": r[0]} for r in reader.RULES["A.1"]]}]}}
 
     def test_eligible_dossier_shows_different_scopes(self):
         result = review(self.record, self.source, self.dossier)
@@ -50,6 +56,16 @@ class ReviewLocalReadingTests(unittest.TestCase):
         self.source.write_bytes(b"This is now an entirely different source.")
         with self.assertRaises(ValueError):
             review(self.record, self.source)
+
+    def test_recategorised_opinion_and_unrelated_embedded_result_are_rejected(self):
+        changed = copy.deepcopy(self.record)
+        changed["component_id"] = "Q3.0"
+        changed["component"] = reader.COMPONENTS["Q3.0"][1]
+        with self.assertRaises(ValueError):
+            review(changed, self.source)
+        self.dossier["automatic_criteria"]["extracted_text_sha256"] = "f" * 64
+        with self.assertRaises(ValueError):
+            review(self.record, self.source, self.dossier)
 
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))

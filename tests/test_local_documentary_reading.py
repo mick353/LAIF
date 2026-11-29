@@ -33,6 +33,14 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
         self.assertEqual(reader.ground({"label": "UNRESOLVED", "reason": "Scope unclear.", "evidence": []},
                                       self.passage, self.source)["witnesses"], [])
 
+    def test_nested_fragment_does_not_make_an_express_denial_mixed(self):
+        passage = "The officer cannot reverse the previous decision."
+        answer = {"label": "MIXED", "reason": "This attempts to reuse a denial as a positive.",
+                  "evidence": [{"direction": "CONTRARY", "quote": passage},
+                               {"direction": "EXPLICIT", "quote": "reverse the previous decision"}]}
+        with self.assertRaises(ValueError):
+            reader.ground(answer, passage, self.source)
+
     def test_selected_passage_and_source_integrity(self):
         with self.assertRaises(ValueError):
             reader.read_passage(self.path, 0, 3)
@@ -47,6 +55,24 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
         with self.assertRaises(reader.ExtractionError):
             reader.read_passage(self.path)
 
+    def test_canonical_document_edge_trim_preserves_original_bytes_and_line_numbers(self):
+        raw = "\r\n  First line.\r\nWe publish reasons to applicants.\r\n ".encode()
+        self.path.write_bytes(raw)
+        text, passage, source = reader.read_passage(self.path, 2, 2)
+        self.assertEqual(text, "First line.\nWe publish reasons to applicants.")
+        self.assertEqual(passage, "We publish reasons to applicants.")
+        self.assertEqual(source["source_sha256"], reader.sha(raw))
+        self.assertEqual(source["start_offset"], len("First line.\n"))
+        self.assertEqual(reader.source_lines("a\u2028b\nc"), ["a\u2028b\n", "c"])
+
+    def test_publication_collision_preserves_original_receipt(self):
+        output = self.path.parent / "reading.json"
+        reader.write_new(output, "original\n")
+        with self.assertRaises(FileExistsError):
+            reader.write_new(output, "replacement\n")
+        self.assertEqual(output.read_bytes(), b"original\n")
+        self.assertFalse(list(output.parent.glob(".laif-reading-*")))
+
     def test_local_assessment_rechecks_model_identity(self):
         output = {"model": "local:v1", "done": True, "done_reason": "stop",
                   "response": json.dumps({"label": "UNRESOLVED", "reason": "No relevant procedure.", "evidence": []})}
@@ -57,6 +83,16 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
         with patch.object(reader, "request", side_effect=[tags, show, {"version": "1"}, output, {"models": []}]):
             with self.assertRaises(ValueError):
                 reader.assess(self.path, "Q3.0", "local:v1", 11434)
+
+    def test_prior_readings_reconstruct_their_original_question(self):
+        args = ("Q3.0", self.passage, "test:local", reader.OPTIONS)
+        legacy = json.loads(reader.make_payload(*args, protocol=reader.ORIGINAL_PROTOCOL)["prompt"])
+        scoped = json.loads(reader.make_payload(*args)["prompt"])
+        self.assertNotIn("component_scope", legacy)
+        self.assertIn("who can change", scoped.pop("component_scope"))
+        self.assertEqual(scoped, legacy)
+        with self.assertRaises(ValueError):
+            reader.make_payload(*args, protocol="unknown")
 
     def test_remote_models_and_incomplete_outputs_fail_closed(self):
         tags = {"models": [{"name": "local:v1", "digest": "a" * 64}]}

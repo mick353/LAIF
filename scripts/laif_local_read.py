@@ -5,8 +5,10 @@ import argparse
 import hashlib
 import http.client
 import json
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -14,7 +16,7 @@ if __package__ in (None, ""):
 
 from laif_spec import ASSESSMENT_CRITERIA
 from scripts.laif_auto_criteria import RULES
-from scripts.laif_process_document import ExtractionError, prepare_document
+from scripts.laif_process_document import ExtractionError, normalize_text, prepare_document
 
 COMPONENTS = {f"{criterion}.{i}": (criterion, label)
               for criterion, rules in RULES.items() for i, (label, _) in enumerate(rules)}
@@ -44,6 +46,25 @@ document does not reverse a decision. Do not infer a duty from institutional nam
 For every firm direction copy the shortest sufficient unique VERBATIM passage(s), including operative words
 and qualifications. Multiple exact passages may be needed. Never insert ellipses or change whitespace.
 UNRESOLVED has no evidence. Give a one-sentence reason explaining the scope. Return the specified JSON."""
+ORIGINAL_PROTOCOL = "selected-component-v1"
+PROTOCOL = "component-scope-v2"
+COMPONENT_SCOPE = {
+    "A.1.0": "Does someone actually undertake to explain WHY a particular decision was made? "
+             "Everyday promises to give the grounds or explain why count, including a promise limited to refusals. "
+             "Merely informing someone what was decided, sending the outcome, describing a service or recording a reason internally is insufficient. "
+             "A statement expressly declining to explain the basis is contrary. Identify the decision whose basis is at issue.",
+    "A.1.2": "Does the affected person have a way to receive the GROUNDS of the decision? "
+             "Giving the applicant reasons automatically counts, as does a right to obtain reasons on request. "
+             "Just notifying them of a result, recording that they requested reasons, or accepting an appeal does not establish access. "
+             "An express refusal or exclusion from receiving reasons is contrary. Identify who receives what.",
+    "Q3.0": "Identify the original outcome, who can change it, and who can only ask. A different result on review counts "
+            "even without formal words such as reverse. The power to set aside, replace, change or withdraw an earlier outcome counts. "
+            "The power to ask, recommend or refer something to a different decision-maker does not itself grant either actor power to change it. "
+            "Giving up a pending application, correcting a document or withdrawing a request is distinct from changing a completed decision. "
+            "An express inability to change the earlier outcome is contrary even if the body can recommend reconsideration. "
+            "Use MIXED only if the passage both grants actual revision authority and expressly denies it for an actor or scope. "
+            "For a bullet or quoted fragment include the governing verb and subject in the evidence, in their own quotes if necessary."}
+
 MAX_SOURCE_BYTES = 4600
 
 
@@ -55,14 +76,24 @@ def encoded(value) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def read_passage(path, first=None, last=None):
+def read_source(path):
     prepared = prepare_document(path, "builtin")
     original = prepared.path.read_bytes()
     text = prepared.extraction.text
-    normalized = original.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
-    if sha(original) != prepared.source_sha256 or text != normalized:
+    if sha(original) != prepared.source_sha256 or text != normalize_text(original.decode("utf-8")):
         raise ValueError("The text cannot be traced to the original UTF-8 source.")
-    lines = text.splitlines(keepends=True)
+    return text, prepared.source_sha256
+
+
+def source_lines(text):
+    # The repository locates witnesses by counting LF, including in Unicode documents.
+    values = text.split("\n")
+    return [value + "\n" for value in values[:-1]] + values[-1:]
+
+
+def read_passage(path, first=None, last=None):
+    text, source_sha = read_source(path)
+    lines = source_lines(text)
     first = 1 if first is None else first
     last = len(lines) if last is None else last
     if not 1 <= first <= last <= len(lines):
@@ -73,7 +104,7 @@ def read_passage(path, first=None, last=None):
     if not passage.strip() or len(passage.encode("utf-8")) > MAX_SOURCE_BYTES:
         raise ValueError(f"Select a nonempty passage of at most {MAX_SOURCE_BYTES} UTF-8 bytes using the line options.")
     return text, passage, {
-        "source_file": prepared.path.name, "source_sha256": prepared.source_sha256,
+        "source_file": Path(path).name, "source_sha256": source_sha,
         "extracted_text_sha256": sha(text.encode()), "passage_sha256": sha(passage.encode()),
         "start_line": first, "end_line": last, "start_offset": len("".join(lines[:first - 1])),
         "offset_unit": "Unicode code points in the LF-normalised extraction"}
@@ -101,6 +132,9 @@ def ground(answer, passage, source):
             raise ValueError("A quotation was reused as another witness.")
         observed.add(direction)
         start = source["start_offset"] + at
+        if any(a["direction"] != direction and start < a["end_offset"] and
+               start + len(quote) > a["start_offset"] for a in anchors):
+            raise ValueError("Opposite directions need distinct, non-overlapping evidence.")
         anchors.append({"direction": direction, "exact_quote": quote, "start_offset": start,
                         "end_offset": start + len(quote),
                         "extracted_line": source["start_line"] + passage[:at].count("\n"),
@@ -141,6 +175,20 @@ def installed_digest(port, model):
     raise ValueError("The exact model tag must already be installed on this machine.")
 
 
+def make_payload(component, passage, model, options, protocol=PROTOCOL):
+    criterion, label = COMPONENTS[component]
+    fields = {"component_id": component, "component_to_read": label,
+              "broader_question": ASSESSMENT_CRITERIA[criterion]["question"], "passage": passage}
+    if protocol == PROTOCOL:
+        if component in COMPONENT_SCOPE:
+            fields["component_scope"] = COMPONENT_SCOPE[component]
+    elif protocol != ORIGINAL_PROTOCOL:
+        raise ValueError("Unknown local reader protocol.")
+    prompt = encoded(fields).decode()
+    return {"model": model, "system": INSTRUCTION, "prompt": prompt, "format": SCHEMA,
+               "stream": False, "think": False, "keep_alive": "15m", "options": options}
+
+
 def assess(path, component, model, port, first=None, last=None, gpu_layers=None):
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
@@ -155,17 +203,13 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None)
     version = request(port, "version").get("version")
     if not isinstance(version, str) or not version:
         raise ValueError("The local runtime version is missing.")
-    criterion, label = COMPONENTS[component]
-    prompt = encoded({"component_id": component, "component_to_read": label,
-                      "broader_question": ASSESSMENT_CRITERIA[criterion]["question"],
-                      "passage": passage}).decode()
+    label = COMPONENTS[component][1]
     options = dict(OPTIONS)
     if gpu_layers is not None:
         if not 0 <= gpu_layers <= 999:
             raise ValueError("GPU layers must be between 0 and 999.")
         options["num_gpu"] = gpu_layers
-    payload = {"model": model, "system": INSTRUCTION, "prompt": prompt, "format": SCHEMA,
-               "stream": False, "think": False, "keep_alive": "15m", "options": options}
+    payload = make_payload(component, passage, model, options)
     response = request(port, "generate", payload)
     if response.get("model") != model or response.get("done") is not True or response.get("done_reason") != "stop":
         raise ValueError("The local model failed to complete the requested reading.")
@@ -174,10 +218,32 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None)
     reading = ground(json.loads(response["response"]), passage, source)
     return {"schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
             "component_id": component, "component": label, "source": source, "reading": reading,
-            "method": {"model": model, "model_digest": digest, "runtime": "Ollama", "version": version,
+            "method": {"model": model, "model_digest": digest, "runtime": "Ollama", "version": version, "reading_protocol": PROTOCOL,
                        "options": options, "script_sha256": sha(Path(__file__).read_bytes()),
                        "request_sha256": sha(encoded(payload)), "system_prompt_sha256": sha(INSTRUCTION.encode())},
             "usage": {k: response.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")}}
+
+
+def write_new(path, report):
+    # Publish the complete file in one operation and preserve any existing result.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+                                     prefix=".laif-reading-", delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            stream.write(report)
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            stream.close()
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        if os.name == "nt":
+            temp.rename(path)  # Windows rejects an existing destination.
+        else:
+            os.link(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def main():
@@ -198,8 +264,7 @@ def main():
                         args.start_line, args.end_line, args.gpu_layers)
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
-            with args.output.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(report)
+            write_new(args.output, report)
         else:
             sys.stdout.buffer.write(report.encode("utf-8"))
     except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, ExtractionError) as exc:

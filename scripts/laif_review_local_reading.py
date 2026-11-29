@@ -34,6 +34,12 @@ def review(record, path, dossier=None):
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
+    method = record["method"]
+    payload = reader.make_payload(cid, passage, method["model"], method["options"],
+                                  protocol=method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
+    if (method.get("system_prompt_sha256") != reader.sha(reader.INSTRUCTION.encode()) or
+            method.get("request_sha256") != reader.sha(reader.encoded(payload))):
+        raise ValueError("The recorded request does not match this source, component, model and prompt.")
     opinion = record["reading"]
     answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
               "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
@@ -53,17 +59,22 @@ def review(record, path, dossier=None):
         if dossier.get("primary_quote_grade") is not True or auto.get("evidence_eligible") is not True:
             lines.extend(["", "The dossier withholds automatic findings for this source.",
                           "Verify the source and its extraction before using a local opinion."])
-            return "\n".join(lines)
+            return display("\n".join(lines))
+        if auto.get("extracted_text_sha256") != current["extracted_text_sha256"]:
+            raise ValueError("The dossier's automatic judgements belong to another extraction.")
         row = next((r for r in auto.get("criteria", []) if r["criterion_id"] == criterion), None)
-        if row is None:
-            raise ValueError("The corresponding criterion is missing from the dossier.")
+        if row is None or sum(r.get("criterion_id") == criterion for r in auto["criteria"]) != 1:
+            raise ValueError("The corresponding criterion is missing or ambiguous in the dossier.")
+        if [entry["component"] for entry in row["components"]] != [item[0] for item in reader.RULES[criterion]]:
+            raise ValueError("The dossier has a different set of components for this criterion.")
         lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
     lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]],
                   "Model explanation: " + opinion["reader_reason"]])
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
-    lines.extend(["", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
+    lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
+                  "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])
     return display("\n".join(lines))
 
