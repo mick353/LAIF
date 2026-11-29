@@ -62,6 +62,12 @@ class DocumentScanTests(unittest.TestCase):
     def scan(self, **kwargs):
         return scanner.scan(self.path, "Q3.0", MODEL, **kwargs)
 
+    def test_default_and_selected_protocol_bind_to_each_window(self):
+        for options, expected in (({}, reader.ORIGINAL_PROTOCOL), ({"protocol": reader.PROTOCOL}, reader.PROTOCOL)):
+            result = self.scan(**options)
+            self.assertEqual(result["method"]["reading_protocol"], expected)
+            self.assertTrue(all(w["receipt"]["method"]["reading_protocol"] == expected for w in result["windows"]))
+
     def test_full_document_records_mixed_window_and_deduplicates_only_equal_positions(self):
         text, source_hash = reader.read_source(self.path)
         budget = max(len((INTRO + "\n" + GRANT + "\n").encode()), len((GRANT + "\n" + DENIAL + "\n").encode()))

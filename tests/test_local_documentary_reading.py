@@ -87,7 +87,7 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
     def test_prior_readings_reconstruct_their_original_question(self):
         args = ("Q3.0", self.passage, "test:local", reader.OPTIONS)
         legacy = json.loads(reader.make_payload(*args, protocol=reader.ORIGINAL_PROTOCOL)["prompt"])
-        scoped = json.loads(reader.make_payload(*args)["prompt"])
+        scoped = json.loads(reader.make_payload(*args, protocol=reader.PROTOCOL)["prompt"])
         self.assertNotIn("component_scope", legacy)
         self.assertIn("who can change", scoped.pop("component_scope"))
         self.assertEqual(scoped, legacy)

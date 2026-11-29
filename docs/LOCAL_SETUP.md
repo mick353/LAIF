@@ -93,6 +93,8 @@ An express protection, an express denial, both directions, and unresolved wordin
 
 The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
 
+The standard reader is the default. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
+
 ### Scan a whole document for one question
 
 The local scanner starts at the first extracted line and works through the document in order. Choose a component from the list above. Each reading names its line range and retrieves evidence quoted directly from that window. Where space permits, neighbouring windows share one line of context. A long-range exception or an authority defined elsewhere may fall outside an individual window.

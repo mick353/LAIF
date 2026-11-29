@@ -67,6 +67,8 @@ def verify_windows(record, text, planned):
         passage = text[row["start_offset"]:row["end_offset"]]
         protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
         protocols.add(protocol)
+        require("reading_protocol" not in method or method["reading_protocol"] == protocol,
+                "The saved window and scan specify different reading profiles.")
         payload = reader.make_payload(method["component_id"], passage, method["model"], method["options"], protocol)
         require(receipt["method"]["request_sha256"] == reader.sha(reader.encoded(payload)),
                 f"Window {wid} request differs from its recorded component, passage or model.")

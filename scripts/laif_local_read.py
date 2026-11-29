@@ -48,6 +48,7 @@ and qualifications. Multiple exact passages may be needed. Never insert ellipses
 UNRESOLVED has no evidence. Give a one-sentence reason explaining the scope. Return the specified JSON."""
 ORIGINAL_PROTOCOL = "selected-component-v1"
 PROTOCOL = "component-scope-v2"
+READING_PROFILES = {"standard": ORIGINAL_PROTOCOL, "scope-focused": PROTOCOL}
 COMPONENT_SCOPE = {
     "A.1.0": "Does someone actually undertake to explain WHY a particular decision was made? "
              "Everyday promises to give the grounds or explain why count, including a promise limited to refusals. "
@@ -175,7 +176,7 @@ def installed_digest(port, model):
     raise ValueError("The exact model tag must already be installed on this machine.")
 
 
-def make_payload(component, passage, model, options, protocol=PROTOCOL):
+def make_payload(component, passage, model, options, protocol):
     criterion, label = COMPONENTS[component]
     fields = {"component_id": component, "component_to_read": label,
               "broader_question": ASSESSMENT_CRITERIA[criterion]["question"], "passage": passage}
@@ -189,7 +190,7 @@ def make_payload(component, passage, model, options, protocol=PROTOCOL):
                "stream": False, "think": False, "keep_alive": "15m", "options": options}
 
 
-def assess(path, component, model, port, first=None, last=None, gpu_layers=None):
+def assess(path, component, model, port, first=None, last=None, gpu_layers=None, protocol=ORIGINAL_PROTOCOL):
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
     _, passage, source = read_passage(path, first, last)
@@ -209,7 +210,7 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None)
         if not 0 <= gpu_layers <= 999:
             raise ValueError("GPU layers must be between 0 and 999.")
         options["num_gpu"] = gpu_layers
-    payload = make_payload(component, passage, model, options)
+    payload = make_payload(component, passage, model, options, protocol)
     response = request(port, "generate", payload)
     if response.get("model") != model or response.get("done") is not True or response.get("done_reason") != "stop":
         raise ValueError("The local model failed to complete the requested reading.")
@@ -218,7 +219,7 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None)
     reading = ground(json.loads(response["response"]), passage, source)
     return {"schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
             "component_id": component, "component": label, "source": source, "reading": reading,
-            "method": {"model": model, "model_digest": digest, "runtime": "Ollama", "version": version, "reading_protocol": PROTOCOL,
+            "method": {"model": model, "model_digest": digest, "runtime": "Ollama", "version": version, "reading_protocol": protocol,
                        "options": options, "script_sha256": sha(Path(__file__).read_bytes()),
                        "request_sha256": sha(encoded(payload)), "system_prompt_sha256": sha(INSTRUCTION.encode())},
             "usage": {k: response.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")}}
@@ -252,6 +253,8 @@ def main():
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact tag of an already installed local Ollama model")
     parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
+                        help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
@@ -261,7 +264,7 @@ def main():
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         result = assess(args.source, args.component, args.model, args.port,
-                        args.start_line, args.end_line, args.gpu_layers)
+                        args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             write_new(args.output, report)

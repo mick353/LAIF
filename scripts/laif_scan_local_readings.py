@@ -142,10 +142,12 @@ def unread_ranges(windows, offsets):
 
 
 def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
-         max_windows=None, gpu_layers=None):
+         max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
+    if protocol not in reader.READING_PROFILES.values():
+        raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
@@ -161,7 +163,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     method = {"runtime": "Ollama", "model": model, "model_digest": None, "version": None,
               "component_id": component, "component": reader.COMPONENTS[component][1], "options": options,
               "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
-              "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
+              "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
               "scanner_sha256": sha256_file(Path(__file__)),
               "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
@@ -206,7 +208,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             continue
         attempted += 1
         try:
-            receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers)
+            receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
             verify_receipt(receipt, row, text, source, method)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
@@ -252,6 +254,8 @@ def main(argv=None):
                         help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
     parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
     parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
+                        help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
     args = parser.parse_args(argv)
     try:
@@ -259,7 +263,8 @@ def main(argv=None):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
             raise ValueError("The output directory must already exist.")
-        report = scan(args.source, args.component, args.model, args.port, args.window_bytes, args.max_windows, args.gpu_layers)
+        report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
+                      args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile])
         reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
         return 0 if report["coverage"]["all_windows_read"] else 1

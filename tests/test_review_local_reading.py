@@ -23,7 +23,7 @@ class ReviewLocalReadingTests(unittest.TestCase):
         self.record["method"].update({
             "options": reader.OPTIONS, "reading_protocol": reader.PROTOCOL,
             "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
-            "request_sha256": reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, "test:local", reader.OPTIONS)))})
+            "request_sha256": reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, "test:local", reader.OPTIONS, reader.PROTOCOL)))})
         self.dossier = {"schema": DOSSIER_SCHEMA, "source": source, "primary_quote_grade": True,
                         "automatic_criteria": {"evidence_eligible": True,
                                               "extracted_text_sha256": source["extracted_text_sha256"],
