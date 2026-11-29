@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import laif_local_read as reader
+from scripts import laif_review_local_reading as reading_viewer
 from scripts import laif_review_local_scan as viewer
 from scripts import laif_scan_local_readings as scanner
 from tests.test_scan_local_readings import DENIAL, GRANT, INTRO, TAIL, LocalTransport, MODEL
@@ -35,6 +36,32 @@ class ReviewLocalScanTests(unittest.TestCase):
         self.assertNotIn("only promise notification", text)
         with self.assertRaisesRegex(ValueError, "existing window"):
             viewer.review(record, self.source, 2)
+
+    def test_fact_profile_round_trips_context_and_positive_basis_without_model(self):
+        def transport(port, endpoint, data=None):
+            if endpoint != "generate":
+                return LocalTransport()(port, endpoint, data)
+            request = json.loads(data["prompt"])
+            self.assertEqual(request["propositions"][1]["text"], GRANT)
+            granted, _, contextual, *_ = reader.FACT_TYPES["A.1.0"]
+            facts = [{"kind": contextual, "units": [1]}, {"kind": granted, "units": [2]}]
+            answer = {"facts": facts, "reason": "The second line promises reasons."}
+            return {"model": MODEL, "done": True, "done_reason": "stop", "response": json.dumps(answer)}
+
+        scan = self.scan(transport, protocol=reader.EVIDENCE_PROTOCOL)
+        receipt = scan["windows"][0]["receipt"]
+        with patch.object(reader, "request", side_effect=AssertionError("Unexpected model call")):
+            for text in (viewer.review(scan, self.source, 1), reading_viewer.review(receipt, self.source)):
+                self.assertIn("Other wording the model considered", text)
+                self.assertIn("outcome or general information only | extracted line 1", text)
+                self.assertIn(GRANT, text)
+                self.assertIn(INTRO, text)
+            self.assertEqual(len(scan["witness_index"]), 1)
+            receipt["proposition_selection"]["facts"][1]["units"] = [4]
+            with self.assertRaises(ValueError):
+                viewer.review(scan, self.source, 1)
+            with self.assertRaises(ValueError):
+                reading_viewer.review(receipt, self.source)
 
     def test_verify_historical_protocol(self):
         record = self.scan()

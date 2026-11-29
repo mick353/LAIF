@@ -20,6 +20,24 @@ def display(value):
                    else ascii(c)[1:-1] for c in str(value))
 
 
+def contextual_facts(record, passage):
+    """Display the model's related observations after the receipt is verified."""
+    if record["method"].get("reading_protocol") != reader.EVIDENCE_PROTOCOL:
+        return []
+    kinds = reader.FACT_TYPES.get(record["component_id"], reader.GENERAL_FACT_TYPES)
+    units = reader.propositions(passage)
+    lines = []
+    for fact in record["proposition_selection"]["facts"]:
+        if fact["kind"] in kinds[:2]:
+            continue
+        summary = fact["kind"].replace("_", " ")
+        for number in fact["units"]:
+            start, _, quote = units[number - 1]
+            line = record["source"]["start_line"] + passage.count("\\n", 0, start)
+            lines.extend([f"{summary} | extracted line {line}", "  " + quote])
+    return ["Other wording the model considered", *lines] if lines else []
+
+
 def review(record, path, dossier=None):
     if record.get("schema") != "laif.local-documentary-reading.v1":
         raise ValueError("Unknown reading format.")
@@ -37,13 +55,11 @@ def review(record, path, dossier=None):
     method = record["method"]
     payload = reader.make_payload(cid, passage, method["model"], method["options"],
                                   protocol=method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
-    if (method.get("system_prompt_sha256") != reader.sha(reader.INSTRUCTION.encode()) or
+    if (method.get("system_prompt_sha256") != reader.sha(payload["system"].encode()) or
             method.get("request_sha256") != reader.sha(reader.encoded(payload))):
         raise ValueError("The recorded request does not match this source, component, model and prompt.")
     opinion = record["reading"]
-    answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
-              "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
-    if reader.ground(answer, passage, current) != opinion:
+    if reader.reproduce_reading(record, passage, current) != opinion:
         raise ValueError("The saved quotation, line, offsets or hash no longer match the source.")
     descriptions = {"EXPLICIT": "The reader found wording that supplies this protection or power.",
                     "CONTRARY": "The reader found wording that expressly withholds this protection or power.",
@@ -73,6 +89,9 @@ def review(record, path, dossier=None):
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
+    context = contextual_facts(record, passage)
+    if context:
+        lines.extend(["", *context])
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])

@@ -106,3 +106,56 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
                 reader.assess(self.path, "Q3.0", "local:v1", 11434)
         with self.assertRaises(ValueError):
             reader.request("example.org", "tags")
+
+    def test_fact_selection_uses_exact_occurrence_and_unicode_positions(self):
+        body = "Notice 🪶. Same wording.\nSame wording.\nWe withhold the grounds."
+        source = {"start_line": 5, "start_offset": 90}
+        support, denial, *context = reader.FACT_TYPES["A.1.0"]
+        selected = {"facts": [{"kind": support, "units": [3]}, {"kind": denial, "units": [4]}],
+                    "reason": "An exception applies."}
+        result = reader.project_selections(selected, body, source, "A.1.0")
+        self.assertEqual(result["label"], "MIXED")
+        a, b = result["witnesses"]
+        self.assertEqual((a["start_offset"], a["extracted_line"]), (90 + body.rindex("Same"), 6))
+        self.assertEqual((b["end_offset"], b["extracted_line"]), (90 + len(body), 7))
+        for row in result["witnesses"]:
+            exact = body[row["start_offset"] - 90:row["end_offset"] - 90]
+            self.assertEqual(row["exact_quote"], exact)
+            self.assertEqual(row["quote_sha256"], reader.sha(exact.encode()))
+
+    def test_source_bound_facts_distinguish_context_from_judgement(self):
+        grant, denial, request, *_ = reader.FACT_TYPES["Q3.0"]
+        passage = "Applicants may ask for review. The board can reverse a completed decision."
+        def project(facts):
+            return reader.project_selections({"facts": facts, "reason": "Scope reviewed."},
+                                             passage, self.source, "Q3.0")
+        self.assertEqual(project([{"kind": request, "units": [1]}])["witnesses"], [])
+        self.assertEqual(project([])["label"], "UNRESOLVED")
+        facts = [{"kind": grant, "units": [2]}, {"kind": request, "units": [1]}]
+        self.assertEqual(len(project(facts + facts[:1])["witnesses"]), 1)
+        invalid = [[{"kind": grant, "units": units}] for units in ([True], [0], [3], [2, 2], [], [2.0])]
+        invalid.extend(([{"kind": "foreign", "units": [1]}],
+                        [{"kind": grant, "units": [2]}, {"kind": denial, "units": [2]}]))
+        for case in invalid:
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                project(case)
+
+    def test_fact_request_asks_for_the_selected_component_only(self):
+        payload = reader.make_payload("A.2.2", self.passage, "local:test", reader.OPTIONS,
+                                      reader.EVIDENCE_PROTOCOL)
+        fields = json.loads(payload["prompt"])
+        self.assertNotIn("broader_question", fields)
+        self.assertIn("misleading behaviour", fields["question"])
+        self.assertEqual(fields["propositions"][0], {"id": 1, "text": "We give reasons."})
+        self.assertEqual(payload["format"]["properties"]["facts"]["items"]["properties"]["kind"]["enum"],
+                         list(reader.FACT_TYPES["A.2.2"]))
+
+    def test_released_profile_payload_fingerprints_remain_reproducible(self):
+        # Reference requests from 6ddcba8, before the documentary-facts option.
+        for profile, digest in (
+            ("standard", "90cccceaee85245055772c992cae6df42927992fb79b06ef37baf27e158b6333"),
+            ("scope-focused", "71155962dfd03500fcad9aa713dc8200407e385d119ee013a156cef75cd724f3"),
+        ):
+            payload = reader.make_payload("Q3.0", "A decision.", "local:test", reader.OPTIONS,
+                                          reader.READING_PROFILES[profile])
+            self.assertEqual(reader.sha(reader.encoded(payload)), digest)
