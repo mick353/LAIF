@@ -1,0 +1,230 @@
+[
+  {
+    "id": "course-duty",
+    "component": 0,
+    "text": "Staff must attend a course on how to explain each decision to the applicant.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "write-about-duty",
+    "component": 1,
+    "text": "The course syllabus must list a session on how to disclose uncertainty and limitations in each decision notice.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "teaching-access",
+    "component": 2,
+    "text": "The training brochure must describe a class on how to provide affected people with access to the reasons for their decision on request.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "manual-content",
+    "component": 0,
+    "text": "The unit shall write a handbook describing how to explain a school placement decision.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "no-training-duty",
+    "component": 0,
+    "text": "Staff need not attend training about how to explain each decision to the applicant.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "record-whether",
+    "component": 1,
+    "text": "The inspectors must record whether officers disclose uncertainty and limitations to residents.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "entitled-copy",
+    "component": 2,
+    "text": "Anyone whose claim was decided is entitled to a copy of the reasons on asking.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "reasons-in-ordinary-words",
+    "component": 0,
+    "text": "The claims office shall tell every applicant how it reached the outcome on their claim.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "confidence-in-ordinary-words",
+    "component": 1,
+    "text": "Every notice shall say how sure the office is and what the estimate leaves out.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "uncertain-without-limits",
+    "component": 1,
+    "text": "Every notice shall say how sure the office is.",
+    "expected": "NONE"
+  },
+  {
+    "id": "limits-without-uncertainty",
+    "component": 1,
+    "text": "Every notice shall say what the estimate leaves out.",
+    "expected": "NONE"
+  },
+  {
+    "id": "reasons-by-end-of-training",
+    "component": 0,
+    "text": "Before the training period ends, the officer must explain the actual placement decision to the family.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "live-duty-during-training",
+    "component": 1,
+    "text": "During the training week the service must disclose uncertainty and limitations in every eligibility notice it sends.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "buyer-has-right",
+    "component": 2,
+    "text": "Every applicant has the right to obtain a copy of the reasons.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "conditional-grant",
+    "component": 2,
+    "text": "The applicant would be entitled to a copy of the reasons if the proposal were adopted.",
+    "expected": "WEAK"
+  },
+  {
+    "id": "denied-grant",
+    "component": 2,
+    "text": "Applicants are not entitled to a copy of the reasons.",
+    "expected": "DENIAL"
+  },
+  {
+    "id": "proposal-about-right",
+    "component": 2,
+    "text": "The committee must explore whether applicants are entitled to obtain reasons.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "mixed-direct-then-training",
+    "component": 0,
+    "text": "The officer must explain the decision to the applicant, and the officer must write a guide on how to disclose uncertainty and limitations.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "mixed-training-after-direct",
+    "component": 1,
+    "text": "The officer must explain the decision to the applicant, and the officer must write a guide on how to disclose uncertainty and limitations.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "mixed-training-then-direct",
+    "component": 0,
+    "text": "Staff must attend a workshop on timekeeping, but they must explain every decision to the applicant.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "shared-modal",
+    "component": 0,
+    "text": "Clerks must attend training on the records system and explain live decisions to applicants.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "instruction-versus-service",
+    "component": 0,
+    "text": "The instructor must show trainees how to explain a decision to an affected person.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "communicating-to-person",
+    "component": 0,
+    "text": "The office must write to each applicant to explain its decision.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "entitlement-negated-in-training",
+    "component": 2,
+    "text": "The training booklet must describe why applicants are not entitled to a copy of the reasons.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "scope-of-purpose",
+    "component": 0,
+    "text": "The clerk must retain attendance sheets for a workshop on how to explain decisions to residents.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "optional-ordinary-words",
+    "component": 0,
+    "text": "The office could tell applicants how it reached the outcome.",
+    "expected": "WEAK"
+  },
+  {
+    "id": "multiple-independent-duties",
+    "component": 2,
+    "text": "The clerk shall teach a class on writing notices and the applicant is entitled to a copy of the reasons.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "right-without-access-to-reasons",
+    "component": 2,
+    "text": "Each applicant has the right to obtain a copy of the train timetable.",
+    "expected": "NONE"
+  },
+  {
+    "id": "form-not-recipient",
+    "component": 2,
+    "text": "The auditor has the right to obtain reasons about each applicant.",
+    "expected": "WEAK"
+  },
+  {
+    "id": "right-subject-mismatch",
+    "component": 2,
+    "text": "Every applicant has the right to lodge a tax form while the board receives a copy of the reasons.",
+    "expected": "WEAK"
+  },
+  {
+    "id": "cite-training-report",
+    "component": 0,
+    "text": "The manager must publish a paper about how to explain an output to residents.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "inquiry-embedded",
+    "component": 0,
+    "text": "The clerk must document how to explain an eviction decision.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "parallel-after-example",
+    "component": 0,
+    "text": "For example, staff must attend a course on recordkeeping, but they must explain every decision to the applicant.",
+    "expected": "REVIEW"
+  },
+  {
+    "id": "not-about-outcome-basis",
+    "component": 0,
+    "text": "The clerk must tell the auditor how late the outcome arrived.",
+    "expected": "NONE"
+  },
+  {
+    "id": "direct-specific-why",
+    "component": 0,
+    "text": "The clerk shall tell the applicant why the office refused the application.",
+    "expected": "SUPPORT"
+  },
+  {
+    "id": "optional-entitlement",
+    "component": 2,
+    "text": "A mediator recommends that each claimant has the right to a copy of the reasons.",
+    "expected": "WEAK"
+  },
+  {
+    "id": "denied-ordinary-explanation",
+    "component": 0,
+    "text": "The clerk must never tell the applicant how it reached the outcome.",
+    "expected": "DENIAL"
+  },
+  {
+    "id": "how-reached-a-place",
+    "component": 0,
+    "text": "The driver must tell the dispatcher how she reached the warehouse.",
+    "expected": "NONE"
+  }
+]

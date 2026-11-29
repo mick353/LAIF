@@ -38,6 +38,25 @@ class AutomaticCriteriaTests(unittest.TestCase):
                     self.assertEqual(witness["extracted_line"], text.count("\n", 0, witness["start_char"]) + 1)
                     self.assertTrue(witness["polarity_reason"])
 
+    def test_a1_service_duties_and_instructional_scope(self):
+        fixture = ROOT / "tests/fixtures/a1-operative-scope.json"
+        expected_polarities = {
+            "SUPPORT": ["EXPLICIT_REQUIREMENT"], "DENIAL": ["CONTRARY_REQUIREMENT"],
+            "REVIEW": ["CONTEXT_REVIEW_REQUIRED"], "WEAK": ["QUALIFIED_MENTION"], "NONE": [],
+        }
+        for case in json.loads(fixture.read_text(encoding="utf-8")):
+            with self.subTest(case=case["id"]):
+                text = case["text"]
+                target = row(text, "A.1")
+                witnesses = target["components"][case["component"]]["witnesses"]
+                self.assertEqual([w["polarity"] for w in witnesses], expected_polarities[case["expected"]])
+                self.assertEqual(target["operational_status"], "NOT_ESTABLISHED")
+                for w in witnesses:
+                    exact = text[w["start_char"]:w["end_char"]]
+                    self.assertEqual(exact, w["exact_quote"])
+                    self.assertEqual(hashlib.sha256(exact.encode()).hexdigest(), w["quote_sha256"])
+                    self.assertEqual(text.count("\n", 0, w["start_char"]) + 1, w["extracted_line"])
+
     def test_all_eight_can_distinguish_complete_partial_and_missing_requirements(self):
         for cid, text in COMPLETE.items():
             with self.subTest(cid=cid):
