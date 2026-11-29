@@ -1,0 +1,72 @@
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts import laif_local_read as reader
+from scripts.laif_review_local_reading import DOSSIER_SCHEMA, display, review
+
+
+class ReviewLocalReadingTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.source = Path(scratch.name, "review.txt")
+        self.source.write_bytes(b"Your case officer will give you the reasons for our decision.")
+        _, passage, source = reader.read_passage(self.source)
+        answer = {"label": "EXPLICIT", "evidence": [{"direction": "EXPLICIT", "quote": passage}],
+                  "reason": "The case officer commits to giving reasons."}
+        self.record = {"schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
+                       "source": source, "component_id": "A.1.0", "component": reader.COMPONENTS["A.1.0"][1],
+                       "reading": reader.ground(answer, passage, source),
+                       "method": {"model": "test:local", "model_digest": "f" * 64}}
+        self.record["method"].update({
+            "options": reader.OPTIONS, "reading_protocol": reader.PROTOCOL,
+            "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
+            "request_sha256": reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, "test:local", reader.OPTIONS, reader.PROTOCOL)))})
+        self.dossier = {"schema": DOSSIER_SCHEMA, "source": source, "primary_quote_grade": True,
+                        "automatic_criteria": {"evidence_eligible": True,
+                                              "extracted_text_sha256": source["extracted_text_sha256"],
+                                              "criteria": [{"criterion_id": "A.1", "determination": "PARTIAL_SUPPORT",
+                                                            "components": [{"component": r[0]} for r in reader.RULES["A.1"]]}]}}
+
+    def test_eligible_dossier_shows_different_scopes(self):
+        result = review(self.record, self.source, self.dossier)
+        self.assertIn("entire A.1 criterion: PARTIAL_SUPPORT", result)
+        self.assertIn("Provisional local reading — EXPLICIT", result)
+        self.assertIn("case officer will give you the reasons", result)
+
+    def test_closed_gates_withhold_opinion_and_quote(self):
+        for gate in ("primary_quote_grade", "evidence_eligible"):
+            dossier = copy.deepcopy(self.dossier)
+            (dossier if gate == "primary_quote_grade" else dossier["automatic_criteria"])[gate] = False
+            result = review(self.record, self.source, dossier)
+            self.assertIn("withholds automatic findings", result)
+            self.assertNotIn("giving reasons", result)
+            self.assertNotIn("EXPLICIT", result)
+
+    def test_mismatched_source_and_moved_quotation_are_rejected(self):
+        dossier = copy.deepcopy(self.dossier)
+        dossier["source"]["source_sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            review(self.record, self.source, dossier)
+        self.record["reading"]["witnesses"][0]["end_offset"] -= 2
+        with self.assertRaises(ValueError):
+            review(self.record, self.source)
+        self.source.write_bytes(b"This is now an entirely different source.")
+        with self.assertRaises(ValueError):
+            review(self.record, self.source)
+
+    def test_recategorised_opinion_and_unrelated_embedded_result_are_rejected(self):
+        changed = copy.deepcopy(self.record)
+        changed["component_id"] = "Q3.0"
+        changed["component"] = reader.COMPONENTS["Q3.0"][1]
+        with self.assertRaises(ValueError):
+            review(changed, self.source)
+        self.dossier["automatic_criteria"]["extracted_text_sha256"] = "f" * 64
+        with self.assertRaises(ValueError):
+            review(self.record, self.source, self.dossier)
+
+    def test_terminal_control_characters_are_escaped(self):
+        self.assertNotIn("\x1b", display("source\x1b[31mred"))
+        self.assertNotIn("\u202e", display("a\u202eb"))
