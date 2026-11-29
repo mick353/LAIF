@@ -1,5 +1,20 @@
 # Current verified state
 
+## Analytical proficiency, 29 November 2026
+
+A [bounded study of documentary reasoning](../research/coherence-proficiency-20261129/README.md)
+tested the current automatic method on unfamiliar language. Its detector and
+specification matched the v37 runtime bytes. On 45 prelabelled synthetic
+provisions targeting the three Coherence questions, main recognised one of
+18 grants or requirements and none of nine denials. It correctly left 18
+indeterminate provisions unresolved. Separate, frozen checks of 18
+transparency targets and 18 decision-revision targets gave 4 and 6 agreements
+on main, and 5 and 6 on the revised draft. These are Codex-authored engineering
+diagnostics, without independent human labels. [Draft #151](https://github.com/mick353/LAIF/pull/151)
+remains under development. [Draft #165](https://github.com/mick353/LAIF/pull/165)
+addresses the separate problem of crediting components when the quotation
+gate calls for abstention. Neither proposal is active in the Workspace.
+
 ## Source reading and offline assessment, 29 November 2026
 
 The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)

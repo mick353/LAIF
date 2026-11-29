@@ -1,0 +1,1128 @@
+{
+  "packets": {
+    "A1": "66c58c1a95d560170ca0758fb40cbf1ed525d2c2f56654f1857b327d259bd75e",
+    "Q3": "4ddf1b726096c50753550b90314ff81ad9a1f7cc6469bcd9ae0843921f237619"
+  },
+  "design": "Codex-authored diagnostic of 18 A.1 explicit-support decisions and 18 three-way Q3 decisions. Direct judge method with evidence_eligible=True isolates classification from document extraction.",
+  "runs": {
+    "141f0c213eb53173cfdc768ed8bd9fb8b3af76bf": {
+      "A1": {
+        "decisions": [
+          {
+            "id": "E1",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "E2",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E3",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E4",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E5",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E6",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U1",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U2",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U3",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U4",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U5",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U6",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A1",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A2",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A3",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A4",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A5",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A6",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          }
+        ],
+        "agreement": 4,
+        "counts": {
+          "True -> False": 7,
+          "True -> True": 2,
+          "False -> True": 7,
+          "False -> False": 2
+        }
+      },
+      "Q3": {
+        "decisions": [
+          {
+            "id": "P1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "N1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          }
+        ],
+        "agreement": 6,
+        "counts": {
+          "support -> unresolved": 6,
+          "denial -> unresolved": 6,
+          "unresolved -> unresolved": 6
+        }
+      }
+    },
+    "5f3268dd9c968a7c8f1b430d2a9b040785657dc5": {
+      "A1": {
+        "decisions": [
+          {
+            "id": "E1",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "E2",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E3",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E4",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E5",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E6",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U1",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U2",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U3",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U4",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U5",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U6",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A1",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A2",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A3",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A4",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A5",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A6",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          }
+        ],
+        "agreement": 4,
+        "counts": {
+          "True -> False": 7,
+          "True -> True": 2,
+          "False -> True": 7,
+          "False -> False": 2
+        }
+      },
+      "Q3": {
+        "decisions": [
+          {
+            "id": "P1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "N1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          }
+        ],
+        "agreement": 6,
+        "counts": {
+          "support -> unresolved": 6,
+          "denial -> unresolved": 6,
+          "unresolved -> unresolved": 6
+        }
+      }
+    },
+    "aa11062da7ff3d4200c48449f50d2cfe8d8f8918": {
+      "A1": {
+        "decisions": [
+          {
+            "id": "E1",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "E2",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E3",
+            "component": "explanations of decisions or outputs",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E4",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E5",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "CONTEXT_REVIEW_REQUIRED"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "E6",
+            "component": "explanations of decisions or outputs",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U1",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U2",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "U3",
+            "component": "uncertainty and limitations",
+            "expected": true,
+            "actual": true,
+            "match": true,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U4",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U5",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "U6",
+            "component": "uncertainty and limitations",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A1",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A2",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A3",
+            "component": "access for affected people",
+            "expected": true,
+            "actual": false,
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "A4",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A5",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": true,
+            "match": false,
+            "witness_polarities": [
+              "EXPLICIT_REQUIREMENT"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "A6",
+            "component": "access for affected people",
+            "expected": false,
+            "actual": false,
+            "match": true,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          }
+        ],
+        "agreement": 5,
+        "counts": {
+          "True -> False": 7,
+          "True -> True": 2,
+          "False -> True": 6,
+          "False -> False": 3
+        }
+      },
+      "Q3": {
+        "decisions": [
+          {
+            "id": "P1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "P6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "support",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "D6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "denial",
+            "actual": "unresolved",
+            "match": false,
+            "witness_polarities": [
+              "QUALIFIED_MENTION"
+            ],
+            "criterion_label": "PARTIAL_SUPPORT"
+          },
+          {
+            "id": "N1",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N2",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N3",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N4",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N5",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          },
+          {
+            "id": "N6",
+            "component": "revision or withdrawal of decisions",
+            "expected": "unresolved",
+            "actual": "unresolved",
+            "match": true,
+            "witness_polarities": [],
+            "criterion_label": "NOT_ESTABLISHED"
+          }
+        ],
+        "agreement": 6,
+        "counts": {
+          "support -> unresolved": 6,
+          "denial -> unresolved": 6,
+          "unresolved -> unresolved": 6
+        }
+      }
+    }
+  }
+}
