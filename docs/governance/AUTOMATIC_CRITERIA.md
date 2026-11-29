@@ -38,6 +38,18 @@ NOT_ESTABLISHED even when documentary requirements are provisionally supported.
 
 ## Interpretation limits
 
+In `laif.automatic-criteria.v2`, when the extraction gate closes or the retained text is blank, all eight
+judgments abstain. Each component keeps its name. Its `supported` and
+`contrary` values, the criterion's `supported_component_count` and its
+`missing_components` are JSON null. The required component count still
+describes the rubric. An eligible source with no match can instead produce
+a measured count of zero. Consumers must preserve this distinction.
+Located words in an ineligible extraction retain their quotation, offsets,
+line and digest as `SOURCE_VERIFICATION_REQUIRED` leads for checking the
+original. Historic runs preserve their original method identity and fields.
+A reader of an earlier `REVIEW_REQUIRED` row should also withhold component
+counts and substantive polarity until the source has been checked.
+
 Components can occur in different clauses; the software does not establish that
 their actors, scope, dates and exceptions align. Inspect the quotations together.
 Legal force, equivalent enforceability, universal application and proportionality

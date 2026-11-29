@@ -103,6 +103,34 @@ class AutomaticCriteriaTests(unittest.TestCase):
         gated = judge(text, evidence_eligible=False)
         self.assertTrue(all(r["determination"] == "REVIEW_REQUIRED" for r in gated["criteria"]))
 
+    def test_ineligible_source_preserves_review_leads_but_withholds_readings(self):
+        text = "Providers must explain decision outputs. Providers need not explain decision outputs."
+        admitted = row(text, "A.1")
+        self.assertEqual(admitted["determination"], "SOURCE_CONFLICT")
+        self.assertEqual(admitted["supported_component_count"], 1)
+        original = admitted["components"][0]["witnesses"]
+        for source, eligibility in ((text, False), (text, None), (" \r\n", True)):
+            with self.subTest(source=source, eligibility=eligibility):
+                assessment = judge(source, evidence_eligible=eligibility)
+                self.assertIs(assessment["evidence_eligible"], False)
+                for criterion in assessment["criteria"]:
+                    self.assertEqual(criterion["determination"], "REVIEW_REQUIRED")
+                    self.assertIsNone(criterion["supported_component_count"])
+                    self.assertIsNone(criterion["missing_components"])
+                    self.assertEqual(criterion["required_component_count"], 3)
+                    for component in criterion["components"]:
+                        self.assertIsNone(component["supported"])
+                        self.assertIsNone(component["contrary"])
+                found = assessment["criteria"][0]["components"][0]["witnesses"]
+                self.assertEqual(found, [dict(w, polarity="SOURCE_VERIFICATION_REQUIRED") for w in original]
+                                 if source == text else [])
+                report = "\n".join(markdown(assessment))
+                self.assertIn("not assessed; check the original source", report)
+                self.assertNotIn("explicit requirement found", report)
+                self.assertNotIn("not established by explicit wording", report)
+                self.assertNotIn("CONTRARY_REQUIREMENT", report)
+        self.assertEqual(row("No relevant wording.", "A.1")["supported_component_count"], 0)
+
     def test_real_nist_deactivation_clause_removal_changes_evidence(self):
         text = (ROOT / "docs/verified/raw/5f667a6f-NIST.AI.1001.md").read_text(encoding="utf-8")
         start = text.index("MANAGE 2.4:")

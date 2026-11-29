@@ -95,10 +95,10 @@ class WorkspaceExportTests(unittest.TestCase):
         self.assertEqual(result["shared_extraction"], "MATCH")
         self.assertEqual(result["quotation_spans_verified"], 2)
 
-    def assessment_with_note(self, kind="reviewer"):
+    def assessment_with_note(self, kind="reviewer", schema="laif.automatic-criteria.v1"):
         run = self.shared_assessment()
         for automatic in (run["research"]["automatic_criteria"], run["payload"]["assessment_result"]["automatic_criteria"]):
-            automatic["schema"] = "laif.automatic-criteria.v1"
+            automatic["schema"] = schema
             automatic["criteria"][0].update(criterion_id="A.1", determination="PARTIAL_SUPPORT")
             automatic["criteria"][0]["components"][0]["witnesses"][0]["extracted_line"] = 1
         self.write_shared_artifacts(run)
@@ -143,6 +143,12 @@ class WorkspaceExportTests(unittest.TestCase):
                 self.assertEqual(checked["criterion_notes"], {"status": "CURRENT", "current": ["A.1"], "earlier": {},
                                  "passages_verified": int(origin is not None), "markdown_copies_verified": 2})
                 self.assertEqual(checked["quotation_spans_verified"], 2)
+
+    def test_current_engine_passage_can_be_resolved_in_version_two(self):
+        run, _ = self.assessment_with_note("engine", "laif.automatic-criteria.v2")
+        section = self.note_section(passage="engine")
+        checked = check_review_bundle(self.bundle_with_notes(run, section, section))
+        self.assertEqual(checked["criterion_notes"]["passages_verified"], 1)
 
     def test_stale_bindings_and_withdrawn_extraction_check_are_separate_from_current_passages(self):
         for field in ("runId", "revision", "sourceSha256", "extractedTextSha256", "determination", "extractionReview"):

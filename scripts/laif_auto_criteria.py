@@ -12,7 +12,7 @@ from pathlib import Path
 
 from laif_spec import ASSESSMENT_CRITERIA
 
-SCHEMA = "laif.automatic-criteria.v1"
+SCHEMA = "laif.automatic-criteria.v2"
 A1_PLAIN_REASONS = (
     r"\b(?:tell|tells|inform|informs|show|shows)\b[^.;|]{0,60}\b(?:"
     r"how (?:[\w'-]+ ){1,4}(?:reach(?:ed|es)?|made|arrived at)\b|"
@@ -319,6 +319,7 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
     fences = _fenced_offsets(text)
     parts = [(start, end, quote, re.sub(r"\s+", " ", quote), bisect_right(fences, start) % 2 == 1)
              for start, end, quote in clauses(text)]
+    eligible = evidence_eligible is True and bool(parts)
     a1_parts = _a1_parts(parts)
     line_breaks = [match.start() for match in re.finditer("\n", text)]
     rows = []
@@ -339,18 +340,21 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                     polarity, reason = _a1_polarity(searchable, len(quote), fenced, label)
                 else:
                     polarity, reason = _polarity(searchable, len(quote), fenced)
+                if not eligible:
+                    polarity = "SOURCE_VERIFICATION_REQUIRED"
+                    reason = "Check the original source before interpreting this passage."
                 witnesses.append({"start_char": start, "end_char": end, "exact_quote": quote,
                                   "extracted_line": bisect_right(line_breaks, start) + 1,
                                   "polarity": polarity, "polarity_reason": reason,
                                   "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
             features.append({"component": label, "witnesses": witnesses,
-                             "supported": any(w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses),
-                             "contrary": any(w["polarity"] == "CONTRARY_REQUIREMENT" for w in witnesses)})
+                             "supported": any(w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses) if eligible else None,
+                             "contrary": any(w["polarity"] == "CONTRARY_REQUIREMENT" for w in witnesses) if eligible else None})
         found = [f["component"] for f in features if f["supported"]]
-        missing = [f["component"] for f in features if not f["supported"]]
+        missing = [f["component"] for f in features if f["supported"] is False] if eligible else None
         contrary = any(f["contrary"] for f in features)
         mentions = any(f["witnesses"] for f in features)
-        if not evidence_eligible or not text.strip():
+        if not eligible:
             determination = "REVIEW_REQUIRED"
             summary = "The extracted source is not suitable for an automatic conclusion. Inspect or replace the source before reviewing this check."
         elif contrary:
@@ -369,14 +373,14 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                      "determination": determination, "reader_summary": summary,
                      "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
                      "components": features, "missing_components": missing,
-                     "supported_component_count": len(found), "required_component_count": len(features),
+                     "supported_component_count": len(found) if eligible else None, "required_component_count": len(features),
                      "applicability": "REQUIRES_REVIEW" if cid == "A.4" else "DOCUMENTARY_SCOPE_ONLY",
                      "operational_status": "NOT_ESTABLISHED",
                      "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
                      "framework_basis": ASSESSMENT_CRITERIA[cid]["source"]})
     return {"schema": SCHEMA, "method_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "extracted_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-            "source_scope": source_scope, "evidence_eligible": evidence_eligible, "criteria": rows,
+            "source_scope": source_scope, "evidence_eligible": eligible, "criteria": rows,
             "limitations": ["Rules cover explicit English wording and can miss equivalent formulations.",
                             "Continuation handling preserves quotations. Cross-references, exceptions, legal authority and actor identity require review.",
                             "No calibrated accuracy probability or independently validated effectiveness is available.",
@@ -394,10 +398,16 @@ def markdown(result):
     for row in result["criteria"]:
         lines += [f"### {row['criterion_id']} — {row['determination']}", "", row["reader_summary"], ""]
         for feature in row["components"]:
-            lines.append(f"- {feature['component']}: {'explicit requirement found' if feature['supported'] else 'not established by explicit wording'}")
+            if row["determination"] == "REVIEW_REQUIRED":
+                reading = "not assessed; check the original source"
+            else:
+                reading = "explicit requirement found" if feature["supported"] else "not established by explicit wording"
+            lines.append(f"- {feature['component']}: {reading}")
             for witness in feature["witnesses"]:
-                reason = witness.get("polarity_reason", "")
-                lines += [f"  - Extracted line {witness['extracted_line']}; {witness['polarity']}. {safe(reason)}".rstrip(), "",
+                gated = row["determination"] == "REVIEW_REQUIRED"
+                reason = "" if gated else witness.get("polarity_reason", "")
+                polarity = "SOURCE_VERIFICATION_REQUIRED" if gated else witness["polarity"]
+                lines += [f"  - Extracted line {witness['extracted_line']}; {polarity}. {safe(reason)}".rstrip(), "",
                           *["> " + safe(line) for line in witness["exact_quote"].splitlines()], ""]
     lines += ["### Limits", "", *["- " + line for line in result["limitations"]], ""]
     return lines

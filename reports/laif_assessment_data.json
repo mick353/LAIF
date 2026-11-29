@@ -341,8 +341,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -969,8 +969,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -1584,8 +1584,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -2204,8 +2204,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -2786,8 +2786,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -3398,8 +3398,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -3974,8 +3974,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -4557,8 +4557,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -5178,8 +5178,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -5818,8 +5818,8 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "45aa659ec4f20f7077a36da600c71965b27323a00cd94c7db080820bc93ab26c",
-        "schema": "laif.automatic-criteria.v1",
+        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -6116,5 +6116,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "c2dd6803dc646659"
+  "toolchain_fingerprint": "d912d2f6357f78fe"
 }

@@ -247,7 +247,7 @@ def _note_criteria(run):
             criteria[key] = (row.get("determination"), list(_records(row.get("source_excerpts", []), "Source excerpts")))
         return criteria
     method = _mapping(research.get("automatic_criteria") or result.get("automatic_criteria") or {}, "Automatic checks")
-    if method.get("schema") != "laif.automatic-criteria.v1":
+    if method.get("schema") not in ("laif.automatic-criteria.v1", "laif.automatic-criteria.v2"):
         return {key: ("NOT_ASSESSED", []) for key in ASSESSMENT_CRITERIA}
     criteria = {}
     for row in _records(method.get("criteria"), "Automatic criteria"):
