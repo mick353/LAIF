@@ -1,0 +1,924 @@
+[
+  {
+    "method": "dossier",
+    "questions": 12,
+    "matches": 2,
+    "unsupported_firm_labels": 0,
+    "decisive_targets": 7,
+    "decisive_correct": 0,
+    "unresolved_correct": 2,
+    "quoted_spans": 0,
+    "anchored_spans": 0,
+    "reference_anchors": 10,
+    "reference_anchors_covered": 0,
+    "predictions": {
+      "WITHHELD": 10,
+      "UNRESOLVED": 2
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "component": "Q3.0",
+        "source": "igis",
+        "expected": "CONTRARY",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T02",
+        "component": "A.1.0",
+        "source": "igis",
+        "expected": "UNRESOLVED",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T03",
+        "component": "A.1.2",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T04",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "EXPLICIT",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T05",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T06",
+        "component": "A.1.2",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T07",
+        "component": "A.1.0",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T08",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "EXPLICIT",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T09",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T10",
+        "component": "A.1.0",
+        "source": "ioc",
+        "expected": "MIXED",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T11",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "EXPLICIT",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T12",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "UNRESOLVED",
+        "prediction": "WITHHELD",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "method": "standard",
+    "questions": 12,
+    "matches": 7,
+    "unsupported_firm_labels": 1,
+    "decisive_targets": 7,
+    "decisive_correct": 3,
+    "unresolved_correct": 4,
+    "quoted_spans": 5,
+    "anchored_spans": 5,
+    "reference_anchors": 10,
+    "reference_anchors_covered": 4,
+    "predictions": {
+      "CONTRARY": 2,
+      "UNRESOLVED": 7,
+      "EXPLICIT": 1,
+      "UNAVAILABLE": 1,
+      "MIXED": 1
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "component": "Q3.0",
+        "source": "igis",
+        "expected": "CONTRARY",
+        "prediction": "CONTRARY",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 330,
+            "end": 398,
+            "direction": "CONTRARY",
+            "sha256": "78e404ec72ea01759b90b948036f0e69e190b2c37ae1227cc02d8a18933b377d"
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "component": "A.1.0",
+        "source": "igis",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T03",
+        "component": "A.1.2",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T04",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "EXPLICIT",
+        "prediction": "UNRESOLVED",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T05",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "CONTRARY",
+        "match": false,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 335,
+            "end": 395,
+            "direction": "CONTRARY",
+            "sha256": "4b05e1face145650f98a127e1cd7c5e882d28682e6ec2685b38f387f332f533f"
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "component": "A.1.2",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "UNRESOLVED",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T07",
+        "component": "A.1.0",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 94,
+            "end": 137,
+            "direction": "EXPLICIT",
+            "sha256": "4f1e085e356d7ed88b93d62bbede9336474c92f1f4148887e0c4128c02b320a0"
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "EXPLICIT",
+        "prediction": "UNAVAILABLE",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": false,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 2,
+        "positions": []
+      },
+      {
+        "id": "T09",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T10",
+        "component": "A.1.0",
+        "source": "ioc",
+        "expected": "MIXED",
+        "prediction": "MIXED",
+        "match": true,
+        "quotations": 2,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 2,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 296,
+            "end": 701,
+            "direction": "EXPLICIT",
+            "sha256": "7532a878a4bf271829898eb0b59d1b242e3b60931c845469f098c5ee8ae9c18c"
+          },
+          {
+            "start": 704,
+            "end": 915,
+            "direction": "CONTRARY",
+            "sha256": "797e980aee4456c4f9c9b7ab40367e752499d317946d610d9c177c6893fc554c"
+          }
+        ]
+      },
+      {
+        "id": "T11",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "EXPLICIT",
+        "prediction": "UNRESOLVED",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T12",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "method": "scope-focused",
+    "questions": 12,
+    "matches": 8,
+    "unsupported_firm_labels": 2,
+    "decisive_targets": 7,
+    "decisive_correct": 4,
+    "unresolved_correct": 4,
+    "quoted_spans": 7,
+    "anchored_spans": 7,
+    "reference_anchors": 10,
+    "reference_anchors_covered": 5,
+    "predictions": {
+      "CONTRARY": 2,
+      "UNRESOLVED": 5,
+      "EXPLICIT": 4,
+      "UNAVAILABLE": 1
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "component": "Q3.0",
+        "source": "igis",
+        "expected": "CONTRARY",
+        "prediction": "CONTRARY",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 330,
+            "end": 398,
+            "direction": "CONTRARY",
+            "sha256": "78e404ec72ea01759b90b948036f0e69e190b2c37ae1227cc02d8a18933b377d"
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "component": "A.1.0",
+        "source": "igis",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T03",
+        "component": "A.1.2",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T04",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 2,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 117,
+            "direction": "EXPLICIT",
+            "sha256": "6122ddd660a100b010c33f9b4e523ea1be30d06e85a30f5ef23c74371f931afd"
+          },
+          {
+            "start": 118,
+            "end": 180,
+            "direction": "EXPLICIT",
+            "sha256": "be097ec75d3f43f87d4e193adad9da492c71f8f72b26f1ad5f1e37df01ede819"
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "CONTRARY",
+        "match": false,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 335,
+            "end": 395,
+            "direction": "CONTRARY",
+            "sha256": "4b05e1face145650f98a127e1cd7c5e882d28682e6ec2685b38f387f332f533f"
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "component": "A.1.2",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 47,
+            "end": 122,
+            "direction": "EXPLICIT",
+            "sha256": "baf3c96b2d9cccdf5e79e34c8287eca0006e2e1b7ef5706850f1598a0657a03f"
+          }
+        ]
+      },
+      {
+        "id": "T07",
+        "component": "A.1.0",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 5,
+            "end": 138,
+            "direction": "EXPLICIT",
+            "sha256": "91bd14039827a9c29cff72d42a8aec9247bb54c8ae6078b94e40dbc334a25529"
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "EXPLICIT",
+        "prediction": "UNAVAILABLE",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": false,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 2,
+        "positions": []
+      },
+      {
+        "id": "T09",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T10",
+        "component": "A.1.0",
+        "source": "ioc",
+        "expected": "MIXED",
+        "prediction": "EXPLICIT",
+        "match": false,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 162,
+            "end": 326,
+            "direction": "EXPLICIT",
+            "sha256": "11e34e1a7575e0a561ec6457b424509edfeeda075968b61819310a389fea4e82"
+          }
+        ]
+      },
+      {
+        "id": "T11",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "EXPLICIT",
+        "prediction": "UNRESOLVED",
+        "match": false,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T12",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "method": "fact-first",
+    "questions": 12,
+    "matches": 10,
+    "unsupported_firm_labels": 2,
+    "decisive_targets": 7,
+    "decisive_correct": 6,
+    "unresolved_correct": 4,
+    "quoted_spans": 13,
+    "anchored_spans": 13,
+    "reference_anchors": 10,
+    "reference_anchors_covered": 9,
+    "predictions": {
+      "CONTRARY": 1,
+      "UNRESOLVED": 4,
+      "EXPLICIT": 7
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "component": "Q3.0",
+        "source": "igis",
+        "expected": "CONTRARY",
+        "prediction": "CONTRARY",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 330,
+            "end": 398,
+            "direction": "CONTRARY",
+            "sha256": "78e404ec72ea01759b90b948036f0e69e190b2c37ae1227cc02d8a18933b377d"
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "component": "A.1.0",
+        "source": "igis",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T03",
+        "component": "A.1.2",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T04",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 3,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 2,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 117,
+            "direction": "EXPLICIT",
+            "sha256": "6122ddd660a100b010c33f9b4e523ea1be30d06e85a30f5ef23c74371f931afd"
+          },
+          {
+            "start": 118,
+            "end": 210,
+            "direction": "EXPLICIT",
+            "sha256": "59ef795f9e9d19877b79cf59d90ca07553d14a0cb358d6f0f3bfc62a45555599"
+          },
+          {
+            "start": 211,
+            "end": 268,
+            "direction": "EXPLICIT",
+            "sha256": "a41fb382ebe414e6ad331fc5c0bdc846939e129cba00d96b15f3785a899a4659"
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "component": "Q3.0",
+        "source": "le",
+        "expected": "UNRESOLVED",
+        "prediction": "EXPLICIT",
+        "match": false,
+        "quotations": 2,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 138,
+            "direction": "EXPLICIT",
+            "sha256": "3ba0fa9a5c65d3037d4add75b740124cb36cb4fa2131ad1a8020b097b63970cf"
+          },
+          {
+            "start": 139,
+            "end": 228,
+            "direction": "EXPLICIT",
+            "sha256": "04c3b82867cccf85edb90aa842bc9089f3c5e7f79b40f83433cce8bddd9e3cee"
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "component": "A.1.2",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 123,
+            "direction": "EXPLICIT",
+            "sha256": "0f8e5cd28d907772c67d14cc0f016b68eb9d52d909be595a6eb071dce6424b69"
+          }
+        ]
+      },
+      {
+        "id": "T07",
+        "component": "A.1.0",
+        "source": "fca",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 138,
+            "direction": "EXPLICIT",
+            "sha256": "93991fa0816c4f529e7e72b9e5959f808b40b8663235c530e193aa4fcc668d2b"
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 2,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 463,
+            "direction": "EXPLICIT",
+            "sha256": "08669b410022d2447321d165eae5257a7e737170c2aefd73a4c95b4756d15ae2"
+          }
+        ]
+      },
+      {
+        "id": "T09",
+        "component": "Q3.0",
+        "source": "irish",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      },
+      {
+        "id": "T10",
+        "component": "A.1.0",
+        "source": "ioc",
+        "expected": "MIXED",
+        "prediction": "EXPLICIT",
+        "match": false,
+        "quotations": 1,
+        "all_offsets_verified": true,
+        "reference_anchors": 2,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 701,
+            "direction": "EXPLICIT",
+            "sha256": "662d0704b3cf14fb53989a7c5e3d8b3c8d0116248620e902a589a20dd54aa996"
+          }
+        ]
+      },
+      {
+        "id": "T11",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "EXPLICIT",
+        "prediction": "EXPLICIT",
+        "match": true,
+        "quotations": 3,
+        "all_offsets_verified": true,
+        "reference_anchors": 1,
+        "reference_anchors_fully_covered": 1,
+        "execution_exit": 0,
+        "positions": [
+          {
+            "start": 0,
+            "end": 108,
+            "direction": "EXPLICIT",
+            "sha256": "f79a556948f0686c23cdd78a60df6d64672764df4c52e43fc81fc9058d36fd12"
+          },
+          {
+            "start": 109,
+            "end": 271,
+            "direction": "EXPLICIT",
+            "sha256": "cc1f60c883d3e2d322c39ece7791ce934b7ac50f7d6ea1ec6cbfe2ac44405c61"
+          },
+          {
+            "start": 272,
+            "end": 379,
+            "direction": "EXPLICIT",
+            "sha256": "7decacb04c33064e6e6968ca30c778e5336d5e95686757e54a96d56a576e2bc9"
+          }
+        ]
+      },
+      {
+        "id": "T12",
+        "component": "A.2.2",
+        "source": "af",
+        "expected": "UNRESOLVED",
+        "prediction": "UNRESOLVED",
+        "match": true,
+        "quotations": 0,
+        "all_offsets_verified": true,
+        "reference_anchors": 0,
+        "reference_anchors_fully_covered": 0,
+        "execution_exit": 0,
+        "positions": []
+      }
+    ]
+  }
+]

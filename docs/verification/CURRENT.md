@@ -1,5 +1,11 @@
 # Current verified state
 
+## Windows, private Workspace and source reading, 29 November 2026
+
+GitHub and the PC include local scan recovery, native Word and PDF processing and research-dossier guidance in PRs #171, #172 and #174. A batch processed the complete LAIF Word original and 44-page FCA PDF. Private Workspace v40 adds a Word/PDF handoff and keyboard jumps to unread source ranges. That journey passed on a genuine FCA scan. The previous v39 acceptance verified live report and case download bytes. [Acceptance record](2026-11-29-pc-source-and-workspace.md)
+
+The study of an optional PC reading profile found ten of twelve correct reference judgments versus seven on standard and eight on scope-focused. Complaint closure, an exception to a reasons duty and actor attribution remain error cases. The full FCA PDF still had one failed window. The complete ACT article repeated a notice-versus-reasons error and missed the express revision limit after a window failed. [Study](../research/operative-proficiency-20261129/source-reading-challenge/REPORT.md) · [Draft #175](https://github.com/mick353/LAIF/pull/175)
+
 ## Decision authority and access to reasons, 29 November 2026
 
 On 11 previously unseen questions drawn from seven public service guides, the original local reader matched eight reference judgments and the revised reader matched seven. Each recognised five of seven decisive cases. Each returned eleven exact quotations, of which seven supported their assigned direction in context. On an entire ACT Ombudsman article, the revised reader correctly distinguished a request to reconsider from power to overturn a decision. It still credited a promise of information as a promise of reasons. PR #168 merged at 18:48 Canberra after owner review. The local checkout matched the approved release tree. The original question remains the default and the scope-focused question is optional. These commands run in the local Python toolkit. The hosted Workspace retains its separately pinned rule engine. These local tests used Codex reference judgments. [Unseen service-policy study](../research/operative-proficiency-20261129/packet-e/REPORT.md) · [Whole-article check](../research/operative-proficiency-20261129/whole-article/README.md) · [Merged local reader](https://github.com/mick353/LAIF/pull/168)

@@ -11,6 +11,8 @@ A superseded-by relation requires a specific replacement receipt.
 
 | Record | Status | Evidence scope |
 |---|---|---|
+| [29 November Windows and Workspace release](2026-11-29-pc-source-and-workspace.md) | Released and verified | Scan recovery, document intake, source review and signed-in download evidence. |
+| [29 November sealed evidence-first study](../research/operative-proficiency-20261129/source-reading-challenge/REPORT.md) | Exploratory PC research | Twelve prespecified judgments and an incomplete full-source scan. |
 | [29 November four-criterion coverage check](../research/operative-proficiency-20261129/coverage-probe/REPORT.md) | Exploratory local study | Eight additional passages cover honesty, containment, calibration and governance review. |
 | [29 November service decisions and reasons](../research/operative-proficiency-20261129/packet-e/REPORT.md) | Local study | A frozen test of two local readers on eleven new passages. The [whole-article check](../research/operative-proficiency-20261129/whole-article/README.md) separately tested end-to-end discovery. |
 | [29 November documentary reasoning study](../research/operative-proficiency-20261129/README.md) | Local research | Four prespecified packets distinguish eligibility, correct direction, exact quotation and contextual meaning. Includes a local-model test and separate replays on disclosed cases. |

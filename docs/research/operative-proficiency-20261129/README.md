@@ -1,5 +1,9 @@
 # Can LAIF tell what a rule requires, permits or excludes?
 
+## Reasons, revision authority and exceptions
+
+A twelve-passage test compared two released PC profiles with an evidence-first proposal. It matched ten reference judgments, compared with seven on standard and eight on scope-focused. It mistook complaint closure for revision and missed a reasons exemption. On a separate full PDF, it verified 15 of 16 windows compared with 10 on standard. [Frozen study](source-reading-challenge/REPORT.md)
+
 A local language model read the same new passages as the standard rules. Across 18 prespecified questions from eight public sources it correctly identified six genuine requirements, denials or mixed cases and left six genuinely uncertain cases unresolved. The two rule engines identified none of the twelve decisive cases. The second reader missed the other six. On a separate, previously disclosed service-policy packet it made three false affirmative judgments. This study assessed selected passages under one named component at a time. [Prospective judgments and exact-witness audit](packet-d/REPORT.md) · [Other service policies](second-reader-c/REPORT.md) · [Local reader implementation](https://github.com/mick353/LAIF/pull/168)
 
 ### How much confidence does a quotation justify?
