@@ -1,5 +1,35 @@
 # Current verified state
 
+## Source eligibility and exact wording in the Workspace reader, 29 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+deployed v38 at 17:33 Canberra from Site source
+`209bb1db434eb0a9c0362653315b2a57c8e937f3`. Sites reported deployment
+`appgdep_6b0bc721af3881918af280db5ca107eb` succeeded, with one allowed
+owner and zero external visitors. Deployment archive SHA-256 was
+`c786154a4d8c629f68a457eeee2adb5d34240a592e7c37a8eca349344b5b30eb`.
+
+When the assessment flags its source for verification, the reader withholds
+automatic findings and wording counts. That rule applies to older v1 records
+as well as v2. Readers can distinguish contrary wording from a mixture of
+supporting and contrary wording in the same component. For eligible v2
+records that supply exact spans, the reader shows the named subject, duty
+or power, action and condition. These readings travel with report downloads
+and review briefs. Original engine files remain available for inspection.
+
+All 17 Site test scripts, TypeScript, the pinned Python runtime check, report
+rendering and the production build passed locally. In a separate replay of
+the candidate Python engine over eight controlled fixtures, all 31 supplied
+wording spans matched their Unicode offsets. Closing the source gate withheld
+automatic findings and counts on all eight checks. The published Python
+method remains `cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`; the Site release
+did not deploy the candidate detector or regenerate existing assessments.
+
+An anonymous live request received HTTP 401. The browser connection was
+unavailable for a signed-in v38 run, so the new interactions and downloads
+have local verification and a successful deployment receipt, with signed-in
+live acceptance still open.
+
 ## Analytical proficiency, 29 November 2026
 
 A [bounded study of documentary reasoning](../research/coherence-proficiency-20261129/README.md)
