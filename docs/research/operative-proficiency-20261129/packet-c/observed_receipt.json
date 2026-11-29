@@ -1,0 +1,88 @@
+{
+  "drive": {
+    "utc": "2026-11-29T06:43:20.185089+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/guidance/appeal-your-driving-test",
+    "bytes": 91605,
+    "raw_sha256": "e28d74b803e41ad7dada8b2412906768c84efd9d0c1343700e91bfd30e9a9aa6",
+    "text_sha256": "88b6132f0dda9f29df1957a7f1fdfd33b805d3dbe62ecdc34ace3a07f3d1ef08",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "centre": {
+    "utc": "2026-11-29T06:43:18.683428+00:00",
+    "http": 200,
+    "final_url": "https://www.servicesaustralia.gov.au/explanations-and-formal-reviews-centrelink-decision?context=64107",
+    "bytes": 223848,
+    "raw_sha256": "44cf405eb7a27cda4f17fc36b033942302ab581673d2f1db9142b819565d1516",
+    "text_sha256": "f8d9eec2bb8370ba9c495b13e750f5a4208a5f622bee45643b44b098ace55616",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "post": {
+    "utc": "2026-11-29T06:43:18.801282+00:00",
+    "http": 200,
+    "final_url": "https://www.usps.com/help/claims.htm",
+    "bytes": 110258,
+    "raw_sha256": "ba8b3b6b1e2590ba14a9dfc44a4df4ca39ce565a68195f3f14fd9c28edb1d760",
+    "text_sha256": "a326e9360c5c0a76aea39c7a7da9466223c89e8e1a22f82fa1b992663989042a",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "weather": {
+    "utc": "2026-11-29T06:43:19.879223+00:00",
+    "http": 200,
+    "final_url": "https://weather.metoffice.gov.uk/guides/warnings",
+    "bytes": 100070,
+    "raw_sha256": "c8f46d223c5512ac2d4fbd2b63df0694de3ce7a83cbf08a9e757808e97804911",
+    "text_sha256": "4c52b2fb59618324d52ec47b6e04130b74c34e108e0730bf2bda0130a36d83e8",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "pass": {
+    "utc": "2026-11-29T06:43:20.517195+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/complaints-handling-overview/complaints-handling-overview-accessible",
+    "bytes": 117609,
+    "raw_sha256": "43c8dff41f8c0de39b4a254735579d0e8b1898e6ac1e229c0ee24beaa032cd36",
+    "text_sha256": "f216ee9d7c88489c5053ed2ea6ce4f75bc6d17b3378a1d61ce4328f8ebd364eb",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "school": {
+    "utc": "2026-11-29T06:43:19.162481+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/admission-appeals-for-school-places/advice-for-parents-and-guardians-on-school-admission-appeals",
+    "bytes": 136334,
+    "raw_sha256": "7ae33f99bb244aa8dad020b8e1c2c71185905487beb3d3383734fdaeb406b020",
+    "text_sha256": "402955d183a961b24731f205d59f9bc2cd9f1884e59badd1d5f185a4a6a4a91d",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "council": {
+    "utc": "2026-11-29T06:43:19.408820+00:00",
+    "http": 200,
+    "final_url": "https://www.westnorthants.gov.uk/school-admissions-and-appeals/school-appeals-process/when-you-will-hear-outcome-your-school-appeal",
+    "bytes": 122067,
+    "raw_sha256": "21f8762e441474ad5befbd824dc11d40b4e43ae38899e27ae0e91c6068778e7d",
+    "text_sha256": "e4bcc4aa4ab35e8b5e4d6d748f356c3fa19e08b84c9a71d51568c3e124ecc50a",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "park": {
+    "utc": "2026-11-29T06:43:53.391633+00:00",
+    "http": 200,
+    "final_url": "https://www.nps.gov/yose/planyourvisit/climbingclosureprocess.htm",
+    "bytes": 47833,
+    "raw_sha256": "f4830048c19162913149bd50bd41ae38d5ae056e7095f1bc663b0b3371238d39",
+    "text_sha256": "b9b748027924a3d396cc935aade707b8d1b727901768c14d93e2500d533f64bd"
+  },
+  "terms": {
+    "utc": "2026-11-29T06:43:54.617983+00:00",
+    "http": 200,
+    "final_url": "https://www.passport.service.gov.uk/help/terms-and-conditions",
+    "bytes": 30501,
+    "raw_sha256": "980583f8d5fa850a7885308dadc7ec42a4074ea3653bb87cc54d303b7b798013",
+    "text_sha256": "c9ecc65d89bd6e5cb4370caae568620cff506b38ee626dd66be887b2565eb35b"
+  }
+}

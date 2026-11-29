@@ -1,0 +1,114 @@
+{
+  "cfpb": {
+    "http": 200,
+    "final_url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/interp-9/",
+    "utc": "2026-11-29T06:16:58.352606+00:00",
+    "bytes": 178278,
+    "raw_sha256": "2aa67ef576ef1b2bb469ae7b22a49ea3cda0744fc9acde5b433d2aa95a1dbe73",
+    "text_sha256": "5a1bfaa0991f071cecac21a42d0bcbea610d4815d8d13dcbd05c85503c0f3dec"
+  },
+  "rfa605": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec605.htm",
+    "utc": "2026-11-29T06:16:58.686895+00:00",
+    "bytes": 4988,
+    "raw_sha256": "fb160b18f808207fca9dd047ccd09db3770ccd0c8786a5678a7becfe75cc3fa0",
+    "text_sha256": "c34decfd2aba40727095d1ba6ca5c6ef835abe644f806e39d82484da46bf02da"
+  },
+  "rfa603": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec603.htm",
+    "utc": "2026-11-29T06:16:58.699518+00:00",
+    "bytes": 8851,
+    "raw_sha256": "e0d7785482c56b237122690460c299748db484beda6a56dfa4e56728bd402f88",
+    "text_sha256": "cd5b93001cc05798417bc83eb7b78b7ba8c6d1c9c0fc56a3aaeeee0a3bf811e5"
+  },
+  "records": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/html/USCODE-2024-title44-chap33-sec3303a.htm",
+    "utc": "2026-11-29T06:16:59.147062+00:00",
+    "bytes": 10373,
+    "raw_sha256": "0590c850a19fbe7fc07013a6c5dfc0f22b65479b587e92b808baad1583285d3a",
+    "text_sha256": "7f54ab93073215f902aa77e77926cd7188fe5a41f8d3a904c50d48d022346b01"
+  },
+  "osr": {
+    "http": 200,
+    "final_url": "https://osr.statisticsauthority.gov.uk/guidance/short-guide-to-code-of-practice-standard-seven-be-open-about-quality/",
+    "utc": "2026-11-29T06:17:00.259385+00:00",
+    "bytes": 98435,
+    "raw_sha256": "e6c8a92851b13d490de0e66980c1824e769e0a0355bba685ad9f8800342f07e6",
+    "text_sha256": "88e1e1ad982ea965d361e06b3dc45cf720fd19c797756e3691885b33b9781e68"
+  },
+  "retire": {
+    "http": 200,
+    "final_url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+    "utc": "2026-11-29T06:17:00.381063+00:00",
+    "bytes": 78501,
+    "raw_sha256": "b0bead2672208fc814a501547dd3511d9473f80b212ed3535bf175a7591345f0",
+    "text_sha256": "d889b0d9df9bb859b81f5bd3e1998dd8f5f401640d531ea11023cc8f8e2a3a7b"
+  },
+  "hra6": {
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/ukpga/1998/42/section/6/enacted/data.xml",
+    "utc": "2026-11-29T06:17:10.130334+00:00",
+    "bytes": 10366,
+    "raw_sha256": "31c1c0c73816da87386b8ea08e2eae9b957c0be5a38ff293e4c8982312235fef",
+    "text_sha256": "470ee54f40a7c582a01b3c78f47ea08a5863cb4efd6a862c83040c9a3bf033a7"
+  },
+  "hra8": {
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/ukpga/1998/42/section/8/enacted/data.xml",
+    "utc": "2026-11-29T06:17:10.140072+00:00",
+    "bytes": 11044,
+    "raw_sha256": "8620153f67ad3c0455ef73d6f95a02168dd052d221784e4254c2b343194204fa",
+    "text_sha256": "bf0b7900bf1e272fa589d9434c9144691ebf32d7e51849f5d7cc7974c403d8a2"
+  },
+  "far": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol1/xml/CFR-2024-title48-vol1-sec1-102-2.xml",
+    "utc": "2026-11-29T06:17:10.488530+00:00",
+    "bytes": 6017,
+    "raw_sha256": "ba667c7a2fc047fce5212d8ff8d2389fcf208adf60f59cabe7438b0ba9151a20",
+    "text_sha256": "792adb4f3b1ec9b93917d5a01f16c90b8dec06d449eed86da23b4dde34a162d3"
+  },
+  "mspb": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/CFR-2023-title5-vol3/xml/CFR-2023-title5-vol3-sec1201-118.xml",
+    "utc": "2026-11-29T06:17:10.522983+00:00",
+    "bytes": 1682,
+    "raw_sha256": "7b4af4f835d804b80cc6412afc98406b21fecbf5ecf5fcaed531eaa3f6ea091c",
+    "text_sha256": "f1a2e125ff10f25d8eb81348fb90379067eea48407987f4d26c71547624cb6ec"
+  },
+  "feca": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartG-chap81-subchapI-sec8128.htm",
+    "utc": "2026-11-29T06:18:07.436158+00:00",
+    "bytes": 4820,
+    "raw_sha256": "f7b03ef753d8f5fd24d580cb12f11eb6a26480e5a2c3c41268d9668207cbb916",
+    "text_sha256": "b625aad1ff9e7930b0bad56f12733694d5f58db76a4886ab534d0fb2a90a745d"
+  },
+  "apa": {
+    "http": 200,
+    "final_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec555.htm",
+    "utc": "2026-11-29T06:18:07.446337+00:00",
+    "bytes": 6613,
+    "raw_sha256": "80ffaa0b54f4eefca26365dfde1aad465d77bbcbe7a64e732b50534efe4bdc88",
+    "text_sha256": "a1b256474f52d33625449da32d21720a7580867971bb66d2c91c9190a1644cbf"
+  },
+  "foia": {
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/ukpga/2000/36/section/17/enacted/data.xml",
+    "utc": "2026-11-29T06:18:07.532978+00:00",
+    "bytes": 15382,
+    "raw_sha256": "5b31c9879db327de703e94be85895e5072c407c63e727a8f0bbee10943054d8e",
+    "text_sha256": "66f75dae6e59f5b0f68f1e92236deeefb75d9190cf15a11862e001f274df9870"
+  },
+  "echr8": {
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/ukpga/1998/42/schedule/1/enacted/data.xml",
+    "utc": "2026-11-29T06:18:58.183103+00:00",
+    "bytes": 43403,
+    "raw_sha256": "7c2a8535af7128ac46d001070bc693e5233404505842c7b555219f28661f555c",
+    "text_sha256": "55b5ae6c88b31ef9c37381013fac6313866609238bb5805508928f36f0a87b79"
+  }
+}

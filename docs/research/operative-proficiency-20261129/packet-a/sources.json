@@ -1,0 +1,72 @@
+{
+  "cfpb": {
+    "title": "United States Consumer Financial Protection Bureau, Regulation B, §1002.9, official interpretation",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/interp-9/",
+    "tier": "Official dated 2026-07-21 interpretation; applies to specified credit adverse action."
+  },
+  "osr": {
+    "title": "UK Office for Statistics Regulation, Short Guide to Standard Seven, 29 October 2025",
+    "url": "https://osr.statisticsauthority.gov.uk/guidance/short-guide-to-code-of-practice-standard-seven-be-open-about-quality/",
+    "tier": "Official statistics regulator's statement of a professional production standard."
+  },
+  "hra6": {
+    "title": "United Kingdom Human Rights Act 1998, section 6 as enacted",
+    "url": "https://www.legislation.gov.uk/ukpga/1998/42/section/6/enacted/data.xml",
+    "tier": "Enacted archival wording, UK. Scope of public authorities and statutory exceptions is qualified in the section."
+  },
+  "hra8": {
+    "title": "United Kingdom Human Rights Act 1998, section 8 as enacted",
+    "url": "https://www.legislation.gov.uk/ukpga/1998/42/section/8/enacted/data.xml",
+    "tier": "Enacted archival wording, UK. Court remedies are qualified by jurisdiction and appropriateness."
+  },
+  "rfa603": {
+    "title": "United States Regulatory Flexibility Act, 5 USC 603, 2024 US Code",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec603.htm",
+    "tier": "Official annual US Code historical edition; federal proposed rules meeting section conditions."
+  },
+  "rfa605": {
+    "title": "United States Regulatory Flexibility Act, 5 USC 605, 2024 US Code",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec605.htm",
+    "tier": "Official annual US Code historical edition; agency certification exception."
+  },
+  "far": {
+    "title": "United States Federal Acquisition Regulation, 48 CFR 1.102-2, 2024 edition",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol1/xml/CFR-2024-title48-vol1-sec1-102-2.xml",
+    "tier": "Official archived 2024 US regulation on the federal acquisition system."
+  },
+  "mspb": {
+    "title": "United States Merit Systems Protection Board, 5 CFR 1201.118, 2023 edition",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title5-vol3/xml/CFR-2023-title5-vol3-sec1201-118.xml",
+    "tier": "Official archived 2023 regulation specifying the Board's reopening authority."
+  },
+  "retire": {
+    "title": "UK Government Service Manual, Retiring your service",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+    "tier": "Official public service operations guidance; product-specific imperatives versus recommendations are assessed on the wording."
+  },
+  "records": {
+    "title": "United States National Archives, 44 USC 3303a, 2024 US Code",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/html/USCODE-2024-title44-chap33-sec3303a.htm",
+    "tier": "Official archived US Code; authority and reason for disposal of specified agency records."
+  },
+  "feca": {
+    "title": "United States Federal Employees' Compensation Act, 5 USC 8128, 2024 US Code",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartG-chap81-subchapI-sec8128.htm",
+    "tier": "Official archived US Code. The Secretary's own review and other officials' review have different boundaries."
+  },
+  "apa": {
+    "title": "United States Administrative Procedure Act, 5 USC 555(e), 2024 US Code",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec555.htm",
+    "tier": "Official archived US Code; reasoned notice of denial in an agency proceeding with stated exceptions."
+  },
+  "foia": {
+    "title": "United Kingdom Freedom of Information Act 2000, section 17 as enacted",
+    "url": "https://www.legislation.gov.uk/ukpga/2000/36/section/17/enacted/data.xml",
+    "tier": "Enacted archival wording, UK; refusal notices and qualification for information which would itself be exempt."
+  },
+  "echr8": {
+    "title": "UK Human Rights Act 1998 as enacted, Schedule 1, Article 8",
+    "tier": "Enacted UK reproduction of Convention text. Exceptions to Article 8(2) are part of the chosen passage.",
+    "url": "https://www.legislation.gov.uk/ukpga/1998/42/schedule/1/enacted/data.xml"
+  }
+}

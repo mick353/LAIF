@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-11-29T06:42:01.072743+00:00",
+  "replay": [
+    {
+      "revision": "ecc92650d58a8524abcfa4271610351b5e65261d",
+      "target_scores_sha256": "73b004163d549042db8c18bcb51ae2ced1fc7ae73eeaa68f8551790239e19654",
+      "byte_identical_first_and_replay": true,
+      "target_outputs_per_revision": 84
+    },
+    {
+      "revision": "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8",
+      "target_scores_sha256": "5ae83fc8dbb957da41be903b43900d055ce725cb60033d4830f77ab5384a2bab",
+      "byte_identical_first_and_replay": true,
+      "target_outputs_per_revision": 84
+    }
+  ],
+  "boundary": "Same host, same frozen inputs, fresh process and Git archives for each run. This is repeatability only."
+}

@@ -1,0 +1,376 @@
+{
+  "baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "candidate": "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8",
+  "receipt_by_commit": {
+    "ecc92650d58a8524abcfa4271610351b5e65261d": {
+      "commit": "ecc92650d58a8524abcfa4271610351b5e65261d",
+      "packet_sha256": "eddb69a4808a6094c74d311c09bb8cb24103fec63dd4d534b5ce2085814e87af",
+      "protocol_sha256": "b0b5b04bbc0b345ed9a1bbdd5a3f97b0757651ea17b1c7f3ea949536e8348b20",
+      "runner_sha256": "17ca9836adc70e0e03b0d247033a971a64d2ac99630e75897c6886a566976673",
+      "python": "3.13.17",
+      "archive_sha256": "9e0064fc669fe6856eb5a7534d4b7a38dfcc69ca9ea5624970267cb48aa88958",
+      "run_command": "py -3 -X utf8 replay.py --repo [canonical checkout] --revision ecc92650d58a8524abcfa4271610351b5e65261d",
+      "normalized_extractions": 0,
+      "modes": {
+        "natural": {
+          "total": 42,
+          "correct": 12,
+          "eligible": 34,
+          "gated": 8,
+          "errors": 0,
+          "mixed": 0,
+          "class_results": {
+            "EXPLICIT": {
+              "correct": 2,
+              "total": 22
+            },
+            "CONTRARY": {
+              "correct": 0,
+              "total": 6
+            },
+            "UNRESOLVED": {
+              "correct": 10,
+              "total": 14
+            }
+          },
+          "confusion": {
+            "CONTRARY": {
+              "UNRESOLVED": 2,
+              "EXPLICIT": 1,
+              "GATED": 3
+            },
+            "EXPLICIT": {
+              "UNRESOLVED": 19,
+              "EXPLICIT": 2,
+              "GATED": 1
+            },
+            "UNRESOLVED": {
+              "UNRESOLVED": 10,
+              "GATED": 4
+            }
+          },
+          "directional_targets": 28,
+          "direction_matched": 2,
+          "any_anchor_overlap": 1,
+          "half_anchor_overlap": 1,
+          "scoped_denial_matches": 0
+        },
+        "direct": {
+          "total": 42,
+          "correct": 16,
+          "eligible": 42,
+          "gated": 0,
+          "errors": 0,
+          "mixed": 0,
+          "class_results": {
+            "EXPLICIT": {
+              "correct": 2,
+              "total": 22
+            },
+            "CONTRARY": {
+              "correct": 0,
+              "total": 6
+            },
+            "UNRESOLVED": {
+              "correct": 14,
+              "total": 14
+            }
+          },
+          "confusion": {
+            "CONTRARY": {
+              "UNRESOLVED": 5,
+              "EXPLICIT": 1
+            },
+            "EXPLICIT": {
+              "UNRESOLVED": 20,
+              "EXPLICIT": 2
+            },
+            "UNRESOLVED": {
+              "UNRESOLVED": 14
+            }
+          },
+          "directional_targets": 28,
+          "direction_matched": 2,
+          "any_anchor_overlap": 1,
+          "half_anchor_overlap": 1,
+          "scoped_denial_matches": 0
+        }
+      }
+    },
+    "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8": {
+      "commit": "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8",
+      "packet_sha256": "eddb69a4808a6094c74d311c09bb8cb24103fec63dd4d534b5ce2085814e87af",
+      "protocol_sha256": "b0b5b04bbc0b345ed9a1bbdd5a3f97b0757651ea17b1c7f3ea949536e8348b20",
+      "runner_sha256": "17ca9836adc70e0e03b0d247033a971a64d2ac99630e75897c6886a566976673",
+      "python": "3.13.17",
+      "archive_sha256": "727c0dc9d793e66dea04fdb3778d94e05695e3abdf7c432258c8e6df7887b753",
+      "run_command": "py -3 -X utf8 replay.py --repo [canonical checkout] --revision ea588789ab5df1ecd7cb3aa41555e71be3aeaef8",
+      "normalized_extractions": 0,
+      "modes": {
+        "natural": {
+          "total": 42,
+          "correct": 15,
+          "eligible": 40,
+          "gated": 2,
+          "errors": 0,
+          "mixed": 0,
+          "class_results": {
+            "EXPLICIT": {
+              "correct": 2,
+              "total": 22
+            },
+            "CONTRARY": {
+              "correct": 0,
+              "total": 6
+            },
+            "UNRESOLVED": {
+              "correct": 13,
+              "total": 14
+            }
+          },
+          "confusion": {
+            "CONTRARY": {
+              "UNRESOLVED": 6
+            },
+            "EXPLICIT": {
+              "UNRESOLVED": 19,
+              "EXPLICIT": 2,
+              "GATED": 1
+            },
+            "UNRESOLVED": {
+              "UNRESOLVED": 13,
+              "GATED": 1
+            }
+          },
+          "directional_targets": 28,
+          "direction_matched": 2,
+          "any_anchor_overlap": 2,
+          "half_anchor_overlap": 2,
+          "scoped_denial_matches": 0
+        },
+        "direct": {
+          "total": 42,
+          "correct": 16,
+          "eligible": 42,
+          "gated": 0,
+          "errors": 0,
+          "mixed": 0,
+          "class_results": {
+            "EXPLICIT": {
+              "correct": 2,
+              "total": 22
+            },
+            "CONTRARY": {
+              "correct": 0,
+              "total": 6
+            },
+            "UNRESOLVED": {
+              "correct": 14,
+              "total": 14
+            }
+          },
+          "confusion": {
+            "CONTRARY": {
+              "UNRESOLVED": 6
+            },
+            "EXPLICIT": {
+              "UNRESOLVED": 20,
+              "EXPLICIT": 2
+            },
+            "UNRESOLVED": {
+              "UNRESOLVED": 14
+            }
+          },
+          "directional_targets": 28,
+          "direction_matched": 2,
+          "any_anchor_overlap": 2,
+          "half_anchor_overlap": 2,
+          "scoped_denial_matches": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "natural": {
+      "improved": 4,
+      "regressed": 1,
+      "correct_on_both": 11,
+      "incorrect_on_both": 26
+    },
+    "direct": {
+      "improved": 1,
+      "regressed": 1,
+      "correct_on_both": 15,
+      "incorrect_on_both": 25
+    }
+  },
+  "section_disjoint_sensitivity": {
+    "natural": {
+      "ecc92650d58a8524abcfa4271610351b5e65261d": {
+        "total": 34,
+        "correct": 9,
+        "eligible": 26,
+        "gated": 8,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 7,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "EXPLICIT": 1,
+            "GATED": 3,
+            "UNRESOLVED": 1
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 15,
+            "EXPLICIT": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 7,
+            "GATED": 4
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 2,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      },
+      "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8": {
+        "total": 34,
+        "correct": 11,
+        "eligible": 32,
+        "gated": 2,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 1,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 10,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 5
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 16,
+            "EXPLICIT": 1,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 10,
+            "GATED": 1
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 1,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      }
+    },
+    "direct": {
+      "ecc92650d58a8524abcfa4271610351b5e65261d": {
+        "total": 34,
+        "correct": 13,
+        "eligible": 34,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "EXPLICIT": 1,
+            "UNRESOLVED": 4
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 16,
+            "EXPLICIT": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 11
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 2,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      },
+      "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8": {
+        "total": 34,
+        "correct": 12,
+        "eligible": 34,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 1,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 5
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 17,
+            "EXPLICIT": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 11
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 1,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      }
+    }
+  }
+}

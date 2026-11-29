@@ -1,0 +1,126 @@
+{
+  "tracked_baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "scope": "tracked files on baseline; exact 12-token opening phrase and URL; regex disabled; no developer branch searched",
+  "checks": [
+    {
+      "id": "E01",
+      "phrase_hash": "32b7b62affe8fc4ad5bb1c4f362ebd5ea7a3d647d2f29e3205963956f08fd3de",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E02",
+      "phrase_hash": "dcd600150115afd15b07ec8789c0cb881899ada5e91b61876d115478f8912b43",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E03",
+      "phrase_hash": "cb5b6480af30a86995f5d7fcf48fd82eb5b690425c1abdb4431e09d29bcf5048",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E04",
+      "phrase_hash": "ce6aebdd2046c0c93908daa044a348f369fea71bdcf94154ca2a17ec93f1e6a8",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E05",
+      "phrase_hash": "5289292700e4ff1a36eefa23328d294faf474fb2bf0a12f00c95066f820a901b",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E06",
+      "phrase_hash": "6c606f4da31645117300b5ecdbd7bf0cc9ad011a675e3b71a563f3468b3b12e7",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E07",
+      "phrase_hash": "856d0ac4b680fbac423e2b40c29189225ec324dd890f94ddfd453568c3b8026c",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E08",
+      "phrase_hash": "2973297efb0e5fbc93c1477b700d2824cc433275804298aef915357a185b7b22",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E09",
+      "phrase_hash": "aa2eeab5f8d3c624a5e1cceb403efdef13570dde092461c406bb18161cae41ec",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E10",
+      "phrase_hash": "fc7c461e4a2ec2acab5fc20a83f2cf9a691565866742c943325645fa1062bd14",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E11",
+      "phrase_hash": "bb4e3612ef0cf62233e211a35328a7137c3b40a2fbbe8b554f49c6793184d4aa",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E12",
+      "phrase_hash": "423c3aa36b79be264618be4c96f3d20bce8a7030698dea1c4d7bb6ddf8d03758",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E13",
+      "phrase_hash": "b18ae6c6d175116bb9174f0db1a9013b39346fd8972af76ca33f44188dc5db23",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E14",
+      "phrase_hash": "1805d68ed43121593c25856886840a04ca7db45826d3ce3991c2004df2ff8001",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E15",
+      "phrase_hash": "41b6cd9890dc0da4aa6dfaf3eb917fd05e511b59fd0d3985ceab5f112a4ba4b9",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E16",
+      "phrase_hash": "dd39b6909c7ca1ff305c1580795d50461fb89163b5a2fad740a9e88fd9e59f94",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E17",
+      "phrase_hash": "3cd6fb16f5f8646ccb4cb2f4730c92ec9fc2a4c39b30d88ebf0151904c20e5b5",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E18",
+      "phrase_hash": "c66a5a14ff2ef1e10cf95e4ce2a446cc141ba7cea339859f09af359d72279205",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E19",
+      "phrase_hash": "663c75d5e454e183984820b3b49d596aed1b18f35f26e9c46f58697ac82703b9",
+      "phrase_present": false,
+      "source_url_present": false
+    },
+    {
+      "id": "E20",
+      "phrase_hash": "bd794e20f548880b94e5f8d1ebb6647387323c3df19ba5a7c407d260bb140f70",
+      "phrase_present": false,
+      "source_url_present": false
+    }
+  ]
+}
