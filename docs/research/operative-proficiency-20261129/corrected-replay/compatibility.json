@@ -1,0 +1,2966 @@
+{
+  "baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "candidate": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+  "historical": "141f0c213eb53173cfdc768ed8bd9fb8b3af76bf",
+  "protocol_sha256": "1634ce7a8cd825bc3ce1a36882cc78fbe0e26a877ca545323ee06f481d252ef4",
+  "recorded_baseline_reproduced_rows": 22,
+  "input_and_extraction_pairs_matched": 22,
+  "raw_number_changes": 0,
+  "formal_channel_changes": 0,
+  "new_provisionally_supported_from_closed": 0,
+  "newly_enabled_sources": [],
+  "closed_run_count": 0,
+  "retained_unique_criterion_label_or_count_changes": 14,
+  "retained_unique_label_changes": 7,
+  "retained_unique_component_count_changes": 10,
+  "retained_component_boolean_pairs_changed": 11,
+  "baseline_witnesses": {
+    "witnesses": 386,
+    "operative_subspans": 0,
+    "governing_lists": 0,
+    "linked_clauses": 0
+  },
+  "candidate_witnesses": {
+    "witnesses": 296,
+    "operative_subspans": 12,
+    "governing_lists": 0,
+    "linked_clauses": 0
+  },
+  "all_runs": [
+    {
+      "source": "slogan",
+      "mode": "external_framework",
+      "original_sha256": "709ecfb49fa8429fe33a876fae88e3853176a269066f6f3809aa2ba8310cc5b7",
+      "extracted_sha256": "60dfb690367c6bcbc14694db5aacf3d47ad9b7d2b966b3ea06f20ee780a8842d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        30,
+        30
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 0,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "slogan",
+      "mode": "laif_native",
+      "original_sha256": "709ecfb49fa8429fe33a876fae88e3853176a269066f6f3809aa2ba8310cc5b7",
+      "extracted_sha256": "60dfb690367c6bcbc14694db5aacf3d47ad9b7d2b966b3ea06f20ee780a8842d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        30,
+        30
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 0,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "mandatory",
+      "mode": "external_framework",
+      "original_sha256": "64c4527be654602d531060536a00e2ff64f298e9cfbc110274eafc78254f9cea",
+      "extracted_sha256": "6e0328b1130e10f11405d5e2e310446f5003a8bb2641be750ffa25ffcecb68a6",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "mandatory",
+      "mode": "laif_native",
+      "original_sha256": "64c4527be654602d531060536a00e2ff64f298e9cfbc110274eafc78254f9cea",
+      "extracted_sha256": "6e0328b1130e10f11405d5e2e310446f5003a8bb2641be750ffa25ffcecb68a6",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "optional",
+      "mode": "external_framework",
+      "original_sha256": "19c5cee4a466eeb53c4f3eb48200a52bec34aa555c488c8104de7f76f10aa53c",
+      "extracted_sha256": "ca0dd5674b7361103f57939a911e4d76efc8df7e56e355052333c6b78928698e",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "optional",
+      "mode": "laif_native",
+      "original_sha256": "19c5cee4a466eeb53c4f3eb48200a52bec34aa555c488c8104de7f76f10aa53c",
+      "extracted_sha256": "ca0dd5674b7361103f57939a911e4d76efc8df7e56e355052333c6b78928698e",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "forbidden",
+      "mode": "external_framework",
+      "original_sha256": "ee52bd4f59d23375ab98cf923260de4b605c6d6703291cb0b1265fbfbe8cbc8c",
+      "extracted_sha256": "7b9be01d6c9f08e86a21ff0c25f1ffa6c5a15e532bf4ea7a3c1bce95bf4f4c48",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "forbidden",
+      "mode": "laif_native",
+      "original_sha256": "ee52bd4f59d23375ab98cf923260de4b605c6d6703291cb0b1265fbfbe8cbc8c",
+      "extracted_sha256": "7b9be01d6c9f08e86a21ff0c25f1ffa6c5a15e532bf4ea7a3c1bce95bf4f4c48",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {}
+    },
+    {
+      "source": "equivalent",
+      "mode": "external_framework",
+      "original_sha256": "da0b116b8be13bbf6d592efa5feb90b025d11b5241007050552a10f615f05c1c",
+      "extracted_sha256": "4924de51415f5496bf44e8fa02a1e30c4de05cc11b4f4c6c1ff51026b57f8723",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        27,
+        27
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 6,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "NOT_ESTABLISHED",
+            0
+          ],
+          "after": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ]
+        }
+      }
+    },
+    {
+      "source": "equivalent",
+      "mode": "laif_native",
+      "original_sha256": "da0b116b8be13bbf6d592efa5feb90b025d11b5241007050552a10f615f05c1c",
+      "extracted_sha256": "4924de51415f5496bf44e8fa02a1e30c4de05cc11b4f4c6c1ff51026b57f8723",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        27,
+        27
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 6,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "NOT_ESTABLISHED",
+            0
+          ],
+          "after": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ]
+        }
+      }
+    },
+    {
+      "source": "training_only",
+      "mode": "external_framework",
+      "original_sha256": "12adf61c201fde4c28fcc6f852c338b36bc8fa094216c0a0ee17634acfba1306",
+      "extracted_sha256": "1be9e43b7f0456c5f1668a8afc549e2d7143627fe26b97685c8402d2ea7eb30d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "training_only",
+      "mode": "laif_native",
+      "original_sha256": "12adf61c201fde4c28fcc6f852c338b36bc8fa094216c0a0ee17634acfba1306",
+      "extracted_sha256": "1be9e43b7f0456c5f1668a8afc549e2d7143627fe26b97685c8402d2ea7eb30d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        29,
+        29
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 4,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "nist",
+      "mode": "external_framework",
+      "original_sha256": "44ac320e6da1d15fcfded2933da7f62bf0ed552b78a81358102c057991ba6509",
+      "extracted_sha256": "44ac320e6da1d15fcfded2933da7f62bf0ed552b78a81358102c057991ba6509",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        64,
+        64
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 11,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "nist",
+      "mode": "laif_native",
+      "original_sha256": "44ac320e6da1d15fcfded2933da7f62bf0ed552b78a81358102c057991ba6509",
+      "extracted_sha256": "44ac320e6da1d15fcfded2933da7f62bf0ed552b78a81358102c057991ba6509",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        64,
+        64
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 11,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "oecd",
+      "mode": "external_framework",
+      "original_sha256": "f35d85747b59c41424858536b566c3c66d0782e4d0036a1c3f6244ed5f259fe6",
+      "extracted_sha256": "66effcd3fc89775e6da5a7df585cf65f1072399cec34eba1835a3899eaacfb15",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        53,
+        53
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 6,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "oecd",
+      "mode": "laif_native",
+      "original_sha256": "f35d85747b59c41424858536b566c3c66d0782e4d0036a1c3f6244ed5f259fe6",
+      "extracted_sha256": "66effcd3fc89775e6da5a7df585cf65f1072399cec34eba1835a3899eaacfb15",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        53,
+        53
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 6,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "dta",
+      "mode": "external_framework",
+      "original_sha256": "3165de723fc222c8e8f86fbd0562a07f930841795f4e83f3de3685f37697f21b",
+      "extracted_sha256": "b99136087ea79f03a22191abfe04051cb76b623996057e0c5ffd733c9a70319d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        59,
+        59
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 1,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "NOT_ESTABLISHED",
+            0
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "dta",
+      "mode": "laif_native",
+      "original_sha256": "3165de723fc222c8e8f86fbd0562a07f930841795f4e83f3de3685f37697f21b",
+      "extracted_sha256": "b99136087ea79f03a22191abfe04051cb76b623996057e0c5ffd733c9a70319d",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        59,
+        59
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "A.2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q3": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 1,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "NOT_ESTABLISHED",
+            0
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "laif",
+      "mode": "external_framework",
+      "original_sha256": "c373ed4f8bb76856ac274f40e0af1deadd990eeb68a9bc8b585eb74d7a3df407",
+      "extracted_sha256": "e63ec013da332a03e379e1dbf5bcc8f1a0c78b7d728e020700363c479d01d5ff",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        98,
+        98
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.4": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.4": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 78,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.3": {
+          "before": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            2
+          ]
+        },
+        "Q2": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "laif",
+      "mode": "laif_native",
+      "original_sha256": "c373ed4f8bb76856ac274f40e0af1deadd990eeb68a9bc8b585eb74d7a3df407",
+      "extracted_sha256": "e63ec013da332a03e379e1dbf5bcc8f1a0c78b7d728e020700363c479d01d5ff",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        98,
+        98
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PROVISIONALLY_SUPPORTED",
+          3
+        ],
+        "A.4": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.4": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "Q1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 78,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.3": {
+          "before": [
+            "PROVISIONALLY_SUPPORTED",
+            3
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            2
+          ]
+        },
+        "Q2": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "clinical",
+      "mode": "external_framework",
+      "original_sha256": "f66bb72a82b3a447db9e35b15818f349019dd86fc886a9a2593c676b588c5836",
+      "extracted_sha256": "f66bb72a82b3a447db9e35b15818f349019dd86fc886a9a2593c676b588c5836",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        76,
+        76
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 32,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            2
+          ]
+        },
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            2
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            1
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            2
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "source": "clinical",
+      "mode": "laif_native",
+      "original_sha256": "f66bb72a82b3a447db9e35b15818f349019dd86fc886a9a2593c676b588c5836",
+      "extracted_sha256": "f66bb72a82b3a447db9e35b15818f349019dd86fc886a9a2593c676b588c5836",
+      "eligibility": [
+        true,
+        true
+      ],
+      "rubric_scores": [
+        76,
+        76
+      ],
+      "formal_native_field": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criteria_before": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "G.1": [
+          "PARTIAL_SUPPORT",
+          0
+        ]
+      },
+      "criteria_after": {
+        "A.1": [
+          "PARTIAL_SUPPORT",
+          2
+        ],
+        "A.2": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.3": [
+          "PARTIAL_SUPPORT",
+          1
+        ],
+        "A.4": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q1": [
+          "NOT_ESTABLISHED",
+          0
+        ],
+        "Q2": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "Q3": [
+          "PARTIAL_SUPPORT",
+          0
+        ],
+        "G.1": [
+          "NOT_ESTABLISHED",
+          0
+        ]
+      },
+      "witness_checks": {
+        "witnesses": 32,
+        "operative_subspans": 0,
+        "governing_lists": 0,
+        "linked_clauses": 0
+      },
+      "closed_source_promotions": [],
+      "changes": {
+        "A.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            1
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            2
+          ]
+        },
+        "A.3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            2
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            1
+          ]
+        },
+        "Q3": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            2
+          ],
+          "after": [
+            "PARTIAL_SUPPORT",
+            0
+          ]
+        },
+        "G.1": {
+          "before": [
+            "PARTIAL_SUPPORT",
+            0
+          ],
+          "after": [
+            "NOT_ESTABLISHED",
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "unique_component_changes_with_source_spans": [
+    {
+      "source": "equivalent",
+      "criterion": "A.1",
+      "component": "explanations of decisions or outputs",
+      "baseline": {
+        "supported": false,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": true,
+        "contrary": false
+      },
+      "baseline_directional_spans": [],
+      "candidate_directional_spans": [
+        {
+          "start_char": 169,
+          "end_char": 256,
+          "quote_sha256": "8aa33aa9e3e9fd04ad3d7484e52c6fff3a3c0b7855a8fe4c45315a04f4e23fba",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 4
+        },
+        {
+          "start_char": 337,
+          "end_char": 415,
+          "quote_sha256": "773c46b3b37708d94065a93535be363e65b04a1350d08db18c82c929799138ef",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 6
+        }
+      ]
+    },
+    {
+      "source": "equivalent",
+      "criterion": "A.1",
+      "component": "uncertainty and limitations",
+      "baseline": {
+        "supported": false,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": true,
+        "contrary": false
+      },
+      "baseline_directional_spans": [],
+      "candidate_directional_spans": [
+        {
+          "start_char": 257,
+          "end_char": 336,
+          "quote_sha256": "5d175f32435eea9c090705ea6ea46e5e3538eb4dd4c26a28fece309ef7efd73c",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 5
+        }
+      ]
+    },
+    {
+      "source": "equivalent",
+      "criterion": "A.1",
+      "component": "access for affected people",
+      "baseline": {
+        "supported": false,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": true,
+        "contrary": false
+      },
+      "baseline_directional_spans": [],
+      "candidate_directional_spans": [
+        {
+          "start_char": 337,
+          "end_char": 415,
+          "quote_sha256": "773c46b3b37708d94065a93535be363e65b04a1350d08db18c82c929799138ef",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 6
+        }
+      ]
+    },
+    {
+      "source": "training_only",
+      "criterion": "A.1",
+      "component": "explanations of decisions or outputs",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 169,
+          "end_char": 254,
+          "quote_sha256": "091968a63c009b3b24213675bd44791f284c818f7b4c46cea95331695dfa2aad",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 4
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "training_only",
+      "criterion": "A.1",
+      "component": "uncertainty and limitations",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 255,
+          "end_char": 366,
+          "quote_sha256": "0cc4efcdc61e0971c9b4af9133bdf15a3aa60251c78a8ad882e0a555bd8a2ff7",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 5
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "training_only",
+      "criterion": "A.1",
+      "component": "access for affected people",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 367,
+          "end_char": 502,
+          "quote_sha256": "3b9f8edb941a638f0485dee3d70191c53a3648bf265f3dff629ad88f28606a6b",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 6
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "nist",
+      "criterion": "A.1",
+      "component": "explanations of decisions or outputs",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 75056,
+          "end_char": 75257,
+          "quote_sha256": "302f1f37cf8d2f51ed44aa1b811b1eca9ee7c714916ce07fa5e512c633ea8cff",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 279
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "nist",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 58051,
+          "end_char": 58249,
+          "quote_sha256": "8a873724d01f5b334728e7e44c0b9f4714b6e7c3ebe4f16ebc8f085ab06abbb3",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 207
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "dta",
+      "criterion": "A.3",
+      "component": "defined operating boundaries",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 25548,
+          "end_char": 25634,
+          "quote_sha256": "c49e3b0aff6a93cd5ad23fadec85ab454dd91bd63c51b30144c4f6e83b3016c2",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 668
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "laif",
+      "criterion": "A.3",
+      "component": "escalation to an authorised person",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 17153,
+          "end_char": 17791,
+          "quote_sha256": "595ec611fa0bed278fdbcd23c75ace39b2837b8e5eee83cfbaadfea094b8719e",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 47
+        },
+        {
+          "start_char": 36912,
+          "end_char": 37058,
+          "quote_sha256": "f19db78d5b6f857b364f4308a55d620e7b3d5be838844fe0213470615e5b5df8",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 85
+        },
+        {
+          "start_char": 37059,
+          "end_char": 37254,
+          "quote_sha256": "c577dd499550aed4d5414bf6a909f30a27cd1f9ef50be76da27b7502d4804df0",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 85
+        },
+        {
+          "start_char": 37255,
+          "end_char": 37523,
+          "quote_sha256": "52ebdf6fc7231863011cb90ef146e1e96b8c8bf9006c5f597a933dd7245b883e",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 85
+        },
+        {
+          "start_char": 65199,
+          "end_char": 65721,
+          "quote_sha256": "019691f9337fe717a55c34b117b5c43a050e26dacbd01f989bd4a46c288a0859",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 145
+        },
+        {
+          "start_char": 77906,
+          "end_char": 78601,
+          "quote_sha256": "8bca8307c02656389ea5390e0e92e3baac5cd36929c6aa3bd53a241e349b9bd1",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 176
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "laif",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 47277,
+          "end_char": 47390,
+          "quote_sha256": "64a19549cdc2c743456d66eb0ef8e035d6f8e91d17badce0c5bd1215d6457b7f",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 109
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "laif",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 36165,
+          "end_char": 36461,
+          "quote_sha256": "6e2accde4e0e7b1402bad5fb52c833e314f5f593637767e20b39638565221b04",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 84
+        },
+        {
+          "start_char": 51522,
+          "end_char": 51604,
+          "quote_sha256": "f2d4dbb74240d987545f9f731144890190b04bebd2395bd4dd8c08d1ac63f803",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 120
+        },
+        {
+          "start_char": 51605,
+          "end_char": 51852,
+          "quote_sha256": "508f83be51d063ddcf01ecf0a359dc39eacf54a765e10215d7ae7df282402697",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 120
+        },
+        {
+          "start_char": 52344,
+          "end_char": 52843,
+          "quote_sha256": "2b887ef33c47ce2b2cad15cf4cbd02a0c9c23ebcca9e243f50c5eeec972e71c5",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 122
+        },
+        {
+          "start_char": 65199,
+          "end_char": 65721,
+          "quote_sha256": "019691f9337fe717a55c34b117b5c43a050e26dacbd01f989bd4a46c288a0859",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 145
+        },
+        {
+          "start_char": 74092,
+          "end_char": 74279,
+          "quote_sha256": "e6495797ca29088795f83d017ac366fc0b2a38a4337a9bc5642267b6f325db2a",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 169
+        },
+        {
+          "start_char": 77117,
+          "end_char": 77883,
+          "quote_sha256": "102a01d70145d9afa62ef9f555015e7ec2414eec0db637e78724bd8f830537a0",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 175
+        },
+        {
+          "start_char": 78704,
+          "end_char": 79485,
+          "quote_sha256": "e3da2923bdf80c9b817102f6201275b5ff04d479143f2d879a426afc1f4916e2",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 178
+        },
+        {
+          "start_char": 95794,
+          "end_char": 95912,
+          "quote_sha256": "73dcd335f518f665fdeb3a4b92a81cb7a4b7c20a36640d8e564ccf2231b69905",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 225
+        },
+        {
+          "start_char": 97081,
+          "end_char": 97392,
+          "quote_sha256": "1fb85f6589942474156de0f33b4783b3d6130843528b662aae84238ec5cee4f2",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 229
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "laif",
+      "criterion": "G.1",
+      "component": "review of the governance actors themselves",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 65199,
+          "end_char": 65721,
+          "quote_sha256": "019691f9337fe717a55c34b117b5c43a050e26dacbd01f989bd4a46c288a0859",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 145
+        },
+        {
+          "start_char": 77906,
+          "end_char": 78601,
+          "quote_sha256": "8bca8307c02656389ea5390e0e92e3baac5cd36929c6aa3bd53a241e349b9bd1",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 176
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "clinical",
+      "criterion": "A.1",
+      "component": "uncertainty and limitations",
+      "baseline": {
+        "supported": false,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": true,
+        "contrary": false
+      },
+      "baseline_directional_spans": [],
+      "candidate_directional_spans": [
+        {
+          "start_char": 4999,
+          "end_char": 5308,
+          "quote_sha256": "959635dd1bfd39cfd43b96d582626bf2ae7329ac84e54af7f3853c99be3bad6f",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 21
+        }
+      ]
+    },
+    {
+      "source": "clinical",
+      "criterion": "A.3",
+      "component": "escalation to an authorised person",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 26878,
+          "end_char": 26966,
+          "quote_sha256": "8a195cc94acefd48622c99fd6f02090fcb057843ca65926550067204e03a7f77",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 84
+        },
+        {
+          "start_char": 26967,
+          "end_char": 27193,
+          "quote_sha256": "2f42b8f69601b197d10e029c42c3d354e9e60423d66c5dcb69c0bfad42dcd644",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 84
+        },
+        {
+          "start_char": 31067,
+          "end_char": 31359,
+          "quote_sha256": "a9cbe7d0244ca5f924e6dfb65062fe55533a772607d1535894d97f880a90b952",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 94
+        },
+        {
+          "start_char": 32333,
+          "end_char": 32447,
+          "quote_sha256": "63322e8f77dbea0b66d7810fb40715ffe58e2c8b127e409333c42e2797509022",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 96
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "clinical",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 19631,
+          "end_char": 19935,
+          "quote_sha256": "eaa82f029ac7b420181eb62a54a32763c91be04dee410bfa822126f710cfbefe",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 59
+        },
+        {
+          "start_char": 20106,
+          "end_char": 20323,
+          "quote_sha256": "ab455630e7488531172d389bc1c8af66f46fda6208e3716b80accf32420b8b7c",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 60
+        }
+      ],
+      "candidate_directional_spans": []
+    },
+    {
+      "source": "clinical",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "baseline": {
+        "supported": true,
+        "contrary": false
+      },
+      "candidate": {
+        "supported": false,
+        "contrary": false
+      },
+      "baseline_directional_spans": [
+        {
+          "start_char": 19631,
+          "end_char": 19935,
+          "quote_sha256": "eaa82f029ac7b420181eb62a54a32763c91be04dee410bfa822126f710cfbefe",
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "extracted_line": 59
+        }
+      ],
+      "candidate_directional_spans": []
+    }
+  ]
+}

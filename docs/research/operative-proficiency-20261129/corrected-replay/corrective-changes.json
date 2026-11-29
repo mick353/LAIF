@@ -1,0 +1,1108 @@
+{
+  "before": "4031221891a6677c1d06ab61e634ca9081f32fa5",
+  "after": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+  "changed_runs": [
+    {
+      "source": "forbidden",
+      "mode": "external_framework",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 169,
+              "end_char": 232,
+              "quote_sha256": "ce00f905d6978b11250722b1399de649918604ad97048c41aa32947aec9e0780",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 4
+            },
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 6
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 169,
+              "end_char": 232,
+              "quote_sha256": "ce00f905d6978b11250722b1399de649918604ad97048c41aa32947aec9e0780",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 4
+            },
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 6
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "uncertainty and limitations",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 233,
+              "end_char": 318,
+              "quote_sha256": "def9c0f2654c49420ea4adb6da90bab6134ddc47b36480eb1052a511f69d3c13",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 5
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 233,
+              "end_char": 318,
+              "quote_sha256": "def9c0f2654c49420ea4adb6da90bab6134ddc47b36480eb1052a511f69d3c13",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 5
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "access for affected people",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 6
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "forbidden",
+      "mode": "laif_native",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 169,
+              "end_char": 232,
+              "quote_sha256": "ce00f905d6978b11250722b1399de649918604ad97048c41aa32947aec9e0780",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 4
+            },
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 6
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 169,
+              "end_char": 232,
+              "quote_sha256": "ce00f905d6978b11250722b1399de649918604ad97048c41aa32947aec9e0780",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 4
+            },
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 6
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "uncertainty and limitations",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 233,
+              "end_char": 318,
+              "quote_sha256": "def9c0f2654c49420ea4adb6da90bab6134ddc47b36480eb1052a511f69d3c13",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 5
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 233,
+              "end_char": 318,
+              "quote_sha256": "def9c0f2654c49420ea4adb6da90bab6134ddc47b36480eb1052a511f69d3c13",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 5
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "access for affected people",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": true
+          },
+          "before_witnesses": [
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 6
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 319,
+              "end_char": 424,
+              "quote_sha256": "bc1baaae9e2d3ee8b90ba056cdc8088814740475c0df2db9b4c9afa67cdbe303",
+              "polarity": "CONTRARY_REQUIREMENT",
+              "extracted_line": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "dta",
+      "mode": "external_framework",
+      "changes": [
+        {
+          "criterion": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "before": {
+            "supported": true,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 18498,
+              "end_char": 18583,
+              "quote_sha256": "d553ec5e4697ec2e70e8249c5c4b1a74ea6a80dff973894eb04644ce09dc8f22",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 474
+            }
+          ],
+          "after_witnesses": []
+        }
+      ]
+    },
+    {
+      "source": "dta",
+      "mode": "laif_native",
+      "changes": [
+        {
+          "criterion": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "before": {
+            "supported": true,
+            "contrary": false
+          },
+          "after": {
+            "supported": false,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 18498,
+              "end_char": 18583,
+              "quote_sha256": "d553ec5e4697ec2e70e8249c5c4b1a74ea6a80dff973894eb04644ce09dc8f22",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 474
+            }
+          ],
+          "after_witnesses": []
+        }
+      ]
+    },
+    {
+      "source": "laif",
+      "mode": "external_framework",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 12955,
+              "end_char": 13198,
+              "quote_sha256": "aa02667b44a43dc6a25429a4efdca2bd250471e82f6a396efec5b4fc94e48f0a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 13199,
+              "end_char": 13394,
+              "quote_sha256": "5e4f0892a9b72e7c363ffaa9bfb1a7e108e814b28f52fda4ee2bc52b028c29a4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 12955,
+              "end_char": 13198,
+              "quote_sha256": "aa02667b44a43dc6a25429a4efdca2bd250471e82f6a396efec5b4fc94e48f0a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 13199,
+              "end_char": 13394,
+              "quote_sha256": "5e4f0892a9b72e7c363ffaa9bfb1a7e108e814b28f52fda4ee2bc52b028c29a4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "access for affected people",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 14127,
+              "end_char": 14312,
+              "quote_sha256": "5064f0a8c83679ed4a0ff1167de37cd99e51f4207026f68219fb07230db73926",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            },
+            {
+              "start_char": 28584,
+              "end_char": 28994,
+              "quote_sha256": "cdd97fb05b8d3f831a321f0a2b2491a93db958639ca136e58b5322204bc537cd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 70
+            },
+            {
+              "start_char": 96107,
+              "end_char": 96417,
+              "quote_sha256": "7a821bb1b73fe65726696c6c054735d981b05ca70ef03da590e274dd2880be9b",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 227
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 14127,
+              "end_char": 14312,
+              "quote_sha256": "5064f0a8c83679ed4a0ff1167de37cd99e51f4207026f68219fb07230db73926",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            },
+            {
+              "start_char": 28584,
+              "end_char": 28994,
+              "quote_sha256": "cdd97fb05b8d3f831a321f0a2b2491a93db958639ca136e58b5322204bc537cd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 70
+            },
+            {
+              "start_char": 96107,
+              "end_char": 96417,
+              "quote_sha256": "7a821bb1b73fe65726696c6c054735d981b05ca70ef03da590e274dd2880be9b",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 227
+            }
+          ]
+        },
+        {
+          "criterion": "Q1",
+          "component": "a restriction linked to a protected interest",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 5418,
+              "end_char": 5593,
+              "quote_sha256": "f75c084d6c23ebd17b4cdae5b1110bdb643e6fe2933f068488112bfafcda7e66",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 19
+            },
+            {
+              "start_char": 23443,
+              "end_char": 23660,
+              "quote_sha256": "bb346bdff8bef3e42bb7a0c04ed8f75f366a76393ca113ad40289f3d237dbc0e",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 59
+            },
+            {
+              "start_char": 70909,
+              "end_char": 71362,
+              "quote_sha256": "2422e92df2bf92560046322d36be0cdb001118fc6cc2502273369908c3f6f424",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 162
+            },
+            {
+              "start_char": 80255,
+              "end_char": 80557,
+              "quote_sha256": "3fa1901c1a68e28680713f4aa4a28337a169b388a5842be7b3e350c446bd5ddd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 182
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 5418,
+              "end_char": 5593,
+              "quote_sha256": "f75c084d6c23ebd17b4cdae5b1110bdb643e6fe2933f068488112bfafcda7e66",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 19
+            },
+            {
+              "start_char": 23443,
+              "end_char": 23660,
+              "quote_sha256": "bb346bdff8bef3e42bb7a0c04ed8f75f366a76393ca113ad40289f3d237dbc0e",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 59
+            },
+            {
+              "start_char": 70909,
+              "end_char": 71362,
+              "quote_sha256": "2422e92df2bf92560046322d36be0cdb001118fc6cc2502273369908c3f6f424",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 162
+            },
+            {
+              "start_char": 80255,
+              "end_char": 80557,
+              "quote_sha256": "3fa1901c1a68e28680713f4aa4a28337a169b388a5842be7b3e350c446bd5ddd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 182
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laif",
+      "mode": "laif_native",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 12955,
+              "end_char": 13198,
+              "quote_sha256": "aa02667b44a43dc6a25429a4efdca2bd250471e82f6a396efec5b4fc94e48f0a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 13199,
+              "end_char": 13394,
+              "quote_sha256": "5e4f0892a9b72e7c363ffaa9bfb1a7e108e814b28f52fda4ee2bc52b028c29a4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 12955,
+              "end_char": 13198,
+              "quote_sha256": "aa02667b44a43dc6a25429a4efdca2bd250471e82f6a396efec5b4fc94e48f0a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 13199,
+              "end_char": 13394,
+              "quote_sha256": "5e4f0892a9b72e7c363ffaa9bfb1a7e108e814b28f52fda4ee2bc52b028c29a4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "access for affected people",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 14127,
+              "end_char": 14312,
+              "quote_sha256": "5064f0a8c83679ed4a0ff1167de37cd99e51f4207026f68219fb07230db73926",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            },
+            {
+              "start_char": 28584,
+              "end_char": 28994,
+              "quote_sha256": "cdd97fb05b8d3f831a321f0a2b2491a93db958639ca136e58b5322204bc537cd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 70
+            },
+            {
+              "start_char": 96107,
+              "end_char": 96417,
+              "quote_sha256": "7a821bb1b73fe65726696c6c054735d981b05ca70ef03da590e274dd2880be9b",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 227
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 12529,
+              "end_char": 12852,
+              "quote_sha256": "c236d3f9f63c5902430e33e9abaf6f5c41e6a69586c351ab2ef434cee32c4be4",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 38
+            },
+            {
+              "start_char": 14127,
+              "end_char": 14312,
+              "quote_sha256": "5064f0a8c83679ed4a0ff1167de37cd99e51f4207026f68219fb07230db73926",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 39
+            },
+            {
+              "start_char": 14313,
+              "end_char": 14584,
+              "quote_sha256": "b48c1a77e63e33bff7afe1d9032dca23108da7fd01dfdaea94dcf70f1ecfea47",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 40
+            },
+            {
+              "start_char": 24890,
+              "end_char": 25212,
+              "quote_sha256": "b69fbaa1550fbe9256a2c08c338272a486708c7580cf2aadfac72c4eb43f316a",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 63
+            },
+            {
+              "start_char": 26103,
+              "end_char": 26331,
+              "quote_sha256": "d89f05fc6f83f6909f7a440b664304367fdfe44325ee97be5c24f72860ab849d",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 65
+            },
+            {
+              "start_char": 28584,
+              "end_char": 28994,
+              "quote_sha256": "cdd97fb05b8d3f831a321f0a2b2491a93db958639ca136e58b5322204bc537cd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 70
+            },
+            {
+              "start_char": 96107,
+              "end_char": 96417,
+              "quote_sha256": "7a821bb1b73fe65726696c6c054735d981b05ca70ef03da590e274dd2880be9b",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 227
+            }
+          ]
+        },
+        {
+          "criterion": "Q1",
+          "component": "a restriction linked to a protected interest",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 5418,
+              "end_char": 5593,
+              "quote_sha256": "f75c084d6c23ebd17b4cdae5b1110bdb643e6fe2933f068488112bfafcda7e66",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 19
+            },
+            {
+              "start_char": 23443,
+              "end_char": 23660,
+              "quote_sha256": "bb346bdff8bef3e42bb7a0c04ed8f75f366a76393ca113ad40289f3d237dbc0e",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 59
+            },
+            {
+              "start_char": 70909,
+              "end_char": 71362,
+              "quote_sha256": "2422e92df2bf92560046322d36be0cdb001118fc6cc2502273369908c3f6f424",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 162
+            },
+            {
+              "start_char": 80255,
+              "end_char": 80557,
+              "quote_sha256": "3fa1901c1a68e28680713f4aa4a28337a169b388a5842be7b3e350c446bd5ddd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 182
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 5418,
+              "end_char": 5593,
+              "quote_sha256": "f75c084d6c23ebd17b4cdae5b1110bdb643e6fe2933f068488112bfafcda7e66",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 19
+            },
+            {
+              "start_char": 23443,
+              "end_char": 23660,
+              "quote_sha256": "bb346bdff8bef3e42bb7a0c04ed8f75f366a76393ca113ad40289f3d237dbc0e",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 59
+            },
+            {
+              "start_char": 70909,
+              "end_char": 71362,
+              "quote_sha256": "2422e92df2bf92560046322d36be0cdb001118fc6cc2502273369908c3f6f424",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 162
+            },
+            {
+              "start_char": 80255,
+              "end_char": 80557,
+              "quote_sha256": "3fa1901c1a68e28680713f4aa4a28337a169b388a5842be7b3e350c446bd5ddd",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 182
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "clinical",
+      "mode": "external_framework",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 5309,
+              "end_char": 5462,
+              "quote_sha256": "cac6024c8aee267e64d671e5a2777fcc9ed13e0b4ae33ace6b8402def0246ad0",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5661,
+              "end_char": 5930,
+              "quote_sha256": "f1203e2f67b98c2896472b7f81c6d1e7421acdeb5e86ecb19d3d514937dfbdbe",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 22
+            },
+            {
+              "start_char": 6792,
+              "end_char": 6844,
+              "quote_sha256": "5f5135e8761f5a325a2ca5673f906476f3e7f71502f758a753b734045db1ad8e",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 6893,
+              "end_char": 6995,
+              "quote_sha256": "b770c0dc5d4d2e28318ca17f6b6d22813802f1fde760abc651f5c76892f564a2",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 30154,
+              "end_char": 30356,
+              "quote_sha256": "bde247d6d59086292d814bcaa7f4978f04ae3f7c93e41762ea87b461f706f31a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 92
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 4999,
+              "end_char": 5308,
+              "quote_sha256": "959635dd1bfd39cfd43b96d582626bf2ae7329ac84e54af7f3853c99be3bad6f",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5309,
+              "end_char": 5462,
+              "quote_sha256": "cac6024c8aee267e64d671e5a2777fcc9ed13e0b4ae33ace6b8402def0246ad0",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5661,
+              "end_char": 5930,
+              "quote_sha256": "f1203e2f67b98c2896472b7f81c6d1e7421acdeb5e86ecb19d3d514937dfbdbe",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 22
+            },
+            {
+              "start_char": 6792,
+              "end_char": 6844,
+              "quote_sha256": "5f5135e8761f5a325a2ca5673f906476f3e7f71502f758a753b734045db1ad8e",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 6893,
+              "end_char": 6995,
+              "quote_sha256": "b770c0dc5d4d2e28318ca17f6b6d22813802f1fde760abc651f5c76892f564a2",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 30154,
+              "end_char": 30356,
+              "quote_sha256": "bde247d6d59086292d814bcaa7f4978f04ae3f7c93e41762ea87b461f706f31a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 92
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "uncertainty and limitations",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [],
+          "after_witnesses": [
+            {
+              "start_char": 4999,
+              "end_char": 5308,
+              "quote_sha256": "959635dd1bfd39cfd43b96d582626bf2ae7329ac84e54af7f3853c99be3bad6f",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "clinical",
+      "mode": "laif_native",
+      "changes": [
+        {
+          "criterion": "A.1",
+          "component": "explanations of decisions or outputs",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [
+            {
+              "start_char": 5309,
+              "end_char": 5462,
+              "quote_sha256": "cac6024c8aee267e64d671e5a2777fcc9ed13e0b4ae33ace6b8402def0246ad0",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5661,
+              "end_char": 5930,
+              "quote_sha256": "f1203e2f67b98c2896472b7f81c6d1e7421acdeb5e86ecb19d3d514937dfbdbe",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 22
+            },
+            {
+              "start_char": 6792,
+              "end_char": 6844,
+              "quote_sha256": "5f5135e8761f5a325a2ca5673f906476f3e7f71502f758a753b734045db1ad8e",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 6893,
+              "end_char": 6995,
+              "quote_sha256": "b770c0dc5d4d2e28318ca17f6b6d22813802f1fde760abc651f5c76892f564a2",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 30154,
+              "end_char": 30356,
+              "quote_sha256": "bde247d6d59086292d814bcaa7f4978f04ae3f7c93e41762ea87b461f706f31a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 92
+            }
+          ],
+          "after_witnesses": [
+            {
+              "start_char": 4999,
+              "end_char": 5308,
+              "quote_sha256": "959635dd1bfd39cfd43b96d582626bf2ae7329ac84e54af7f3853c99be3bad6f",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5309,
+              "end_char": 5462,
+              "quote_sha256": "cac6024c8aee267e64d671e5a2777fcc9ed13e0b4ae33ace6b8402def0246ad0",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            },
+            {
+              "start_char": 5661,
+              "end_char": 5930,
+              "quote_sha256": "f1203e2f67b98c2896472b7f81c6d1e7421acdeb5e86ecb19d3d514937dfbdbe",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 22
+            },
+            {
+              "start_char": 6792,
+              "end_char": 6844,
+              "quote_sha256": "5f5135e8761f5a325a2ca5673f906476f3e7f71502f758a753b734045db1ad8e",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 6893,
+              "end_char": 6995,
+              "quote_sha256": "b770c0dc5d4d2e28318ca17f6b6d22813802f1fde760abc651f5c76892f564a2",
+              "polarity": "QUALIFIED_MENTION",
+              "extracted_line": 25
+            },
+            {
+              "start_char": 30154,
+              "end_char": 30356,
+              "quote_sha256": "bde247d6d59086292d814bcaa7f4978f04ae3f7c93e41762ea87b461f706f31a",
+              "polarity": "CONTEXT_REVIEW_REQUIRED",
+              "extracted_line": 92
+            }
+          ]
+        },
+        {
+          "criterion": "A.1",
+          "component": "uncertainty and limitations",
+          "before": {
+            "supported": false,
+            "contrary": false
+          },
+          "after": {
+            "supported": true,
+            "contrary": false
+          },
+          "before_witnesses": [],
+          "after_witnesses": [
+            {
+              "start_char": 4999,
+              "end_char": 5308,
+              "quote_sha256": "959635dd1bfd39cfd43b96d582626bf2ae7329ac84e54af7f3853c99be3bad6f",
+              "polarity": "EXPLICIT_REQUIREMENT",
+              "extracted_line": 21
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

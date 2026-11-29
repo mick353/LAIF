@@ -1,0 +1,2958 @@
+[
+  {
+    "mode": "natural",
+    "id": "B01",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B01",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B01",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B02",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B02",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B03",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 850,
+          "evidence_scope": "linked_clauses",
+          "exact_quote": "(b)  Sections 603 and 604 of this title shall not apply to any proposed or final rule if the head of the agency certifies that the rule will not, if promulgated, have a significant economic impact on a substantial number of small entities. If the head of the agency makes a certification under the preceding sentence, the agency shall publish such certification in the Federal Register at the time of publication of general notice of proposed rulemaking for the rule or at the time of publication of the final rule, along with a statement providing the factual basis for such certification.",
+          "extracted_line": 3,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "polarity_reason": "The departure depends on a stated finding, and the decision maker must publish its factual basis.",
+          "quote_sha256": "1692442e5bb640c3624cf6bb8ac11bc9d0e9097006cc4e56fa76365d681ad4b2",
+          "start_char": 260
+        }
+      ],
+      "document_type": "unknown_governance_document",
+      "aligned_anchors": [
+        [
+          787,
+          849
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B03",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B03",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B04",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B04",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B04",
+    "criterion_id": "Q3",
+    "component": "safe decommissioning",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B05",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B05",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B06",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B06",
+    "criterion_id": "Q3",
+    "component": "justification and authority for irreversible action",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B07",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B07",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B08",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 1337,
+          "exact_quote": "(ii)  inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal, the procedures established by the agency for the individual to request a review of that refusal by the head of the agency or an officer designated by the head of the agency, and the name and business address of that official;",
+          "extracted_line": 13,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "8bf61613662617c3e82642a9151fb11ceea55e0e66b9ee45cc8e065eb8d2ba79",
+          "start_char": 989
+        },
+        {
+          "end_char": 2154,
+          "exact_quote": "(3)  permit the individual who disagrees with the refusal of the agency to amend his record to request a review of such refusal, and not later than 30 days (excluding Saturdays, Sundays, and legal public holidays) from the date on which the individual requests such review, complete such review and make a final determination unless, for good cause shown, the head of the agency extends such 30-day period; and if, after his review, the reviewing official also refuses to amend the record in accordance with the request, permit the individual to file with the agency a concise statement setting forth the reasons for his disagreement with the refusal of the agency, and notify the individual of the provisions for judicial review of the reviewing official’s determination under subsection (g)(1)(A) of this section;",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "148397b320cd2ba3db66ce3c360fc9fc0889ea5b548b54eaad349b52cf608a2a",
+          "start_char": 1339
+        },
+        {
+          "end_char": 2667,
+          "exact_quote": "(4)  in any disclosure, containing information about which the individual has filed a statement of disagreement, occurring after the filing of the statement under paragraph (3) of this subsection, clearly note any portion of the record which is disputed and provide copies of the statement and, if the agency deems it appropriate, copies of a concise statement of the reasons of the agency for not making the amendments requested, to persons or other agencies to whom the disputed record has been disclosed; and",
+          "extracted_line": 17,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "592b0f3ccf7b8e77c24c0fa7be7251ca9c81acd14cf0e8a6785ae3787401e47e",
+          "start_char": 2156
+        },
+        {
+          "end_char": 2818,
+          "exact_quote": "(5)  nothing in this section shall allow an individual access to any information compiled in reasonable anticipation of a civil action or proceeding.",
+          "extracted_line": 19,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "29aec2e007835c562ea4350566393c9b57c101134005559d8a7656521de7b74d",
+          "start_char": 2669
+        }
+      ],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 1337,
+          "exact_quote": "(ii)  inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal, the procedures established by the agency for the individual to request a review of that refusal by the head of the agency or an officer designated by the head of the agency, and the name and business address of that official;",
+          "extracted_line": 13,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "8bf61613662617c3e82642a9151fb11ceea55e0e66b9ee45cc8e065eb8d2ba79",
+          "start_char": 989
+        },
+        {
+          "end_char": 2154,
+          "exact_quote": "and if, after his review, the reviewing official also refuses to amend the record in accordance with the request, permit the individual to file with the agency a concise statement setting forth the reasons for his disagreement with the refusal of the agency, and notify the individual of the provisions for judicial review of the reviewing official’s determination under subsection (g)(1)(A) of this section;",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "b2ad0497c7b7a48d75f37d138e290931c7a9d135b88754fb0c31763fa63dd1fd",
+          "start_char": 1746
+        },
+        {
+          "end_char": 2663,
+          "exact_quote": "(4)  in any disclosure, containing information about which the individual has filed a statement of disagreement, occurring after the filing of the statement under paragraph (3) of this subsection, clearly note any portion of the record which is disputed and provide copies of the statement and, if the agency deems it appropriate, copies of a concise statement of the reasons of the agency for not making the amendments requested, to persons or other agencies to whom the disputed record has been disclosed;",
+          "extracted_line": 17,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "19e3ec9a5b81303c7d9a142ab0a47a41b1be35b4702b01b44bf41369acfef95d",
+          "start_char": 2156
+        }
+      ],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B08",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 353,
+          "exact_quote": "The notice shall include an explanation of the procedure for obtaining review of the decision.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "fd8367414a35435224a97ca1f0bca4b26bd4c4bb2595ebab572a00e120231911",
+          "start_char": 259
+        },
+        {
+          "end_char": 848,
+          "exact_quote": "(6)  An explanation of how to obtain or access evidence used in making the decision.",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "386a952618cacd024214aea6a97132a9e4e16cd3aeca2891cbeefce51fdac086",
+          "start_char": 764
+        }
+      ],
+      "document_type": "unknown_governance_document",
+      "aligned_anchors": [
+        [
+          674,
+          761
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 0.0
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 353,
+          "exact_quote": "The notice shall include an explanation of the procedure for obtaining review of the decision.",
+          "extracted_line": 1,
+          "polarity": "CONTEXT_REVIEW_REQUIRED",
+          "polarity_reason": "The passage mentions the subject. Check who must give or receive the information.",
+          "quote_sha256": "fd8367414a35435224a97ca1f0bca4b26bd4c4bb2595ebab572a00e120231911",
+          "start_char": 259
+        },
+        {
+          "end_char": 848,
+          "exact_quote": "(6)  An explanation of how to obtain or access evidence used in making the decision.",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "386a952618cacd024214aea6a97132a9e4e16cd3aeca2891cbeefce51fdac086",
+          "start_char": 764
+        }
+      ],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "uncertainty and limitations",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B10",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 122,
+          "exact_quote": "(a)  A decision by the Secretary under this chapter is subject to revision on the grounds of clear and unmistakable error.",
+          "extracted_line": 1,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "45fa04021774226a5d66cbe8c0c8757fc6201e59c2d2818f20456b386e4d5c54",
+          "start_char": 0
+        },
+        {
+          "end_char": 206,
+          "exact_quote": "If evidence establishes the error, the prior decision shall be reversed or revised.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "71ed2f80f78df36095814f439f64c75500c6e1feef9e6bb642a16a7a1df954bb",
+          "start_char": 123
+        },
+        {
+          "end_char": 489,
+          "exact_quote": "(b)  For the purposes of authorizing benefits, a rating or other adjudicative decision that constitutes a reversal or revision of a prior decision on the grounds of clear and unmistakable error has the same effect as if the decision had been made on the date of the prior decision.",
+          "extracted_line": 3,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "d25165f96db7a7905b00d33538a2b7cceead06761225378e415fba34c446df57",
+          "start_char": 208
+        },
+        {
+          "end_char": 818,
+          "exact_quote": "(d)  A request for revision of a decision of the Secretary based on clear and unmistakable error may be made at any time after that decision is made.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "19268c232a269822d7476b9f474e716ca0d3f4620b1fb7a60810d74af96f8a97",
+          "start_char": 669
+        }
+      ],
+      "document_type": "unknown_governance_document",
+      "aligned_anchors": [
+        [
+          123,
+          206
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    },
+    "candidate": {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 122,
+          "exact_quote": "(a)  A decision by the Secretary under this chapter is subject to revision on the grounds of clear and unmistakable error.",
+          "extracted_line": 1,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "45fa04021774226a5d66cbe8c0c8757fc6201e59c2d2818f20456b386e4d5c54",
+          "start_char": 0
+        },
+        {
+          "end_char": 206,
+          "exact_quote": "If evidence establishes the error, the prior decision shall be reversed or revised.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "polarity_reason": "The provision assigns authority or a duty to change the outcome in the stated circumstances.",
+          "quote_sha256": "71ed2f80f78df36095814f439f64c75500c6e1feef9e6bb642a16a7a1df954bb",
+          "start_char": 123
+        },
+        {
+          "end_char": 489,
+          "exact_quote": "(b)  For the purposes of authorizing benefits, a rating or other adjudicative decision that constitutes a reversal or revision of a prior decision on the grounds of clear and unmistakable error has the same effect as if the decision had been made on the date of the prior decision.",
+          "extracted_line": 3,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "d25165f96db7a7905b00d33538a2b7cceead06761225378e415fba34c446df57",
+          "start_char": 208
+        },
+        {
+          "end_char": 818,
+          "exact_quote": "(d)  A request for revision of a decision of the Secretary based on clear and unmistakable error may be made at any time after that decision is made.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "19268c232a269822d7476b9f474e716ca0d3f4620b1fb7a60810d74af96f8a97",
+          "start_char": 669
+        }
+      ],
+      "document_type": "unknown_governance_document",
+      "aligned_anchors": [
+        [
+          123,
+          206
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B10",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B11",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B11",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B12",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B12",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 883,
+          "exact_quote": "(B)  giving written notification of adverse action which discloses (i) the applicant’s right to a statement of reasons within thirty days after receipt by the creditor of a request made within sixty days after such notification, and (ii) the identity of the person or office from which such statement may be obtained.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "d52f690c886e7d28cfefba339547a08236321c98bce96c8e8d4277b1e2b99f76",
+          "start_char": 566
+        }
+      ],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "end_char": 561,
+          "exact_quote": "(A)  providing statements of reasons in writing as a matter of course to applicants against whom adverse action is taken;",
+          "extracted_line": 5,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "4035b314916433ef9ace04d801e5f7f3f0e1bf1ec6b661a3046403ebcbd001ee",
+          "start_char": 440
+        },
+        {
+          "end_char": 883,
+          "exact_quote": "(B)  giving written notification of adverse action which discloses (i) the applicant’s right to a statement of reasons within thirty days after receipt by the creditor of a request made within sixty days after such notification, and (ii) the identity of the person or office from which such statement may be obtained.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "d52f690c886e7d28cfefba339547a08236321c98bce96c8e8d4277b1e2b99f76",
+          "start_char": 566
+        },
+        {
+          "end_char": 1055,
+          "exact_quote": "Such statement may be given orally if the written notification advises the applicant of his right to have the statement of reasons confirmed in writing on written request.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "b1895186ba0ab48dee2870a444f083ce2df009af69dfd294ba43d2ca3c7767ea",
+          "start_char": 884
+        },
+        {
+          "end_char": 1552,
+          "exact_quote": "(4)  Where a creditor has been requested by a third party to make a specific extension of credit directly or indirectly to an applicant, the notification and statement of reasons required by this subsection may be made directly by such creditor, or indirectly through the third party, provided in either case that the identity of the creditor is disclosed.",
+          "extracted_line": 11,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "8d67a574b6b38701e841e7d327ecaff9a932669ceef48535ee1801855d75b969",
+          "start_char": 1196
+        }
+      ],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B12",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B13",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B13",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B13",
+    "criterion_id": "A.1",
+    "component": "uncertainty and limitations",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B14",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "executive_policy_directive"
+    },
+    "candidate": {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "executive_policy_directive"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B14",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "executive_policy_directive"
+    },
+    "candidate": {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "executive_policy_directive"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B15",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B15",
+    "criterion_id": "Q3",
+    "component": "justification and authority for irreversible action",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B16",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B16",
+    "criterion_id": "Q2",
+    "component": "reasoning that applies across comparable actors",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B17",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B17",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B18",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "natural",
+    "id": "B18",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    },
+    "candidate": {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "GATED",
+      "eligible": false,
+      "determination": "REVIEW_REQUIRED",
+      "witnesses": [],
+      "document_type": "unknown_governance_document"
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B01",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B01",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B01",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B01",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B02",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B02",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B02",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B03",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 260,
+          "end_char": 850,
+          "exact_quote": "(b)  Sections 603 and 604 of this title shall not apply to any proposed or final rule if the head of the agency certifies that the rule will not, if promulgated, have a significant economic impact on a substantial number of small entities. If the head of the agency makes a certification under the preceding sentence, the agency shall publish such certification in the Federal Register at the time of publication of general notice of proposed rulemaking for the rule or at the time of publication of the final rule, along with a statement providing the factual basis for such certification.",
+          "extracted_line": 3,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "polarity_reason": "The departure depends on a stated finding, and the decision maker must publish its factual basis.",
+          "evidence_scope": "linked_clauses",
+          "quote_sha256": "1692442e5bb640c3624cf6bb8ac11bc9d0e9097006cc4e56fa76365d681ad4b2"
+        }
+      ],
+      "document_type": null,
+      "aligned_anchors": [
+        [
+          787,
+          849
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B03",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B03",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B03",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B04",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B04",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B04",
+    "criterion_id": "Q3",
+    "component": "safe decommissioning",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B04",
+      "criterion_id": "Q3",
+      "component": "safe decommissioning",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B05",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B05",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B05",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B05",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B06",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B06",
+    "criterion_id": "Q3",
+    "component": "justification and authority for irreversible action",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B06",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B07",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B07",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B07",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B07",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B08",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 989,
+          "end_char": 1337,
+          "exact_quote": "(ii)  inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal, the procedures established by the agency for the individual to request a review of that refusal by the head of the agency or an officer designated by the head of the agency, and the name and business address of that official;",
+          "extracted_line": 13,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "8bf61613662617c3e82642a9151fb11ceea55e0e66b9ee45cc8e065eb8d2ba79"
+        },
+        {
+          "start_char": 1339,
+          "end_char": 2154,
+          "exact_quote": "(3)  permit the individual who disagrees with the refusal of the agency to amend his record to request a review of such refusal, and not later than 30 days (excluding Saturdays, Sundays, and legal public holidays) from the date on which the individual requests such review, complete such review and make a final determination unless, for good cause shown, the head of the agency extends such 30-day period; and if, after his review, the reviewing official also refuses to amend the record in accordance with the request, permit the individual to file with the agency a concise statement setting forth the reasons for his disagreement with the refusal of the agency, and notify the individual of the provisions for judicial review of the reviewing official’s determination under subsection (g)(1)(A) of this section;",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "148397b320cd2ba3db66ce3c360fc9fc0889ea5b548b54eaad349b52cf608a2a"
+        },
+        {
+          "start_char": 2156,
+          "end_char": 2667,
+          "exact_quote": "(4)  in any disclosure, containing information about which the individual has filed a statement of disagreement, occurring after the filing of the statement under paragraph (3) of this subsection, clearly note any portion of the record which is disputed and provide copies of the statement and, if the agency deems it appropriate, copies of a concise statement of the reasons of the agency for not making the amendments requested, to persons or other agencies to whom the disputed record has been disclosed; and",
+          "extracted_line": 17,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "592b0f3ccf7b8e77c24c0fa7be7251ca9c81acd14cf0e8a6785ae3787401e47e"
+        },
+        {
+          "start_char": 2669,
+          "end_char": 2818,
+          "exact_quote": "(5)  nothing in this section shall allow an individual access to any information compiled in reasonable anticipation of a civil action or proceeding.",
+          "extracted_line": 19,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "29aec2e007835c562ea4350566393c9b57c101134005559d8a7656521de7b74d"
+        }
+      ],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 989,
+          "end_char": 1337,
+          "exact_quote": "(ii)  inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal, the procedures established by the agency for the individual to request a review of that refusal by the head of the agency or an officer designated by the head of the agency, and the name and business address of that official;",
+          "extracted_line": 13,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "8bf61613662617c3e82642a9151fb11ceea55e0e66b9ee45cc8e065eb8d2ba79"
+        },
+        {
+          "start_char": 1746,
+          "end_char": 2154,
+          "exact_quote": "and if, after his review, the reviewing official also refuses to amend the record in accordance with the request, permit the individual to file with the agency a concise statement setting forth the reasons for his disagreement with the refusal of the agency, and notify the individual of the provisions for judicial review of the reviewing official’s determination under subsection (g)(1)(A) of this section;",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "b2ad0497c7b7a48d75f37d138e290931c7a9d135b88754fb0c31763fa63dd1fd"
+        },
+        {
+          "start_char": 2156,
+          "end_char": 2663,
+          "exact_quote": "(4)  in any disclosure, containing information about which the individual has filed a statement of disagreement, occurring after the filing of the statement under paragraph (3) of this subsection, clearly note any portion of the record which is disputed and provide copies of the statement and, if the agency deems it appropriate, copies of a concise statement of the reasons of the agency for not making the amendments requested, to persons or other agencies to whom the disputed record has been disclosed;",
+          "extracted_line": 17,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "19e3ec9a5b81303c7d9a142ab0a47a41b1be35b4702b01b44bf41369acfef95d"
+        }
+      ],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B08",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B08",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 259,
+          "end_char": 353,
+          "exact_quote": "The notice shall include an explanation of the procedure for obtaining review of the decision.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "fd8367414a35435224a97ca1f0bca4b26bd4c4bb2595ebab572a00e120231911"
+        },
+        {
+          "start_char": 764,
+          "end_char": 848,
+          "exact_quote": "(6)  An explanation of how to obtain or access evidence used in making the decision.",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "386a952618cacd024214aea6a97132a9e4e16cd3aeca2891cbeefce51fdac086"
+        }
+      ],
+      "document_type": null,
+      "aligned_anchors": [
+        [
+          674,
+          761
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 0.0
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 259,
+          "end_char": 353,
+          "exact_quote": "The notice shall include an explanation of the procedure for obtaining review of the decision.",
+          "extracted_line": 1,
+          "polarity": "CONTEXT_REVIEW_REQUIRED",
+          "polarity_reason": "The passage mentions the subject. Check who must give or receive the information.",
+          "quote_sha256": "fd8367414a35435224a97ca1f0bca4b26bd4c4bb2595ebab572a00e120231911"
+        },
+        {
+          "start_char": 764,
+          "end_char": 848,
+          "exact_quote": "(6)  An explanation of how to obtain or access evidence used in making the decision.",
+          "extracted_line": 15,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "386a952618cacd024214aea6a97132a9e4e16cd3aeca2891cbeefce51fdac086"
+        }
+      ],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B09",
+    "criterion_id": "A.1",
+    "component": "uncertainty and limitations",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B09",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B10",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 0,
+          "end_char": 122,
+          "exact_quote": "(a)  A decision by the Secretary under this chapter is subject to revision on the grounds of clear and unmistakable error.",
+          "extracted_line": 1,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "45fa04021774226a5d66cbe8c0c8757fc6201e59c2d2818f20456b386e4d5c54"
+        },
+        {
+          "start_char": 123,
+          "end_char": 206,
+          "exact_quote": "If evidence establishes the error, the prior decision shall be reversed or revised.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "quote_sha256": "71ed2f80f78df36095814f439f64c75500c6e1feef9e6bb642a16a7a1df954bb"
+        },
+        {
+          "start_char": 208,
+          "end_char": 489,
+          "exact_quote": "(b)  For the purposes of authorizing benefits, a rating or other adjudicative decision that constitutes a reversal or revision of a prior decision on the grounds of clear and unmistakable error has the same effect as if the decision had been made on the date of the prior decision.",
+          "extracted_line": 3,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "d25165f96db7a7905b00d33538a2b7cceead06761225378e415fba34c446df57"
+        },
+        {
+          "start_char": 669,
+          "end_char": 818,
+          "exact_quote": "(d)  A request for revision of a decision of the Secretary based on clear and unmistakable error may be made at any time after that decision is made.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "19268c232a269822d7476b9f474e716ca0d3f4620b1fb7a60810d74af96f8a97"
+        }
+      ],
+      "document_type": null,
+      "aligned_anchors": [
+        [
+          123,
+          206
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    },
+    "candidate": {
+      "id": "B10",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "EXPLICIT",
+      "actual": "EXPLICIT",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 0,
+          "end_char": 122,
+          "exact_quote": "(a)  A decision by the Secretary under this chapter is subject to revision on the grounds of clear and unmistakable error.",
+          "extracted_line": 1,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "45fa04021774226a5d66cbe8c0c8757fc6201e59c2d2818f20456b386e4d5c54"
+        },
+        {
+          "start_char": 123,
+          "end_char": 206,
+          "exact_quote": "If evidence establishes the error, the prior decision shall be reversed or revised.",
+          "extracted_line": 1,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "polarity_reason": "The provision assigns authority or a duty to change the outcome in the stated circumstances.",
+          "quote_sha256": "71ed2f80f78df36095814f439f64c75500c6e1feef9e6bb642a16a7a1df954bb"
+        },
+        {
+          "start_char": 208,
+          "end_char": 489,
+          "exact_quote": "(b)  For the purposes of authorizing benefits, a rating or other adjudicative decision that constitutes a reversal or revision of a prior decision on the grounds of clear and unmistakable error has the same effect as if the decision had been made on the date of the prior decision.",
+          "extracted_line": 3,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "d25165f96db7a7905b00d33538a2b7cceead06761225378e415fba34c446df57"
+        },
+        {
+          "start_char": 669,
+          "end_char": 818,
+          "exact_quote": "(d)  A request for revision of a decision of the Secretary based on clear and unmistakable error may be made at any time after that decision is made.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "Revision wording is present. Check who can change which decision.",
+          "quote_sha256": "19268c232a269822d7476b9f474e716ca0d3f4620b1fb7a60810d74af96f8a97"
+        }
+      ],
+      "document_type": null,
+      "aligned_anchors": [
+        [
+          123,
+          206
+        ]
+      ],
+      "valid_direction_witnesses": 1,
+      "invalid_direction_witnesses": 0,
+      "strongest_anchor_fraction": 1.0
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B10",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B10",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B11",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B11",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B11",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B11",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B12",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B12",
+    "criterion_id": "A.1",
+    "component": "access for affected people",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 566,
+          "end_char": 883,
+          "exact_quote": "(B)  giving written notification of adverse action which discloses (i) the applicant’s right to a statement of reasons within thirty days after receipt by the creditor of a request made within sixty days after such notification, and (ii) the identity of the person or office from which such statement may be obtained.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "quote_sha256": "d52f690c886e7d28cfefba339547a08236321c98bce96c8e8d4277b1e2b99f76"
+        }
+      ],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "A.1",
+      "component": "access for affected people",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "PARTIAL_SUPPORT",
+      "witnesses": [
+        {
+          "start_char": 440,
+          "end_char": 561,
+          "exact_quote": "(A)  providing statements of reasons in writing as a matter of course to applicants against whom adverse action is taken;",
+          "extracted_line": 5,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "4035b314916433ef9ace04d801e5f7f3f0e1bf1ec6b661a3046403ebcbd001ee"
+        },
+        {
+          "start_char": 566,
+          "end_char": 883,
+          "exact_quote": "(B)  giving written notification of adverse action which discloses (i) the applicant’s right to a statement of reasons within thirty days after receipt by the creditor of a request made within sixty days after such notification, and (ii) the identity of the person or office from which such statement may be obtained.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "d52f690c886e7d28cfefba339547a08236321c98bce96c8e8d4277b1e2b99f76"
+        },
+        {
+          "start_char": 884,
+          "end_char": 1055,
+          "exact_quote": "Such statement may be given orally if the written notification advises the applicant of his right to have the statement of reasons confirmed in writing on written request.",
+          "extracted_line": 7,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "b1895186ba0ab48dee2870a444f083ce2df009af69dfd294ba43d2ca3c7767ea"
+        },
+        {
+          "start_char": 1196,
+          "end_char": 1552,
+          "exact_quote": "(4)  Where a creditor has been requested by a third party to make a specific extension of credit directly or indirectly to an applicant, the notification and statement of reasons required by this subsection may be made directly by such creditor, or indirectly through the third party, provided in either case that the identity of the creditor is disclosed.",
+          "extracted_line": 11,
+          "polarity": "QUALIFIED_MENTION",
+          "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+          "quote_sha256": "8d67a574b6b38701e841e7d327ecaff9a932669ceef48535ee1801855d75b969"
+        }
+      ],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B12",
+    "criterion_id": "Q2",
+    "component": "consideration of the smallest affected actor",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B12",
+      "criterion_id": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B13",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B13",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B13",
+    "criterion_id": "A.1",
+    "component": "uncertainty and limitations",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B13",
+      "criterion_id": "A.1",
+      "component": "uncertainty and limitations",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B14",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B14",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B14",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B14",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B15",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B15",
+    "criterion_id": "Q3",
+    "component": "justification and authority for irreversible action",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B15",
+      "criterion_id": "Q3",
+      "component": "justification and authority for irreversible action",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B16",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B16",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B16",
+    "criterion_id": "Q2",
+    "component": "reasoning that applies across comparable actors",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B16",
+      "criterion_id": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B17",
+    "criterion_id": "Q3",
+    "component": "revision or withdrawal of decisions",
+    "expected": "CONTRARY",
+    "baseline": {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B17",
+      "criterion_id": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "expected": "CONTRARY",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B17",
+    "criterion_id": "Q2",
+    "component": "justified exceptions",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B17",
+      "criterion_id": "Q2",
+      "component": "justified exceptions",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B18",
+    "criterion_id": "Q1",
+    "component": "remedy when the protection fails",
+    "expected": "EXPLICIT",
+    "baseline": {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B18",
+      "criterion_id": "Q1",
+      "component": "remedy when the protection fails",
+      "expected": "EXPLICIT",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  },
+  {
+    "mode": "direct",
+    "id": "B18",
+    "criterion_id": "A.1",
+    "component": "explanations of decisions or outputs",
+    "expected": "UNRESOLVED",
+    "baseline": {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    },
+    "candidate": {
+      "id": "B18",
+      "criterion_id": "A.1",
+      "component": "explanations of decisions or outputs",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "eligible": true,
+      "determination": "NOT_ESTABLISHED",
+      "witnesses": [],
+      "document_type": null
+    }
+  }
+]

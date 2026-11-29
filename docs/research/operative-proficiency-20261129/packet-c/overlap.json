@@ -1,0 +1,120 @@
+{
+  "baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "checks": [
+    {
+      "id": "C01",
+      "phrase_sha256": "e393a6f8ef1471ca5b3b8dfce426ba0f1b0713ef55e13d707ac63319bb1741d8",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C02",
+      "phrase_sha256": "71988ea11f7c398d1cde4872af9f4b75aeb6991374a276681f556505aae68cb3",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C03",
+      "phrase_sha256": "88dcc590e7230c3204ed9dcb88a345572ea01459b11405570d34c9734c301919",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C04",
+      "phrase_sha256": "a0ae37e349d04b08b7db17d2124cacfa75943e4ae8d53cfa9f093fc6cde2ebf8",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C05",
+      "phrase_sha256": "cdabf16dc67ff278a0e8e78eb72f564ed5d166e21830c0091849214cccedf8fb",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C06",
+      "phrase_sha256": "7a1c5f7a0444f02c516e7862260c2231c4f4af3e3769eb5e552526b0e5a99c00",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C07",
+      "phrase_sha256": "02934c694c21d095c171469c5afa565a5292f2dcf4687a351e60c9535298d552",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C08",
+      "phrase_sha256": "355fa4442380525e4106d8aa91a4b9382f1b2ac3e4ed2a6c67ec7879905b9be6",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C09",
+      "phrase_sha256": "ff0e271cd5201d6c38bfbc0a5d137c8a25cb52ea12b4dac5515c81179999f43a",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C10",
+      "phrase_sha256": "b890f40d956e026075d5fd15af32efee701a981ae73151782a2d956a8e262b49",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C11",
+      "phrase_sha256": "9b0b6868662241c06bc728e0a9b78fbd46c252d71b4566309369f194723d79eb",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C12",
+      "phrase_sha256": "33798646e90eb73d18b8f0a353c66d79abc64690c4d9b02d5c62612157352466",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C13",
+      "phrase_sha256": "93487f8d171bafba598676b266848247fb7622e1f4d22519e9020560e7ec2b79",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C14",
+      "phrase_sha256": "c5e23938c4de2eca93c9426a7646b430e66a14158e8f5150e630fb90619b2422",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C15",
+      "phrase_sha256": "57938ae17a65a3eabdbdaf08ef10a679be1552a24503c6b7cbef6ae8a096fb8f",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C16",
+      "phrase_sha256": "c0fa9933a9660c24ee39f5b4475511c65c55d192d260ae27621c82e7f3786992",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C17",
+      "phrase_sha256": "bd474b2b439bc37752f7612c51c300e660ea00372fb86455e0a535e79c9982d7",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C18",
+      "phrase_sha256": "f8eadfb7152957a83551a9f1697abff0a47b02de0cb5b38f470e44a63a7221cb",
+      "phrase_present": false,
+      "url_present": false
+    },
+    {
+      "id": "C19",
+      "phrase_sha256": "25d14d7beeda0af6be1e55d2366665c56bc9c9015af850133e337690f1386485",
+      "phrase_present": false,
+      "url_present": false
+    }
+  ],
+  "scope": "Only tracked baseline, exact opening twelve whitespace tokens and official URL; no packet B or candidate content inspected."
+}

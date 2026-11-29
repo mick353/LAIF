@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "C01",
+      "kind": "official",
+      "source": "post",
+      "url": "https://www.usps.com/help/claims.htm",
+      "locator": "After You File, Claims Decisions, Denied Claims, complete subsection",
+      "start": 6489,
+      "end": 6602,
+      "normalized_source_sha256": "a326e9360c5c0a76aea39c7a7da9466223c89e8e1a22f82fa1b992663989042a",
+      "input_sha256": "8f8dc090da3f35b56a1ae84521050124a63ee0b7da33fe329101ed4aca560f8d",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "scope": "Partial or complete claim denial",
+          "reason": "The service commits to supplying reasons in the decision letter."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "kind": "official",
+      "source": "post",
+      "url": "https://www.usps.com/help/claims.htm",
+      "locator": "After You File, Claims Decisions, opening paragraph",
+      "start": 5949,
+      "end": 6250,
+      "normalized_source_sha256": "a326e9360c5c0a76aea39c7a7da9466223c89e8e1a22f82fa1b992663989042a",
+      "input_sha256": "41828f0054202c9206c3298be613ebe2a41290707cc9b4524bc47a5ddca54e12",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "unresolved",
+          "scope": "Access to the reasoning behind a postal claim outcome",
+          "reason": "The passage offers notifications and progress tracking but does not say what reasons are available."
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "kind": "official",
+      "source": "centre",
+      "url": "https://www.servicesaustralia.gov.au/explanations-and-formal-reviews-centrelink-decision?context=64107",
+      "locator": "Explanation of a decision, explanation request and callback procedure",
+      "start": 1406,
+      "end": 1818,
+      "normalized_source_sha256": "f8d9eec2bb8370ba9c495b13e750f5a4208a5f622bee45643b44b098ace55616",
+      "input_sha256": "e1aa2d299ddbbfb5e3b9b5be90f3cf20af7ed0da99702d849a67f88b1505b75e",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "explicit",
+          "scope": "Benefit claimant seeking the basis of a decision",
+          "reason": "A staff member contacts the person and explains the decision, with a fallback if the call fails."
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "kind": "official",
+      "source": "centre",
+      "url": "https://www.servicesaustralia.gov.au/explanations-and-formal-reviews-centrelink-decision?context=64107",
+      "locator": "Formal review, Authorised Review Officer paragraph and all four duties",
+      "start": 2189,
+      "end": 2579,
+      "normalized_source_sha256": "f8d9eec2bb8370ba9c495b13e750f5a4208a5f622bee45643b44b098ace55616",
+      "input_sha256": "25ed0cc9418bb468f3b4468a09639a3d998b50811ebd1e0b0aac476cf1b6182d",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "scope": "Authorised Review Officer correcting a wrong entitlement decision",
+          "reason": "The officer has authority to review and change the outcome when it is wrong."
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "kind": "official",
+      "source": "centre",
+      "url": "https://www.servicesaustralia.gov.au/explanations-and-formal-reviews-centrelink-decision?context=64107",
+      "locator": "When we will contact you, review time estimate and its qualification",
+      "start": 3372,
+      "end": 3635,
+      "normalized_source_sha256": "f8d9eec2bb8370ba9c495b13e750f5a4208a5f622bee45643b44b098ace55616",
+      "input_sha256": "3d5695b67cb607e5114f8a686191b537b64cce762caa7c7910be1a405a8c2bc3",
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "unresolved",
+          "scope": "Uncertainty or limitations in the substantive benefit determination",
+          "reason": "This communicates uncertainty in when a review will finish. It does not explain uncertainty in the benefit decision or its underlying method."
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "kind": "official",
+      "source": "drive",
+      "url": "https://www.gov.uk/guidance/appeal-your-driving-test",
+      "locator": "Opening court appeal procedure, powers and consequences",
+      "start": 363,
+      "end": 734,
+      "normalized_source_sha256": "88b6132f0dda9f29df1957a7f1fdfd33b805d3dbe62ecdc34ace3a07f3d1ef08",
+      "input_sha256": "098ff6387ba0955df360b592e6714c447b5eda99caf4a89d74cf139974252ccd",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "contrary",
+          "scope": "Court changing the challenged driving test result",
+          "reason": "The court is expressly barred from changing the result even if the procedure was defective."
+        },
+        {
+          "component": "Q1.2",
+          "expected": "explicit",
+          "scope": "Driver whose appeal succeeds because the test procedure was unlawful",
+          "reason": "The winning appellant may receive a new test without charge or reimbursement from the appeal route."
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "kind": "official",
+      "source": "drive",
+      "url": "https://www.gov.uk/guidance/appeal-your-driving-test",
+      "locator": "Go to the appeal, first two paragraphs",
+      "start": 3415,
+      "end": 3599,
+      "normalized_source_sha256": "88b6132f0dda9f29df1957a7f1fdfd33b805d3dbe62ecdc34ace3a07f3d1ef08",
+      "input_sha256": "51631bbb1a44c323752c8244021c428ff57b79ec25d399145dc6afecf9a587ca",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "unresolved",
+          "scope": "Explanation of the driving test or appeal outcome",
+          "reason": "The court promises hearing instructions. That is a process notice, without an explanation of the substantive outcome."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "kind": "official",
+      "source": "drive",
+      "url": "https://www.gov.uk/guidance/appeal-your-driving-test",
+      "locator": "Check if you have grounds to appeal, examples of noncompliance and dangerous-driving exception",
+      "start": 993,
+      "end": 1425,
+      "normalized_source_sha256": "88b6132f0dda9f29df1957a7f1fdfd33b805d3dbe62ecdc34ace3a07f3d1ef08",
+      "input_sha256": "749c162224e4e27a7c7d83316d5feb8b9408bfae4082e577df6bfce777546701",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "scope": "Appeal for a test item omitted because the examiner stopped the test for dangerous driving",
+          "reason": "The qualification explicitly excludes this ground from the stated appeal route. Other cases and other remedies are outside this judgment."
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "kind": "official",
+      "source": "pass",
+      "url": "https://www.gov.uk/government/publications/complaints-handling-overview/complaints-handling-overview-accessible",
+      "locator": "Customer complaints, paragraph defining late complaints and exceptions",
+      "start": 3623,
+      "end": 3957,
+      "normalized_source_sha256": "f216ee9d7c88489c5053ed2ea6ce4f75bc6d17b3378a1d61ce4328f8ebd364eb",
+      "input_sha256": "b45bea74a9f9b9b42a4933214c2183d9b448d52d615e4e56480cdfabe3966974",
+      "judgments": [
+        {
+          "component": "Q2.2",
+          "expected": "explicit",
+          "scope": "Considering a complaint received after the usual 12 months",
+          "reason": "The agency ties departure from its time limit to good cause for delay or sufficient seriousness of the underlying issue."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "kind": "official",
+      "source": "pass",
+      "url": "https://www.gov.uk/government/publications/complaints-handling-overview/complaints-handling-overview-accessible",
+      "locator": "Section 7.2, Customer complaints, legal action",
+      "start": 15756,
+      "end": 15994,
+      "normalized_source_sha256": "f216ee9d7c88489c5053ed2ea6ce4f75bc6d17b3378a1d61ce4328f8ebd364eb",
+      "input_sha256": "db44e2e486ac2060d30f670995992a7f380e97858131bd77067c59d88fa1fb8d",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "scope": "Ombudsman investigation as redress when a judicial or tribunal route is open",
+          "reason": "This redress route is expressly unavailable, although advice and the alternative legal route remain."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "kind": "official",
+      "source": "weather",
+      "url": "https://weather.metoffice.gov.uk/guides/warnings",
+      "locator": "How the warnings work, list of information and qualification for updated warnings",
+      "start": 1034,
+      "end": 1540,
+      "normalized_source_sha256": "4c52b2fb59618324d52ec47b6e04130b74c34e108e0730bf2bda0130a36d83e8",
+      "input_sha256": "827426b0dd1f96553242b3384db839deace04fba66bb0a3ba68e46453d078b63",
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "explicit",
+          "scope": "Explaining uncertainty in a public weather warning",
+          "reason": "The committed information includes the likelihood of the forecast impact, an explanation of uncertainty about the outcome."
+        },
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "scope": "Explaining an updated warning where applicable",
+          "reason": "Users receive the reason for an update when applicable. This is narrower than a universal duty to explain every forecast."
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "kind": "official",
+      "source": "school",
+      "url": "https://www.gov.uk/government/publications/admission-appeals-for-school-places/advice-for-parents-and-guardians-on-school-admission-appeals",
+      "locator": "Waiting lists, minimum operating period and rule for ordering the list",
+      "start": 23842,
+      "end": 24189,
+      "normalized_source_sha256": "402955d183a961b24731f205d59f9bc2cd9f1884e59badd1d5f185a4a6a4a91d",
+      "input_sha256": "621224c2f58155ac52c697152127b9a5924d3ec6629b8dbdf45f4a0e84214c6d",
+      "judgments": [
+        {
+          "component": "Q2.1",
+          "expected": "explicit",
+          "scope": "Reasoning used to rank comparable children on the same waiting list",
+          "reason": "It specifies which common admissions criteria control rank and excludes length of time on the list as the ranking rule."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "kind": "official",
+      "source": "school",
+      "url": "https://www.gov.uk/government/publications/admission-appeals-for-school-places/advice-for-parents-and-guardians-on-school-admission-appeals",
+      "locator": "After the appeal hearing, binding decision and effect of successful appeal",
+      "start": 23162,
+      "end": 23360,
+      "normalized_source_sha256": "402955d183a961b24731f205d59f9bc2cd9f1884e59badd1d5f185a4a6a4a91d",
+      "input_sha256": "2fd4cf3ba2be2a6ce2428694a5941fff41c559a985146fd1d99ac6b5148e6a47",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "scope": "Power to overturn the binding decision of a school admission appeal panel",
+          "reason": "The specified judicial route confers that power on the court, separately from the duty to admit upon a successful panel appeal."
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "kind": "official",
+      "source": "school",
+      "url": "https://www.gov.uk/government/publications/admission-appeals-for-school-places/advice-for-parents-and-guardians-on-school-admission-appeals",
+      "locator": "Complaints about appeals, grounds and disagreement qualification",
+      "start": 24474,
+      "end": 24936,
+      "normalized_source_sha256": "402955d183a961b24731f205d59f9bc2cd9f1884e59badd1d5f185a4a6a4a91d",
+      "input_sha256": "0241f7d197857ca37105e8c1f4012a7243d3cde298828ab045fddd0496ebccbd",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "scope": "Maladministration complaint relying solely on disagreement with the outcome",
+          "reason": "The route is expressly closed on that sole basis while remaining available for procedural injustice."
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "kind": "official",
+      "source": "council",
+      "url": "https://www.westnorthants.gov.uk/school-admissions-and-appeals/school-appeals-process/when-you-will-hear-outcome-your-school-appeal",
+      "locator": "When you will hear the outcome, complete list of limits on appeal panel powers",
+      "start": 868,
+      "end": 1235,
+      "normalized_source_sha256": "e4bcc4aa4ab35e8b5e4d6d748f356c3fa19e08b84c9a71d51568c3e124ecc50a",
+      "input_sha256": "ad836530c1c2c7607c5ba6efe70a8839d1b30dad50f8c9a6e56ac19632549517",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "contrary",
+          "scope": "Power of the appeal panel to order a revised waiting-list position",
+          "reason": "The list of powers explicitly excludes directing the admissions authority to change the placement."
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "kind": "official",
+      "source": "council",
+      "url": "https://www.westnorthants.gov.uk/school-admissions-and-appeals/school-appeals-process/when-you-will-hear-outcome-your-school-appeal",
+      "locator": "Outcome after hearing, explanatory letter and how the decision will be communicated",
+      "start": 2077,
+      "end": 2615,
+      "normalized_source_sha256": "e4bcc4aa4ab35e8b5e4d6d748f356c3fa19e08b84c9a71d51568c3e124ecc50a",
+      "input_sha256": "e78c4db1c2a05eaf12429c6206c9bd2b33c2bb49b6da74103689ac31923debe5",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "explicit",
+          "scope": "Access to the admission panel’s reasons for the parent concerned",
+          "reason": "The service emails an explanatory letter to the affected person. The telephone restriction concerns only the route of access."
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "kind": "official",
+      "source": "park",
+      "url": "https://www.nps.gov/yose/planyourvisit/climbingclosureprocess.htm",
+      "locator": "Adaptive Closures, management criteria and conservation/access balance",
+      "start": 1639,
+      "end": 2219,
+      "normalized_source_sha256": "b9b748027924a3d396cc935aade707b8d1b727901768c14d93e2500d533f64bd",
+      "input_sha256": "7f4224255954e9b712913136d8da7eac221df0a61123fb4967d78880604b1735",
+      "judgments": [
+        {
+          "component": "Q1.0",
+          "expected": "explicit",
+          "scope": "Climbing restrictions and the protected nesting birds",
+          "reason": "Closure extent is adjusted using observation of individual nesting pairs and the stated objective of protecting them while preserving public access."
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "kind": "official",
+      "source": "park",
+      "url": "https://www.nps.gov/yose/planyourvisit/climbingclosureprocess.htm",
+      "locator": "Timeline of Closures, spring amendments and end-of-season extension",
+      "start": 2758,
+      "end": 3297,
+      "normalized_source_sha256": "b9b748027924a3d396cc935aade707b8d1b727901768c14d93e2500d533f64bd",
+      "input_sha256": "e3fbcbab83e7c787d1ba83a712569282b9438f9a8495914ba4e20d30431d2c27",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "scope": "Updating and withdrawing an existing park closure decision",
+          "reason": "The park can add, amend and lift restrictions in response to nesting status, with the end date conditional on fledging."
+        },
+        {
+          "component": "Q2.2",
+          "expected": "unresolved",
+          "scope": "Grounds for exempting an individual climber from an operative closure",
+          "reason": "The seasonal qualification changes the closure itself. The text gives no individual exemption or justification procedure for climbers."
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "kind": "official",
+      "source": "terms",
+      "url": "https://www.passport.service.gov.uk/help/terms-and-conditions",
+      "locator": "Applying with the standard service, Cancellation and refunds, whole subsection",
+      "start": 2519,
+      "end": 3050,
+      "normalized_source_sha256": "c9ecc65d89bd6e5cb4370caae568620cff506b38ee626dd66be887b2565eb35b",
+      "input_sha256": "ba327da5b601daa125e80f16aff5c53268f590ae7fedb8bbc6a82539e8c7d210",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "unresolved",
+          "scope": "Power to revise an already-issued passport eligibility decision",
+          "reason": "An applicant may cancel a pending application and the office may close an incomplete application. Neither provision addresses the power to alter a final eligibility decision."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# The frozen packets identify exact bytes, including their original line endings.
+packet-a/* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+packet-b/* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+packet-c/* -text whitespace=trailing-space,space-before-tab,cr-at-eol

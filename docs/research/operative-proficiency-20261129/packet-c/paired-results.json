@@ -1,0 +1,473 @@
+{
+  "packet_seal": "1052d5ea7086f862403ad5c6e105e01d7b649665503750b892c093b64d1b4253",
+  "baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "candidate": "4031221891a6677c1d06ab61e634ca9081f32fa5",
+  "paired": {
+    "document": {
+      "expected_counts": {
+        "explicit": 12,
+        "unresolved": 5,
+        "contrary": 5
+      },
+      "paired_gains": 5,
+      "paired_losses": 0,
+      "false_support": 0,
+      "false_denial": 0,
+      "records": [
+        {
+          "id": "C01",
+          "target": "A.1.0",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C02",
+          "target": "A.1.2",
+          "expected": "unresolved",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C03",
+          "target": "A.1.2",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C04",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C05",
+          "target": "A.1.1",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C06",
+          "target": "Q3.0",
+          "expected": "contrary",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C06",
+          "target": "Q1.2",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C07",
+          "target": "A.1.0",
+          "expected": "unresolved",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C08",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C09",
+          "target": "Q2.2",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C10",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "gated",
+          "candidate": "gated",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C11",
+          "target": "A.1.1",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C11",
+          "target": "A.1.0",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C12",
+          "target": "Q2.1",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C13",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "explicit",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C14",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C15",
+          "target": "Q3.0",
+          "expected": "contrary",
+          "baseline": "gated",
+          "candidate": "gated",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C16",
+          "target": "A.1.2",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C17",
+          "target": "Q1.0",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C18",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C18",
+          "target": "Q2.2",
+          "expected": "unresolved",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C19",
+          "target": "Q3.0",
+          "expected": "unresolved",
+          "baseline": "gated",
+          "candidate": "unresolved",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        }
+      ]
+    },
+    "eligible_text": {
+      "expected_counts": {
+        "explicit": 12,
+        "unresolved": 5,
+        "contrary": 5
+      },
+      "paired_gains": 1,
+      "paired_losses": 0,
+      "false_support": 0,
+      "false_denial": 0,
+      "records": [
+        {
+          "id": "C01",
+          "target": "A.1.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C02",
+          "target": "A.1.2",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C03",
+          "target": "A.1.2",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C04",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C05",
+          "target": "A.1.1",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C06",
+          "target": "Q3.0",
+          "expected": "contrary",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C06",
+          "target": "Q1.2",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C07",
+          "target": "A.1.0",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C08",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C09",
+          "target": "Q2.2",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C10",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C11",
+          "target": "A.1.1",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C11",
+          "target": "A.1.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C12",
+          "target": "Q2.1",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C13",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "explicit",
+          "gained": true,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C14",
+          "target": "Q1.2",
+          "expected": "contrary",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C15",
+          "target": "Q3.0",
+          "expected": "contrary",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C16",
+          "target": "A.1.2",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C17",
+          "target": "Q1.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C18",
+          "target": "Q3.0",
+          "expected": "explicit",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C18",
+          "target": "Q2.2",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        },
+        {
+          "id": "C19",
+          "target": "Q3.0",
+          "expected": "unresolved",
+          "baseline": "unresolved",
+          "candidate": "unresolved",
+          "gained": false,
+          "lost": false,
+          "wrong_direction": false
+        }
+      ]
+    }
+  }
+}

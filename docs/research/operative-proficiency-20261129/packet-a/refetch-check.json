@@ -1,0 +1,72 @@
+{
+  "cfpb": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "osr": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "hra6": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "hra8": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "rfa603": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "rfa605": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "far": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "mspb": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "retire": {
+    "http": 200,
+    "raw_match": false,
+    "normalized_match": true
+  },
+  "records": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "feca": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "apa": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "foia": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "echr8": {
+    "http": 200,
+    "raw_match": true,
+    "normalized_match": true
+  }
+}

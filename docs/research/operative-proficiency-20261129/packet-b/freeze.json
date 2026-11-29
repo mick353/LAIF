@@ -1,0 +1,20 @@
+{
+  "frozen_utc": "2026-11-29T06:33:17.186244+00:00",
+  "rows": 18,
+  "targets": 42,
+  "expected": {
+    "EXPLICIT": 22,
+    "UNRESOLVED": 14,
+    "CONTRARY": 6
+  },
+  "criterion": {
+    "A.1": 15,
+    "Q1": 6,
+    "Q2": 9,
+    "Q3": 12
+  },
+  "packet_sha256": "eddb69a4808a6094c74d311c09bb8cb24103fec63dd4d534b5ce2085814e87af",
+  "protocol_sha256": "b0b5b04bbc0b345ed9a1bbdd5a3f97b0757651ea17b1c7f3ea949536e8348b20",
+  "builder_sha256": "23dc72883ae07203ad1d771ecf3c1c30e40f9f2aaed7c9bf4dda9e415f4c2e90",
+  "source_inventory_sha256": "7d7017966215d21aba842e14bcbe7bf8bbf57d7a59ca9949179f2426f4c3d90c"
+}

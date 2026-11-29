@@ -1,0 +1,24 @@
+{
+  "privacy": {
+    "source": {
+      "title": "Office of the Australian Information Commissioner, How we investigate and resolve your complaint",
+      "url": "https://www.oaic.gov.au/privacy/privacy-complaints/how-we-investigate-and-resolve-your-complaint",
+      "jurisdiction": "Australia",
+      "kind": "Privacy complaint service procedure"
+    },
+    "receipt": {
+      "error": "403 Client Error: Forbidden for url: https://www.oaic.gov.au/privacy/privacy-complaints/how-we-investigate-and-resolve-your-complaint"
+    }
+  },
+  "maps": {
+    "source": {
+      "title": "Library of Congress, Using the Geography and Map Reading Room",
+      "url": "https://www.loc.gov/research-centers/geography-and-map/using-the-reading-room/",
+      "jurisdiction": "United States",
+      "kind": "Patron and reading room service policy"
+    },
+    "receipt": {
+      "error": "403 Client Error: Forbidden for url: https://www.loc.gov/research-centers/geography-and-map/using-the-reading-room/"
+    }
+  }
+}

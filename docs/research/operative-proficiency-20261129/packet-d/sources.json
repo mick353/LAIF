@@ -1,0 +1,50 @@
+{
+  "va": {
+    "title": "U.S. Department of Veterans Affairs, Higher-Level Reviews",
+    "url": "https://www.va.gov/decision-reviews/higher-level-review/",
+    "jurisdiction": "US federal",
+    "type": "Benefits customer review procedures"
+  },
+  "land": {
+    "title": "HM Land Registry, Complaints procedure",
+    "url": "https://www.gov.uk/government/organisations/land-registry/about/complaints-procedure",
+    "jurisdiction": "England and Wales",
+    "type": "Land-registration service complaints"
+  },
+  "court": {
+    "title": "HM Courts & Tribunals Service, Complaints procedure",
+    "url": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service/about/complaints-procedure",
+    "jurisdiction": "UK; specific service jurisdiction indicated by issuer",
+    "type": "Courts service complaints"
+  },
+  "exam": {
+    "title": "Ofqual, 2026 student guide, What to do if you think there is a mistake in your results",
+    "url": "https://www.gov.uk/government/publications/ofqual-student-guide-to-exams-and-assessments-in-2026/what-to-do-if-you-think-there-is-a-mistake-in-your-results",
+    "jurisdiction": "England",
+    "type": "Student-facing qualification review procedure"
+  },
+  "registration": {
+    "title": "U.S. Copyright Office, 37 CFR 202.5, Reconsideration Procedure for Refusals to Register",
+    "url": "https://copyright.gov/title37/202/37cfr202-5.html",
+    "jurisdiction": "US federal",
+    "type": "Agency-published procedural regulation"
+  },
+  "med": {
+    "title": "US Equal Employment Opportunity Commission, Questions and Answers About Mediation",
+    "url": "https://www.eeoc.gov/questions-and-answers-about-mediation",
+    "jurisdiction": "US federal",
+    "type": "Mediation service user FAQ"
+  },
+  "recruit": {
+    "title": "Ofgem, Application and recruitment FAQs",
+    "url": "https://www.ofgem.gov.uk/about-us/join-ofgem/application-and-recruitment-faqs",
+    "jurisdiction": "Great Britain",
+    "type": "Recruitment operating guidance"
+  },
+  "scholar": {
+    "title": "Commonwealth Scholarship Commission, Feedback for unsuccessful applicants",
+    "url": "https://cscuk.fcdo.gov.uk/apply/feedback/",
+    "jurisdiction": "UK",
+    "type": "Scholarship application feedback policy"
+  }
+}

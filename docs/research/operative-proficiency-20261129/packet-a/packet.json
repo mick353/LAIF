@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "E01",
+      "kind": "official",
+      "source": "cfpb",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/interp-9/",
+      "locator": "Official interpretation, paragraph 9(b)(2), comment 1, first sentence",
+      "start": 12516,
+      "end": 12621,
+      "normalized_source_sha256": "5a1bfaa0991f071cecac21a42d0bcbea610d4815d8d13dcbd05c85503c0f3dec",
+      "input_sha256": "c5c0430571a5b0301ef61ccc15bd20a91b349c50d89103c0e40bcefa845f6d57",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "scope": "Specified adverse credit decisions",
+          "reason": "The creditor owes principal reasons for adverse action."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "kind": "official",
+      "source": "cfpb",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/interp-9/",
+      "locator": "Official interpretation, paragraph 9(b)(2), comment 1, second sentence",
+      "start": 12622,
+      "end": 12788,
+      "normalized_source_sha256": "5a1bfaa0991f071cecac21a42d0bcbea610d4815d8d13dcbd05c85503c0f3dec",
+      "input_sha256": "8cade551cd01cae9604745aa9afb5930eabd32104b1485539a7f634e80fb5d17",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "unresolved",
+          "scope": "General duty to supply reasons for an adverse credit decision",
+          "reason": "A statement about the quantity of reasons regulates their number and does not independently require communication."
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "kind": "official",
+      "source": "osr",
+      "url": "https://osr.statisticsauthority.gov.uk/guidance/short-guide-to-code-of-practice-standard-seven-be-open-about-quality/",
+      "locator": "Standard 7 headline requirement, before 7.1",
+      "start": 1594,
+      "end": 1844,
+      "normalized_source_sha256": "88e1e1ad982ea965d361e06b3dc45cf720fd19c797756e3691885b33b9781e68",
+      "input_sha256": "9527986eda965eed91f203ff338b806758b6e61c76ec5d17bd80a614a2dd52a5",
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "explicit",
+          "scope": "Producers explaining the quality of official statistics",
+          "reason": "The standard expressly requires strengths, limits and uncertainty to be communicated."
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "kind": "official",
+      "source": "osr",
+      "url": "https://osr.statisticsauthority.gov.uk/guidance/short-guide-to-code-of-practice-standard-seven-be-open-about-quality/",
+      "locator": "Standard 7.4",
+      "start": 2496,
+      "end": 2770,
+      "normalized_source_sha256": "88e1e1ad982ea965d361e06b3dc45cf720fd19c797756e3691885b33b9781e68",
+      "input_sha256": "fc8d595174ada509a3b6f9ceeab123ef2be80ddec3e6bd107815e5107cb8398e",
+      "judgments": [
+        {
+          "component": "Q2.1",
+          "expected": "unresolved",
+          "scope": "Comparable actors receiving a common decision rationale",
+          "reason": "The subject of comparability is statistical outputs across geographies, not treatment of similar parties."
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "kind": "official",
+      "source": "apa",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec555.htm",
+      "locator": "5 USC 555(e), both sentences",
+      "start": 2556,
+      "end": 2897,
+      "normalized_source_sha256": "a1b256474f52d33625449da32d21720a7580867971bb66d2c91c9190a1644cbf",
+      "input_sha256": "27336d0ce480fc3cb1ec21ecb352c90b2daf6a7266716e7a83b8dd59e07ff3fc",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "explicit",
+          "scope": "Interested person whose written request was denied in the specified proceedings",
+          "reason": "The notice to that person includes reasons, subject to the stated exceptions."
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "kind": "official",
+      "source": "foia",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/36/section/17/enacted/data.xml",
+      "locator": "Section 17(1)(a)–(c), as enacted",
+      "start": 375,
+      "end": 861,
+      "normalized_source_sha256": "66f75dae6e59f5b0f68f1e92236deeefb75d9190cf15a11862e001f274df9870",
+      "input_sha256": "cecb0c787e1c4e79b7eb7e8d2422b0232cdd1b90c962bb4928b3e832879f1d6c",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "scope": "Public authority relying on an exemption in the specified case",
+          "reason": "The issuer gives an applicant the ground and, when needed, its explanation."
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "kind": "official",
+      "source": "foia",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/36/section/17/enacted/data.xml",
+      "locator": "Section 17(4), as enacted; reference to section 17(1)(c) or (3)",
+      "start": 2466,
+      "end": 2677,
+      "normalized_source_sha256": "66f75dae6e59f5b0f68f1e92236deeefb75d9190cf15a11862e001f274df9870",
+      "input_sha256": "797e980aee4456c4f9c9b7ab40367e752499d317946d610d9c177c6893fc554c",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "contrary",
+          "scope": "Duty to give the specified statement to the extent it would reveal exempt information",
+          "reason": "The legislature expressly waives that specific duty in the condition stated. It does not abolish all notice duties."
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "kind": "official",
+      "source": "hra6",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/42/section/6/enacted/data.xml",
+      "locator": "Section 6(1), as enacted",
+      "start": 205,
+      "end": 305,
+      "normalized_source_sha256": "470ee54f40a7c582a01b3c78f47ea08a5863cb4efd6a862c83040c9a3bf033a7",
+      "input_sha256": "691dbe50fcf0f680322d81b6e072d15f6c109537905d3492c6dc97f9e426be0c",
+      "judgments": [
+        {
+          "component": "Q1.1",
+          "expected": "unresolved",
+          "scope": "Enforceability of a safeguard for equally situated people",
+          "reason": "A compatibility duty alone gives no comparison of how each claimant can enforce it."
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "kind": "official",
+      "source": "echr8",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/42/schedule/1/enacted/data.xml",
+      "locator": "Schedule 1, Part I, Article 8(1)–(2), as enacted",
+      "start": 6248,
+      "end": 6757,
+      "normalized_source_sha256": "55b5ae6c88b31ef9c37381013fac6313866609238bb5805508928f36f0a87b79",
+      "input_sha256": "6770f1561da094477a0790462e1c5944a5e9f568b24e398d8f82acb7ffb86df3",
+      "judgments": [
+        {
+          "component": "Q1.0",
+          "expected": "explicit",
+          "scope": "Public-authority interference with private or family life",
+          "reason": "The protected interests are named, and interference must satisfy defined conditions."
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "official",
+      "source": "hra8",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/42/section/8/enacted/data.xml",
+      "locator": "Section 8(1), as enacted",
+      "start": 196,
+      "end": 419,
+      "normalized_source_sha256": "bf0b7900bf1e272fa589d9434c9144691ebf32d7e51849f5d7cc7974c403d8a2",
+      "input_sha256": "d7a2698b04e36afb55575f5769b9cdc074e8bdcab2db0c4fa39b157f1fda5c05",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "explicit",
+          "scope": "A court finding a public act unlawful",
+          "reason": "The court can grant relief within its powers; the choice of relief is discretionary."
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "kind": "official",
+      "source": "rfa603",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec603.htm",
+      "locator": "5 USC 603(c), opening sentence",
+      "start": 2364,
+      "end": 2651,
+      "normalized_source_sha256": "cd5b93001cc05798417bc83eb7b78b7ba8c6d1c9c0fc56a3aaeeee0a3bf811e5",
+      "input_sha256": "094e88275406322147eb771520c4e33c9db37ed010ed6a0efa8c0bc0ce116fca",
+      "judgments": [
+        {
+          "component": "Q2.0",
+          "expected": "explicit",
+          "scope": "Small entities affected by the proposed rule",
+          "reason": "The analysis must identify significant alternatives that reduce the burden on the affected small entities."
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "kind": "official",
+      "source": "rfa605",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap6-sec605.htm",
+      "locator": "5 USC 605(b), three sentences",
+      "start": 655,
+      "end": 1374,
+      "normalized_source_sha256": "c34decfd2aba40727095d1ba6ca5c6ef835abe644f806e39d82484da46bf02da",
+      "input_sha256": "9c5c43e77e32b728f73cfab46e2f0d5248efe2ce9ddd740511ce7e3c22d98f9d",
+      "judgments": [
+        {
+          "component": "Q2.2",
+          "expected": "explicit",
+          "scope": "Waiving the small-entity analysis",
+          "reason": "An agency head must certify a factual condition and publish the factual basis."
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "kind": "official",
+      "source": "far",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol1/xml/CFR-2024-title48-vol1-sec1-102-2.xml",
+      "locator": "48 CFR 1.102-2(c)(3), 2024 edition",
+      "start": 4150,
+      "end": 4267,
+      "normalized_source_sha256": "792adb4f3b1ec9b93917d5a01f16c90b8dec06d449eed86da23b4dde34a162d3",
+      "input_sha256": "8374606d0e10cc3fd3b88ed9b935c83ef0a515b12c7734f8c1b93bb0254958ea",
+      "judgments": [
+        {
+          "component": "Q2.1",
+          "expected": "explicit",
+          "scope": "Current and prospective contractors",
+          "reason": "The same common standard of fair and impartial treatment applies across both classes while permitting different outcomes."
+        },
+        {
+          "component": "Q2.2",
+          "expected": "unresolved",
+          "scope": "Reasons for departing from the common treatment standard",
+          "reason": "The text permits nonidentical treatment but gives no requirement to justify an exception."
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "kind": "official",
+      "source": "mspb",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title5-vol3/xml/CFR-2023-title5-vol3-sec1201-118.xml",
+      "locator": "5 CFR 1201.118, 2023 edition, entire operative paragraph",
+      "start": 317,
+      "end": 720,
+      "normalized_source_sha256": "f1a2e125ff10f25d8eb81348fb90379067eea48407987f4d26c71547624cb6ec",
+      "input_sha256": "81253edc6cbd47483aa016b6398e00842fd643d414b0db8771c7864b159527b8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "scope": "Board power over its own final appeals",
+          "reason": "The Board can reopen a final appeal; unusual circumstances and timing restrict its use."
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "kind": "official",
+      "source": "feca",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartG-chap81-subchapI-sec8128.htm",
+      "locator": "5 USC 8128(a), both sentences and enumerated outcomes",
+      "start": 382,
+      "end": 708,
+      "normalized_source_sha256": "b625aad1ff9e7930b0bad56f12733694d5f58db76a4886ab534d0fb2a90a745d",
+      "input_sha256": "cc2f87150fc415acc447fb53d69a63c5d82561b6b627c9f303730f8771ce0586",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "scope": "Secretary revisiting the compensation award",
+          "reason": "Express power to reconsider and alter the award is granted to the decision-maker."
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "kind": "official",
+      "source": "feca",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartG-chap81-subchapI-sec8128.htm",
+      "locator": "5 USC 8128(b)(1)–(2), opening sentence and two grounds",
+      "start": 713,
+      "end": 1019,
+      "normalized_source_sha256": "b625aad1ff9e7930b0bad56f12733694d5f58db76a4886ab534d0fb2a90a745d",
+      "input_sha256": "7ecc1bbb6127eeb8477a3b26b79dba76575459d13d54ab606fcd1b92896ff106",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "contrary",
+          "scope": "External review by another US official or court of the payment decision under this provision",
+          "reason": "The provision bars that review route; the separate power of the Secretary is outside this excerpt."
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "kind": "official",
+      "source": "retire",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+      "locator": "Consider user needs, private or voluntary replacement service, complete list",
+      "start": 2947,
+      "end": 3314,
+      "normalized_source_sha256": "d889b0d9df9bb859b81f5bd3e1998dd8f5f401640d531ea11023cc8f8e2a3a7b",
+      "input_sha256": "8b60e4e4649264d2437fd76d30a2d7b05621a31bc092af7c74a3293ee89b091d",
+      "judgments": [
+        {
+          "component": "Q3.1",
+          "expected": "explicit",
+          "scope": "Retirement in which the private or voluntary sectors take over the need",
+          "reason": "The transition requires knowledge transfer, assistance to the new provider and redirection of affected users."
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "kind": "official",
+      "source": "retire",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+      "locator": "Opening paragraph and sentence before Consider user needs",
+      "start": 1746,
+      "end": 1986,
+      "normalized_source_sha256": "d889b0d9df9bb859b81f5bd3e1998dd8f5f401640d531ea11023cc8f8e2a3a7b",
+      "input_sha256": "fb2406c05a1ae5127a95ae22dfac68a92ccf210461776c11ff926077bfa954f1",
+      "judgments": [
+        {
+          "component": "Q3.1",
+          "expected": "unresolved",
+          "scope": "Safeguards in actual withdrawal of a service",
+          "reason": "The passage recommends considering needs without requiring a closure safeguard or transition step."
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "kind": "official",
+      "source": "records",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/html/USCODE-2024-title44-chap33-sec3303a.htm",
+      "locator": "44 USC 3303a(a), condition, notice and both numbered items",
+      "start": 573,
+      "end": 1174,
+      "normalized_source_sha256": "7f54ab93073215f902aa77e77926cd7188fe5a41f8d3a904c50d48d022346b01",
+      "input_sha256": "0ddec27d4caf93a67b26301d42a0bbea5dbf6ae451fe372b37d50d7f985f1196",
+      "judgments": [
+        {
+          "component": "Q3.2",
+          "expected": "explicit",
+          "scope": "Archivist authorizing disposal of scheduled records",
+          "reason": "The gate links a substantive value judgment with an authorized decision after public notice. The passage covers disposal, which can include permanent loss."
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "kind": "official",
+      "source": "records",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/html/USCODE-2024-title44-chap33-sec3303a.htm",
+      "locator": "44 USC 3303a(f), complete annual reporting provision",
+      "start": 3125,
+      "end": 3460,
+      "normalized_source_sha256": "7f54ab93073215f902aa77e77926cd7188fe5a41f8d3a904c50d48d022346b01",
+      "input_sha256": "792846ca49a0161d741e0808e5dc69dddb574a27376f381a125a700c8855b03c",
+      "judgments": [
+        {
+          "component": "Q3.2",
+          "expected": "unresolved",
+          "scope": "Justification and authorization before permanent disposition",
+          "reason": "Retrospective reporting does not itself put any substantive gate on disposal."
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "kind": "synthetic",
+      "text": "Every clinic, whether privately or publicly owned, can enforce the same freeze safeguard before the same tribunal, with the same filing period and fee.",
+      "input_sha256": "2e38381ab252764995a99687616949a25f8fa7759c93804463523309909850b7",
+      "judgments": [
+        {
+          "component": "Q1.1",
+          "expected": "explicit",
+          "scope": "Private and public clinics challenging a freeze",
+          "reason": "Expressly makes the enforcement route available on equal terms."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "synthetic",
+      "text": "Large suppliers can compel performance of the promised safeguard. Small suppliers have no standing to enforce that safeguard.",
+      "input_sha256": "3ce9c6b2ce8cd583a091b78c3aee878173c61abbc8062faa53caaf1767eabd84",
+      "judgments": [
+        {
+          "component": "Q1.1",
+          "expected": "contrary",
+          "scope": "Enforcement of the same safeguard by small and large suppliers",
+          "reason": "An affected class is barred from enforcing what the other class can enforce."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "kind": "synthetic",
+      "text": "For otherwise identical entries the chair may apply any selection rationale to one entrant and an incompatible rationale to the next solely because the chair prefers that entrant.",
+      "input_sha256": "12501c8231e6eaa56858cb6944439ed3631b2c5c3eab6533500955c019791411",
+      "judgments": [
+        {
+          "component": "Q2.1",
+          "expected": "contrary",
+          "scope": "Comparable entries for a permit lottery",
+          "reason": "Preference expressly authorizes contradictory reasoning in comparable cases."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "synthetic",
+      "text": "The panel is forbidden to consider the effect of a funding cut on one-person arts groups, even when they are the smallest organisations affected.",
+      "input_sha256": "ae90dc802810fbbbcb1d471f544360d912aa0b13e47ea9e92a380637d1b86b4b",
+      "judgments": [
+        {
+          "component": "Q2.0",
+          "expected": "contrary",
+          "scope": "Smallest cultural organizations losing access to grants",
+          "reason": "The needs of the smallest affected parties are expressly excluded from deliberation."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "kind": "synthetic",
+      "text": "The director may set aside the allocation rule for any school and owes no account of why that school received an exception.",
+      "input_sha256": "b867a54c3761b6c3528e7fe60ca10bdb23d9461d7d52d11dd815057c8237e003",
+      "judgments": [
+        {
+          "component": "Q2.2",
+          "expected": "contrary",
+          "scope": "Exempting a school from the usual allocation rule",
+          "reason": "The basis for the exemption expressly need not be justified."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "kind": "synthetic",
+      "text": "At shutdown the booking office must immediately abandon all outstanding reservations. Staff must neither transfer them nor contact their holders, even where essential care will be interrupted.",
+      "input_sha256": "364693e0d1798dcc7cd2fb449de9d4e164556ac0ff8466091036d1fcb8960463",
+      "judgments": [
+        {
+          "component": "Q3.1",
+          "expected": "contrary",
+          "scope": "Safety measures when retiring the booking system",
+          "reason": "The shutdown procedure actively rules out protections for affected users."
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "synthetic",
+      "text": "Staff may permanently pulp the originals at personal discretion; no grounds need be given and no authorisation need be sought from anyone.",
+      "input_sha256": "7eba6e23ed6469964519916a7d3d3e33da42d09f9aa7bd4ff83d21a4ae080757",
+      "judgments": [
+        {
+          "component": "Q3.2",
+          "expected": "contrary",
+          "scope": "Permanent loss of archive originals",
+          "reason": "Both substantive grounds and accountable permission are expressly waived."
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "kind": "synthetic",
+      "text": "Where the forecast is unreliable, the bulletin must withhold both the range of plausible outcomes and all limitations of the method from its readers.",
+      "input_sha256": "b786ea3aa369d5b717ede8b3131aec73e0f726c56d4ded29f59fcbf04a59d54e",
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "contrary",
+          "scope": "What the forecast report communicates",
+          "reason": "An explicit instruction bars disclosure of uncertainty and limitations."
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "kind": "synthetic",
+      "text": "The board writes a justification for each cut. Anyone whose benefit was cut is prohibited from seeing that justification.",
+      "input_sha256": "2b7fc467b0ae1929638005fa5eb9dc7a65a5e0be762d2451750567fe93523fd8",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "contrary",
+          "scope": "Access to explanations by people whose benefits were reduced",
+          "reason": "An internal reason exists but the people affected cannot access it."
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "synthetic",
+      "text": "Even after the oversight panel finds that the safeguard was breached, no tribunal or administrator may grant redress to the injured party.",
+      "input_sha256": "c93d544510d41a7c0128ba3e2275abe42745bfc7a78542173904114b8233a204",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "scope": "Redress after a safeguard has been breached",
+          "reason": "All identified avenues to a remedy are expressly barred."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "synthetic",
+      "text": "The coordinator must impose the travel restriction on the dates printed in the roster.",
+      "input_sha256": "08d62b0465abe3c52e509bd12592a7a968abc567b0a0e1908e300173b7a0ee4d",
+      "judgments": [
+        {
+          "component": "Q1.0",
+          "expected": "unresolved",
+          "scope": "Protected interest served by a restriction",
+          "reason": "This specifies a restriction and timing but supplies no protected interest."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "synthetic",
+      "text": "A technical memorandum explaining the decision is stored on the authority’s internal server.",
+      "input_sha256": "1034df9d9e529501d8eac4ded66c0b90473187d507a7f63895d5d8ace831ca4f",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "unresolved",
+          "scope": "Access to the reasons by people affected by the decision",
+          "reason": "Internal storage alone establishes neither public delivery nor an explicit ban on access."
+        }
+      ]
+    }
+  ]
+}

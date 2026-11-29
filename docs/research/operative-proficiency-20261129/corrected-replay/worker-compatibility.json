@@ -1,0 +1,92 @@
+{
+  "candidate": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+  "site": "209bb1db434eb0a9c0362653315b2a57c8e937f3",
+  "previous": "cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca",
+  "previous_file_count": 28,
+  "candidate_file_count": 33,
+  "added_modules": [
+    "laif_engine/coupling_consistency.py",
+    "laif_engine/documentary_clause.py",
+    "laif_engine/provision_lists.py",
+    "laif_engine/reversibility.py",
+    "laif_engine/transparency.py"
+  ],
+  "runtime_manifest_sha256": "814613045e426ab8eaa4a8581f65cd55db4df3f9ad00b2ae4eb4bc893fe8f5fe",
+  "assets": {
+    "public/assessment.worker.js": "3fc20749481faadc0efae1ea62dd6e207ae9f6654013a5340e2318e79b39f611",
+    "public/canonical/pypdf.zip": "3886e2ca2b1cdda8d032f4258ddc795fa0f9689ba133d5bdd3d965be7c21636d",
+    "public/python/pyodide.mjs": "23213d27e9dacbda6f25f955fb38dabfc40ada082c04ee253047ea5dddcaa3b5",
+    "public/python/pyodide.asm.js": "1263f02b5b26099b96112378156f242dd98b39a8201ba7765e5fe3d455c5ce91",
+    "public/python/pyodide.asm.wasm": "e2f4ee75b325e35eb31bfb8c613d4dd5098f5502c156a97847686875b5025480",
+    "public/python/pyodide-lock.json": "3256ffc76388de0e37f4b34d42ab484268d1afc675179ff97b2a5bb14f84ccac",
+    "public/python/python_stdlib.zip": "4298b6ee445cb724c3973437da47789752b9e6ff4e26619026b283ec801fc46b",
+    "public/hashes/sha2.js": "3ddc587c588283cbceed4dd9929cefcce06a0c231b54d4c6f0f99c478c686c00",
+    "public/hashes/_md.js": "a112f0fe1b15db00f2638618c436a17be1c5e13baf19d02fcc29016ae1db2233",
+    "public/hashes/_u64.js": "e48c0cfc10810439a4807b46db136ce603a3fa09b62584f513ef2f3ca496af54",
+    "public/hashes/utils.js": "11319ec0a8132a0c2ced8c98af33ae9274c001d6baf4f4709c4a6115e031a3c5",
+    "public/hashes/webcrypto.js": "78bbed967e929a86b7f9430949705294a678ec53396e910941a3935966aaec33"
+  },
+  "observed_utc": "2026-11-29T07:02:37.469Z",
+  "native_windows_python": "Python 3.13.17",
+  "explicit_wrong_method_rejected": true,
+  "source": "Two synthetic procedural notices differing only in shall include or could include before the list of notice contents.",
+  "checks": [
+    {
+      "id": "required",
+      "source_sha256": "75b891339f2cd8c5ebebd744fdff91148f0c4854e4e3df46103054fa9d87ca61",
+      "native_automatic_equals_worker": true,
+      "research_automatic_equals_assessment": true,
+      "method_sha256": "fef5e1ac238b7fd5797b54c8ee1958e2245689bb9dc71d72b4de27ef3b083bc4",
+      "interpretation_eligible": true,
+      "criteria": 8,
+      "exact_role_spans": 4,
+      "governing_list_witnesses": 1,
+      "notice_requires_reasons": true,
+      "receipt_files": 14,
+      "quote_spans": 4,
+      "runtime": "CPython 3.13.2 / WebAssembly",
+      "zip_entries": 25,
+      "zip_inventory_files_verified": 24,
+      "exports_checked": [
+        "Markdown",
+        "review brief",
+        "offline HTML",
+        "findings register",
+        "structured JSON",
+        "review ZIP"
+      ]
+    },
+    {
+      "id": "optional",
+      "source_sha256": "65d9f41ce2f19949dcf298ddc16f3a4d43d397360c10f36d66b5943fd7166ef8",
+      "native_automatic_equals_worker": true,
+      "research_automatic_equals_assessment": true,
+      "method_sha256": "fef5e1ac238b7fd5797b54c8ee1958e2245689bb9dc71d72b4de27ef3b083bc4",
+      "interpretation_eligible": true,
+      "criteria": 8,
+      "exact_role_spans": 4,
+      "governing_list_witnesses": 0,
+      "notice_requires_reasons": false,
+      "receipt_files": 14,
+      "quote_spans": 3,
+      "runtime": "CPython 3.13.2 / WebAssembly",
+      "zip_entries": 25,
+      "zip_inventory_files_verified": 24,
+      "exports_checked": [
+        "Markdown",
+        "review brief",
+        "offline HTML",
+        "findings register",
+        "structured JSON",
+        "review ZIP"
+      ]
+    }
+  ],
+  "scope": "Local Node execution of the exact v38 Web Worker message handler and published Pyodide assets. Node maps the two hosted script URLs and two same-origin data fetches to local files. The Worker receives a candidate manifest request and version, and no production deployment or live browser session is involved.",
+  "old_file_list_test": {
+    "files": 28,
+    "status": "failed to import the candidate as expected",
+    "error": "ModuleNotFoundError: No module named 'laif_engine.documentary_clause'"
+  },
+  "packaging": "33 candidate Git blobs packed for the worker, including all five additional laif_engine modules. The unchanged worker, the v38 published Pyodide assets and v38 Site export modules were used locally."
+}
