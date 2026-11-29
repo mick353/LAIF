@@ -70,6 +70,15 @@ Link a listed passage or paste exact wording from the retained extraction.
 Include enough context to identify one occurrence. This note remains attached to
 the exact assessment and appears separately from the engine’s finding in exports.
 
+To read beyond a quotation, use **Inspect context** in **Quoted evidence**,
+or open a cited passage from **Assessment findings**. The reader highlights
+the exact wording and shows its line and character range. Use **Find in this
+text** to search the whole retained text, then move to the previous or next
+match. **Go to a text line** takes you to a known location. **Return to cited
+passage** brings you back after exploring. The heading identifies which source
+and extraction you are reading. If LAIF cannot match the saved quotation at
+its recorded position, it explains what to check in the original.
+
 **Not established means the scan did not establish the required wording.**
 It does not prove absence. Positive wording does not prove implementation.
 Automatic judgments, retained authored reasoning and your passage decisions
@@ -103,6 +112,7 @@ panel. Use **Download individual files** if you only want one of the exports.
 
 | Export | Contents |
 |---|---|
+| **Download offline reading copy** | A browser-readable, printable HTML report. Each check includes its reading, quoted passages and next evidence to seek. Automated runs also include measurements and the searchable extraction. Follow a citation into the text and use your browser’s Back command to return. |
 | **Review brief** (new automated runs) | Concise provisional findings, candidate decisions and remaining review work |
 | **Full report** | Full pipeline report with labelled Site review information where provided |
 | **JSON package** | Structured assessment, source metadata and review records |
@@ -110,6 +120,10 @@ panel. Use **Download individual files** if you only want one of the exports.
 Open the downloaded file and check its title, source identity, method revision
 and outstanding work before sharing. Exporting does not publish to GitHub.
 A completed checklist records operator attestations, not independent approval.
+The reading copy also appears as `reading-copy.html` in the ZIP when it fits
+the bundle size limit. The individual HTML download remains available for
+larger packages. Printing includes the findings and quoted passages while
+leaving the full extraction available on screen.
 Keep private exports out of public issues and commits.
 
 ### Check downloaded report files locally
