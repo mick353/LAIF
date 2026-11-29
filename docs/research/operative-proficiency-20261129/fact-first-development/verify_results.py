@@ -1,5 +1,8 @@
 """Check published development outcomes against earlier reference labels and recompute their summary."""
+import argparse
+import hashlib
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -87,5 +90,57 @@ def verify():
     print("Verified all 59 question identities, source hashes, reference labels, published totals and selections.")
 
 
+def verify_generic_stream(predictions, inputs):
+    # The unpublished protocol name covered several prototypes. Authenticate this exact stream
+    # before interpreting its fact selections using the equivalent generic question contract.
+    sys.path.insert(0, str(HERE.parents[3]))
+    from scripts import laif_local_read as reader
+
+    data = load(HERE / "results.json")
+    digest = data["prediction_files"]["development-2.jsonl"]["prediction_file_sha256"]
+    raw = predictions.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == digest, "This is not the recorded second-round stream."
+    original = {case["id"]: case for case in data["cases"]}
+    supplied = {}
+    for path in inputs:
+        for line in path.read_text("utf-8-sig").splitlines():
+            item = json.loads(line)
+            assert item["id"] not in supplied, item["id"]
+            supplied[item["id"]] = item
+    verified = set()
+    for line in raw.splitlines():
+        row = json.loads(line)
+        cid = row["component"]
+        if cid in reader.TARGET_QUESTIONS:
+            continue
+        case = original[row["id"]]
+        source = supplied[row["id"]]
+        text = source["text"]
+        assert source["component"] == case["component"] == cid
+        assert reader.sha(text.encode()) == case["input_sha256"]
+        receipt = row["result"]
+        assert receipt["source"]["passage_sha256"] == case["input_sha256"]
+        method = receipt["method"]
+        assert method["script_sha256"] == data["experiment_script_sha256"]["2"]
+        payload = reader.make_payload(cid, text, method["model"], method["options"], reader.EVIDENCE_PROTOCOL)
+        assert reader.sha(reader.encoded(payload)) == method["request_sha256"]
+        assert reader.sha(payload["system"].encode()) == method["system_prompt_sha256"]
+        projected = reader.project_selections(receipt["proposition_selection"], text, receipt["source"], cid)
+        assert projected == receipt["reading"]
+        assert projected["label"] == case["round2"]["label"]
+        assert row["id"] not in verified
+        verified.add(row["id"])
+    assert verified == {k for k, c in original.items() if c["component"] not in reader.TARGET_QUESTIONS}
+    print(f"Reconstructed {len(verified)} archived generic requests, classifications and exact source witnesses.")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--generic-predictions", type=Path, help="Original, hash-pinned round-two prediction stream")
+    parser.add_argument("--inputs", nargs="+", type=Path, help="Materialised C, D, E and F input JSONL files")
+    args = parser.parse_args()
+    if bool(args.generic_predictions) != bool(args.inputs):
+        parser.error("Use --generic-predictions and --inputs together.")
     verify()
+    if args.generic_predictions:
+        verify_generic_stream(args.generic_predictions, args.inputs)

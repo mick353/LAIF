@@ -43,3 +43,5 @@ With the proposed viewer, 84 previously accepted C–F reading records reopened 
 
 
 The public verifier recalculates every aggregate and the component selection from the published case rows, then checks every case identifier, target, expected label and passage hash against its earlier published packet. Run `python docs/research/operative-proficiency-20261129/fact-first-development/verify_results.py` from the repository root. Raw model receipts, source copies and verbatim replies stay in local evidence. The release candidate's request and grounding checks used those raw files separately.
+
+To reopen the genuine generic development records, give the same verifier `--generic-predictions development-2.jsonl --inputs C.jsonl D.jsonl E.jsonl F.jsonl`, using your own paths to the original prediction stream and materialised packet inputs. It verifies the recorded stream hash and reconstructs all 21 generic requests, source selections and readings offline. This includes the superseded experimental protocol name. A saved receipt using the frozen public protocol can be opened directly in the normal PC viewer.
