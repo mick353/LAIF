@@ -185,6 +185,22 @@ def _check_shared_extraction(run, source_hash, files):
                     span = exact_quote(witness, "start_char", "end_char")
                     if hashlib.sha256(span[2].encode("utf-8")).hexdigest() != witness.get("quote_sha256"):
                         raise ExportError("An automatic quotation does not match its SHA-256.")
+                    if "operative_wording" in witness:
+                        fields = _mapping(witness["operative_wording"], "Operative wording")
+                        if (not {"subject", "force", "act"} <= fields.keys()
+                                or fields.keys() - {"subject", "force", "act", "condition"}
+                                or witness.get("polarity") not in ("EXPLICIT_REQUIREMENT", "CONTRARY_REQUIREMENT")):
+                            raise ExportError("Operative wording has unexpected fields or an ineligible reading.")
+                        previous_end = span[0]
+                        for name in ("subject", "force", "act", "condition"):
+                            if name not in fields:
+                                continue
+                            part = _mapping(fields[name], "Operative wording span")
+                            a, b = part.get("start_char"), part.get("end_char")
+                            if (type(a) is not int or type(b) is not int
+                                    or not previous_end <= a < b <= span[1] or text[a:b] != part.get("text")):
+                                raise ExportError("Operative wording does not match its source quotation.")
+                            previous_end = b
                     witnesses.add(span)
     count = len(quote_bank) + len(witnesses)
     if type(checks.get("quotes_checked")) is not int or checks["quotes_checked"] != count:

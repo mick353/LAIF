@@ -1,0 +1,129 @@
+"""Read what a transparency provision requires its subject to communicate."""
+import re
+
+EXPLANATION = "explanations of decisions or outputs"
+UNCERTAINTY = "uncertainty and limitations"
+ACCESS = "access for affected people"
+
+PERSON = (r"(?:affected (?:people|parties|persons?|individuals?)|people affected|"
+          r"applicants?|claimants?|recipients?|residents?|users?|individuals?|patients?|"
+          r"persons?|customers?|famil(?:y|ies)|(?:those|anyone|someone) (?:affected|whose))")
+REASONS = r"(?:reasons?|explanations?|(?:written |meaningful )?account|statement of (?:grounds|reasons)|grounds)"
+DECISION = r"(?:decisions?|determinations?|outcomes?|rulings?|outputs?|predictions?|claims?|applications?|refusals?|denials?|orders?|results?)"
+DELIVERY = (r"(?:give|provide|send|supply|furnish|issue|deliver|communicate|disclose|"
+            r"explain|state|tell|inform|say|show|identify|specify|describe|include|contain|"
+            r"set (?:out|forth)|lay out|indicate|notify|make available|write to)")
+DUTY = re.compile(
+    r"\b(?P<force>must not (?!only\b)|shall not (?!only\b)|must never|shall never|may not|need not|(?:is|are) not required to|"
+    r"must|shall|(?:is|are) (?:required|obliged|obligated|bound) to|(?:has|have) to|"
+    r"should|could|may|ought to)\s+(?:not only |also |always |promptly |clearly )?", re.I)
+DELIVERY_HEAD = re.compile(rf"^{DELIVERY}\b", re.I)
+RECEIPT_HEAD = re.compile(r"^(?:be able to (?:request and )?|be (?:given|provided with|sent)|"
+                          r"receive|obtain|get|have access to)\b", re.I)
+REASON = re.compile(rf"\b{REASONS}\b", re.I)
+OUTCOME = re.compile(rf"\b{DECISION}\b", re.I)
+RECIPIENT = re.compile(rf"\b{PERSON}\b", re.I)
+WHY = re.compile(r"\b(?:why\b.{0,70}\b(?:refus\w*|deni\w*|grant\w*|reject\w*|approv\w*|decid\w*|select\w*)|"
+                 r"how\b.{0,60}\b(?:reach\w*|arriv\w* at|decid\w*|made|determined))\b", re.I)
+VARIABILITY = re.compile(r"\b(?:uncertain\w*|confidence|how (?:sure|certain|reliable)|margin of error)\b", re.I)
+LIMITATION = re.compile(r"\b(?:limitations?|limits?|errors?|accuracy|leaves? out|cannot (?:account for|take into account)|"
+                        r"(?:missing|omitted) (?:data|factors)|could be wrong)\b", re.I)
+ENTITLEMENT = re.compile(rf"\b{PERSON}(?:\s+whose\b[^,;.]{{1,55}})?(?:\s+[\w'-]+){{0,5}}?\s+"
+                         r"(?P<force>(?:is|are) (?:not )?entitled to|(?:has|have) (?:no|a|the) right to)\s+"
+                         r"(?:(?:request|obtain|receive|get|access|ask for)\s+)?"
+                         rf"(?:(?:a|an|the|their|written|copy|of|statement|specific)\s+){{0,5}}{REASONS}\b", re.I)
+OWES = re.compile(rf"\b(?:owes?|owe)\s+(?:(?:each|every|the|an?|any)\s+)?{PERSON}\b"
+                  rf"(?:(?!\b(?:but|while|whether)\b)[^;,.]){{0,60}}\b{REASONS}\b", re.I)
+PASSIVE = re.compile(rf"^(?P<item>(?:(?:written|the|a|an|specific|clear|individual|statement of)\s+)*"
+                     rf"{REASONS}\b[^;,.]{{0,80}}?)\s+(?:must|shall)\s+(?P<no>not )?be "
+                     r"(?:given|provided|sent|supplied|furnished|made available|communicated)\b", re.I)
+# The complement of a documentary or instructional duty can name an action
+# without assigning it. Stop before a new relative clause or purpose changes
+# the object being delivered (a course, a log, a tally, etc.).
+INDIRECT_OBJECT = re.compile(
+    r"\b(?:syllab\w*|training|refresher|brochure|slide deck|manual|course|handbook|lesson|"
+    r"agenda|leaflet|template|request log|statistics|tally|survey)\b", re.I)
+EMBEDDED = re.compile(r"\b(?:whether|statistics on|a list of requests|a count of|the number of|"
+                      r"how often|how many|the importance of|statistics about|the process for|the procedure for|"
+                      r"(?:the )?(?:timetable|deadline|cost|budget) for|that (?:no|nobody|no one)\b|"
+                      r"how to|how (?:staff|personnel|trainees) (?:should|could|can))\b", re.I)
+NEW_PREDICATE = re.compile(r"(?:,\s*(?:but|whereas|while|although)\b|\b(?:but|whereas)\b|"
+                           r"\s+and\s+(?=(?:an? |the )?[\w'-]+ (?:must|shall|may|is required to)\b))", re.I)
+EMBEDDED_SUBJECT = re.compile(r"\b(?:asks?|requested?|requests?|proposal|propose[sd]?|"
+                              r"recommends?|consider(?:s|ed)?|whether|if|assuming|suppos(?:e|ing)|"
+                              r"would|could)\b[^,;:]*$", re.I)
+
+
+def _reading(label, negative=False, weak=False):
+    action = {
+        EXPLANATION: "giving an account of how a decision was reached",
+        UNCERTAINTY: "communicating uncertainty and limitations",
+        ACCESS: "giving affected people access to reasons",
+    }[label]
+    if negative:
+        return "CONTRARY_REQUIREMENT", f"The passage removes or prohibits the duty of {action}."
+    if weak:
+        return "QUALIFIED_MENTION", f"The passage describes {action} in discretionary or advisory terms."
+    return "EXPLICIT_REQUIREMENT", f"The operative wording requires or grants {action}."
+
+
+def read_relation(component, text):
+    """Return a local reading, or None when no operative relationship was parsed."""
+    if component == ACCESS:
+        entitlement = ENTITLEMENT.search(text) or OWES.search(text)
+        if entitlement and not EMBEDDED_SUBJECT.search(text[:entitlement.start()]):
+            if re.search(r"\b(?:right|entitled) to (?:ask for|request)\b", entitlement.group(), re.I):
+                return "QUALIFIED_MENTION", "The person can ask for reasons. Check whether the service must supply them."
+            words = entitlement.group().lower().split()
+            return _reading(component, negative="no" in words or "not" in words)
+    passive = PASSIVE.match(text.lstrip())
+    if passive and ((component == ACCESS and RECIPIENT.search(text[passive.end():]))
+                    or (component == EXPLANATION and OUTCOME.search(passive["item"]))):
+        return _reading(component, negative=bool(passive["no"]))
+
+    duty = DUTY.search(text)
+    if not duty:
+        return None
+    subject = text[:duty.start()]
+    if EMBEDDED_SUBJECT.search(subject):
+        return None
+    predicate = NEW_PREDICATE.split(text[duty.end():], maxsplit=1)[0]
+    receives = RECEIPT_HEAD.match(predicate)
+    delivers = DELIVERY_HEAD.match(predicate)
+    if not delivers and not receives:
+        return None
+    # "Disclose the limitations ... after completing training" still imposes a
+    # service obligation. Only inspect the object prior to a trailing adjunct.
+    obj = re.split(r"\s+(?:after|before|during|instead of|rather than)\s+", predicate, maxsplit=1, flags=re.I)[0]
+    if EMBEDDED.search(obj) or INDIRECT_OBJECT.search(obj):
+        return None
+    reason = REASON.search(obj)
+    if component == EXPLANATION:
+        if not (delivers and OUTCOME.search(obj) and (reason or WHY.search(obj) or re.match(
+                rf"explain\s+(?:(?:each|every|any|that|this|the|their|its|an?|our|automated|"
+                rf"individual|actual|placement|admission|eligibility|final|live|basis of|outcome of)\s+){{0,6}}{DECISION}\b", obj, re.I)
+                or (obj.lower().startswith("write to ") and re.search(r"\bto explain\b", obj, re.I)))):
+            return None
+    elif component == UNCERTAINTY:
+        if not (delivers and VARIABILITY.search(obj) and LIMITATION.search(obj)):
+            return None
+    else:
+        # An affected person may be the topic of a report sent to an auditor.
+        # Require delivery to the person, a direct indirect object, or the
+        # person's own receipt before counting this as access.
+        if receives:
+            recipient = RECIPIENT.search(subject.rsplit(",", 1)[-1])
+        else:
+            recipient = re.search(rf"\b(?:to|for|give|send|supply|provide|tell|inform|furnish|notify)\s+"
+                                  rf"(?:(?:each|every|an?|the|that|any|all)\s+){{0,2}}{PERSON}\b", obj, re.I)
+        # With a leading request condition, "send that person a copy" refers
+        # only to the reasons named in that same contiguous condition.
+        requested_reasons = bool(re.search(r"\b(?:if|when|whenever|once|upon)\b", subject, re.I)
+                                 and RECIPIENT.search(subject) and REASON.search(subject)
+                                 and re.search(r"\b(?:ask|request)\w*\b", subject, re.I)
+                                 and re.match(r"(?:send|give|provide|supply)\b.+\b(?:copy|reasons)\b", obj, re.I))
+        if not (recipient and reason or requested_reasons):
+            return None
+    modal = duty["force"].lower()
+    return _reading(component, negative=modal.endswith(("not", "never")) or "not required" in modal,
+                    weak=modal in {"may", "could", "should", "ought to"})

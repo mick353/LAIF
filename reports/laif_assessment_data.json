@@ -221,14 +221,14 @@
               {
                 "component": "reasoning that applies across comparable actors",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
                     "end_char": 570,
                     "exact_quote": "When undertaking the actions set forth in this order, executive departments and agencies (agencies) shall, as appropriate and consistent with applicable law, adhere to these principles, while, as feasible, taking into account the views of other agencies, industry, members of academia, civil society, labor unions, international allies and partners, and other relevant organizations:",
                     "extracted_line": 3,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "polarity_reason": "The passage contains obligation wording.",
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "polarity_reason": "Related words appear together. Check which action the rule permits, requires or forbids.",
                     "quote_sha256": "fc6e1a59be9726ec1cfba87832403f7987f4299e5d5277b5ffc1fef1a207b650",
                     "start_char": 187
                   }
@@ -247,14 +247,15 @@
             "framework_basis": "Part Five, Question Two",
             "missing_components": [
               "consideration of the smallest affected actor",
+              "reasoning that applies across comparable actors",
               "justified exceptions"
             ],
             "name": "Consistency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; justified exceptions.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; reasoning that applies across comparable actors; justified exceptions.",
             "required_component_count": 3,
-            "supported_component_count": 1
+            "supported_component_count": 0
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -341,7 +342,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -893,7 +894,7 @@
                     "exact_quote": "should be in place, as appropriate, to ensure that if AI systems risk causing\nundue harm or exhibit undesired behaviour, they can be overridden, repaired,\nand/or decommissioned safely as needed.",
                     "extracted_line": 94,
                     "polarity": "QUALIFIED_MENTION",
-                    "polarity_reason": "The passage mentions the component with weak or absent obligation wording.",
+                    "polarity_reason": "The text describes a possible retirement safeguard. Check whether anyone must apply it.",
                     "quote_sha256": "fe878832f1da00719fae0f8e101f68e7d7ef73625c169b03c26d1197cb96dca5",
                     "start_char": 3203
                   }
@@ -969,7 +970,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -1502,14 +1503,14 @@
               {
                 "component": "safe decommissioning",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
                     "end_char": 4092,
                     "exact_quote": "GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness.",
                     "extracted_line": 26,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "polarity_reason": "The passage contains obligation wording.",
+                    "polarity": "QUALIFIED_MENTION",
+                    "polarity_reason": "The text describes a possible retirement safeguard. Check whether anyone must apply it.",
                     "quote_sha256": "c7b9edfabee3a630417f17d1079f485462d2ff164b96dc55f4f7c0857cb313a6",
                     "start_char": 3896
                   }
@@ -1528,14 +1529,15 @@
             "framework_basis": "Part Five, Question Three; provisions D1-D2",
             "missing_components": [
               "revision or withdrawal of decisions",
+              "safe decommissioning",
               "justification and authority for irreversible action"
             ],
             "name": "Reversibility",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; justification and authority for irreversible action.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; safe decommissioning; justification and authority for irreversible action.",
             "required_component_count": 3,
-            "supported_component_count": 1
+            "supported_component_count": 0
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -1584,7 +1586,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -1874,7 +1876,7 @@
                     "exact_quote": "Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement.",
                     "extracted_line": 41,
                     "polarity": "CONTEXT_REVIEW_REQUIRED",
-                    "polarity_reason": "Illustrative, historical or unusually long passage.",
+                    "polarity_reason": "This passage is illustrative, historical, a question or unusually long.",
                     "quote_sha256": "7837909a3a5886e7429224163c8f9bdf71435076e033d1528b10bfba81a67648",
                     "start_char": 9003
                   }
@@ -2204,7 +2206,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -2786,7 +2788,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3398,7 +3400,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3974,7 +3976,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -4232,14 +4234,14 @@
               {
                 "component": "explanations of decisions or outputs",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
                     "end_char": 861,
                     "exact_quote": "Federal agencies using AI in high-stakes decisions affecting members of the public\nshall design systems to provide meaningful explanations of their outputs and to\nsupport oversight by affected individuals and government officials.",
                     "extracted_line": 15,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "polarity_reason": "The passage contains obligation wording.",
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "polarity_reason": "The passage mentions the subject. Check who must give or receive the information.",
                     "quote_sha256": "72236c8607c3a934022f91688d4a189a51d783c659d6a7a6672ae9e51e2a1299",
                     "start_char": 631
                   }
@@ -4254,14 +4256,14 @@
               {
                 "component": "access for affected people",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
                     "end_char": 861,
                     "exact_quote": "Federal agencies using AI in high-stakes decisions affecting members of the public\nshall design systems to provide meaningful explanations of their outputs and to\nsupport oversight by affected individuals and government officials.",
                     "extracted_line": 15,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "polarity_reason": "The passage contains obligation wording.",
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "polarity_reason": "The passage mentions the subject. Check who must give or receive the information.",
                     "quote_sha256": "72236c8607c3a934022f91688d4a189a51d783c659d6a7a6672ae9e51e2a1299",
                     "start_char": 631
                   }
@@ -4273,14 +4275,16 @@
             "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
-              "uncertainty and limitations"
+              "explanations of decisions or outputs",
+              "uncertainty and limitations",
+              "access for affected people"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: uncertainty and limitations.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations; access for affected people.",
             "required_component_count": 3,
-            "supported_component_count": 2
+            "supported_component_count": 0
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -4557,7 +4561,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5178,7 +5182,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5490,7 +5494,7 @@
                     "exact_quote": "2.1 Transparency: Employers shall notify workers when AI systems are used in\nemployment decisions affecting them and shall provide a meaningful explanation\nof the factors and weighting used in any AI-assisted decision.",
                     "extracted_line": 15,
                     "polarity": "EXPLICIT_REQUIREMENT",
-                    "polarity_reason": "The passage contains obligation wording.",
+                    "polarity_reason": "The operative wording requires or grants giving an account of how a decision was reached.",
                     "quote_sha256": "f88ba9e58cf23bd861d012a4beee2650c2bc96492e81656c86847efa12e5c6ef",
                     "start_char": 624
                   },
@@ -5818,7 +5822,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "40ee3a857971a785afaffd2a292e91803c06dc9922ae61e57c7d5b7da717140e",
+        "method_sha256": "2c46bab79e829f93db9ea193f618b3bf0d9620ec17008ddbd37efbd217b68902",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -6116,5 +6120,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "d912d2f6357f78fe"
+  "toolchain_fingerprint": "bda3347e5d77a199"
 }

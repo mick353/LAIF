@@ -122,7 +122,9 @@ class AutomaticCriteriaTests(unittest.TestCase):
                         self.assertIsNone(component["supported"])
                         self.assertIsNone(component["contrary"])
                 found = assessment["criteria"][0]["components"][0]["witnesses"]
-                self.assertEqual(found, [dict(w, polarity="SOURCE_VERIFICATION_REQUIRED") for w in original]
+                self.assertEqual(found, [dict({k: v for k, v in w.items() if k != "operative_wording"},
+                                              polarity="SOURCE_VERIFICATION_REQUIRED",
+                                              polarity_reason="Check the original source before interpreting this passage.") for w in original]
                                  if source == text else [])
                 report = "\n".join(markdown(assessment))
                 self.assertIn("not assessed; check the original source", report)

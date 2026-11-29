@@ -10,6 +10,8 @@ import hashlib
 import re
 from pathlib import Path
 
+from functools import lru_cache
+from laif_engine import coupling_consistency, documentary_clause, reversibility, transparency
 from laif_spec import ASSESSMENT_CRITERIA
 
 SCHEMA = "laif.automatic-criteria.v2"
@@ -205,8 +207,8 @@ def _fenced_offsets(text: str) -> list[int]:
 def _polarity(text: str, quote_length: int, fenced: bool) -> tuple[str, str]:
     if fenced:
         return "CONTEXT_REVIEW_REQUIRED", "The passage is in a fenced block. Check how the document introduces it."
-    if quote_length > 1600 or HYPOTHETICAL.search(text):
-        return "CONTEXT_REVIEW_REQUIRED", "Illustrative, historical or unusually long passage."
+    if quote_length > 1600 or HYPOTHETICAL.search(text) or text.rstrip().endswith("?"):
+        return "CONTEXT_REVIEW_REQUIRED", "This passage is illustrative, historical, a question or unusually long."
     if QUALIFIED_SCOPE.search(text):
         return "CONTEXT_REVIEW_REQUIRED", "The passage contains an exception or qualifying condition."
     denial = DENIAL.search(text)
@@ -269,14 +271,14 @@ _DECISION = (r"(?:(?:the|an?|any|each|its|their|that|this|these|those) )?"
              r"(?:decisions?|rulings?|determinations?|polic(?:y|ies))\b"
              r"(?! (?:notices?|records?|logs?|registers?|files?|summar(?:y|ies)|templates?|"
              r"reports?|letters?|forms?|deadlines?|dates?|makers?|workflows?|process(?:es)?)\b)")
-_CHANGE = r"(?:revise|reverse|rescind|revoke|withdraw|overturn|vary|amend|modify|alter|change|set aside|roll back)"
-_CHANGED = r"(?:revised|reversed|rescinded|revoked|withdrawn|overturned|varied|amended|modified|altered|changed|set aside|rolled back)"
+_CHANGE = r"(?:reopen|revise|reverse|rescind|revoke|withdraw|overturn|vary|amend|modify|alter|change|set aside|roll back)"
+_CHANGED = r"(?:reopened|revised|reversed|rescinded|revoked|withdrawn|overturned|varied|amended|modified|altered|changed|set aside|rolled back)"
 _PREFACE = r"^\s*(?:(?:on appeal|on review|upon reconsideration|when new evidence emerges),\s*)?"
 _MODAL = (r"(?P<modal>must not|shall not|may not|cannot|can never|may never|"
           r"must|shall|may|is (?:expressly )?(?:authori[sz]ed|empowered|permitted) to|"
           r"has (?:the )?(?:power|authority) to)")
 _ACTIVE_REVISION = re.compile(_PREFACE + r"(?P<no>no )?" + _REVIEW_ACTOR + " " + _MODAL
-                              + r" " + _CHANGE + r" " + _DECISION, re.I)
+                              + r" " + _CHANGE + r"(?: or " + _CHANGE + r")? " + _DECISION, re.I)
 _PASSIVE_REVISION = re.compile(_PREFACE + _DECISION + r" (?:(?:is|are) final and )?(?P<modal>must not|shall not|may not|cannot|"
                                r"can never|may never|must|shall|may) be " + _CHANGED + r"\b", re.I)
 _REVISION_PROCEDURE = re.compile(
@@ -315,6 +317,48 @@ def _revision_witness(text, quote_length, fenced, base_match):
     return "EXPLICIT_REQUIREMENT", "The passage assigns a revision power or requires a procedure for changing the stated decision."
 
 
+@lru_cache(maxsize=1)
+def method_sha256():
+    """Bind the reported method to the ordered source bytes of every reader."""
+    sources = [Path(__file__), *(Path(reader.__file__) for reader in
+                                  (coupling_consistency, documentary_clause, reversibility, transparency))]
+    return hashlib.sha256(b"\x00".join(source.read_bytes() for source in sources)).hexdigest()
+
+
+def _operative_reading(cid, label, text, length, fenced, base_match):
+    relation = None
+    if length <= 1600:
+        if cid == "A.1":
+            relation = transparency.read_relation(label, text)
+        elif cid in {"Q1", "Q2"}:
+            relation = coupling_consistency.read_relation(cid, label, text)
+        elif cid == "Q3":
+            relation = reversibility.read_relation(cid, label, text)
+    if not base_match and relation is None:
+        if cid == "Q3" and label == "revision or withdrawal of decisions":
+            return _revision_witness(text, length, fenced, False)
+        return None
+    if fenced or length > 1600 or text.rstrip().endswith("?") or HYPOTHETICAL.search(text) or QUALIFIED_SCOPE.search(text):
+        return _polarity(text, length, fenced)
+    if cid == "A.1":
+        fallback = _a1_polarity(text, length, fenced, label)
+        if A1_INDIRECT.search(text) or fallback[0] == "CONTEXT_REVIEW_REQUIRED":
+            return fallback
+        if relation:
+            return relation
+        if fallback[0] in {"EXPLICIT_REQUIREMENT", "CONTRARY_REQUIREMENT"}:
+            return "CONTEXT_REVIEW_REQUIRED", "The passage mentions the subject. Check who must give or receive the information."
+        return fallback
+    if relation:
+        return relation
+    if cid == "Q3" and label == "revision or withdrawal of decisions":
+        return _revision_witness(text, length, fenced, base_match)
+    fallback = _polarity(text, length, fenced)
+    if cid in {"Q1", "Q2", "Q3"} and fallback[0] in {"EXPLICIT_REQUIREMENT", "CONTRARY_REQUIREMENT"}:
+        return "CONTEXT_REVIEW_REQUIRED", "Related words appear together. Check which action the rule permits, requires or forbids."
+    return fallback
+
+
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
     fences = _fenced_offsets(text)
     parts = [(start, end, quote, re.sub(r"\s+", " ", quote), bisect_right(fences, start) % 2 == 1)
@@ -329,21 +373,17 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
             witnesses = []
             for start, end, quote, searchable, fenced in (a1_parts if cid == "A.1" else parts):
                 base_match = all(pattern.search(searchable) for pattern in patterns)
-                if cid == "Q3" and label == "revision or withdrawal of decisions":
-                    evidence = _revision_witness(searchable, len(quote), fenced, base_match)
-                    if evidence is None:
-                        continue
-                    polarity, reason = evidence
-                elif not base_match:
+                reading = _operative_reading(cid, label, searchable, len(quote), fenced, base_match)
+                if reading is None:
                     continue
-                elif cid == "A.1":
-                    polarity, reason = _a1_polarity(searchable, len(quote), fenced, label)
-                else:
-                    polarity, reason = _polarity(searchable, len(quote), fenced)
+                polarity, reason = reading
                 if not eligible:
                     polarity = "SOURCE_VERIFICATION_REQUIRED"
                     reason = "Check the original source before interpreting this passage."
-                witnesses.append({"start_char": start, "end_char": end, "exact_quote": quote,
+                wording = {}
+                if cid in {"A.1", "Q1", "Q2", "Q3"} and polarity in {"EXPLICIT_REQUIREMENT", "CONTRARY_REQUIREMENT"}:
+                    wording = documentary_clause.operative_wording(quote, start)
+                witnesses.append({**({"operative_wording": wording} if wording else {}), "start_char": start, "end_char": end, "exact_quote": quote,
                                   "extracted_line": bisect_right(line_breaks, start) + 1,
                                   "polarity": polarity, "polarity_reason": reason,
                                   "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
@@ -378,13 +418,32 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                      "operational_status": "NOT_ESTABLISHED",
                      "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
                      "framework_basis": ASSESSMENT_CRITERIA[cid]["source"]})
-    return {"schema": SCHEMA, "method_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    return {"schema": SCHEMA, "method_sha256": method_sha256(),
             "extracted_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "source_scope": source_scope, "evidence_eligible": eligible, "criteria": rows,
             "limitations": ["Rules cover explicit English wording and can miss equivalent formulations.",
                             "Continuation handling preserves quotations. Cross-references, exceptions, legal authority and actor identity require review.",
                             "No calibrated accuracy probability or independently validated effectiveness is available.",
                             "Documentary requirements do not establish operational behaviour."]}
+
+
+REVIEW_QUESTIONS = {
+    "Q1": "What protection accompanies the restriction, who can enforce it, and what remedy is available?",
+    "Q2": "Would the same reasoning apply to the smallest affected actor, and who must justify an exception?",
+    "Q3": "Who can change the decision, and what must happen before an irreversible step?",
+}
+
+
+def component_reading(feature):
+    if feature.get("supported") and feature.get("contrary"):
+        return "both supporting and contrary wording found; compare their scope"
+    if feature.get("contrary"):
+        return "express contrary wording found"
+    if feature.get("supported"):
+        return "explicit requirement found"
+    if feature.get("witnesses"):
+        return "relevant wording found; check what it actually requires"
+    return "not established by explicit wording"
 
 
 def markdown(result):
@@ -394,14 +453,25 @@ def markdown(result):
         value = html.escape(str(value), quote=False)
         return re.sub(r"([\\`*_{}\[\]()#+!|>])", r"\\\1", value)
     lines = ["## Automatic eight-criterion documentary judgments", "",
-             "Provisional rule-based assessment; inspect source context before relying on it. Authored conclusions remain separate.", ""]
+             "Read the three governance questions alongside the quoted passages. A numerical rubric score cannot tell you which actions a policy requires, permits or forbids.", ""]
+    for row in result["criteria"]:
+        question = REVIEW_QUESTIONS.get(row["criterion_id"])
+        if not question:
+            continue
+        lines.append(f"**{row['criterion_id']}. {question}**")
+        if row["determination"] == "REVIEW_REQUIRED":
+            lines.append("Review the original source before drawing a conclusion.")
+        else:
+            for feature in row["components"]:
+                lines.append(f"- {feature['component']}: {component_reading(feature)}")
+        lines.append("")
     for row in result["criteria"]:
         lines += [f"### {row['criterion_id']} — {row['determination']}", "", row["reader_summary"], ""]
         for feature in row["components"]:
             if row["determination"] == "REVIEW_REQUIRED":
                 reading = "not assessed; check the original source"
             else:
-                reading = "explicit requirement found" if feature["supported"] else "not established by explicit wording"
+                reading = component_reading(feature)
             lines.append(f"- {feature['component']}: {reading}")
             for witness in feature["witnesses"]:
                 gated = row["determination"] == "REVIEW_REQUIRED"
@@ -409,5 +479,12 @@ def markdown(result):
                 polarity = "SOURCE_VERIFICATION_REQUIRED" if gated else witness["polarity"]
                 lines += [f"  - Extracted line {witness['extracted_line']}; {polarity}. {safe(reason)}".rstrip(), "",
                           *["> " + safe(line) for line in witness["exact_quote"].splitlines()], ""]
+                labels = {"subject": "Named subject", "force": "Duty or power", "act": "Action described",
+                          "condition": "Condition in the passage"}
+                if not gated:
+                    for field, span in witness.get("operative_wording", {}).items():
+                        lines.append(f"  - {labels[field]}: {safe(' '.join(span['text'].split()))}")
+                    if witness.get("operative_wording"):
+                        lines.append("")
     lines += ["### Limits", "", *["- " + line for line in result["limitations"]], ""]
     return lines

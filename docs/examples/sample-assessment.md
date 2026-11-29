@@ -11,13 +11,28 @@ The source contains 2 candidate control passages across 2 mechanism categories. 
 
 ## Automatic eight-criterion documentary judgments
 
-Provisional rule-based assessment; inspect source context before relying on it. Authored conclusions remain separate.
+Read the three governance questions alongside the quoted passages. A numerical rubric score cannot tell you which actions a policy requires, permits or forbids.
+
+**Q1. What protection accompanies the restriction, who can enforce it, and what remedy is available?**
+- a restriction linked to a protected interest: not established by explicit wording
+- equally enforceable protection: not established by explicit wording
+- remedy when the protection fails: not established by explicit wording
+
+**Q2. Would the same reasoning apply to the smallest affected actor, and who must justify an exception?**
+- consideration of the smallest affected actor: not established by explicit wording
+- reasoning that applies across comparable actors: not established by explicit wording
+- justified exceptions: not established by explicit wording
+
+**Q3. Who can change the decision, and what must happen before an irreversible step?**
+- revision or withdrawal of decisions: not established by explicit wording
+- safe decommissioning: not established by explicit wording
+- justification and authority for irreversible action: not established by explicit wording
 
 ### A.1 — PARTIAL_SUPPORT
 
 The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations; access for affected people.
 
-- explanations of decisions or outputs: not established by explicit wording
+- explanations of decisions or outputs: relevant wording found; check what it actually requires
   - Extracted line 11; QUALIFIED_MENTION. The passage mentions the component with weak or absent obligation wording.
 
 > The supplier aims to explain decisions and support affected people.
