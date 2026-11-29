@@ -98,12 +98,16 @@ Summary payloads include the batch paths, timestamps, mode, sector, extractor, c
 
 ## Duplicate and reprocess rules
 
-For each supported source file, the batch runner computes `source_sha256`. When `reprocess=false`, any file with a SHA-256 already present in prior processed or failed metadata is skipped and recorded as `duplicate_source_sha256`. When `reprocess=true`, the same source content is processed again under a new run ID.
+The local batch skips a duplicate only after checking the archived source bytes and the files listed in the completed assessment receipt. The filename, source hash, method fingerprint, assessment mode, sector, extractor selection and copy/move/archive choice must match. Each filename matters because the document processor can use it when classifying the input.
+
+Failed and incomplete runs remain available for inspection. Repeating the command retries their pending inputs. A legacy run without a completion receipt is preserved and a fresh assessment is made. Use `--reprocess` to request a new run even when a verified matching result exists.
+
+The process exits with status 1 if any input failed. Other inputs continue unless you selected `--fail-fast`. The summary records inputs left unattempted when the batch stops early. A running batch holds the pending queue lock until it exits.
 
 ## Copy, move, and archive behavior
 
 - `copy`: default. The pending source remains in `laif_inputs/pending/`, and a copy is stored under the run folder.
-- `move`: after a successful run, the pending source is removed from `laif_inputs/pending/`; the run folder retains the stored source.
+- `move`: the batch checks the saved source and reports and writes success metadata before removing matching pending bytes. A different file arriving at the same name stays queued. After an interruption the next invocation attempts to restore any held input. If another file occupies its name, both are preserved and the summary lists its `recovery_path`.
 - `archive`: the pending source remains in place, the run folder stores a source copy, and `archive_manifest.json` records archive metadata.
 
 ## Supported file types and optional extractors
