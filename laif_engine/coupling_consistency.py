@@ -438,8 +438,21 @@ def read_linked_relation(criterion, component, text):
     return None
 
 
+PAIRED_INTEREST = re.compile(
+    r"\b(?:every|each) (?:provision|restriction|constraint|prohibition) "
+    r"(?:(?:is (?:presented|expressed) in (?:paired|coupled) form:\s*"
+    r"(?:a|the) (?:constraint|restriction)[^.;|]{0,105},\s*paired with (?:an? |the )?"
+    r"(?:enablement|protection|safeguard)(?: provision)? (?:identifying|specifying))|"
+    r"(?:(?:shall|must) (?:identify|specify|name))) "
+    r"(?:the |a )?(?:specific )?(?:human |individual )?(?:right|interest) "
+    r"(?:(?:that|which) )?(?:it|(?:the|that) (?:restriction|constraint|prohibition)) "
+    r"(?:protects|secures|safeguards)\b", re.I)
+
+
 def _specific_reading(criterion, component, part):
     if criterion == "Q1":
+        if component == "a restriction linked to a protected interest" and PAIRED_INTEREST.search(part):
+            return SUPPORT, "The provision pairs each restriction with identification of the specific interest it protects."
         if component == "a restriction linked to a protected interest" and PROTECTIVE_LIMIT.search(part):
             return SUPPORT, "Interference with the right is barred except on stated grounds of necessity protecting a named interest."
         if component == "remedy when the protection fails":

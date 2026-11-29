@@ -267,8 +267,8 @@ _REVIEW_ACTOR = (r"(?:(?:the|an?|each|any|every) )?(?:(?:independent|appeals?|re
                  r"regulators?|committees?|tribunals?|courts?|directors?|managers?|reviewers?)")
 _DECISION = (r"(?:(?:the|an?|any|each|its|their|that|this|these|those) )?"
              r"(?:(?:earlier|initial|original|existing|prior|previous|final|deployment|eligibility|"
-             r"admission|automated|adverse|licensing|access|allocation|suspension) ){0,2}"
-             r"(?:decisions?|rulings?|determinations?|polic(?:y|ies))\b"
+             r"admission|automated|adverse|licensing|access|allocation|suspension|policy|governance) ){0,2}"
+             r"(?:decisions?|rulings?|determinations?)\b"
              r"(?! (?:notices?|records?|logs?|registers?|files?|summar(?:y|ies)|templates?|"
              r"reports?|letters?|forms?|deadlines?|dates?|makers?|workflows?|process(?:es)?)\b)")
 _CHANGE = r"(?:reopen|revise|reverse|rescind|revoke|withdraw|overturn|vary|amend|modify|alter|change|set aside|roll back)"

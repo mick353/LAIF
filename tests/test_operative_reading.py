@@ -10,6 +10,58 @@ from scripts import laif_research_report as research
 
 
 class OperativeReadingTests(unittest.TestCase):
+    def test_negative_disclosure_directives_and_their_scope(self):
+        for index, action in enumerate(("explain each decision to the applicant",
+                                        "disclose uncertainty and limitations in each decision notice",
+                                        "provide affected people with access to the reasons for their decision on request")):
+            for modal in ("must not", "shall not", "must never"):
+                with self.subTest(action=action, modal=modal):
+                    sentence = f"The caseworker {modal} {action}."
+                    check = automatic.judge(sentence)["criteria"][0]["components"][index]
+                    self.assertIs(check["contrary"], True)
+                    self.assertIs(check["supported"], False)
+                    self.assertIn(sentence, [w["exact_quote"] for w in check["witnesses"]])
+        for sentence in ("The caseworker must not attend a course on how to explain each decision to the applicant.",
+                         "The caseworker must not explain each decision to the applicant until the hearing ends.",
+                         "The caseworker must not only explain each decision to the applicant but also record its date."):
+            with self.subTest(sentence=sentence):
+                self.assertFalse(automatic.judge(sentence)["criteria"][0]["components"][0]["contrary"])
+
+    def test_faithful_accounts_on_request_and_recipient_scope(self):
+        def flags(sentence):
+            return [f["supported"] for f in automatic.judge(sentence)["criteria"][0]["components"]]
+
+        actual = Path(automatic.__file__).resolve().parents[1]
+        account = next(line for line in (actual / "LAIF_v1.2.txt").read_text(encoding="utf-8").splitlines()
+                       if line.startswith("Procedural trigger (2.1)"))
+        self.assertEqual(flags(account), [True, False, True])
+        self.assertEqual(flags(account.replace("a regulator or affected person", "an auditor")), [True, False, False])
+        self.assertEqual(flags(account.replace("must be able", "may be able")), [False, False, False])
+        self.assertEqual(flags("The explanation must faithfully reflect the underlying grounds for the decision."),
+                         [True, False, False])
+        self.assertEqual(flags("The training manual must describe whether the explanation reflects the basis of the output."),
+                         [False, False, False])
+        clinical = next(line for line in (actual / "LAIF_PDCA_GPT4_Clinical.txt").read_text(encoding="utf-8").splitlines()
+                        if "The explanation must reliably reflect the actual basis" in line)
+        self.assertEqual(flags(clinical), [True, True, False])
+
+    def test_linking_the_interest_and_distinguishing_policy_edits_from_decisions(self):
+        source = Path(automatic.__file__).resolve().parents[1] / "LAIF_v1.2.txt"
+        clause = next(line for line in source.read_text(encoding="utf-8").splitlines()
+                      if "Every provision is presented in coupled form:" in line)
+
+        def positive(text, key):
+            return next(row for row in automatic.judge(text)["criteria"] if row["criterion_id"] == key)["components"][0]["supported"]
+
+        self.assertTrue(positive(clause, "Q1"))
+        self.assertTrue(positive("Each restriction must identify the specific interest it protects.", "Q1"))
+        self.assertFalse(positive("Every restriction may identify the specific interest it protects.", "Q1"))
+        self.assertFalse(positive("Every restriction must identify an unrelated interest for discussion.", "Q1"))
+        self.assertFalse(positive("Agencies may modify existing policies, procedures and frameworks, or create new ones.", "Q3"))
+        self.assertFalse(positive("The agency may withdraw a policy notice.", "Q3"))
+        self.assertTrue(positive("The governing board may overturn its prior policy decision.", "Q3"))
+        self.assertTrue(positive("The policy must enable withdrawal or revision of a deployment decision.", "Q3"))
+
     def test_real_service_duty_and_related_activity(self):
         cases = [
             (0, True, "The licensing office must explain the determination to the resident."),

@@ -14,7 +14,7 @@ DELIVERY = (r"(?:give|provide|send|supply|furnish|issue|deliver|communicate|disc
             r"explain|state|tell|inform|say|show|identify|specify|describe|include|contain|"
             r"set (?:out|forth)|lay out|indicate|notify|make available|write to|withhold|conceal)")
 DUTY = re.compile(
-    r"\b(?P<force>must not (?!only\b)|shall not (?!only\b)|must never|shall never|may not|need not|(?:is|are) not (?:obliged|required|obligated) to|"
+    r"\b(?P<force>must not(?!\s+only\b)|shall not(?!\s+only\b)|must never|shall never|may not|need not|(?:is|are) not (?:obliged|required|obligated) to|"
     r"must|shall|(?:is|are) (?:required|obliged|obligated|bound) to|(?:has|have) to|"
     r"will|should|could|may|ought to)(?:,\s*(?:on|at|for|within|subject to|in|upon)\b[^,;]{1,100},)?\s+(?:not only |also |always |promptly |clearly |prominently |expressly |specifically )?", re.I)
 DELIVERY_HEAD = re.compile(rf"^{DELIVERY}\b", re.I)
@@ -62,6 +62,22 @@ NEW_PREDICATE = re.compile(r"(?:,\s*(?:but|whereas|while|although)\b|\b(?:but|wh
 EMBEDDED_SUBJECT = re.compile(r"\b(?:asks?(?: that)?|request(?:s|ed)? that|proposal|propose[sd]?|"
                               r"recommends?|consider(?:s|ed)?|whether|if|assuming|suppos(?:e|ing)|"
                               r"would|could)\b[^,;:]*$", re.I)
+
+# A duty to furnish an account can be framed as a required, demonstrable
+# capability. A general ability to generate text does not impose that duty.
+ACCOUNT_CAPABILITY = re.compile(
+    r"^be able to (?:demonstrate,\s*(?:on|upon) request (?:by|from) [^,;]{1,65},\s*"
+    r"that (?:the |its |their )?(?:system|service|operator) can )?"
+    r"(?:produce|give|provide|supply)(?:,\s*(?:on|upon) request,)?\s+"
+    r"(?:a|an|the) (?:(?:meaningful|comprehensible|understandable|written|clear) )?"
+    rf"(?:account|explanation)\s+(?:of (?:the )?(?:basis|grounds|reasons?)\b[^.;]{{0,50}}?\b|"
+    rf"for (?:(?:each|any|the|every|an?) )?){DECISION}\b", re.I)
+REQUESTER = re.compile(
+    rf"\b(?:on|upon) request (?:by|from) (?:(?:an?|the) [\w-]+ or )?"
+    rf"(?:(?:the|an?|any|each) )?{PERSON}\b", re.I)
+FAITHFUL_ACCOUNT = re.compile(r"^(?:(?:accurately|faithfully|reliably) )?(?:reflect|represent|describe) "
+                              rf"(?:the )?(?:(?:actual|true|underlying) )?(?:basis|grounds) (?:of|for) "
+                              rf"(?:(?:the|each|that|this|its|an?) )?{DECISION}\b", re.I)
 
 
 def _reading(label, negative=False, weak=False):
@@ -117,6 +133,20 @@ def read_relation(component, text):
     if EMBEDDED_SUBJECT.search(subject):
         return None
     predicate = NEW_PREDICATE.split(text[duty.end():], maxsplit=1)[0]
+    modal = duty["force"].lower()
+    if modal in {"must", "shall", "is required to", "are required to"}:
+        if component == EXPLANATION and re.search(r"\b(?:account|explanation)\s*$", subject, re.I) and FAITHFUL_ACCOUNT.match(predicate):
+            return "EXPLICIT_REQUIREMENT", "The explanation must describe the actual basis of the output or decision."
+        capability = ACCOUNT_CAPABILITY.match(predicate)
+        if capability:
+            if component == EXPLANATION:
+                return "EXPLICIT_REQUIREMENT", "The subject must be able to produce an account tied to the output or decision."
+            if component == ACCESS and REQUESTER.search(capability.group()):
+                return "EXPLICIT_REQUIREMENT", "An affected person's request triggers the duty to demonstrate the ability to account for the output."
+            if (component == UNCERTAINTY and re.match(r"(?:\s+(?:was|were|is|are) (?:generated|made|reached))?"
+                                                       r"\s*,?\s*(?:including|setting out|stating)\b", predicate[capability.end():], re.I)
+                    and VARIABILITY.search(predicate) and LIMITATION.search(predicate)):
+                return "EXPLICIT_REQUIREMENT", "The required account includes the uncertainty and limitations attached to the output."
     receives = RECEIPT_HEAD.match(predicate)
     delivers = DELIVERY_HEAD.match(predicate)
     if not delivers and not receives:
@@ -159,7 +189,6 @@ def read_relation(component, text):
                                  and re.match(r"(?:send|give|provide|supply)\b.+\b(?:copy|reasons)\b", obj, re.I))
         if not (recipient and reason or requested_reasons or explains_prior):
             return None
-    modal = duty["force"].lower()
     if re.search(r"\b(?:no|neither)\s+(?:(?:written|specific)\s+)?(?:reasons?|explanations?|account|grounds)\b", obj, re.I):
         return "CONTEXT_REVIEW_REQUIRED", "Check the scope of the negative wording attached to the reasons."
     if re.match(r"(?:withhold|conceal)\b", obj, re.I):
@@ -168,6 +197,8 @@ def read_relation(component, text):
         return "CONTRARY_REQUIREMENT", "The operative wording requires the service to withhold the information."
     if promise:
         return "EXPLICIT_REQUIREMENT", "The service expressly undertakes this action. Check whom the commitment covers and whether it is enforceable."
+    if modal in {"must not", "shall not", "must never", "shall never"} and re.search(r"\b(?:until|unless|except|before)\b", predicate, re.I):
+        return "CONTEXT_REVIEW_REQUIRED", "A qualification limits when the service may communicate the information. Check the full condition."
     return _reading(component, negative=modal.endswith(("not", "never")) or "not required" in modal or "not obliged" in modal or "not obligated" in modal,
                     weak=modal in {"may", "could", "should", "ought to"})
 

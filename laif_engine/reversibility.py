@@ -118,9 +118,9 @@ _CHANGE_VERB = (r"(?:set aside|substitute|replace|lift|annul|undo|reopen|revoke|
                 r"modify|vary|correct|withdraw|cancel|quash|alter|end|decrease|increase|adjust)")
 _CHANGED_VERB = r"(?:set aside|lifted|reopened|replaced|revoked|overturned|rescinded|reversed|revised|amended|modified|varied|withdrawn|cancelled|quashed)"
 _OUTCOME = (r"(?:(?:its|the|an?|any|each|last|their|that|original|fresh|new|previous|initial|earlier|incorrect|"
-            r"existing|prior|final|signed|placement|closure|eligibility|route|allocation|suspension|adverse) ){0,5}"
+            r"existing|prior|final|signed|placement|closure|eligibility|route|allocation|suspension|adverse|policy|governance) ){0,5}"
             r"(?:decisions?|rulings?|orders?|determinations?|outcomes?|suspensions?|refusals?|"
-            r"awards?|allocations?|compensation|payments?|designations?|elections?|polic(?:y|ies))\b"
+            r"awards?|allocations?|compensation|payments?|designations?|elections?)\b"
             r"(?![- ](?:notices?|records?|logs?|files?|letters?|reports?|indices|index|summar(?:y|ies)|"
             r"systems?|procedures?|templates?|applications?|registers?)\b)")
 _POWER_MODAL = (r"(?P<modal>may not|must not|shall not|cannot|may never|must|shall|may|can|"
