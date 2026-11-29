@@ -95,6 +95,18 @@ class WorkspaceExportTests(unittest.TestCase):
         self.assertEqual(result["shared_extraction"], "MATCH")
         self.assertEqual(result["quotation_spans_verified"], 2)
 
+    def test_rejects_operative_fields_that_disagree_with_witness_text(self):
+        run = self.shared_assessment()
+        witness = run["research"]["automatic_criteria"]["criteria"][0]["components"][0]["witnesses"][0]
+        witness["polarity"] = "EXPLICIT_REQUIREMENT"
+        witness["operative_wording"] = {
+            "subject": {"text": "Different actor", "start_char": 2, "end_char": 9},
+            "force": {"text": "the", "start_char": 10, "end_char": 13},
+            "act": {"text": "decision.", "start_char": 14, "end_char": 23},
+        }
+        with self.assertRaisesRegex(ExportError, "Operative wording"):
+            check_review_bundle(self.write_bundle(edits=self.write_shared_artifacts(run)), source=self.source_path)
+
     def assessment_with_note(self, kind="reviewer", schema="laif.automatic-criteria.v1"):
         run = self.shared_assessment()
         for automatic in (run["research"]["automatic_criteria"], run["payload"]["assessment_result"]["automatic_criteria"]):

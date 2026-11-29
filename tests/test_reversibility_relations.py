@@ -1,7 +1,7 @@
 """Q3 distinguishes changing an outcome, retiring a system, and irreversible acts."""
 import unittest
 
-from laif_engine.reversibility import read_relation
+from laif_engine.reversibility import read_linked_relation, read_relation
 from scripts.laif_auto_criteria import judge
 
 
@@ -58,6 +58,40 @@ class ReversibilityRelationTests(unittest.TestCase):
             ("The board must approve the budget and give reasons before taking an irreversible action.", "QUALIFIED_MENTION"),
             ("The board must approve justified expenditure in the permanent register.", "CONTEXT_REVIEW_REQUIRED"),
         ))
+
+    def test_operative_actor_power_and_previous_outcome(self):
+        self.readings("revision or withdrawal of decisions", (
+            ("If new evidence is found, the registrar shall annul the incorrect determination.", "EXPLICIT_REQUIREMENT"),
+            ("If a registrar may cancel the initial award, a clerk must put that fact in the guide.", "CONTEXT_REVIEW_REQUIRED"),
+            ("On proof of error the successor panel may lift the original suspension.", "EXPLICIT_REQUIREMENT"),
+            ("On review the court, having heard the testimony, may amend the initial award.", "EXPLICIT_REQUIREMENT"),
+            ("The clerk may request that the appeals committee reopen the ruling.", "QUALIFIED_MENTION"),
+            ("The officer may decrease the payment budget.", "QUALIFIED_MENTION"),
+            ("The successor board is barred from reopening the prior decision.", "CONTRARY_REQUIREMENT"),
+            ("The tribunal must leave the adverse ruling in force despite new findings.", "CONTRARY_REQUIREMENT"),
+            ("An earlier order must be rescinded by the registrar.", "EXPLICIT_REQUIREMENT"),
+            ("A worker is entitled to have the initial refusal set aside by the court.", "EXPLICIT_REQUIREMENT"),
+        ))
+        self.assertIsNone(read_relation("Q3", "revision or withdrawal of decisions",
+                                        "The clerk must correct the decision index."))
+
+    def test_service_exit_audits_the_disposition_of_live_cases(self):
+        self.readings("safe decommissioning", (
+            ("Before retiring the dispatch service the office shall transfer pending calls to a staffed line.", "EXPLICIT_REQUIREMENT"),
+            ("At shutdown the routing team must abandon all outstanding calls.", "CONTRARY_REQUIREMENT"),
+            ("Before retiring the boiler the depot must transfer pending calls to the desk.", "CONTEXT_REVIEW_REQUIRED"),
+        ))
+
+    def test_linked_lists_need_finality_or_a_matching_retention_finding(self):
+        for label, text, expected in [
+            ("revision or withdrawal of decisions", "The initial order is final and conclusive; and (b) not subject to review by another official.", "CONTRARY_REQUIREMENT"),
+            ("revision or withdrawal of decisions", "The draft timetable is final and conclusive; and (b) not subject to review by another official.", None),
+            ("justification and authority for irreversible action", "If the officer finds that those records lack any value warranting continued retention, she may (a) notify the custodial office; and (b) empower the office to destroy those records.", "EXPLICIT_REQUIREMENT"),
+            ("justification and authority for irreversible action", "The officer shall publish a list of files; and (b) authorise the office to destroy those records.", None),
+        ]:
+            with self.subTest(text=text):
+                result = read_linked_relation("Q3", label, text)
+                self.assertEqual(result[0] if result else None, expected)
 
     def test_defer_unrelated_evidence_to_existing_readers(self):
         self.assertIsNone(read_relation("Q2", "safe decommissioning", "The operator must retire the system safely."))

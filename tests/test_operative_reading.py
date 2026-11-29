@@ -1,6 +1,7 @@
 """Regression tests for document reading, source roles and both report channels."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from hashlib import sha256
 import unittest
 
 from scripts import laif_auto_criteria as automatic
@@ -59,3 +60,42 @@ class OperativeReadingTests(unittest.TestCase):
                         "The tribunal has no authority | to reopen the original order."):
                 self.assertLess(processor.quote_quality(bad, {"extraction_confidence": "high"})[0],
                                 processor.PRIMARY_QUOTE_QUALITY_THRESHOLD)
+
+    def test_original_native_bytes_can_sustain_a_neutral_quotation(self):
+        text = "A technical memorandum explaining the decision is stored on its internal server."
+        raw = text.encode()
+        extraction = {"extractor_used": "builtin", "extraction_confidence": "high"}
+        identity = {"original_file_name": "policy.txt", "source_sha256": sha256(raw).hexdigest()}
+        quotes = processor.build_quote_bank(text, identity, extraction, {})
+        self.assertEqual([q["exact_quote"] for q in quotes], [text])
+        self.assertEqual(quotes[0]["verbatim_native_source_sha256"], identity["source_sha256"])
+        for metadata, reading in [
+            ({**identity, "source_sha256": "0"*64}, extraction),
+            ({**identity, "original_file_name": "policy.pdf"}, extraction),
+            (identity, {**extraction, "extraction_confidence": "low"}),
+        ]:
+            with self.subTest(metadata=metadata, reading=reading):
+                self.assertFalse(processor.build_quote_bank(text, metadata, reading, {}))
+        mixed = text + "\n\n" + "The next clause contains a damaged r isk provis ion."
+        processing = {**identity, "source_sha256": sha256(mixed.encode()).hexdigest()}
+        self.assertFalse(any(q.get("verbatim_native_source_sha256")
+                             for q in processor.build_quote_bank(mixed, processing, extraction, {})))
+        for damaged in ("The submission shall by the.", "If the office may disclose why it denied the request.",
+                        "This memorandum has interac t directly with natural persons are designed and developed in"):
+            processing = {**identity, "source_sha256": sha256(damaged.encode()).hexdigest()}
+            quotes = processor.build_quote_bank(damaged, processing, extraction, {})
+            self.assertFalse(any("verbatim_native_source_sha256" in q for q in quotes))
+
+    def test_beneficiary_and_required_contents_of_the_same_notice(self):
+        first = "The office must send each claimant a notice."
+        second = "That notice shall contain the reasons for denial."
+        for sep,expected in [(" ", True), ("\n\n", False), (" | ", False), ("\n# Other service\n", False)]:
+            with self.subTest(sep=sep):
+                text = sep.join([first, second])
+                witness = automatic.judge(text)["criteria"][0]["components"][2]["witnesses"]
+                linked = [w for w in witness if w.get("evidence_scope") == "linked_clauses"]
+                self.assertEqual(bool(linked), expected)
+                for w in linked:
+                    self.assertEqual(w["exact_quote"], text[w["start_char"]:w["end_char"]])
+        detached = first + " The auditor's notice shall contain the reasons for denial."
+        self.assertFalse(automatic.judge(detached)["criteria"][0]["components"][2]["supported"])

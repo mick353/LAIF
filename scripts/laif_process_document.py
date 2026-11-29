@@ -33,7 +33,7 @@ if str(REPO_ROOT) not in sys.path:
 from scripts.laif_evidence_display import (
     evidence_links, locate, passage, anchor,
 )
-from laif_engine.documentary_clause import has_operative_statement
+from laif_engine.documentary_clause import complete_native_sentence, has_operative_statement
 from scripts.laif_reader_summaries import reader_summary, method_sha256 as reader_summary_method_sha256
 
 from assessment_engine import (
@@ -1077,6 +1077,30 @@ FINAL_PRIMARY_GATE_PREFIX = "final primary quote admission gate failed"
 INCOMPLETE_EVIDENCE_PROPOSITION_REASON = f"{FINAL_PRIMARY_GATE_PREFIX}: incomplete evidence proposition"
 
 
+def _native_text_identity(text: str, processing: dict, extraction: dict) -> str:
+    """Bind an unmodified native UTF-8 extraction to the original file."""
+    name = Path(processing.get("original_file_name") or "")
+    if (name.suffix.lower() not in {".md", ".txt"} or extraction.get("extractor_used") != "builtin"
+            or extraction.get("extraction_confidence") != "high" or extraction.get("warnings")):
+        return ""
+    # Matching the owner-supplied bytes also matches any damage already in
+    # those bytes. A clean opening sentence must not rescue a damaged extract.
+    if (PDF_INTR_WORD_DAMAGE_RE.search(text) or NOISE_RE.search(text) or "\ufffd" in text
+            or unresolved_split_word_damage(text)[0]):
+        return ""
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return digest if digest == processing.get("source_sha256") else ""
+
+
+def _verbatim_native_record(record, exact, display):
+    identity = record.get("verbatim_native_source_sha256")
+    return bool(isinstance(identity, str) and re.fullmatch(r"[0-9a-f]{64}", identity)
+                and identity == record.get("source_sha256") and exact == display
+                and complete_native_sentence(exact) and not PDF_INTR_WORD_DAMAGE_RE.search(exact)
+                and not GENERIC_FRAGMENT_RE.search(exact) and not BOILERPLATE_QUOTE_RE.search(exact)
+                and not _incomplete_quote_reason(exact) and not unresolved_split_word_damage(exact)[0])
+
+
 def validate_primary_quote_record(record: dict) -> tuple[bool, str]:
     """Final hard admission gate for primary evidence quote records.
 
@@ -1118,6 +1142,8 @@ def validate_primary_quote_record(record: dict) -> tuple[bool, str]:
     if incomplete_reason:
         return False, f"{FINAL_PRIMARY_GATE_PREFIX}: {incomplete_reason}"
 
+    if _verbatim_native_record(record, exact_quote, display_quote):
+        return True, ""
     if NOISE_RE.search(display_quote) or (BROKEN_GLYPH_RE.search(display_quote) and "ai use or governance" not in display_quote.lower()):
         return False, f"{FINAL_PRIMARY_GATE_PREFIX}: obvious PDF spacing artefact remains in display quote"
     if re.search(r"\b[A-Za-z]{1,2}\s+[A-Za-z]{1,2}\s+[A-Za-z]{1,2}\b", display_quote):
@@ -1863,14 +1889,23 @@ def build_quote_bank(text: str, processing: dict, extraction: dict, assessment: 
             record["quote_id"] = f"Q{idx:03d}"
     records = _finalize_primary_quote_bank(records, low_confidence_quote_candidates)
     if not records:
+        native_id = _native_text_identity(text, processing, extraction)
         # A title or rejected first sentence may precede a complete provision.
         # Inspect each candidate under the same independent quotation gate.
         for start, end, quote in spans:
             start, end, quote = _expand_incomplete_candidate(text, start, end, quote)
-            if quote != text[start:end] or quote_quality(quote, extraction)[0] < PRIMARY_QUOTE_QUALITY_THRESHOLD:
+            if quote != text[start:end]:
                 continue
             candidate = _candidate_quote_record("Q001", start, end, quote, processing, extraction,
                                                 assessment, "source passage", "source_excerpt")
+            if native_id:
+                candidate["verbatim_native_source_sha256"] = native_id
+                if _verbatim_native_record(candidate, quote, candidate["display_quote"]):
+                    candidate.update(quote_quality_score=85, low_confidence_reason="",
+                                     quote_quality_reason="Complete statement in native text identical to the supplied UTF-8 file.",
+                                     what_it_proves="These words occur in the supplied native document.")
+            if candidate["quote_quality_score"] < PRIMARY_QUOTE_QUALITY_THRESHOLD:
+                continue
             admitted = _finalize_primary_quote_bank([candidate], low_confidence_quote_candidates)
             if admitted:
                 records = admitted
@@ -3383,6 +3418,10 @@ def validate_report_materials(text: str, assessment: dict, materials: dict) -> N
             if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
                     or text[start:end] != row.get("exact_quote")):
                 raise ExtractionError("Report evidence does not match its exact source span")
+    native_ids = {row["verbatim_native_source_sha256"] for row in materials["quote_bank"]
+                  if row.get("verbatim_native_source_sha256")}
+    if native_ids and native_ids != {hashlib.sha256(text.encode("utf-8")).hexdigest()}:
+        raise ExtractionError("Native quotation identity differs from the exact extracted text")
     for row in assessment.get("source_evidence_requests", []):
         context = row.get("column_context")
         if context and text[context["start_char"]:context["end_char"]] != context["exact_quote"]:

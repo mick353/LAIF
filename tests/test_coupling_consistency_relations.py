@@ -1,7 +1,7 @@
 """Contrastive clause judgments for the six documentary Q1 and Q2 components."""
 import unittest
 
-from laif_engine.coupling_consistency import read_relation
+from laif_engine.coupling_consistency import read_linked_relation, read_relation
 
 PAIR = "a restriction linked to a protected interest"
 PARITY = "equally enforceable protection"
@@ -121,6 +121,50 @@ class CouplingConsistencyTests(unittest.TestCase):
         self.assertEqual([text[w["start_char"]:w["end_char"]] for w in target["witnesses"]],
                          [positive, contrary])
         self.assertEqual(criterion["operational_status"], "NOT_ESTABLISHED")
+
+    def test_subject_and_direction_of_small_actor_analysis(self):
+        self.check("Q2", SMALLEST, [
+            ("Officers are forbidden to consider the reporting costs for the smallest covered surgery.", DENIAL),
+            ("The office is forbidden to weigh the cost of a levy on small enterprises.", DENIAL),
+            ("The office is not forbidden to consider the cost of the levy on small enterprises.", REVIEW),
+            ("If the board is barred from weighing the cost of the levy on small enterprises, it must suspend the meeting.", REVIEW),
+            ("The cost to the smallest provider must be assessed.", SUPPORT),
+            ("The cost to the smallest provider must be excluded from the decision.", DENIAL),
+            ("Each assessment shall include alternatives to the rule that reduce the cost on small providers.", SUPPORT),
+        ])
+
+    def test_fair_treatment_differs_from_identical_outcomes(self):
+        self.check("Q2", COMMON, [
+            ("All qualified suppliers and applicants must be treated impartially but need not be treated the same.", SUPPORT),
+            ("All vendors must be treated the same when their logo files are printed.", None),
+            ("For otherwise identical requests the panel may choose a different rationale solely because it likes one firm.", DENIAL),
+        ])
+
+    def test_scoped_duty_with_a_negative_form(self):
+        self.check("Q2", EXCEPTION, [
+            ("The director cannot grant a waiver unless she records grounds for it.", SUPPORT),
+            ("The director cannot grant a waiver unless she records fabricated grounds for it.", REVIEW),
+            ("The director may waive the licensing rule and owes no justification for that exception.", DENIAL),
+            ("The director must collect a report on each waiver, and the clerk must give reasons for the switch to digital copies.", None),
+        ])
+        self.check("Q1", REMEDY, [
+            ("When the panel finds the withholding of notice unlawful, it may grant relief to the tenant.", SUPPORT),
+            ("When the safeguard is breached no court may award compensation to the resident.", DENIAL),
+            ("If a resident dislikes the colour scheme the panel may grant a change to the paint.", None),
+        ])
+
+    def test_linked_inference_requires_the_appropriate_continuation(self):
+        targets = [
+            ("Q1", PARITY, "Transit operators may enforce the protection. School operators have no standing to enforce that protection.", DENIAL),
+            ("Q1", PARITY, "Transit operators may enforce the protection. Transit operators have no standing to enforce that protection.", None),
+            ("Q1", PARITY, "Transit operators may enforce the protection. School operators have no standing to enforce that eligibility requirement.", None),
+            ("Q2", EXCEPTION, "The standard shall not apply if the director certifies that the local risk is negligible. The office must publish such certification with a statement of its factual basis.", SUPPORT),
+            ("Q2", EXCEPTION, "The standard shall not apply if the director certifies that the local risk is negligible. The office must publish the factual basis for a separate licensing decision.", None),
+        ]
+        for criterion, component, text, expected in targets:
+            with self.subTest(text=text):
+                result = read_linked_relation(criterion, component, text)
+                self.assertEqual(result[0] if result else None, expected)
 
     def test_unrelated_criteria_are_left_to_their_own_methods(self):
         self.assertIsNone(read_relation("Q3", PAIR, "The department must restrict access to protect privacy."))

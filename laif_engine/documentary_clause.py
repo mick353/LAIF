@@ -80,3 +80,37 @@ def operative_wording(quote, start):
         bounds["condition"] = left + qualifier.end(), right
     return {key: {"text": quote[a:b], "start_char": start + a, "end_char": start + b}
             for key, (a, b) in bounds.items()}
+
+FINITE_STATEMENT = re.compile(
+    r"\b(?:shall|must|may|cannot|should|will|can|would|could|need not|is|are|has|have|"
+    r"prohibits?|requires?|permits?|owes?|means|applies|retains?|forbids?|includes?|"
+    r"determines?|certif(?:y|ies)|grants?|authori[sz]es?|considers?|provides?)\b", re.I)
+END_FRAGMENT = re.compile(
+    r"\b(?:a|an|the|that|for|to|of|in|because|whether|such|and|or|if|be|is|are|must|may|"
+    r"shall|when|before|after|under|until|with|without|following|including|unless|except)\W*$", re.I)
+LAYOUT_NOISE = re.compile(
+    r"(?:\b[A-Za-z]\s+){4,}\b[A-Za-z]\b|[|<>\uFFFD\u0000-\u0008]|\.{3,}|…|\w {3,}\w")
+SHORT_WORD_RUN = re.compile(r"\b[A-Za-z]{1,3}(?:\s+[A-Za-z]{1,3}){4,}\b")
+COMMON_SHORT = frozenset("a an the be we he she it in or of and by is to at on if as so us act way may was are can has had all "
+                         "for not but who him her its how do did get our any no nor one two new use law art his me too you".split())
+
+
+def complete_native_sentence(text: str) -> bool:
+    """Evidence of readable native wording, independent of whether LAIF agrees with it."""
+    words = text.split()
+    if (not 6 <= len(words) <= 200 or len(text) > 1600 or "\n\n" in text
+            or not text.endswith((".", "!")) or END_FRAGMENT.search(text) or LAYOUT_NOISE.search(text)):
+        return False
+    if any(any(w.casefold() not in COMMON_SHORT for w in run.group().split()) for run in SHORT_WORD_RUN.finditer(text)):
+        return False
+    body = re.sub(r"^(?:\([0-9a-z]{1,3}\)|\d+[.)]?)\s+", "", text)
+    if not body[:1].isupper() or not body.endswith((".", "!")):
+        return False
+    if re.match(r"^(?:if|when|because|although|unless|where|before|after)\b", body, re.I):
+        parts = re.split(r"\bthen\b|,", body, maxsplit=1, flags=re.I)
+        if len(parts) < 2:
+            return False
+        body = parts[1].strip()
+    predicate = FINITE_STATEMENT.search(body)
+    return bool(predicate and re.search(r"[A-Za-z]{2,}", body[:predicate.start()])
+                and re.search(r"[A-Za-z]{3,}", body[predicate.end():]))

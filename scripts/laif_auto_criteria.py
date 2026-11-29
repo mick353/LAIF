@@ -104,7 +104,7 @@ QUALIFIED_SCOPE = re.compile(
     r"\b(?:except (?:where|when|for|as|if)|subject to (?:any|the) exceptions?|"
     r"(?:where|when|if) (?:practicable|feasible|possible|appropriate)|unless exempt\w*)\b", re.I,
 )
-HYPOTHETICAL = re.compile(r"\b(?:for example|example\s*:|hypothetical|illustrat\w*|suppose|imagine|example of|previously|historically)\b", re.I)
+HYPOTHETICAL = re.compile(r"\b(?:for example|example\s*:|hypothetical|illustrat\w*|suppose|imagine|example of|previously(?! (?:awarded|refused|rejected|approved|decided|issued|imposed|granted)\b)|historically)\b", re.I)
 BOUNDARY = re.compile(r"[ \t]*\|[ \t]*|(?<=;)\s+|(?<=[.!?])\s+(?=[A-Z])|(?<=[.!?])(?=(?:GOVERN|MAP|MEASURE|MANAGE)\s+\d)")
 WRAP_CONNECTOR = re.compile(r"\b(?:must|shall|and|or|of|to|for|the|by|with|a|an|that)$", re.I)
 CONTEXT_BREAK = re.compile(r"^(?:#{1,6}(?:\s|$)|>\s|```|~~~|\f|\[?PAGE\b)", re.I)
@@ -317,6 +317,25 @@ def _revision_witness(text, quote_length, fenced, base_match):
     return "EXPLICIT_REQUIREMENT", "The passage assigns a revision power or requires a procedure for changing the stated decision."
 
 
+def _linked_passages(text, parts):
+    """Offer only contiguous source context to rules that resolve a named reference."""
+    for index, (start, end, _, _, fenced) in enumerate(parts):
+        if fenced:
+            continue
+        for other_start, other_end, _, _, other_fence in parts[index + 1:index + 3]:
+            gap = text[end:other_start]
+            if (other_fence or any(c not in " \t\r\n" for c in gap)
+                    or gap.count("\n") > 1 or other_end - start > 1100):
+                break
+            if CONTEXT_BREAK.match(text[other_start:other_end]) or CONTEXT_BREAK.match(text[start:end]):
+                break
+            quote = text[start:other_end]
+            if any(mark in quote for mark in ("|", "\f", "\n\n")) or HYPOTHETICAL.search(quote) or "?" in quote:
+                break
+            yield start, other_end, quote, " ".join(quote.split())
+            end = other_end
+
+
 @lru_cache(maxsize=1)
 def method_sha256():
     """Bind the reported method to the ordered source bytes of every reader."""
@@ -359,12 +378,22 @@ def _operative_reading(cid, label, text, length, fenced, base_match):
     return fallback
 
 
+LINKED_READERS = {
+    ("A.1", "access for affected people"): transparency.read_linked_relation,
+    ("Q1", "equally enforceable protection"): coupling_consistency.read_linked_relation,
+    ("Q2", "justified exceptions"): coupling_consistency.read_linked_relation,
+    ("Q3", "revision or withdrawal of decisions"): reversibility.read_linked_relation,
+    ("Q3", "justification and authority for irreversible action"): reversibility.read_linked_relation,
+}
+
+
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
     fences = _fenced_offsets(text)
     parts = [(start, end, quote, re.sub(r"\s+", " ", quote), bisect_right(fences, start) % 2 == 1)
              for start, end, quote in clauses(text)]
     eligible = evidence_eligible is True and bool(parts)
     a1_parts = _a1_parts(parts)
+    linked = sorted(_linked_passages(text, parts), key=lambda p: p[1] - p[0]) if eligible else []
     line_breaks = [match.start() for match in re.finditer("\n", text)]
     rows = []
     for cid, components in COMPILED_RULES.items():
@@ -387,6 +416,22 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                                   "extracted_line": bisect_right(line_breaks, start) + 1,
                                   "polarity": polarity, "polarity_reason": reason,
                                   "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
+            linked_reader = LINKED_READERS.get((cid, label))
+            if linked_reader:
+                for start, end, quote, normalized in linked:
+                    reading = linked_reader(cid, label, normalized)
+                    if not reading:
+                        continue
+                    polarity, reason = reading
+                    if any(start <= w["start_char"] and w["end_char"] <= end and w["polarity"] == polarity
+                           for w in witnesses):
+                        continue
+                    witnesses.append({"start_char": start, "end_char": end, "exact_quote": quote,
+                                      "extracted_line": bisect_right(line_breaks, start) + 1,
+                                      "polarity": polarity, "polarity_reason": reason,
+                                      "evidence_scope": "linked_clauses",
+                                      "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
+                witnesses.sort(key=lambda item: (item["start_char"], item["end_char"]))
             features.append({"component": label, "witnesses": witnesses,
                              "supported": any(w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses) if eligible else None,
                              "contrary": any(w["polarity"] == "CONTRARY_REQUIREMENT" for w in witnesses) if eligible else None})

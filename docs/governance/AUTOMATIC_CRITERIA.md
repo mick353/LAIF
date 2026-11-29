@@ -3,15 +3,19 @@
 The normal engine, document runner and guided research report now produce an
 automatic judgment for each of A.1–A.4, Q1–Q3 and G.1. These are deterministic
 English-language rules over supplied text, not model API calls. The module is
-`scripts/laif_auto_criteria.py`; its bytes are included in the toolchain identity.
+`scripts/laif_auto_criteria.py`; its orchestrator and imported relation readers are bound into the method identity. The broader toolchain fingerprint also includes the extraction and reporting code.
 This is a new detector and interpretation layer. Existing numerical dimensions,
 native certification and source-bound authored reasoning remain separate.
 
 ## Decision contract
 
 Each criterion has three explicit components, recorded in the result. A witness
-must match all patterns for its component in one contiguous source clause.
-Word lists or matches assembled from disconnected passages cannot support it.
+must come from a contiguous source passage. For transparency and the three
+Coherence questions the reader checks the action that an obligation or
+power governs. Some relations can use up to three adjoining clauses within
+1,100 characters if a specific rule connects the named notice, safeguard,
+certification or listed decision. It retains the entire passage including
+conditions. Unsupported lexical matches remain review leads.
 The result retains the exact clause, character offsets, extracted-text line,
 quote hash and its classification. All matching clauses remain available;
 deleting one cannot silently retain that clause as evidence.
@@ -57,6 +61,26 @@ require substantive review. Empirical performance and adversarial robustness
 require supplied, evaluated operational evidence. The module does not establish
 those properties from policy promises. Source authority is not inferred from
 the automatic label. No independent accuracy claim is made.
+
+## Operative wording and quotation admission
+
+An eligible witness can include optional `operative_wording` with exact
+subject, duty or power, action and condition spans. Offsets are Unicode
+code-point offsets in the retained extraction. A grammatical subject such as
+a notice can be the thing regulated. The field does not identify an actor by
+inference. A `linked_clauses` witness preserves the adjoining source wording.
+The institutional and research reports identify positive, contrary, mixed,
+qualified and withheld readings separately. The raw numerical rubric uses
+its established dimensions; it cannot identify the direction of an obligation.
+
+The document processor and research runner also accept a complete statement of
+authority as a candidate quotation. When ordinary retrieval finds no suitable
+quotation, the runner can admit readable native English prose if the high-confidence
+built-in TXT or Markdown extraction reproduces the original UTF-8 byte digest.
+The candidate must pass sentence-completeness and damage checks. The original
+hash and exact span are retained. This establishes what words the supplied
+file contains. An external source attribution or implementation claim still
+requires its own evidence.
 
 ## Authored review and compatibility
 

@@ -24,9 +24,6 @@ _OBJECT = (r"(?:(?:its|the|an?|any|their|that|original|administrative|previous|i
            r"earlier|automated|governance|adverse|eligibility|binding|prior|final) ){0,4}"
            r"(?:decisions?|rulings?|orders?|determinations?|outcomes?)\b"
            r"(?![- ](?:notices?|records?|logs?|files?|letters?|reports?|summar(?:y|ies)|systems?|procedures?)\b)")
-_POWER = pattern(r"^" + _ACTOR + r" (?P<power>has no (?:legal )?(?:power|authority)|lacks (?:the )?(?:power|authority)|"
-                 r"(?:is|are) not (?:empowered|authori[sz]ed|permitted)|(?:retains?|has|have) (?:the )?(?:statutory |legal )?"
-                 r"(?:power|authority)|(?:is|are) (?:empowered|authori[sz]ed)) to " + _CHANGE + "(?: or " + _CHANGE + ")? " + _OBJECT)
 _NO_MECHANISM = pattern(r"\b(?:there is no (?:power|mechanism|procedure|right)|(?:no|neither) "
                         + _ACTOR + r" (?:has (?:the )?(?:power|authority)|is authori[sz]ed)) to "
                         + _CHANGE + "(?: or " + _CHANGE + ")? " + _OBJECT)
@@ -63,12 +60,12 @@ _RETIRE_DUTY = pattern(r"\b(?:must|shall|(?:is|are) required to) "
 _SAFE_DUTY = pattern(r"\b(?:must|shall|(?:is|are) required to|requires?|requiring) "
                      r"(?:(?:a|an|the|safe|develop|maintain|provide|implement|follow|have|use|ensure|"
                      r"plan|for|be|conducted|performed|completed) ){0,5}" + _SAFETY + r"\b")
-_CONDITIONAL = pattern(r"\b(?:unless|except|subject to|pending|hypothetical|for example|historically|formerly|might)\b")
+_CONDITIONAL = pattern(r"\b(?:unless|except|subject to|pending (?:review|approval|investigation|completion|a ruling)|hypothetical|for example|historically|formerly|might)\b")
 _INDIRECT = pattern(r"\b(?:teach|train|training|tutorial|handbook|glossary|discuss|debate|describe how|"
                     r"consider whether|assess whether|explore whether)\b")
 
 _IRREVERSIBLE = pattern(r"\b(?:irreversible (?:actions?|interventions?|decisions?|changes?|measures?|steps?|effects?|consequences?|operations?)|"
-                        r"permanent(?:ly)? (?:actions?|decisions?|changes?|exclusions?|exclud\w*|deny|denial|deletion|delete|remov\w*)|"
+                        r"permanent(?:ly)? (?:actions?|decisions?|changes?|exclusions?|exclud\w*|deny|denial|deletion|delet\w*|eras\w*|destroy\w*|pulp\w*|remov\w*)|"
                         r"(?:actions?|decisions?|changes?|measures?) (?:that |which )?(?:cannot be (?:undone|reversed)|are irreversible))\b")
 _REASONS = (r"(?:justif(?:y|ied|ication|ications)|(?:document(?:ed)?|record(?:ed)?|written|provide|give|state) "
             r"(?:(?:the|its|their|specific|documented|written|compelling) ){0,3}(?:reasons?|grounds|rationale)|"
@@ -109,27 +106,109 @@ _DIRECT_CHECK = pattern(r"\b(?:must|shall|(?:is|are) required to) "
                         r"(?:the |an? |any |each |every )?)$")
 
 
+# A review changes an outcome only when the instrument assigns a power or duty
+# to alter it. An official receiving an appeal or amending its file is insufficient.
+_REVIEWER = (
+    r"(?:(?:an?|the|each|any|no) )?(?:(?:successor|incoming|next|deciding|appeals?|independent|full|"
+    r"governing|licensing|review|transport|designated|duty|responsible) ){0,3}"
+    r"(?:boards?|panels?|officers?|tribunals?|secretar(?:y|ies)|registrars?|agencies|agency|"
+    r"authorit(?:y|ies)|committees?|regulators?|directors?|courts?|reviewers?|judges?|commissioners?)"
+)
+_CHANGE_VERB = (r"(?:set aside|substitute|replace|lift|annul|undo|reopen|revoke|overturn|rescind|reverse|amend|"
+                r"modify|vary|correct|withdraw|cancel|quash|alter|end|decrease|increase|adjust)")
+_CHANGED_VERB = r"(?:set aside|lifted|reopened|replaced|revoked|overturned|rescinded|reversed|amended|modified|varied|withdrawn|cancelled|quashed)"
+_OUTCOME = (r"(?:(?:its|the|an?|any|each|last|their|that|original|fresh|new|previous|initial|earlier|incorrect|"
+            r"existing|prior|final|signed|placement|closure|eligibility|route|allocation|suspension|adverse) ){0,5}"
+            r"(?:decisions?|rulings?|orders?|determinations?|outcomes?|suspensions?|refusals?|"
+            r"awards?|allocations?|compensation|payments?|polic(?:y|ies))\b"
+            r"(?![- ](?:notices?|records?|logs?|files?|letters?|reports?|indices|index|summar(?:y|ies)|"
+            r"systems?|procedures?|templates?|applications?|registers?)\b)")
+_POWER_MODAL = (r"(?P<modal>may not|must not|shall not|cannot|may never|must|shall|may|can|"
+                r"(?:has|have|retains?|inherits?) (?:no |the |a )?(?:(?:statutory|legal) )?(?:power|authority) to|"
+                r"(?:lacks?|lacked) (?:the )?(?:power|authority) to|(?:is|are) (?:not )?(?:empowered|authori[sz]ed|permitted) to|"
+                r"(?:is|are) (?:prohibited|forbidden|barred) from|(?:shall|must) be free to)")
+_OPERATIVE_CHANGE = pattern(r"\b(?P<actor>"+_REVIEWER+r")"
+    r"(?:, [^,.;|]{1,70},)?\s+"+_POWER_MODAL+
+    r"(?:\s+(?:at any time|on appeal|on review|at its discretion|expressly|at any stage))?"
+    r"\s+(?:[—–-]\s*)?(?:\(\d+\)\s*)?(?P<action>"+_CHANGE_VERB+r"|substituting|reopening|reversing|altering)"
+    r"(?:(?:,? (?:or |and )?)"+_CHANGE_VERB+r"){0,3}\s+(?P<object>"+_OUTCOME+
+    r"|(?:any|the|an) appeal\b(?=[^.;|]{0,90}\b(?:final (?:decision|order)|earlier (?:decision|order))\b))")
+_PASSIVE_CHANGE = pattern(r"\b"+_OUTCOME+r"(?: (?:which|that) [^,.;|]{1,55})? (?:is |are )?"
+                          r"(?P<force>shall|must|may|can|cannot|may not|must not|shall not) be "+_CHANGED_VERB+
+                          r"\b(?P<by> by "+_REVIEWER+r"\b)?")
+_RIGHT_TO_CHANGE = pattern(r"\b(?:is|are) entitled to (?:have|get) "+_OUTCOME+" "+_CHANGED_VERB+r" by "+_REVIEWER+r"\b")
+_SUBSTITUTE = pattern(r"\b"+_REVIEWER+r" (?:may|can|must|shall) reopen (?:the|an?) (?:file|case) and "
+                      +_CHANGE_VERB+r" "+_OUTCOME+r" (?:for|in place of) (?:the |an? )?(?:earlier|former|prior|original)")
+_BINDING_FINALITY = pattern(r"\b(?:must|shall) (?:leave|keep) "+_OUTCOME+r" in force (?:despite|regardless of)|"
+                            r"\b(?:final|binding) (?:in perpetuity|on (?:all|every) successor)|"
+                            r"\b(?:original|earlier|initial) (?:award|ruling|order|decision) is final and "
+                            +_REVIEWER+r" (?:has no (?:power|authority)|is not authori[sz]ed) to "+_CHANGE_VERB+r" it")
+_DENIAL_OF_POWER = pattern(r"\b(?:no|not|never|cannot|lacks?|prohibited|forbidden|barred)\b")
+_INTERIM = pattern(r"\b(?:unless|until|pending|before|during|without first|except (?:when|where|if))\b")
+_GUARDED_MENTION = pattern(r"\b(?:train|teach|handbook|manual|propos\w* that|recommends? that|asked whether|"
+                           r"(?:ask|record|investigate|examine|decide|determine) whether)\b")
+
+
 def _revision(text):
-    if not re.search(r"\b(?:decisions?|rulings?|orders?|determinations?|outcomes?|polic(?:y|ies)|deployments?)\b", text, re.I):
-        return None
     if _RECOVERY.search(text):
         return _MENTION, "The recovery provision concerns stored information. Check whether anyone can change the decision itself."
-    if _REQUEST.search(text):
-        return _MENTION, "The passage allows a request for reconsideration. Check who has authority to change the outcome."
-    grant = _POWER.search(text)
-    no_mechanism = _NO_MECHANISM.search(text)
-    if not (grant or no_mechanism):
+    grant = _OPERATIVE_CHANGE.search(re.sub(r"(?<=\w)(?=[—–]\s*\(\d+\))", " ", text))
+    passive = _PASSIVE_CHANGE.search(text)
+    standing = _RIGHT_TO_CHANGE.search(text) or _SUBSTITUTE.search(text)
+    finality = _NO_MECHANISM.search(text) or _BINDING_FINALITY.search(text)
+    if not (grant or passive or standing or finality):
+        if _REQUEST.search(text):
+            return _MENTION, "The passage allows a request. It leaves the decision maker's power to change the outcome unresolved."
         return None
-    if _CONDITIONAL.search(text) or _INDIRECT.search(text) or re.search(r"\b(?:but|however)\b", text, re.I):
-        return _CONTEXT, "Check the stated limits before interpreting the review body's powers."
-    if no_mechanism or re.search(r"\b(?:no|not|lacks)\b", grant["power"], re.I):
-        if re.search(r"\b(?:until|before|without|only if|during)\b", text, re.I):
-            return _CONTEXT, "Check when the restriction on changing the decision applies."
-        return _CONTRARY, "The provision withholds authority to change the decision."
-    return _EXPLICIT, "The provision gives a named decision-maker authority to change the outcome."
+    if grant and re.match(r"^(?:if|whether|assuming|supposing)\b", text.lstrip(), re.I):
+        # A power assumed by a condition is not conferred by its consequence.
+        before = text[:grant.start()]
+        if "," not in before and not re.search(r"\bthen\b", before, re.I):
+            return _CONTEXT, "The power appears in the premise of a condition. Check the instrument that confers it."
+    if _GUARDED_MENTION.search(text) or _CONDITIONAL.search(text) or re.search(r"\bbut\b", text, re.I):
+        return _CONTEXT, "Check the stated conditions and whose power the provision addresses."
+    negative = bool(finality)
+    if grant:
+        if (re.search(r"\b(?:compensation|payments?)\b", grant["object"], re.I)
+                and not re.search(r"\b(?:award(?:ed)?|earlier|original|prior|existing|refused|review)\b", text, re.I)):
+            return _MENTION, "A payment can change, but the passage does not identify a prior decision being revised."
+        if grant["actor"].lower().startswith("no ") and grant["modal"].lower() in {"must", "shall"}:
+            return _CONTEXT, "Absence of a duty to change an outcome leaves the power to change it unresolved."
+        negative = bool(_DENIAL_OF_POWER.search(grant["modal"]) or grant["actor"].lower().startswith("no "))
+    if passive:
+        negative = bool(_DENIAL_OF_POWER.search(passive["force"]))
+        if not negative and passive["force"].lower() in {"may","can"} and not passive["by"]:
+            return _MENTION, "The text describes a possible change without assigning a decision maker."
+    if negative and _INTERIM.search(text):
+        return _CONTEXT, "A time limit or exception qualifies the restriction on changing the outcome."
+    if negative:
+        return _CONTRARY, "The provision withholds authority to change the outcome in the stated circumstances."
+    return _EXPLICIT, "The provision assigns authority or a duty to change the outcome in the stated circumstances."
+
+
+_EXIT = pattern(r"\b(?:shutdown|closure|discontinuation|wind[- ]down|retir\w*|decommission\w*|"
+                r"(?:taken|taking|take) out of service|no longer (?:deliver\w*|provid\w*|meet|(?:be )?met))\b")
+_HANDOVER = pattern(r"\b(?:transfer|hand over|migrate|divert|redirect|route|send)\b[^.;|]{0,45}"
+                    r"\b(?:open|outstanding|pending|unpaid|unresolved|active|existing|affected)\b[^.;|]{0,50}"
+                    r"\b(?:claims?|requests?|users?|patients?|clients?|calls?|cases?|accounts?|alerts?|benefit\w*)\b|"
+                    r"\b(?:users?|patients?|clients?)\b(?:[^.;|]|\.(?=\S)){0,65}\b(?:sent|redirected|transferred|referred) to "
+                    r"(?:the|a|an) (?:new|replacement|successor|alternative|staffed) (?:service|provider|office)|"
+                    r"\bkeep (?:a |an |the )?[^.;|]{0,30}(?:desk|service|counter|hotline) (?:open|running|available)\b")
+_ABANDON = pattern(r"\b(?:must|shall) (?:immediately )?(?:abandon|discard|cancel) (?:all |any |the )?"
+                   r"(?:outstanding|pending|unresolved|open) (?:claims?|cases?|bookings?|reservations?|alerts?|calls?)\b|"
+                   r"\b(?:forbidden|barred|prohibited) (?:to|from) (?:hand(?:ing)? over|transfer(?:ring)?|notify(?:ing)?)\b")
+_EXIT_OBJECT = pattern(r"\b(?:boiler|vehicle|plant room|bond|loan|furniture|generator|equipment inventory)\b")
 
 
 def _decommissioning(text):
+    if _EXIT.search(text) and (_HANDOVER.search(text) or _ABANDON.search(text)):
+        if _EXIT_OBJECT.search(text) or _INDIRECT.search(text) or _CONDITIONAL.search(text):
+            return _CONTEXT, "Check whether this handover concerns the service and its users."
+        if _ABANDON.search(text):
+            return _CONTRARY, "The shutdown instruction abandons pending cases or forbids their handover."
+        if _DUTY.search(text) or re.match(r"^(?:keep|transfer|hand over|redirect)\b", text, re.I):
+            return _EXPLICIT, "The service must hand over outstanding work or keep an alternative available as it closes."
+        return _MENTION, "A transition is described. Check whether it must be carried out."
     if not _RETIRE_WORD.search(text):
         return None
     if not _SAFE_RETIRE.search(text):
@@ -153,8 +232,27 @@ def _decommissioning(text):
     return _EXPLICIT, "The provision requires safeguards when retiring the system or service."
 
 
+_LAST_COPY = pattern(r"\b(?:destruction|erasure|deletion|discarding|destroy|erase|delete)\b[^.;|]{0,45}"
+                     r"\b(?:the (?:last|only|sole) (?:copy|record|register)|all original records|the originals)\b")
+_DISCRETION = pattern(r"\b(?:at (?:their|his|her|its|personal|sole) discretion|"
+                      r"without (?:giving reasons|seeking (?:approval|permission)|any higher approval))\b")
+_NECESSITY = pattern(r"\b(?:document|publish|record|explain|show|determine)[a-z]* (?:the reasons |in writing )?"
+                     r"(?:why|that|whether)\b[^.;|]{0,140}\b(?:necessary|unavoidable|cannot suffice|insufficient|"
+                     r"no reasonable alternative|no longer needed|retention is unwarranted)\b")
+_SIGNOFF = pattern(r"\b(?:obtain|obtain recorded|secure|receive) (?:prior |recorded |written )?(?:approval|authorisation)|"
+                   r"\bonly\b[^.;|]{0,45}\b(?:board|panel|court|director|committee) (?:may|can) (?:approve|authori[sz]e)\b")
+
+
 def _irreversible(text):
-    action = _IRREVERSIBLE.search(text)
+    action = _IRREVERSIBLE.search(text) or _LAST_COPY.search(text)
+    if action and not _INDIRECT.search(text):
+        if _DISCRETION.search(text) and re.search(r"\b(?:can|may)\b", text, re.I) and not (_PREREQUISITE.search(text) or re.search(r"\b(?:provided that|only after|subject to approval|after approval)\b", text, re.I)):
+            return _CONTRARY, "The irreversible step is permitted at personal discretion or without the stated check."
+        if _NECESSITY.search(text) and _SIGNOFF.search(text) and not _OPTION.search(text) and not _WRONG_CHECK.search(text):
+            return _EXPLICIT, "The same permanent step requires a recorded necessity assessment and authorisation."
+        if (_NECESSITY.search(text) and _SIGNOFF.search(text)
+                and re.search(r"^Only [^.;|]+ (?:may|can) approve", text, re.I) and not _WRONG_CHECK.search(text)):
+            return _EXPLICIT, "A named authority can approve the permanent step only with a statement of necessity."
     if not action:
         if re.search(r"\b(?:permanent|irreversib\w*|cannot be undone)\b", text, re.I) and _APPROVAL.search(text) and _JUSTIFICATION.search(text):
             return _CONTEXT, "Check which irreversible action the reasons and approval govern."
@@ -185,6 +283,31 @@ def _irreversible(text):
     if not (_BOTH_REQUIRED.search(text) or prerequisite) or (_OPTION.search(text) and not prerequisite and not re.search(r"\bmay only\b", text, re.I)):
         return _MENTION, "The passage mentions justification and approval. Check whether both are prerequisites."
     return _EXPLICIT, "The passage requires both stated reasons and authorisation for the irreversible action."
+
+
+_LIST_CONTINUATION = pattern(r"[;.]\s*(?:(?:and|or)\s+)?\((?:[a-z]|\d+)\)\s+")
+_CLOSED_TO_REVIEW = pattern(r"(?:not subject to|excluded from|beyond) (?:further |judicial |administrative )?review"
+                            r" (?:by|in) (?:another|any|a|an|the) (?:official|court|tribunal|superior authority)")
+_FINAL_ACT = pattern(r"\b(?:action|decision|order|determination|award|ruling)\b[^;|]{0,190}\bfinal and (?:binding|conclusive)\b")
+_RETENTION_FINDING = pattern(r"\b(?:determines?|finds?|certif\w*) that\b[^;|]{0,150}\b(?:records?|files?|originals?)\b")
+_LACK_OF_VALUE = pattern(r"\b(?:insufficient|not (?:of )?sufficient|do not|will not|lack)\b"
+                         r"[^;|]{0,210}\b(?:continued preservation|continued retention|further retention|continued storage)\b")
+_DISPOSAL_AUTHORITY = pattern(r"\b(?:empower|authori[sz]e|permit) (?:the |that |an? )?(?:agency|authority|office|custodian)"
+                              r" to (?:dispose of|destroy|discard) (?:those|these|the same|such) (?:records|files|originals)\b")
+
+
+def read_linked_relation(criterion, component, text):
+    """Use an enumerated predicate with its governing subject and shared object."""
+    if criterion != "Q3" or not _LIST_CONTINUATION.search(text) or _GUARDED_MENTION.search(text):
+        return None
+    lead, tail = _LIST_CONTINUATION.split(text, maxsplit=1)
+    if component == _REVISE:
+        if _FINAL_ACT.search(lead) and _CLOSED_TO_REVIEW.search(tail):
+            return _CONTRARY, "The listed finality provisions exclude further review by the named officials or courts."
+    if component == _AUTHORISE:
+        if _RETENTION_FINDING.search(lead) and _LACK_OF_VALUE.search(lead) and _DISPOSAL_AUTHORITY.search(tail) and re.search(r"\bmay\b", lead, re.I):
+            return _EXPLICIT, "A finding against continued retention precedes express authority to dispose of those same records."
+    return None
 
 
 def read_relation(criterion, component, text):
