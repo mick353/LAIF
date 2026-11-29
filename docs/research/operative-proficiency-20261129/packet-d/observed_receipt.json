@@ -1,0 +1,78 @@
+{
+  "va": {
+    "utc": "2026-11-29T06:54:14.601217+00:00",
+    "http": 200,
+    "final_url": "https://www.va.gov/decision-reviews/higher-level-review/",
+    "bytes": 94262,
+    "raw_sha256": "547a07f8243eb083367bf5e74156f13499ac3dcfebfd343f6743be774420f45f",
+    "text_sha256": "3938e8ac386e82a5e912d6fb4aab080e40d14c849e4c0f7e10f4238104dde7a5",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "land": {
+    "utc": "2026-11-29T06:54:15.109362+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/organisations/land-registry/about/complaints-procedure",
+    "bytes": 84072,
+    "raw_sha256": "a73acf307fc82b088689bfbc9875f2ec4bbca26f983c284417a68a5d06d9cd2a",
+    "text_sha256": "ddd09f9dcf29711514c471156353b2e26f0778d4ba433859e2d03159f85658c7",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "court": {
+    "utc": "2026-11-29T06:54:14.088132+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service/about/complaints-procedure",
+    "bytes": 72551,
+    "raw_sha256": "05c63b778b415fb3d5d0a4a03489c806b81bddb6124a2dcb76d86798c1b83cf1",
+    "text_sha256": "6fabb36e8687de82ebd15aa929f5b786e4071738e86b44b69f70402abf4c8640",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "exam": {
+    "utc": "2026-11-29T06:54:15.197235+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/ofqual-student-guide-to-exams-and-assessments-in-2026/what-to-do-if-you-think-there-is-a-mistake-in-your-results",
+    "bytes": 81483,
+    "raw_sha256": "8de798c9c67a21f3b3b067bd7a647edfba97eb2389f5ba0d875569e2cd532beb",
+    "text_sha256": "356fd6da6506aa2f00faa18ebc98f6d177dbe4de0a712ef0018e8858a5d637ec",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "registration": {
+    "utc": "2026-11-29T06:54:13.818851+00:00",
+    "http": 200,
+    "final_url": "https://copyright.gov/title37/202/37cfr202-5.html",
+    "bytes": 38077,
+    "raw_sha256": "29848ef1c23861a0d763ac32f0e27a3253d3ec2efb2ee4bffc975541a580f258",
+    "text_sha256": "a3d187b8d8394cbbc0ef6e2e20fdbafee780a81a0eb013a7a7d082d2ccb6278d",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "med": {
+    "utc": "2026-11-29T06:54:14.617898+00:00",
+    "http": 200,
+    "final_url": "https://www.eeoc.gov/questions-and-answers-about-mediation",
+    "bytes": 75155,
+    "raw_sha256": "e9563544cd9de4113e0d27956cea8d89a436aa2968c2e61e87a5c78734c25805",
+    "text_sha256": "a7bcb28e79ff14bd58e96df798efeaf32875e85550090ab1d18d95546408cc3c",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "recruit": {
+    "utc": "2026-11-29T06:55:33.827830+00:00",
+    "http": 200,
+    "final_url": "https://www.ofgem.gov.uk/about-us/join-ofgem/application-and-recruitment-faqs",
+    "bytes": 234739,
+    "raw_sha256": "adb85032899ecc0cb98ae18bdf360850a803c7292676ea5a7b979fb519307d62",
+    "text_sha256": "76960c551974aec19cd70741c5e07253c9616790ab92c2e79e702beed75018c8"
+  },
+  "scholar": {
+    "utc": "2026-11-29T06:56:47.839391+00:00",
+    "http": 200,
+    "final_url": "https://cscuk.fcdo.gov.uk/apply/feedback/",
+    "bytes": 193742,
+    "raw_sha256": "cd63ece819ea43fc23cac81a473274c984966c527f60c10d2ade693ca1e993bc",
+    "text_sha256": "79bd4dc7959db1f82330f58f4ee6943fa75286575dd43feac3a518b96f299561"
+  }
+}

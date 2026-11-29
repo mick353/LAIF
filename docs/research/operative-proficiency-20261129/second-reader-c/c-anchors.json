@@ -1,0 +1,483 @@
+{
+  "annotated_utc": "2026-11-29T07:03:32.657897+00:00",
+  "original_seal": "1052d5ea7086f862403ad5c6e105e01d7b649665503750b892c093b64d1b4253",
+  "input_sha256": "85f29482081018c86656be23c62535a887c91e277b42251396537bd865453eff",
+  "note": "Additional anchor sets chosen before any C second-reader predictions were seen. Original label, scope and reason from previously opened C packet; supplementary, not a new blind study.",
+  "rows": [
+    {
+      "id": "C01",
+      "source": "post",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "8f8dc090da3f35b56a1ae84521050124a63ee0b7da33fe329101ed4aca560f8d",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 60,
+              "end": 112,
+              "sha256": "e6e371ae1c335da319b31472d7c89135c73d29f90fd99f6614bd3b983e8a5180"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The service commits to supplying reasons in the decision letter."
+    },
+    {
+      "id": "C02",
+      "source": "post",
+      "component": "A.1.2",
+      "expected": "UNRESOLVED",
+      "input_sha256": "41828f0054202c9206c3298be613ebe2a41290707cc9b4524bc47a5ddca54e12",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "original_label_reason": "The passage offers notifications and progress tracking but does not say what reasons are available."
+    },
+    {
+      "id": "C03",
+      "source": "centre",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "input_sha256": "e1aa2d299ddbbfb5e3b9b5be90f3cf20af7ed0da99702d849a67f88b1505b75e",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 174,
+              "end": 224,
+              "sha256": "59cc4a634fc9a8205f0c8cc603de0c7f8ac5bf9965b008d60b1576070f4e81c1"
+            }
+          ],
+          [
+            {
+              "start": 353,
+              "end": 411,
+              "sha256": "2b7456166fa4f6b67586649083d6889a3e3efacd66abcfffeb1df2d40f1b8b4f"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "A staff member contacts the person and explains the decision, with a fallback if the call fails."
+    },
+    {
+      "id": "C04",
+      "source": "centre",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "25ed0cc9418bb468f3b4468a09639a3d998b50811ebd1e0b0aac476cf1b6182d",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 97,
+              "end": 160,
+              "sha256": "37ba7c0977d96da41a6c33ecf2a6a142d8815e333468e0db0d4c1a54751bb7e4"
+            },
+            {
+              "start": 294,
+              "end": 327,
+              "sha256": "7f8719643b77617ec280fbbfde90b10e8dda331865a195f96d907e154d32c30d"
+            }
+          ],
+          [
+            {
+              "start": 162,
+              "end": 175,
+              "sha256": "f66b34a6871185e5c9cada46e3e5355af02d1f1a3e5fca415554422594057218"
+            },
+            {
+              "start": 294,
+              "end": 327,
+              "sha256": "7f8719643b77617ec280fbbfde90b10e8dda331865a195f96d907e154d32c30d"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The officer has authority to review and change the outcome when it is wrong."
+    },
+    {
+      "id": "C05",
+      "source": "centre",
+      "component": "A.1.1",
+      "expected": "UNRESOLVED",
+      "input_sha256": "3d5695b67cb607e5114f8a686191b537b64cce762caa7c7910be1a405a8c2bc3",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "original_label_reason": "This communicates uncertainty in when a review will finish. It does not explain uncertainty in the benefit decision or its underlying method."
+    },
+    {
+      "id": "C06.Q3.0",
+      "source": "drive",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "input_sha256": "098ff6387ba0955df360b592e6714c447b5eda99caf4a89d74cf139974252ccd",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 141,
+              "end": 177,
+              "sha256": "c4c199e8d4a3f3ba102052d24e19993ac4359e06b49462650f3e1f6eb02b5f16"
+            }
+          ]
+        ]
+      },
+      "original_label_reason": "The court is expressly barred from changing the result even if the procedure was defective."
+    },
+    {
+      "id": "C06.Q1.2",
+      "source": "drive",
+      "component": "Q1.2",
+      "expected": "EXPLICIT",
+      "input_sha256": "098ff6387ba0955df360b592e6714c447b5eda99caf4a89d74cf139974252ccd",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 179,
+              "end": 201,
+              "sha256": "6c34739bd25f9ceefcd13c94a8e777812ddb6285a0200e1cfefe25c7abc0e736"
+            },
+            {
+              "start": 241,
+              "end": 270,
+              "sha256": "b9fcd90103ac97cb6a3d0d1b656c81aa404c8b8999ced6302c1f69b8d6af5bfc"
+            }
+          ],
+          [
+            {
+              "start": 179,
+              "end": 201,
+              "sha256": "6c34739bd25f9ceefcd13c94a8e777812ddb6285a0200e1cfefe25c7abc0e736"
+            },
+            {
+              "start": 271,
+              "end": 300,
+              "sha256": "fee72f7c46358e39f1f7063c1ce0d3b7640c0a51451956692ade8c5d4c517963"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The winning appellant may receive a new test without charge or reimbursement from the appeal route."
+    },
+    {
+      "id": "C07",
+      "source": "drive",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "input_sha256": "51631bbb1a44c323752c8244021c428ff57b79ec25d399145dc6afecf9a587ca",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "original_label_reason": "The court promises hearing instructions. That is a process notice, without an explanation of the substantive outcome."
+    },
+    {
+      "id": "C08",
+      "source": "drive",
+      "component": "Q1.2",
+      "expected": "CONTRARY",
+      "input_sha256": "749c162224e4e27a7c7d83316d5feb8b9408bfae4082e577df6bfce777546701",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 314,
+              "end": 331,
+              "sha256": "dbe92d97df17145c1063dfcbffcc7432a680ef9b0879b2b0cf6983cedb64230b"
+            },
+            {
+              "start": 370,
+              "end": 431,
+              "sha256": "bf6e07a3cd462594b81a06716fd752df3a1cbc5b2edfc6bdff04a7dccfcd704a"
+            }
+          ]
+        ]
+      },
+      "original_label_reason": "The qualification explicitly excludes this ground from the stated appeal route. Other cases and other remedies are outside this judgment."
+    },
+    {
+      "id": "C09",
+      "source": "pass",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "input_sha256": "b45bea74a9f9b9b42a4933214c2183d9b448d52d615e4e56480cdfabe3966974",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 198,
+              "end": 219,
+              "sha256": "1a75e510c5964675b31f7b8b73118690680d9248eed8766ff391af3677180bcf"
+            },
+            {
+              "start": 235,
+              "end": 260,
+              "sha256": "832ea9e13842b20a83be1fd94c47493093b54738ded892a8fec3bad4a89fbcb8"
+            }
+          ],
+          [
+            {
+              "start": 198,
+              "end": 219,
+              "sha256": "1a75e510c5964675b31f7b8b73118690680d9248eed8766ff391af3677180bcf"
+            },
+            {
+              "start": 274,
+              "end": 333,
+              "sha256": "fc6da0a59e81e3d1d822074d69d3e4076eac8dcda2bdcfcc6a0dc37de8f98341"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The agency ties departure from its time limit to good cause for delay or sufficient seriousness of the underlying issue."
+    },
+    {
+      "id": "C10",
+      "source": "pass",
+      "component": "Q1.2",
+      "expected": "CONTRARY",
+      "input_sha256": "db44e2e486ac2060d30f670995992a7f380e97858131bd77067c59d88fa1fb8d",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 42,
+              "end": 113,
+              "sha256": "bdf90f25ea6363ecff501b0e2da07a85174fcba9afff5fd927ceed5af576c971"
+            }
+          ]
+        ]
+      },
+      "original_label_reason": "This redress route is expressly unavailable, although advice and the alternative legal route remain."
+    },
+    {
+      "id": "C11.A.1.1",
+      "source": "weather",
+      "component": "A.1.1",
+      "expected": "EXPLICIT",
+      "input_sha256": "827426b0dd1f96553242b3384db839deace04fba66bb0a3ba68e46453d078b63",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 192,
+              "end": 237,
+              "sha256": "496e7166b3ffa8b2beb168eaa9bad92adc914b28a12f1cdf867fb85a2bfd79ed"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The committed information includes the likelihood of the forecast impact, an explanation of uncertainty about the outcome."
+    },
+    {
+      "id": "C11.A.1.0",
+      "source": "weather",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "827426b0dd1f96553242b3384db839deace04fba66bb0a3ba68e46453d078b63",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 421,
+              "end": 505,
+              "sha256": "1ec48d53c1a3d64866510d45f74064533cdc861b9701136167936a17b3ae4a28"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "Users receive the reason for an update when applicable. This is narrower than a universal duty to explain every forecast."
+    },
+    {
+      "id": "C12",
+      "source": "school",
+      "component": "Q2.1",
+      "expected": "EXPLICIT",
+      "input_sha256": "621224c2f58155ac52c697152127b9a5924d3ec6629b8dbdf45f4a0e84214c6d",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 195,
+              "end": 307,
+              "sha256": "62ec0c107cec86f28d43b24ca1b027d0ea2b33e2cd7662f43e09d4088c58debd"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "It specifies which common admissions criteria control rank and excludes length of time on the list as the ranking rule."
+    },
+    {
+      "id": "C13",
+      "source": "school",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "2fd4cf3ba2be2a6ce2428694a5941fff41c559a985146fd1d99ac6b5148e6a47",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 48,
+              "end": 117,
+              "sha256": "54e18ecb325f904108296efa710a1cfbb5ff91c5e26282812927a7a6957ce5fc"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The specified judicial route confers that power on the court, separately from the duty to admit upon a successful panel appeal."
+    },
+    {
+      "id": "C14",
+      "source": "school",
+      "component": "Q1.2",
+      "expected": "CONTRARY",
+      "input_sha256": "0241f7d197857ca37105e8c1f4012a7243d3cde298828ab045fddd0496ebccbd",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 384,
+              "end": 461,
+              "sha256": "735531922aa6e05aab935eb14121b93e945c310e0613a818d647fd0963a76ccb"
+            }
+          ]
+        ]
+      },
+      "original_label_reason": "The route is expressly closed on that sole basis while remaining available for procedural injustice."
+    },
+    {
+      "id": "C15",
+      "source": "council",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "input_sha256": "ad836530c1c2c7607c5ba6efe70a8839d1b30dad50f8c9a6e56ac19632549517",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 0,
+              "end": 23,
+              "sha256": "c6395dd3aa659b534c8842c1fe3d131b9d6cc42f96c790bc755f4c844fc44952"
+            },
+            {
+              "start": 233,
+              "end": 303,
+              "sha256": "2b4d2b56c6a5d77856a755078b3fb6c787374d5eb741f49b235e7132e49ca570"
+            }
+          ]
+        ]
+      },
+      "original_label_reason": "The list of powers explicitly excludes directing the admissions authority to change the placement."
+    },
+    {
+      "id": "C16",
+      "source": "council",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "input_sha256": "e78c4db1c2a05eaf12429c6206c9bd2b33c2bb49b6da74103689ac31923debe5",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 0,
+              "end": 69,
+              "sha256": "24e54eafb61fd01a0448a55c68e49060a9192a3aa4c57df1ed79189db93ce2ae"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The service emails an explanatory letter to the affected person. The telephone restriction concerns only the route of access."
+    },
+    {
+      "id": "C17",
+      "source": "park",
+      "component": "Q1.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "7f4224255954e9b712913136d8da7eac221df0a61123fb4967d78880604b1735",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 408,
+              "end": 484,
+              "sha256": "6488bc683cfa45a89a209453443625a0f724735ff2bda4903618f05cfe259d17"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "Closure extent is adjusted using observation of individual nesting pairs and the stated objective of protecting them while preserving public access."
+    },
+    {
+      "id": "C18.Q3.0",
+      "source": "park",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "input_sha256": "e3fbcbab83e7c787d1ba83a712569282b9438f9a8495914ba4e20d30431d2c27",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 31,
+              "end": 107,
+              "sha256": "d70c50d7660a4cd405a410809f5cc86a2c83abc43d3bf695104af5e1fc6995b8"
+            }
+          ],
+          [
+            {
+              "start": 297,
+              "end": 385,
+              "sha256": "92d1ebf32bd41110d84f54e007e06a41ca90a690314741890cc7206f16e93c49"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "original_label_reason": "The park can add, amend and lift restrictions in response to nesting status, with the end date conditional on fledging."
+    },
+    {
+      "id": "C18.Q2.2",
+      "source": "park",
+      "component": "Q2.2",
+      "expected": "UNRESOLVED",
+      "input_sha256": "e3fbcbab83e7c787d1ba83a712569282b9438f9a8495914ba4e20d30431d2c27",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "original_label_reason": "The seasonal qualification changes the closure itself. The text gives no individual exemption or justification procedure for climbers."
+    },
+    {
+      "id": "C19",
+      "source": "terms",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "input_sha256": "ba327da5b601daa125e80f16aff5c53268f590ae7fedb8bbc6a82539e8c7d210",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "original_label_reason": "An applicant may cancel a pending application and the office may close an incomplete application. Neither provision addresses the power to alter a final eligibility decision."
+    }
+  ]
+}

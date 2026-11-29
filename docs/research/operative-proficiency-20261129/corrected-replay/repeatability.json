@@ -1,0 +1,18 @@
+{
+  "input_modes": 22,
+  "baseline_revision": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "corrected_revision": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+  "method": "Fresh isolated git archive and normal document CLI, byte-for-byte comparison of complete replay receipts",
+  "receipts": [
+    {
+      "revision": "ecc92650d58a8524abcfa4271610351b5e65261d",
+      "first_sha256": "72b7a77681c986df19e24932fe2a0abe69bc707e2019d0e07874b19c12da4bcd",
+      "second_sha256": "72b7a77681c986df19e24932fe2a0abe69bc707e2019d0e07874b19c12da4bcd"
+    },
+    {
+      "revision": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+      "first_sha256": "a2f268c1d7409eb0b2c6582b4f859db53590e76be71a9751cff3d55528e78f54",
+      "second_sha256": "a2f268c1d7409eb0b2c6582b4f859db53590e76be71a9751cff3d55528e78f54"
+    }
+  ]
+}

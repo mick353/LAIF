@@ -1,0 +1,13 @@
+{
+  "sealed_utc": "2026-11-29T06:58:44.445313+00:00",
+  "digest_sha256": "2d27f13ddcd056807a0be1fb851f773a3f8c4eaa1024cfa967263086082ad14a",
+  "files": {
+    "packet.json": "4e19d80e8e5ce3c56ee1f047ad6f2b6ca7f3a7effe627cfd36f79cd7f66bd475",
+    "inputs.jsonl": "184f74e32e3d3967b29ebf84dbc5b2189f8313b112d13d09c7b82db51bfbe2e3",
+    "protocol.md": "e147c5b77c5e4587246b0174873df1dca245843278775b7ee9d191d5749d7af7",
+    "sources.json": "ee4bdefb4bda6b2b13fb7a3a0b5edf5ae6b6547993729a3ccde47ff864f107f6",
+    "observed_receipt.json": "e6fad9b5eba39dadef67be09a8912d3aa739abca9fd210d2d5e987aefa0c54fe",
+    "prior-check.json": "9c4d2e6ac32899611e80d583295f1a73bd3910067bae12b0df4c336904317ecf",
+    "baseline-overlap.json": "b1fbf327eb3fd1d7f0119281e2626639cc8cacf3cba71004d1c6334dae93e48b"
+  }
+}

@@ -1,5 +1,13 @@
 # Can LAIF tell what a rule requires, permits or excludes?
 
+A local language model read the same new passages as the standard rules. Across 18 prespecified questions from eight public sources it correctly identified six genuine requirements, denials or mixed cases and left six genuinely uncertain cases unresolved. The two rule engines identified none of the twelve decisive cases. The second reader missed the other six. On a separate, previously disclosed service-policy packet it made three false affirmative judgments. This study assessed selected passages under one named component at a time. [Prospective judgments and exact-witness audit](packet-d/REPORT.md) · [Other service policies](second-reader-c/REPORT.md) · [Local reader implementation](https://github.com/mick353/LAIF/pull/168)
+
+### How much confidence does a quotation justify?
+
+Every quotation the local reader offered on the new packet matched the source exactly. Seven of eight supported the direction assigned to them in their immediate context. One authentic quote about asking another organisation to reconsider was treated as authority to change the outcome. On the previously exposed service policies, seven of fourteen quotations established the intended conclusion. These errors matter to anyone relying on a finding about who can act. No independent human consensus labels or operational outcomes were collected. Do not combine packets, treat multiple judgments from one document as independent, or read the fractions as a population accuracy estimate.
+
+## Successive revisions to the standard rules
+
 On 29 November 2026, the third candidate matched 6 of 22 prelabelled judgments on previously unseen passages from public service procedures. It recognised a court's power to overturn an admissions decision but missed 11 of 12 explicit controls or powers and all five express exclusions. Four of its six matches came from correctly leaving a question unresolved after the earlier processor had withheld assessment of the source. The remaining matches were the court power and one unresolved case both revisions already handled. [Service procedure results](packet-c/REPORT.md) · [Paired decisions](packet-c/paired-results.json)
 
 ## How the test worked

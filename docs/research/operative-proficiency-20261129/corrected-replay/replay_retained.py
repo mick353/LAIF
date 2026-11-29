@@ -96,7 +96,8 @@ def execute(job):
         key=c['criterion_id']
         sig[key]=[c['determination'],c['supported_component_count']]
         parts=c['components']; supported=sum(f['supported'] is True for f in parts)
-        if supported!=c['supported_component_count'] or len(parts)!=c['required_component_count']:raise ValueError('Inconsistent component count')
+        expected_count=supported if method['evidence_eligible'] else None
+        if expected_count!=c['supported_component_count'] or len(parts)!=c['required_component_count']:raise ValueError('Inconsistent component count')
         components[key]={f['component']:{'supported':f['supported'],'contrary':f['contrary']} for f in parts}
         for f in parts:
             vals=[]
@@ -108,7 +109,7 @@ def execute(job):
     bad=[]
     if not method['evidence_eligible']:
         for c in method['criteria']:
-            if c['determination']=='PROVISIONALLY_SUPPORTED' or c['supported_component_count'] or any(
+            if c['determination']=='PROVISIONALLY_SUPPORTED' or any(f['supported'] is True for f in c['components']) or any(
                     w['polarity'] in ('EXPLICIT_REQUIREMENT','CONTRARY_REQUIREMENT') for f in c['components'] for w in f['witnesses']):
                 bad.append(c['criterion_id'])
     return {'source':label,'mode':mode,'original_sha256':orig,'extracted_sha256':extracted,'method_sha256':method['method_sha256'],
