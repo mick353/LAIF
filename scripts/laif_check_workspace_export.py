@@ -185,6 +185,12 @@ def _check_shared_extraction(run, source_hash, files):
                     span = exact_quote(witness, "start_char", "end_char")
                     if hashlib.sha256(span[2].encode("utf-8")).hexdigest() != witness.get("quote_sha256"):
                         raise ExportError("An automatic quotation does not match its SHA-256.")
+                    if witness.get("evidence_scope") == "governing_list":
+                        head_end = witness.get("head_end_char")
+                        item_start = witness.get("item_start_char")
+                        if (type(head_end) is not int or type(item_start) is not int
+                                or not span[0] < head_end <= item_start < span[1]):
+                            raise ExportError("The governing list boundaries fall outside their source quotation.")
                     if "operative_wording" in witness:
                         fields = _mapping(witness["operative_wording"], "Operative wording")
                         if (not {"subject", "force", "act"} <= fields.keys()

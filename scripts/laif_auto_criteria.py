@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 from functools import lru_cache
-from laif_engine import coupling_consistency, documentary_clause, reversibility, transparency
+from laif_engine import coupling_consistency, documentary_clause, provision_lists, reversibility, transparency
 from laif_spec import ASSESSMENT_CRITERIA
 
 SCHEMA = "laif.automatic-criteria.v2"
@@ -322,17 +322,27 @@ def _linked_passages(text, parts):
     for index, (start, end, _, _, fenced) in enumerate(parts):
         if fenced:
             continue
-        for other_start, other_end, _, _, other_fence in parts[index + 1:index + 3]:
+        substantive = 1
+        crossed_list_gap = False
+        for other_start, other_end, tail, _, other_fence in parts[index + 1:index + 4]:
             gap = text[end:other_start]
-            if (other_fence or any(c not in " \t\r\n" for c in gap)
-                    or gap.count("\n") > 1 or other_end - start > 1100):
+            list_gap = gap.count("\n") > 1
+            connector = tail.lower().strip(" ;,") in {"and", "or"}
+            if (other_fence or any(c not in " \t\r\n" for c in gap) or gap.count("\n") > 2
+                    or list_gap and not (connector or provision_lists.MARKER.match(tail))
+                    or other_end - start > 1100):
                 break
-            if CONTEXT_BREAK.match(text[other_start:other_end]) or CONTEXT_BREAK.match(text[start:end]):
+            if CONTEXT_BREAK.match(tail) or CONTEXT_BREAK.match(text[start:end]):
                 break
             quote = text[start:other_end]
-            if any(mark in quote for mark in ("|", "\f", "\n\n")) or HYPOTHETICAL.search(quote) or "?" in quote:
+            if any(mark in quote for mark in ("|", "\f")) or HYPOTHETICAL.search(quote) or "?" in quote:
                 break
-            yield start, other_end, quote, " ".join(quote.split())
+            crossed_list_gap |= list_gap
+            if not connector:
+                substantive += 1
+                if substantive > 3:
+                    break
+                yield start, other_end, quote, " ".join(quote.split()), crossed_list_gap
             end = other_end
 
 
@@ -340,7 +350,7 @@ def _linked_passages(text, parts):
 def method_sha256():
     """Bind the reported method to the ordered source bytes of every reader."""
     sources = [Path(__file__), *(Path(reader.__file__) for reader in
-                                  (coupling_consistency, documentary_clause, reversibility, transparency))]
+                                  (coupling_consistency, documentary_clause, provision_lists, reversibility, transparency))]
     return hashlib.sha256(b"\x00".join(source.read_bytes() for source in sources)).hexdigest()
 
 
@@ -382,18 +392,26 @@ LINKED_READERS = {
     ("A.1", "access for affected people"): transparency.read_linked_relation,
     ("Q1", "equally enforceable protection"): coupling_consistency.read_linked_relation,
     ("Q2", "justified exceptions"): coupling_consistency.read_linked_relation,
+    ("Q1", "remedy when the protection fails"): coupling_consistency.read_linked_relation,
     ("Q3", "revision or withdrawal of decisions"): reversibility.read_linked_relation,
     ("Q3", "justification and authority for irreversible action"): reversibility.read_linked_relation,
 }
 
 
+def _search_text(source):
+    # Soft hyphens and word joiners are layout controls, not word boundaries.
+    return " ".join(source.replace("\u00ad", "").replace("\u2060", "").split())
+
+
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
     fences = _fenced_offsets(text)
-    parts = [(start, end, quote, re.sub(r"\s+", " ", quote), bisect_right(fences, start) % 2 == 1)
+    parts = [(start, end, quote, _search_text(quote), bisect_right(fences, start) % 2 == 1)
              for start, end, quote in clauses(text)]
     eligible = evidence_eligible is True and bool(parts)
     a1_parts = _a1_parts(parts)
     linked = sorted(_linked_passages(text, parts), key=lambda p: p[1] - p[0]) if eligible else []
+    listed = [(item, proposition) for item in provision_lists.items(text)
+              if (proposition := provision_lists.proposition(item))] if eligible else []
     line_breaks = [match.start() for match in re.finditer("\n", text)]
     rows = []
     for cid, components in COMPILED_RULES.items():
@@ -418,8 +436,10 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                                   "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
             linked_reader = LINKED_READERS.get((cid, label))
             if linked_reader:
-                for start, end, quote, normalized in linked:
-                    reading = linked_reader(cid, label, normalized)
+                for start, end, quote, normalized, list_gap in linked:
+                    if list_gap and cid == "A.1":
+                        continue
+                    reading = linked_reader(cid, label, _search_text(normalized))
                     if not reading:
                         continue
                     polarity, reason = reading
@@ -431,7 +451,24 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                                       "polarity": polarity, "polarity_reason": reason,
                                       "evidence_scope": "linked_clauses",
                                       "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
-                witnesses.sort(key=lambda item: (item["start_char"], item["end_char"]))
+            if cid in {"A.1", "Q1", "Q2", "Q3"}:
+                for item, proposition in listed:
+                    if any(item.item_start <= w["start_char"] and w["end_char"] <= item.end
+                           and w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses):
+                        continue
+                    reading = _operative_reading(cid, label, proposition, len(proposition), False, False)
+                    if not reading or reading[0] not in {"EXPLICIT_REQUIREMENT", "CONTRARY_REQUIREMENT"}:
+                        continue
+                    quote = text[item.start:item.end]
+                    if HYPOTHETICAL.search(quote) or "?" in quote:
+                        continue
+                    witnesses.append({"start_char": item.start, "end_char": item.end, "exact_quote": quote,
+                                      "extracted_line": bisect_right(line_breaks, item.start) + 1,
+                                      "polarity": reading[0], "polarity_reason": "Read the governing list introduction with this item. " + reading[1],
+                                      "evidence_scope": "governing_list", "head_end_char": item.head_end,
+                                      "item_start_char": item.item_start,
+                                      "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
+                witnesses.sort(key=lambda w: (w["start_char"], w["end_char"]))
             features.append({"component": label, "witnesses": witnesses,
                              "supported": any(w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses) if eligible else None,
                              "contrary": any(w["polarity"] == "CONTRARY_REQUIREMENT" for w in witnesses) if eligible else None})

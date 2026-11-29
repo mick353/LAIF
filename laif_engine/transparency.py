@@ -6,8 +6,8 @@ UNCERTAINTY = "uncertainty and limitations"
 ACCESS = "access for affected people"
 
 PERSON = (r"(?:affected (?:people|parties|persons?|individuals?)|people affected|"
-          r"applicants?|claimants?|recipients?|residents?|users?|individuals?|patients?|"
-          r"persons?|interested part(?:y|ies)|customers?|famil(?:y|ies)|(?:those|anyone|someone) (?:affected|whose))")
+          r"you|consumers?|complainants?|applicants?|claimants?|recipients?|residents?|users?|individuals?|patients?|"
+          r"interested persons?|persons?|interested part(?:y|ies)|customers?|famil(?:y|ies)|(?:those|anyone|someone) (?:affected|whose))")
 REASONS = r"(?:reasons?|explanations?|(?:written |meaningful )?account|statement of (?:grounds|reasons)|grounds|justification)"
 DECISION = r"(?:decisions?|determinations?|outcomes?|rulings?|outputs?|predictions?|claims?|applications?|refusals?|denials?|orders?|results?|adverse actions?|exemptions?)"
 DELIVERY = (r"(?:give|provide|send|supply|furnish|issue|deliver|communicate|disclose|"
@@ -16,7 +16,7 @@ DELIVERY = (r"(?:give|provide|send|supply|furnish|issue|deliver|communicate|disc
 DUTY = re.compile(
     r"\b(?P<force>must not (?!only\b)|shall not (?!only\b)|must never|shall never|may not|need not|(?:is|are) not (?:obliged|required|obligated) to|"
     r"must|shall|(?:is|are) (?:required|obliged|obligated|bound) to|(?:has|have) to|"
-    r"should|could|may|ought to)(?:,\s*(?:on|at|for|within|subject to|in|upon)\b[^,;]{1,100},)?\s+(?:not only |also |always |promptly |clearly |prominently |expressly |specifically )?", re.I)
+    r"will|should|could|may|ought to)(?:,\s*(?:on|at|for|within|subject to|in|upon)\b[^,;]{1,100},)?\s+(?:not only |also |always |promptly |clearly |prominently |expressly |specifically )?", re.I)
 DELIVERY_HEAD = re.compile(rf"^{DELIVERY}\b", re.I)
 RECEIPT_HEAD = re.compile(r"^(?:be able to (?:request and )?|be (?:given|provided with|sent)|"
                           r"receive|obtain|get|have access to)\b", re.I)
@@ -28,10 +28,20 @@ WHY = re.compile(r"\b(?:why\b.{0,70}\b(?:appl(?:y|ies)|refus\w*|deni\w*|grant\w*
 VARIABILITY = re.compile(r"\b(?:uncertain\w*|confidence|how (?:sure|certain|reliable)|margin of error|range of (?:plausible|possible) (?:outcomes|values))\b", re.I)
 LIMITATION = re.compile(r"\b(?:limitations?|limits?|errors?|accuracy|leaves? out|cannot (?:account for|take into account)|"
                         r"(?:missing|omitted) (?:data|factors)|could be wrong)\b", re.I)
-ENTITLEMENT = re.compile(rf"\b{PERSON}(?:\s+whose\b[^,;.]{{1,55}})?(?:\s+[\w'-]+){{0,5}}?\s+"
-                         r"(?P<force>(?:is|are) (?:not )?entitled to|(?:has|have) (?:no|a|the) right to)\s+"
+ENTITLEMENT = re.compile(rf"\b(?:{PERSON}|anyone|someone|those)(?:\s+(?:whose|who|against whom|affected by)\s+"
+                         r"(?:[\w'-]+\s+){0,8}?[\w'-]+)?\s+"
+                         r"(?P<force>(?:is|are|shall be|must be) (?:not )?entitled to|(?:has|have) (?:no|a|the) right to)\s+"
                          r"(?:(?:request|obtain|receive|get|access|ask for)\s+)?"
-                         rf"(?:(?:a|an|the|their|written|copy|of|statement|specific)\s+){{0,5}}{REASONS}\b", re.I)
+                         rf"(?:(?:a|an|the|their|written|copy|of|statement|brief|specific)\s+){{0,5}}{REASONS}\b", re.I)
+NOTICE_CONTENT = re.compile(
+    r"\b(?:notices?|letters?|(?:written )?decisions?|rulings?|statements? of reasons)\b"
+    r"(?:(?!\b(?:could|should|may|need not|must not|shall not|if|whether|and the)\b)[^.;]){0,70}?"
+    r"(?:shall|must|(?:is|are) required to)\s+(?:also\s+)?"
+    r"(?:include|contain|specify|set out|state|be accompanied by)\b", re.I)
+CASE_GROUNDS = re.compile(
+    r"\b(?:specific (?:reasons?|grounds?)|(?:reasons?|grounds?|basis)\s+(?:therefor|for|of|on which)|"
+    r"why\b[^.;]{0,42}\b(?:denied|refused|rejected|determined|exemption applies)|"
+    r"(?:elements?|requirements?|conditions?|criteria) (?:not (?:met|satisfied)|which (?:were|are) not met))\b", re.I)
 OWES = re.compile(rf"\b(?:owes?|owe)\s+(?:(?:each|every|the|an?|any)\s+)?{PERSON}\b"
                   rf"(?:(?!\b(?:but|while|whether)\b)[^;,.]){{0,60}}\b{REASONS}\b", re.I)
 PASSIVE = re.compile(rf"^(?P<item>(?:(?:written|the|a|an|specific|clear|individual|statement of)\s+)*"
@@ -69,6 +79,17 @@ def _reading(label, negative=False, weak=False):
 
 def read_relation(component, text):
     """Return a local reading, or None when no operative relationship was parsed."""
+    if component == EXPLANATION:
+        notice = NOTICE_CONTENT.search(text)
+        if (notice and CASE_GROUNDS.search(text[notice.end():]) and not INDIRECT_OBJECT.search(text)
+                and not EMBEDDED.search(text[notice.end():])
+                and not EMBEDDED_SUBJECT.search(text[:notice.start()])
+                and not re.search(r"\b(?:if adopted|could|need not|is optional)\b", text[notice.end():], re.I)):
+            return "EXPLICIT_REQUIREMENT", "The required contents include decision-specific grounds. Check the exceptions in the passage."
+        entitlement = ENTITLEMENT.search(text)
+        if (entitlement and OUTCOME.search(text) and not EMBEDDED_SUBJECT.search(text[:entitlement.start()])
+                and not re.search(r"\b(?:no|not|request|ask)\b", entitlement.group(), re.I)):
+            return "EXPLICIT_REQUIREMENT", "The affected person's stated entitlement covers the reasons for this decision."
     if component == ACCESS:
         barred = re.search(rf"\b{PERSON}\b(?:\s+[\w'-]+){{0,6}}\s+(?:is|are) prohibited from "
                            rf"(?:seeing|obtaining|receiving|accessing)\s+(?:the |that |their |a )?{REASONS}\b", text, re.I)
@@ -89,6 +110,10 @@ def read_relation(component, text):
     if not duty:
         return None
     subject = text[:duty.start()]
+    promise = duty["force"].lower() == "will"
+    if promise and (not re.search(r"\b(?:we|our (?:office|service|team)|the (?:service|office))\s*$", subject, re.I)
+                    or re.search(r"\b(?:hope|plan|aim|expect|assume|predict|intend|anticipate)\w*\b", subject, re.I)):
+        return None
     if EMBEDDED_SUBJECT.search(subject):
         return None
     predicate = NEW_PREDICATE.split(text[duty.end():], maxsplit=1)[0]
@@ -102,9 +127,14 @@ def read_relation(component, text):
     if EMBEDDED.search(obj) or INDIRECT_OBJECT.search(obj):
         return None
     reason = REASON.search(obj)
+    explains_prior = bool(re.search(r"\b(?:if|when|where|whenever)\s+(?:we|the (?:office|service))\s+"
+                                    r"(?:refuse|deny|grant|reject|approve|close)\b[^,;]{0,50},", subject, re.I)
+                          and re.match(r"(?:tell|inform|notify)\s+you\s+(?:in writing\s+)?why\b", obj, re.I))
+    names_reasons = bool(re.match(r"(?:give|provide|send|tell)\s+you\s+(?:our |the |written )?reasons?\b", obj, re.I)
+                         and OUTCOME.search(subject))
     if component == EXPLANATION:
         case_named = OUTCOME.search(obj) or re.search(rf"\b{DECISION}(?: notice| letter)?\s*$", subject, re.I)
-        if not (delivers and case_named and (reason or WHY.search(obj) or re.match(
+        if not (explains_prior or names_reasons or delivers and case_named and (reason or WHY.search(obj) or re.match(
                 rf"explain\s+(?:(?:each|every|any|that|this|the|their|its|an?|our|automated|"
                 rf"individual|actual|placement|admission|eligibility|final|live|basis of|outcome of)\s+){{0,6}}{DECISION}\b", obj, re.I)
                 or (obj.lower().startswith("write to ") and re.search(r"\bto explain\b", obj, re.I)))):
@@ -127,7 +157,7 @@ def read_relation(component, text):
                                  and RECIPIENT.search(subject) and REASON.search(subject)
                                  and re.search(r"\b(?:ask|request)\w*\b", subject, re.I)
                                  and re.match(r"(?:send|give|provide|supply)\b.+\b(?:copy|reasons)\b", obj, re.I))
-        if not (recipient and reason or requested_reasons):
+        if not (recipient and reason or requested_reasons or explains_prior):
             return None
     modal = duty["force"].lower()
     if re.search(r"\b(?:no|neither)\s+(?:(?:written|specific)\s+)?(?:reasons?|explanations?|account|grounds)\b", obj, re.I):
@@ -136,6 +166,8 @@ def read_relation(component, text):
         if modal not in {"must", "shall", "is required to", "are required to"}:
             return "QUALIFIED_MENTION", "Check whether the service must release or may withhold the information."
         return "CONTRARY_REQUIREMENT", "The operative wording requires the service to withhold the information."
+    if promise:
+        return "EXPLICIT_REQUIREMENT", "The service expressly undertakes this action. Check whom the commitment covers and whether it is enforceable."
     return _reading(component, negative=modal.endswith(("not", "never")) or "not required" in modal or "not obliged" in modal or "not obligated" in modal,
                     weak=modal in {"may", "could", "should", "ought to"})
 
@@ -151,8 +183,8 @@ def read_linked_relation(criterion, component, text):
     about_denial = re.search(rf"\bdenial\b[^.;]{{0,100}}\b(?:application|petition|request)\b[^.;]{{0,40}}\bof (?:an? |the )?{PERSON}\b", first, re.I)
     if not (recipient or about_denial):
         return None
-    if not re.search(r"\b(?:notice (?:must|shall) be (?:given|sent)|(?:must|shall) "
-                     r"(?:send|give|provide|issue)\b.{0,65}\bnotice)\b", first, re.I):
+    if not re.search(r"\b(?:notice (?:must|shall) be (?:given|sent)|(?:must|shall)(?:, [^,;]{1,55},)? "
+                     r"(?:send|give|provide|issue)\b.{0,95}\bnotice)\b", first, re.I):
         return None
     content = re.search(r"\b(?:the|that|this|such) notice (?:must|shall) "
                         r"(?:include|contain|set out|be accompanied by)\b[^.;]{0,70}\b(?:grounds|reasons)\b", second, re.I)

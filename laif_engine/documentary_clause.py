@@ -95,9 +95,16 @@ COMMON_SHORT = frozenset("a an the be we he she it in or of and by is to at on i
                          "for not but who him her its how do did get our any no nor one two new use law art his me too you".split())
 
 
-def complete_native_sentence(text: str) -> bool:
+def complete_native_sentence(text: str, numbered_item: bool = False) -> bool:
     """Evidence of readable native wording, independent of whether LAIF agrees with it."""
     words = text.split()
+    if numbered_item and not text.endswith((".", "!")):
+        # Native list publishers sometimes omit final punctuation. Require a
+        # complete subject and mandatory action; never append to the quotation.
+        if len(words) < 12 or not re.search(r"\b(?:must|shall)\s+(?:\w+ly\s+)?(?:give|provide|explain|"
+                                            r"communicate|consider|compare|publish|notify|record|assess)\s+\w+", text, re.I):
+            return False
+        text += "."
     if (not 6 <= len(words) <= 200 or len(text) > 1600 or "\n\n" in text
             or not text.endswith((".", "!")) or END_FRAGMENT.search(text) or LAYOUT_NOISE.search(text)):
         return False

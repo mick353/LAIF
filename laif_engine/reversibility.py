@@ -112,15 +112,15 @@ _REVIEWER = (
     r"(?:(?:an?|the|each|any|no) )?(?:(?:successor|incoming|next|deciding|appeals?|independent|full|"
     r"governing|licensing|review|transport|designated|duty|responsible) ){0,3}"
     r"(?:boards?|panels?|officers?|tribunals?|secretar(?:y|ies)|registrars?|agencies|agency|"
-    r"authorit(?:y|ies)|committees?|regulators?|directors?|courts?|reviewers?|judges?|commissioners?)"
+    r"authorit(?:y|ies)|committees?|regulators?|directors?|courts?|reviewers?|judges?|commissioners?|ministers?|presidents?)"
 )
-_CHANGE_VERB = (r"(?:set aside|substitute|replace|lift|annul|undo|reopen|revoke|overturn|rescind|reverse|amend|"
+_CHANGE_VERB = (r"(?:set aside|substitute|replace|lift|annul|undo|reopen|revoke|overturn|rescind|reverse|revise|amend|"
                 r"modify|vary|correct|withdraw|cancel|quash|alter|end|decrease|increase|adjust)")
-_CHANGED_VERB = r"(?:set aside|lifted|reopened|replaced|revoked|overturned|rescinded|reversed|amended|modified|varied|withdrawn|cancelled|quashed)"
+_CHANGED_VERB = r"(?:set aside|lifted|reopened|replaced|revoked|overturned|rescinded|reversed|revised|amended|modified|varied|withdrawn|cancelled|quashed)"
 _OUTCOME = (r"(?:(?:its|the|an?|any|each|last|their|that|original|fresh|new|previous|initial|earlier|incorrect|"
             r"existing|prior|final|signed|placement|closure|eligibility|route|allocation|suspension|adverse) ){0,5}"
             r"(?:decisions?|rulings?|orders?|determinations?|outcomes?|suspensions?|refusals?|"
-            r"awards?|allocations?|compensation|payments?|polic(?:y|ies))\b"
+            r"awards?|allocations?|compensation|payments?|designations?|elections?|polic(?:y|ies))\b"
             r"(?![- ](?:notices?|records?|logs?|files?|letters?|reports?|indices|index|summar(?:y|ies)|"
             r"systems?|procedures?|templates?|applications?|registers?)\b)")
 _POWER_MODAL = (r"(?P<modal>may not|must not|shall not|cannot|may never|must|shall|may|can|"
@@ -148,10 +148,108 @@ _INTERIM = pattern(r"\b(?:unless|until|pending|before|during|without first|excep
 _GUARDED_MENTION = pattern(r"\b(?:train|teach|handbook|manual|propos\w* that|recommends? that|asked whether|"
                            r"(?:ask|record|investigate|examine|decide|determine) whether)\b")
 
+# These clauses predicate a property directly of a governed choice or order.
+# Bind that subject before reading finality, a review condition or a withdrawal.
+# An appeal notice and the decision it reports are different objects.
+_CHOICE = (r"(?:decisions?|orders?|determinations?|rulings?|awards?|elections?|"
+           r"designations?|selections?|waivers?|consents?|appointments?|authori[sz]ations?)")
+_CHOICE_NP = (r"(?:(?:an?|the|such|this|that|any|each|their|his|her|its) ){0,2}"
+              r"(?:(?:earlier|prior|previous|original|final|initial|eligibility|benefit|service|written) ){0,2}"
+              + _CHOICE + r"\b")
+_OFFICE = (r"(?:(?:an?|the|each|any|that|such|other) ){0,2}"
+           r"(?:(?:responsible|issuing|reviewing|appeals?|designated|presiding|chief|other|public) ){0,2}"
+           r"(?:secretary|minister|president|registrar|agency|officer|official|court|tribunal|board|"
+           r"panel|commissioner|director|authority|committee|applicants?|participants?|claimants?|taxpayers?|"
+           r"employees?|members?|individuals?|persons?|holders?|beneficiar(?:y|ies))\b")
+_REFERENCE = (r"(?:this |that |the |any |such )?(?:section|subsection|paragraph|chapter|rule|policy|plan|"
+              r"part|article|schedule)(?: [\w().-]{1,16})?")
+_SUBJECT = (r"^\s*(?:\([a-z0-9]+\)\s*)?"
+            r"(?:(?P<scope>subject to [^,;|.]{1,65}|once made|once issued|on review),\s*)?"
+            r"(?P<choice>" + _CHOICE_NP + r")"
+            r"(?: (?:by|of) " + _OFFICE + r")?"
+            r"(?: (?:made |issued |given |taken )?under " + _REFERENCE + r")?"
+            r"(?: as to (?:any |such |the |that ){0,2}(?:question|matter|application))?"
+            r"(?: (?:remanding|referring|transferring|returning) (?:the |an? |that )?(?:case|matter|application)"
+            r"(?: to (?:the |an? )?(?:[a-z]+ ){0,2}(?:court|tribunal|agency|office))?"
+            r"(?: from which it was (?:removed|transferred|referred))?)?"
+            r"(?:, (?P<when>(?:once|when) (?:made|issued|recorded|filed)(?: [^,;.|]{1,55})?),)?\s+")
+_STATE = (r"(?:shall be|must be|will be|is|are|remains?|becomes?) ")
+_REVIEW_BAR = (r"(?:may not|cannot|shall not) be reviewed (?:on appeal|by " + _OFFICE + r")")
+_BINDING_CHOICE = pattern(_SUBJECT + r"(?P<status>" + _STATE + r"(?:irrevocable|"
+                          r"final and (?:binding|conclusive) and " + _REVIEW_BAR + r"|"
+                          r"not (?:reviewable on appeal|subject to (?:further |judicial |administrative )?review)"
+                          r"(?: by " + _OFFICE + r")?)|" + _REVIEW_BAR + r")\b")
+_WITHDRAW_CHOICE = pattern(_SUBJECT + r"(?P<force>may not|cannot|shall not|may|can|must|shall) "
+                           r"(?:only )?be (?P<change>withdrawn|revoked|rescinded|revised|varied|set aside|"
+                           r"amended|reversed)(?: at any (?:time|stage))? (?:only )?by (?P<actor>" + _OFFICE + r")")
+_HOLDER_CHANGE = pattern(r"^\s*(?:\([a-z0-9]+\)\s*)?(?P<actor>" + _OFFICE + r") "
+                         r"(?P<force>may not|cannot|shall not|may|can|must|shall) "
+                         r"(?:withdraw|change|revoke|rescind|amend) (?:his or her|their|her|his|its) (?:own )?"
+                         + _CHOICE_NP + r"(?![- ](?:notice|record|file|form|report|application|deadline|system)s?\b)")
+_GROUND = (r"(?:(?:clear|material|new|further|fresh|relevant|substantial|manifest|demonstrable|procedural|"
+           r"unmistakable|additional|and) ){0,4}(?:error|grounds|facts|evidence)\b")
+_GROUNDS_FOR_CHANGE = pattern(_SUBJECT + _STATE +
+                              r"(?:subject to|open to|eligible for) (?:revision|reversal|reconsideration|withdrawal) "
+                              r"(?:on (?:the )?grounds? of|on proof of|on (?:presentation|receipt) of|upon) "
+                              r"(?P<ground>" + _GROUND + r")")
+_REQUIRED_GROUNDS = pattern(r"^\s*(?:\([a-z0-9]+\)\s*)?(?:the )?(?:revision|reversal|withdrawal|reconsideration) of "
+                            + _CHOICE_NP + r" (?:requires?|is conditional on|depends on) "
+                            r"(?P<ground>" + _GROUND + r")")
+_REVIEW_REMEDIES = pattern(r"^\s*(?:\([a-z0-9]+\)\s*)?(?:the purpose of (?:this|the|each) review|"
+                           r"(?:each|the|this) (?:(?:periodic|annual|scheduled) )?review) (?:shall|must) (?:be to )?"
+                           r"(?:determine|consider|decide) whether (?:(?:the|existing|these|such|prior) ){0,3}"
+                           r"(?:rules?|policies|orders?|decisions?) (?:should|may|can) be "
+                           r"(?:(?:continued|maintained|retained)(?: without change)?,? or (?:should |may |can )?(?:be )?)?"
+                           r"(?:amended|rescinded|withdrawn|revised|repealed)\b")
+_TIME_SCOPE = pattern(r"\b(?:for|during|throughout|until|within|after|before) "
+                      r"(?:(?:such|that|the|each|this|a|an|its|next|current|taxable|tax|fiscal|financial|"
+                      r"enrolment|benefit|calendar|application|first|remaining|appeal|notice|relevant|\d+) ){0,5}"
+                      r"(?:year|period|term|days?|months?|deadline|hearing|decision|expiry|expiration)\b")
+
+
+def _governed_choice(text):
+    if _REVIEW_REMEDIES.match(text):
+        return _EXPLICIT, "The review must consider changing or withdrawing the existing measure. The outcome remains open."
+    if _GUARDED_MENTION.search(text) or _INDIRECT.search(text):
+        return None
+    for grammar in (_GROUNDS_FOR_CHANGE, _REQUIRED_GROUNDS):
+        if grounds := grammar.match(text):
+            if _CONDITIONAL.search(text, grounds.end()):
+                return _CONTEXT, "The evidentiary ground has a stated exception. Check when the procedure applies."
+            return _EXPLICIT, f"The procedure allows the decision to be revisited on grounds of {grounds['ground']}. A reviewer must still decide the outcome."
+    change = _WITHDRAW_CHOICE.match(text) or _HOLDER_CHANGE.match(text)
+    finality = _BINDING_CHOICE.match(text)
+    match = change or finality
+    if not match:
+        return None
+    if re.search(r"\b(?:unless|except where|except when|if practicable|might|for example|hypothetically)\b", text, re.I):
+        return _CONTEXT, "Check the operation of the exception before deciding who can reverse this choice."
+    if change:
+        direction = _CONTRARY if _DENIAL_OF_POWER.search(change["force"]) else _EXPLICIT
+        if direction == _CONTRARY:
+            if _INTERIM.search(text, match.end()):
+                return _CONTEXT, "A timing condition limits the named person's power to act. Check when the restriction ends."
+            reason = f"The provision restricts withdrawal or revision by {change['actor']}."
+        else:
+            reason = f"The provision assigns the power or duty to change the specified choice to {change['actor']}."
+    elif "irrevocable" in finality["status"].lower():
+        direction, reason = _CONTRARY, "Once effective, the specified choice binds the person who made it."
+    else:
+        direction, reason = _CONTRARY, "The provision closes the specified review route for this class of decisions."
+    if scope := match.groupdict().get("scope"):
+        reason += f" The opening qualification applies ({scope})."
+    if time_scope := _TIME_SCOPE.search(text, match.end()) or _TIME_SCOPE.search(text):
+        reason += f" The restriction or power applies {time_scope.group()}."
+    if re.search(r"\bexcept that\b", text[match.end():], re.I):
+        reason += " The same provision expressly provides an exception for a separate class."
+    return direction, reason
+
 
 def _revision(text):
     if _RECOVERY.search(text):
         return _MENTION, "The recovery provision concerns stored information. Check whether anyone can change the decision itself."
+    if governed := _governed_choice(text):
+        return governed
     grant = _OPERATIVE_CHANGE.search(re.sub(r"(?<=\w)(?=[—–]\s*\(\d+\))", " ", text))
     passive = _PASSIVE_CHANGE.search(text)
     standing = _RIGHT_TO_CHANGE.search(text) or _SUBSTITUTE.search(text)
@@ -286,6 +384,7 @@ def _irreversible(text):
 
 
 _LIST_CONTINUATION = pattern(r"[;.]\s*(?:(?:and|or)\s+)?\((?:[a-z]|\d+)\)\s+")
+_LIST_OPEN = pattern(r"\s*[:—–-]\s*\((?:a|1)\)\s+")
 _CLOSED_TO_REVIEW = pattern(r"(?:not subject to|excluded from|beyond) (?:further |judicial |administrative )?review"
                             r" (?:by|in) (?:another|any|a|an|the) (?:official|court|tribunal|superior authority)")
 _FINAL_ACT = pattern(r"\b(?:action|decision|order|determination|award|ruling)\b[^;|]{0,190}\bfinal and (?:binding|conclusive)\b")
@@ -304,6 +403,14 @@ def read_linked_relation(criterion, component, text):
     if component == _REVISE:
         if _FINAL_ACT.search(lead) and _CLOSED_TO_REVIEW.search(tail):
             return _CONTRARY, "The listed finality provisions exclude further review by the named officials or courts."
+        # A list item can supply the rest of a predicate whose subject or modal
+        # is in the lead. The caller retains the complete, contiguous source span.
+        opening = _LIST_OPEN.search(lead)
+        if opening:
+            subject = lead[:opening.start()].strip()
+            for item in _LIST_CONTINUATION.split(tail):
+                if relation := _governed_choice(f"{subject} {item}"):
+                    return relation
     if component == _AUTHORISE:
         if _RETENTION_FINDING.search(lead) and _LACK_OF_VALUE.search(lead) and _DISPOSAL_AUTHORITY.search(tail) and re.search(r"\bmay\b", lead, re.I):
             return _EXPLICIT, "A finding against continued retention precedes express authority to dispose of those same records."

@@ -99,3 +99,33 @@ class OperativeReadingTests(unittest.TestCase):
                     self.assertEqual(w["exact_quote"], text[w["start_char"]:w["end_char"]])
         detached = first + " The auditor's notice shall contain the reasons for denial."
         self.assertFalse(automatic.judge(detached)["criteria"][0]["components"][2]["supported"])
+
+    def test_governing_list_contributes_only_its_required_item(self):
+        text = ("The denial notice shall include:\n\n(a) the date of the application;\n\n"
+                "(b) the specific reasons for the decision.")
+        result = automatic.judge(text)
+        quotes = result["criteria"][0]["components"][0]["witnesses"]
+        w = next(w for w in quotes if w.get("evidence_scope") == "governing_list")
+        self.assertEqual(w["exact_quote"], text[w["start_char"]:w["end_char"]])
+        self.assertEqual(text[w["item_start_char"]:w["end_char"]], "the specific reasons for the decision.")
+        self.assertFalse(result["criteria"][0]["components"][2]["supported"])
+        for change in (text.replace("shall include:", "could include:"),
+                       text.replace("application;", "application; or"),
+                       text.replace("(b)", "Other business.\n\n(b)"),
+                       "~~~\n" + text + "\n~~~"):
+            with self.subTest(change=change):
+                self.assertFalse(automatic.judge(change)["criteria"][0]["components"][0]["supported"])
+
+    def test_speakers_and_direction_of_service_promises(self):
+        cases = [
+            ("If we deny your claim, we will tell you why.", True),
+            ("If we deny your claim, we will tell management when.", False),
+            ("We hope we will explain each decision to you.", False),
+            ("Our service will give you reasons for that decision.", True),
+            ("The auditors predict the model will explain the decision.", False),
+            ("The notice must state the specific reasons for the refusal.", True),
+            ("The syllabus must discuss whether the notice must state the reasons for the refusal.", False),
+        ]
+        for text, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(automatic.judge(text)["criteria"][0]["components"][0]["supported"], expected)

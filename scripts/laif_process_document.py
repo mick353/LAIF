@@ -1094,11 +1094,13 @@ def _native_text_identity(text: str, processing: dict, extraction: dict) -> str:
 
 def _verbatim_native_record(record, exact, display):
     identity = record.get("verbatim_native_source_sha256")
+    numbered = record.get("verbatim_numbered_item") is True
+    grammatical = exact if not numbered or exact.endswith((".", "!")) else exact + "."
     return bool(isinstance(identity, str) and re.fullmatch(r"[0-9a-f]{64}", identity)
                 and identity == record.get("source_sha256") and exact == display
-                and complete_native_sentence(exact) and not PDF_INTR_WORD_DAMAGE_RE.search(exact)
+                and complete_native_sentence(exact, numbered) and not PDF_INTR_WORD_DAMAGE_RE.search(exact)
                 and not GENERIC_FRAGMENT_RE.search(exact) and not BOILERPLATE_QUOTE_RE.search(exact)
-                and not _incomplete_quote_reason(exact) and not unresolved_split_word_damage(exact)[0])
+                and not _incomplete_quote_reason(grammatical) and not unresolved_split_word_damage(exact)[0])
 
 
 def validate_primary_quote_record(record: dict) -> tuple[bool, str]:
@@ -1134,6 +1136,9 @@ def validate_primary_quote_record(record: dict) -> tuple[bool, str]:
     if unresolved_damage:
         return False, f"{FINAL_PRIMARY_GATE_PREFIX}: {unresolved_reason}"
 
+    if _verbatim_native_record(record, exact_quote, display_quote):
+        return True, ""
+
     has_complete_proposition, proposition_reason = quote_has_complete_evidence_proposition(display_quote)
     if not has_complete_proposition:
         return False, proposition_reason
@@ -1142,8 +1147,6 @@ def validate_primary_quote_record(record: dict) -> tuple[bool, str]:
     if incomplete_reason:
         return False, f"{FINAL_PRIMARY_GATE_PREFIX}: {incomplete_reason}"
 
-    if _verbatim_native_record(record, exact_quote, display_quote):
-        return True, ""
     if NOISE_RE.search(display_quote) or (BROKEN_GLYPH_RE.search(display_quote) and "ai use or governance" not in display_quote.lower()):
         return False, f"{FINAL_PRIMARY_GATE_PREFIX}: obvious PDF spacing artefact remains in display quote"
     if re.search(r"\b[A-Za-z]{1,2}\s+[A-Za-z]{1,2}\s+[A-Za-z]{1,2}\b", display_quote):
@@ -1900,6 +1903,9 @@ def build_quote_bank(text: str, processing: dict, extraction: dict, assessment: 
                                                 assessment, "source passage", "source_excerpt")
             if native_id:
                 candidate["verbatim_native_source_sha256"] = native_id
+                if (end == len(text.rstrip()) and start > 0 and
+                        re.fullmatch(r"\s*(?:\d+[.)]|\([a-zA-Z0-9]+\))\s+", text[:start])):
+                    candidate["verbatim_numbered_item"] = True
                 if _verbatim_native_record(candidate, quote, candidate["display_quote"]):
                     candidate.update(quote_quality_score=85, low_confidence_reason="",
                                      quote_quality_reason="Complete statement in native text identical to the supplied UTF-8 file.",

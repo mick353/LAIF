@@ -200,7 +200,7 @@ RULES = {
 # impact assessment is different from banning a decision made without one.
 FORBID = (r"(?:forbidden|barred|prohibited) (?:to |from )|(?:shall|must|may) not |"
           r"(?:must|shall) (?:never|not) |(?:cannot|need not) ")
-SMALL_ENTERPRISE = (rf"(?:{SMALLEST}|\bsmall (?:entities|businesses|enterprises|firms|providers|organisations|organizations)\b|"
+SMALL_ENTERPRISE = (rf"(?:{SMALLEST}|\bsmall (?:entities|businesses|enterprises|firms|providers|employers|operators|organisations|organizations)\b|"
                     r"\b(?:one|single)[- ]person [\w-]+(?: groups?| businesses?| operations?)\b)")
 FORBIDDEN_BURDEN = _patterns(
     rf"\b(?:{FORBID})(?:assess(?:ing)?|consider(?:ing)?|account(?:ing)? for|weigh(?:ing)?|examin(?:e|ing)){NEAR}"
@@ -241,12 +241,186 @@ PROTECTIVE_LIMIT = _patterns(
     rf"\b(?:shall be no|shall not|may not|must not|no [\w'-]+ may) (?:interfer\w*|intrud\w*|disclos\w*|monitor\w*)"
     rf"[^.;|]{{0,160}}?\bexcept\b[^.;|]{{0,170}}?\bnecessary\b[^.;|]{{0,220}}?\b(?:for the (?:protection|prevention) of|in the interests? of)"
     rf"[^.;|]{{0,120}}?{INTEREST}")
+# These predicates link the responsible party, the trigger, and the relief.
+# Fees payable to the government and reports about a breach do not satisfy them.
+PERSON_HARMED = (r"(?:aggrieved|injured|affected|harmed|wronged) (?:applicants?|part(?:y|ies)|persons?|"
+                 r"consumers?|claimants?|employees?|workers?|individuals?|residents?|patients?|tenants?|customers?)")
+NONCOMPLIANCE = (r"(?:fails? to (?:comply with|observe|perform|meet)|breaches?|violates?|"
+                 r"is found (?:in breach of|to have violated))")
+DAMAGES = r"(?:damages|compensation|reimbursement|repayment|restitution|restoration|refund)"
+COMPENSABLE_LOSS = _patterns(
+    rf"\b{NONCOMPLIANCE} (?:a |an |any |the |this )?(?:requirement|obligation|right|duty|safeguard|protection|provision)s?\b"
+    rf"[^.;|]{{0,100}}?\b(?:shall|must|will) (?:be liable to (?:the |each |any )?{PERSON_HARMED} for "
+    rf"(?:(?:any|the|actual|proven|resulting|punitive) ){{0,3}}{DAMAGES}|"
+    rf"(?:(?:compensate|reimburse|repay) (?:the |each |any )?{PERSON_HARMED}))")
+DISALLOWED_COMPENSATION = _patterns(
+    rf"\b{NONCOMPLIANCE} (?:a |an |any |the |this )?(?:requirement|obligation|right|duty|safeguard|provision)s?"
+    rf"[^.;|]{{0,110}}?\b(?:shall not|cannot|must not|may not) be (?:held )?liable to (?:the |any )?{PERSON_HARMED} for "
+    rf"(?:(?:any|actual|proven|resulting) ){{0,3}}{DAMAGES}",
+    rf"\bno (?:[\w'-]+ ){{1,3}}who {NONCOMPLIANCE} [^.;|]{{0,60}}? (?:shall|can|may) be liable to "
+    rf"(?:the |any )?{PERSON_HARMED} for (?:(?:any|actual|proven|resulting) ){{0,3}}{DAMAGES}")
+PARTY_HAS_ACTION = _patterns(
+    rf"{CLAIMANT} (?:who|whose) [^.;|]{{0,65}}?(?:{SAFEGUARD} (?:was |is |has been )?{BREACH}|"
+    rf"{BREACH} (?:a |the |an? |their )?{SAFEGUARD})\b[^.;|]{{0,40}}?\b(?:may|can|is entitled to|has the right to) "
+    rf"(?:bring|commence|pursue) (?:an? )?(?:action|claim|proceeding) (?:to recover|for) "
+    rf"(?:(?:actual|proven|resulting) )?{DAMAGES}\b")
+COLLECTIVE_PARITY = _patterns(
+    r"\b(?:either )?in (?:a |an |their |his |her )?individual capacity or as (?:a |an )?member of (?:a |the )?class\b",
+    r"\b(?:whether|regardless of whether) (?:the |an? )?[^.;|]{0,35}?(?:files?|acts?|proceeds?|brings? [\w ]+) "
+    r"(?:individually|alone) or (?:as part of|as a member of|in) (?:a |the )?(?:class|group)\b")
+CORRECTIVE_ORDER = _patterns(
+    r"\b(?:in|when|on|upon) (?:granting|awarding) (?:a |any |the |judicial )?(?:relief|redress|remedy)\b"
+    r"[^.;|]{0,150}\b(?:court|tribunal|panel|authority) (?:shall|must) (?:order|require|direct)\b"
+    r"[^.;|]{0,65}\b(?:corrective action|reinstatement|restitution|restoration|correction|compensation)\b")
+CORRECTED_OUTCOME = _patterns(
+    r"\b(?:if|when|where) (?:the )?(?:evidence|review|investigation|hearing) "
+    r"(?:establishes|confirms|demonstrates|finds) (?:(?:the|an?|material|significant) ){0,2}(?:error|breach|violation)\b"
+    r"[^.;|]{0,100}\b(?:decision|award|ruling|payment|order) (?:shall|must) be (?:reversed|revised|reinstated|corrected|restored)\b",
+    r"\b(?:reversal|revision|correction|restoration) of (?:a |the |an? )?(?:prior |previous |initial |earlier )?"
+    r"(?:decision|award|ruling)\b[^.;|]{0,100}\b(?:error|breach|violation)\b[^.;|]{0,80}"
+    r"(?:takes effect from|has the same effect as if|is effective (?:as )?of)\b")
+PRIVATE_ROUTE_EXCLUDED = _patterns(
+    r"\b(?:this (?:section|provision|requirement)|these (?:provisions|requirements)) (?:shall|must|can|may) "
+    r"(?:only be enforced|be enforced exclusively)\b[^.;|]{0,190}\bby (?:the )?(?:(?:public|federal|regulatory|designated|state) )?"
+    r"(?:agenc(?:ies|y)|officials?|regulators?|authorit(?:y|ies))\b",
+    r"\b(?:no|neither) (?:private |civil )?(?:action|claim|proceeding) (?:may|can|shall) be "
+    r"(?:brought|maintained|pursued)\b[^.;|]{0,95}\b(?:breach|violation|noncompliance|failure to comply)\b")
+ENFORCEMENT_EXCEPTION = _patterns(
+    r"\b(?:deferr\w*|suspend\w*|stay(?:ing)?|withhold\w*) (?:the )?(?:enforcement|application|operation) "
+    r"of (?:the |this |a |an? )?(?:rule|order|restriction|sanction)\b[^.;|]{0,120}\bunless (?:the |an? )?"
+    r"(?:court|tribunal|board|authority|panel) (?:finds?|determines?|certifies) that (?:continued |further |immediate )?"
+    r"(?:enforcement|application|operation)\b[^.;|]{0,70}\b(?:public interest|necessary to|needed to|essential for)\b")
+CONDITIONAL_DEPARTURE = _patterns(
+    r"\b(?:may|can) (?:terminate|suspend|discontinue|waive|dispense with|omit) (?:an? |the |further )?"
+    r"(?:reinvestigation|investigation|inquiry|review|hearing|inspection|requirement)\b[^.;|]{0,135}"
+    r"\b(?:only )?(?:if|when|after) (?:the |an? )?(?:agency|officer|board|authority|tribunal|office|panel) "
+    r"(?:reasonably |formally |properly )?(?:finds|determines|certifies|demonstrates) that\b"
+    r"[^.;|]{0,110}\b(?:frivolous|irrelevant|duplicative|unnecessary|disproportionate|unfounded|"
+    r"manifestly excessive|no material risk)\b")
+SMALL_SCOPE = (r"(?:a (?:significant|substantial|considerable) (?:number|proportion) of )?(?:such |the |those )?"
+               + SMALL_ENTERPRISE)
+SMALL_IMPACT = (r"(?:significant |material |disproportionate )?(?:economic |financial |administrative |compliance )?"
+                r"(?:impact|burden|cost)s?\b(?: of (?:the |these |those |a )?(?:proposed |new )?"
+                r"(?:rules?|duties|polic(?:y|ies)|requirements?|measures?))? (?:on|upon|for) "+SMALL_SCOPE)
+CERTIFIED_SMALL_IMPACT = _patterns(
+    r"\b(?:(?:shall|do|does|will) not apply|may (?:be waived|be omitted|grant (?:an? )?(?:exemption|waiver)))\b[^.;|]{0,115}\bif\b[^.;|]{0,75}\b(?:certifies|finds|determines) that\b"
+    r"[^.;|]{0,170}\b"+SMALL_IMPACT)
+REVIEW_SMALL_IMPACT = _patterns(
+    r"\b(?:shall|must) (?:prepare|publish|carry out|conduct|undertake)\b[^.;|]{0,135}\b(?:assessment|review|analysis)"
+    r" of (?:the |those |any |existing )?(?:rules?|requirements?|polic(?:y|ies)|measures?)\b[^.;|]{0,100}\b"+SMALL_IMPACT,
+    r"\b(?:purpose|objective) of (?:the |such |this )?(?:review|assessment|analysis) (?:shall|must) be\b"
+    r"[^.;|]{0,235}\b(?:minimi[sz]e|reduce|mitigate) (?:any |the )?"+SMALL_IMPACT)
+QUANTITY = (r"(?:\d[\d,]*|(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+            r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|"
+            r"sixty|seventy|eighty|ninety|hundred|thousand|and)[ -]?){1,8}")
+LOW_VOLUME = (r"(?:not (?:act on |handle |receive |process )?more than|no more than|fewer than|less than|at most|up to) "
+              +QUANTITY+r"\s*(?:applications?|transactions?|employees?|staff|submissions?|cases?|accounts?)\b")
+REDUCED_PROCEDURE = (r"(?:verbal|oral|simplified|short[- ]form|abbreviated|less frequent|annual) "
+                     r"(?:statements?|notices?|notifications?|procedures?|forms?|filings?|reports?)\b")
+REGULATED_PARTY = r"(?:creditors?|providers?|firms?|operators?|organi[sz]ations?|employers?|business(?:es)?|offices?|enterprises?)"
+VOLUME_ACCOMMODATION = _patterns(
+    rf"\b(?:requirements?|duties|obligations?)\b{FAR}(?:may|can) be (?:met|fulfilled|satisfied|discharged) "
+    rf"(?:by|through|using) {REDUCED_PROCEDURE}{NEAR}(?:in the case of|by|for|from|where|when) "
+    rf"(?:(?:a|an|any|the|small|covered|regulated) ){{0,3}}{REGULATED_PARTY}{NEAR}{LOW_VOLUME}",
+    rf"\b{REGULATED_PARTY} (?:with|handling|processing|receiving) {LOW_VOLUME}"
+    rf"{NEAR}(?:may|can) (?:use|give|submit|file) (?:an? )?{REDUCED_PROCEDURE}")
+
+
+PAIRED_ENFORCEMENT = _patterns(
+    rf"\b(?:both )?(?:{SAFEGUARD} (?:and|as well as) (?:the |its |corresponding |paired )*{BURDEN}|"
+    rf"{BURDEN} (?:and|as well as) (?:the |its |corresponding |paired )*{SAFEGUARD}) "
+    r"(?:are|shall be|must be|can be|may be) (?:equally enforceable|enforced on (?:the )?(?:same|identical|equal) terms|"
+    r"enforceable (?:in|on|through) (?:the )?(?:same|identical) (?:terms|procedure))\b")
+INQUIRY = re.compile(r"\b(?:report|establish|investigate|study|record|check|determine|ask|examine|debate) "
+                     r"(?:only )?whether\b|\bif (?:later |subsequently )?adopted\b", re.I)
+
+
+def _affected_party_reading(component, part):
+    """Match the entitlement or duty to its actual beneficiary and condition."""
+    if component == "remedy when the protection fails":
+        denied = DISALLOWED_COMPENSATION.search(part)
+        if denied:
+            if CONDITIONAL_DENIAL.search(part):
+                return REVIEW, "A condition limits the denial of compensation to the aggrieved party."
+            return DENIAL, "The provision bars damages against the stated respondent for this breach."
+        if PARTY_HAS_ACTION.search(part):
+            return SUPPORT, "A person whose stated safeguard is breached may bring a claim for the specified redress."
+        if COMPENSABLE_LOSS.search(part):
+            return SUPPORT, "A breach makes the responsible party liable to the aggrieved person for the specified loss."
+        if CORRECTIVE_ORDER.search(part):
+            return SUPPORT, "If the adjudicator grants relief, it must order corrective action. Relief still depends on that decision."
+        if CORRECTED_OUTCOME.search(part):
+            return SUPPORT, "Established error requires correction of the earlier outcome or restoration to its earlier effective date."
+        if PRIVATE_ROUTE_EXCLUDED.search(part):
+            return DENIAL, "Enforcement of this provision is confined to the named public authorities. This finding concerns the private enforcement route."
+    if component == "equally enforceable protection" and PAIRED_ENFORCEMENT.search(part):
+        return SUPPORT, "The restriction and its paired protection can be enforced on expressly equal terms."
+    if component == "consideration of the smallest affected actor":
+        if CERTIFIED_SMALL_IMPACT.search(part):
+            return SUPPORT, "Using this exemption requires a finding about the rule's impact on the stated small entities."
+        if REVIEW_SMALL_IMPACT.search(part):
+            return SUPPORT, "The required review addresses effects on the specified small entities."
+        volume = VOLUME_ACCOMMODATION.search(part)
+        if volume:
+            if re.search(r"\bno (?:[\w-]+ ){0,3}$", part[:volume.start()], re.I):
+                return REVIEW, "The low-volume procedure is restricted. Check what accommodation is actually available."
+            return SUPPORT, "A lower-volume group can satisfy the same requirement through a stated alternative procedure."
+    if component == "reasoning that applies across comparable actors":
+        if (COMPENSABLE_LOSS.search(part) and COLLECTIVE_PARITY.search(part)
+                and not DISALLOWED_COMPENSATION.search(part)):
+            return SUPPORT, "The stated liability for the same breach applies to an individual claimant and a member of a class."
+    if component == "justified exceptions":
+        if ENFORCEMENT_EXCEPTION.search(part):
+            return SUPPORT, "Continuing enforcement is an exception which requires the stated finding from the adjudicator."
+        if CONDITIONAL_DEPARTURE.search(part):
+            return SUPPORT, "The stated departure depends on a substantive finding about the particular matter."
+    return None
+
+
 # Cross-sentence readings below deliberately require a named antecedent and
 # an explicit reference to its safeguard, certification or enforcement right.
 CLAUSE_BOUNDARY = re.compile(r"(?<=[.;!?])\s+")
 
 
+# A statutory list can split a single sentence. Require the same affected
+# decision or loss in the lead and operative continuation, and its named route
+# or benefit. The enumerator alone carries no documentary force.
+NUMBERED_ITEM = re.compile(r"\s+(?:and\s+|or\s+)?\((?:[a-z]|\d+|[ivx]{1,4})\)\s+", re.I)
+CLAIM_DECISION = _patterns(
+    r"\b(?:decision|action|order|determination)\b[^.;|]{0,105}\b(?:allowing or denying|denying|refusing|rejecting) "
+    r"(?:a |an |the |their )?(?:payment|benefit|claim|application|entitlement)\b")
+OUTSIDE_REVIEW_BAR = _patterns(
+    r"\b(?:not subject to review|not reviewable|cannot be reviewed) by (?:another|any other|an external) "
+    r"(?:official|authority|tribunal|court)\b",
+    r"\b(?:not subject to|excluded from) (?:judicial|external) review\b")
+WORKER_LOSS = _patterns(
+    r"\b(?:employee|worker|claimant)\b[^.;|]{0,240}\b(?:is |was |has been )?found\b[^.;|]{0,140}"
+    r"\b(?:unjustified|wrongful|unwarranted|unlawful)\b[^.;|]{0,140}\b(?:reduction|withdrawal|loss|withholding) "
+    r"of (?:all or part of )?(?:their |the |his |her )?(?:pay|wages|benefits)\b")
+RESTORE_PAY = _patterns(
+    r"\b(?:an? )?amount equal to\b[^.;|]{0,100}\b(?:pay|wages|benefits)\b[^.;|]{0,95}"
+    r"\b(?:otherwise|normally|would have)\b[^.;|]{0,35}\b(?:earned|received|paid)\b",
+    r"\b(?:lost|foregone|withheld) (?:pay|wages|benefits)\b")
+
+
+def _linked_redress(text):
+    items = NUMBERED_ITEM.split(text)
+    if len(items) < 3:
+        return None
+    # Nested initial markers can produce a short lead. Only the immediately
+    # preceding two substantive list elements can bind the final element.
+    lead, middle, end = items[-3:]
+    if CLAIM_DECISION.search(lead) and re.search(r"\bfinal and (?:binding|conclusive)\b", middle, re.I) and OUTSIDE_REVIEW_BAR.search(end):
+        return DENIAL, "The stated payment or benefit decision is final for the external review route named here. Internal reconsideration is a separate question."
+    if (WORKER_LOSS.search(lead) and re.search(r"\b(?:is|shall be) entitled,? on correction of (?:the|that|such) [^.;|]{0,45},? to receive\b", middle, re.I)
+            and RESTORE_PAY.search(end)):
+        return SUPPORT, "When the identified personnel decision is corrected, the affected person is entitled to the stated restoration of pay."
+    return None
+
+
 def read_linked_relation(criterion, component, text):
+    if criterion == "Q1" and component == "remedy when the protection fails":
+        return _linked_redress(text)
     clauses = CLAUSE_BOUNDARY.split(text)
     if not 2 <= len(clauses) <= 3:
         return None
@@ -323,6 +497,13 @@ def read_relation(criterion: str, component: str, text: str) -> tuple[str, str] 
         return None
     findings = {}
     for part in _scope_parts(text):
+        operative = _affected_party_reading(component, part)
+        if operative:
+            if REPORTED.search(part) or INQUIRY.search(part) or re.search(r"\b(?:suggests?|recommends?|proposes?|hypothesises?) (?:that|the following)\b", part, re.I):
+                findings[REVIEW] = "Check whether the stated relationship is adopted or merely discussed."
+            else:
+                findings[operative[0]] = operative[1]
+            continue
         specific = _specific_reading(criterion, component, part)
         if specific:
             if REPORTED.search(part) or ADVISORY.search(part):

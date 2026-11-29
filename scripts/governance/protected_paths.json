@@ -18,6 +18,7 @@
     "laif_engine/evidence.py",
     "laif_engine/findings.py",
     "laif_engine/identity.py",
+    "laif_engine/provision_lists.py",
     "laif_engine/report_helpers.py",
     "laif_engine/reporting.py",
     "laif_engine/reversibility.py",

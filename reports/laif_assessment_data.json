@@ -342,7 +342,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -970,7 +970,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -1586,7 +1586,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -2206,7 +2206,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -2788,7 +2788,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3400,7 +3400,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3976,7 +3976,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -4561,7 +4561,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5182,7 +5182,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5822,7 +5822,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "b963062c5e7805e29a4ef57ddd3a6b71e9f602c1783d92e8ccd572e2794d547c",
+        "method_sha256": "4239c5b4d10ad1555066c470ed44926ef16bed5ec7ce1d174758a3b262b15983",
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -6120,5 +6120,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "87e161a496eeef22"
+  "toolchain_fingerprint": "3ced64f37037a3db"
 }

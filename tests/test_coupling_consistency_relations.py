@@ -17,7 +17,7 @@ MENTION = "QUALIFIED_MENTION"
 
 
 class CouplingConsistencyTests(unittest.TestCase):
-    def check(self, criterion, component, cases):
+    def assert_readings(self, criterion, component, cases):
         for text, expected in cases:
             with self.subTest(text=text, component=component):
                 reading = read_relation(criterion, component, text)
@@ -26,7 +26,7 @@ class CouplingConsistencyTests(unittest.TestCase):
                     self.assertTrue(reading[1].strip())
 
     def test_constraint_has_a_protective_purpose_or_condition(self):
-        self.check("Q1", PAIR, [
+        self.assert_readings("Q1", PAIR, [
             ("The department must prohibit public access to preserve patient privacy.", SUPPORT),
             ("The department must restrict access only when patients' privacy is safeguarded.", SUPPORT),
             ("The department must permit disclosure even if patient privacy is compromised.", DENIAL),
@@ -43,7 +43,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_equal_enforcement_compares_both_sides(self):
-        self.check("Q1", PARITY, [
+        self.assert_readings("Q1", PARITY, [
             ("The passenger protection must have the same binding effect as the boarding restriction.", SUPPORT),
             ("The hearing right must be as enforceable as the suspension.", SUPPORT),
             ("The hearing right is unenforceable whereas the suspension is binding.", DENIAL),
@@ -56,7 +56,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_breach_is_tied_to_redress(self):
-        self.check("Q1", REMEDY, [
+        self.assert_readings("Q1", REMEDY, [
             ("Breached rights must have a remedy.", SUPPORT),
             ("If a tenant's notice is withheld, the landlord must reopen the tenancy decision.", SUPPORT),
             ("The resident may appeal when the promised hearing is denied.", SUPPORT),
@@ -70,7 +70,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_consider_the_burden_on_the_smallest_participant(self):
-        self.check("Q2", SMALLEST, [
+        self.assert_readings("Q2", SMALLEST, [
             ("The licensing board must test whether the least-resourced operator can afford the fee.", SUPPORT),
             ("The policy must assess proportionate burdens on the smallest actor.", SUPPORT),
             ("The board must not consider the filing costs for the smallest licensed clinic.", DENIAL),
@@ -82,7 +82,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_common_reasoning_governs_comparable_cases(self):
-        self.check("Q2", COMMON, [
+        self.assert_readings("Q2", COMMON, [
             ("The same reasoning must apply to all comparable actors.", SUPPORT),
             ("The board shall use the same threshold for similarly situated clinics.", SUPPORT),
             ("For every comparable application the panel must use the same risk criteria.", SUPPORT),
@@ -94,7 +94,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_exception_requires_substantive_grounds(self):
-        self.check("Q2", EXCEPTION, [
+        self.assert_readings("Q2", EXCEPTION, [
             ("Exemptions must have documented justification.", SUPPORT),
             ("For each waiver the licensing board shall explain why the risk warrants different treatment.", SUPPORT),
             ("No waiver may be granted without documented reasons.", SUPPORT),
@@ -123,7 +123,7 @@ class CouplingConsistencyTests(unittest.TestCase):
         self.assertEqual(criterion["operational_status"], "NOT_ESTABLISHED")
 
     def test_subject_and_direction_of_small_actor_analysis(self):
-        self.check("Q2", SMALLEST, [
+        self.assert_readings("Q2", SMALLEST, [
             ("Officers are forbidden to consider the reporting costs for the smallest covered surgery.", DENIAL),
             ("The office is forbidden to weigh the cost of a levy on small enterprises.", DENIAL),
             ("The office is not forbidden to consider the cost of the levy on small enterprises.", REVIEW),
@@ -134,20 +134,20 @@ class CouplingConsistencyTests(unittest.TestCase):
         ])
 
     def test_fair_treatment_differs_from_identical_outcomes(self):
-        self.check("Q2", COMMON, [
+        self.assert_readings("Q2", COMMON, [
             ("All qualified suppliers and applicants must be treated impartially but need not be treated the same.", SUPPORT),
             ("All vendors must be treated the same when their logo files are printed.", None),
             ("For otherwise identical requests the panel may choose a different rationale solely because it likes one firm.", DENIAL),
         ])
 
     def test_scoped_duty_with_a_negative_form(self):
-        self.check("Q2", EXCEPTION, [
+        self.assert_readings("Q2", EXCEPTION, [
             ("The director cannot grant a waiver unless she records grounds for it.", SUPPORT),
             ("The director cannot grant a waiver unless she records fabricated grounds for it.", REVIEW),
             ("The director may waive the licensing rule and owes no justification for that exception.", DENIAL),
             ("The director must collect a report on each waiver, and the clerk must give reasons for the switch to digital copies.", None),
         ])
-        self.check("Q1", REMEDY, [
+        self.assert_readings("Q1", REMEDY, [
             ("When the panel finds the withholding of notice unlawful, it may grant relief to the tenant.", SUPPORT),
             ("When the safeguard is breached no court may award compensation to the resident.", DENIAL),
             ("If a resident dislikes the colour scheme the panel may grant a change to the paint.", None),
@@ -164,6 +164,66 @@ class CouplingConsistencyTests(unittest.TestCase):
         for criterion, component, text, expected in targets:
             with self.subTest(text=text):
                 result = read_linked_relation(criterion, component, text)
+                self.assertEqual(result[0] if result else None, expected)
+
+    def test_person_entitled_to_relief_and_loss(self):
+        self.assert_readings("Q1", REMEDY, [
+            ("A provider who violates a safeguard shall be liable to the injured resident for actual damages.", SUPPORT),
+            ("No provider who violates a safeguard shall be liable to the injured resident for actual damages.", DENIAL),
+            ("A provider who violates a safeguard shall not be liable to the injured resident for damages until the appeal ends.", REVIEW),
+            ("A provider who violates a safeguard shall be liable to the Treasury for a civil fine.", None),
+            ("An employee who fails to comply with the attendance requirement must reimburse the payroll supplier.", None),
+            ("An audit must establish whether a provider who violates a safeguard shall be liable to the injured resident for actual damages.", REVIEW),
+            ("When awarding a remedy, the tribunal must direct restoration of the worker's pay.", SUPPORT),
+            ("When awarding a procurement contract, the panel must direct corrective action on the winning firm's invoice.", None),
+            ("If evidence establishes a material error, the decision must be corrected.", SUPPORT),
+            ("If the clerk suspects an error, the appeal may be put in a file.", None),
+            ("Any tenant whose notice right was violated may bring an action to recover damages from the landlord.", SUPPORT),
+            ("Any tenant may bring a complaint to the meeting secretary.", None),
+            ("This section shall be enforced exclusively by the public authorities listed below.", DENIAL),
+            ("The reports under this section shall be prepared exclusively by the designated agencies.", None),
+        ])
+
+    def test_equal_substantive_treatment_keeps_the_named_class(self):
+        base = "A provider who breaches a requirement shall be liable to the aggrieved applicant for actual damages"
+        self.assert_readings("Q2", COMMON, [
+            (base + ", whether the applicant files individually or as part of a class.", SUPPORT),
+            (base + ". Applicants may attend a training class.", None),
+            ("Any applicant may submit a form in paper or digital format.", None),
+        ])
+        self.assert_readings("Q1", PARITY, [
+            ("Both the restriction and its paired safeguard are enforceable through the same procedure.", SUPPORT),
+            ("Both the restriction and the registration fee are enforceable in the same court.", None),
+            ("The wording of the restriction and the hearing right may be printed on identical forms.", None),
+        ])
+
+    def test_small_actor_condition_and_waiver_capture_their_scope(self):
+        self.assert_readings("Q2", SMALLEST, [
+            ("The ordinary test shall not apply if the director finds that it has no material compliance burden on small businesses.", SUPPORT),
+            ("The filing test shall not apply if the director finds that it affects the sales of a named multinational.", None),
+            ("The agency must conduct a review of existing policies which impose substantial administrative costs on small employers.", SUPPORT),
+            ("The filing requirements may be met by simplified forms for firms with fewer than ten employees.", SUPPORT),
+            ("The filing requirements may be met by simplified forms for firms with more than ten employees.", None),
+            ("No filing requirement may be met by simplified forms for firms with fewer than ten employees.", REVIEW),
+            ("The filing requirements may be met by short-form reports on fewer than ten cases selected at random.", None),
+        ])
+        self.assert_readings("Q2", EXCEPTION, [
+            ("The authority may suspend the inspection if the office determines that further checks are duplicative.", SUPPORT),
+            ("The authority may suspend the inspection if the office receives a stamp.", None),
+            ("Staying the enforcement of the order unless a tribunal finds that continued enforcement is in the public interest.", SUPPORT),
+            ("The court may enforce the order without deciding the public interest question.", None),
+        ])
+
+    def test_contiguous_items_bind_the_loss_or_the_named_route(self):
+        cases = [
+            ("The decision denying a benefit is (a) final and conclusive; and (b) not subject to review by another court.", DENIAL),
+            ("The recommendation increasing cafeteria prices is (a) final and conclusive; and (b) not subject to review by another court.", None),
+            ("A worker is found to have suffered an unlawful reduction of pay: (a) is entitled, on correction of the ruling, to receive (i) the lost wages.", SUPPORT),
+            ("A worker is found to have suffered an unlawful reduction of pay: (a) is entitled, on correction of the ruling, to receive (i) a receipt for the filing fee.", None),
+        ]
+        for text, expected in cases:
+            with self.subTest(text=text):
+                result = read_linked_relation("Q1", REMEDY, text)
                 self.assertEqual(result[0] if result else None, expected)
 
     def test_unrelated_criteria_are_left_to_their_own_methods(self):

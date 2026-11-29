@@ -73,6 +73,19 @@ The institutional and research reports identify positive, contrary, mixed,
 qualified and withheld readings separately. The raw numerical rubric uses
 its established dimensions; it cannot identify the direction of an obligation.
 
+A document can put a duty in the introduction to a numbered or bulleted list.
+A `governing_list` witness keeps the contiguous source from introduction to
+item, plus the end of the introduction and the start of the item. It requires
+an operative list introduction and a matched item at the same level. A new
+heading or prose paragraph stops inheritance. Alternative items and examples
+cannot independently establish a duty. Some short printed continuations
+also resolve a named antecedent across an enumerated paragraph break. The full
+passage is retained, including any qualifications and intervening words.
+
+An unqualified first-party service promise to give the reader information can
+supply documentary wording. Its rationale identifies it as the service's own
+undertaking. Implementation and enforceability need separate evidence.
+
 The document processor and research runner also accept a complete statement of
 authority as a candidate quotation. When ordinary retrieval finds no suitable
 quotation, the runner can admit readable native English prose if the high-confidence
