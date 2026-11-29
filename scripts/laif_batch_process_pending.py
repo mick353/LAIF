@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch pending-document processor for the GitHub Actions LAIF workflow.
+"""Process a local queue of LAIF documents.
 
 This orchestration layer scans pending inputs, shells out to the Phase 3T
 ``scripts/laif_process_document.py`` runner for each supported document, stores
@@ -10,13 +10,24 @@ batch summary and a timestamped batch-summary history entry.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import datetime as _dt
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from uuid import uuid4
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from laif_engine.identity import toolchain_fingerprint
+from scripts.laif_process_document import ExtractionError, RUN_RECEIPT_SUFFIX, verify_assessment_receipt
 
 SUPPORTED_EXTENSIONS = (".txt", ".md", ".markdown", ".docx", ".pdf")
 ASSESSMENT_MODES = ("external_framework", "laif_native")
@@ -72,7 +83,13 @@ def sha256_file(path: Path) -> str:
 
 def json_dump(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def pending_candidates(pending_dir: Path) -> list[Path]:
@@ -81,30 +98,60 @@ def pending_candidates(pending_dir: Path) -> list[Path]:
     return sorted((p for p in pending_dir.iterdir() if p.is_file() and p.name != ".gitkeep"), key=lambda p: p.name.lower())
 
 
-def metadata_files(*roots: Path) -> list[Path]:
-    files: list[Path] = []
-    for root in roots:
-        if root.exists():
-            files.extend(sorted(root.glob("*/metadata/*.json")))
-    return files
-
-
-def prior_source_hashes(processed_dir: Path, failed_dir: Path) -> dict[str, dict]:
-    hashes: dict[str, dict] = {}
-    for path in metadata_files(processed_dir, failed_dir):
+def prior_successes(args: argparse.Namespace) -> dict[tuple[str, str], list[Path]]:
+    candidates: dict[tuple[str, str], list[Path]] = {}
+    for path in sorted(args.processed_dir.glob("*/metadata/metadata.json"), reverse=True):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, ValueError):
             continue
-        source_hash = payload.get("source_sha256")
-        if source_hash:
-            hashes.setdefault(source_hash, {"metadata_path": str(path), "run_id": payload.get("run_id"), "status": payload.get("status")})
-    return hashes
+        if not isinstance(payload, dict) or payload.get("status") != "success":
+            continue
+        if payload.get("run_id") != path.parents[1].name or any(
+            payload.get(key) != getattr(args, key) for key in ("mode", "sector", "extractor", "commit_mode")
+        ):
+            continue
+        digest, name = payload.get("source_sha256"), payload.get("original_file_name")
+        if isinstance(digest, str) and isinstance(name, str):
+            candidates.setdefault((digest, name), []).append(path)
+    return candidates
+
+
+def checked_run(run_dir: Path, name: str, digest: str) -> dict:
+    run_dir = run_dir.resolve()
+    receipts = list((run_dir / "reports").glob(f"*{RUN_RECEIPT_SUFFIX}"))
+    if len(receipts) != 1:
+        raise ExtractionError("Expected one completion receipt in the saved reports")
+    stored_source = run_dir / "source" / name
+    if stored_source.resolve() != stored_source or receipts[0].resolve() != receipts[0]:
+        raise ExtractionError("Archived source or completion receipt is redirected")
+    receipt = verify_assessment_receipt(receipts[0], stored_source)
+    if receipt["source_sha256"] != digest:
+        raise ExtractionError("Archived source differs from the queued source")
+    return receipt
+
+
+def verified_prior(candidates: list[Path], source: Path, digest: str, commit_mode: str) -> dict | None:
+    fingerprint = toolchain_fingerprint()
+    for path in candidates:
+        run_dir = path.parents[1]
+        try:
+            receipt = checked_run(run_dir, source.name, digest)
+            if fingerprint == "unavailable" or receipt["toolchain_fingerprint"] != fingerprint:
+                continue
+            if commit_mode == "archive":
+                manifest = json.loads((run_dir / "archive_manifest.json").read_text(encoding="utf-8"))
+                if not isinstance(manifest, dict) or manifest.get("source_sha256") != digest:
+                    continue
+        except (OSError, ValueError, ExtractionError):
+            continue
+        return {"metadata_path": str(path), "run_id": run_dir.name, "status": "success"}
+    return None
 
 
 def make_run_id(source: Path) -> str:
     safe_stem = "".join(ch if ch.isalnum() or ch in "._-" else "-" for ch in source.stem).strip(".-_") or "document"
-    return f"{compact_utc_timestamp()}__{safe_stem[:80]}"
+    return f"{compact_utc_timestamp()}__{safe_stem[:80]}_{uuid4().hex[:12]}"
 
 
 def copy_source(source: Path, destination_dir: Path) -> Path:
@@ -132,7 +179,8 @@ def run_phase_3t(source_path: Path, reports_dir: Path, mode: str, sector: str, e
         "--stored-source-path",
         str(stored_source_path or source_path),
     ]
-    return subprocess.run(command, text=True, capture_output=True, check=False)
+    return subprocess.run(command, encoding="utf-8", capture_output=True, check=False,
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
 
 def write_archive_manifest(run_dir: Path, original_source: Path, archived_source: Path, source_sha256: str) -> None:
@@ -155,20 +203,86 @@ def write_run_metadata(metadata_dir: Path, payload: dict) -> Path:
     return metadata_path
 
 
+def restore_claim(claimed: Path, source: Path) -> None:
+    """Restore the original name without replacing a newly arrived input."""
+    if os.name == "nt":
+        claimed.rename(source)
+    else:
+        os.link(claimed, source, follow_symlinks=False)
+        claimed.unlink()
+
+
+def recover_moves(pending: Path) -> tuple[list[str], list[dict]]:
+    restored: list[str] = []
+    blocked: list[dict] = []
+    for folder in sorted((pending / ".laif-batch").glob("move-*")):
+        try:
+            if folder.is_symlink() or not folder.is_dir():
+                raise OSError("Unexpected recovery location")
+            held = list(folder.iterdir())
+            if held:
+                if len(held) != 1 or not (held[0].is_symlink() or held[0].is_file()):
+                    raise OSError("Unexpected files in recovery folder")
+                source = pending / held[0].name
+                restore_claim(held[0], source)
+                restored.append(str(source))
+            folder.rmdir()
+        except OSError as exc:
+            blocked.append({"status": "failed", "recovery_path": str(folder), "error": str(exc)})
+    return restored, blocked
+
+
+def finish_move(source: Path, digest: str) -> str:
+    """Only remove the processed bytes. Keep replacements and interrupted claims recoverable."""
+    if not source.exists():
+        return "pending_already_absent"
+    if sha256_file(source) != digest:
+        return "changed_source_left_pending"
+    state = source.parent / ".laif-batch"
+    state.mkdir(exist_ok=True)
+    claim_dir = Path(tempfile.mkdtemp(prefix="move-", dir=state))
+    claimed = claim_dir / source.name
+    try:
+        source.rename(claimed)
+        # A relative symlink still refers to its target from the queue directory.
+        read_from = source.parent / claimed.readlink() if claimed.is_symlink() else claimed
+        if sha256_file(read_from) == digest:
+            claimed.unlink()
+            return "matching_source_removed"
+        # Someone replaced the queued file while it was being claimed. Restore
+        # without overwriting another new arrival. Otherwise retain the claim.
+        restore_claim(claimed, source)
+        return "changed_source_left_pending"
+    except OSError as exc:
+        if os.path.lexists(claimed):
+            raise OSError(f"Pending input retained for recovery at {claimed}: {exc}") from exc
+        raise
+    finally:
+        if not os.path.lexists(claimed):
+            claim_dir.rmdir()
+
+
 def process_one(source: Path, args: argparse.Namespace) -> dict:
-    source_hash = sha256_file(source)
     run_id = make_run_id(source)
     run_dir = args.processed_dir / run_id
+    run_dir.mkdir()
     source_dir = run_dir / "source"
     reports_dir = run_dir / "reports"
     metadata_dir = run_dir / "metadata"
     started = utc_now_iso()
 
     copied_source = copy_source(source, source_dir)
+    source_hash = sha256_file(copied_source)
     completed = run_phase_3t(copied_source, reports_dir, args.mode, args.sector, args.extractor, source, copied_source)
+    integrity_error = ""
+    if completed.returncode == 0:
+        try:
+            checked_run(run_dir, source.name, source_hash)
+        except (OSError, ValueError, ExtractionError) as exc:
+            integrity_error = f"Assessment completion could not be verified: {exc}"
     finished = utc_now_iso()
     metadata = {
-        "status": "success" if completed.returncode == 0 else "failed",
+        "status": "success" if completed.returncode == 0 and not integrity_error else "failed",
         "run_id": run_id,
         "started_at_utc": started,
         "finished_at_utc": finished,
@@ -191,22 +305,28 @@ def process_one(source: Path, args: argparse.Namespace) -> dict:
         "stderr": completed.stderr,
     }
 
-    if completed.returncode == 0:
-        if args.commit_mode == "move":
-            # The processing copy is already stored. Remove the pending source only after successful processing.
-            source.unlink()
-        elif args.commit_mode == "archive":
+    if metadata["status"] == "success":
+        if args.commit_mode == "archive":
             write_archive_manifest(run_dir, source, copied_source, source_hash)
         metadata_path = write_run_metadata(metadata_dir, metadata)
-        return {"status": "success", "run_id": run_id, "source_path": str(source), "original_pending_path": str(source), "stored_source_path": str(copied_source), "runner_input_path": str(copied_source), "original_file_name": source.name, "source_sha256": source_hash, "metadata_path": str(metadata_path), "reports_dir": str(reports_dir)}
+        result = {
+            "status": "success", "run_id": run_id, "source_path": str(source),
+            "original_pending_path": str(source), "stored_source_path": str(copied_source),
+            "runner_input_path": str(copied_source), "original_file_name": source.name,
+            "source_sha256": source_hash, "metadata_path": str(metadata_path), "reports_dir": str(reports_dir),
+        }
+        if args.commit_mode == "move":
+            result["pending_action"] = finish_move(source, source_hash)
+        return result
 
     failed_run_dir = args.failed_dir / run_id
     if failed_run_dir.exists():
-        shutil.rmtree(failed_run_dir)
-    failed_run_dir.parent.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(run_dir), str(failed_run_dir))
+        raise FileExistsError(f"Earlier failed run already exists at {failed_run_dir}; new evidence retained at {run_dir}")
+    shutil.move(run_dir, failed_run_dir)
     failed_metadata_dir = failed_run_dir / "metadata"
-    (failed_run_dir / "error.txt").write_text((completed.stderr or completed.stdout or "Document processing failed.").strip() + "\n", encoding="utf-8")
+    error = integrity_error or completed.stderr or completed.stdout or "Document processing failed."
+    metadata["error"] = error.strip()
+    (failed_run_dir / "error.txt").write_text(error.strip() + "\n", encoding="utf-8")
     metadata["stored_source_path"] = str(failed_run_dir / "source" / source.name)
     metadata["runner_input_path"] = str(failed_run_dir / "source" / source.name)
     metadata["reports_dir"] = str(failed_run_dir / "reports")
@@ -443,43 +563,66 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def run(args: argparse.Namespace) -> int:
+@contextmanager
+def queue_lock(pending: Path):
+    state = pending / ".laif-batch"
+    state.mkdir(parents=True, exist_ok=True)
+    with (state / "queue.lock").open("a+b") as handle:
+        handle.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise OSError(f"Cannot take the batch queue lock at {state}: {exc}") from exc
+        yield
+
+
+def run_queue(args: argparse.Namespace) -> int:
     started = utc_now_iso()
     batch_run_id = f"{compact_utc_timestamp()}__batch"
     for directory in (args.pending_dir, args.processed_dir, args.failed_dir, args.batch_summaries_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
     successes: list[dict] = []
-    failures: list[dict] = []
+    recovered_inputs, failures = recover_moves(args.pending_dir)
     skipped: list[dict] = []
     attempted = 0
-    seen_hashes = prior_source_hashes(args.processed_dir, args.failed_dir)
+    candidates = {} if args.reprocess else prior_successes(args)
 
     for source in pending_candidates(args.pending_dir):
+        if failures and args.fail_fast:
+            skipped.append({"source_path": str(source), "file_name": source.name, "reason": "fail_fast"})
+            continue
         suffix = source.suffix.lower()
         if suffix not in SUPPORTED_EXTENSIONS:
             skipped.append({"source_path": str(source), "file_name": source.name, "reason": "unsupported_extension", "extension": suffix})
             continue
 
-        source_hash = sha256_file(source)
-        if not args.reprocess and source_hash in seen_hashes:
-            skipped.append({"source_path": str(source), "file_name": source.name, "reason": "duplicate_source_sha256", "source_sha256": source_hash, "prior": seen_hashes[source_hash]})
+        try:
+            source_hash = sha256_file(source)
+            prior = verified_prior(candidates.get((source_hash, source.name), []), source, source_hash, args.commit_mode)
+            if prior:
+                duplicate = {"source_path": str(source), "file_name": source.name, "reason": "duplicate_source_sha256", "source_sha256": source_hash, "prior": prior}
+                if args.commit_mode == "move":
+                    duplicate["pending_action"] = finish_move(source, source_hash)
+                skipped.append(duplicate)
+                continue
+            if attempted >= args.max_files:
+                skipped.append({"source_path": str(source), "file_name": source.name, "reason": "max_files_reached", "max_files": args.max_files})
+                continue
+            attempted += 1
+            result = process_one(source, args)
+        except OSError as exc:
+            failures.append({"status": "failed", "source_path": str(source), "original_file_name": source.name, "error": str(exc)})
             continue
-
-        if attempted >= args.max_files:
-            skipped.append({"source_path": str(source), "file_name": source.name, "reason": "max_files_reached", "max_files": args.max_files})
-            continue
-
-        attempted += 1
-        result = process_one(source, args)
         if result["status"] == "success":
             successes.append(result)
-            seen_hashes.setdefault(result["source_sha256"], {"metadata_path": result["metadata_path"], "run_id": result["run_id"], "status": "success"})
         else:
             failures.append(result)
-            seen_hashes.setdefault(result["source_sha256"], {"metadata_path": result["metadata_path"], "run_id": result["run_id"], "status": "failed"})
-            if args.fail_fast:
-                break
 
     finished = utc_now_iso()
     timestamped_summary_path = args.batch_summaries_dir / f"{batch_run_id}.json"
@@ -503,6 +646,7 @@ def run(args: argparse.Namespace) -> int:
         "success_count": len(successes),
         "failed_count": len(failures),
         "skipped_count": len(skipped),
+        "recovered_inputs": recovered_inputs,
         "successes": successes,
         "failures": failures,
         "skipped": skipped,
@@ -511,7 +655,16 @@ def run(args: argparse.Namespace) -> int:
     json_dump(timestamped_summary_path, summary)
     json_dump(args.output_summary, summary)
     print(json.dumps(summary, indent=2, sort_keys=True))
-    return 1 if failures and args.fail_fast else 0
+    return 1 if failures else 0
+
+
+def run(args: argparse.Namespace) -> int:
+    try:
+        with queue_lock(args.pending_dir):
+            return run_queue(args)
+    except OSError as exc:
+        print(f"LAIF batch stopped: {exc}", file=sys.stderr)
+        return 1
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,9 +1,246 @@
 # Current verified state
 
+## Source reading and offline assessment, 29 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+deployed v37 at 16:44 Canberra from source `4337613cb8c19d0f6197f621de988a03535aa24b`
+and deployment `appgdep_6b0bbbb5ea7c81918b417350b310939c`. Sites reported one
+allowed owner and zero external visitors. Live GET requests returned HTTP 200
+and byte-identical copies of the new Workspace JavaScript, Python runtime
+manifest and historical EU Act extraction asset. Python method revision
+`cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca` remains pinned.
+
+In Findings and Quoted evidence, a reader can open the exact passage, search
+the full retained text, jump to a line and return to the citation. Eight
+references in the authored EU amendment assessment can now open in the
+specific original Act extraction used by that assessment. Its reproduced
+SHA-256 is `f30d6c86cc965f3d44fd62a0bbde9cdd1922263bc124fb66c89ef77ce6d79c79`.
+Local replay checked all eight quotations and their offsets there, plus 82
+other authored passages and 139 automatic passages across four runtime
+fixtures. Search tests covered Unicode, no matches and one million matches.
+
+The HTML reading copy includes all eight checks, reviewer notes, measurements
+from automated runs and a printable account of findings. For automated runs
+it links the quotations to the corresponding ranges in the retained
+extraction. An exact local replay of the five previously downloaded
+Workspace runs produced 40 checks and 69 criterion-to-source links. Every
+link matched the stored character range and wording. All five extractions
+survived HTML rendering and decoding intact. The upgraded Python checker
+matched 24 inventoried files and 14 engine receipt files per replayed ZIP,
+the five original sources and 111 engine quotation spans across the five.
+The 69 links count criterion citations. The 111 spans count the underlying
+engine evidence inventory.
+
+[PR #162](https://github.com/mick353/LAIF/pull/162) added offline
+consistency checks for Workspace reviewer notes, source identities,
+quotation ranges and copies in the brief and full Markdown report. It passed
+the full local Windows gate (695 tests run, two symlink capability skips).
+Malformed passage types, overlong ranges and mismatched source IDs also have
+focused Site regression coverage. The Site passed TypeScript, 16 test scripts,
+pinned Python runtime checks, report rendering and a production build.
+
+Signed-in browser navigation and a fresh download from the hosted v37 controls
+remain open. The browser connection was unavailable in the delivery session.
+The five ZIPs above were rebuilt locally from retained exports. No assessment
+was rerun or replaced for this reader release. Site owner acceptance is
+tracked in [issue #110](https://github.com/mick353/LAIF/issues/110).
+
+[PR #163](https://github.com/mick353/LAIF/pull/163) fixed native batch
+processing. A mixed batch used to return success even with a failed document,
+then skip both documents on retry. The Windows CLI now reports the failure,
+retries that input and reuses the successful result only after checking its
+archive and report files. In a process-interruption test, a retry recovered
+the pending input, finished the interrupted move and retained exactly one
+byte-identical source archive. A damaged report triggered a fresh run and
+preserved the earlier evidence. The integrated Windows gate at candidate
+`2f4aa8d8e85cf1dbe3661119e0107c97fb694175` ran 700 tests with two
+symlink capability skips. Double report regeneration was byte-identical.
+The merged tree matched the tested tree.
+
+## Criterion review and report status, 27 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+runs Site v36 from `383dd081fc362acb05038b86353ead5c5bf1f24c` and deployment
+`appgdep_6b082cde84588191a4ea4c2b59b6e923`. Sites reported one allowed owner and zero
+external visitors. The Python method pin is
+`cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`.
+
+For each check in an automated assessment, the reviewer can record a reading,
+reason and evidence request. They can link an engine passage or paste another
+passage. The Workspace ties the note to the run, source hash, method,
+extraction and recorded determination. A pasted passage has to match exactly
+once in the retained text. New notes appear in the report brief, full report,
+findings register and structured review record. The review queue and report
+exports now leave the review open while current evidence requests are
+outstanding, even when the report checklist is complete.
+
+TypeScript, 14 Site test scripts, pinned Python runtime, report rendering and
+the production build passed. The local editor rejected an invented quotation.
+It accepted exact source wording and reflowed at a 320-CSS-pixel viewport.
+Automated checks exercised changed sources, stale notes, duplicate quotation
+locations and the distinction between a completed checklist and a review with
+outstanding evidence.
+
+At 23:59 Canberra on 26 November, the signed-in Workspace saved a Q3 reviewer
+note on synthetic run `1af0cbe1`. The note cited the line 9 suspension clause,
+which had no Q3 engine witness for that quotation, and asked for the relevant
+procedure. The note survived reload. The evidence queue focused its follow-up
+heading, and saving the note by keyboard returned focus to the note heading.
+The downloaded ZIP matched the original source, 23 inventoried files,
+14 engine receipt files and eight engine quotation spans. A separate check
+matched the reviewer’s exact offsets and quotation in the retained extraction.
+The full report, brief and JSON showed a draft. The test note was removed and
+the original source-text check state was restored and read back after reload.
+ZIP SHA-256 `14ded3b20ef1260596c5d67c999720ff680e6c2a851d2501d9cb24dec77464bc`.
+
+## Assessment presentation and current set, 26 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+runs Site v35 from `21aadcf249e261d4f69fbe9bd0722c0c92d5ca70` and deployment
+`appgdep_6b081cba5b208191a59e7ac0dcf16066`. Sites reported one allowed owner and zero external
+visitors. The pinned Python method is `cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`.
+
+The home page leads to assessment, worked examples and the next saved review
+action. Assessment findings show all eight checks with their source passages,
+documentary component counts and follow-up evidence. The workspace exposes
+saved extraction quality, candidate counts, receipt verification and rubric
+scores with their units and limits. Older records display unrecorded measures
+explicitly. Report exports include a standalone findings and measurements
+register. Source checks use the code-point offsets retained by the engine.
+
+Site v34 source `9ab774659c1b2b92c27b3dcca485b81478a650c4` passed 13 Site test
+scripts, TypeScript, pinned Python runtime, report rendering and the
+production build. The v35 revision passed TypeScript, focused assessment and
+review tests, and a production build. The local browser reached the
+Measurements heading by keyboard at a 320-CSS-pixel viewport. Findings and
+Reports had no horizontal page overflow at that width.
+
+At 22:41–22:44 Canberra five replacement runs were saved on v34. Each ZIP
+matched its original source, 23 inventoried files and 14 engine receipt
+files. The offline verifier checked 111 quotation spans across the five ZIPs.
+
+| Retained source | New run | Explicit documentary requirements | Exact quote spans checked |
+| --- | --- | --- | --- |
+| Synthetic supplier policy | `1af0cbe1` | 0 / 24 | 8 |
+| DTA responsible AI policy | `d55ba01e` | 1 / 24 | 14 |
+| NIST AI Risk Management Framework | `61a22ba6` | 3 / 24 | 27 |
+| EU AI Act original edition | `f22784e7` | 4 / 24 | 42 |
+| EU AI Act amendment | `e38d7fb4` | 2 / 24 | 20 |
+
+The component counts record explicit wording found by the pinned method.
+They are distinct from quote integrity and independent operational evidence.
+Eight superseded automated runs moved to recoverable Trash after the
+replacements were checked. The fresh runs and three retained authored reviews
+survived reload. All eight older records had restore controls. On v35 the
+signed-in browser opened NIST A.1 by keyboard, verified its quotation context,
+and downloaded the findings register. Register SHA-256
+`ed55fcf7007d45f61c82be5fe14c579ffe046af9b38774d1c165b499623b8bf8`.
+[Intended-user acceptance remains open in issue #110](https://github.com/mick353/LAIF/issues/110).
+
+## Assessment output integrity, 26 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+runs Site v33 from source `a90b2f42ea988910c55c7cc1f3d22c4a8fbb142a` and deployment
+`appgdep_6b0812ad1e0c8191b9f6c32aadab9ee3`. Sites reported one allowed owner and zero external
+visitors. The production bundle includes 28 exact runtime files from GitHub
+main `cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`. [Engine PR #158](https://github.com/mick353/LAIF/pull/158)
+
+Assessments with colliding filenames now receive separate output paths.
+The runner stages reports and analyst files, writes a receipt with source and
+artifact hashes when the files are in place, and records the receipt in the
+processing index. Simulated render and index failures preserved the preceding
+run. The local and Workspace ZIP verifiers check receipt contents. Older
+exports remain readable and report `NOT_RECORDED` for the receipt.
+
+The full Windows gate ran 689 tests with 687 passing and two symlink skips.
+Regeneration twice produced matching committed reports. The retained
+assessment JSON changed only in the toolchain fingerprint. Twelve Site test
+scripts, the pinned browser runtime, report rendering, TypeScript and the
+production build passed.
+
+At 22:07 Canberra, the signed-in Site produced synthetic supplier assessment
+`af4a0b73`, downloaded its review ZIP, and reopened the saved result after
+reload. The offline checker matched the original source, report body,
+eight quotation spans, all 23 ZIP files and all 14 files named in the engine
+receipt. ZIP SHA-256
+`d7cfc29d36af6a3f8522905bb48c16c7658dc5dd45a427295dfd643182101dbd`. Intended-user
+acceptance remains tracked in [issue #110](https://github.com/mick353/LAIF/issues/110).
+
+## Assessment runtime, 26 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+runs Site v32 from `8e4d384815753daa13995030af685fe032d8a492` with deployment
+`appgdep_6b080b9cd4e88191ad2ff554cdea4ec6`. The site has one allowed owner
+and zero external visitors. The archive carries all 28 exact runtime files
+from GitHub main `783dc8a140105c9709f6653a5b8074cccacb7db7`.
+
+Scoring and evidence generation now reuse exact pattern results within an
+assessment. Contradiction checking uses ordered offsets to look within the
+same 600-character interval. Complete assessment outputs matched on the
+retained EU, NIST and DTA texts and a long synthetic policy. In the synthetic
+test containing 4,500 claims and 4,500 distant adverse phrases, median CPU
+time for that contradiction check fell from 1.281 seconds to 0.078 seconds
+over five alternating runs. Whole-assessment timings varied by source.
+[Engine PR #155](https://github.com/mick353/LAIF/pull/155)
+
+The full Windows gate for the engine had 684 passing tests and two symlink
+skips. Twelve Site test scripts, the browser-runtime and report-rendering
+tests, TypeScript and the production build passed. At 21:37 Canberra a
+signed-in browser ran synthetic supplier assessment `f4660918` and reopened
+it after reload. The initial download wait timed out. After reopening the
+saved result, the ZIP downloaded and matched the original source, the
+report body, eight quote spans and all 22 files, including 18 sub-artifacts.
+ZIP SHA-256
+`8456c40f368e272cbdc3c72b34ac0469d4cecfdfed76291d5b1929c9b980fd15`.
+
+The separate [quotation proposal](https://github.com/mick353/LAIF/pull/156)
+changes the displayed evidence and awaits semantic review. Intended-user
+acceptance remains tracked in [issue #110](https://github.com/mick353/LAIF/issues/110).
+
+## Shared document processing and review integrity, 26 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+ran Site v31 from source `ef6ca2a292645fd92fb0c07a0f5a2858b28a0f07`,
+deployment `appgdep_6b07fd1658a081919a0e5e53085fe2dc`. Sites reported one
+allowed owner and zero external visitors. Fresh assessments use 28 hash-pinned
+engine files from the GitHub main merge
+`abe9792e53f474d21cc3bd90df2f80b3c9f43310`.
+[Engine PR #150](https://github.com/mick353/LAIF/pull/150)
+
+A new assessment extracts the input once and shares that exact text between
+the full report and the scholarly dossier. The automatic documentary check
+runs once per report, with the established evidence-quality gate. The Site
+requires both report paths to agree on source identity, extracted text and
+exact quotation spans before the run completes. The current scoring and
+detection rules are unchanged. Review ZIP checks now recompute extraction
+and quotation identity independently of the ZIP inventory. Older packages
+without that recorded check remain usable and return `NOT_RECORDED`.
+
+The Windows full gate for PR #150 had 671 passing tests and two symlink
+skips. The pinned WebAssembly test counted one extraction each for the
+DTA source, the LAIF framework, a synthetic PDF, a supplier policy and a
+source-locked authored review. It also rejected stale or mismatched inputs.
+The twelve Site test scripts, separate report-rendering check, TypeScript
+and the production build passed.
+
+At 20:36 Canberra, the signed-in browser ran the retained synthetic supplier
+policy with the released method, downloaded the review bundle and
+reopened the saved run `f75aa3cc` after reloading. The downloaded bundle
+matched the original source, the report body and all 22 inventoried files,
+including 18 artifacts. Its eight recorded quotation spans passed an offline
+recheck. Download SHA-256
+`38f8c83b7863b593c31182610be94e6c13d113bffd357d9736c713452da065a7`.
+
+A fresh authorised-document journey by an intended user, measured browser
+zoom, physical phone and screen-reader acceptance remain open in
+[issue #110](https://github.com/mick353/LAIF/issues/110). The separate
+source and interpretation acceptance work remains tracked in
+[issue #93](https://github.com/mick353/LAIF/issues/93).
+
 ## Side-by-side assessment comparison, 26 November 2026
 
 The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
-runs Site v30 from source `9eaaed29df6699f15ac5b3d5a938d9eb19caa7d4`,
+ran Site v30 from source `9eaaed29df6699f15ac5b3d5a938d9eb19caa7d4`,
 deployment `appgdep_6b07f62e37708191a7804e0f540103f9`. Sites reported one
 allowed owner and zero external visitors. At 20:06 Canberra, the live
 canonical check found that all 28 pinned engine files matched GitHub main.

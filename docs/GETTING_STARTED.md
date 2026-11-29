@@ -22,25 +22,21 @@ documents and retained research records.
 |---|---|
 | Explore without signing in | [Public reading room](https://laif-public-guide.mick353.chatgpt.site) |
 | Review a document in your browser | Follow this guide |
-| Understand an included assessment | Choose **Explore a worked example** on Home |
+| Understand an included assessment | Choose **Try a worked example** on Home |
 | Review how several records relate | In **Source index**, select **Map supplied documents and links** |
 | Run a local copy, batches or specialist commands | [Local repository setup](LOCAL_SETUP.md) |
 | Change code or contribute a source | [Contributing](../CONTRIBUTING.md) and [source contribution workflow](site/README.md) |
 
 ## 1. Explore before adding a document
 
-On **Home**, try **The words**, **The meaning** and **The question** in the
-interactive policy example. It separates the exact passage from an
-interpretation and a follow-up question.
-
-Choose **Explore a worked example** for the retained Australian Government
+On **Home**, choose **Try a worked example** for the retained Australian Government
 policy assessment. This is an authored review of a real retained document,
 not a newly generated assessment or independent validation. Check its edition
 and qualifications. **Source index** lets you browse and read retained sources.
 
 ## 2. Bring your source
 
-Choose **Review your document** on Home or **Add source** in the header.
+Choose **Assess a document** on Home or **Add source** in the header.
 Select a PDF, Markdown or UTF-8 text file, or paste exact text. Enter its title
 and record the edition, origin, completeness and jurisdiction where known.
 A source website is attribution only; entering it does not fetch the document.
@@ -58,7 +54,7 @@ and offers **Stop processing**.
 
 ## 3. Read the findings and check the source
 
-The run opens **Findings & gaps**. Read the eight provisional documentary
+The run opens **Assessment findings**. Read the eight provisional documentary
 checks, supporting passages and evidence still needed. Compare the extraction
 with the original source, especially headings, tables and page breaks, before
 recording candidate decisions.
@@ -67,6 +63,21 @@ Inspect each candidate passage in context. Record whether to keep it as a
 review lead, reject it, request more evidence or mark it outside scope. Add
 notes explaining your choice. These decisions do not prove that a control
 operates or a legal requirement has been met.
+
+For your own reading of a whole check, open **Read finding and next evidence**
+and choose **Add reviewer’s note**. Record your reason or the evidence you need.
+Link a listed passage or paste exact wording from the retained extraction.
+Include enough context to identify one occurrence. This note remains attached to
+the exact assessment and appears separately from the engine’s finding in exports.
+
+To read beyond a quotation, use **Inspect context** in **Quoted evidence**,
+or open a cited passage from **Assessment findings**. The reader highlights
+the exact wording and shows its line and character range. Use **Find in this
+text** to search the whole retained text, then move to the previous or next
+match. **Go to a text line** takes you to a known location. **Return to cited
+passage** brings you back after exploring. The heading identifies which source
+and extraction you are reading. If LAIF cannot match the saved quotation at
+its recorded position, it explains what to check in the original.
 
 **Not established means the scan did not establish the required wording.**
 It does not prove absence. Positive wording does not prove implementation.
@@ -84,8 +95,9 @@ The review path shows your location, not completion or certification.
 Choose **4. Export** or **Reports & export** and confirm the selected assessment.
 Use **Next review step** to find the next outstanding check. For automated
 runs it starts with the extracted text and any unresolved source-text
-candidates. When these are addressed, open the report checklist and record
-who reviewed it.
+candidates. Open requests from candidates and reviewer notes remain visible in
+**Evidence requested**. Use the report checklist to record which checks you
+performed and who reviewed the report.
 Read the report, record only quality checks you have actually performed, and
 add your reviewer name, role, notes and unresolved questions.
 
@@ -100,6 +112,7 @@ panel. Use **Download individual files** if you only want one of the exports.
 
 | Export | Contents |
 |---|---|
+| **Download offline reading copy** | A browser-readable, printable HTML report. Each check includes its reading, quoted passages and next evidence to seek. Automated runs also include measurements and the searchable extraction. Follow a citation into the text and use your browser’s Back command to return. |
 | **Review brief** (new automated runs) | Concise provisional findings, candidate decisions and remaining review work |
 | **Full report** | Full pipeline report with labelled Site review information where provided |
 | **JSON package** | Structured assessment, source metadata and review records |
@@ -107,6 +120,10 @@ panel. Use **Download individual files** if you only want one of the exports.
 Open the downloaded file and check its title, source identity, method revision
 and outstanding work before sharing. Exporting does not publish to GitHub.
 A completed checklist records operator attestations, not independent approval.
+The reading copy also appears as `reading-copy.html` in the ZIP when it fits
+the bundle size limit. The individual HTML download remains available for
+larger packages. Printing includes the findings and quoted passages while
+leaving the full extraction available on screen.
 Keep private exports out of public issues and commits.
 
 ### Check downloaded report files locally
@@ -117,6 +134,22 @@ in place, including the manifest, the report and every bundled artifact:
 ```bash
 python3 scripts/laif_check_workspace_export.py path/to/review.laif-review.zip
 ```
+
+For new automated runs, `shared_extraction: MATCH` means the downloaded
+report and dossier use the same extracted text and the retained quotations
+match that text. `quotation_spans_verified` gives the count. Older exports
+can return `NOT_RECORDED` because they lack this processing record.
+
+The separate `criterion_notes` result lists each current reviewer note and
+any earlier notes that need checking again. `passages_verified` counts
+current note links that match the retained text. A reviewer-located passage
+must occur exactly once at its recorded line and offsets. A selected engine
+passage must also belong to that check. A current note can record a reading
+without quoting a passage. Earlier notes receive no verified passage count.
+For a review ZIP the checker compares the displayed notes in the full report
+and brief with the structured assessment. An optional offline HTML reading
+copy is included in the ZIP file count and hash checks. The reviewer’s
+attribution and substantive judgment still require separate evidence.
 
 Use `--source path/to/original.pdf` with the ZIP to verify the original
 document's SHA-256 separately. The same checker accepts a standalone JSON

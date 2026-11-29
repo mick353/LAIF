@@ -9,11 +9,14 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BATCH_SCRIPT = REPO_ROOT / "scripts" / "laif_batch_process_pending.py"
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "laif_process_pending_documents.yml"
 DOCS = REPO_ROOT / "docs" / "governance" / "GITHUB_ACTIONS_DOCUMENT_PROCESSING.md"
+sys.path.insert(0, str(REPO_ROOT))
+from scripts import laif_batch_process_pending as batch
 
 STRONG_TEXT = (
     "AI governance policy with transparency, accountability, human oversight, audit, monitoring, appeal, "
@@ -22,7 +25,7 @@ STRONG_TEXT = (
 
 
 class GithubActionsDocumentProcessingTests(unittest.TestCase):
-    def run_batch(self, root: Path, *extra: str) -> dict:
+    def run_batch(self, root: Path, *extra: str, expected_exit: int = 0) -> dict:
         pending = root / "pending"
         processed = root / "processed"
         failed = root / "failed"
@@ -48,8 +51,9 @@ class GithubActionsDocumentProcessingTests(unittest.TestCase):
             cwd=REPO_ROOT,
             text=True,
             capture_output=True,
-            check=True,
+            check=False,
         )
+        self.assertEqual(completed.returncode, expected_exit, completed.stderr or completed.stdout[-1600:])
         self.assertIn("batch_run_id", completed.stdout)
         return json.loads(latest.read_text(encoding="utf-8"))
 
@@ -253,11 +257,106 @@ class GithubActionsDocumentProcessingTests(unittest.TestCase):
             source = root / "pending" / "bad.txt"
             source.parent.mkdir()
             source.write_text("too short", encoding="utf-8")
-            summary = self.run_batch(root)
+            summary = self.run_batch(root, expected_exit=1)
             self.assertEqual(summary["failed_count"], 1)
             self.assertTrue(list((root / "failed").glob("*/source/bad.txt")))
             self.assertTrue(list((root / "failed").glob("*/error.txt")))
             self.assertTrue(list((root / "failed").glob("*/metadata/metadata.json")))
+            retry = self.run_batch(root, expected_exit=1)
+            self.assertEqual(retry["failed_count"], 1)
+            self.assertEqual(retry["skipped"], [])
+            self.assertNotEqual(summary["failures"][0]["run_id"], retry["failures"][0]["run_id"])
+            self.assertEqual(len(list((root / "failed").glob("*/source/bad.txt"))), 2)
+
+    def test_retry_checks_the_archive_receipt_and_requested_settings(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "pending" / "policy.txt"
+            source.parent.mkdir()
+            source.write_text(STRONG_TEXT, encoding="utf-8")
+            first = self.run_batch(root)["successes"][0]
+            malformed = root / "processed" / "malformed" / "metadata" / "metadata.json"
+            malformed.parent.mkdir(parents=True)
+            malformed.write_text("[]", encoding="utf-8")
+            report = next(Path(first["reports_dir"]).glob("*.laif.md"))
+            report.write_text("Damaged report", encoding="utf-8")
+            repaired = self.run_batch(root)["successes"][0]
+            self.assertNotEqual(first["run_id"], repaired["run_id"])
+            self.assertEqual(report.read_text(encoding="utf-8"), "Damaged report")
+            Path(repaired["stored_source_path"]).write_bytes(b"damaged archive")
+            third = self.run_batch(root)
+            self.assertEqual(third["success_count"], 1)
+            valid_prior = self.run_batch(root)["skipped"][0]["prior"]
+            self.assertEqual(valid_prior["run_id"], third["successes"][0]["run_id"])
+            self.assertEqual(self.run_batch(root, "--mode", "laif_native")["success_count"], 1)
+            source.rename(source.with_name("other.txt"))
+            self.assertEqual(self.run_batch(root)["success_count"], 1)
+
+    def test_move_recovers_pending_duplicate_after_verified_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "pending" / "policy.txt"
+            source.parent.mkdir()
+            source.write_text(STRONG_TEXT, encoding="utf-8")
+            success = self.run_batch(root, "--commit-mode", "move")["successes"][0]
+            source.write_bytes(Path(success["stored_source_path"]).read_bytes())
+            retry = self.run_batch(root, "--commit-mode", "move")
+            self.assertEqual(retry["success_count"], 0)
+            self.assertEqual(retry["skipped"][0]["pending_action"], "matching_source_removed")
+            self.assertFalse(source.exists())
+
+    def test_move_preserves_replacement_and_metadata_failure_keeps_pending(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "pending" / "policy.txt"
+            source.parent.mkdir()
+            source.write_text(STRONG_TEXT, encoding="utf-8")
+            digest = batch.sha256_file(source)
+            source.write_text("A new policy arrived during processing.", encoding="utf-8")
+            self.assertEqual(batch.finish_move(source, digest), "changed_source_left_pending")
+            args = batch.build_parser().parse_args(["--processed-dir", str(root / "processed"), "--commit-mode", "move"])
+            args.processed_dir.mkdir()
+            with patch.object(batch, "write_run_metadata", side_effect=OSError("interrupted")):
+                with self.assertRaisesRegex(OSError, "interrupted"):
+                    batch.process_one(source, args)
+            self.assertEqual(source.read_text(encoding="utf-8"), "A new policy arrived during processing.")
+            self.assertEqual(batch.prior_successes(args), {})
+
+    def test_concurrent_queue_and_fail_fast_accounting(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pending = root / "pending"
+            pending.mkdir()
+            (pending / "a.txt").write_text("short", encoding="utf-8")
+            (pending / "b.txt").write_text(STRONG_TEXT, encoding="utf-8")
+            with batch.queue_lock(pending):
+                result = subprocess.run([sys.executable, str(BATCH_SCRIPT), "--pending-dir", str(pending)],
+                                        cwd=root, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("queue lock", result.stderr)
+            stopped = self.run_batch(root, "--fail-fast", expected_exit=1)
+            self.assertEqual(stopped["failed_count"], 1)
+            self.assertEqual(stopped["skipped"][0]["reason"], "fail_fast")
+            continued = self.run_batch(root, expected_exit=1)
+            self.assertEqual((continued["success_count"], continued["failed_count"]), (1, 1))
+
+    def test_interrupted_move_restores_claim_and_reports_conflicting_name(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pending = root / "pending"
+            held = pending / ".laif-batch" / "move-interrupted" / "policy.txt"
+            held.parent.mkdir(parents=True)
+            held.write_text(STRONG_TEXT, encoding="utf-8")
+            incoming = pending / held.name
+            incoming.write_text(STRONG_TEXT + " New arrival.", encoding="utf-8")
+            conflict = self.run_batch(root, "--commit-mode", "move", expected_exit=1)
+            self.assertEqual(conflict["failures"][0]["recovery_path"], str(held.parent))
+            self.assertEqual(held.read_text(encoding="utf-8"), STRONG_TEXT)
+            self.assertEqual(conflict["success_count"], 1)
+            recovered = self.run_batch(root, "--commit-mode", "move")
+            self.assertEqual(recovered["recovered_inputs"], [str(incoming)])
+            self.assertEqual(recovered["success_count"], 1)
+            self.assertFalse(held.parent.exists())
 
     def test_duplicate_source_sha256_skipped_and_reprocess_runs_again(self) -> None:
         with tempfile.TemporaryDirectory() as td:
