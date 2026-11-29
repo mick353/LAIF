@@ -66,6 +66,13 @@ python3 scripts/laif_batch_process_pending.py --max-files 20
 
 The batch runner reads supported documents from `laif_inputs/pending/`, maintains processed/failed queues, generates per-document outputs and produces batch and portfolio summaries. A fresh clone has empty queues; place only your intended inputs there. Local queue contents and outputs are ignored by Git. Original public-source custody files are retained in `docs/verified/manual_ingest/`, and prior batch records are preserved under `docs/verification/2026-05-11/`. Inspect the command's options and output paths before processing a private collection. Keep confidential inputs and outputs out of public commits.
 
+Rerun the same command after fixing a processing problem. LAIF retries failed
+inputs and checks earlier successful reports and their archived source before
+skipping them. A change to the input name, bytes, method or processing options
+gets a fresh run. `--reprocess` forces a fresh run. A nonzero exit signals a
+failure. Check the `failures` and `skipped` lists in the latest batch summary
+for individual outcomes and any recovery path.
+
 ## Evidence checks
 
 ```bash
