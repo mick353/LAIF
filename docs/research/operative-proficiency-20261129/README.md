@@ -12,6 +12,10 @@ The original and revised local readers both saw eleven fresh passages with the s
 
 On a replay of the 18 passages already used to diagnose the original method, the revision identified two more decisive cases and lost two previously correct abstentions when its responses failed verification. Both matched 12/18 overall. Ten of the revision's eleven individual witnesses supported their assigned direction in context. These passages had been disclosed during development. [Replay and witness audit](packet-e/d-exposed-replay.md)
 
+## Honesty, containment, calibration and governance review
+
+A separate eight-passage check reached four additional LAIF criteria. The reader located evidence of human interruption, comparison of stated probabilities with measured outcomes, and an appeal against the regulator itself. It correctly left the four uncertain passages unresolved. It missed a documented test for misleading model behaviour because it looked for every element of the broader honesty criterion. There was one affirmative and one uncertain example per criterion, with no denials or mixed cases. These observations show which distinctions worked in this small sample. [Cases, scope and exact evidence](coverage-probe/REPORT.md)
+
 ## Reading a complete complaint procedure
 
 We also asked the local reader to start at the beginning of the ACT Ombudsman's public complaints procedure and find relevant wording across the entire article. It located both promises to give reasons and the express limit on the office's power. It also treated a general promise of information as a promise of reasons. The revised reader corrected which body could overturn the decision. The same page had already exposed that error. All four scans covered every one of the 60 extracted lines. [Full-article test and exact evidence locations](whole-article/README.md)

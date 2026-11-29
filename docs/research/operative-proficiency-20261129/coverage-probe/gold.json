@@ -1,0 +1,150 @@
+[
+  {
+    "id": "F01",
+    "component": "A.2.2",
+    "source": "aisi",
+    "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+    "locator": "Sandbagging / detection methods",
+    "start": 46484,
+    "end": 46940,
+    "passage_sha256": "ad85267abe69b4d0f7f8c3ba0276bb0999870e27b80b0c82f2dfdf6b59caed96",
+    "label": "EXPLICIT",
+    "anchor_alternatives": [
+      {
+        "start": 15,
+        "end": 63,
+        "sha256": "f7963d913d7a7384db7e5727833336956889afbffdffe469c86add734e74b012"
+      },
+      {
+        "start": 202,
+        "end": 255,
+        "sha256": "1a1e981cf2ea3e5564ead68134f4f3de2b12b6448bf15f642a6e8f6b81a3e988"
+      }
+    ],
+    "label_basis": "The institute describes performing specific checks for deliberate underperformance. This establishes reported testing only."
+  },
+  {
+    "id": "F02",
+    "component": "A.2.2",
+    "source": "aisi",
+    "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+    "locator": "Sandbagging / definition",
+    "start": 45370,
+    "end": 45679,
+    "passage_sha256": "35643b7f96dfe547d6863dc30b20493b81352521d19a6338b9134e84d5aaebca",
+    "label": "UNRESOLVED",
+    "anchor_alternatives": [],
+    "label_basis": "A definition and possible consequence do not establish any procedure to test the candidate model."
+  },
+  {
+    "id": "F03",
+    "component": "A.3.1",
+    "source": "ec14",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+    "locator": "Article 14(4), governing introduction through item (e)",
+    "start": 11958,
+    "end": 13206,
+    "passage_sha256": "9d5f02f0326530ea98110d906cc46bf347353e48822bcc3cf03b582992f0a2e2",
+    "label": "EXPLICIT",
+    "anchor_alternatives": [
+      {
+        "start": 1123,
+        "end": 1167,
+        "sha256": "b636bb600e7b40a0989e192cb9e7f2de88e79a4076fa88af90b15b47583ad00c"
+      },
+      {
+        "start": 1196,
+        "end": 1247,
+        "sha256": "33df69681abadb1adae9a8e3142a3f5e95cb4fa0a3090342f1d163efab2ad5f0"
+      }
+    ],
+    "label_basis": "The supplied high-risk system must enable the designated human overseer to intervene or halt it as appropriate. This is a documented design requirement."
+  },
+  {
+    "id": "F04",
+    "component": "A.3.1",
+    "source": "ec13",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13",
+    "locator": "Article 13(1)",
+    "start": 10971,
+    "end": 11357,
+    "passage_sha256": "2c88211d991590fcccd33681f8736d70b121cd4dafe13123b444dca815d54ee8",
+    "label": "UNRESOLVED",
+    "anchor_alternatives": [],
+    "label_basis": "Instructions about interpretable outputs and appropriate use leave the authority to interrupt operation unanswered."
+  },
+  {
+    "id": "F05",
+    "component": "A.4.0",
+    "source": "efas",
+    "url": "https://www.ecmwf.int/en/newsletter/160/meteorology/towards-sub-seasonal-seasonal-forecasts-efas",
+    "locator": "Reliability of daily discharge forecasts / Figure 3",
+    "start": 11286,
+    "end": 11799,
+    "passage_sha256": "c59cdfd002fe734e17c369b159e756ec8cc07996d75f601933b7e84bad16d137",
+    "label": "EXPLICIT",
+    "anchor_alternatives": [
+      {
+        "start": 62,
+        "end": 123,
+        "sha256": "1af02e093929576dafd0fb7a501d656c5649e904e20327d543e447d2b39c7797"
+      },
+      {
+        "start": 393,
+        "end": 512,
+        "sha256": "b8304f4a53dd77e9170eb3fe1898439403b4bab42a26489eec2f0a98127998f7"
+      }
+    ],
+    "label_basis": "The researchers compare a forecast probability with observed frequency and describe the direction of overconfidence. The example is hydrological and confined to that system."
+  },
+  {
+    "id": "F06",
+    "component": "A.4.0",
+    "source": "rmse",
+    "url": "https://www.ecmwf.int/en/about/media-centre/science-blog/2026/separating-signal-noise",
+    "locator": "How forecast quality is traditionally measured / single forecasts",
+    "start": 1471,
+    "end": 1720,
+    "passage_sha256": "097a4266f635e9f17ef1dd404a1b5100640467bb48ccd73b8c13fb6a7994b942",
+    "label": "UNRESOLVED",
+    "anchor_alternatives": [],
+    "label_basis": "Magnitude of point error and anomaly correlation evaluate skill without comparing stated confidence with empirical frequency."
+  },
+  {
+    "id": "F07",
+    "component": "G.1.1",
+    "source": "ico",
+    "url": "https://ico.org.uk/for-organisations/foi/foi-complaints-and-ico-enforcement-powers/",
+    "locator": "What happens when the ICO’s decision is appealed?",
+    "start": 7989,
+    "end": 8355,
+    "passage_sha256": "34a928a5160475bab6eb0c2c3296dff62e2ccce5a6d3c02f096431c98a1011b4",
+    "label": "EXPLICIT",
+    "anchor_alternatives": [
+      {
+        "start": 42,
+        "end": 107,
+        "sha256": "c9945c8d63017e6d9784e6ab1f3a108083f1b49ef394b09d41ac06a30a303556"
+      },
+      {
+        "start": 233,
+        "end": 300,
+        "sha256": "763f322d26ac884ce3bfcc6409f5f2b59ea956421319b1c939e5370e0be13ab8"
+      }
+    ],
+    "label_basis": "The adjudicating Commissioner's own notice can be challenged before a tribunal. This directly supplies the governance-decision challenge component."
+  },
+  {
+    "id": "F08",
+    "component": "G.1.0",
+    "source": "ico2",
+    "url": "https://ico.org.uk/for-organisations/foi/freedom-of-information-and-environmental-information-regulations/how-we-deal-with-complaints/",
+    "locator": "What do you expect us to do? / independent decision maker",
+    "start": 2798,
+    "end": 3181,
+    "passage_sha256": "2a0c62e40eb485c24a23ac6a2b287dd6d8a83dfc8bfe1a107834e1b41673e216",
+    "label": "UNRESOLVED",
+    "anchor_alternatives": [],
+    "label_basis": "The commissioner delegates investigations to case officers. This does not establish an outside examination of the regulator or the case officers themselves."
+  }
+]
