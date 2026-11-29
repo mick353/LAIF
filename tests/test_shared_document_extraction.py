@@ -45,6 +45,31 @@ class SharedExtractionTests(unittest.TestCase):
         self.assertEqual(dossier["source"]["source_sha256"], source_sha256)
         self.assertEqual(report["assessment_result"]["automatic_criteria"], dossier["automatic_criteria"])
 
+    def test_damaged_text_abstains_consistently_in_both_report_paths(self):
+        damaged = ("Providers must explain decision outputs before the interac t directly "
+                   "with natural persons are designed and developed in")
+        self.source.write_text(damaged, encoding="utf-8")
+        destination = self.root / "institutional"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(processor.main([str(self.source), "--extractor", "builtin",
+                                             "--output-dir", str(destination)]), 0)
+        package = json.loads((destination / "sample.laif.json").read_text(encoding="utf-8"))
+        dossier = research.build_dossier(self.source, extractor="builtin")
+        automatic = dossier["automatic_criteria"]
+        self.assertFalse(automatic["evidence_eligible"])
+        self.assertEqual(package["assessment_result"]["automatic_criteria"], automatic)
+        first = automatic["criteria"][0]
+        self.assertIsNone(first["supported_component_count"])
+        witness = first["components"][0]["witnesses"][0]
+        self.assertEqual(witness["polarity"], "SOURCE_VERIFICATION_REQUIRED")
+        self.assertEqual(damaged[witness["start_char"]:witness["end_char"]], witness["exact_quote"])
+        reports = [(destination / "sample.institutional_report.md").read_text(encoding="utf-8"),
+                   research.render_markdown(dossier)]
+        for report in reports:
+            self.assertIn("SOURCE_VERIFICATION_REQUIRED", report)
+            self.assertIn("not assessed; check the original source", report)
+            self.assertNotIn("explicit requirement found", report)
+
     def test_prepared_document_rejects_changes_and_different_selectors(self):
         prepared = processor.prepare_document(self.source, "builtin")
         other = self.root / "other.md"

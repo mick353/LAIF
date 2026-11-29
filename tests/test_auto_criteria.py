@@ -1,5 +1,7 @@
 """Conjunctive evidence, polarity, real-source mutations and integration."""
 import copy
+import hashlib
+import json
 import unittest
 from pathlib import Path
 from scripts.laif_auto_criteria import judge, markdown
@@ -22,6 +24,39 @@ def row(text, cid):
 
 
 class AutomaticCriteriaTests(unittest.TestCase):
+    def test_predeclared_context_fixtures_preserve_offsets_and_polarities(self):
+        fixture = ROOT / "tests/fixtures/auto-criteria-context.json"
+        for case in json.loads(fixture.read_text(encoding="utf-8")):
+            with self.subTest(case=case["id"]):
+                text = case["text"]
+                feature = row(text, case["criterion"])["components"][case["component"]]
+                self.assertEqual([w["polarity"] for w in feature["witnesses"]], case["polarities"])
+                for witness in feature["witnesses"]:
+                    quote = text[witness["start_char"]:witness["end_char"]]
+                    self.assertEqual(quote, witness["exact_quote"])
+                    self.assertEqual(witness["quote_sha256"], hashlib.sha256(quote.encode("utf-8")).hexdigest())
+                    self.assertEqual(witness["extracted_line"], text.count("\n", 0, witness["start_char"]) + 1)
+                    self.assertTrue(witness["polarity_reason"])
+
+    def test_a1_service_duties_and_instructional_scope(self):
+        fixture = ROOT / "tests/fixtures/a1-operative-scope.json"
+        expected_polarities = {
+            "SUPPORT": ["EXPLICIT_REQUIREMENT"], "DENIAL": ["CONTRARY_REQUIREMENT"],
+            "REVIEW": ["CONTEXT_REVIEW_REQUIRED"], "WEAK": ["QUALIFIED_MENTION"], "NONE": [],
+        }
+        for case in json.loads(fixture.read_text(encoding="utf-8")):
+            with self.subTest(case=case["id"]):
+                text = case["text"]
+                target = row(text, "A.1")
+                witnesses = target["components"][case["component"]]["witnesses"]
+                self.assertEqual([w["polarity"] for w in witnesses], expected_polarities[case["expected"]])
+                self.assertEqual(target["operational_status"], "NOT_ESTABLISHED")
+                for w in witnesses:
+                    exact = text[w["start_char"]:w["end_char"]]
+                    self.assertEqual(exact, w["exact_quote"])
+                    self.assertEqual(hashlib.sha256(exact.encode()).hexdigest(), w["quote_sha256"])
+                    self.assertEqual(text.count("\n", 0, w["start_char"]) + 1, w["extracted_line"])
+
     def test_all_eight_can_distinguish_complete_partial_and_missing_requirements(self):
         for cid, text in COMPLETE.items():
             with self.subTest(cid=cid):
@@ -67,6 +102,36 @@ class AutomaticCriteriaTests(unittest.TestCase):
                     self.assertEqual(text[w["start_char"]:w["end_char"]], w["exact_quote"])
         gated = judge(text, evidence_eligible=False)
         self.assertTrue(all(r["determination"] == "REVIEW_REQUIRED" for r in gated["criteria"]))
+
+    def test_ineligible_source_preserves_review_leads_but_withholds_readings(self):
+        text = "Providers must explain decision outputs. Providers need not explain decision outputs."
+        admitted = row(text, "A.1")
+        self.assertEqual(admitted["determination"], "SOURCE_CONFLICT")
+        self.assertEqual(admitted["supported_component_count"], 1)
+        original = admitted["components"][0]["witnesses"]
+        for source, eligibility in ((text, False), (text, None), (" \r\n", True)):
+            with self.subTest(source=source, eligibility=eligibility):
+                assessment = judge(source, evidence_eligible=eligibility)
+                self.assertIs(assessment["evidence_eligible"], False)
+                for criterion in assessment["criteria"]:
+                    self.assertEqual(criterion["determination"], "REVIEW_REQUIRED")
+                    self.assertIsNone(criterion["supported_component_count"])
+                    self.assertIsNone(criterion["missing_components"])
+                    self.assertEqual(criterion["required_component_count"], 3)
+                    for component in criterion["components"]:
+                        self.assertIsNone(component["supported"])
+                        self.assertIsNone(component["contrary"])
+                found = assessment["criteria"][0]["components"][0]["witnesses"]
+                self.assertEqual(found, [dict({k: v for k, v in w.items() if k != "operative_wording"},
+                                              polarity="SOURCE_VERIFICATION_REQUIRED",
+                                              polarity_reason="Check the original source before interpreting this passage.") for w in original]
+                                 if source == text else [])
+                report = "\n".join(markdown(assessment))
+                self.assertIn("not assessed; check the original source", report)
+                self.assertNotIn("explicit requirement found", report)
+                self.assertNotIn("not established by explicit wording", report)
+                self.assertNotIn("CONTRARY_REQUIREMENT", report)
+        self.assertEqual(row("No relevant wording.", "A.1")["supported_component_count"], 0)
 
     def test_real_nist_deactivation_clause_removal_changes_evidence(self):
         text = (ROOT / "docs/verified/raw/5f667a6f-NIST.AI.1001.md").read_text(encoding="utf-8")
