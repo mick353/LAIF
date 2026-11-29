@@ -48,13 +48,13 @@ and qualifications. Multiple exact passages may be needed. Never insert ellipses
 UNRESOLVED has no evidence. Give a one-sentence reason explaining the scope. Return the specified JSON."""
 ORIGINAL_PROTOCOL = "selected-component-v1"
 PROTOCOL = "component-scope-v2"
-EVIDENCE_PROTOCOL = "operative-sentences-v1"
+EVIDENCE_PROTOCOL = "documentary-facts-v1"
 READING_PROFILES = {"standard": ORIGINAL_PROTOCOL, "scope-focused": PROTOCOL, "evidence-first": EVIDENCE_PROTOCOL}
 # The model first selects ordinary documentary facts. Only the two substantive
 # fact types contribute a direction; related procedural facts stay available for review.
 FACT_TYPES = {
     "A.1.0": ("decision_basis_given_or_promised", "decision_basis_expressly_withheld",
-              "outcome_or_general_information_only", "applicant_states_reasons_to_office"),
+              "outcome_or_general_information_only", "basis_used_internally_or_supplied_to_office"),
     "A.1.2": ("affected_person_can_receive_decision_basis", "affected_person_expressly_denied_decision_basis",
               "affected_person_notified_of_outcome_only", "person_may_ask_without_entitlement_to_a_reply"),
     "Q3.0": ("earlier_decision_can_be_changed", "decision_maker_expressly_cannot_change_earlier_decision",
@@ -76,10 +76,24 @@ the other. Separate actors and exceptions where expressly distinguished. Cite th
 for a list where needed. Leave facts empty when the text does not address this question.
 After selecting the facts, explain the actor, action or limiting condition that determines the answer."""
 TARGET_QUESTIONS = {
-    "A.1.0": "Does the source provide, promise or expressly withhold the grounds for a decision or output? Distinguish why it happened from notice of what happened.",
-    "A.1.2": "Does the affected person receive, have a right to obtain, or get expressly refused the grounds for a decision? Separate a notice of outcome from the basis for it.",
-    "Q3.0": "Does an identified decision-maker have authority, or expressly lack authority, to alter a previously determined outcome? Identify whose power this is. Distinguish an open application, a request to reconsider, an unsuccessful exercise, and a change to a completed decision.",
-    "A.2.2": "Does the passage describe a check for misleading behaviour, expressly adopt one, or expressly rule one out? A concrete test or detection procedure counts even if its effectiveness is unknown. A discussion of the risk alone leaves the question open."}
+    "A.1.0": (
+        "Does someone give an account of why a decision was made, promise such an explanation, or "
+        "expressly withhold it? Identify who supplies the explanation of whose decision. Sending the "
+        "outcome, stating what material an office bases its decision on, and an applicant arguing for "
+        "a different outcome are distinct activities. A basis used in private does not itself commit "
+        "the decision-maker to communicating that basis."),
+    "A.1.2": (
+        "Does the affected person receive, have a right to obtain, or get expressly refused the "
+        "grounds for a decision? Separate a notice of outcome from the basis for it."),
+    "Q3.0": (
+        "Does an identified decision-maker have authority, or expressly lack authority, to alter a "
+        "previously determined outcome? Identify whose power this is. Distinguish an open application, "
+        "a request to reconsider, an unsuccessful exercise, and a change to a completed decision."),
+    "A.2.2": (
+        "Does the passage describe a check for misleading behaviour, expressly adopt one, or expressly "
+        "rule one out? A concrete test or detection procedure counts even if its effectiveness is "
+        "unknown. A discussion of the risk alone leaves the question open."),
+}
 PROPOSITION_BREAK = re.compile(r"(?:\n+|(?<=[;!?])\s+|(?<=\.)\s+(?=[A-Z0-9‘“])|(?<=,)\s+(?=(?:but|whereas|yet)\b))")
 
 COMPONENT_SCOPE = {
@@ -240,6 +254,7 @@ def protocol_contract(protocol, component):
 
 
 def project_selections(answer, passage, source, component):
+    """Derive a provisional direction from checked, source-indexed model classifications."""
     if not isinstance(answer, dict) or set(answer) != {"reason", "facts"}:
         raise ValueError("Malformed documentary fact selections.")
     reason, facts = answer["reason"], answer["facts"]
@@ -282,7 +297,10 @@ def project_selections(answer, passage, source, component):
 
 def reproduce_reading(record, passage, source):
     if record["method"].get("reading_protocol") == EVIDENCE_PROTOCOL:
-        return project_selections(record["proposition_selection"], passage, source, record["component_id"])
+        selection = record["proposition_selection"]
+        if record.get("selection_sha256") != sha(encoded(selection)):
+            raise ValueError("The documentary fact selections differ from their recorded fingerprint.")
+        return project_selections(selection, passage, source, record["component_id"])
     opinion = record["reading"]
     answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
               "evidence": [{"direction": w["direction"], "quote": w["exact_quote"]} for w in opinion["witnesses"]]}
@@ -291,19 +309,19 @@ def reproduce_reading(record, passage, source):
 
 def make_payload(component, passage, model, options, protocol):
     criterion, label = COMPONENTS[component]
-    fields = {"component_id": component, "component_to_read": label,
-              "broader_question": ASSESSMENT_CRITERIA[criterion]["question"], "passage": passage}
     system, schema = protocol_contract(protocol, component)
     if protocol == EVIDENCE_PROTOCOL:
         fields = {"component": label, "question": TARGET_QUESTIONS.get(component, label),
                   "fact_types": FACT_TYPES.get(component, GENERAL_FACT_TYPES),
                   "propositions": [{"id": i, "text": quote} for i, (_, _, quote) in enumerate(propositions(passage), 1)]}
-    elif protocol == PROTOCOL:
-        if component in COMPONENT_SCOPE:
+    else:
+        fields = {"component_id": component, "component_to_read": label,
+                  "broader_question": ASSESSMENT_CRITERIA[criterion]["question"], "passage": passage}
+        if protocol == PROTOCOL and component in COMPONENT_SCOPE:
             fields["component_scope"] = COMPONENT_SCOPE[component]
     prompt = encoded(fields).decode()
     return {"model": model, "system": system, "prompt": prompt, "format": schema,
-               "stream": False, "think": False, "keep_alive": "15m", "options": options}
+            "stream": False, "think": False, "keep_alive": "15m", "options": options}
 
 
 def assess(path, component, model, port, first=None, last=None, gpu_layers=None, protocol=ORIGINAL_PROTOCOL):
@@ -335,7 +353,8 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None,
     native = json.loads(response["response"])
     evidence_first = protocol == EVIDENCE_PROTOCOL
     reading = project_selections(native, passage, source, component) if evidence_first else ground(native, passage, source)
-    return {**({"proposition_selection": native} if evidence_first else {}), "schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
+    extra = {"proposition_selection": native, "selection_sha256": sha(encoded(native))} if evidence_first else {}
+    return {**extra, "schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
             "component_id": component, "component": label, "source": source, "reading": reading,
             "method": {"model": model, "model_digest": digest, "runtime": "Ollama", "version": version, "reading_protocol": protocol,
                        "options": options, "script_sha256": sha(Path(__file__).read_bytes()),
@@ -372,7 +391,7 @@ def main():
     parser.add_argument("--model", required=True, help="Exact tag of an already installed local Ollama model")
     parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
-                        help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
+                        help="Select the standard reading, extra scope guidance, or fact selection from numbered source passages")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)

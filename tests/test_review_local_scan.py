@@ -50,6 +50,14 @@ class ReviewLocalScanTests(unittest.TestCase):
 
         scan = self.scan(transport, protocol=reader.EVIDENCE_PROTOCOL)
         receipt = scan["windows"][0]["receipt"]
+        previous = self.source.parent / "previous.json"
+        previous.write_bytes(reader.encoded(scan))
+        def reuse_transport(port, endpoint, data=None):
+            self.assertNotEqual(endpoint, "generate")
+            return transport(port, endpoint, data)
+        resumed = self.scan(reuse_transport, protocol=reader.EVIDENCE_PROTOCOL, resume_from=previous)
+        self.assertEqual(resumed["processing_history"]["previous_scan_windows"], [1])
+        self.assertEqual(resumed["witness_index"], scan["witness_index"])
         with patch.object(reader, "request", side_effect=AssertionError("Unexpected model call")):
             for text in (viewer.review(scan, self.source, 1), reading_viewer.review(receipt, self.source)):
                 self.assertIn("Other wording the model considered", text)

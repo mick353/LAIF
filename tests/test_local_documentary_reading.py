@@ -159,3 +159,15 @@ class LocalDocumentaryReadingTests(unittest.TestCase):
             payload = reader.make_payload("Q3.0", "A decision.", "local:test", reader.OPTIONS,
                                           reader.READING_PROFILES[profile])
             self.assertEqual(reader.sha(reader.encoded(payload)), digest)
+
+    def test_all_component_requests_expose_their_own_target_and_source(self):
+        for component, (_, title) in reader.COMPONENTS.items():
+            with self.subTest(component=component):
+                payload = reader.make_payload(component, self.passage, "local:test", reader.OPTIONS,
+                                              reader.EVIDENCE_PROTOCOL)
+                question = json.loads(payload["prompt"])
+                self.assertEqual(question["component"], title)
+                self.assertEqual(question["question"], reader.TARGET_QUESTIONS.get(component, title))
+                self.assertEqual([u["text"] for u in question["propositions"]],
+                                 ["We give reasons.", "Sealed cases receive no reasons."])
+                self.assertNotIn("broader_question", question)
