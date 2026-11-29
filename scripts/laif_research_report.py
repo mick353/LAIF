@@ -34,7 +34,7 @@ from scripts.laif_reader_summaries import add_reader_summaries
 from scripts.laif_process_document import (
     ExtractionError, PreparedDocument, build_extraction_quality_profile, build_low_confidence_quote_candidates,
     build_quote_bank, build_verification_required_evidence, prepare_document,
-    safe_stem, sha256_file,
+    preferred_word_extractor, safe_stem, sha256_file,
 )
 
 SCHEMA = "laif.research-dossier.v1"
@@ -106,7 +106,9 @@ def _local_extractor(path: Path, preferred: str) -> str:
     if suffix not in expected:
         raise ResearchInputError("supported local formats: .txt, .md, .markdown, .docx, .pdf")
     if preferred == "auto-local":
-        preferred = expected[suffix]
+        preferred = preferred_word_extractor() if suffix == ".docx" else expected[suffix]
+    if suffix == ".docx" and preferred == "word-body":
+        return preferred
     if preferred != expected[suffix]:
         raise ResearchInputError(f"incorrect local extractor for {suffix}: use {expected[suffix]}")
     return preferred
@@ -121,7 +123,11 @@ def _prepare_local(path: Path, preferred: str, prepared: PreparedDocument | None
 
 def _extract_local(path: Path, preferred: str):
     """Return only the extraction for callers reproducing a saved review session."""
-    return _prepare_local(path, preferred, None).extraction
+    requested = "pypdf" if preferred == "PyPDF2" else preferred
+    extraction = _prepare_local(path, requested, None).extraction
+    if extraction.extractor_used != preferred:
+        raise ResearchInputError(f"Saved extractor {preferred} differs from available extractor {extraction.extractor_used}.")
+    return extraction
 
 
 def _observations(text: str, records: list[dict], eligible: bool, limit: int) -> list[dict]:
@@ -494,7 +500,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--date", help="YYYY-MM-DD; provide for deterministic report dates")
     parser.add_argument("--criteria-template", action="store_true", help="include unfilled records for all eight LAIF criteria")
     parser.add_argument("--review-file", type=Path, help="Optional human analyst findings from prior review template")
-    parser.add_argument("--extractor", choices=("auto-local", "builtin", "python-docx", "pypdf"), default="auto-local")
+    parser.add_argument("--extractor", choices=("auto-local", "builtin", "python-docx", "word-body", "pypdf"), default="auto-local")
     parser.add_argument("--max-quotes", type=int, default=8, help="1–12 exact extracted passages")
     parser.add_argument("--output-dir", type=Path, default=Path("laif_outputs/research"))
     parser.add_argument("--preview", action="store_true", help="Print report without writing any file")
