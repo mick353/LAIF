@@ -13,6 +13,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
@@ -141,8 +142,42 @@ def unread_ranges(windows, offsets):
              "end_offset": offsets[end]} for start, end in result]
 
 
+def verify_request(receipt, row, text, source, method):
+    verify_receipt(receipt, row, text, source, method)
+    protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
+    if protocol != method["reading_protocol"]:
+        raise IdentityError("Window reading profile differs from this scan.")
+    passage = text[row["start_offset"]:row["end_offset"]]
+    payload = reader.make_payload(method["component_id"], passage, method["model"], method["options"], protocol)
+    if receipt["method"]["request_sha256"] != reader.sha(reader.encoded(payload)):
+        raise IdentityError("Window request differs from this passage, component or model.")
+
+
+def previous_readings(path, original, source, method):
+    # The offline review command validates the previous coverage, plan, method identity and every receipt.
+    from scripts.laif_review_local_scan import verify
+
+    raw = path.read_bytes()
+    previous = json.loads(raw)
+    verify(previous, original)
+    if previous["integrity_errors"] or previous["source"] != source:
+        raise ValueError("The previous scan has an unverified or different source.")
+    old_method = previous["method"]
+    # A previous scanner wrapper may differ. Its actual windows and individual
+    # model requests must still match this reader, its pinned weights and rubric.
+    for key, expected in method.items():
+        if key in {"max_windows", "scanner_sha256"}:
+            continue
+        actual = (old_method.get(key, reader.ORIGINAL_PROTOCOL) if key == "reading_protocol" else old_method[key])
+        if actual != expected:
+            raise ValueError(f"Previous scan has a different {key}. Use the same reading settings.")
+    return ({w["window_id"]: w["receipt"] for w in previous["windows"] if w["status"] == "read"},
+            reader.sha(raw))
+
+
 def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
-         max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL):
+         max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
+         checkpoint=None, resume_from=None, progress=None):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
@@ -197,6 +232,14 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             method.update(pinned)
         except READ_ERRORS as exc:
             blocked = f"Could not identify the requested local model and runtime: {exc}"
+    previous = {}
+    recovery = {"checkpoint_windows": [], "previous_scan_windows": [], "new_model_windows": []}
+    if pinned is not None:
+        if resume_from is not None:
+            previous, recovery["previous_scan_sha256"] = previous_readings(Path(resume_from), path, source, method)
+        if checkpoint is not None:
+            checkpoint.bind(source, method)
+    recovering = checkpoint is not None or resume_from is not None
     for row in windows:
         if row["status"] == "withheld":
             continue
@@ -207,9 +250,31 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             row.update(status="deferred", reason="The requested maximum number of model windows was reached.")
             continue
         attempted += 1
+        number = row["window_id"]
+        def check(candidate):
+            verify_request(candidate, row, text, source, method)
+
+        receipt = checkpoint.get(number, check) if checkpoint is not None else None
+        if receipt is not None:
+            recovery["checkpoint_windows"].append(number)
+        elif number in previous:
+            receipt = previous[number]
+            check(receipt)
+            if checkpoint is not None:
+                checkpoint.put(number, receipt)
+            recovery["previous_scan_windows"].append(number)
+        if receipt is not None:
+            row.update(status="read", receipt=receipt)
+            if progress:
+                progress(row, len(windows), "reused verified reading")
+            continue
+        if recovering:
+            recovery["new_model_windows"].append(number)
+        if progress:
+            progress(row, len(windows), "reading")
         try:
             receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
-            verify_receipt(receipt, row, text, source, method)
+            verify_request(receipt, row, text, source, method)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
             blocked = str(exc)
@@ -217,7 +282,14 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             row.update(status="identity_mismatch", reason=blocked)
         except READ_ERRORS as exc:
             row.update(status="failed", reason=f"{type(exc).__name__}: {exc}")
+        if row["status"] == "read" and checkpoint is not None:
+            checkpoint.put(number, receipt)
+        if progress:
+            progress(row, len(windows), row["status"])
 
+    if recovering:
+        recovery["damaged_checkpoint_windows"] = list(checkpoint.repairs) if checkpoint is not None else []
+        report["processing_history"] = recovery
     try:
         if sha256_file(path) != source_hash:
             raise IdentityError("Original source bytes changed during the scan.")
@@ -253,6 +325,11 @@ def main(argv=None):
     parser.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES,
                         help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
     parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
+    parser.add_argument("--checkpoint", type=Path,
+                        help="Save and reuse completed windows in this local SQLite file")
+    parser.add_argument("--resume-from", type=Path,
+                        help="Reuse verified completed windows from an earlier JSON scan of this source")
+    parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
     parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
@@ -263,10 +340,33 @@ def main(argv=None):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
             raise ValueError("The output directory must already exist.")
-        report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
-                      args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile])
-        reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+        if args.resume_from is not None and not args.resume_from.is_file():
+            raise ValueError("The previous scan must be an existing JSON file.")
+        if args.checkpoint is not None:
+            reserved = [Path(str(args.checkpoint) + ext).resolve() for ext in ("", "-journal", "-wal", "-shm")]
+            for other in (args.source, args.output, args.resume_from):
+                if other is not None and any(p == other.resolve() or
+                        (p.exists() and other.exists() and p.samefile(other)) for p in reserved):
+                    raise ValueError("The checkpoint and its SQLite sidecars must be distinct from "
+                                     "the source, output and previous scan.")
+
+        def show(row, total, message):
+            print(f"Window {row['window_id']}/{total}, lines {row['start_line']}-{row['end_line']} | {message}",
+                  file=sys.stderr, flush=True)
+
+        progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
+        with open_checkpoint(args.checkpoint) as checkpoint:
+            report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
+                          args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress)
+            reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
+        if "processing_history" in report:
+            history = report["processing_history"]
+            reused = len(history["checkpoint_windows"]) + len(history["previous_scan_windows"])
+            print(f"Reused {reused} verified windows; requested {len(history['new_model_windows'])} model readings "
+                  f"this run. Damaged checkpoint entries retained for inspection: {len(history['damaged_checkpoint_windows'])}.",
+                  file=sys.stderr)
         return 0 if report["coverage"]["all_windows_read"] else 1
     except READ_ERRORS as exc:
         parser.exit(2, f"Cannot create local scan: {exc}\n")
