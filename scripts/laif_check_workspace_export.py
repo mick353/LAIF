@@ -18,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.laif_process_document import ExtractionError, RUN_RECEIPT_SUFFIX, check_assessment_receipt
+from laif_spec import ASSESSMENT_CRITERIA
 
 
 # The Workspace writer caps file contents at 32 MiB. Allow room for the inventory
@@ -127,6 +128,14 @@ def _check_markdown(content, revision, source_hash, files):
     return "HEADER_AND_EMBEDDED_BODY_MATCH"
 
 
+def _artifact_copy(run, key, suffix, files):
+    copies = [value for name, value in files.items() if name.endswith(suffix)]
+    artifact = _mapping(run.get(key), f"Run {key}")
+    if len(copies) != 1 or _read_json(copies[0].encode("utf-8"), key) != artifact:
+        raise ExportError(f"The run's {key} differs from its individual artifact.")
+    return artifact
+
+
 def _check_shared_extraction(run, source_hash, files):
     checks = run.get("checks")
     if not isinstance(checks, dict) or "shared_extraction_match" not in checks:
@@ -140,11 +149,7 @@ def _check_shared_extraction(run, source_hash, files):
     artifacts = {}
     for key, suffix in (("payload", ".laif.json"), ("research", ".research_data.json"),
                         ("bundle", "analyst_bundle.json")):
-        copies = [value for name, value in files.items() if name.endswith(suffix)]
-        artifact = _mapping(run.get(key), f"Shared extraction {key}")
-        if len(copies) != 1 or _read_json(copies[0].encode("utf-8"), key) != artifact:
-            raise ExportError(f"The run's {key} differs from its individual artifact.")
-        artifacts[key] = artifact
+        artifacts[key] = _artifact_copy(run, key, suffix, files)
     payload, research, bundle = (artifacts[key] for key in ("payload", "research", "bundle"))
     processing = _mapping(payload.get("processing_metadata"), "Processing metadata")
     research_source = _mapping(research.get("source"), "Research source")
@@ -221,7 +226,189 @@ def _check_run_receipt(run, source_hash):
     return "MATCH", count
 
 
-def _check_package(package, *, source=None, report_bytes=None, read_artifact=None):
+_NOTE_POSITIONS = {
+    "supports": "The passage supports this reading", "different": "I read the evidence differently",
+    "needs_evidence": "More evidence needed", "outside_scope": "Outside this review",
+}
+
+
+def _note_criteria(run):
+    research = _mapping(run.get("research", {}), "Run research")
+    payload = _mapping(run.get("payload", {}), "Run payload")
+    result = _mapping(payload.get("assessment_result", {}), "Assessment result")
+    submitted = _mapping(result.get("submitted_review") or {}, "Submitted review")
+    authored = _mapping(research.get("criteria_review") or submitted.get("criteria_review") or {}, "Authored review")
+    if "criteria" in authored:
+        criteria = {}
+        for row in _records(authored["criteria"], "Authored criteria"):
+            key = row.get("criterion_id")
+            if not isinstance(key, str) or key in criteria:
+                raise ExportError("An authored criterion has a missing or duplicate ID.")
+            criteria[key] = (row.get("determination"), list(_records(row.get("source_excerpts", []), "Source excerpts")))
+        return criteria
+    method = _mapping(research.get("automatic_criteria") or result.get("automatic_criteria") or {}, "Automatic checks")
+    if method.get("schema") != "laif.automatic-criteria.v1":
+        return {key: ("NOT_ASSESSED", []) for key in ASSESSMENT_CRITERIA}
+    criteria = {}
+    for row in _records(method.get("criteria"), "Automatic criteria"):
+        key = row.get("criterion_id")
+        if not isinstance(key, str) or key in criteria:
+            raise ExportError("An automatic criterion has a missing or duplicate ID.")
+        passages = []
+        for i, component in enumerate(_records(row.get("components"), "Criterion components"), 1):
+            for j, witness in enumerate(_records(component.get("witnesses"), "Component witnesses"), 1):
+                passages.append({**witness, "evidence_id": f"AUTO-{key}-{i}-{j}"})
+        criteria[key] = (row.get("determination"), passages)
+    return criteria
+
+
+def _note_witness_location(witness, passages, text, document_id):
+    start, end, quote = (witness.get(key) for key in ("start", "end", "quote"))
+    if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
+            or text[start:end] != quote):
+        return None
+    if witness.get("kind") == "reviewer":
+        # The browser stores code-point offsets but limits pasted input in UTF-16 units.
+        line = 1 + text.count("\n", 0, start)
+        if (len(quote.encode("utf-16-le")) <= 2000 and witness.get("id") == f"REVIEW-{start}"
+                and type(witness.get("line")) is int and witness["line"] == line
+                and text.find(quote) == start and text.find(quote, start + 1) < 0):
+            return f"Text line {line}"
+        return None
+    if witness.get("kind") != "engine" or "line" in witness:
+        return None
+    for passage in passages:
+        if (passage.get("evidence_id") != witness.get("id")
+                or (passage.get("start_char"), passage.get("end_char"), passage.get("exact_quote")) != (start, end, quote)
+                or passage.get("sourceRef") and passage["sourceRef"] != document_id):
+            continue
+        location = _mapping(passage.get("source_location") or {}, "Passage location")
+        pages = location.get("pdf_page_markers") or []
+        line = location.get("extracted_line") or passage.get("extracted_line")
+        parts = [f"Extracted PDF page {', '.join(map(str, pages))}" if pages else None,
+                 location.get("section"), f"Text line {line}" if line else None]
+        return " · ".join(str(part) for part in parts if part) or "Source location not supplied"
+    return None
+
+
+def _note_inline(value):
+    escaped = re.sub(r"([\\\x60*_{}\[\]()#+!|<>])", r"\\\1", value)
+    return re.sub(r"\r?\n", " ", escaped)
+
+
+def _check_note_markdown(content, notes, current, locations, label, embedded_body):
+    # Scope the comparison to the Workspace-authored section. Source quotations elsewhere
+    # can contain the same words, and finding them in the engine body proves nothing here.
+    heading = "\n## Workspace reviewer notes by check\n"
+    text = content.decode("utf-8-sig").replace("\r\n", "\n")
+    if embedded_body:
+        text = text.partition(embedded_body.replace("\r\n", "\n"))[2]
+    marker_count = text.count(heading)
+    if not notes and not marker_count:
+        return
+    if marker_count > 1:
+        raise ExportError(f"{label} repeats the Workspace criterion notes section.")
+    _, marker, section = text.partition(heading)
+    if not marker:
+        raise ExportError(f"{label} is missing the criterion notes.")
+    section = section.split("\n## ", 1)[0]
+    blocks = re.split(r"(?m)^### ([\w.]+) · [^\n]*\n", section)[1:]
+    keys = blocks[::2]
+    if len(keys) != len(notes) or set(keys) != set(notes):
+        raise ExportError(f"{label} lists different criterion notes from the package.")
+    for key, block in zip(keys, blocks[1::2]):
+        note = notes[key]
+        status = ("Current for this source and extraction" if key in current else
+                  "Earlier note · verify source and finding before relying on it")
+        lines = block.strip("\n").split("\n")
+        expected = [f"- Status: {status}", f"- Reviewer’s reading: {_NOTE_POSITIONS[note['position']]}",
+                    f"- Reason or request: {_note_inline(note['reason'])}",
+                    f"- Recorded by: {_note_inline(note.get('reviewer') or 'Reviewer name not recorded')}",
+                    f"- Recorded at: {_note_inline(note.get('at') or 'Time not recorded')}"]
+        if lines[:5] != expected:
+            raise ExportError(f"{label} disagrees with the recorded reading or current status for {key}.")
+        remainder = [line for line in lines[5:] if line]
+        witness = note["witness"] if key in current else None
+        if witness is None:
+            if remainder:
+                raise ExportError(f"{label} adds evidence to an unquoted or earlier note for {key}.")
+            continue
+        origin = "Reviewer-located passage" if witness["kind"] == "reviewer" else "Linked engine passage"
+        passage = f"- {origin}: {_note_inline(witness['id'])} · {_note_inline(locations[key])}"
+        quoted = ["> " + _note_inline(line) for line in re.split(r"\r?\n", witness["quote"])]
+        if remainder != [passage, *quoted]:
+            raise ExportError(f"{label} displays a different passage for {key}.")
+
+
+def _check_criterion_notes(package, run, extraction_status, files, reports):
+    review = run.get("review")
+    recorded = isinstance(review, dict) and "criterionNotes" in review
+    notes = _mapping(review["criterionNotes"], "Criterion notes") if recorded else {}
+    receipt = {"status": "NONE_RECORDED" if recorded else "NOT_RECORDED",
+               "current": [], "earlier": {}, "passages_verified": 0, "markdown_copies_verified": 0}
+    body = next((contents for name, contents in files.items() if name.endswith(".laif.md")), "")
+    if not notes:
+        if run["kind"] == "browser_pipeline":
+            for label, content in reports:
+                if content is not None:
+                    _check_note_markdown(content, {}, [], {}, label, body if label == "Full report" else "")
+        return receipt
+    if run["kind"] != "browser_pipeline":
+        raise ExportError("Criterion notes are only supported on automated assessments.")
+    if extraction_status != "MATCH":
+        # Older runs can receive new notes. Check their retained assessment copies
+        # even if the engine did not issue a shared-extraction receipt at that time.
+        for key, suffix in (("research", ".research_data.json"), ("payload", ".laif.json")):
+            if key in run or any(name.endswith(suffix) for name in files):
+                _artifact_copy(run, key, suffix, files)
+    criteria = _note_criteria(run)
+    text = run.get("extractedText")
+    identity = {"sourceSha256": run["sourceSha256"], "revision": run["revision"],
+                "extractedTextSha256": hashlib.sha256(text.encode("utf-8")).hexdigest()
+                if isinstance(text, str) else None}
+    operator = review.get("extractionReview")
+    checked = (isinstance(text, str) and bool(text) and package.get("source_metadata") is not None and isinstance(operator, dict)
+               and all(operator.get(k) == v for k, v in identity.items()))
+    locations = {}
+    for key, value in notes.items():
+        note = _mapping(value, "Criterion note")
+        if (key not in criteria or note.get("criterionId") != key or not isinstance(note.get("position"), str)
+                or note["position"] not in _NOTE_POSITIONS or not isinstance(note.get("reason"), str)
+                or not note["reason"].strip() or len(note["reason"].encode("utf-16-le")) > 2400
+                or not isinstance(note.get("determination"), str) or not note["determination"]
+                or not isinstance(note.get("reviewer", ""), str) or not isinstance(note.get("at", ""), str)
+                or "witness" not in note):
+            raise ExportError(f"Invalid criterion, reading or review record for {key}.")
+        determination, passages = criteria[key]
+        binding = _mapping(note.get("identity"), f"{key} note identity")
+        differing = [k for k, v in {**identity, "runId": run["id"]}.items() if binding.get(k) != v]
+        if differing or not checked or note.get("determination") != determination:
+            if not checked:
+                differing.append("operator extraction check")
+            if note.get("determination") != determination:
+                differing.append("criterion determination")
+            receipt["earlier"][key] = differing
+            continue
+        witness = note["witness"]
+        if witness is not None:
+            location = _note_witness_location(_mapping(witness, f"{key} passage"), passages, text, run.get("documentId"))
+            if location is None:
+                raise ExportError(f"The {key} note passage does not match its criterion and exact source location.")
+            locations[key] = location
+            receipt["passages_verified"] += 1
+        receipt["current"].append(key)
+    for label, content in reports:
+        if content is not None:
+            _check_note_markdown(content, notes, receipt["current"], locations, label, body if label == "Full report" else "")
+            receipt["markdown_copies_verified"] += 1
+    needs_review = bool(receipt["earlier"]) or any(notes[key]["position"] == "needs_evidence" for key in receipt["current"])
+    if needs_review and package.get("review_status") == "OPERATOR_REVIEW_RECORDED_NOT_INDEPENDENT_CERTIFICATION":
+        raise ExportError("The package claims a completed review despite outstanding criterion notes.")
+    receipt["status"] = "EARLIER_NOTES_PRESENT" if receipt["earlier"] else "CURRENT"
+    return receipt
+
+
+def _check_package(package, *, source=None, report_bytes=None, brief_bytes=None, read_artifact=None):
     if package.get("workspace_export_schema") != "laif.workspace-export.v1":
         raise ExportError("Choose a JSON package from Workspace Reports & export.")
     run = _mapping(package.get("run"), "Assessment run")
@@ -248,6 +435,8 @@ def _check_package(package, *, source=None, report_bytes=None, read_artifact=Non
         raise ExportError("An automated assessment must contain one embedded full report.")
     extraction_status, quote_count = _check_shared_extraction(run, source_hash, files)
     receipt_status, receipt_count = _check_run_receipt(run, source_hash)
+    notes = _check_criterion_notes(package, run, extraction_status, files,
+                                   (("Full report", report_bytes), ("Review brief", brief_bytes)))
     source_status = "NOT_REQUESTED"
     if source is not None:
         if not source.is_file():
@@ -277,6 +466,7 @@ def _check_package(package, *, source=None, report_bytes=None, read_artifact=Non
         "markdown_report": markdown_status,
         "shared_extraction": extraction_status,
         "quotation_spans_verified": quote_count,
+        "criterion_notes": notes,
         "assessment_receipt": receipt_status,
         "assessment_receipt_files_verified": receipt_count,
         "embedded_artifacts": len(files),
@@ -322,6 +512,8 @@ def check_review_bundle(path, *, source=None):
         files = _files(run)
         if run.get("kind") == "browser_pipeline":
             core.add("review-brief.md")
+        if "reading-copy.html" in names:
+            core.add("reading-copy.html")
         expected = core | {f"files/{name}" for name in files}
         inventory = _mapping(manifest.get("files"), "Review ZIP inventory")
         if names != expected | {"manifest.json"} or set(inventory) != expected:
@@ -337,6 +529,7 @@ def check_review_bundle(path, *, source=None):
             if not isinstance(value, str) or not value or manifest.get(key) != value:
                 raise ExportError(f"Review ZIP identity differs from the assessment package: {key}.")
         result = _check_package(package, source=source, report_bytes=archive.read("report.laif.md"),
+                                brief_bytes=archive.read("review-brief.md") if "review-brief.md" in core else None,
                                 read_artifact=(lambda name: archive.read(f"files/{name}")) if files else None)
         return {**result, "bundle_files_verified": len(expected)}
 

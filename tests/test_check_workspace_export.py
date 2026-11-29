@@ -59,6 +59,7 @@ class WorkspaceExportTests(unittest.TestCase):
         self.assertEqual(result["artifact_files_verified"], 1)
         self.assertEqual(result["shared_extraction"], "NOT_RECORDED")
         self.assertEqual(result["assessment_receipt"], "NOT_RECORDED")
+        self.assertEqual(result["criterion_notes"]["status"], "NOT_RECORDED")
         self.assertEqual(self.artifact_path.read_bytes(), self.body.encode("utf-8"))
 
     def shared_assessment(self):
@@ -93,6 +94,126 @@ class WorkspaceExportTests(unittest.TestCase):
                                      source=self.source_path)
         self.assertEqual(result["shared_extraction"], "MATCH")
         self.assertEqual(result["quotation_spans_verified"], 2)
+
+    def assessment_with_note(self, kind="reviewer"):
+        run = self.shared_assessment()
+        for automatic in (run["research"]["automatic_criteria"], run["payload"]["assessment_result"]["automatic_criteria"]):
+            automatic["schema"] = "laif.automatic-criteria.v1"
+            automatic["criteria"][0].update(criterion_id="A.1", determination="PARTIAL_SUPPORT")
+            automatic["criteria"][0]["components"][0]["witnesses"][0]["extracted_line"] = 1
+        self.write_shared_artifacts(run)
+        identity = {"sourceSha256": self.digest, "revision": self.revision,
+                    "extractedTextSha256": run["research"]["source"]["extracted_text_sha256"]}
+        witness = {"kind": kind, "start": 2, "end": len(run["extractedText"]), "quote": run["extractedText"][2:]}
+        if kind == "engine":
+            witness["id"] = "AUTO-A.1-1-1"
+        else:
+            witness.update(id="REVIEW-2", line=1)
+        note = {"criterionId": "A.1", "determination": "PARTIAL_SUPPORT", "position": "needs_evidence",
+                "reason": "Check the real [record].", "reviewer": "", "at": "2026-11-27T03:00:00Z",
+                "identity": {**identity, "runId": run["id"]}, "witness": witness}
+        run["review"] = self.package["report_quality_review"] = {"extractionReview": identity, "criterionNotes": {"A.1": note}}
+        self.package["review_status"] = "DRAFT_REVIEW_REQUIRED"
+        return run, note
+
+    def note_section(self, *, earlier=False, passage="reviewer"):
+        lines = ["", "## Workspace reviewer notes by check", "", "### A.1 · Structural Transparency", "",
+                 "- Status: " + ("Earlier note · verify source and finding before relying on it"
+                                 if earlier else "Current for this source and extraction"),
+                 "- Reviewer’s reading: More evidence needed", r"- Reason or request: Check the real \[record\].",
+                 "- Recorded by: Reviewer name not recorded", "- Recorded at: 2026-11-27T03:00:00Z"]
+        if passage:
+            lines.extend(["- Linked engine passage: AUTO-A.1-1-1 · Text line 1" if passage == "engine"
+                          else "- Reviewer-located passage: REVIEW-2 · Text line 1", "", "> Explain the decision."])
+        return "\n".join(lines) + "\n"
+
+    def bundle_with_notes(self, run, full, brief):
+        self.write_report(self.body + full)
+        artifacts = self.write_shared_artifacts(run)
+        return self.write_bundle(edits={**artifacts, "review-brief.md": ("# Brief\n" + brief).encode("utf-8")})
+
+    def test_both_passage_origins_and_unquoted_notes_in_both_downloads(self):
+        for origin in ("reviewer", "engine", None):
+            with self.subTest(origin=origin):
+                run, note = self.assessment_with_note(origin or "reviewer")
+                if origin is None:
+                    note["witness"] = None
+                section = self.note_section(passage=origin)
+                checked = check_review_bundle(self.bundle_with_notes(run, section, section))
+                self.assertEqual(checked["criterion_notes"], {"status": "CURRENT", "current": ["A.1"], "earlier": {},
+                                 "passages_verified": int(origin is not None), "markdown_copies_verified": 2})
+                self.assertEqual(checked["quotation_spans_verified"], 2)
+
+    def test_stale_bindings_and_withdrawn_extraction_check_are_separate_from_current_passages(self):
+        for field in ("runId", "revision", "sourceSha256", "extractedTextSha256", "determination", "extractionReview"):
+            with self.subTest(field=field):
+                run, note = self.assessment_with_note()
+                if field == "determination":
+                    note[field] = "NOT_ESTABLISHED"
+                elif field == "extractionReview":
+                    del run["review"][field]
+                else:
+                    note["identity"][field] = "earlier"
+                earlier = self.note_section(earlier=True, passage=None)
+                result = check_review_bundle(self.bundle_with_notes(run, earlier, earlier))["criterion_notes"]
+                self.assertEqual(result["status"], "EARLIER_NOTES_PRESENT")
+                self.assertIn("A.1", result["earlier"])
+                self.assertEqual(result["passages_verified"], 0)
+                with self.assertRaisesRegex(ExportError, "current status"):
+                    check_review_bundle(self.bundle_with_notes(run, self.note_section(), earlier))
+                with self.assertRaisesRegex(ExportError, "adds evidence"):
+                    check_review_bundle(self.bundle_with_notes(run, earlier, self.note_section(earlier=True)))
+
+    def test_wrong_exact_source_line_offset_kind_and_criterion_link_are_detected_in_json(self):
+        for kind, field, wrong in (("reviewer", "start", 3), ("reviewer", "line", True), ("reviewer", "id", "REVIEW-3"),
+                                   ("reviewer", "quote", "Different"), ("reviewer", "kind", "foreign"),
+                                   ("engine", "id", "AUTO-Q1-1-1"), ("engine", "start", True)):
+            with self.subTest(kind=kind, field=field):
+                _, note = self.assessment_with_note(kind)
+                note["witness"][field] = wrong
+                self.write_package()
+                with self.assertRaisesRegex(ExportError, "criterion and exact source location"):
+                    check_export(self.package_path)
+        _, note = self.assessment_with_note()
+        note["witness"].update(start=2, end=3, quote="E")  # Unique in the retained text.
+        self.write_package()
+        self.assertEqual(check_export(self.package_path)["criterion_notes"]["passages_verified"], 1)
+        # Use the first repeated 'e'; an exact span alone cannot identify a pasted quotation.
+        text = self.package["run"]["extractedText"]
+        first = text.index("e")
+        note["witness"].update(start=first, end=first + 1, quote="e", id=f"REVIEW-{first}")
+        self.write_package()
+        with self.assertRaisesRegex(ExportError, "criterion and exact source location"):
+            check_export(self.package_path)
+
+    def test_rebuilt_zip_must_keep_note_copies_consistent(self):
+        run, note = self.assessment_with_note()
+        section = self.note_section()
+        for before, after, message in (("Explain the decision.", "Explain something else.", "different passage"),
+                                       ("Check the real", "Do not check the", "recorded reading"),
+                                       ("REVIEW-2", "REVIEW-3", "different passage"),
+                                       ("Text line 1", "Text line 4", "different passage")):
+            with self.subTest(before=before), self.assertRaisesRegex(ExportError, message):
+                check_review_bundle(self.bundle_with_notes(run, section, section.replace(before, after)))
+        self.package["review_status"] = "OPERATOR_REVIEW_RECORDED_NOT_INDEPENDENT_CERTIFICATION"
+        self.write_package()
+        with self.assertRaisesRegex(ExportError, "outstanding criterion notes"):
+            check_export(self.package_path)
+        del run["review"]["criterionNotes"]["A.1"]
+        with self.assertRaisesRegex(ExportError, "lists different criterion notes"):
+            check_review_bundle(self.bundle_with_notes(run, section, section))
+
+    def test_older_assessment_with_new_note_requires_matching_individual_assessment(self):
+        run, _ = self.assessment_with_note("engine")
+        del run["checks"]["shared_extraction_match"]
+        self.write_package()
+        result = check_export(self.package_path)
+        self.assertEqual(result["shared_extraction"], "NOT_RECORDED")
+        self.assertEqual(result["criterion_notes"]["passages_verified"], 1)
+        run["research"]["automatic_criteria"]["criteria"][0]["determination"] = "SOURCE_CONFLICT"
+        self.write_package()
+        with self.assertRaisesRegex(ExportError, "differs from its individual artifact"):
+            check_export(self.package_path)
 
     def test_rejects_inconsistent_extraction_even_with_a_rebuilt_zip_manifest(self):
         for change, message in (
@@ -217,6 +338,13 @@ class WorkspaceExportTests(unittest.TestCase):
         self.assertEqual(result['artifact_files_verified'], 1)
         self.assertEqual(result['source_file'], 'SOURCE_BYTES_MATCH')
         self.assertFalse((self.root / 'manifest.json').exists())
+
+    def test_optional_html_reading_copy_is_included_in_the_verified_inventory(self):
+        contents = {"reading-copy.html": b"<!doctype html><title>Private reading copy</title>"}
+        result = check_review_bundle(self.write_bundle(edits=contents))
+        self.assertEqual(result["bundle_files_verified"], 6)
+        with self.assertRaisesRegex(ExportError, "differs from its manifest: reading-copy.html"):
+            check_review_bundle(self.write_bundle(edits=contents, after_manifest={"reading-copy.html": b"changed"}))
 
     def test_receipt_detects_changed_engine_output_with_rebuilt_zip_inventory(self):
         self.source_path.write_text("The provider must maintain a log of incidents for review by the risk committee.",

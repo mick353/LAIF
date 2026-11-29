@@ -126,6 +126,17 @@ report and dossier use the same extracted text and the retained quotations
 match that text. `quotation_spans_verified` gives the count. Older exports
 can return `NOT_RECORDED` because they lack this processing record.
 
+The separate `criterion_notes` result lists each current reviewer note and
+any earlier notes that need checking again. `passages_verified` counts
+current note links that match the retained text. A reviewer-located passage
+must occur exactly once at its recorded line and offsets. A selected engine
+passage must also belong to that check. A current note can record a reading
+without quoting a passage. Earlier notes receive no verified passage count.
+For a review ZIP the checker compares the displayed notes in the full report
+and brief with the structured assessment. An optional offline HTML reading
+copy is included in the ZIP file count and hash checks. The reviewer’s
+attribution and substantive judgment still require separate evidence.
+
 Use `--source path/to/original.pdf` with the ZIP to verify the original
 document's SHA-256 separately. The same checker accepts a standalone JSON
 package:
