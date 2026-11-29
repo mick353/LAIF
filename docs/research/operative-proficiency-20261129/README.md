@@ -6,6 +6,10 @@ A local language model read the same new passages as the standard rules. Across 
 
 Every quotation the local reader offered on the new packet matched the source exactly. Seven of eight supported the direction assigned to them in their immediate context. One authentic quote about asking another organisation to reconsider was treated as authority to change the outcome. On the previously exposed service policies, seven of fourteen quotations established the intended conclusion. These errors matter to anyone relying on a finding about who can act. No independent human consensus labels or operational outcomes were collected. Do not combine packets, treat multiple judgments from one document as independent, or read the fractions as a population accuracy estimate.
 
+## Does a more specific question improve the reading?
+
+The original and revised local readers both saw eleven fresh passages with the same three questions about reasons, access and revision authority. The original reader matched eight judgments and the revision matched seven. Both recognised five of seven decisive cases. The revision found one additional express exclusion, missed one affirmative obligation, and issued two unsupported denials. Two revised readings failed the quotation checks and stayed in the denominator. Seven of each reader's eleven exact quotations established the direction assigned in context. This targeted comparison does not establish an overall advantage for either reader. [Prospective paired study and error analysis](packet-e/REPORT.md)
+
 ## Reading a complete complaint procedure
 
 We also asked the local reader to start at the beginning of the ACT Ombudsman's public complaints procedure and find relevant wording across the entire article. It located both promises to give reasons and the express limit on the office's power. It also treated a general promise of information as a promise of reasons. The revised reader corrected which body could overturn the decision. The same page had already exposed that error. All four scans covered every one of the 60 extracted lines. [Full-article test and exact evidence locations](whole-article/README.md)

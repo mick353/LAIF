@@ -11,6 +11,7 @@ A superseded-by relation requires a specific replacement receipt.
 
 | Record | Status | Evidence scope |
 |---|---|---|
+| [29 November service decisions and reasons](../research/operative-proficiency-20261129/packet-e/REPORT.md) | Local study | A frozen test of two local readers on eleven new passages. The [whole-article check](../research/operative-proficiency-20261129/whole-article/README.md) separately tested end-to-end discovery. |
 | [29 November documentary reasoning study](../research/operative-proficiency-20261129/README.md) | Local research | Four prespecified packets distinguish eligibility, correct direction, exact quotation and contextual meaning. Includes a local-model test and separate replays on disclosed cases. |
 | [29 November Workspace v38 reader](CURRENT.md#source-eligibility-and-exact-wording-in-the-workspace-reader-29-november-2026) | Private deployment and local checks | Source-gated findings, exact operative wording, historical records and downloads. Signed-in v38 acceptance remains open. |
 | [25 November original EU Act passage check](2026-11-25-eu-context-layout/README.md) | Dated source check | Eight context spans on nine rendered pages, stored hashes and page-text matches |

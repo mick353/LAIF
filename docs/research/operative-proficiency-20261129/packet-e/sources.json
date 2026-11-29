@@ -1,0 +1,44 @@
+{
+  "child": {
+    "title": "UK Child Maintenance Service, How we work out child maintenance, decision disputes",
+    "url": "https://www.gov.uk/government/publications/how-we-work-out-child-maintenance/how-we-work-out-child-maintenance",
+    "jurisdiction": "UK",
+    "type": "Claimant service guide"
+  },
+  "tax": {
+    "title": "UK Valuation Office, Challenge your Council Tax band, after a challenge",
+    "url": "https://www.gov.uk/challenge-council-tax-band/after-you-make-challenge",
+    "jurisdiction": "England and Wales as scoped by issuer",
+    "type": "Property review procedure"
+  },
+  "study": {
+    "title": "Student Loans Company, Student Finance England appeals procedure",
+    "url": "https://www.gov.uk/guidance/appeals-procedure",
+    "jurisdiction": "England",
+    "type": "Appeal service instructions"
+  },
+  "cancel": {
+    "title": "UK Visas and Immigration, Cancel your visa, immigration or citizenship application",
+    "url": "https://www.gov.uk/cancel-visa",
+    "jurisdiction": "United Kingdom",
+    "type": "Pending application cancellation instructions"
+  },
+  "art": {
+    "title": "NSW Government, Downing Centre First Nations Art Commissions, application and notification guidelines",
+    "url": "https://www.nsw.gov.au/grants-and-funding/downing-centre-first-nations-art-commissions%E2%80%8B-eoi",
+    "jurisdiction": "New South Wales, Australia",
+    "type": "Official expression-of-interest procedure"
+  },
+  "ballot": {
+    "title": "UK Visas and Immigration, India Young Professionals Scheme visa, ballot system",
+    "url": "https://www.gov.uk/guidance/india-young-professionals-scheme-visa-ballot-system",
+    "jurisdiction": "United Kingdom",
+    "type": "Ballot applicant guidance"
+  },
+  "benefit": {
+    "title": "Department for Work and Pensions, Challenge a benefit decision, before you start",
+    "url": "https://www.gov.uk/mandatory-reconsideration/before-you-start",
+    "jurisdiction": "UK; responsibilities as described by issuer",
+    "type": "Claimant-facing decision explanation procedure"
+  }
+}

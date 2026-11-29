@@ -1,0 +1,65 @@
+{
+  "child": {
+    "observed_utc": "2026-11-29T07:35:46.389141+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "52a46f7696fac486a7078e9647b6c3f2f090a728777e8f377d4a79c70c96aa0e",
+    "raw_sha256": "83495576feab8f7544119ea0a90c5803c69af50f34fa58fddfcc45c891e9ef11",
+    "error": null
+  },
+  "tax": {
+    "observed_utc": "2026-11-29T07:35:44.901502+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "9f99e735bfc1f575dcec26dea39217d58e175891b0d3d772761713360ec8620e",
+    "raw_sha256": "1d795ecb6cf70c6b8db8032431eb585d122b4bc4f4ab98ea97799df862de8b0c",
+    "error": null
+  },
+  "study": {
+    "observed_utc": "2026-11-29T07:35:46.323156+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+    "raw_sha256": "0360b956de6ef6576cc3b34f3117f229124951afb09995d2ea362948425b50bc",
+    "error": null
+  },
+  "cancel": {
+    "observed_utc": "2026-11-29T07:35:44.856695+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "b42986ca345c27c1634cc9bf7c3ccacf75d393e02af8cf4108f4906d6797c6c7",
+    "raw_sha256": "e6ec585e761d5438fa4dda91d87ca7fbf760026bbe2df47d6fa99546dab2eb72",
+    "error": null
+  },
+  "art": {
+    "observed_utc": "2026-11-29T07:35:45.011912+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": true,
+    "normalized_sha256": "de693a3dae678ab34c66009cf9e87f4e772705d9fb14972fad352a46bcfd8e87",
+    "raw_sha256": "12a013469211935160749d225c0f8147ed1316a85bdffc33e6adc28afefebc73",
+    "error": null
+  },
+  "ballot": {
+    "observed_utc": "2026-11-29T07:35:46.352066+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "cc911075b7818956237609a834fb777a93a5f1afd4980bdd17b18bb4e89d2e46",
+    "raw_sha256": "d6768212041d51c734a23d70c0c8037d95323c8912cf3d994cf4a447574d69fb",
+    "error": null
+  },
+  "benefit": {
+    "observed_utc": "2026-11-29T07:35:46.676664+00:00",
+    "status": 200,
+    "normalized_match": true,
+    "raw_match": false,
+    "normalized_sha256": "fb8f66832070b793d4dd91de937bfc7aa627a8d76f2129041e1addb7ef1dc655",
+    "raw_sha256": "9c8afd14b5ba6b2fe52bb39e3b82c99fa96682b5fa0578ab28fec2b434b5eae9",
+    "error": null
+  }
+}
