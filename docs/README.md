@@ -12,6 +12,7 @@ are deliberately separate; neither workflow automatically synchronises with the 
 | Understand automated judgments | [Eight-criterion decision contract](governance/AUTOMATIC_CRITERIA.md) |
 | Prepare an attributed human assessment | [Substantive review](governance/SUBSTANTIVE_REVIEW.md) |
 | Write a source-bounded research report | [Scholarly reporting](research/SCHOLARLY_REPORTING.md) |
+| Assess how well the automatic method reads duties, rights and powers | [Coherence and transparency proficiency study](research/coherence-proficiency-20261129/README.md) |
 | Contribute code or sources | [Contributor guide](../CONTRIBUTING.md), [source contribution bridge](site/README.md) |
 | See release and acceptance status | [Current verified state](verification/CURRENT.md) |
 | Inspect earlier verification evidence | [Historical index](verification/INDEX.md), [quality guide](product/QUALITY.md) |

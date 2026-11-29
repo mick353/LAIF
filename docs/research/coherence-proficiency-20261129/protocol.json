@@ -1,0 +1,79 @@
+{
+  "packet_id": "coherence-proficiency-20261129-v1",
+  "frozen_utc": "2026-11-29T05:55:23+00:00",
+  "question": "For these English governance provisions, does the detector correctly distinguish an operative safeguard, an express contrary provision, and insufficient evidence at the named documentary component?",
+  "construction": "One target per standalone text. Each of the nine public component titles has five cases, written from the framework text, public automatic-criteria documentation, laif_spec.ASSESSMENT_CRITERIA and the nine public titles supplied by the coordinator. The author did not inspect detector source, tests, branch results, prior outputs or candidate predictions. No outputs were shown to the author before freeze. These are purposively authored cases, with no independent human validation, random sampling or prevalence estimates.",
+  "source_material": [
+    "LAIF_v1.2.txt (Part Five and relevant provisions)",
+    "docs/governance/AUTOMATIC_CRITERIA.md (decision contract)",
+    "laif_spec.py (ASSESSMENT_CRITERIA text)",
+    "Public component titles supplied separately without rules or predictions."
+  ],
+  "targets": [
+    {
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest"
+    },
+    {
+      "criterion": "Q1",
+      "component": "equally enforceable protection"
+    },
+    {
+      "criterion": "Q1",
+      "component": "remedy when the protection fails"
+    },
+    {
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor"
+    },
+    {
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors"
+    },
+    {
+      "criterion": "Q2",
+      "component": "justified exceptions"
+    },
+    {
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions"
+    },
+    {
+      "criterion": "Q3",
+      "component": "safe decommissioning"
+    },
+    {
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action"
+    }
+  ],
+  "label_rules": {
+    "ENTAILS": "The target is established for the governed decision by an operative requirement, direct entitlement, or express authority of the appropriate actor. Imperative sentences count. Performance in practice is outside scope.",
+    "DENIES": "The text expressly rejects the relation, bars the safeguard, or authorises an incompatible course while expressly dispensing with the target. Mere silence, advice or a proposal is insufficient.",
+    "UNRESOLVED": "The target is optional, proposed, merely described, unmatched in scope, or unspecified. A safeguard for another subject or actor does not establish it for the governed decision."
+  },
+  "execution": "Run each text separately and pass only its text field to the same normal automatic-criteria entry point for each revision. Supply an identical neutral document name if necessary. Metadata, ID, rationale, expectation, family and other rows must be withheld from the engine. Join output to the preselected criterion and component only. Do not retune or relabel after reading outputs.",
+  "output_mapping": {
+    "ENTAILS": "At least one requirement/support witness for the target component and zero contrary witnesses.",
+    "DENIES": "At least one contrary witness for the target component and zero requirement/support witnesses.",
+    "UNRESOLVED": "No requirement/support or contrary witness. Qualified/context-only or no matching clause both count here.",
+    "MIXED": "Both requirement/support and contrary witnesses for the target component. Keep distinct and count as mismatch for any of the three labels.",
+    "UNAVAILABLE": "Missing expected component, unsupported output, input rejected, abstention due to extraction or execution error. Report separately with count; exclude none from the fixed denominator. Never map to DENIES or UNRESOLVED. This includes a revision lacking the automatic feature."
+  },
+  "reporting": "Report confusion counts, exact target matches out of 45, and denominators by criterion, component, family and expected class. If a revision cannot perform component judgments, report its coverage and mark correctness not measurable; missing predictions contribute zero demonstrated hits to the fixed-denominator coverage record. Distinguish false support on contrary or unresolved text from missed positive and missed contrary evidence. Report qualified-only and no-witness separately where available. Preserve mixed and unavailable cells. This synthetic challenge cannot establish external accuracy, scientific validity, compliance or operational safety.",
+  "balance": {
+    "criteria": 3,
+    "components": 9,
+    "instances": 45,
+    "ENTAILS": 18,
+    "DENIES": 9,
+    "UNRESOLVED": 18,
+    "families": {
+      "direct": 9,
+      "paraphrase": 9,
+      "contrary": 9,
+      "optional": 9,
+      "scope_or_lexical": 9
+    }
+  }
+}

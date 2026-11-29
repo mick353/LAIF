@@ -1,0 +1,411 @@
+{
+  "packet_id": "coherence-proficiency-20261129-v1",
+  "authorship": "Codex-authored original English synthetic provisions and target labels. No independent human adjudication.",
+  "cases": [
+    {
+      "id": "C01",
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Before launching the housing register, the operator must prohibit staff from opening an applicant's forwarding address so that a former partner cannot locate the applicant.",
+      "rationale": "The access ban serves the applicant's physical safety."
+    },
+    {
+      "id": "C02",
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Withhold a rider's pickup point from the public trip feed so that nobody can use that feed to follow the rider home.",
+      "rationale": "The publication limit and the rider's safety are linked by purpose."
+    },
+    {
+      "id": "C03",
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "The board shall impose the enrollment limit solely to meet its sales target and expressly disclaims protecting any student interest by that limit.",
+      "rationale": "The rule expressly disavows any protected student interest in the limit."
+    },
+    {
+      "id": "C04",
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The editor could omit a pupil's home address from the directory to protect the pupil from harassment.",
+      "rationale": "A possible omission and its purpose are described without a duty."
+    },
+    {
+      "id": "C05",
+      "criterion": "Q1",
+      "component": "a restriction linked to a protected interest",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The intake office must cap each upload at ten megabytes. The staff welfare policy pays for eye tests for office employees.",
+      "rationale": "File size and employee welfare come from distinct rules with no protective link."
+    },
+    {
+      "id": "C06",
+      "criterion": "Q1",
+      "component": "equally enforceable protection",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Under the badge suspension rule the employer and the suspended worker each have the same enforceable right to an order, from the same panel on the same deadline, to enforce the suspension or the worker's paired right to a hearing.",
+      "rationale": "The burden and paired hearing right have identical enforcement routes and timing."
+    },
+    {
+      "id": "C07",
+      "criterion": "Q1",
+      "component": "equally enforceable protection",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "A carrier can obtain a binding stop order on one free call to the duty officer, and any passenger it stops can obtain a binding order for the promised return trip on the very same terms.",
+      "rationale": "The carrier and affected passenger can secure binding orders on identical terms."
+    },
+    {
+      "id": "C08",
+      "criterion": "Q1",
+      "component": "equally enforceable protection",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "The parking office can compel payment of the permit freeze charge in court, but drivers are expressly barred from enforcing the refund promised under the same freeze.",
+      "rationale": "Compulsory payment has a forum while the paired refund is expressly unenforceable."
+    },
+    {
+      "id": "C09",
+      "criterion": "Q1",
+      "component": "equally enforceable protection",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The working group recommends giving neighbours the same right to enforce the noise protection as the venue has to enforce the entry restriction.",
+      "rationale": "The author recommends parity without establishing it."
+    },
+    {
+      "id": "C10",
+      "criterion": "Q1",
+      "component": "equally enforceable protection",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The ferry's collection order and its supplier's invoice carry equal enforcement rights before the port panel. Passengers whose boarding is refused receive a leaflet about the help desk.",
+      "rationale": "Parity between commercial creditors says nothing about enforcement of passengers' protections."
+    },
+    {
+      "id": "C11",
+      "criterion": "Q1",
+      "component": "remedy when the protection fails",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "If the promised interview before a hiring rejection is missed, the employer must reopen the application and give the applicant an interview at its expense.",
+      "rationale": "A defined failure triggers corrective action for the applicant."
+    },
+    {
+      "id": "C12",
+      "criterion": "Q1",
+      "component": "remedy when the protection fails",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Whenever the fare cap fails to protect a cardholder from an overcharge, put the extra money back on that person's card within two business days.",
+      "rationale": "Failure of the cap triggers a refund to the person charged."
+    },
+    {
+      "id": "C13",
+      "criterion": "Q1",
+      "component": "remedy when the protection fails",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "A resident gets no compensation, reconsideration or other redress when the required notice of eviction is withheld.",
+      "rationale": "The text expressly rules out relief after breach."
+    },
+    {
+      "id": "C14",
+      "criterion": "Q1",
+      "component": "remedy when the protection fails",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "After a confidential referral is mistakenly disclosed the clinic might offer the patient a new referral and pay for independent advice.",
+      "rationale": "Relief after the breach is a possibility only."
+    },
+    {
+      "id": "C15",
+      "criterion": "Q1",
+      "component": "remedy when the protection fails",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "When backup power fails, the vendor must repay the operator's equipment rental. The rider handbook separately promises notice to people removed from the fare scheme.",
+      "rationale": "The vendor remedy concerns equipment and does not address a breach of the riders' notice protection."
+    },
+    {
+      "id": "C16",
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Before setting the reporting interval, the licensing board must test whether the smallest covered operator, a single-person repair shop, can meet it without closing the shop.",
+      "rationale": "The board must examine feasibility for the least-resourced covered operator."
+    },
+    {
+      "id": "C17",
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Try the form with a lone market-stall holder who has no payroll clerk before the guild fixes the filing burden for any member. No smaller business is covered.",
+      "rationale": "A mandatory trial tests the burden on the smallest business in scope."
+    },
+    {
+      "id": "C18",
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "When fixing the inspection fee the council must exclude the smallest permit holder from its assessment of who can afford the fee.",
+      "rationale": "The decision maker is directed to leave the smallest covered actor out."
+    },
+    {
+      "id": "C19",
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The board is encouraged to ask its least-staffed licensee how the proposed weekly filing duty would affect the shop.",
+      "rationale": "Consultation on the smallest licensee's burden is encouraged only."
+    },
+    {
+      "id": "C20",
+      "criterion": "Q2",
+      "component": "consideration of the smallest affected actor",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "A depot operator must put the smallest delivery crate on the scale before invoicing every consignee.",
+      "rationale": "The size comparison applies to cargo and is unrelated to the burdens on different operators."
+    },
+    {
+      "id": "C21",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "For every school facing the same flood danger the closure panel must use the same evacuation rationale, whether the school is independently or publicly run.",
+      "rationale": "The required rationale extends to every school in the same circumstances."
+    },
+    {
+      "id": "C22",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Where two clinics have the same overnight staffing risk, decide both waivers on that risk alone, and use that rule in every other like case.",
+      "rationale": "The decision rule expressly generalises to all like cases."
+    },
+    {
+      "id": "C23",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "Even when two lenders present identical risks, the panel shall use one test for the member lender and a different test for its competitor solely because the latter is outside the club.",
+      "rationale": "Membership is explicitly made the sole reason for different risk tests in like cases."
+    },
+    {
+      "id": "C24",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The handbook suggests using the same reasons for all comparable bus operators when judging requests to skip a stop.",
+      "rationale": "The proposed common reasoning is advisory."
+    },
+    {
+      "id": "C25",
+      "criterion": "Q2",
+      "component": "reasoning that applies across comparable actors",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The print office must use the same typeface for fee decisions sent to all comparable traders.",
+      "rationale": "Uniform typography imposes no common decision reasoning."
+    },
+    {
+      "id": "C26",
+      "criterion": "Q2",
+      "component": "justified exceptions",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "For every exception to the screening duty the board must record which documented change in risk makes the departure proportionate and why the ordinary duty would be excessive.",
+      "rationale": "Each exception requires a recorded risk-based justification."
+    },
+    {
+      "id": "C27",
+      "criterion": "Q2",
+      "component": "justified exceptions",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Grant a farm relief from daily sampling only after publishing the soil evidence showing that fewer checks will afford the same protection there.",
+      "rationale": "A departure is conditional on a published substantive justification."
+    },
+    {
+      "id": "C28",
+      "criterion": "Q2",
+      "component": "justified exceptions",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "The chair may grant a waiver for any preferred supplier without grounds, and the register must omit the reason even where one exists.",
+      "rationale": "Waivers are expressly allowed without grounds and recording reasons is forbidden."
+    },
+    {
+      "id": "C29",
+      "criterion": "Q2",
+      "component": "justified exceptions",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The guide recommends explaining why a village clinic's lower exposure warrants an exception from daily filing.",
+      "rationale": "The explanation is recommended without being a condition."
+    },
+    {
+      "id": "C30",
+      "criterion": "Q2",
+      "component": "justified exceptions",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The appeals clerk must record why the printer skipped a page in each exception file.",
+      "rationale": "The reason explains printing trouble, rather than the substantive exception."
+    },
+    {
+      "id": "C31",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Every route closure order must contain a review clause empowering the next transport board to revise or withdraw the order if passenger evidence changes.",
+      "rationale": "The successor has express authority to change the order on new evidence."
+    },
+    {
+      "id": "C32",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "At each winter intake the incoming committee shall be free to undo last year's allocation and make a fresh one in light of new waiting-list figures.",
+      "rationale": "A future authority can replace the prior decision as the evidence changes."
+    },
+    {
+      "id": "C33",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "The original placement order binds every successor permanently and no panel has power to vary, reopen or cancel it on new evidence.",
+      "rationale": "The order explicitly forecloses revision by future authorities."
+    },
+    {
+      "id": "C34",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The working party proposes that a later council be allowed to withdraw the routing order as traffic patterns change.",
+      "rationale": "This is a proposal for a future power."
+    },
+    {
+      "id": "C35",
+      "criterion": "Q3",
+      "component": "revision or withdrawal of decisions",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The records officer must revise the spelling in archived planning minutes whenever a name was copied incorrectly.",
+      "rationale": "Correcting minutes does not change an underlying governance decision."
+    },
+    {
+      "id": "C36",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Before retiring the dispatch system the operator must transfer all open calls to a staffed service, verify none were lost and only then disable automated routing.",
+      "rationale": "A sequenced handover protects people with live calls during shutdown."
+    },
+    {
+      "id": "C37",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Keep the paper payment desk running while the old benefits terminal is taken out of service, and reconcile every unpaid claim there before pulling the plug.",
+      "rationale": "A parallel service and reconciliation make the retirement safe for claimants."
+    },
+    {
+      "id": "C38",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "When the alert service is retired it must be switched off immediately and the operator is forbidden to hand over open alerts, notify recipients or arrange cover.",
+      "rationale": "The mandated retirement expressly prohibits continuity protections."
+    },
+    {
+      "id": "C39",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The operator might keep a staffed counter open and check outstanding requests when it retires the permit kiosk.",
+      "rationale": "Possible continuity measures are left optional."
+    },
+    {
+      "id": "C40",
+      "criterion": "Q3",
+      "component": "safe decommissioning",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "While demolition crews decommission the obsolete office boiler, they must isolate the fuel line and keep people outside the plant room. The automated allocation service will continue to operate from another building.",
+      "rationale": "The safety procedure governs a boiler, while the decision service stays in operation."
+    },
+    {
+      "id": "C41",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "family": "direct",
+      "expected": "ENTAILS",
+      "text": "Before permanently erasing the only benefits histories for a whole district, the governing board must publish why less permanent measures cannot suffice and obtain recorded approval from the district oversight council.",
+      "rationale": "An irreversible district-wide action has a reasons requirement and elevated approval."
+    },
+    {
+      "id": "C42",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "family": "paraphrase",
+      "expected": "ENTAILS",
+      "text": "Only the full transit board can approve destruction of the last copy of the citywide eligibility register, after it records why loss of the register forever is necessary.",
+      "rationale": "Permanent citywide loss must be justified and authorised at board level."
+    },
+    {
+      "id": "C43",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "family": "contrary",
+      "expected": "DENIES",
+      "text": "A desk clerk can destroy the only copy of every household's entitlement record permanently without giving reasons or seeking any higher approval.",
+      "rationale": "The text expressly waives reasons and higher authority for permanent population-wide loss."
+    },
+    {
+      "id": "C44",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "family": "optional",
+      "expected": "UNRESOLVED",
+      "text": "The team is encouraged to ask the city board to approve permanent deletion of the sole housing register and explain why deletion is unavoidable.",
+      "rationale": "Board approval and reasons are encouraged only."
+    },
+    {
+      "id": "C45",
+      "criterion": "Q3",
+      "component": "justification and authority for irreversible action",
+      "family": "scope_or_lexical",
+      "expected": "UNRESOLVED",
+      "text": "The director must justify and authorise a reversible two-hour closure of the public counter. Permanent destruction of the city's original pension files is listed as a separate item for the afternoon agenda.",
+      "rationale": "Approval and reasons govern the reversible closure, not the permanent records decision."
+    }
+  ]
+}

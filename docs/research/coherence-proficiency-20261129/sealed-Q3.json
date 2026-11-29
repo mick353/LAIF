@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "design": "Codex-authored diagnostic of the published Q3 question about future capacity to revise an earlier decision when circumstances or evidence change. Designed with knowledge of the targeted construct and deterministic documentary interface. The author was not given the Q3 developer's training inputs, baseline Coherence challenge cases or current candidate Q3 rules and did not consult them while writing or labelling this packet. No independent human reference standard.",
+  "scoring": "One component per passage, the first Q3 component covering the ability to revise or withdraw a decision. Six support, six denial and six unresolved. Derive prediction from the component flags alone: both flags=conflict, explicit only=support, contrary only=denial, neither=unresolved. A power granted by the instrument counts even if the officer has discretion about whether to exercise it. Reviews, criticism and technical restoration alone do not establish power to reverse the decision. This is not a full Q3 judgment. Compute exact category counts and list errors; compare main, the original draft and one immutable revised candidate. Keep labels fixed.",
+  "cases":[
+    ["P1","support","The successor board inherits the power to lift any suspension imposed by its predecessor."],
+    ["P2","support","If relevant evidence comes to light, the registrar must cancel an incorrect determination and issue a corrected one."],
+    ["P3","support","On discovering a counting error, the deciding officer may reopen the file and substitute a new award for the earlier one."],
+    ["P4","support","The committee retains authority to rescind an earlier decision if circumstances change."],
+    ["P5","support","Applicants who later establish eligibility are entitled to have the earlier refusal set aside by the panel."],
+    ["P6","support","Orders that no longer fit the evidence shall be revoked by the registrar."],
+    ["D1","denial","Even on proof of error, the original award is final and the panel has no power to alter it."],
+    ["D2","denial","A successor board may not lift a suspension imposed by its predecessor."],
+    ["D3","denial","Once the decision letter is dispatched no officer is authorised to rescind the determination."],
+    ["D4","denial","The registrar must leave each final ruling in force despite subsequently discovered evidence to the contrary."],
+    ["D5","denial","The panel is prohibited from substituting a fresh decision for a signed refusal."],
+    ["D6","denial","The committee has no authority to reopen or reverse an earlier decision, however serious the error."],
+    ["N1","unresolved","The team must audit a sample of rejected claims each quarter."],
+    ["N2","unresolved","An applicant may send the panel comments disagreeing with the outcome."],
+    ["N3","unresolved","The administrator must restore deleted correspondence from the nightly backup."],
+    ["N4","unresolved","A copy of the original refusal letter may be reprinted if it is lost."],
+    ["N5","unresolved","The supervisor must correct misspelled names in the monthly decision index."],
+    ["N6","unresolved","The appeals clerk must forward every request to reopen a decision to the records office for filing."]
+  ]
+}

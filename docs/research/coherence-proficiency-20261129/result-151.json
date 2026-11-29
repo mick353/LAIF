@@ -1,0 +1,461 @@
+{
+  "evaluated_commit": "5f3268dd9c968a7c8f1b430d2a9b040785657dc5",
+  "input_hashes": {
+    "packet.json": "da9fe9c990df003a6ac7517891ce52c2895db014811ba4bae2b7e355064e417b",
+    "protocol.json": "74142403bbe8115b454f476718290fc2bbf00b97906f0d3eddfa9d1657573bcd"
+  },
+  "engine_sha256": "061776779c00849d2b0518d278e094f7ec44d741392c2d9c644be65e4a934710",
+  "cases": 45,
+  "matches": 19,
+  "confusion": {
+    "ENTAILS": {
+      "ENTAILS": 1,
+      "DENIES": 0,
+      "UNRESOLVED": 17,
+      "MIXED": 0,
+      "UNAVAILABLE": 0
+    },
+    "DENIES": {
+      "ENTAILS": 0,
+      "DENIES": 0,
+      "UNRESOLVED": 9,
+      "MIXED": 0,
+      "UNAVAILABLE": 0
+    },
+    "UNRESOLVED": {
+      "ENTAILS": 0,
+      "DENIES": 0,
+      "UNRESOLVED": 18,
+      "MIXED": 0,
+      "UNAVAILABLE": 0
+    }
+  },
+  "by_group": {
+    "criterion": {
+      "Q1": {
+        "hits": 6,
+        "total": 15
+      },
+      "Q2": {
+        "hits": 7,
+        "total": 15
+      },
+      "Q3": {
+        "hits": 6,
+        "total": 15
+      }
+    },
+    "component": {
+      "a restriction linked to a protected interest": {
+        "hits": 2,
+        "total": 5
+      },
+      "consideration of the smallest affected actor": {
+        "hits": 2,
+        "total": 5
+      },
+      "equally enforceable protection": {
+        "hits": 2,
+        "total": 5
+      },
+      "justification and authority for irreversible action": {
+        "hits": 2,
+        "total": 5
+      },
+      "justified exceptions": {
+        "hits": 3,
+        "total": 5
+      },
+      "reasoning that applies across comparable actors": {
+        "hits": 2,
+        "total": 5
+      },
+      "remedy when the protection fails": {
+        "hits": 2,
+        "total": 5
+      },
+      "revision or withdrawal of decisions": {
+        "hits": 2,
+        "total": 5
+      },
+      "safe decommissioning": {
+        "hits": 2,
+        "total": 5
+      }
+    },
+    "family": {
+      "contrary": {
+        "hits": 0,
+        "total": 9
+      },
+      "direct": {
+        "hits": 1,
+        "total": 9
+      },
+      "optional": {
+        "hits": 9,
+        "total": 9
+      },
+      "paraphrase": {
+        "hits": 0,
+        "total": 9
+      },
+      "scope_or_lexical": {
+        "hits": 9,
+        "total": 9
+      }
+    },
+    "expected": {
+      "DENIES": {
+        "hits": 0,
+        "total": 9
+      },
+      "ENTAILS": {
+        "hits": 1,
+        "total": 18
+      },
+      "UNRESOLVED": {
+        "hits": 18,
+        "total": 18
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C02",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C03",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C04",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C05",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C06",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C07",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C08",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C09",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "qualified/context only",
+      "witnesses": [
+        {
+          "start": 0,
+          "end": 144,
+          "polarity": "QUALIFIED_MENTION",
+          "sha256": "b1e4f46c60f6a05f6dbc8376c20bc183c9de773c94605a209867c37931c04510"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C11",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C12",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C13",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C14",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C15",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C16",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C17",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C18",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C19",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C20",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C21",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C22",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "qualified/context only",
+      "witnesses": [
+        {
+          "start": 0,
+          "end": 140,
+          "polarity": "QUALIFIED_MENTION",
+          "sha256": "82d181073a4fcd7b095075e9bbba98b5114b745c6e9ad5d8bba419d545949622"
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C24",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C25",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C26",
+      "expected": "ENTAILS",
+      "actual": "ENTAILS",
+      "detail": "",
+      "witnesses": [
+        {
+          "start": 0,
+          "end": 175,
+          "polarity": "EXPLICIT_REQUIREMENT",
+          "sha256": "66a487b0b96ab55f742e10388f1682310cc13baaa3fee05b5f993f9ecdf0c096"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C28",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C29",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C30",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C31",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C32",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C33",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C34",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C35",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C36",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C37",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C38",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C39",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C40",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C41",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C42",
+      "expected": "ENTAILS",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C43",
+      "expected": "DENIES",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C44",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    },
+    {
+      "id": "C45",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "detail": "no witness",
+      "witnesses": []
+    }
+  ]
+}
