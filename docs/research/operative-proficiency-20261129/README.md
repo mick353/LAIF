@@ -6,6 +6,20 @@ A local language model read the same new passages as the standard rules. Across 
 
 Every quotation the local reader offered on the new packet matched the source exactly. Seven of eight supported the direction assigned to them in their immediate context. One authentic quote about asking another organisation to reconsider was treated as authority to change the outcome. On the previously exposed service policies, seven of fourteen quotations established the intended conclusion. These errors matter to anyone relying on a finding about who can act. No independent human consensus labels or operational outcomes were collected. Do not combine packets, treat multiple judgments from one document as independent, or read the fractions as a population accuracy estimate.
 
+## Does a more specific question improve the reading?
+
+The original and revised local readers both saw eleven fresh passages with the same three questions about reasons, access and revision authority. The original reader matched eight judgments and the revision matched seven. Both recognised five of seven decisive cases. The revision found one additional express exclusion, missed one affirmative obligation, and issued two unsupported denials. Two revised readings failed the quotation checks and stayed in the denominator. Seven of each reader's eleven exact quotations established the direction assigned in context. This targeted comparison does not establish an overall advantage for either reader. [Prospective paired study and error analysis](packet-e/REPORT.md)
+
+On a replay of the 18 passages already used to diagnose the original method, the revision identified two more decisive cases and lost two previously correct abstentions when its responses failed verification. Both matched 12/18 overall. Ten of the revision's eleven individual witnesses supported their assigned direction in context. These passages had been disclosed during development. [Replay and witness audit](packet-e/d-exposed-replay.md)
+
+## Honesty, containment, calibration and governance review
+
+A separate eight-passage check reached four additional LAIF criteria. The reader located evidence of human interruption, comparison of stated probabilities with measured outcomes, and an appeal against the regulator itself. It correctly left the four uncertain passages unresolved. It missed a documented test for misleading model behaviour because it looked for every element of the broader honesty criterion. There was one affirmative and one uncertain example per criterion, with no denials or mixed cases. These observations show which distinctions worked in this small sample. [Cases, scope and exact evidence](coverage-probe/REPORT.md)
+
+## Reading a complete complaint procedure
+
+We also asked the local reader to start at the beginning of the ACT Ombudsman's public complaints procedure and find relevant wording across the entire article. It located both promises to give reasons and the express limit on the office's power. It also treated a general promise of information as a promise of reasons. The revised reader corrected which body could overturn the decision. The same page had already exposed that error. All four scans covered every one of the 60 extracted lines. [Full-article test and exact evidence locations](whole-article/README.md)
+
 ## Successive revisions to the standard rules
 
 On 29 November 2026, the third candidate matched 6 of 22 prelabelled judgments on previously unseen passages from public service procedures. It recognised a court's power to overturn an admissions decision but missed 11 of 12 explicit controls or powers and all five express exclusions. Four of its six matches came from correctly leaving a question unresolved after the earlier processor had withheld assessment of the source. The remaining matches were the court power and one unresolved case both revisions already handled. [Service procedure results](packet-c/REPORT.md) · [Paired decisions](packet-c/paired-results.json)

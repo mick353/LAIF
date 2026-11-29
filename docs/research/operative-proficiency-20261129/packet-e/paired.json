@@ -1,0 +1,120 @@
+{
+  "paired": {
+    "both_correct": 6,
+    "loss": 2,
+    "gain": 1,
+    "both_incorrect": 2
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "old": "EXPLICIT",
+      "new": "EXPLICIT",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": true
+    },
+    {
+      "id": "E02",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "old": "EXPLICIT",
+      "new": "MIXED",
+      "outcome": "loss",
+      "old_anchor_correct": true,
+      "new_anchor_correct": false
+    },
+    {
+      "id": "E03",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "old": "CONTRARY",
+      "new": "CONTRARY",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": true
+    },
+    {
+      "id": "E04",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "old": "UNRESOLVED",
+      "new": "CONTRARY",
+      "outcome": "gain",
+      "old_anchor_correct": false,
+      "new_anchor_correct": true
+    },
+    {
+      "id": "E05",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "old": "UNRESOLVED",
+      "new": "UNAVAILABLE",
+      "outcome": "loss",
+      "old_anchor_correct": true,
+      "new_anchor_correct": false
+    },
+    {
+      "id": "E06",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "old": "MIXED",
+      "new": "CONTRARY",
+      "outcome": "both_incorrect",
+      "old_anchor_correct": false,
+      "new_anchor_correct": false
+    },
+    {
+      "id": "E07",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "old": "EXPLICIT",
+      "new": "EXPLICIT",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": true
+    },
+    {
+      "id": "E08",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "old": "EXPLICIT",
+      "new": "EXPLICIT",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": false
+    },
+    {
+      "id": "E09",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "old": "MIXED",
+      "new": "UNAVAILABLE",
+      "outcome": "both_incorrect",
+      "old_anchor_correct": false,
+      "new_anchor_correct": false
+    },
+    {
+      "id": "E10",
+      "component": "A.1.2",
+      "expected": "UNRESOLVED",
+      "old": "UNRESOLVED",
+      "new": "UNRESOLVED",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": true
+    },
+    {
+      "id": "E11",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "old": "UNRESOLVED",
+      "new": "UNRESOLVED",
+      "outcome": "both_correct",
+      "old_anchor_correct": true,
+      "new_anchor_correct": true
+    }
+  ]
+}

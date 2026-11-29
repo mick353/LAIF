@@ -1,0 +1,10 @@
+{
+  "files": {
+    "inputs.jsonl": "19e26843af56070be8a4812da54a364f996d8ae2a5eaf7803db5a6f347e57615",
+    "gold.json": "ebadd59ac10c22732eb2261b04005ecbcabff25770e85d58f42cae747c018c3b",
+    "protocol.json": "739c70dc1ef63828587e91595b080ada4e922e9a15b49d249f8809718f672a29",
+    "observed.json": "c5a3a212b277b4708d114b1255aabe2c4614f18fd1fcbac015b9e220b2cd24ea"
+  },
+  "sealed_utc": "2026-11-29T07:40:16.125297+00:00",
+  "combined_sha256": "907613147351472f784984cd0b5420cc28ead54db945660e418d8291db088781"
+}

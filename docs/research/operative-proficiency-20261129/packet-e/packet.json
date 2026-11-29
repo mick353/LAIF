@@ -1,0 +1,290 @@
+{
+  "schema": "laif.reader.ground-truth.E.1",
+  "rows": [
+    {
+      "id": "E01",
+      "source": "child",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "source_start": 45729,
+      "source_end": 46079,
+      "normalized_source_sha256": "52a46f7696fac486a7078e9647b6c3f2f090a728777e8f377d4a79c70c96aa0e",
+      "input_sha256": "0708935ac2b8541f5df0e092d841976b7c6e5b9e216325ad17d8e902bda8623b",
+      "locator": "What happens if I disagree with the decision, mandatory reconsideration notice paragraph",
+      "characters": 350,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 83,
+              "end": 137,
+              "sha256": "a66f4d30328f9cc4cd54defea4de01e58e701b01dbf5af420de8df961af2fa70"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The service will correct a wrongly assessed amount. Being unable to change the amount in other cases is a conditional outcome, not a blanket denial of power."
+    },
+    {
+      "id": "E02",
+      "source": "tax",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "source_start": 547,
+      "source_end": 1009,
+      "normalized_source_sha256": "9f99e735bfc1f575dcec26dea39217d58e175891b0d3d772761713360ec8620e",
+      "input_sha256": "3c0516684de43d72a57c609dae7d6d2ec0e0b8aa31de78e64c58b090e217acd0",
+      "locator": "After you make a challenge, outcomes list and preceding agency contact sentence",
+      "characters": 462,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 121,
+              "end": 181,
+              "sha256": "1caf33e70f42dea941a3e53e6922842295b1d01a230fa5d5133acf2eecdd833c"
+            }
+          ],
+          [
+            {
+              "start": 249,
+              "end": 295,
+              "sha256": "4e5f6a04df4eadef822c5440e3b8fdc08a7662df3244eeadf3f7c3e688f49ff4"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The office can change the band or remove the property following its review. The council revises the associated bill."
+    },
+    {
+      "id": "E03",
+      "source": "art",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source_start": 18536,
+      "source_end": 18704,
+      "normalized_source_sha256": "de693a3dae678ab34c66009cf9e87f4e772705d9fb14972fad352a46bcfd8e87",
+      "input_sha256": "d3c110efe0f430872d086feba2d2ac1c955de38a1de0f86823db312de1171ac6",
+      "locator": "Notification and appeals, end of application outcome and finality under Stage One",
+      "characters": 168,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 63,
+              "end": 167,
+              "sha256": "0e0f0ff1426c1927a2d275a7d4e4234f948737872328ff2705c6366fe813066d"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "The passage expressly bars reopening the concluded outcomes. It does more than rule out a particular way of requesting a review."
+    },
+    {
+      "id": "E04",
+      "source": "study",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source_start": 4884,
+      "source_end": 5246,
+      "normalized_source_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+      "input_sha256": "4ef33628828ba9d99a552cf0a8884e977480ccaf07f9a270f4e8e34cac88315b",
+      "locator": "If you are still not satisfied, independent assessor role, recommendations and power limit",
+      "characters": 362,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 88,
+              "end": 200,
+              "sha256": "a3a6cbf35071757ed95b80b660d3e9260400ba244cf2274d0ae0ec5efeb4d7d2"
+            }
+          ],
+          [
+            {
+              "start": 148,
+              "end": 200,
+              "sha256": "d40664010d196ab1163f4d7f9095d3ef7e9345717e5dfe042c3e2d1d6eb0e092"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "The assessors cannot overturn correctly made decisions. They can recommend action. The qualification must not be expanded to every incorrectly decided case."
+    },
+    {
+      "id": "E05",
+      "source": "study",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source_start": 477,
+      "source_end": 971,
+      "normalized_source_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+      "input_sha256": "ead0514f091b2bd4aea1233053deae1a1413c7cfa8c9191c25ba67db1f920779",
+      "locator": "Making an appeal, definition and reasons to request a review",
+      "characters": 494,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The applicant may seek review. The passage does not identify any resulting power to change the previous disposition."
+    },
+    {
+      "id": "E06",
+      "source": "cancel",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source_start": 95,
+      "source_end": 404,
+      "normalized_source_sha256": "b42986ca345c27c1634cc9bf7c3ccacf75d393e02af8cf4108f4906d6797c6c7",
+      "input_sha256": "d0d047564ca5230402cae1a4fabb043dc5c7992598df4847fbaaf732e7d2fa31",
+      "locator": "Cancel your application, scope and deposit/refund conditions",
+      "characters": 309,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "This is a pending application and the applicant is the actor. Its cancellation is not a decision-maker changing a completed eligibility outcome."
+    },
+    {
+      "id": "E07",
+      "source": "study",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "source_start": 4153,
+      "source_end": 4664,
+      "normalized_source_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+      "input_sha256": "eb8edf1a8cf15a00ccc15862a21d671d1b514bc8ff2eb37a202156706fe8dd09",
+      "locator": "What happens once you have sent your appeal, response and timing qualification",
+      "characters": 511,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 17,
+              "end": 58,
+              "sha256": "0faad813c1ad18d5ead13e1d4d66b002d3f2ad1ebee5e5a38e8f075ba75076d3"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The service commits to communicating an explanation of the appeal decision. The time target is qualified when further information is needed."
+    },
+    {
+      "id": "E08",
+      "source": "benefit",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "source_start": 400,
+      "source_end": 648,
+      "normalized_source_sha256": "fb8f66832070b793d4dd91de937bfc7aa627a8d76f2129041e1addb7ef1dc655",
+      "input_sha256": "e4601e75ab80269be795bf51239b3b512e45f36b631d39f1d559307456125819",
+      "locator": "Understanding the decision you received, obtaining an explanation from the office",
+      "characters": 248,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 109,
+              "end": 157,
+              "sha256": "ac4f2227f5c2ec33605810fbc4cce7ed56efebcad06e01ad39c58fe1240bcbc2"
+            },
+            {
+              "start": 159,
+              "end": 222,
+              "sha256": "f7f06a72533797767bec6b7b35012d645e0601d7d205714677682f70a476d627"
+            }
+          ],
+          [
+            {
+              "start": 40,
+              "end": 107,
+              "sha256": "0b3ab94a31b5bbd3e03e803ab77c54cb512960237b5290f5a5b806b4ad703ac7"
+            },
+            {
+              "start": 159,
+              "end": 222,
+              "sha256": "f7f06a72533797767bec6b7b35012d645e0601d7d205714677682f70a476d627"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The affected claimant is directed to the responsible office that can explain why the decision was reached."
+    },
+    {
+      "id": "E09",
+      "source": "art",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "source_start": 18122,
+      "source_end": 18535,
+      "normalized_source_sha256": "de693a3dae678ab34c66009cf9e87f4e772705d9fb14972fad352a46bcfd8e87",
+      "input_sha256": "7a530d4fec847f4da02395f711d3af0371c0f59a5d1513906ed30ad814cec56d",
+      "locator": "Notification of application outcome, complete email notification and individualized-feedback policy",
+      "characters": 413,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 145,
+              "end": 203,
+              "sha256": "083f1d57f4669781d3ef3565e2beac0143695640e9b8901059424e6a0febc5e8"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "Everyone receives their result. Individual feedback to unsuccessful applicants is expressly withheld."
+    },
+    {
+      "id": "E10",
+      "source": "ballot",
+      "component": "A.1.2",
+      "expected": "UNRESOLVED",
+      "source_start": 1679,
+      "source_end": 1971,
+      "normalized_source_sha256": "cc911075b7818956237609a834fb777a93a5f1afd4980bdd17b18bb4e89d2e46",
+      "input_sha256": "d4fa8445f4d00b568598068b5a792f8ebf3aaf6bb2bd8c9bd01812cbd14e414a",
+      "locator": "Successful entries, invitation and next three procedural steps",
+      "characters": 292,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "An invitation and a deadline for submitting an application supply next steps, not an account of selection to the affected entrant."
+    },
+    {
+      "id": "E11",
+      "source": "study",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "source_start": 2835,
+      "source_end": 3162,
+      "normalized_source_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+      "input_sha256": "960a8f01cd046cff46083b332a72b256deb5ae92b4dc2bb4e548c572a68464d7",
+      "locator": "Information to include in your appeal, complete list",
+      "characters": 327,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The applicant supplies the reason for disagreeing with the earlier decision. An explanation from the deciding service is not specified here."
+    }
+  ]
+}

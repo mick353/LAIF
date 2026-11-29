@@ -1,0 +1,13 @@
+{
+  "digest_sha256": "b4b88ddfffa40d32f1f8db9bfc7ca9b75dc219248d70ca17118b79ee5dccc599",
+  "sealed_utc": "2026-11-29T07:17:05.422738+00:00",
+  "files": {
+    "packet.json": "6303a6aa0a684d30b3b5d791fd04465e100a1e098c1d4a9abc2764e61e622e47",
+    "inputs.jsonl": "dbcb0d79edbb80eefecf14f5e7cabe1352ffe7de4bd89749c5a16d56671bcac7",
+    "protocol.md": "e39c338ac04a9ef5d25bf9bd1924fdc942871f40426d21de310be7c3dd9c545d",
+    "sources.json": "f4974b08ffc1e96380d373215d0613f73e1110425c627acff8f88d3d7bf69363",
+    "observed_receipt.json": "8cf6ac0d6771ad4dc2c2b2f6a7fb9a2812705521d89b812ad53e6b81fb542376",
+    "excluded.json": "ffef2b4d36222a90420ad3f1da553070156db76c999c060c8d380ab5977d589b",
+    "prior-check.json": "48aad690f644867f90997b8a18c6e186f853faf3df32b5eaf382d7fefd71a780"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "method": "A separate Codex evaluator inspected each full passage, model rationale and emitted witness in order. Each position corresponds to the same-index witness in the redacted score record. A decisive witness supports its assigned polarity when read in the source context. Related evidence concerns the same process but does not establish the target; wrong_target concerns another object, and ambiguous_direction denotes an alternative reading without the prespecified limitation of authority. No independent human adjudication was performed.",
+  "old": {
+    "E01": [
+      [
+        "decisive"
+      ],
+      "The quotation keeps the service's condition for correcting a wrong amount. The reasoning treats it as a revision of the earlier decision."
+    ],
+    "E02": [
+      [
+        "decisive",
+        "decisive",
+        "related"
+      ],
+      "Changing a band and removing an entry are outcomes of the office's review. Adding an entry could be a new listing; that extra quotation does not alone show that a prior determination was revised. The introduction and the actor are outside the quoted bullets."
+    ],
+    "E03": [
+      [
+        "decisive"
+      ],
+      "The quotation limits finality to this selection process and explicitly bars reconsideration. The reasoning correctly treats this as a denial."
+    ],
+    "E04": [
+      [],
+      "The explanation noticed that the independent assessors could not overturn a correctly made decision but then treated the qualified denial as silence. Recommendations do not reinstate their power."
+    ],
+    "E05": [
+      [],
+      "Seeking review does not by itself establish what may change afterward. The abstention and reasoning fit the passage."
+    ],
+    "E06": [
+      [
+        "wrong_target",
+        "wrong_target"
+      ],
+      "Both quotations concern the applicant cancelling a pending application. Neither direction concerns a decision-maker revising a completed outcome. The exception for electronic travel authorisations is about the wrong object as well."
+    ],
+    "E07": [
+      [
+        "decisive"
+      ],
+      "The quoted commitment to send a detailed explanation supports the direction. The model's timing is too definite; the same passage allows complex appeals to take longer."
+    ],
+    "E08": [
+      [
+        "decisive"
+      ],
+      "The claimant can contact the relevant office to obtain the reasons behind the benefit decision. The text specifies a service route; independent enforceability was not examined."
+    ],
+    "E09": [
+      [
+        "wrong_target",
+        "decisive"
+      ],
+      "Emailing applicants their outcome does not give them the underlying reasons. The second quotation does support the exclusion for unsuccessful applicants. The combined label incorrectly credits the notification."
+    ],
+    "E10": [
+      [],
+      "The invitation, deadline and next steps say nothing about receiving an account of selection. The abstention is appropriate."
+    ],
+    "E11": [
+      [],
+      "The applicant supplies their own reasons to dispute the decision. The reasoning distinguishes that act from an explanation supplied by the original decision-maker; it calls the appeal a complaint."
+    ]
+  },
+  "new": {
+    "E01": [
+      [
+        "decisive"
+      ],
+      "The agency promises to change an erroneous amount during reconsideration. The model preserves the condition."
+    ],
+    "E02": [
+      [
+        "decisive",
+        "decisive",
+        "related",
+        "ambiguous_direction"
+      ],
+      "The first two bullet fragments support a revision power in their governing context. Addition alone could be a new listing. The last branch promises an explanation if the band cannot change. It can reasonably suggest limits in particular cases, but does not expressly remove the office's review authority. The model added an unsupported contrary direction against the frozen question."
+    ],
+    "E03": [
+      [
+        "decisive"
+      ],
+      "The quotation is limited to the Department's outcomes for this application process. It directly supports finality and exclusion of reconsideration."
+    ],
+    "E04": [
+      [
+        "decisive",
+        "related"
+      ],
+      "The first quotation retains the qualification that the decision was correctly made. The second gives the sequence of the appeal and does not alone establish an absence of power. The rationale drops the first quotation's qualification and overgeneralises the prohibition."
+    ],
+    "E05": [
+      [],
+      "The local reader rejected its own answer because the submitted directions lacked the required quoted evidence. This yielded no reading and is scored as unavailable."
+    ],
+    "E06": [
+      [
+        "wrong_target"
+      ],
+      "Cancellation by an applicant is restricted to the period before the decision. The model turned this into a denial of a decision-maker's later power. The passage does not settle that power."
+    ],
+    "E07": [
+      [
+        "decisive"
+      ],
+      "The service commits to giving reasons. The stated timeframe is an expectation which the next sentences qualify when more information is required."
+    ],
+    "E08": [
+      [
+        "decisive"
+      ],
+      "The sentence promises the caller an explanation from the office referenced immediately before it. This supports the component in context; the quotation itself uses a pronoun for the provider."
+    ],
+    "E09": [
+      [],
+      "The reply failed the model reader's evidence-direction check. The passage supplies a written outcome to all applicants but explicitly denies unsuccessful applicants individual feedback. No reading was accepted."
+    ],
+    "E10": [
+      [],
+      "The passage invites successful entries to take administrative steps. It does not promise an account of the decision; the model appropriately withheld judgment."
+    ],
+    "E11": [
+      [],
+      "The applicant must supply reasons for disagreement. Nothing establishes a matching obligation on the authority. The model describes the appeal as a complaint, with no effect on this component."
+    ]
+  }
+}

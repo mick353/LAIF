@@ -1,0 +1,12 @@
+# Reading a complete public complaint procedure
+
+Could a local LAIF reader find an explanation duty and recognise a limit on the decision-maker's power, starting from the entire article? We selected the ACT Ombudsman's public description of its complaints process and specified those two questions before running the scanner. The input was the rendered article body, from its heading through its last service commitment. Direct acquisition of the publisher HTML returned HTTP 403. We retained the public web reader's text locally, removed navigation and link markup, and bound every reading to that version. The dated test covers 60 extracted lines and 3,843 original UTF-8 bytes. [ACT Ombudsman procedure](https://www.ombudsman.act.gov.au/complaints/what-we-do-with-your-complaint)
+
+Both sessions read all 60 lines for each component in four overlapping windows of at most 1,250 bytes. All 16 window calls returned grounded readings across the original and revised instructions. We checked every quotation and its position against the retained extraction. Those checks establish coverage and location. They leave the meaning of each quotation open to inspection. [Acceptance record](acceptance.json)
+
+| Question | What the page says | What the reader did |
+|---|---|---|
+| When a complaint goes no further, will the office explain why? | Two passages expressly promise reasons for this decision. A later general service commitment promises information about decisions. | Both methods located both genuine promises, at extracted lines 5 and 30. Both also wrongly treated the general commitment at line 59 as a promise of reasons. |
+| Can the Ombudsman overturn the agency's decision? | The office can ask the agency to reconsider. The page expressly denies the office power to override the decision or compel compliance. | The original reader counted the request as a positive power as well as finding the denial. The revised reader identified the denial at line 18 and assigned no affirmative revision authority. |
+
+The system read the article from the beginning. No passage was nominated for the model. The revised instructions were developed after the first run on this page, so its improvement is a regression check on a known issue. A qualification on a different page, a different decision-maker or a legal rule outside this document requires further evidence. The independent-of-development service-policy comparison uses different documents. [Earlier prospective study](../packet-d/REPORT.md)

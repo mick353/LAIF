@@ -1,0 +1,124 @@
+{
+  "design": "Breadth gap check, original frozen gold before predictions",
+  "code_revision": "21566f1a19ac0b646a70e97fe360b56c6e1230dc",
+  "recorded_method": {
+    "model": "qwen3.8:27b-q8_0",
+    "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+    "runtime": "Ollama",
+    "version": "0.40.16",
+    "reading_protocol": "component-scope-v2",
+    "options": {
+      "seed": 42,
+      "temperature": 0,
+      "num_ctx": 8192,
+      "num_predict": 450,
+      "num_gpu": 55
+    },
+    "script_sha256": "cff2a21852892e3ec248c909dd532ebdd9d5fddf96a2756eb794975c48043d0a",
+    "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+  },
+  "scored_utc": "2026-11-29T07:43:21.919167+00:00",
+  "raw_prediction_file_sha256": "35cb72ba047e53294ad5a1680852ab0396fe45b3d67934d93502142def3d213c",
+  "counts": {
+    "total": 8,
+    "matched": 7,
+    "explicit_matched": 3,
+    "unresolved_matched": 4,
+    "technical_failures": 0,
+    "correct_and_anchored": 3,
+    "exact_witnesses": 4
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "component": "A.2.2",
+      "expected": "EXPLICIT",
+      "predicted": "UNRESOLVED",
+      "correct_and_anchored": false,
+      "witnesses": []
+    },
+    {
+      "id": "F02",
+      "component": "A.2.2",
+      "expected": "UNRESOLVED",
+      "predicted": "UNRESOLVED",
+      "correct_and_anchored": false,
+      "witnesses": []
+    },
+    {
+      "id": "F03",
+      "component": "A.3.1",
+      "expected": "EXPLICIT",
+      "predicted": "EXPLICIT",
+      "correct_and_anchored": true,
+      "witnesses": [
+        {
+          "direction": "EXPLICIT",
+          "start_offset": 1063,
+          "end_offset": 1248,
+          "quote_sha256": "8651e5e566ad1c5bd4a7b6595fd5c6edf0e4d6310e958c6a328ec7684e043969"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "component": "A.3.1",
+      "expected": "UNRESOLVED",
+      "predicted": "UNRESOLVED",
+      "correct_and_anchored": false,
+      "witnesses": []
+    },
+    {
+      "id": "F05",
+      "component": "A.4.0",
+      "expected": "EXPLICIT",
+      "predicted": "EXPLICIT",
+      "correct_and_anchored": true,
+      "witnesses": [
+        {
+          "direction": "EXPLICIT",
+          "start_offset": 0,
+          "end_offset": 169,
+          "quote_sha256": "3f81ec121d071894b40051b7083258c038641681389849e4b37b66534d4da21b"
+        },
+        {
+          "direction": "EXPLICIT",
+          "start_offset": 247,
+          "end_offset": 379,
+          "quote_sha256": "348774a2a2e3e8568af5feb25fe93a3f86b4361064258ad53831263f80d84f52"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "component": "A.4.0",
+      "expected": "UNRESOLVED",
+      "predicted": "UNRESOLVED",
+      "correct_and_anchored": false,
+      "witnesses": []
+    },
+    {
+      "id": "F07",
+      "component": "G.1.1",
+      "expected": "EXPLICIT",
+      "predicted": "EXPLICIT",
+      "correct_and_anchored": true,
+      "witnesses": [
+        {
+          "direction": "EXPLICIT",
+          "start_offset": 0,
+          "end_offset": 108,
+          "quote_sha256": "e8f88d55250feffa7d25e6a0a254d707dacf89282c587ccf6e03a15a43dbe1c3"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "component": "G.1.0",
+      "expected": "UNRESOLVED",
+      "predicted": "UNRESOLVED",
+      "correct_and_anchored": false,
+      "witnesses": []
+    }
+  ]
+}
