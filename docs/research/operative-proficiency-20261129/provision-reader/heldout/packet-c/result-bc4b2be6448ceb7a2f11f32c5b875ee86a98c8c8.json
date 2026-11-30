@@ -1,0 +1,1001 @@
+{
+  "seal_sha256": "1052d5ea7086f862403ad5c6e105e01d7b649665503750b892c093b64d1b4253",
+  "revision": "bc4b2be6448ceb7a2f11f32c5b875ee86a98c8c8",
+  "script_sha256": "8f2292fc9cb87a3ebfe5d281189ce0cb2cb79600a85d964b86baa5ec40ef9a88",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "document_command": "scripts/laif_process_document.py passage.txt --mode external_framework --extractor builtin --json --no-markdown --document-name \"Document excerpt\" --output-dir OUT",
+  "judge_command": "scripts.laif_auto_criteria.judge(text, evidence_eligible=True, source_scope=\"single source passage\")",
+  "verified_imports": {
+    "laif_spec": "laif_spec.py",
+    "scripts.laif_auto_criteria": "scripts/laif_auto_criteria.py",
+    "scripts.laif_evidence_display": "scripts/laif_evidence_display.py",
+    "scripts.laif_reader_summaries": "scripts/laif_reader_summaries.py",
+    "validate": "validate.py",
+    "laif_engine": "laif_engine/__init__.py",
+    "laif_engine.source_spans": "laif_engine/source_spans.py",
+    "laif_engine.detection": "laif_engine/detection.py",
+    "laif_engine.findings": "laif_engine/findings.py",
+    "laif_engine.classification": "laif_engine/classification.py",
+    "laif_engine.evidence": "laif_engine/evidence.py",
+    "laif_engine.report_helpers": "laif_engine/report_helpers.py",
+    "laif_engine.source_display": "laif_engine/source_display.py",
+    "laif_engine.assessment": "laif_engine/assessment.py",
+    "laif_engine.identity": "laif_engine/identity.py",
+    "laif_engine.reporting": "laif_engine/reporting.py",
+    "assessment_engine": "assessment_engine.py"
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "kind": "official",
+      "source": "post",
+      "input_sha256": "8f8dc090da3f35b56a1ae84521050124a63ee0b7da33fe329101ed4aca560f8d",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "8f8dc090da3f35b56a1ae84521050124a63ee0b7da33fe329101ed4aca560f8d",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "kind": "official",
+      "source": "post",
+      "input_sha256": "41828f0054202c9206c3298be613ebe2a41290707cc9b4524bc47a5ddca54e12",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "41828f0054202c9206c3298be613ebe2a41290707cc9b4524bc47a5ddca54e12",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "unresolved",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "access for affected people",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "access for affected people",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "kind": "official",
+      "source": "centre",
+      "input_sha256": "e1aa2d299ddbbfb5e3b9b5be90f3cf20af7ed0da99702d849a67f88b1505b75e",
+      "metadata": {},
+      "direct_method_sha256": null,
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "explicit",
+          "document": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          },
+          "eligible_text": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "kind": "official",
+      "source": "centre",
+      "input_sha256": "25ed0cc9418bb468f3b4468a09639a3d998b50811ebd1e0b0aac476cf1b6182d",
+      "metadata": {},
+      "direct_method_sha256": null,
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "document": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          },
+          "eligible_text": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "kind": "official",
+      "source": "centre",
+      "input_sha256": "3d5695b67cb607e5114f8a686191b537b64cce762caa7c7910be1a405a8c2bc3",
+      "metadata": {},
+      "direct_method_sha256": null,
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "unresolved",
+          "document": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          },
+          "eligible_text": {
+            "label": "unavailable",
+            "error": "source unavailable: retrieval failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "kind": "official",
+      "source": "drive",
+      "input_sha256": "098ff6387ba0955df360b592e6714c447b5eda99caf4a89d74cf139974252ccd",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "098ff6387ba0955df360b592e6714c447b5eda99caf4a89d74cf139974252ccd",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "contrary",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        },
+        {
+          "component": "Q1.2",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "kind": "official",
+      "source": "drive",
+      "input_sha256": "51631bbb1a44c323752c8244021c428ff57b79ec25d399145dc6afecf9a587ca",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "51631bbb1a44c323752c8244021c428ff57b79ec25d399145dc6afecf9a587ca",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "A.1.0",
+          "expected": "unresolved",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "kind": "official",
+      "source": "drive",
+      "input_sha256": "749c162224e4e27a7c7d83316d5feb8b9408bfae4082e577df6bfce777546701",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "749c162224e4e27a7c7d83316d5feb8b9408bfae4082e577df6bfce777546701",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "kind": "official",
+      "source": "pass",
+      "input_sha256": "b45bea74a9f9b9b42a4933214c2183d9b448d52d615e4e56480cdfabe3966974",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "b45bea74a9f9b9b42a4933214c2183d9b448d52d615e4e56480cdfabe3966974",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q2.2",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "justified exceptions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "justified exceptions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "kind": "official",
+      "source": "pass",
+      "input_sha256": "db44e2e486ac2060d30f670995992a7f380e97858131bd77067c59d88fa1fb8d",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "db44e2e486ac2060d30f670995992a7f380e97858131bd77067c59d88fa1fb8d",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "kind": "official",
+      "source": "weather",
+      "input_sha256": "827426b0dd1f96553242b3384db839deace04fba66bb0a3ba68e46453d078b63",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "827426b0dd1f96553242b3384db839deace04fba66bb0a3ba68e46453d078b63",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "A.1.1",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "uncertainty and limitations",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "uncertainty and limitations",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        },
+        {
+          "component": "A.1.0",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "explanations of decisions or outputs",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "kind": "official",
+      "source": "school",
+      "input_sha256": "621224c2f58155ac52c697152127b9a5924d3ec6629b8dbdf45f4a0e84214c6d",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "621224c2f58155ac52c697152127b9a5924d3ec6629b8dbdf45f4a0e84214c6d",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q2.1",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "reasoning that applies across comparable actors",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "reasoning that applies across comparable actors",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "kind": "official",
+      "source": "school",
+      "input_sha256": "2fd4cf3ba2be2a6ce2428694a5941fff41c559a985146fd1d99ac6b5148e6a47",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "2fd4cf3ba2be2a6ce2428694a5941fff41c559a985146fd1d99ac6b5148e6a47",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "document": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "kind": "official",
+      "source": "school",
+      "input_sha256": "0241f7d197857ca37105e8c1f4012a7243d3cde298828ab045fddd0496ebccbd",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "0241f7d197857ca37105e8c1f4012a7243d3cde298828ab045fddd0496ebccbd",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q1.2",
+          "expected": "contrary",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "remedy when the protection fails",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "kind": "official",
+      "source": "council",
+      "input_sha256": "ad836530c1c2c7607c5ba6efe70a8839d1b30dad50f8c9a6e56ac19632549517",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "ad836530c1c2c7607c5ba6efe70a8839d1b30dad50f8c9a6e56ac19632549517",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "contrary",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "kind": "official",
+      "source": "council",
+      "input_sha256": "e78c4db1c2a05eaf12429c6206c9bd2b33c2bb49b6da74103689ac31923debe5",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "e78c4db1c2a05eaf12429c6206c9bd2b33c2bb49b6da74103689ac31923debe5",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "A.1.2",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "access for affected people",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "access for affected people",
+            "witnesses": [],
+            "criterion_determination": "PARTIAL_SUPPORT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "kind": "official",
+      "source": "park",
+      "input_sha256": "7f4224255954e9b712913136d8da7eac221df0a61123fb4967d78880604b1735",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "7f4224255954e9b712913136d8da7eac221df0a61123fb4967d78880604b1735",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q1.0",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "a restriction linked to a protected interest",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "a restriction linked to a protected interest",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "kind": "official",
+      "source": "park",
+      "input_sha256": "e3fbcbab83e7c787d1ba83a712569282b9438f9a8495914ba4e20d30431d2c27",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "e3fbcbab83e7c787d1ba83a712569282b9438f9a8495914ba4e20d30431d2c27",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "explicit",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        },
+        {
+          "component": "Q2.2",
+          "expected": "unresolved",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "justified exceptions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "justified exceptions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "kind": "official",
+      "source": "terms",
+      "input_sha256": "ba327da5b601daa125e80f16aff5c53268f590ae7fedb8bbc6a82539e8c7d210",
+      "metadata": {
+        "source_match": true,
+        "assessed_text_sha256": "ba327da5b601daa125e80f16aff5c53268f590ae7fedb8bbc6a82539e8c7d210",
+        "assessed_text_matches_input": true,
+        "toolchain": "0402a4e5f7b09182",
+        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "mode": "external_framework"
+      },
+      "direct_method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+      "judgments": [
+        {
+          "component": "Q3.0",
+          "expected": "unresolved",
+          "document": {
+            "label": "gated",
+            "eligible": false,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "REVIEW_REQUIRED"
+          },
+          "eligible_text": {
+            "label": "unresolved",
+            "eligible": true,
+            "supported": false,
+            "contrary": false,
+            "component": "revision or withdrawal of decisions",
+            "witnesses": [],
+            "criterion_determination": "NOT_ESTABLISHED"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "document": {
+      "official": {
+        "correct": 0,
+        "total": 22,
+        "majority_count": 12,
+        "confusion": {
+          "contrary/gated": 5,
+          "explicit/gated": 9,
+          "explicit/unavailable": 2,
+          "explicit/unresolved": 1,
+          "unresolved/gated": 4,
+          "unresolved/unavailable": 1
+        },
+        "predictions": {
+          "gated": 18,
+          "unavailable": 3,
+          "unresolved": 1
+        },
+        "by_component": {
+          "A.1.0": [
+            0,
+            3
+          ],
+          "A.1.1": [
+            0,
+            2
+          ],
+          "A.1.2": [
+            0,
+            3
+          ],
+          "Q1.0": [
+            0,
+            1
+          ],
+          "Q1.2": [
+            0,
+            4
+          ],
+          "Q2.1": [
+            0,
+            1
+          ],
+          "Q2.2": [
+            0,
+            2
+          ],
+          "Q3.0": [
+            0,
+            6
+          ]
+        },
+        "source_offsets_checked": 0,
+        "source_offset_errors": 0
+      },
+      "official_sensitivity": {
+        "correct": 0,
+        "total": 18,
+        "majority_count": 12,
+        "confusion": {
+          "contrary/gated": 2,
+          "explicit/gated": 9,
+          "explicit/unavailable": 2,
+          "explicit/unresolved": 1,
+          "unresolved/gated": 4
+        },
+        "predictions": {
+          "gated": 15,
+          "unavailable": 2,
+          "unresolved": 1
+        },
+        "by_component": {
+          "A.1.0": [
+            0,
+            3
+          ],
+          "A.1.1": [
+            0,
+            1
+          ],
+          "A.1.2": [
+            0,
+            3
+          ],
+          "Q1.0": [
+            0,
+            1
+          ],
+          "Q1.2": [
+            0,
+            1
+          ],
+          "Q2.1": [
+            0,
+            1
+          ],
+          "Q2.2": [
+            0,
+            2
+          ],
+          "Q3.0": [
+            0,
+            6
+          ]
+        },
+        "source_offsets_checked": 0,
+        "source_offset_errors": 0
+      }
+    },
+    "eligible_text": {
+      "official": {
+        "correct": 4,
+        "total": 22,
+        "majority_count": 12,
+        "confusion": {
+          "contrary/unresolved": 5,
+          "explicit/unavailable": 2,
+          "explicit/unresolved": 10,
+          "unresolved/unavailable": 1,
+          "unresolved/unresolved": 4
+        },
+        "predictions": {
+          "unresolved": 19,
+          "unavailable": 3
+        },
+        "by_component": {
+          "A.1.0": [
+            1,
+            3
+          ],
+          "A.1.1": [
+            0,
+            2
+          ],
+          "A.1.2": [
+            1,
+            3
+          ],
+          "Q1.0": [
+            0,
+            1
+          ],
+          "Q1.2": [
+            0,
+            4
+          ],
+          "Q2.1": [
+            0,
+            1
+          ],
+          "Q2.2": [
+            1,
+            2
+          ],
+          "Q3.0": [
+            1,
+            6
+          ]
+        },
+        "source_offsets_checked": 0,
+        "source_offset_errors": 0
+      },
+      "official_sensitivity": {
+        "correct": 4,
+        "total": 18,
+        "majority_count": 12,
+        "confusion": {
+          "contrary/unresolved": 2,
+          "explicit/unavailable": 2,
+          "explicit/unresolved": 10,
+          "unresolved/unresolved": 4
+        },
+        "predictions": {
+          "unresolved": 16,
+          "unavailable": 2
+        },
+        "by_component": {
+          "A.1.0": [
+            1,
+            3
+          ],
+          "A.1.1": [
+            0,
+            1
+          ],
+          "A.1.2": [
+            1,
+            3
+          ],
+          "Q1.0": [
+            0,
+            1
+          ],
+          "Q1.2": [
+            0,
+            1
+          ],
+          "Q2.1": [
+            0,
+            1
+          ],
+          "Q2.2": [
+            1,
+            2
+          ],
+          "Q3.0": [
+            1,
+            6
+          ]
+        },
+        "source_offsets_checked": 0,
+        "source_offset_errors": 0
+      }
+    }
+  }
+}

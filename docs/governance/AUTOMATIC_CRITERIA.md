@@ -9,12 +9,41 @@ native certification and source-bound authored reasoning remain separate.
 
 ## Decision contract
 
-Each criterion has three explicit components, recorded in the result. A witness
-must match all patterns for its component in one contiguous source clause.
-Word lists or matches assembled from disconnected passages cannot support it.
-The result retains the exact clause, character offsets, extracted-text line,
-quote hash and its classification. All matching clauses remain available;
-deleting one cannot silently retain that clause as evidence.
+Each criterion has three explicit components, recorded in the result. Since the
+provision-reader release, `laif_engine/provision_reader.py` reads each
+provision (a sentence, or a numbered list item together with the lead-in it
+depends on) for who must, may or may not do what:
+
+- **Concept and context.** A component needs its concept wording and its
+  context in the same provision. A list item may take context from its lead-in;
+  the concept must be in the item.
+- **Governing operator.** The operator nearest the concept decides its force.
+  "Must", "shall" and "is entitled" establish; "should", "aims to", "shall aim
+  to" and "will work to" are qualified mentions. "May" establishes only powers
+  and rights (for example authority to revise a decision or a right to see the
+  record). Asking someone to reconsider is not a power to change the outcome.
+  Items inherit the operator of their lead-in ("shall include all of the
+  following: … (5) identification of elements not satisfied"); a sibling item is
+  not treated as part of the previous item's list.
+- **Negation bound to the concept.** "Not", "no", "never" and "without" negate
+  only what they directly govern, with connective words between them; "will not
+  have a significant impact on small entities" does not negate a duty to consider
+  small entities. "Prohibited", "withhold" or "waive" can reach further. Caps and
+  time limits ("shall not exceed $10,000", "not later than") are not denials.
+  "No decision may be taken without human review" is a requirement for review,
+  not a denial of it. "No system shall be configured to require …" negates the
+  operator.
+- **Express bars.** Wording such as "final and conclusive", "no standing to
+  enforce" or "owes no account" records a contrary requirement whenever the
+  provision concerns the component.
+
+Word lists or matches assembled from disconnected passages cannot support a
+component. The result retains the exact provision, character offsets,
+extracted-text line, quote hash, the concept and operator spans that decided its
+polarity, and any stated qualifications (unless, except, subject to). All
+matching provisions remain available; deleting one cannot silently retain it as
+evidence. Reports may repair PDF word-split spacing for display; the exact quote
+stays in the data.
 
 | Automatic determination | Meaning |
 |---|---|
@@ -24,10 +53,10 @@ deleting one cannot silently retain that clause as evidence.
 | SOURCE_CONFLICT | Supporting requirements coexist with detected contrary wording; scope and exceptions need review |
 | REVIEW_REQUIRED | Input is empty or the extraction-quality gate does not admit documentary conclusions |
 
-Recommendations, hypothetical/historical examples and clauses longer than 1,600
+Recommendations, hypothetical/historical examples and provisions longer than 2,400
 characters are retained as qualified/context evidence rather than sufficient
 requirements. Explicit denial phrases cannot count as positive support. These
-are bounded lexical rules, not complete negation, exception or legal analysis.
+are bounded English reading rules, not complete negation, exception or legal analysis.
 The absence of a match does not demonstrate absence of a safeguard.
 
 Every criterion supplies a separate plain reader summary, missing components,

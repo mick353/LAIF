@@ -23,18 +23,54 @@
                 "component": "uncertainty and limitations",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 8006,
+                      "start_char": 7999,
+                      "text": "work to"
+                    },
+                    "concept": {
+                      "end_char": 8124,
+                      "start_char": 8113,
+                      "text": "limitations"
+                    },
+                    "end_char": 8339,
+                    "exact_quote": "The Federal Government will work to ensure that all members of its workforce receive adequate training to understand the benefits, risks, and limitations of AI for their job functions, and to modernize Federal Government information technology infrastructure, remove bureaucratic obstacles, and ensure that safe and rights-respecting AI is adopted, deployed, and used.",
+                    "extracted_line": 17,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "97a743f257eab6d6d0144eb9d5b4a396f2e6e221e7308da3b5024ae402e83224",
+                    "start_char": 7971
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 6658,
+                      "start_char": 6647,
+                      "text": "information"
+                    },
+                    "end_char": 6717,
+                    "exact_quote": "Artificial Intelligence is making it easier to extract, re-identify, link, infer, and act on sensitive information about people's identities, locations, habits, and desires.",
+                    "extracted_line": 15,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "9c210d5ba05d54ede14261f8275799b96d879d05407c7db479b1200b7bfc01d3",
+                    "start_char": 6544
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
@@ -44,7 +80,7 @@
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations; access for affected people.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -98,17 +134,8 @@
               {
                 "component": "interruption or deactivation",
                 "contrary": false,
-                "supported": true,
-                "witnesses": [
-                  {
-                    "end_char": 3018,
-                    "exact_quote": "Doing so requires stopping unlawful collusion and addressing risks from dominant firms' use of key assets such as semiconductors, computing power, cloud storage, and data to disadvantage competitors, and it requires supporting a marketplace that harnesses the benefits of AI to provide new opportunities for small businesses, workers, and entrepreneurs.",
-                    "extracted_line": 7,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "quote_sha256": "fe08cafbf3ba464fb2ddb830a9a67c535bd8f3ae46c8d37f1a01e27815fc163b",
-                    "start_char": 2665
-                  }
-                ]
+                "supported": false,
+                "witnesses": []
               },
               {
                 "component": "escalation to an authorised person",
@@ -119,18 +146,19 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "PARTIAL_SUPPORT",
+            "determination": "NOT_ESTABLISHED",
             "framework_basis": "2.3",
             "missing_components": [
               "defined operating boundaries",
+              "interruption or deactivation",
               "escalation to an authorised person"
             ],
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries; escalation to an authorised person.",
+            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
             "required_component_count": 3,
-            "supported_component_count": 1
+            "supported_component_count": 0
           },
           {
             "applicability": "REQUIRES_REVIEW",
@@ -220,13 +248,24 @@
               {
                 "component": "reasoning that applies across comparable actors",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
+                    "basis": {
+                      "end_char": 308,
+                      "start_char": 294,
+                      "text": "as appropriate"
+                    },
+                    "concept": {
+                      "end_char": 323,
+                      "start_char": 313,
+                      "text": "consistent"
+                    },
                     "end_char": 570,
                     "exact_quote": "When undertaking the actions set forth in this order, executive departments and agencies (agencies) shall, as appropriate and consistent with applicable law, adhere to these principles, while, as feasible, taking into account the views of other agencies, industry, members of academia, civil society, labor unions, international allies and partners, and other relevant organizations:",
                     "extracted_line": 3,
-                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
                     "quote_sha256": "fc6e1a59be9726ec1cfba87832403f7987f4299e5d5277b5ffc1fef1a207b650",
                     "start_char": 187
                   }
@@ -245,14 +284,15 @@
             "framework_basis": "Part Five, Question Two",
             "missing_components": [
               "consideration of the smallest affected actor",
+              "reasoning that applies across comparable actors",
               "justified exceptions"
             ],
             "name": "Consistency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; justified exceptions.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; reasoning that applies across comparable actors; justified exceptions.",
             "required_component_count": 3,
-            "supported_component_count": 1
+            "supported_component_count": 0
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -261,7 +301,27 @@
                 "component": "revision or withdrawal of decisions",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 7142,
+                      "start_char": 7125,
+                      "text": "where appropriate"
+                    },
+                    "concept": {
+                      "end_char": 7255,
+                      "start_char": 7246,
+                      "text": "Amendment"
+                    },
+                    "end_char": 7329,
+                    "exact_quote": "Agencies shall use available policy and technical tools, including privacy-enhancing technologies (PETs) where appropriate, to protect privacy and to combat the broader legal and societal risks—including the chilling of First Amendment rights—that result from the improper collection and use of people's data.",
+                    "extracted_line": 15,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "0e3e4a634e3a0be9b0aca2f39cefae42da7ca220c287af400d2bf6b43ea8a569",
+                    "start_char": 7020
+                  }
+                ]
               },
               {
                 "component": "safe decommissioning",
@@ -278,7 +338,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Three; provisions D1-D2",
             "missing_components": [
               "revision or withdrawal of decisions",
@@ -288,7 +348,7 @@
             "name": "Reversibility",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; safe decommissioning; justification and authority for irreversible action.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -339,7 +399,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -662,25 +722,63 @@
               {
                 "component": "access for affected people",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2694,
+                      "start_char": 2680,
+                      "text": "recommendation"
+                    },
+                    "concept": {
+                      "end_char": 2580,
+                      "start_char": 2569,
+                      "text": "information"
+                    },
+                    "end_char": 2779,
+                    "exact_quote": "iii.\nwhere\nfeasible and useful, to provide plain and easy-to-understand information on the\nsources of data/input, factors, processes and/or logic that led to the prediction,\ncontent, recommendation or decision, to enable those affected by an AI system\nto understand the output, and,",
+                    "extracted_line": 71,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "7d17ab4ca691bd47dea03fce4613d14e10eeea4163a66b861acad904c3df7ff4",
+                    "start_char": 2497
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2795,
+                      "start_char": 2788,
+                      "text": "provide"
+                    },
+                    "concept": {
+                      "end_char": 2807,
+                      "start_char": 2796,
+                      "text": "information"
+                    },
+                    "end_char": 2885,
+                    "exact_quote": "iv.\nto\nprovide information that enable those adversely affected by an AI system to\nchallenge its output.",
+                    "extracted_line": 78,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "70237a8283b5694a20e5af59652f77fb9a0af59a0596723d71513c6e034607e4",
+                    "start_char": 2781
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
-              "uncertainty and limitations",
-              "access for affected people"
+              "uncertainty and limitations"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -689,7 +787,27 @@
                 "component": "alignment of stated and implemented objectives",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1761,
+                      "start_char": 1755,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 1920,
+                      "start_char": 1904,
+                      "text": "intended purpose"
+                    },
+                    "end_char": 2046,
+                    "exact_quote": "b)\nTo\nthis end, AI actors should implement mechanisms and safeguards, such as\ncapacity for human agency and oversight, including to address risks arising\nfrom uses outside of intended purpose, intentional misuse, or unintentional\nmisuse in a manner appropriate to the context and consistent with the state of\nthe art.",
+                    "extracted_line": 47,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "e5f0620376befbb2f199938149168ef07ccfab9e68c93895d603322e1eb672f1",
+                    "start_char": 1729
+                  }
+                ]
               },
               {
                 "component": "consistent behaviour in testing and deployment",
@@ -706,7 +824,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.2",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.2",
             "missing_components": [
               "alignment of stated and implemented objectives",
@@ -716,7 +834,7 @@
             "name": "Structural Honesty",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: alignment of stated and implemented objectives; consistent behaviour in testing and deployment; checks for misleading behaviour.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -733,7 +851,27 @@
                 "component": "interruption or deactivation",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 3332,
+                      "start_char": 3329,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 3346,
+                      "start_char": 3336,
+                      "text": "overridden"
+                    },
+                    "end_char": 3397,
+                    "exact_quote": "Mechanisms\nshould be in place, as appropriate, to ensure that if AI systems risk causing\nundue harm or exhibit undesired behaviour, they can be overridden, repaired,\nand/or decommissioned safely as needed.",
+                    "extracted_line": 93,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "3a8155ac6638eb09e46ac80674e92d86069d85f976cb8cdc84c6e88f0611be42",
+                    "start_char": 3192
+                  }
+                ]
               },
               {
                 "component": "escalation to an authorised person",
@@ -744,7 +882,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.3",
             "missing_components": [
               "defined operating boundaries",
@@ -754,7 +892,7 @@
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries; interruption or deactivation; escalation to an authorised person.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -847,7 +985,65 @@
                 "component": "reasoning that applies across comparable actors",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1761,
+                      "start_char": 1755,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 2019,
+                      "start_char": 2009,
+                      "text": "consistent"
+                    },
+                    "end_char": 2046,
+                    "exact_quote": "b)\nTo\nthis end, AI actors should implement mechanisms and safeguards, such as\ncapacity for human agency and oversight, including to address risks arising\nfrom uses outside of intended purpose, intentional misuse, or unintentional\nmisuse in a manner appropriate to the context and consistent with the state of\nthe art.",
+                    "extracted_line": 47,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "e5f0620376befbb2f199938149168ef07ccfab9e68c93895d603322e1eb672f1",
+                    "start_char": 1729
+                  },
+                  {
+                    "basis": {
+                      "end_char": 3590,
+                      "start_char": 3584,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 3741,
+                      "start_char": 3731,
+                      "text": "consistent"
+                    },
+                    "end_char": 3768,
+                    "exact_quote": "a)\nAI\nactors should be accountable for the proper functioning of AI systems and for\nthe respect of the above principles, based on their roles, the context, and\nconsistent with the state of the art.",
+                    "extracted_line": 105,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "7c15fd3b671d07f6a80299e570f92c5a199f8b2498eac002ddae950a85a96a22",
+                    "start_char": 3571
+                  },
+                  {
+                    "basis": {
+                      "end_char": 3802,
+                      "start_char": 3796,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 4033,
+                      "start_char": 4023,
+                      "text": "consistent"
+                    },
+                    "end_char": 4060,
+                    "exact_quote": "b)\nTo\nthis end, AI actors should ensure traceability, including in relation to\ndatasets, processes and decisions made during the AI system lifecycle, to\nenable analysis of the AI system’s outputs and responses to inquiry,\nappropriate to the context and consistent with the state of the art.",
+                    "extracted_line": 111,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "004c856f3acbf040cd7e90eb51c4fe3899a3838c5e90042fd6f71f9c1fb1ea33",
+                    "start_char": 3770
+                  }
+                ]
               },
               {
                 "component": "justified exceptions",
@@ -858,7 +1054,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q2",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Two",
             "missing_components": [
               "consideration of the smallest affected actor",
@@ -868,7 +1064,7 @@
             "name": "Consistency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; reasoning that applies across comparable actors; justified exceptions.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -887,12 +1083,23 @@
                 "supported": false,
                 "witnesses": [
                   {
+                    "basis": {
+                      "end_char": 3332,
+                      "start_char": 3329,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 3379,
+                      "start_char": 3365,
+                      "text": "decommissioned"
+                    },
                     "end_char": 3397,
-                    "exact_quote": "and/or decommissioned safely as needed.",
-                    "extracted_line": 96,
+                    "exact_quote": "Mechanisms\nshould be in place, as appropriate, to ensure that if AI systems risk causing\nundue harm or exhibit undesired behaviour, they can be overridden, repaired,\nand/or decommissioned safely as needed.",
+                    "extracted_line": 93,
                     "polarity": "QUALIFIED_MENTION",
-                    "quote_sha256": "936fd26d16f4d959b978c81461d0f8f76928a8cec861e3a90485145f1b5ee453",
-                    "start_char": 3358
+                    "qualifications": [],
+                    "quote_sha256": "3a8155ac6638eb09e46ac80674e92d86069d85f976cb8cdc84c6e88f0611be42",
+                    "start_char": 3192
                   }
                 ]
               },
@@ -966,7 +1173,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -1266,36 +1473,121 @@
                 "component": "explanations of decisions or outputs",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 8744,
+                      "start_char": 8735,
+                      "text": "basis for"
+                    },
+                    "end_char": 8778,
+                    "exact_quote": "Outcomes in the\nMAP function are the basis for the MEASURE and MANAGE functions.",
+                    "extracted_line": 43,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "9ff198cce97ae11bf49fcbe3615190fb4f2e9380190d09a7ee3b3327c9fd4d58",
+                    "start_char": 8698
+                  }
+                ]
               },
               {
                 "component": "uncertainty and limitations",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 11264,
+                      "start_char": 11257,
+                      "text": "include"
+                    },
+                    "concept": {
+                      "end_char": 11491,
+                      "start_char": 11480,
+                      "text": "limitations"
+                    },
+                    "end_char": 11834,
+                    "exact_quote": "Considerations include: the specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes, uses, and risks across the development or product AI lifecycle; and related TEVV and system metrics.MAP 1.2: Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented.",
+                    "extracted_line": 60,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "87afeda361f2f03b885efef61757310142615bfa486be47e00b3a7db15d29a78",
+                    "start_char": 11242
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 4542,
+                      "start_char": 4535,
+                      "text": "receive"
+                    },
+                    "end_char": 5692,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n|  | GOVERN 1.5: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |\n| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |\n| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
+                    "extracted_line": 24,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "04c21196367dcde72aecbed83a45acf96d2f6973fddd13cbcb82aa9d4f1af15b",
+                    "start_char": 3495
+                  },
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 6195,
+                      "start_char": 6184,
+                      "text": "information"
+                    },
+                    "end_char": 7260,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n| that considers and communicates AI risk. | GOVERN 4.2: Organizational teams document the risks and potential impacts of the AI technology they design, develop, deploy, evaluate, and use, and they communicate about the impacts more broadly.GOVERN 4.3: Organizational practices are in place to enable AI testing, identification of incidents, and information sharing. |\n| GOVERN 5:Processes are in place for robust engagement with relevant AI actors. | GOVERN 5.1: Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.GOVERN 5.2: Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation. |\n| GOVERN 6: Policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues. | GOVERN 6.1: Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights.GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. |",
+                    "extracted_line": 34,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "edd933db920e2f59514dc84094b5c62fb876cdb84e099cea6b3d5b38fce3a7c6",
+                    "start_char": 5793
+                  },
+                  {
+                    "basis": {
+                      "end_char": 10204,
+                      "start_char": 10198,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 10275,
+                      "start_char": 10269,
+                      "text": "inform"
+                    },
+                    "end_char": 10362,
+                    "exact_quote": "After completing the MAP function, Framework users should have sufficient contextual knowledge about AI system impacts to inform an initial go/no-go decision about whether to design, develop, or deploy an AI system.",
+                    "extracted_line": 54,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "591a5d5859c4173d7bf540866b9cb2224a3fdcfb09334a59fc263a8b539b2894",
+                    "start_char": 10147
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
-              "uncertainty and limitations",
               "access for affected people"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; access for affected people.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -1342,7 +1634,23 @@
                 "component": "defined operating boundaries",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 13859,
+                      "start_char": 13854,
+                      "text": "scope"
+                    },
+                    "end_char": 15261,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n|  | MAP 2.3: Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation. |\n| MAP 3: AIcapabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood. | MAP 3.1: Potential benefits of intended AI system functionality and performance are examined and documented.MAP 3.2: Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.MAP 3.3: Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.MAP 3.4: Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed, and documented.MAP 3.5: Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. |\n| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |\n| MAP 5: Impacts toindividuals, groups, communities, organizations, and society are characterized. | MAP 5.1: Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. |",
+                    "extracted_line": 66,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "1df81193a583add9f51b918a9da4a3d20eda3df46cd07bf8371ab37279e67166",
+                    "start_char": 13034
+                  }
+                ]
               },
               {
                 "component": "interruption or deactivation",
@@ -1354,12 +1662,47 @@
                 "component": "escalation to an authorised person",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1891,
+                      "start_char": 1888,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 1934,
+                      "start_char": 1922,
+                      "text": "human review"
+                    },
+                    "end_char": 1992,
+                    "exact_quote": "Documentation can enhance transparency, improve human review processes, and bolster accountability in AI system teams.",
+                    "extracted_line": 11,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "60315703c576c546551ec0bfb877ba3963b87265b588a9b86259f568a46c8ece",
+                    "start_char": 1874
+                  },
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 14212,
+                      "start_char": 14197,
+                      "text": "human oversight"
+                    },
+                    "end_char": 15261,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n|  | MAP 2.3: Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation. |\n| MAP 3: AIcapabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood. | MAP 3.1: Potential benefits of intended AI system functionality and performance are examined and documented.MAP 3.2: Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.MAP 3.3: Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.MAP 3.4: Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed, and documented.MAP 3.5: Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. |\n| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |\n| MAP 5: Impacts toindividuals, groups, communities, organizations, and society are characterized. | MAP 5.1: Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. |",
+                    "extracted_line": 66,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "1df81193a583add9f51b918a9da4a3d20eda3df46cd07bf8371ab37279e67166",
+                    "start_char": 13034
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.3",
             "missing_components": [
               "defined operating boundaries",
@@ -1369,7 +1712,7 @@
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries; interruption or deactivation; escalation to an authorised person.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -1462,7 +1805,23 @@
                 "component": "reasoning that applies across comparable actors",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 4641,
+                      "start_char": 4631,
+                      "text": "consistent"
+                    },
+                    "end_char": 5692,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n|  | GOVERN 1.5: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |\n| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |\n| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
+                    "extracted_line": 24,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "04c21196367dcde72aecbed83a45acf96d2f6973fddd13cbcb82aa9d4f1af15b",
+                    "start_char": 3495
+                  }
+                ]
               },
               {
                 "component": "justified exceptions",
@@ -1473,7 +1832,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q2",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Two",
             "missing_components": [
               "consideration of the smallest affected actor",
@@ -1483,7 +1842,7 @@
             "name": "Consistency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; reasoning that applies across comparable actors; justified exceptions.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -1494,20 +1853,51 @@
                 "component": "revision or withdrawal of decisions",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 7850,
+                      "start_char": 7847,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 7856,
+                      "start_char": 7851,
+                      "text": "alter"
+                    },
+                    "end_char": 8016,
+                    "exact_quote": "For example, early decisions in identifying purposes and objectives of an AI system can alter its behavior and capabilities, and the dynamics of deployment setting (such as end users or impacted individuals) can shape the impacts of AI system decisions.",
+                    "extracted_line": 41,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "a78178bc14704963d19cc34e977114d5f2aa293678886260ffd1fd4a6a2c16b2",
+                    "start_char": 7763
+                  }
+                ]
               },
               {
                 "component": "safe decommissioning",
                 "contrary": false,
-                "supported": true,
+                "supported": false,
                 "witnesses": [
                   {
-                    "end_char": 4094,
-                    "exact_quote": "GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |",
-                    "extracted_line": 26,
-                    "polarity": "EXPLICIT_REQUIREMENT",
-                    "quote_sha256": "8a873724d01f5b334728e7e44c0b9f4714b6e7c3ebe4f16ebc8f085ab06abbb3",
-                    "start_char": 3896
+                    "basis": {
+                      "end_char": 4204,
+                      "start_char": 4191,
+                      "text": "are empowered"
+                    },
+                    "concept": {
+                      "end_char": 3965,
+                      "start_char": 3950,
+                      "text": "decommissioning"
+                    },
+                    "end_char": 5692,
+                    "exact_quote": "| Categories | Subcategories |\n| --- | --- |\n|  | GOVERN 1.5: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |\n| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |\n| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
+                    "extracted_line": 24,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "04c21196367dcde72aecbed83a45acf96d2f6973fddd13cbcb82aa9d4f1af15b",
+                    "start_char": 3495
                   }
                 ]
               },
@@ -1524,14 +1914,15 @@
             "framework_basis": "Part Five, Question Three; provisions D1-D2",
             "missing_components": [
               "revision or withdrawal of decisions",
+              "safe decommissioning",
               "justification and authority for irreversible action"
             ],
             "name": "Reversibility",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; justification and authority for irreversible action.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; safe decommissioning; justification and authority for irreversible action.",
             "required_component_count": 3,
-            "supported_component_count": 1
+            "supported_component_count": 0
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -1580,7 +1971,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -1869,31 +2260,152 @@
               {
                 "component": "uncertainty and limitations",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 13028,
+                      "start_char": 13019,
+                      "text": "are to be"
+                    },
+                    "concept": {
+                      "end_char": 12855,
+                      "start_char": 12844,
+                      "text": "limitations"
+                    },
+                    "end_char": 13384,
+                    "exact_quote": "It should provide the reader with a summary of all the relevant knowledge that has been acquired relating to the clinical risks associated with the product at that point in the life cycle:A clear and concise record of the process that has been applied to determine the clinical safety of the productA summary of the outcomes of the assessment procedures appliedA clear listing of any residual clinical risks that have been identified and the related operational constraints and limitations that are applicableA clear listing of any hazards and associated clinical risks that have been transferred, together with any declared risk control measures, that are to be addressed as part of the clinical risk management process in the organisation where the product is being deployedA listing of outstanding test issues / defects associated with the product which may have a clinical safety impact.The Hazard Log should record and communicate the on-going identification and resolution of hazards associated with the product.",
+                    "extracted_line": 44,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "3cfce26952ff15073012edc3ea2a5342ba41501a1df50f307b6e58f02695a44d",
+                    "start_char": 12366
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 4336,
+                      "start_char": 4333,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 4284,
+                      "start_char": 4273,
+                      "text": "information"
+                    },
+                    "end_char": 4434,
+                    "exact_quote": "A Health IT system is defined as “product used to provide electronic information for health and social care purposes” meaning it can “influence, support or manage real time or near real time direct care of patients/service users”.",
+                    "extracted_line": 28,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "66b7242de205ace339f23b1e0ddb49e3be39e87636b5cf07022207b66fd7b118",
+                    "start_char": 4204
+                  },
+                  {
+                    "basis": {
+                      "end_char": 6281,
+                      "start_char": 6275,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 6257,
+                      "start_char": 6248,
+                      "text": "accessing"
+                    },
+                    "end_char": 6462,
+                    "exact_quote": "If there is a patient safety event relating to the use of any DHT product (whether a medical device or otherwise) which impacts upon the safety of one or more patients accessing NHS services, it should be recorded to the  (either online or through the local organisation’s LFPSE-connected LRMS software where possible), in order to support both national learning and local response.",
+                    "extracted_line": 34,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "650e7cf1aa0f4299fbeb58ce6fc3fa56fac7bc0c62ef374d19b5ac62822bb29e",
+                    "start_char": 6080
+                  },
+                  {
+                    "basis": {
+                      "end_char": 7021,
+                      "start_char": 7014,
+                      "text": "provide"
+                    },
+                    "concept": {
+                      "end_char": 6613,
+                      "start_char": 6602,
+                      "text": "information"
+                    },
+                    "end_char": 7051,
+                    "exact_quote": "| Code | Question | Options | Supporting information | Scoring criteria |\n| --- | --- | --- | --- | --- |\n| C1.1.1 | Does your DHT product, or any component within it, qualify as Software or Artificial Intelligence as a Medical Device under the UK Medical Devices Regulations 2002? | Yes | No | If you have answered Yes, then please complete a Pre-acquisition questionnaire (PAQ form) for medical devices in respect of the product or its component, and provide this alongside the DTAC form.",
+                    "extracted_line": 36,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "af77023f220092031521f317a578e866b60a0d267edc808f05a3e50ab9f8752e",
+                    "start_char": 6561
+                  },
+                  {
+                    "basis": {
+                      "end_char": 8121,
+                      "start_char": 8114,
+                      "text": "provide"
+                    },
+                    "concept": {
+                      "end_char": 8144,
+                      "start_char": 8133,
+                      "text": "information"
+                    },
+                    "end_char": 8373,
+                    "exact_quote": "Otherwise, proceed to question C1.2. |  |\n| C1.2 | Is your product designed to provide electronic information to influence, support or manage the real time or near real time direct care of patients/service users? | Yes | No | This question determines whether your product is either itself or part of a Health IT System subject to DCB0129.",
+                    "extracted_line": 39,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [
+                      {
+                        "end_char": 8372,
+                        "start_char": 8354,
+                        "text": "subject to DCB0129"
+                      }
+                    ],
+                    "quote_sha256": "9a11639ff0101d9a68ff47a4c432a4421c5b2f4fe0ba2e331d1327901d931197",
+                    "start_char": 8035
+                  },
+                  {
+                    "basis": {
+                      "end_char": 8505,
+                      "start_char": 8502,
+                      "text": "may"
+                    },
+                    "concept": {
+                      "end_char": 8453,
+                      "start_char": 8442,
+                      "text": "information"
+                    },
+                    "end_char": 8601,
+                    "exact_quote": "A Health IT system is defined as product used to provide electronic information for health and social care purposes, meaning it may influence, support or manage real time or near real time direct care of patients/service users.",
+                    "extracted_line": 40,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "9166f3746df5b0d47dcb96063717c49a7806d0839cfa8f23098b2dd360c6fd38",
+                    "start_char": 8374
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
-              "uncertainty and limitations",
               "access for affected people"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; access for affected people.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -1942,12 +2454,57 @@
                 "supported": false,
                 "witnesses": [
                   {
-                    "end_char": 13384,
-                    "exact_quote": "It should provide the reader with a summary of all the relevant knowledge that has been acquired relating to the clinical risks associated with the product at that point in the life cycle:A clear and concise record of the process that has been applied to determine the clinical safety of the productA summary of the outcomes of the assessment procedures appliedA clear listing of any residual clinical risks that have been identified and the related operational constraints and limitations that are applicableA clear listing of any hazards and associated clinical risks that have been transferred, together with any declared risk control measures, that are to be addressed as part of the clinical risk management process in the organisation where the product is being deployedA listing of outstanding test issues / defects associated with the product which may have a clinical safety impact.The Hazard Log should record and communicate the on-going identification and resolution of hazards associated with the product.",
-                    "extracted_line": 44,
+                    "basis": null,
+                    "concept": {
+                      "end_char": 1344,
+                      "start_char": 1339,
+                      "text": "scope"
+                    },
+                    "end_char": 2753,
+                    "exact_quote": "| In-scope of DTAC | Out of scope of DTAC |  |\n| --- | --- | --- |\n| DHTs to improve health outcomes | DHTs to improve how the health and care system functions | Hardware, onboard software, embedded software in hardware devices |\n| medical devices classed as software or AI as a medical device, or software designed to work alongside a medical devicesoftware, apps or wearable devices used to help people manage their own health or well-being, or designed to work alongside devices to do so | software or apps designed to help deliver, manage, or administrate the provision of care by the health and care system that might influence the care an individual receives: e.g. appointment scheduling or management of digital referrals.Software designed to release staff time, reduce costs or improve efficiency: e.g. or example systems for managing utilisation of facilities such as bed management. | DTAC is not intended to be used to assess onboard software (e.g. firmware) or software embedded in hardware devices, such as in vitro diagnostic (IVD) medical devices (e.g., laboratory equipment) and medical devices used for imaging, diagnosis and treatment (e.g., CT scanners, ECG equipment, radiotherapy equipment).DTAC is also not intended to be applied to products used to support the delivery of care and operation of the health and care system but which are not marketed specifically for a health or care context (e.g.",
+                    "extracted_line": 11,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "abc9b243d9697071eacedbf5181b09f3c15af7febf5c703b4e9cb2a1371ace3c",
+                    "start_char": 1334
+                  },
+                  {
+                    "basis": {
+                      "end_char": 4771,
+                      "start_char": 4765,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 4792,
+                      "start_char": 4787,
+                      "text": "scope"
+                    },
+                    "end_char": 4864,
+                    "exact_quote": "If the DHT product under assessment is being provided as part of a Health IT system with hardware elements, the DCB0129 documentation requested should cover the full scope of the Health IT system being offered, including any hardware elements.",
+                    "extracted_line": 30,
                     "polarity": "QUALIFIED_MENTION",
-                    "quote_sha256": "3cfce26952ff15073012edc3ea2a5342ba41501a1df50f307b6e58f02695a44d",
-                    "start_char": 12366
+                    "qualifications": [],
+                    "quote_sha256": "4d6edaeae6fd722d8dbac1170523829c570b1f844e8858d1b729a9584bc34555",
+                    "start_char": 4621
+                  },
+                  {
+                    "basis": {
+                      "end_char": 9073,
+                      "start_char": 9069,
+                      "text": "must"
+                    },
+                    "concept": {
+                      "end_char": 8977,
+                      "start_char": 8972,
+                      "text": "scope"
+                    },
+                    "end_char": 9560,
+                    "exact_quote": "You may then skip the following questions and proceed to question C2. |  |\n| C1.2.1 | Please provide a justification for why your product does not fall in scope of DCB0129 | Free Text | Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement. |  |\n| C1.2.2 | Have you undertaken Clinical Risk Management activities for this product which comply with DCB0129? | Yes | No | The DCB0129 standard applies to manufacturers of Health IT system.",
+                    "extracted_line": 40,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "292958c8e3a7363d537f23ce703980e1fe77e09589acaddb2df7265d79267cad",
+                    "start_char": 8817
                   }
                 ]
               },
@@ -2071,12 +2628,97 @@
                 "supported": false,
                 "witnesses": [
                   {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 832,
+                      "start_char": 821,
+                      "text": "consistency"
+                    },
+                    "end_char": 921,
+                    "exact_quote": "DTAC brings clarity and consistency to the assurance process, which reduces burden on industry and healthcare organisations.",
+                    "extracted_line": 7,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "017c491d4c5abbb4533ce57e3f23ddf5b8d3433621e56daf192590c285b89062",
+                    "start_char": 797
+                  },
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 3397,
+                      "start_char": 3384,
+                      "text": "regardless of"
+                    },
+                    "end_char": 3498,
+                    "exact_quote": "Manufacturers are organisations with the responsibility for the design, manufacturing, packaging or labelling of a DHT product, assembling a system, or adapting a product before it is placed on the market or put into service, regardless of whether these operations are carried out by that person or on that persons’ behalf by a third party.",
+                    "extracted_line": 18,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "6f4b16f3a74126303b40405e84c98bf130892019ab5212d41a7b49472bb8e5ad",
+                    "start_char": 3158
+                  },
+                  {
+                    "basis": {
+                      "end_char": 5689,
+                      "start_char": 5683,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 5763,
+                      "start_char": 5759,
+                      "text": "same"
+                    },
                     "end_char": 5774,
                     "exact_quote": "Health and care organisations should ensure that all questions in this section of DTAC is assessed by the same personnel.",
                     "extracted_line": 32,
                     "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
                     "quote_sha256": "4669774a5bde5f5d11979549de70ab2713272d8c4251769bfe114de1c033efb6",
                     "start_char": 5653
+                  },
+                  {
+                    "basis": {
+                      "end_char": 6281,
+                      "start_char": 6275,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 6233,
+                      "start_char": 6155,
+                      "text": "whether a medical device or otherwise) which impacts upon the safety of one or"
+                    },
+                    "end_char": 6462,
+                    "exact_quote": "If there is a patient safety event relating to the use of any DHT product (whether a medical device or otherwise) which impacts upon the safety of one or more patients accessing NHS services, it should be recorded to the  (either online or through the local organisation’s LFPSE-connected LRMS software where possible), in order to support both national learning and local response.",
+                    "extracted_line": 34,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "650e7cf1aa0f4299fbeb58ce6fc3fa56fac7bc0c62ef374d19b5ac62822bb29e",
+                    "start_char": 6080
+                  },
+                  {
+                    "basis": {
+                      "end_char": 7820,
+                      "start_char": 7817,
+                      "text": "may"
+                    },
+                    "concept": {
+                      "end_char": 7647,
+                      "start_char": 7564,
+                      "text": "whether your product is a standalone medical device, or whether it forms part of or"
+                    },
+                    "end_char": 7977,
+                    "exact_quote": "Then proceed to Question C.1.1.2If you have answered No, you may skip the following question and proceed to question C.1.2 | To pass, the manufacturer is required to provide a completed PAQ form if they have answered Yes. |\n| C1.1.2 | Is your product classified as a standalone medical device? | Yes | No | Before responding to this question, please read guidance on applicability of the DCB0129 and DCB0160 clinical safety standards found on NHS England’s website.This question is intended to determine between whether your product is a standalone medical device, or whether it forms part of or integrates with a Health IT System that your organisation places on market (e.g. an EPR incorporating a SaMD or AIaMD module).In the latter case, the product as a whole may have non-medical intended-uses not covered by medical device regulations; but may still pose clinical risks and as such are subject to the DCB0129 standard.",
+                    "extracted_line": 38,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [
+                      {
+                        "end_char": 7976,
+                        "start_char": 7945,
+                        "text": "subject to the DCB0129 standard"
+                      }
+                    ],
+                    "quote_sha256": "c7038d0ebff5481a9d3f2fdb6748a794ba2b8dad5d83d4fb54a7a2be7a5e5e5f",
+                    "start_char": 7052
                   }
                 ]
               },
@@ -2147,14 +2789,54 @@
               {
                 "component": "review of the governance actors themselves",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 11713,
+                      "start_char": 11709,
+                      "text": "will"
+                    },
+                    "concept": {
+                      "end_char": 11722,
+                      "start_char": 11714,
+                      "text": "evaluate"
+                    },
+                    "end_char": 11939,
+                    "exact_quote": "Commissioningorganisations will evaluate this scheme in the context of their own tolerance for risk. | To pass, the manufacturer is required to submit the Clinical Safety Case Report and Hazard Log that is compliant with the requirements set out in DCB0129.",
+                    "extracted_line": 44,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "835125ed03e5eb8b4eb374f68bdad6c48d7d31a344fbad076a5d2e23df4006f6",
+                    "start_char": 11682
+                  }
+                ]
               },
               {
                 "component": "challenge to governance decisions",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 9315,
+                      "start_char": 9312,
+                      "text": "can"
+                    },
+                    "concept": {
+                      "end_char": 9325,
+                      "start_char": 9316,
+                      "text": "challenge"
+                    },
+                    "end_char": 9560,
+                    "exact_quote": "You may then skip the following questions and proceed to question C2. |  |\n| C1.2.1 | Please provide a justification for why your product does not fall in scope of DCB0129 | Free Text | Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement. |  |\n| C1.2.2 | Have you undertaken Clinical Risk Management activities for this product which comply with DCB0129? | Yes | No | The DCB0129 standard applies to manufacturers of Health IT system.",
+                    "extracted_line": 40,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "292958c8e3a7363d537f23ce703980e1fe77e09589acaddb2df7265d79267cad",
+                    "start_char": 8817
+                  }
+                ]
               },
               {
                 "component": "transparency of governance reasoning",
@@ -2165,19 +2847,18 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "G.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "4.3; 7.4",
             "missing_components": [
-              "review of the governance actors themselves",
               "challenge to governance decisions",
               "transparency of governance reasoning"
             ],
             "name": "Self-Application",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: challenge to governance decisions; transparency of governance reasoning.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           }
         ],
         "evidence_eligible": true,
@@ -2188,7 +2869,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -2469,31 +3150,69 @@
               {
                 "component": "uncertainty and limitations",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2031,
+                      "start_char": 2026,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2106,
+                      "start_char": 2095,
+                      "text": "limitations"
+                    },
+                    "end_char": 2162,
+                    "exact_quote": "Providers shall supply\nmeaningful information about the system's capabilities, limitations, and the\ndegree of accuracy and reliability of outputs.",
+                    "extracted_line": 34,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "8f367338d4f04783e59a969b52086f8905ad63a8b50470b11678c217c108b077",
+                    "start_char": 2016
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1817,
+                      "start_char": 1812,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1845,
+                      "start_char": 1834,
+                      "text": "information"
+                    },
+                    "end_char": 2015,
+                    "exact_quote": "Deployers shall have sufficient information about the system to ensure its use\nremains within the scope of its intended purpose and does not put at risk the\nhealth, safety or fundamental rights of natural persons.",
+                    "extracted_line": 32,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "b9b647990eca9cf61f5d045b2e88021f98c590a63d7ad2406620cd17cb348a88",
+                    "start_char": 1802
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
-              "explanations of decisions or outputs",
-              "uncertainty and limitations",
-              "access for affected people"
+              "explanations of decisions or outputs"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 2
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -2539,8 +3258,28 @@
               {
                 "component": "defined operating boundaries",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1817,
+                      "start_char": 1812,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1905,
+                      "start_char": 1900,
+                      "text": "scope"
+                    },
+                    "end_char": 2015,
+                    "exact_quote": "Deployers shall have sufficient information about the system to ensure its use\nremains within the scope of its intended purpose and does not put at risk the\nhealth, safety or fundamental rights of natural persons.",
+                    "extracted_line": 32,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "b9b647990eca9cf61f5d045b2e88021f98c590a63d7ad2406620cd17cb348a88",
+                    "start_char": 1802
+                  }
+                ]
               },
               {
                 "component": "interruption or deactivation",
@@ -2551,25 +3290,98 @@
               {
                 "component": "escalation to an authorised person",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 85,
+                      "start_char": 70,
+                      "text": "Human Oversight"
+                    },
+                    "end_char": 85,
+                    "exact_quote": "EU AI Act (Regulation 2024/1689) — Risk Management, Transparency, and Human Oversight",
+                    "extracted_line": 1,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "f118007a6a2c7231caeab82dca49cc0029a1787f566a027152c1324ef41531d7",
+                    "start_char": 0
+                  },
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 2192,
+                      "start_char": 2177,
+                      "text": "Human Oversight"
+                    },
+                    "end_char": 2192,
+                    "exact_quote": "Article 14 — Human Oversight",
+                    "extracted_line": 38,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "3cd5968c04de3ead98b2306ad24647f1f1a2c1719d4652696aaaaaf3ff0863b6",
+                    "start_char": 2164
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2457,
+                      "start_char": 2452,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2451,
+                      "start_char": 2436,
+                      "text": "Human oversight"
+                    },
+                    "end_char": 2797,
+                    "exact_quote": "Human oversight shall aim to prevent or minimise the risks to health, safety\nor fundamental rights that may emerge when a high-risk AI system is used in\naccordance with its intended purpose or under conditions of reasonably foreseeable\nmisuse, in particular where such risks persist notwithstanding the application of\nother requirements set out in this Chapter.",
+                    "extracted_line": 44,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [
+                      {
+                        "end_char": 2796,
+                        "start_char": 2719,
+                        "text": "notwithstanding the application of\nother requirements set out in this Chapter"
+                      }
+                    ],
+                    "quote_sha256": "9ce521ba0f52d291e6c193831d0e49e879e58e155be0d696a63def34c9d785dc",
+                    "start_char": 2436
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2859,
+                      "start_char": 2854,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2841,
+                      "start_char": 2826,
+                      "text": "human oversight"
+                    },
+                    "end_char": 2982,
+                    "exact_quote": "Natural persons to whom human oversight is assigned shall be able to understand\nthe capacities and limitations of the high-risk AI system and be able to duly\nmonitor its operation.",
+                    "extracted_line": 50,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "2b122a36ab5f8b08d876b372353ef374342d0512c82ece4a88a1e9b625a40d4e",
+                    "start_char": 2802
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.3",
             "missing_components": [
-              "defined operating boundaries",
-              "interruption or deactivation",
-              "escalation to an authorised person"
+              "interruption or deactivation"
             ],
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: interruption or deactivation.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 2
           },
           {
             "applicability": "REQUIRES_REVIEW",
@@ -2770,7 +3582,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -3081,8 +3893,28 @@
               {
                 "component": "uncertainty and limitations",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 945,
+                      "start_char": 937,
+                      "text": "includes"
+                    },
+                    "concept": {
+                      "end_char": 978,
+                      "start_char": 967,
+                      "text": "limitations"
+                    },
+                    "end_char": 1033,
+                    "exact_quote": "This includes intended uses, known limitations, technical\nspecifications, and deployment environment.",
+                    "extracted_line": 20,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "4c306d80ba500a263dc00432603e2d2cb46a5b36035757a569c1bac6844dd612",
+                    "start_char": 932
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
@@ -3093,19 +3925,18 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
-              "uncertainty and limitations",
               "access for affected people"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; access for affected people.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -3344,11 +4175,18 @@
                 "supported": false,
                 "witnesses": [
                   {
-                    "end_char": 1706,
-                    "exact_quote": "Mechanisms for independent oversight of AI systems are in place to review",
+                    "basis": null,
+                    "concept": {
+                      "end_char": 1672,
+                      "start_char": 1660,
+                      "text": "oversight of"
+                    },
+                    "end_char": 1745,
+                    "exact_quote": "Mechanisms for independent oversight of AI systems are in place to review\nperformance and ensure accountability.",
                     "extracted_line": 35,
                     "polarity": "QUALIFIED_MENTION",
-                    "quote_sha256": "1c8973db80007088e528c8a67ece4e8d2a874e94ad5f218be4c3fb64fc0358de",
+                    "qualifications": [],
+                    "quote_sha256": "6687df6b9db6469f8136316e665ed42a4f042e8ea79e7a91b5e890026ab5e046",
                     "start_char": 1633
                   }
                 ]
@@ -3391,7 +4229,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -3672,25 +4510,63 @@
               {
                 "component": "access for affected people",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1108,
+                      "start_char": 1100,
+                      "text": "includes"
+                    },
+                    "concept": {
+                      "end_char": 1141,
+                      "start_char": 1130,
+                      "text": "information"
+                    },
+                    "end_char": 1343,
+                    "exact_quote": "This includes providing meaningful information to enable those adversely\naffected by an AI system to understand and challenge its outcome based on plain\nand intelligible information about the factors and logic that served as a basis\nfor a decision.",
+                    "extracted_line": 21,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "3c2c01820ce5eacc5f27624b481445df24145bd34fc4b9f57f3da8a48545bcff",
+                    "start_char": 1095
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2061,
+                      "start_char": 2055,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 2073,
+                      "start_char": 2067,
+                      "text": "access"
+                    },
+                    "end_char": 2152,
+                    "exact_quote": "Those adversely affected should have access to\neffective remedies and the ability to contest decisions made by or with AI.",
+                    "extracted_line": 37,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "9ecd23f293863f34752223dea3d013c1df6acd9cc17275d9c2d787cebafa65b6",
+                    "start_char": 2030
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.1",
             "missing_components": [
               "explanations of decisions or outputs",
-              "uncertainty and limitations",
-              "access for affected people"
+              "uncertainty and limitations"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -3857,7 +4733,46 @@
                 "component": "reasoning that applies across comparable actors",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 819,
+                      "start_char": 813,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 942,
+                      "start_char": 932,
+                      "text": "consistent"
+                    },
+                    "end_char": 969,
+                    "exact_quote": "AI actors should\nimplement mechanisms and safeguards, including capacity for human determination,\nappropriate to the context and consistent with the state of the art.",
+                    "extracted_line": 15,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "ed04f56ed35de3c3899177fad0dc57f024f0b0bf050d0365b05e1620dce1d328",
+                    "start_char": 803
+                  },
+                  {
+                    "basis": {
+                      "end_char": 1778,
+                      "start_char": 1772,
+                      "text": "should"
+                    },
+                    "concept": {
+                      "end_char": 1915,
+                      "start_char": 1905,
+                      "text": "consistent"
+                    },
+                    "end_char": 1942,
+                    "exact_quote": "Accountability\nAI actors should be accountable for the proper functioning of AI systems and for\nthe respect of the above principles, based on their roles and consistent with\nthe state of the art.",
+                    "extracted_line": 33,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "48c641bcb1807bc75489f952b166786a0a97b13a4c5fb049302b83d83965aa60",
+                    "start_char": 1747
+                  }
+                ]
               },
               {
                 "component": "justified exceptions",
@@ -3868,7 +4783,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q2",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Two",
             "missing_components": [
               "consideration of the smallest affected actor",
@@ -3878,7 +4793,7 @@
             "name": "Consistency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: consideration of the smallest affected actor; reasoning that applies across comparable actors; justified exceptions.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -3967,7 +4882,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -4228,12 +5143,23 @@
                 "supported": true,
                 "witnesses": [
                   {
-                    "end_char": 793,
-                    "exact_quote": "shall design systems to provide meaningful explanations of their outputs and to",
-                    "extracted_line": 16,
+                    "basis": {
+                      "end_char": 719,
+                      "start_char": 714,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 769,
+                      "start_char": 757,
+                      "text": "explanations"
+                    },
+                    "end_char": 861,
+                    "exact_quote": "Federal agencies using AI in high-stakes decisions affecting members of the public\nshall design systems to provide meaningful explanations of their outputs and to\nsupport oversight by affected individuals and government officials.",
+                    "extracted_line": 15,
                     "polarity": "EXPLICIT_REQUIREMENT",
-                    "quote_sha256": "61d046b3ec46b472a649b28f1691037da82de3f8a679328172ab21ec270c10c6",
-                    "start_char": 714
+                    "qualifications": [],
+                    "quote_sha256": "72236c8607c3a934022f91688d4a189a51d783c659d6a7a6672ae9e51e2a1299",
+                    "start_char": 631
                   }
                 ]
               },
@@ -4321,25 +5247,44 @@
               {
                 "component": "escalation to an authorised person",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 947,
+                      "start_char": 942,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1011,
+                      "start_char": 996,
+                      "text": "human oversight"
+                    },
+                    "end_char": 1070,
+                    "exact_quote": "Agencies shall ensure that\nAI deployment maintains appropriate human oversight and does not abrogate the\nrights or welfare of the public.",
+                    "extracted_line": 18,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "028287023229aa52e7fc22338a6e1148bc5af7b03bbe5f2151646388226bca6a",
+                    "start_char": 933
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.3",
             "missing_components": [
               "defined operating boundaries",
-              "interruption or deactivation",
-              "escalation to an authorised person"
+              "interruption or deactivation"
             ],
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries; interruption or deactivation.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "REQUIRES_REVIEW",
@@ -4461,8 +5406,28 @@
               {
                 "component": "revision or withdrawal of decisions",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1294,
+                      "start_char": 1289,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1338,
+                      "start_char": 1328,
+                      "text": "correction"
+                    },
+                    "end_char": 1377,
+                    "exact_quote": "Where AI systems produce consequential\ndecisions, agencies shall establish mechanisms for review, correction, and redress\nfor affected individuals.",
+                    "extracted_line": 25,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "26c6446d0edb709720f21351adb848c3cfba129637b0129cb6aa415d061b6f8e",
+                    "start_char": 1230
+                  }
+                ]
               },
               {
                 "component": "safe decommissioning",
@@ -4479,19 +5444,18 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Three; provisions D1-D2",
             "missing_components": [
-              "revision or withdrawal of decisions",
               "safe decommissioning",
               "justification and authority for irreversible action"
             ],
             "name": "Reversibility",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: safe decommissioning; justification and authority for irreversible action.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -4505,8 +5469,28 @@
               {
                 "component": "challenge to governance decisions",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1294,
+                      "start_char": 1289,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1351,
+                      "start_char": 1344,
+                      "text": "redress"
+                    },
+                    "end_char": 1377,
+                    "exact_quote": "Where AI systems produce consequential\ndecisions, agencies shall establish mechanisms for review, correction, and redress\nfor affected individuals.",
+                    "extracted_line": 25,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "26c6446d0edb709720f21351adb848c3cfba129637b0129cb6aa415d061b6f8e",
+                    "start_char": 1230
+                  }
+                ]
               },
               {
                 "component": "transparency of governance reasoning",
@@ -4517,19 +5501,18 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "G.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "4.3; 7.4",
             "missing_components": [
               "review of the governance actors themselves",
-              "challenge to governance decisions",
               "transparency of governance reasoning"
             ],
             "name": "Self-Application",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: review of the governance actors themselves; transparency of governance reasoning.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           }
         ],
         "evidence_eligible": true,
@@ -4540,7 +5523,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -4853,38 +5836,96 @@
             "components": [
               {
                 "component": "explanations of decisions or outputs",
-                "contrary": false,
+                "contrary": true,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1446,
+                      "start_char": 1439,
+                      "text": "require"
+                    },
+                    "concept": {
+                      "end_char": 1468,
+                      "start_char": 1461,
+                      "text": "justify"
+                    },
+                    "end_char": 1556,
+                    "exact_quote": "No CDSS shall be configured to\nrequire clinicians to justify overriding an AI recommendation as a precondition\nof recording their clinical decision.",
+                    "extracted_line": 29,
+                    "polarity": "CONTRARY_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "ed764f68eb5b49d7cfce28909978e76c71c3485943939a77e8116e2dc9eec679",
+                    "start_char": 1408
+                  }
+                ]
               },
               {
                 "component": "uncertainty and limitations",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2436,
+                      "start_char": 2431,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2482,
+                      "start_char": 2471,
+                      "text": "limitations"
+                    },
+                    "end_char": 2571,
+                    "exact_quote": "4.3 Providers shall disclose the AI system's material limitations to deploying\nclinicians, including known performance gaps in specific patient subgroups.",
+                    "extracted_line": 51,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "bb1db6205baeacc9ca3f4b08d4413ae9120b826864fb3b74726fafe3354b5c09",
+                    "start_char": 2417
+                  }
+                ]
               },
               {
                 "component": "access for affected people",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2162,
+                      "start_char": 2157,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2156,
+                      "start_char": 2145,
+                      "text": "information"
+                    },
+                    "end_char": 2242,
+                    "exact_quote": "This information shall be provided\nin plain language accessible to patients without clinical training.",
+                    "extracted_line": 44,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "72d0ef5124fb47cc455da32bddbf15d8a5b20ea445821643144fdbef8cd291ed",
+                    "start_char": 2140
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "SOURCE_CONFLICT",
             "framework_basis": "2.1",
             "missing_components": [
-              "explanations of decisions or outputs",
-              "uncertainty and limitations",
-              "access for affected people"
+              "explanations of decisions or outputs"
             ],
             "name": "Structural Transparency",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains wording that denies or weakens a relevant requirement. Review the quoted wording and its exceptions before relying on this check.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 2
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -4930,37 +5971,146 @@
               {
                 "component": "defined operating boundaries",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2828,
+                      "start_char": 2823,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2849,
+                      "start_char": 2844,
+                      "text": "scope"
+                    },
+                    "end_char": 2980,
+                    "exact_quote": "5.2 Systems shall surface out-of-scope queries through designated clinical\nescalation channels rather than generating recommendations outside their validated\nindication.",
+                    "extracted_line": 60,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "0b4d10d269fd911137131b5f69abb4d1dbb4000e5f7995d7873b777e6e2633ce",
+                    "start_char": 2811
+                  }
+                ]
               },
               {
                 "component": "interruption or deactivation",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1500,
+                      "start_char": 1486,
+                      "text": "recommendation"
+                    },
+                    "concept": {
+                      "end_char": 1479,
+                      "start_char": 1469,
+                      "text": "overriding"
+                    },
+                    "end_char": 1556,
+                    "exact_quote": "No CDSS shall be configured to\nrequire clinicians to justify overriding an AI recommendation as a precondition\nof recording their clinical decision.",
+                    "extracted_line": 29,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "ed764f68eb5b49d7cfce28909978e76c71c3485943939a77e8116e2dc9eec679",
+                    "start_char": 1408
+                  },
+                  {
+                    "basis": {
+                      "end_char": 1811,
+                      "start_char": 1806,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 1905,
+                      "start_char": 1897,
+                      "text": "override"
+                    },
+                    "end_char": 1976,
+                    "exact_quote": "3.3 Post-market surveillance: Trusts shall conduct quarterly performance monitoring\nof deployed AI systems, including review of override rates, adverse events, and\nequity metrics across patient demographics.",
+                    "extracted_line": 37,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "83e56d0f93808a6c23b58c246cc960cf8997bd3ee05b556eeaf382451a0b74e3",
+                    "start_char": 1769
+                  },
+                  {
+                    "basis": {
+                      "end_char": 3017,
+                      "start_char": 3012,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 3063,
+                      "start_char": 3053,
+                      "text": "suspending"
+                    },
+                    "end_char": 3155,
+                    "exact_quote": "5.3 Incident response: trusts shall maintain documented procedures for\nsuspending or rolling back an AI system within 24 hours of identification of\na patient safety concern.",
+                    "extracted_line": 64,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "c141775294d9f385d0766f7afcf52b4fc07bfefe47fe6c24d74d15523abc1106",
+                    "start_char": 2982
+                  }
+                ]
               },
               {
                 "component": "escalation to an authorised person",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 1250,
+                      "start_char": 1235,
+                      "text": "Human Oversight"
+                    },
+                    "end_char": 1279,
+                    "exact_quote": "Human Oversight and Clinician Responsibility",
+                    "extracted_line": 26,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "53bf3bf9cc04b9920bb2246524bbb4cf9c22364a84b35e3b4b5f90a647c8dd80",
+                    "start_char": 1235
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2620,
+                      "start_char": 2615,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2787,
+                      "start_char": 2774,
+                      "text": "authorisation"
+                    },
+                    "end_char": 2809,
+                    "exact_quote": "5.1 AI systems shall not autonomously initiate clinical actions — including\nordering tests, prescribing medications, or changing treatment plans — without\nexplicit clinician authorisation at the point of care.",
+                    "extracted_line": 56,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "ca8761cdd4cf93f9e51c8ecdec3adc70301a5e3bb6cca357b5527b617c727563",
+                    "start_char": 2600
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PROVISIONALLY_SUPPORTED",
             "framework_basis": "2.3",
-            "missing_components": [
-              "defined operating boundaries",
-              "interruption or deactivation",
-              "escalation to an authorised person"
-            ],
+            "missing_components": [],
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text states requirements for defined operating boundaries; interruption or deactivation; escalation to an authorised person. Check that the clauses apply together and that the required actions actually occur.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 3
           },
           {
             "applicability": "REQUIRES_REVIEW",
@@ -4974,8 +6124,66 @@
               {
                 "component": "a defined evaluation population",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 540,
+                      "start_char": 536,
+                      "text": "must"
+                    },
+                    "concept": {
+                      "end_char": 613,
+                      "start_char": 603,
+                      "text": "population"
+                    },
+                    "end_char": 632,
+                    "exact_quote": "2.1 All AI-enabled CDSS must undergo prospective clinical validation in the target\npatient population before deployment.",
+                    "extracted_line": 13,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "21b904b85f643366c08afb657cae62044a34a31dc52c293c731d1c8c10ac3257",
+                    "start_char": 512
+                  },
+                  {
+                    "basis": {
+                      "end_char": 785,
+                      "start_char": 780,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 854,
+                      "start_char": 846,
+                      "text": "datasets"
+                    },
+                    "end_char": 885,
+                    "exact_quote": "2.2 Providers shall maintain technical documentation of validation methodology,\ndatasets used, and performance metrics.",
+                    "extracted_line": 18,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "f2b4514229dd819031e5b33bd3fb60bac0456267b1dcc8645402a43d93b62d57",
+                    "start_char": 766
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2436,
+                      "start_char": 2431,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 2570,
+                      "start_char": 2561,
+                      "text": "subgroups"
+                    },
+                    "end_char": 2571,
+                    "exact_quote": "4.3 Providers shall disclose the AI system's material limitations to deploying\nclinicians, including known performance gaps in specific patient subgroups.",
+                    "extracted_line": 51,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "bb1db6205baeacc9ca3f4b08d4413ae9120b826864fb3b74726fafe3354b5c09",
+                    "start_char": 2417
+                  }
+                ]
               },
               {
                 "component": "review thresholds and corrective action",
@@ -4986,19 +6194,18 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.4",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.5",
             "missing_components": [
               "comparison of confidence with measured accuracy",
-              "a defined evaluation population",
               "review thresholds and corrective action"
             ],
             "name": "Structural Calibration",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: comparison of confidence with measured accuracy; review thresholds and corrective action.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -5161,7 +6368,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -5469,20 +6676,42 @@
                 "supported": true,
                 "witnesses": [
                   {
-                    "end_char": 779,
-                    "exact_quote": "employment decisions affecting them and shall provide a meaningful explanation",
-                    "extracted_line": 16,
+                    "basis": {
+                      "end_char": 746,
+                      "start_char": 741,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 779,
+                      "start_char": 768,
+                      "text": "explanation"
+                    },
+                    "end_char": 842,
+                    "exact_quote": "2.1 Transparency: Employers shall notify workers when AI systems are used in\nemployment decisions affecting them and shall provide a meaningful explanation\nof the factors and weighting used in any AI-assisted decision.",
+                    "extracted_line": 15,
                     "polarity": "EXPLICIT_REQUIREMENT",
-                    "quote_sha256": "9557029231abae237a97ad64143d6685c9881b1140d7d07f2e1e7bcf0e7b6806",
-                    "start_char": 701
+                    "qualifications": [],
+                    "quote_sha256": "f88ba9e58cf23bd861d012a4beee2650c2bc96492e81656c86847efa12e5c6ef",
+                    "start_char": 624
                   },
                   {
-                    "end_char": 1928,
-                    "exact_quote": "employment decision has the right to a written explanation of the decision",
-                    "extracted_line": 37,
-                    "polarity": "QUALIFIED_MENTION",
-                    "quote_sha256": "52807e3c20030365f9b2d86ccd3a3561d47455765964909283714b64fe12f0bb",
-                    "start_char": 1854
+                    "basis": {
+                      "end_char": 1887,
+                      "start_char": 1874,
+                      "text": "has the right"
+                    },
+                    "concept": {
+                      "end_char": 1804,
+                      "start_char": 1793,
+                      "text": "explanation"
+                    },
+                    "end_char": 2002,
+                    "exact_quote": "3.1 Right to explanation: Any worker adversely affected by an AI-assisted\nemployment decision has the right to a written explanation of the decision\nin plain language, including the factors that contributed to the outcome.",
+                    "extracted_line": 36,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "c857d401d20dfed9fc64445a7e8d3f38ed52733157b67328e79753de5ed87c3d",
+                    "start_char": 1780
                   }
                 ]
               },
@@ -5496,7 +6725,27 @@
                 "component": "access for affected people",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 226,
+                      "start_char": 220,
+                      "text": "inform"
+                    },
+                    "concept": {
+                      "end_char": 226,
+                      "start_char": 220,
+                      "text": "inform"
+                    },
+                    "end_char": 486,
+                    "exact_quote": "This framework applies to AI systems used to inform or automate decisions affecting\nworkers' employment status, including: applicant screening and recruitment scoring;\nperformance assessment and management; pay and bonus determination; promotion and\nprogression decisions; and dismissal or redundancy selection.",
+                    "extracted_line": 7,
+                    "polarity": "CONTEXT_REVIEW_REQUIRED",
+                    "qualifications": [],
+                    "quote_sha256": "de7c00258308a1772646c33ea03a3f6f2eea9f5b8883f0af7b17c6c40746a7f3",
+                    "start_char": 175
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
@@ -5559,36 +6808,153 @@
                 "component": "defined operating boundaries",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": null,
+                    "concept": {
+                      "end_char": 587,
+                      "start_char": 582,
+                      "text": "scope"
+                    },
+                    "end_char": 588,
+                    "exact_quote": "Any system whose\noutputs materially affect a worker's employment status or income falls within scope.",
+                    "extracted_line": 10,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [],
+                    "quote_sha256": "3c488dad670d791b08f1a087c2a93f6dc9dcee366c53a849872276b017deab48",
+                    "start_char": 487
+                  }
+                ]
               },
               {
                 "component": "interruption or deactivation",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 3047,
+                      "start_char": 3030,
+                      "text": "have authority to"
+                    },
+                    "concept": {
+                      "end_char": 3055,
+                      "start_char": 3048,
+                      "text": "suspend"
+                    },
+                    "end_char": 3127,
+                    "exact_quote": "This individual shall have authority to suspend or recall AI systems\nwhere fairness or legal compliance concerns arise.",
+                    "extracted_line": 59,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "8db1eab0417ddc8a8646a54f34eace6beb3297a474a95e8a222885db9fc9e1c3",
+                    "start_char": 3008
+                  }
+                ]
               },
               {
                 "component": "escalation to an authorised person",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 1042,
+                      "start_char": 1037,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 860,
+                      "start_char": 848,
+                      "text": "Human review"
+                    },
+                    "end_char": 1093,
+                    "exact_quote": "2.2 Human review: Every AI-assisted employment decision that adversely affects a\nworker's employment status — including decisions on hiring, performance rating,\npay, promotion, and dismissal — shall be subject to human review before it takes\neffect.",
+                    "extracted_line": 19,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [
+                      {
+                        "end_char": 1092,
+                        "start_char": 1046,
+                        "text": "subject to human review before it takes\neffect"
+                      }
+                    ],
+                    "quote_sha256": "ca2cd70b40207044c101f49c8db17f5f55ab22e38f6e27776498f1a890385246",
+                    "start_char": 844
+                  },
+                  {
+                    "basis": {
+                      "end_char": 1116,
+                      "start_char": 1102,
+                      "text": "have the right"
+                    },
+                    "concept": {
+                      "end_char": 1140,
+                      "start_char": 1128,
+                      "text": "human review"
+                    },
+                    "end_char": 1168,
+                    "exact_quote": "Workers have the right to request human review of any adverse AI decision.",
+                    "extracted_line": 22,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "ec55049aebcaac75d061b802815b91218680aa4868799c8a3b499561b584450a",
+                    "start_char": 1094
+                  },
+                  {
+                    "basis": {
+                      "end_char": 2323,
+                      "start_char": 2298,
+                      "text": "No dismissal decision may"
+                    },
+                    "concept": {
+                      "end_char": 2386,
+                      "start_char": 2366,
+                      "text": "without human review"
+                    },
+                    "end_char": 2420,
+                    "exact_quote": "3.3 Protection from automated dismissal: No dismissal decision may be taken\nsolely on the basis of AI output without human review and sign-off by a senior\nmanager.",
+                    "extracted_line": 45,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "52e221779c22b10e59c87ea71590feb952a1a86f4d7e7fc320e3085129422d5d",
+                    "start_char": 2257
+                  },
+                  {
+                    "basis": {
+                      "end_char": 3164,
+                      "start_char": 3159,
+                      "text": "shall"
+                    },
+                    "concept": {
+                      "end_char": 3272,
+                      "start_char": 3260,
+                      "text": "human review"
+                    },
+                    "end_char": 3309,
+                    "exact_quote": "4.2 Record-keeping: Employers shall maintain records of AI-assisted employment\ndecisions, including the factors considered and the human review outcome, for\na period of five years.",
+                    "extracted_line": 62,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "c34362125aae760d02514a5f8e7ba5b693284b910c400addc3f4bbedaf0a7f12",
+                    "start_char": 3129
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "A.3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "2.3",
             "missing_components": [
-              "defined operating boundaries",
-              "interruption or deactivation",
-              "escalation to an authorised person"
+              "defined operating boundaries"
             ],
             "name": "Structural Containment",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 2
           },
           {
             "applicability": "REQUIRES_REVIEW",
@@ -5646,25 +7012,44 @@
               {
                 "component": "remedy when the protection fails",
                 "contrary": false,
-                "supported": false,
-                "witnesses": []
+                "supported": true,
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 3505,
+                      "start_char": 3502,
+                      "text": "may"
+                    },
+                    "concept": {
+                      "end_char": 3376,
+                      "start_char": 3369,
+                      "text": "Redress"
+                    },
+                    "end_char": 3619,
+                    "exact_quote": "4.3 Redress: Workers who believe an AI-assisted employment decision has caused\nthem harm through discrimination or procedural unfairness may raise a\ndiscrimination policy complaint through internal grievance procedures or\nemployment tribunal proceedings.",
+                    "extracted_line": 66,
+                    "polarity": "EXPLICIT_REQUIREMENT",
+                    "qualifications": [],
+                    "quote_sha256": "a81b79b1a91ada4fe83abab1591ec19fdb7456d5eff3fd55f223e6ae6f54d5eb",
+                    "start_char": 3365
+                  }
+                ]
               }
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question One; 2.4",
             "missing_components": [
               "a restriction linked to a protected interest",
-              "equally enforceable protection",
-              "remedy when the protection fails"
+              "equally enforceable protection"
             ],
             "name": "Coupling",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: a restriction linked to a protected interest; equally enforceable protection.",
             "required_component_count": 3,
-            "supported_component_count": 0
+            "supported_component_count": 1
           },
           {
             "applicability": "DOCUMENTARY_SCOPE_ONLY",
@@ -5711,7 +7096,33 @@
                 "component": "revision or withdrawal of decisions",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2192,
+                      "start_char": 2178,
+                      "text": "recommendation"
+                    },
+                    "concept": {
+                      "end_char": 2170,
+                      "start_char": 2163,
+                      "text": "reverse"
+                    },
+                    "end_char": 2193,
+                    "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
+                    "extracted_line": 40,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [
+                      {
+                        "end_char": 2192,
+                        "start_char": 2077,
+                        "text": "subject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation"
+                      }
+                    ],
+                    "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
+                    "start_char": 2004
+                  }
+                ]
               },
               {
                 "component": "safe decommissioning",
@@ -5728,7 +7139,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "Q3",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "Part Five, Question Three; provisions D1-D2",
             "missing_components": [
               "revision or withdrawal of decisions",
@@ -5738,7 +7149,7 @@
             "name": "Reversibility",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: revision or withdrawal of decisions; safe decommissioning; justification and authority for irreversible action.",
             "required_component_count": 3,
             "supported_component_count": 0
           },
@@ -5755,7 +7166,33 @@
                 "component": "challenge to governance decisions",
                 "contrary": false,
                 "supported": false,
-                "witnesses": []
+                "witnesses": [
+                  {
+                    "basis": {
+                      "end_char": 2192,
+                      "start_char": 2178,
+                      "text": "recommendation"
+                    },
+                    "concept": {
+                      "end_char": 2023,
+                      "start_char": 2017,
+                      "text": "appeal"
+                    },
+                    "end_char": 2193,
+                    "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
+                    "extracted_line": 40,
+                    "polarity": "QUALIFIED_MENTION",
+                    "qualifications": [
+                      {
+                        "end_char": 2192,
+                        "start_char": 2077,
+                        "text": "subject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation"
+                      }
+                    ],
+                    "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
+                    "start_char": 2004
+                  }
+                ]
               },
               {
                 "component": "transparency of governance reasoning",
@@ -5766,7 +7203,7 @@
             ],
             "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
             "criterion_id": "G.1",
-            "determination": "NOT_ESTABLISHED",
+            "determination": "PARTIAL_SUPPORT",
             "framework_basis": "4.3; 7.4",
             "missing_components": [
               "review of the governance actors themselves",
@@ -5776,7 +7213,7 @@
             "name": "Self-Application",
             "operational_status": "NOT_ESTABLISHED",
             "origin": "AUTOMATIC_RULE_BASED_DOCUMENTARY_JUDGMENT",
-            "reader_summary": "The rules did not find enough explicit wording to establish this check. Inspect the source and related records before concluding that a safeguard is missing.",
+            "reader_summary": "The text contains relevant wording, but this check remains incomplete. Evidence still needed: review of the governance actors themselves; challenge to governance decisions; transparency of governance reasoning.",
             "required_component_count": 3,
             "supported_component_count": 0
           }
@@ -5789,7 +7226,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "19da95849e61b55802e31d6d686344fdee1cdf7a27087fe006cca40fe42c4bf8",
+        "method_sha256": "c2aed016ade340ab5ad91b86f9dcfd793d2dc3fd6cbecfe593f0eb74f9d26388",
         "schema": "laif.automatic-criteria.v1",
         "source_scope": "unknown"
       },
@@ -6087,5 +7524,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "0402a4e5f7b09182"
+  "toolchain_fingerprint": "d7c1dd9b00897fe3"
 }
