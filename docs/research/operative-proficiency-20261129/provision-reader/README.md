@@ -72,9 +72,32 @@ questions, "No X shall be configured to …", transitive "vary"/"alter", and
 
 ## Held-out evaluation
 
-Packets C, D and E and packet A's official passages were not read during this
-work. Their labels must be scored only against this frozen revision. Their
-publisher texts must be fetched from the original public hosts, which this
-development session could not reach. Results will be recorded separately
-alongside the baseline and draft #151, each with its own denominator.
-Until then, no accuracy claim is made for new material.
+The frozen revision `c1b7352` was then replayed, without changes, on the
+held-out packets alongside `main` and draft #151. Full tables, unavailable rows
+and protocol deviations are in [heldout/REPORT.md](heldout/REPORT.md).
+Text treated as eligible, exact matches over each packet's full denominator:
+
+| Packet | Baseline `bc4b2be` | Draft #151 `cf44f03` | Provision reader `c1b7352` |
+|---|---:|---:|---:|
+| A official (21) | 7 | 20* | 11 |
+| C (22, 3 unavailable) | 4 | 5* | 6 |
+| D (18) | 6 | 6 | 6 |
+| E (11) | 4 | 4 | 2 |
+
+\* Not held out for #151: its ancestry was developed after packet A was
+disclosed, and it returns the same decisions as packet C's evaluated candidate.
+
+On the eligible-text route, the provision reader asserted a direction wrongly
+10 times on held-out rows (C 1, D 5, E 4), compared with once for the baseline.
+All five of its assertions on packet A's official rows were correct, but on D
+and E most of its new assertions were wrong. On the document-processor route it
+keeps main's evidence gate, which withholds most short passages, so it stays
+close to the baseline there.
+
+**Conclusion.** The reader recognises more statutory and policy requirements
+than the baseline (A, C). On the plain-language service procedures in D and E,
+however, it gives more wrong answers than it fixes. Because a false finding of
+support or denial is worse than an unresolved one, these results do not justify
+replacing the default reader. Any correction made now would be fitted to
+packets C to E, which are no longer held out, so it would need a fresh sealed
+packet before its accuracy on new material could be claimed.
