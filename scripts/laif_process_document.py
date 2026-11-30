@@ -3127,7 +3127,8 @@ def build_institutional_report(processing: dict, extraction: dict, assessment: d
         lines.append(native_executive_thesis(assessment, gaps, controls))
     if assessment.get("automatic_criteria"):
         from scripts.laif_auto_criteria import markdown as automatic_markdown
-        lines += ["", *automatic_markdown(assessment["automatic_criteria"])]
+        lines += ["", *automatic_markdown(assessment["automatic_criteria"],
+                                          display=lambda quote: normalize_quote_for_display(quote)[0])]
     if "source_provenance" in assessment:
         provenance = assessment["source_provenance"]
         lines += ["", "## Source provenance", "",
