@@ -3,6 +3,8 @@
 Read [current verified state](docs/verification/CURRENT.md),
 [delivery tasks](docs/verification/OVERHAUL_TASKS.md), `AGENTS.md`,
 [CONTRIBUTING.md](CONTRIBUTING.md) and the relevant source before changing work.
+For the evidence reader programme, start at its
+[progress file](docs/reader-programme/PROGRESS.md) and update it before stopping.
 The detailed [engineering and framework reference](docs/governance/ENGINEERING_REFERENCE.md)
 retains the terminology, architecture, detection invariants and provenance rules.
 

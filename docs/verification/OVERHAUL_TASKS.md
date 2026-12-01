@@ -8,6 +8,7 @@
 | Word and PDF intake | Engineering | #172 merged, both ordinary batch originals processed and reopened. |
 | Dossier holds and line review | Reporting | #174 merged, public source replays and full Windows gate passed. |
 | Hosted PC reading and downloads | Workspace owner | v40 live, keyboard jump to unread source and narrow reflow checked. v39 report and case download bytes checked. Device, zoom and screen reader observations tracked in #110. |
+| Evidence reader programme | Engineering/research | Plan and held-out baseline on `claude/provision-reader-heldout`; status in [PROGRESS.md](../reader-programme/PROGRESS.md). |
 | Optional evidence-first reading | Research | Draft #175 with sealed passages and two whole-source scans. Explanation and revision regressions remain open. |
 
 [Release and acceptance details](2026-11-29-pc-source-and-workspace.md)

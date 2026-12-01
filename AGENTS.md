@@ -2,6 +2,8 @@
 
 **Current verified state:** See [CURRENT.md](docs/verification/CURRENT.md) for the dated repository, Site and acceptance checkpoint. Consult the [verification index](docs/verification/INDEX.md) for historical evidence. Recheck live Git/PR and deployment state before release claims; main remains authoritative.
 
+**Evidence reader programme:** read and update [PROGRESS.md](docs/reader-programme/PROGRESS.md) (design in [PLAN.md](docs/reader-programme/PLAN.md)); Claude and Codex hand off through it.
+
 ## Local working folders
 
 Keep temporary LAIF checkouts under `.worktrees/` and disposable files under
