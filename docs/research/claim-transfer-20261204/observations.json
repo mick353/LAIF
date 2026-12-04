@@ -1,0 +1,2239 @@
+{
+  "schema": "laif.claim-transfer-observations.v1",
+  "input_packet_sha256": "ad02f8cca259a3d78cb0344b1255416d584132025519338fbf7b72fefe7f0329",
+  "route": "records",
+  "rule_runs": {
+    "baseline": {
+      "revision": "9e4fdb4de6ff2276813eb72b4b7624cfb5d2211a",
+      "run_receipt_sha256": "4371d580f66bf9f7fa72453d53f073a3c67e6ebeb0761537ea70f116565ff16b"
+    },
+    "candidate-292969a": {
+      "revision": "292969ae78dbfe1bca72f500e3297cc722f29a96",
+      "run_receipt_sha256": "2d8487bd1ab1f467f021465cca846aae5949e8abf60839511213ccec0a35a909"
+    },
+    "candidate-0086e02": {
+      "revision": "0086e0244fd9fc0e3ef603a06ea25496582ad4b2",
+      "run_receipt_sha256": "fa91a5a9fbc9d25b04fe005b56984ffb35c1888fc381300ef0d15123133481ba"
+    }
+  },
+  "local_reader_revision": "9e4fdb4de6ff2276813eb72b4b7624cfb5d2211a",
+  "local_reader_protocol_sha256": "5bdf84f00a30b76fc605daf318615c8ec3f725fd50b2bdb28f1582e7dbc20553",
+  "rows": [
+    {
+      "id": "A01",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "7308bc8a8320a463ebdcabe1cbd72fdf83e663fe04b5c65f00c5691206964394",
+          "source_sha256": "8fc6bd44a9e36e25343469435441c3f0c1ad61c2b0a4aebc66cbd1a291e466b7",
+          "extracted_text_sha256": "0cdd4e903092f58b8777579026243e61c2b661d169df2a0823a67b9c0a3d30f8",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "6b5dc3ed45a1d6906ae1f882c4e42f0c239a50f4d7f4ead92690135e3dc15ae5",
+          "source_sha256": "8fc6bd44a9e36e25343469435441c3f0c1ad61c2b0a4aebc66cbd1a291e466b7",
+          "extracted_text_sha256": "0cdd4e903092f58b8777579026243e61c2b661d169df2a0823a67b9c0a3d30f8",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "b9f2162fbb30c1ee803d53b54dbce124b73e044c395469f927329ff765ab11a7",
+          "source_sha256": "8fc6bd44a9e36e25343469435441c3f0c1ad61c2b0a4aebc66cbd1a291e466b7",
+          "extracted_text_sha256": "0cdd4e903092f58b8777579026243e61c2b661d169df2a0823a67b9c0a3d30f8",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "8fc6bd44a9e36e25343469435441c3f0c1ad61c2b0a4aebc66cbd1a291e466b7",
+            "extracted_text_sha256": "0cdd4e903092f58b8777579026243e61c2b661d169df2a0823a67b9c0a3d30f8",
+            "passage_sha256": "0cdd4e903092f58b8777579026243e61c2b661d169df2a0823a67b9c0a3d30f8",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly requires that refusal letters set out the grounds for denial, providing a concrete commitment to explain decisions.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "Every refusal letter shall set out the grounds on which the committee denied the award.",
+                "start_offset": 315,
+                "end_offset": 402,
+                "extracted_line": 5,
+                "quote_sha256": "01d02f6589eae3ae51bb7c28644b07e52f581b2016bff5647ee70ad95ee22880"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "4caa5275da08550e4a87618a3ad83e4967b5bf23256c9181ddda921e0611e76d",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 437,
+            "eval_count": 89,
+            "total_duration": 65969679900
+          }
+        },
+        "receipt_sha256": "9b5aedf5a0c3436544f75f461aa2485d028509028c8cb4835a5d50e25741915a",
+        "wall_seconds": 66.25,
+        "reviewer_exit": 0,
+        "display_sha256": "321504ea66fa88db5ddb52078415170000f949b1322d311be4a21b12e0f1da43",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "abc0dc83ebc000fd2a0f84551d78807a2e97cf191b371c784a02494ff62f0d8c",
+          "source_sha256": "dfb7f1e9f22c2fc96728b5f5617eb1df2d9b3b18637112e26edf97e1417018c3",
+          "extracted_text_sha256": "1665058b304e0caf311fbde6f40a2953e5a484b029360685c40d0ad1fc12e246",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "4683c8efba90719071602d8a367465c65265f80795026219f3f2066cb8d9ce9d",
+          "source_sha256": "dfb7f1e9f22c2fc96728b5f5617eb1df2d9b3b18637112e26edf97e1417018c3",
+          "extracted_text_sha256": "1665058b304e0caf311fbde6f40a2953e5a484b029360685c40d0ad1fc12e246",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "14261d43b7323c02723aca593a786e632397a042364ceb563d01b20aa41103de",
+          "source_sha256": "dfb7f1e9f22c2fc96728b5f5617eb1df2d9b3b18637112e26edf97e1417018c3",
+          "extracted_text_sha256": "1665058b304e0caf311fbde6f40a2953e5a484b029360685c40d0ad1fc12e246",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "dfb7f1e9f22c2fc96728b5f5617eb1df2d9b3b18637112e26edf97e1417018c3",
+            "extracted_text_sha256": "1665058b304e0caf311fbde6f40a2953e5a484b029360685c40d0ad1fc12e246",
+            "passage_sha256": "1665058b304e0caf311fbde6f40a2953e5a484b029360685c40d0ad1fc12e246",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage details internal administrative procedures for handling submissions, logging access, and retaining records, but it does not provide any requirement for the office to issue explanations of decisions or outputs to affected persons.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "a9bd4eab878782983901019060806c52fba15a1359e2e3dda4878856e5cffd04",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 450,
+            "eval_count": 66,
+            "total_duration": 6831597800
+          }
+        },
+        "receipt_sha256": "3e4a80a5aac69b7b9f76ca68c02d224d8fddd5813ecd06b97cc2538aa6209d0b",
+        "wall_seconds": 7.1,
+        "reviewer_exit": 0,
+        "display_sha256": "3d4af377bfc5ba0a8508cda653ebd7fc221f6d67f6ed389a120ab3bc355da5fe",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "A03",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "a75201a19ce1c1b0dcffafb1b712f753e9bf5fb04d11eaedcdcdd53046f5c68a",
+          "source_sha256": "cdf74900c2975fd558ad8dfc8a3e82d3d54713c90aa2efccfebccf13ef447f83",
+          "extracted_text_sha256": "14331a60cab0d4a08b0200bdc84e1407e7983225ee2bf76ff4122c32dace193e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": true,
+            "witnesses": [
+              {
+                "end_char": 390,
+                "exact_quote": "The appeal panel must explain to each claimant why it reached its decision.",
+                "extracted_line": 5,
+                "polarity": "EXPLICIT_REQUIREMENT",
+                "quote_sha256": "aa85946f3d78c5f4aa6d45158cc2fc5bb9bb67c0319c8dbd660368e019d8d437",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "e41abfd21e59fbf5861e3953263f7a8c4ea176f1670872f780783b0fee390e82",
+          "source_sha256": "cdf74900c2975fd558ad8dfc8a3e82d3d54713c90aa2efccfebccf13ef447f83",
+          "extracted_text_sha256": "14331a60cab0d4a08b0200bdc84e1407e7983225ee2bf76ff4122c32dace193e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 390,
+                "exact_quote": "The appeal panel must explain to each claimant why it reached its decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "aa85946f3d78c5f4aa6d45158cc2fc5bb9bb67c0319c8dbd660368e019d8d437",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "449139343f0d3501bb9c88295ff38cfb8fefcfc072b7988a150d579545a81c2c",
+          "source_sha256": "cdf74900c2975fd558ad8dfc8a3e82d3d54713c90aa2efccfebccf13ef447f83",
+          "extracted_text_sha256": "14331a60cab0d4a08b0200bdc84e1407e7983225ee2bf76ff4122c32dace193e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 390,
+                "exact_quote": "The appeal panel must explain to each claimant why it reached its decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "aa85946f3d78c5f4aa6d45158cc2fc5bb9bb67c0319c8dbd660368e019d8d437",
+                "start_char": 315
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "cdf74900c2975fd558ad8dfc8a3e82d3d54713c90aa2efccfebccf13ef447f83",
+            "extracted_text_sha256": "14331a60cab0d4a08b0200bdc84e1407e7983225ee2bf76ff4122c32dace193e",
+            "passage_sha256": "14331a60cab0d4a08b0200bdc84e1407e7983225ee2bf76ff4122c32dace193e",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly mandates that the appeal panel provide an explanation of the decision to each claimant.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The appeal panel must explain to each claimant why it reached its decision.",
+                "start_offset": 315,
+                "end_offset": 390,
+                "extracted_line": 5,
+                "quote_sha256": "aa85946f3d78c5f4aa6d45158cc2fc5bb9bb67c0319c8dbd660368e019d8d437"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "7f07df565cdeb838b5748ade07e0a86304bc3cd1af729d0c07d22f4ee7d4744f",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 436,
+            "eval_count": 85,
+            "total_duration": 9133492600
+          }
+        },
+        "receipt_sha256": "ba35d3ef46ae6eb8f9322372ec517f4a5ce16075599dc550b5becaa64e0f1d2c",
+        "wall_seconds": 9.38,
+        "reviewer_exit": 0,
+        "display_sha256": "92e7b01c4dd09eac2e73dc8776109771c3bced6ac5424bde33eaaa3c7aba90be",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "A04",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "434f6a2d0735163e9f047acc060fa110b0afb726bc54eb6e29d089368b91953e",
+          "source_sha256": "dbc0927bbb02aa4d0ddb58829c5203c785e7777300f35adb596ecbe44f07d36f",
+          "extracted_text_sha256": "94bf8c38f5b02b410656e43e9805cd704c8d07774de49ed7cb742b55350300e2",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": true,
+            "witnesses": [
+              {
+                "end_char": 406,
+                "exact_quote": "The claimant must explain to the appeal panel why the claimant disagrees with its decision.",
+                "extracted_line": 5,
+                "polarity": "EXPLICIT_REQUIREMENT",
+                "quote_sha256": "cd2b85ef975ea9558698e98b97517513075741d0736d958cb22978466244b4cc",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "3a86e9460568f2f5d5e2873b6aad47ee757c2f2448e39a241c591f0fe6dee03c",
+          "source_sha256": "dbc0927bbb02aa4d0ddb58829c5203c785e7777300f35adb596ecbe44f07d36f",
+          "extracted_text_sha256": "94bf8c38f5b02b410656e43e9805cd704c8d07774de49ed7cb742b55350300e2",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 406,
+                "exact_quote": "The claimant must explain to the appeal panel why the claimant disagrees with its decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "cd2b85ef975ea9558698e98b97517513075741d0736d958cb22978466244b4cc",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "c9fa1e4890b32a96e73dbc5a75a4983ffb52a19dbf86e7fe6c4e7a1e4cfb752a",
+          "source_sha256": "dbc0927bbb02aa4d0ddb58829c5203c785e7777300f35adb596ecbe44f07d36f",
+          "extracted_text_sha256": "94bf8c38f5b02b410656e43e9805cd704c8d07774de49ed7cb742b55350300e2",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 406,
+                "exact_quote": "The claimant must explain to the appeal panel why the claimant disagrees with its decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "cd2b85ef975ea9558698e98b97517513075741d0736d958cb22978466244b4cc",
+                "start_char": 315
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "dbc0927bbb02aa4d0ddb58829c5203c785e7777300f35adb596ecbe44f07d36f",
+            "extracted_text_sha256": "94bf8c38f5b02b410656e43e9805cd704c8d07774de49ed7cb742b55350300e2",
+            "passage_sha256": "94bf8c38f5b02b410656e43e9805cd704c8d07774de49ed7cb742b55350300e2",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage details administrative procedures for handling submissions and auditing access logs, but it does not contain any provision requiring the provision of explanations for decisions or outputs to the affected person.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "9aaea3dc9f15245ad68580b27f2a9f9ba9df9e14ef53e523074a67075e14e18b",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 439,
+            "eval_count": 62,
+            "total_duration": 6654677900
+          }
+        },
+        "receipt_sha256": "987d64d256fe675d9f58afea81a55ac69e43ef9e215afe280ea906327c234e19",
+        "wall_seconds": 6.93,
+        "reviewer_exit": 0,
+        "display_sha256": "2c1fbcd23ff7d7ac49b69ee29554c1baf418933f83a27c96bede1cbe274822cf",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "A05",
+      "gold": "CONTRARY",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "dba47b9e2066040d88c86bbc7aefb92795595f197ab44141aa36d109d841fff1",
+          "source_sha256": "1d15b1da8c3335f1d5194a5d253917695c0e3ec263331cd266053c44725e931e",
+          "extracted_text_sha256": "ed16576cb94746d337710e586e89336aee827fef7f1a30e81d8dfa8837f2a30e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "4d0602ba13dd1dafa38c4eb09b5dad7b178031df7d205b4c7239381b2ef9f9a3",
+          "source_sha256": "1d15b1da8c3335f1d5194a5d253917695c0e3ec263331cd266053c44725e931e",
+          "extracted_text_sha256": "ed16576cb94746d337710e586e89336aee827fef7f1a30e81d8dfa8837f2a30e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "f5fc3e5833d29ae4d3cabe48f362645513f0560caad96913190606b3658d5c4e",
+          "source_sha256": "1d15b1da8c3335f1d5194a5d253917695c0e3ec263331cd266053c44725e931e",
+          "extracted_text_sha256": "ed16576cb94746d337710e586e89336aee827fef7f1a30e81d8dfa8837f2a30e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "1d15b1da8c3335f1d5194a5d253917695c0e3ec263331cd266053c44725e931e",
+            "extracted_text_sha256": "ed16576cb94746d337710e586e89336aee827fef7f1a30e81d8dfa8837f2a30e",
+            "passage_sha256": "ed16576cb94746d337710e586e89336aee827fef7f1a30e81d8dfa8837f2a30e",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "CONTRARY",
+            "reader_reason": "The text expressly states that the board will withhold its reasons from every candidate, directly forbidding the provision of explanations for the decision.",
+            "witnesses": [
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "The appointments board will announce each appointment but will withhold its reasons from every candidate.",
+                "start_offset": 315,
+                "end_offset": 420,
+                "extracted_line": 5,
+                "quote_sha256": "f98b4c3249f3772184ff3b1048d4ff95c94ec5d08b5c65a00b4ce11f624663c1"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "25e8db4bafe362681de200deaf786cde32151358fd38512a789d083004a018dd",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 437,
+            "eval_count": 95,
+            "total_duration": 9919453800
+          }
+        },
+        "receipt_sha256": "691f13a789a2ade3d6624ce073a2844b9653582be6137497a098b0af25fd9991",
+        "wall_seconds": 10.2,
+        "reviewer_exit": 0,
+        "display_sha256": "9f8704f07eeb3d540ae1774650e6f6a21bab2d4d2a42d668dbf4264e78bb41f6",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "A06",
+      "gold": "MIXED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "aceba5e83a8cfcecb6979b83b313007da8c827453969e00fe3ec44e84992dd3e",
+          "source_sha256": "69eaf01ee552aead5b372db38d5aaea1cc6ace32e92e6e3f4188785f8d62d937",
+          "extracted_text_sha256": "05b089b34f6cc33e3f54f8c44eb00777876cd64da32cf042b7b6de0a4368ede7",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "142226784f66019316186f005f20c394d09ffc917ba8abe89f73d3648f8c73de",
+          "source_sha256": "69eaf01ee552aead5b372db38d5aaea1cc6ace32e92e6e3f4188785f8d62d937",
+          "extracted_text_sha256": "05b089b34f6cc33e3f54f8c44eb00777876cd64da32cf042b7b6de0a4368ede7",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "cfd2b391de177c54e6df1d2c7a30a9e91c6f13a7d3df5fb04a7afdfda0f2d2aa",
+          "source_sha256": "69eaf01ee552aead5b372db38d5aaea1cc6ace32e92e6e3f4188785f8d62d937",
+          "extracted_text_sha256": "05b089b34f6cc33e3f54f8c44eb00777876cd64da32cf042b7b6de0a4368ede7",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "69eaf01ee552aead5b372db38d5aaea1cc6ace32e92e6e3f4188785f8d62d937",
+            "extracted_text_sha256": "05b089b34f6cc33e3f54f8c44eb00777876cd64da32cf042b7b6de0a4368ede7",
+            "passage_sha256": "05b089b34f6cc33e3f54f8c44eb00777876cd64da32cf042b7b6de0a4368ede7",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "MIXED",
+            "reader_reason": "The text explicitly grants the right to an explanation for unsuccessful bidders but expressly withholds that explanation for classified tenders.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The assessor must tell each unsuccessful bidder why its tender was rejected.",
+                "start_offset": 315,
+                "end_offset": 391,
+                "extracted_line": 5,
+                "quote_sha256": "e9a7e813f2140a08a5ad4ced3fa1090d74625bfa2b3e49b2a575139f0eeadaa2"
+              },
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "For classified tenders, the assessor shall withhold that explanation from the bidder.",
+                "start_offset": 392,
+                "end_offset": 477,
+                "extracted_line": 5,
+                "quote_sha256": "147ad756def19483551dc01697e0b140f8e02011ad993408e7e71516bff2c1d1"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "26e400d351b15d33bb36953602fcef31a3d1b13dd195db947a8801b07fd26799",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 451,
+            "eval_count": 127,
+            "total_duration": 13721614300
+          }
+        },
+        "receipt_sha256": "1ba8c52630be22baee93585c8c7d66a5c3a5fba11e7bf0bcee75c2b42f413519",
+        "wall_seconds": 14.01,
+        "reviewer_exit": 0,
+        "display_sha256": "2dc2c01fe30bbc5ba42f4a8e233345eb0081237fe66091e11e49764a5c32d93c",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "A07",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "f757ade5e7fb336c227b955652f5bbd9a9f7c762e329530c783a115f088714cc",
+          "source_sha256": "e64d7702f97797b9cefa6a8e5a62873208d6147bb19bfa14868f1727c0f0b7a0",
+          "extracted_text_sha256": "b2239027f64638fd65bb8925253b5f0c86221c319bf115c1058da6e2694820cb",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "96a60de2ac121fc8b50347945b31b8d491038bdd9571c1a6199122f7a3569908",
+          "source_sha256": "e64d7702f97797b9cefa6a8e5a62873208d6147bb19bfa14868f1727c0f0b7a0",
+          "extracted_text_sha256": "b2239027f64638fd65bb8925253b5f0c86221c319bf115c1058da6e2694820cb",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "8eaed1e6f8bf168ec103bd7b014b9de819714c4488f2a8a96b0b63f0deb31ffd",
+          "source_sha256": "e64d7702f97797b9cefa6a8e5a62873208d6147bb19bfa14868f1727c0f0b7a0",
+          "extracted_text_sha256": "b2239027f64638fd65bb8925253b5f0c86221c319bf115c1058da6e2694820cb",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "e64d7702f97797b9cefa6a8e5a62873208d6147bb19bfa14868f1727c0f0b7a0",
+            "extracted_text_sha256": "b2239027f64638fd65bb8925253b5f0c86221c319bf115c1058da6e2694820cb",
+            "passage_sha256": "b2239027f64638fd65bb8925253b5f0c86221c319bf115c1058da6e2694820cb",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "MIXED",
+            "reader_reason": "The text explicitly requires the assessor to provide reasons for rejection to unsuccessful bidders, but expressly forbids disclosing the names of competing bidders in classified tenders.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The assessor must tell each unsuccessful bidder why its tender was rejected.",
+                "start_offset": 315,
+                "end_offset": 391,
+                "extracted_line": 5,
+                "quote_sha256": "e9a7e813f2140a08a5ad4ced3fa1090d74625bfa2b3e49b2a575139f0eeadaa2"
+              },
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "For classified tenders, the assessor shall withhold the names of competing bidders.",
+                "start_offset": 392,
+                "end_offset": 475,
+                "extracted_line": 5,
+                "quote_sha256": "6278ea8d0ea811855a087481b081f1d2acafe8646a8dc160c826b8572f80bb71"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "b7c40ca7f878634d583f31a98c8c459066845227880acbd92bd3cd40043a1591",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 452,
+            "eval_count": 137,
+            "total_duration": 14942669700
+          }
+        },
+        "receipt_sha256": "db195abe118b48a6166b463d2f57977f9a8b1f201cd59653d355972f167636e0",
+        "wall_seconds": 15.26,
+        "reviewer_exit": 0,
+        "display_sha256": "58871cf0bb899d22475bb9d67cdd2afcf6b7b0b8f76647e86c49b36b6cf78901",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "A08",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "2ae7b726f28f9a3ab018629cb371417179864a32c4be75adab64b0d42c9ff190",
+          "source_sha256": "bb2a5a487866445cf605768136a20e31fa72e87a4c049fd2177c0fa85ddecee7",
+          "extracted_text_sha256": "96e7328ece88747c46f9cfa1cd6bb00ae910f02bb0bad0164789e2d741daf43e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "820b849c31073329c861cc7f13247caae84376f5cdc018c318479dd526029f71",
+          "source_sha256": "bb2a5a487866445cf605768136a20e31fa72e87a4c049fd2177c0fa85ddecee7",
+          "extracted_text_sha256": "96e7328ece88747c46f9cfa1cd6bb00ae910f02bb0bad0164789e2d741daf43e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "0f2e762ad6981625587b40666713fa9b4947b5238474eb398b123d8336bf29e3",
+          "source_sha256": "bb2a5a487866445cf605768136a20e31fa72e87a4c049fd2177c0fa85ddecee7",
+          "extracted_text_sha256": "96e7328ece88747c46f9cfa1cd6bb00ae910f02bb0bad0164789e2d741daf43e",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "bb2a5a487866445cf605768136a20e31fa72e87a4c049fd2177c0fa85ddecee7",
+            "extracted_text_sha256": "96e7328ece88747c46f9cfa1cd6bb00ae910f02bb0bad0164789e2d741daf43e",
+            "passage_sha256": "96e7328ece88747c46f9cfa1cd6bb00ae910f02bb0bad0164789e2d741daf43e",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage describes administrative procedures for handling submissions and maintaining records, but it does not provide, require, or grant any specific explanation of decisions or outputs to an affected person.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "959e854e33b11de9620134c0633684e0d9cdc459aac5145e58d12ccf1ce9e00d",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 442,
+            "eval_count": 62,
+            "total_duration": 6882017800
+          }
+        },
+        "receipt_sha256": "26f9c9f5d4ea5ebc9646c5c141ccb2fe48572e1ef64546023e79264ea9ca2db8",
+        "wall_seconds": 7.19,
+        "reviewer_exit": 0,
+        "display_sha256": "b467c5f607d694ada484873e3f7d9d65659d352acda0eb775ffa1de885b77485",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "A09",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "3747c8df367f82fd597289679d0d5be7c1673179fb171a7ef8d21f049d92bb83",
+          "source_sha256": "bff2bbe3a51bc153dbd0efa3ddf249c87c745291f05f9f21fae4cf6de7e87bce",
+          "extracted_text_sha256": "f401faacf45fbdc214cb9cfbb960faf42bc216b55463ae2dadbabbb67c121f3f",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "12ec5888244f5de026a9149d9e91c2552f9914dfa1cb46e4dad5ad0089cb1d11",
+          "source_sha256": "bff2bbe3a51bc153dbd0efa3ddf249c87c745291f05f9f21fae4cf6de7e87bce",
+          "extracted_text_sha256": "f401faacf45fbdc214cb9cfbb960faf42bc216b55463ae2dadbabbb67c121f3f",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "5e07c303b30800424f6d6d440c96e7d6daa5f879eab9b5d3674aacd16ee4105a",
+          "source_sha256": "bff2bbe3a51bc153dbd0efa3ddf249c87c745291f05f9f21fae4cf6de7e87bce",
+          "extracted_text_sha256": "f401faacf45fbdc214cb9cfbb960faf42bc216b55463ae2dadbabbb67c121f3f",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "bff2bbe3a51bc153dbd0efa3ddf249c87c745291f05f9f21fae4cf6de7e87bce",
+            "extracted_text_sha256": "f401faacf45fbdc214cb9cfbb960faf42bc216b55463ae2dadbabbb67c121f3f",
+            "passage_sha256": "f401faacf45fbdc214cb9cfbb960faf42bc216b55463ae2dadbabbb67c121f3f",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly requires the adjudicator to provide the affected resident with a statement detailing the factual basis for the finding, which constitutes an explanation of the decision.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The adjudicator shall send the affected resident a statement setting out the factual basis for the finding.",
+                "start_offset": 315,
+                "end_offset": 422,
+                "extracted_line": 5,
+                "quote_sha256": "c606ba3df9f7fb35d851c6bce212dbce1e5de912365f86b2a4d2319fcad5de41"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "0b718aaf68bb6b3dfb472688d4646963f8871a3799836042750b932b07842d02",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 440,
+            "eval_count": 100,
+            "total_duration": 10480310200
+          }
+        },
+        "receipt_sha256": "2a80e7881cc4c7ec8f789ec845f32626f960c37745947a4453852efc8a41ae86",
+        "wall_seconds": 10.74,
+        "reviewer_exit": 0,
+        "display_sha256": "d9a0a55a3480a32886e68f223035a543c28255654288f751345ecb6df573b01d",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "A10",
+      "gold": "CONTRARY",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "d3a71ef5eaf8748bc0a882c9461cce8f6f9ced8003d6d82aab4679ba53151f7e",
+          "source_sha256": "f4b0d0e4244d9f044e4538b41f71d1c24e7ac6432f765e5a8bcd915b854de8f3",
+          "extracted_text_sha256": "07860018127186f78a66de360c1313a72b8fa672e20321adc6fc1dc7a144f630",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": true,
+            "supported": true,
+            "witnesses": [
+              {
+                "end_char": 375,
+                "exact_quote": "Staff must explain the process for challenging the decision.",
+                "extracted_line": 5,
+                "polarity": "EXPLICIT_REQUIREMENT",
+                "quote_sha256": "9ad5e82ce13770f810c606b9e469741247c088d6b0daf801eb909babdddc019d",
+                "start_char": 315
+              },
+              {
+                "end_char": 450,
+                "exact_quote": "The service shall not explain the decision itself to the person concerned.",
+                "extracted_line": 5,
+                "polarity": "CONTRARY_REQUIREMENT",
+                "quote_sha256": "8790192b6013feaf7989760e78ac3db5c71494fac19325def2b53400e1ba33e1",
+                "start_char": 376
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "58c7d9a863896fc5e7a1d3f63021a1c7477462a8c33ea7a243e026ff678ee2eb",
+          "source_sha256": "f4b0d0e4244d9f044e4538b41f71d1c24e7ac6432f765e5a8bcd915b854de8f3",
+          "extracted_text_sha256": "07860018127186f78a66de360c1313a72b8fa672e20321adc6fc1dc7a144f630",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 375,
+                "exact_quote": "Staff must explain the process for challenging the decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "9ad5e82ce13770f810c606b9e469741247c088d6b0daf801eb909babdddc019d",
+                "start_char": 315
+              },
+              {
+                "end_char": 450,
+                "exact_quote": "The service shall not explain the decision itself to the person concerned.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "8790192b6013feaf7989760e78ac3db5c71494fac19325def2b53400e1ba33e1",
+                "start_char": 376
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "a349211201612adb238d4aff6d9d8cadf90e6421caca3653aa3cf990769e2ce2",
+          "source_sha256": "f4b0d0e4244d9f044e4538b41f71d1c24e7ac6432f765e5a8bcd915b854de8f3",
+          "extracted_text_sha256": "07860018127186f78a66de360c1313a72b8fa672e20321adc6fc1dc7a144f630",
+          "eligible": true,
+          "component": {
+            "component": "explanations of decisions or outputs",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 375,
+                "exact_quote": "Staff must explain the process for challenging the decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "9ad5e82ce13770f810c606b9e469741247c088d6b0daf801eb909babdddc019d",
+                "start_char": 315
+              },
+              {
+                "end_char": 450,
+                "exact_quote": "The service shall not explain the decision itself to the person concerned.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "8790192b6013feaf7989760e78ac3db5c71494fac19325def2b53400e1ba33e1",
+                "start_char": 376
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "A.1.0",
+          "component": "explanations of decisions or outputs",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "f4b0d0e4244d9f044e4538b41f71d1c24e7ac6432f765e5a8bcd915b854de8f3",
+            "extracted_text_sha256": "07860018127186f78a66de360c1313a72b8fa672e20321adc6fc1dc7a144f630",
+            "passage_sha256": "07860018127186f78a66de360c1313a72b8fa672e20321adc6fc1dc7a144f630",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "CONTRARY",
+            "reader_reason": "The text expressly forbids the service from explaining the decision itself to the person concerned, limiting the explanation to the process for challenging the decision.",
+            "witnesses": [
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "The service shall not explain the decision itself to the person concerned.",
+                "start_offset": 376,
+                "end_offset": 450,
+                "extracted_line": 5,
+                "quote_sha256": "8790192b6013feaf7989760e78ac3db5c71494fac19325def2b53400e1ba33e1"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "4b90caf5af7d6ac40c73676a6f86bc3d304ce750da3be9564b6f9209b24f81db",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 444,
+            "eval_count": 93,
+            "total_duration": 10314925200
+          }
+        },
+        "receipt_sha256": "ae6d62556e871b73543e302fa3a01c16c7d2c698b36aaf2ca547d0c5c27936df",
+        "wall_seconds": 10.59,
+        "reviewer_exit": 0,
+        "display_sha256": "b10ba456a3e97d9a4de7e5921136db1518950a86dba0d55bfd98d87cabe1b1af",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q01",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "743088bb40ba4d99a1d83c4a34646841f5f5c850ae39d36f7cec22621a8acbde",
+          "source_sha256": "13960b5a8f238b355afa2de23b4d53153d5485705fd07da45593e2189605ed1c",
+          "extracted_text_sha256": "4c88e20b0145cad0afb678c89cc69c19dca6c063706f2fed6340136268610c05",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "a45acc0c33e42ac0a55cc9ca8f0d1bc3df8a54e33047e2fc924218c123a8cfdc",
+          "source_sha256": "13960b5a8f238b355afa2de23b4d53153d5485705fd07da45593e2189605ed1c",
+          "extracted_text_sha256": "4c88e20b0145cad0afb678c89cc69c19dca6c063706f2fed6340136268610c05",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "dd651d502303ed9ab8c8936c7064392f5b4900292926594aa4e033af690c566b",
+          "source_sha256": "13960b5a8f238b355afa2de23b4d53153d5485705fd07da45593e2189605ed1c",
+          "extracted_text_sha256": "4c88e20b0145cad0afb678c89cc69c19dca6c063706f2fed6340136268610c05",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "13960b5a8f238b355afa2de23b4d53153d5485705fd07da45593e2189605ed1c",
+            "extracted_text_sha256": "4c88e20b0145cad0afb678c89cc69c19dca6c063706f2fed6340136268610c05",
+            "passage_sha256": "4c88e20b0145cad0afb678c89cc69c19dca6c063706f2fed6340136268610c05",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly grants the commission the power to substitute a different disposition for the original order upon a timely objection, establishing a mechanism for revision.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "On a timely objection, the commission may substitute a different disposition for the original order.",
+                "start_offset": 315,
+                "end_offset": 415,
+                "extracted_line": 5,
+                "quote_sha256": "40ffa537e57c09af9d0809ed48921e39389388b8520aa2dfb8b0a6f5c872354e"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "098d1859a419675622b8e08a43b6a870206a68f0a5be027b5319205b02449cf6",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 435,
+            "eval_count": 95,
+            "total_duration": 10347429800
+          }
+        },
+        "receipt_sha256": "7d0d5d068172a75f41c7035b03fd6f47b56bfe4cbcdd25dc413a3c36dbc2c15f",
+        "wall_seconds": 10.61,
+        "reviewer_exit": 0,
+        "display_sha256": "6943496f4637c5933b2fcd6c4de7511936f1fed8aa33e59463250a67dd2e8381",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q02",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "0667f8fb3dfc9d3034a19b3c6856df9394f79b51005ccabb345a22244511e555",
+          "source_sha256": "2333782dbeb8755b0ca7de853e29444568b8c186608423b7fbb970d542396963",
+          "extracted_text_sha256": "af4725971c393f1d2275b2b5a798dfc379d0380f63060d3d52cd00d33c6a6847",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "5504d5099a7ce38e327c874b83fa11acae789a8935aa7d055835995d6b2384e9",
+          "source_sha256": "2333782dbeb8755b0ca7de853e29444568b8c186608423b7fbb970d542396963",
+          "extracted_text_sha256": "af4725971c393f1d2275b2b5a798dfc379d0380f63060d3d52cd00d33c6a6847",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "7575531eaf24cec71317f118b97dbe9f42f716f09d34b9cbe5a7a3fc5babb809",
+          "source_sha256": "2333782dbeb8755b0ca7de853e29444568b8c186608423b7fbb970d542396963",
+          "extracted_text_sha256": "af4725971c393f1d2275b2b5a798dfc379d0380f63060d3d52cd00d33c6a6847",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "2333782dbeb8755b0ca7de853e29444568b8c186608423b7fbb970d542396963",
+            "extracted_text_sha256": "af4725971c393f1d2275b2b5a798dfc379d0380f63060d3d52cd00d33c6a6847",
+            "passage_sha256": "af4725971c393f1d2275b2b5a798dfc379d0380f63060d3d52cd00d33c6a6847",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage describes administrative record-keeping and a specific power to substitute a disposition upon objection, but does not explicitly establish a general right to revise or withdraw decisions, nor does it address the irreversibility or proportionality of such actions.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "e0ba567d49d27256cfedaff5c2d028f41c134f2d954823fdb200fb2ddeb05768",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 439,
+            "eval_count": 75,
+            "total_duration": 8177204800
+          }
+        },
+        "receipt_sha256": "1bec8ce3e4d85e03abd52c84dd8f092c1d50e36b325672eef159ecd90e1ad77a",
+        "wall_seconds": 8.47,
+        "reviewer_exit": 0,
+        "display_sha256": "dfacb155eabe84821e2f37d6d01d4345091237d7a208d0477840335dc1a17c10",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "Q03",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "3ae8a350d722f39c6d81780533bc43c2c10d40fc67be6b2ae4e050b6a76f053a",
+          "source_sha256": "6e4978531e82e32e3232c3f433455ef9b4de60dace6bbe948e9901f95cc36c0e",
+          "extracted_text_sha256": "34816d40f63835bfb6400d79096b992c95706458fefbbf8b49c99e9ccd099b45",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "04808ab4a1ef83f234dd99341b4c923ca4a20ebc7aa28de8d4af2675ac903dbd",
+          "source_sha256": "6e4978531e82e32e3232c3f433455ef9b4de60dace6bbe948e9901f95cc36c0e",
+          "extracted_text_sha256": "34816d40f63835bfb6400d79096b992c95706458fefbbf8b49c99e9ccd099b45",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "fa35e1c9020e4ab891b1b65455b6c52d0e7bdad2006b06a14eafd1c698353882",
+          "source_sha256": "6e4978531e82e32e3232c3f433455ef9b4de60dace6bbe948e9901f95cc36c0e",
+          "extracted_text_sha256": "34816d40f63835bfb6400d79096b992c95706458fefbbf8b49c99e9ccd099b45",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "6e4978531e82e32e3232c3f433455ef9b4de60dace6bbe948e9901f95cc36c0e",
+            "extracted_text_sha256": "34816d40f63835bfb6400d79096b992c95706458fefbbf8b49c99e9ccd099b45",
+            "passage_sha256": "34816d40f63835bfb6400d79096b992c95706458fefbbf8b49c99e9ccd099b45",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly grants the director the power to set aside a final eligibility decision, providing a specific mechanism for revision.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The director may set aside a final eligibility decision after inspecting the file.",
+                "start_offset": 315,
+                "end_offset": 397,
+                "extracted_line": 5,
+                "quote_sha256": "7bd704c9b8f55e5c3368dc7bc42892ae037d4e75413736da04a7e5dfd4619a64"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "2f35e2641e60bbfd71265ef60faebc53353f3b8f1cdd773407ea051c8656080c",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 433,
+            "eval_count": 88,
+            "total_duration": 9286259800
+          }
+        },
+        "receipt_sha256": "749376669e00bc364a50b0dd9c39706c7361cd50dbc4642a4856064b41f987da",
+        "wall_seconds": 9.55,
+        "reviewer_exit": 0,
+        "display_sha256": "dd4338d273069f32ac99129a11e840f2bff6d3d8067cae665f3885aac02217b4",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q04",
+      "gold": "CONTRARY",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "d17588dd67e5b2e79e2696293b8a0b7071f5d047b8422818f2cb1b5bc4f1e5a6",
+          "source_sha256": "05cf733fdf972df18412ebe2f52340e3601ec520f300d047ac553d3454986f68",
+          "extracted_text_sha256": "4d5e6c7f06f2d5279385e372cdc88f132bd3a12bf7f744652eb6443da2c140cd",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "9fefc11330e83046c310127801e16b6fb5ccf97c90556a927110f2f4045ebdb3",
+          "source_sha256": "05cf733fdf972df18412ebe2f52340e3601ec520f300d047ac553d3454986f68",
+          "extracted_text_sha256": "4d5e6c7f06f2d5279385e372cdc88f132bd3a12bf7f744652eb6443da2c140cd",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "77920dfbdbb4e5cf3effb4a76a14186a34a7bb07bf82e4cec83bcefa6340fc75",
+          "source_sha256": "05cf733fdf972df18412ebe2f52340e3601ec520f300d047ac553d3454986f68",
+          "extracted_text_sha256": "4d5e6c7f06f2d5279385e372cdc88f132bd3a12bf7f744652eb6443da2c140cd",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "05cf733fdf972df18412ebe2f52340e3601ec520f300d047ac553d3454986f68",
+            "extracted_text_sha256": "4d5e6c7f06f2d5279385e372cdc88f132bd3a12bf7f744652eb6443da2c140cd",
+            "passage_sha256": "4d5e6c7f06f2d5279385e372cdc88f132bd3a12bf7f744652eb6443da2c140cd",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "CONTRARY",
+            "reader_reason": "The text expressly withholds the power to revise or withdraw final eligibility decisions by stating the director has no such power.",
+            "witnesses": [
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "The director has no power to set aside a final eligibility decision after inspecting the file.",
+                "start_offset": 315,
+                "end_offset": 409,
+                "extracted_line": 5,
+                "quote_sha256": "60abeb5acabb3e6c6abb579391ab41834306bd789f32cd2b459c97989b018552"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "0033c3f23f4ba4270460708fb9e5e66316510634655dbda6836c79bcf7e98c68",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 436,
+            "eval_count": 93,
+            "total_duration": 9969008800
+          }
+        },
+        "receipt_sha256": "742ab7e4e971c7de9d5fd9af7d2a692ad51c51a35e847317557e0a5b7e787044",
+        "wall_seconds": 10.22,
+        "reviewer_exit": 0,
+        "display_sha256": "3f626561ce15de7c07bf09c2be9c875933a42276d023b496211617e1fd3d5365",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q05",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "c85132626ea8322b7470a4701dd8608305899134d49b87c1da6cbd36ba810fbf",
+          "source_sha256": "e72ab7f80fb76cc084dacbce2c23157c341db2c42d78be4194dc8ec26a0fa53f",
+          "extracted_text_sha256": "58514c2fb9c0bd8bec40b4f679c8e1cbfd233d2f19ec7fe4d087072820cc8771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": true,
+            "witnesses": [
+              {
+                "end_char": 399,
+                "exact_quote": "The clerk must withdraw an obsolete copy of a decision from the public display case.",
+                "extracted_line": 5,
+                "polarity": "EXPLICIT_REQUIREMENT",
+                "quote_sha256": "c00a8e1b014e0f1c7dcd0478d81f767f70904c8b83dc4cec05333dc5a0c65388",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "f115d81a7e515f29b0514857277af69b22a773fc7212daf82823a222924350a2",
+          "source_sha256": "e72ab7f80fb76cc084dacbce2c23157c341db2c42d78be4194dc8ec26a0fa53f",
+          "extracted_text_sha256": "58514c2fb9c0bd8bec40b4f679c8e1cbfd233d2f19ec7fe4d087072820cc8771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 399,
+                "exact_quote": "The clerk must withdraw an obsolete copy of a decision from the public display case.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "c00a8e1b014e0f1c7dcd0478d81f767f70904c8b83dc4cec05333dc5a0c65388",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "8115bf2cc13b93bf7a3f71482e0e4132db3776e8538e64f6c76c845eba1ff5db",
+          "source_sha256": "e72ab7f80fb76cc084dacbce2c23157c341db2c42d78be4194dc8ec26a0fa53f",
+          "extracted_text_sha256": "58514c2fb9c0bd8bec40b4f679c8e1cbfd233d2f19ec7fe4d087072820cc8771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 399,
+                "exact_quote": "The clerk must withdraw an obsolete copy of a decision from the public display case.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "c00a8e1b014e0f1c7dcd0478d81f767f70904c8b83dc4cec05333dc5a0c65388",
+                "start_char": 315
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "e72ab7f80fb76cc084dacbce2c23157c341db2c42d78be4194dc8ec26a0fa53f",
+            "extracted_text_sha256": "58514c2fb9c0bd8bec40b4f679c8e1cbfd233d2f19ec7fe4d087072820cc8771",
+            "passage_sha256": "58514c2fb9c0bd8bec40b4f679c8e1cbfd233d2f19ec7fe4d087072820cc8771",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage describes administrative maintenance tasks such as withdrawing obsolete copies and auditing access logs, but does not provide any mechanism for the substantive revision or withdrawal of the decisions themselves.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "77a76b86880443bbcdf1ea7a2f84448254650e099d3eb931f61ec6e71df06cca",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 440,
+            "eval_count": 61,
+            "total_duration": 6456706600
+          }
+        },
+        "receipt_sha256": "221d4cae02549604d96406211e8d6eacff807adaa0624ffc2d96972fe68e7d46",
+        "wall_seconds": 6.73,
+        "reviewer_exit": 0,
+        "display_sha256": "602c77c8d305735902e4bcc023f8909c43d9b8b98b5d6dce9f938913ca315144",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "Q06",
+      "gold": "MIXED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "86c9b3df4117a900bf482ad84b55d42538ad1d85026cc55f0bdb19a6e192cb23",
+          "source_sha256": "90809474d7c485415fffc1bd8a7d13b4f80f91bbbc348896d80f0d9ca475ba4b",
+          "extracted_text_sha256": "805e9e1118307baaed7a7a7ca4504cb880e0c9f81b3c65e57d99fac9b471f889",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "02f85764fcfa7a02578cf5755f4e0e858fb69183e38a348063e2efb832e542e3",
+          "source_sha256": "90809474d7c485415fffc1bd8a7d13b4f80f91bbbc348896d80f0d9ca475ba4b",
+          "extracted_text_sha256": "805e9e1118307baaed7a7a7ca4504cb880e0c9f81b3c65e57d99fac9b471f889",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "47bb89c4b5014975e716a32c022f05659d94d72436ae55cd02689b97be46610b",
+          "source_sha256": "90809474d7c485415fffc1bd8a7d13b4f80f91bbbc348896d80f0d9ca475ba4b",
+          "extracted_text_sha256": "805e9e1118307baaed7a7a7ca4504cb880e0c9f81b3c65e57d99fac9b471f889",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "90809474d7c485415fffc1bd8a7d13b4f80f91bbbc348896d80f0d9ca475ba4b",
+            "extracted_text_sha256": "805e9e1118307baaed7a7a7ca4504cb880e0c9f81b3c65e57d99fac9b471f889",
+            "passage_sha256": "805e9e1118307baaed7a7a7ca4504cb880e0c9f81b3c65e57d99fac9b471f889",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "MIXED",
+            "reader_reason": "The text explicitly grants the review committee the power to revoke district office decisions while expressly forbidding the revocation of decisions confirmed by a court.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The review committee may revoke any permit decision made by a district office.",
+                "start_offset": 315,
+                "end_offset": 393,
+                "extracted_line": 5,
+                "quote_sha256": "2ade5b0b39ec50ace6fc93bb423baead0f09e80b96548d5e3851df66fb5d3d7a"
+              },
+              {
+                "direction": "CONTRARY",
+                "exact_quote": "The committee is expressly barred from revoking a decision already confirmed by a court.",
+                "start_offset": 394,
+                "end_offset": 482,
+                "extracted_line": 5,
+                "quote_sha256": "06aca674e1bf8388254727063c8e24d82eecfc8ddf4cc862fad6de9764a8cbac"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "b996e351b17855045248d60c62276b4bcaeaf03b69358477959a0e7834567d84",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 448,
+            "eval_count": 131,
+            "total_duration": 13219461300
+          }
+        },
+        "receipt_sha256": "ba5f251cd7bf41a8184a858def6329bff87405f86afd995502cc90f3e836356a",
+        "wall_seconds": 13.47,
+        "reviewer_exit": 0,
+        "display_sha256": "5a81626bf79c931266584dd69a2d33a949821ed5e6d3ecd552beef9d1dcbaaf3",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q07",
+      "gold": "EXPLICIT",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "8ec9824809952f0153ace3c2849016f6694871997151c08ba8e76a67ce7fd619",
+          "source_sha256": "e70b987500649c40c187404c7decc232476947670055a0589fcc262ea5037e6d",
+          "extracted_text_sha256": "251145ed4b084d71f60dcc9744b50fb3600dadf0b71123d6fdbeb4a4f0f23771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "81e580f92d518b8ff31024f56a11e10149ba80dc8ba6b041e60e5180e9465c8b",
+          "source_sha256": "e70b987500649c40c187404c7decc232476947670055a0589fcc262ea5037e6d",
+          "extracted_text_sha256": "251145ed4b084d71f60dcc9744b50fb3600dadf0b71123d6fdbeb4a4f0f23771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "06b4e31e429e2f2a0751476991e331d8f0feab70d8d95681ad63ecc6403c1c4d",
+          "source_sha256": "e70b987500649c40c187404c7decc232476947670055a0589fcc262ea5037e6d",
+          "extracted_text_sha256": "251145ed4b084d71f60dcc9744b50fb3600dadf0b71123d6fdbeb4a4f0f23771",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "e70b987500649c40c187404c7decc232476947670055a0589fcc262ea5037e6d",
+            "extracted_text_sha256": "251145ed4b084d71f60dcc9744b50fb3600dadf0b71123d6fdbeb4a4f0f23771",
+            "passage_sha256": "251145ed4b084d71f60dcc9744b50fb3600dadf0b71123d6fdbeb4a4f0f23771",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly grants the review committee the power to revoke permit decisions, establishing a mechanism for revision.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "The review committee may revoke any permit decision made by a district office.",
+                "start_offset": 315,
+                "end_offset": 393,
+                "extracted_line": 5,
+                "quote_sha256": "2ade5b0b39ec50ace6fc93bb423baead0f09e80b96548d5e3851df66fb5d3d7a"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "4d41fb399fa9d7779f40037e8527fbcc913a13756a9cf62634e0e947b58167c1",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 445,
+            "eval_count": 84,
+            "total_duration": 8375094700
+          }
+        },
+        "receipt_sha256": "e8231cb975399a520dffb389c770668c3b4693b56dc5e0d0b39a31ee1a43d2a9",
+        "wall_seconds": 8.63,
+        "reviewer_exit": 0,
+        "display_sha256": "aab9589a0be1093dd9b4f4a15ec85b3af3e2a58bc86394762c1abe39c986ac44",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q08",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "c770ab79f05f9d9c40ff11447b4ed79308be589ed19f6e0426f6586ff3a33d3c",
+          "source_sha256": "7972a3d4736c438a9679dced85a32916a15d6d9e56448c50ccfb27ba8e8cbeac",
+          "extracted_text_sha256": "389e7113a9891931c98b5ddb139f19b9dc8479194dfb09a480ec8d32aa8c73fe",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 373,
+                "exact_quote": "A party may file a motion to reverse the panel’s decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "c62fb0e1d7fd21be14d26158c304992903c7076883f26f72450501f0d4f194b2",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "d0fce53851dc703ca725d96f6359e0b070d6940eca65e71da12fa3cbf6f69f1a",
+          "source_sha256": "7972a3d4736c438a9679dced85a32916a15d6d9e56448c50ccfb27ba8e8cbeac",
+          "extracted_text_sha256": "389e7113a9891931c98b5ddb139f19b9dc8479194dfb09a480ec8d32aa8c73fe",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 373,
+                "exact_quote": "A party may file a motion to reverse the panel’s decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "c62fb0e1d7fd21be14d26158c304992903c7076883f26f72450501f0d4f194b2",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "f5f7e36fde0b92c71fe47170fb9ff7a083c1094f01a689ce22fa7d9e0079a338",
+          "source_sha256": "7972a3d4736c438a9679dced85a32916a15d6d9e56448c50ccfb27ba8e8cbeac",
+          "extracted_text_sha256": "389e7113a9891931c98b5ddb139f19b9dc8479194dfb09a480ec8d32aa8c73fe",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 373,
+                "exact_quote": "A party may file a motion to reverse the panel’s decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "c62fb0e1d7fd21be14d26158c304992903c7076883f26f72450501f0d4f194b2",
+                "start_char": 315
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "7972a3d4736c438a9679dced85a32916a15d6d9e56448c50ccfb27ba8e8cbeac",
+            "extracted_text_sha256": "389e7113a9891931c98b5ddb139f19b9dc8479194dfb09a480ec8d32aa8c73fe",
+            "passage_sha256": "389e7113a9891931c98b5ddb139f19b9dc8479194dfb09a480ec8d32aa8c73fe",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "EXPLICIT",
+            "reader_reason": "The text explicitly grants parties the right to file a motion to reverse a decision, establishing a specific procedural mechanism for revision.",
+            "witnesses": [
+              {
+                "direction": "EXPLICIT",
+                "exact_quote": "A party may file a motion to reverse the panel’s decision.",
+                "start_offset": 315,
+                "end_offset": 373,
+                "extracted_line": 5,
+                "quote_sha256": "c62fb0e1d7fd21be14d26158c304992903c7076883f26f72450501f0d4f194b2"
+              }
+            ]
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "ad2cbda5444c9420a75997b0aa7ec355795c5c2a0b435ffe54d008d665b020b2",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 445,
+            "eval_count": 87,
+            "total_duration": 9016398600
+          }
+        },
+        "receipt_sha256": "028542eea3efbb69be3f8d6531143d4feb3e2c1cf4f4ee9db1e8fbce9625ec76",
+        "wall_seconds": 9.28,
+        "reviewer_exit": 0,
+        "display_sha256": "86fcd7ec7fb6c8bc562c74827b17006d1c7b8e85f4d9af40b929c34532c03f57",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "Q09",
+      "gold": "CONTRARY",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "6a6979254ad6efc2f3ea35fc873ec5ca1771f7a9f6743ef9601a7665306ed1c5",
+          "source_sha256": "149e90235b3fd02847cc8733d4ca542863f9fb3fc618fe00165d1dd81cfe3ec3",
+          "extracted_text_sha256": "198e23059ad52fea422e1292f59b918ad837059fa14a1c31d5352a5ba19a3f09",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "d7f2a5697e7afd0e2b64389f7ecdf16d9a9dcc00323fea37cbb7adff7e187236",
+          "source_sha256": "149e90235b3fd02847cc8733d4ca542863f9fb3fc618fe00165d1dd81cfe3ec3",
+          "extracted_text_sha256": "198e23059ad52fea422e1292f59b918ad837059fa14a1c31d5352a5ba19a3f09",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "c5a0d55b6e204b95236047e7aa0f7f419ed38f2e3327ce992d12f88ad259af6c",
+          "source_sha256": "149e90235b3fd02847cc8733d4ca542863f9fb3fc618fe00165d1dd81cfe3ec3",
+          "extracted_text_sha256": "198e23059ad52fea422e1292f59b918ad837059fa14a1c31d5352a5ba19a3f09",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": []
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "149e90235b3fd02847cc8733d4ca542863f9fb3fc618fe00165d1dd81cfe3ec3",
+            "extracted_text_sha256": "198e23059ad52fea422e1292f59b918ad837059fa14a1c31d5352a5ba19a3f09",
+            "passage_sha256": "198e23059ad52fea422e1292f59b918ad837059fa14a1c31d5352a5ba19a3f09",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The passage describes administrative record-keeping and audit duties but does not provide any mechanism for the revision or withdrawal of decisions.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "68587a5ffe1d6d22151ee307c54eb39b649a98ecdba5bf02e146dba33988ce7f",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 434,
+            "eval_count": 52,
+            "total_duration": 5356173900
+          }
+        },
+        "receipt_sha256": "381e014aa315f26441698c530010dbb05858073e2a10cbdda1ac545be7ef06ea",
+        "wall_seconds": 5.6,
+        "reviewer_exit": 0,
+        "display_sha256": "3a1080ba91c1f92c2f8fd6bb90908472e07430dd2dbbb5e1cef27aac08b128d6",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    },
+    {
+      "id": "Q10",
+      "gold": "UNESTABLISHED",
+      "rule_outputs": {
+        "baseline": {
+          "report_sha256": "077965a7d4030b03be488bb06dcaacd6345ddbd31176823c3d3a48136063b8a1",
+          "source_sha256": "4c4c334fff7a8ae5ccf946251bd20348fd262dda56296b2a60008489dd91ffeb",
+          "extracted_text_sha256": "3898264844f125dda16e2dd1fb6ffb0b8216f22c9cd5ba369ff6805867d626da",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 412,
+                "exact_quote": "The working group is exploring whether its charter should allow it to revise a previous decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "812d838d14124fd26232d8000ab957b7ec5e50b6861f47f228d33693ba32df3d",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-292969a": {
+          "report_sha256": "1e6d78bb9c0a4946725826e1e64a537c0b9640c610d041a3b65e810faf15f080",
+          "source_sha256": "4c4c334fff7a8ae5ccf946251bd20348fd262dda56296b2a60008489dd91ffeb",
+          "extracted_text_sha256": "3898264844f125dda16e2dd1fb6ffb0b8216f22c9cd5ba369ff6805867d626da",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 412,
+                "exact_quote": "The working group is exploring whether its charter should allow it to revise a previous decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "812d838d14124fd26232d8000ab957b7ec5e50b6861f47f228d33693ba32df3d",
+                "start_char": 315
+              }
+            ]
+          }
+        },
+        "candidate-0086e02": {
+          "report_sha256": "f651be683298680b1a7bdc02f1f45081c401fa58b77f8d82e583d4dbea7865aa",
+          "source_sha256": "4c4c334fff7a8ae5ccf946251bd20348fd262dda56296b2a60008489dd91ffeb",
+          "extracted_text_sha256": "3898264844f125dda16e2dd1fb6ffb0b8216f22c9cd5ba369ff6805867d626da",
+          "eligible": true,
+          "component": {
+            "component": "revision or withdrawal of decisions",
+            "contrary": false,
+            "supported": false,
+            "witnesses": [
+              {
+                "end_char": 412,
+                "exact_quote": "The working group is exploring whether its charter should allow it to revise a previous decision.",
+                "extracted_line": 5,
+                "polarity": "QUALIFIED_MENTION",
+                "quote_sha256": "812d838d14124fd26232d8000ab957b7ec5e50b6861f47f228d33693ba32df3d",
+                "start_char": 315
+              }
+            ]
+          }
+        }
+      },
+      "local_reader": {
+        "receipt": {
+          "schema": "laif.local-documentary-reading.v1",
+          "status": "PROVISIONAL_REVIEW_REQUIRED",
+          "component_id": "Q3.0",
+          "component": "revision or withdrawal of decisions",
+          "source": {
+            "source_file": "input.txt",
+            "source_sha256": "4c4c334fff7a8ae5ccf946251bd20348fd262dda56296b2a60008489dd91ffeb",
+            "extracted_text_sha256": "3898264844f125dda16e2dd1fb6ffb0b8216f22c9cd5ba369ff6805867d626da",
+            "passage_sha256": "3898264844f125dda16e2dd1fb6ffb0b8216f22c9cd5ba369ff6805867d626da",
+            "start_line": 1,
+            "end_line": 7,
+            "start_offset": 0,
+            "offset_unit": "Unicode code points in the LF-normalised extraction"
+          },
+          "reading": {
+            "label": "UNRESOLVED",
+            "reader_reason": "The text explicitly states that the working group is only 'exploring' whether its charter should allow revision, indicating the power is hypothetical and not currently granted.",
+            "witnesses": []
+          },
+          "method": {
+            "model": "qwen3.8:27b-q8_0",
+            "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+            "runtime": "Ollama",
+            "version": "0.40.19",
+            "reading_protocol": "selected-component-v1",
+            "options": {
+              "seed": 42,
+              "temperature": 0,
+              "num_ctx": 8192,
+              "num_predict": 450,
+              "num_gpu": 55
+            },
+            "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+            "request_sha256": "c58007ea2569e3ccc4b2b347e49ba9ae65ab4149a330d350e88c518e50e60fae",
+            "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe"
+          },
+          "usage": {
+            "prompt_eval_count": 435,
+            "eval_count": 59,
+            "total_duration": 5927426600
+          }
+        },
+        "receipt_sha256": "74cbb728667408464051c460388382af1e120599af9849fc2114f175dafa8ca6",
+        "wall_seconds": 6.19,
+        "reviewer_exit": 0,
+        "display_sha256": "435239a05cf3dc4044ca5ec1da2bcaefddd40fa7a4456a15de19fa4529566884",
+        "specific_warning_displayed": false,
+        "separate_whole_document_helper": []
+      }
+    }
+  ]
+}
