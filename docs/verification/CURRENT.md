@@ -1,5 +1,11 @@
 # Current verified state
 
+## Checking a saved finding and testing how LAIF reads a claim, 4 December 2026
+
+The [PC evidence lookup](../LOCAL_SETUP.md#open-the-quotations-behind-a-saved-component) shipped through [PR #178](https://github.com/mick353/LAIF/pull/178). On merged Windows revision `8a36a33`, it reopened 576 component records across 24 assessments, including all 336 withheld readings. Checks on originals traced seven explanation quotations in the LAIF Word document and a saved quotation to physical page 10 of the FCA complaints PDF. Local replay of the private v40 Workspace rendering code preserved the same 576 component flags and produced 144 reading and export outputs. The Site has its own pinned runtime. These were local rendering checks.
+
+The [component reading study](../research/claim-transfer-20261204/README.md) records 20 fictional policy cases with reference answers fixed before execution. The released automatic rules recovered one of 13 decisive reference answers. Two experimental versions recovered none. The released optional PC model reader recovered eleven and issued two incorrect firm answers. Those errors concerned disclosure restrictions and the difference between requesting and exercising a power. All 16 model quotations had exact source text and offsets. The synthetic cases cover two components and have one set of internal reference judgments.
+
 ## PC source navigation and withheld findings, 4 December 2026
 
 The PC reader recovered the declared location and depth of all 104 heading-styled paragraphs in three Word originals. All 118 development passages, corpus excerpts and native files produced repeatable structure records. [Release and limits](https://github.com/mick353/LAIF/pull/177#issuecomment-7405877246)

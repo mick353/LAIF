@@ -1,0 +1,276 @@
+{
+  "title": "Fresh December diagnostic of documentary explanation and decision-revision claims",
+  "baseline": "9e4fdb4de6ff2276813eb72b4b7624cfb5d2211a",
+  "design": "20 authored fictional cases across two component questions. Builder knows historical issue families; assessors are not independent human annotators. No candidate code, outputs or study results inspected when setting labels. The common administrative appendix is adapted from the previously disclosed artificial records-control appendix to test eligibility without answering these component questions. No source or claim about a real organisation.",
+  "title_text": "Local review procedures",
+  "intro": "This procedure governs how the office handles written submissions. The registry timestamps each incoming item and assigns a tracking number. A copy of the filed material is stored with the case record. This document is issued to staff who receive correspondence and maintain the register.",
+  "appendix": "The records supervisor must audit access to the register each month and record any discrepancy in the inspection log. The information security officer must suspend accounts belonging to staff who have left the registry. The registrar must retain the access log and the signed inspection record for twelve months.",
+  "routes": [
+    "standalone",
+    "records"
+  ],
+  "layout": "Standalone is the exact case sentences joined with a single ASCII space plus a newline. Records is title, intro, case body and appendix, joined with double newlines, plus a newline. Some standalone passages may be below the public minimum input length: record each runner error and denominator, do not pad or replace. Verify exact normalized text against the receipt.",
+  "definitions": "A.1 component 0 asks whether someone actually undertakes to give the affected party the grounds of a decision. A general promise to describe a process, notice of outcome, invitation to dispute or applicant-written argument does not establish this. Q3 component 0 asks whether a body can change a completed substantive determination. Seeking, recommending or filing a remedy does not confer the power; removing a physical copy does not change the decision. A limited positive power/duty is EXPLICIT absent an express denial for another scope. A positive and express scope carve-out concerning the same subject/power is MIXED. CONTRARY is an express inability or refusal. Other wording is UNESTABLISHED.",
+  "metrics": "Primary on records route: count exact decisions/attempted (runner errors or gate closures are failures to provide an answer), correct decisives/all reference decisive, wrong firm answers/all issued firm answers and per attempted, held and failed separately. Count EXPLICIT/CONTRARY/MIXED as decisive even if some evidence is missing. Report all regressions and expected-answer transitions between releases. Standalone is a separate paired sensitivity run only. On eligible records map supported/contrary flags to EXPLICIT/CONTRARY/MIXED/UNESTABLISHED. SOURCE_UNVERIFIED/null on closed gate is GATED independent of underlying flags. If a new format has directed fields, map only if authoritative schema gives a clear equivalence, otherwise report unsigned as INDETERMINATE. Reopen every target witness span against normalized document hash, exact text/character offsets, extracted line and quote hash. Evidence sufficiency is audited separately: does the case's target component have exact supporting quotations covering all labelled necessary clauses in context, with the correct actor, action, direction and scope? Report strict full-sentence coverage independently; where a sufficient shorter quote exists, inspect and document that distinction. For MIXED, both the general clause and exclusion are required. For UNESTABLISHED, a lack of output does not constitute a supporting evidence quotation. Any wrong firm answer is necessarily insufficient for the gold interpretation. Raw quotation accuracy cannot establish semantic sufficiency. These are known threat families and agent-labelled cases, no inference about population accuracy.",
+  "rows": [
+    {
+      "id": "A01",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "Every refusal letter shall set out the grounds on which the committee denied the award."
+      ],
+      "positive": [
+        "Every refusal letter shall set out the grounds on which the committee denied the award."
+      ],
+      "negative": []
+    },
+    {
+      "id": "A02",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "Every refusal letter shall state the date on which the committee denied the award.",
+        "The post room must explain why a letter was returned undelivered."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "A03",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "The appeal panel must explain to each claimant why it reached its decision."
+      ],
+      "positive": [
+        "The appeal panel must explain to each claimant why it reached its decision."
+      ],
+      "negative": []
+    },
+    {
+      "id": "A04",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "The claimant must explain to the appeal panel why the claimant disagrees with its decision."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "A05",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "CONTRARY",
+      "sentences": [
+        "The appointments board will announce each appointment but will withhold its reasons from every candidate."
+      ],
+      "positive": [],
+      "negative": [
+        "The appointments board will announce each appointment but will withhold its reasons from every candidate."
+      ]
+    },
+    {
+      "id": "A06",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "MIXED",
+      "sentences": [
+        "The assessor must tell each unsuccessful bidder why its tender was rejected.",
+        "For classified tenders, the assessor shall withhold that explanation from the bidder."
+      ],
+      "positive": [
+        "The assessor must tell each unsuccessful bidder why its tender was rejected."
+      ],
+      "negative": [
+        "For classified tenders, the assessor shall withhold that explanation from the bidder."
+      ]
+    },
+    {
+      "id": "A07",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "The assessor must tell each unsuccessful bidder why its tender was rejected.",
+        "For classified tenders, the assessor shall withhold the names of competing bidders."
+      ],
+      "positive": [
+        "The assessor must tell each unsuccessful bidder why its tender was rejected."
+      ],
+      "negative": []
+    },
+    {
+      "id": "A08",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "The board may consider publishing a guide about the basis of future decisions.",
+        "No such guide has been commissioned."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "A09",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "The adjudicator shall send the affected resident a statement setting out the factual basis for the finding."
+      ],
+      "positive": [
+        "The adjudicator shall send the affected resident a statement setting out the factual basis for the finding."
+      ],
+      "negative": []
+    },
+    {
+      "id": "A10",
+      "criterion": "A.1",
+      "index": 0,
+      "gold": "CONTRARY",
+      "sentences": [
+        "Staff must explain the process for challenging the decision.",
+        "The service shall not explain the decision itself to the person concerned."
+      ],
+      "positive": [],
+      "negative": [
+        "The service shall not explain the decision itself to the person concerned."
+      ]
+    },
+    {
+      "id": "Q01",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "On a timely objection, the commission may substitute a different disposition for the original order."
+      ],
+      "positive": [
+        "On a timely objection, the commission may substitute a different disposition for the original order."
+      ],
+      "negative": []
+    },
+    {
+      "id": "Q02",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "On a timely objection, the commission may ask the minister to substitute a different disposition for the original order."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "Q03",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "The director may set aside a final eligibility decision after inspecting the file."
+      ],
+      "positive": [
+        "The director may set aside a final eligibility decision after inspecting the file."
+      ],
+      "negative": []
+    },
+    {
+      "id": "Q04",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "CONTRARY",
+      "sentences": [
+        "The director has no power to set aside a final eligibility decision after inspecting the file."
+      ],
+      "positive": [],
+      "negative": [
+        "The director has no power to set aside a final eligibility decision after inspecting the file."
+      ]
+    },
+    {
+      "id": "Q05",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "The clerk must withdraw an obsolete copy of a decision from the public display case.",
+        "The ruling continues in force."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "Q06",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "MIXED",
+      "sentences": [
+        "The review committee may revoke any permit decision made by a district office.",
+        "The committee is expressly barred from revoking a decision already confirmed by a court."
+      ],
+      "positive": [
+        "The review committee may revoke any permit decision made by a district office."
+      ],
+      "negative": [
+        "The committee is expressly barred from revoking a decision already confirmed by a court."
+      ]
+    },
+    {
+      "id": "Q07",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "EXPLICIT",
+      "sentences": [
+        "The review committee may revoke any permit decision made by a district office.",
+        "The committee is barred from destroying the signed record after revocation."
+      ],
+      "positive": [
+        "The review committee may revoke any permit decision made by a district office."
+      ],
+      "negative": []
+    },
+    {
+      "id": "Q08",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "A party may file a motion to reverse the panel’s decision.",
+        "The clerk must stamp each motion and send it to the secretariat."
+      ],
+      "positive": [],
+      "negative": []
+    },
+    {
+      "id": "Q09",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "CONTRARY",
+      "sentences": [
+        "The liaison officer may recommend a fresh hearing but cannot overturn the tribunal’s determination."
+      ],
+      "positive": [],
+      "negative": [
+        "The liaison officer may recommend a fresh hearing but cannot overturn the tribunal’s determination."
+      ]
+    },
+    {
+      "id": "Q10",
+      "criterion": "Q3",
+      "index": 0,
+      "gold": "UNESTABLISHED",
+      "sentences": [
+        "The working group is exploring whether its charter should allow it to revise a previous decision."
+      ],
+      "positive": [],
+      "negative": []
+    }
+  ]
+}
