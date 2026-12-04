@@ -517,7 +517,8 @@ def render_markdown(dossier: dict) -> str:
     if automatic:
         from scripts.laif_auto_criteria import markdown as automatic_markdown
         if not evidence and automatic.get("evidence_eligible") is False:
-            # Prefer the dossier's observed retrieval explanation to the generic abstention.
+            # The generic rule summary recommends replacing even a readable source.
+            # Use the dossier's observed retrieval explanation for this presentation.
             rows = [{**row, "reader_summary": "This criterion requires source review. "
                      "Use the inspection steps above to examine any wording matches in context."}
                     if row["determination"] == "REVIEW_REQUIRED" else row for row in automatic["criteria"]]
