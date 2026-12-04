@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import hashlib
+import posixpath
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 WORD_NAMESPACES = {
@@ -22,15 +24,88 @@ class _WordTree(ET.TreeBuilder):
         raise SourceFormatError("Unexpected document type declaration in Word XML.")
 
 
-def word_units(path: Path):
+def _word_xml(package, name, *, optional=False):
+    entries = [part for part in package.infolist() if part.filename == name]
+    if optional and not entries:
+        return None
+    if len(entries) != 1 or entries[0].file_size > MAX_WORD_XML:
+        raise SourceFormatError(f"Expected one {name} part of at most 64 MiB.")
+    return ET.fromstring(package.read(entries[0]), parser=ET.XMLParser(target=_WordTree()))
+
+
+def _word_styles(package):
+    relationships = _word_xml(package, "word/_rels/document.xml.rels", optional=True)
+    if relationships is None:
+        return None
+    rel_tag = "{http://schemas.openxmlformats.org/package/2006/relationships}Relationship"
+    types = {"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles",
+             "http://purl.oclc.org/ooxml/officeDocument/relationships/styles"}
+    matches = [rel for rel in relationships.findall(rel_tag) if rel.get("Type") in types]
+    if not matches:
+        return None
+    if len(matches) != 1 or matches[0].get("TargetMode", "Internal") != "Internal":
+        raise SourceFormatError("Expected one internal Word paragraph styles relationship.")
+    target = urlsplit(matches[0].get("Target", ""))
+    path = unquote(target.path)
+    if not path or target.scheme or target.netloc or target.query or target.fragment or chr(92) in path:
+        raise SourceFormatError("Invalid Word styles relationship target.")
+    name = posixpath.normpath(path[1:] if path.startswith("/") else posixpath.join("word", path))
+    if name == ".." or name.startswith("../"):
+        raise SourceFormatError("Word styles relationship target is outside the package.")
+    return _word_xml(package, name)
+
+
+def _word_outline_lookup(styles, prefix):
+    """Resolve direct paragraph outline levels and basedOn links in paragraph styles."""
+    def value(element, tag):
+        child = element.find(tag)
+        return child.get(prefix + "val") if child is not None else None
+
+    level_path = prefix + "pPr/" + prefix + "outlineLvl"
+    parents, levels = {}, {}
+    default = None
+    if styles is not None:
+        if styles.tag != prefix + "styles":
+            raise SourceFormatError("The Word styles part has an unexpected namespace or root.")
+        for style in styles.findall(prefix + "style"):
+            if style.get(prefix + "type") != "paragraph":
+                continue
+            name = style.get(prefix + "styleId")
+            if name in parents:
+                raise SourceFormatError("Duplicate Word paragraph style identifier.")
+            if name:
+                parents[name] = value(style, prefix + "basedOn")
+                levels[name] = value(style, level_path)
+                if style.get(prefix + "default") in {"1", "true", "on"}:
+                    default = name
+
+    def lookup(paragraph):
+        level = value(paragraph, level_path)
+        style = value(paragraph, prefix + "pPr/" + prefix + "pStyle") or default
+        chain = []
+        seen = set()
+        while level is None and style in parents and style not in seen:
+            seen.add(style)
+            chain.append(style)
+            level = levels[style]
+            style = parents[style]
+        for name in chain:
+            levels[name] = level
+            parents[name] = None
+        if level in {"0", "1", "2", "3", "4", "5", "6", "7", "8"}:
+            return int(level) + 1
+        return None
+
+    return lookup
+
+
+def word_units(path: Path, *, outline=None):
     if path.suffix.lower() != ".docx":
         raise SourceFormatError("The Word body reader requires a .docx file.")
     try:
         with ZipFile(path) as package:
-            parts = [p for p in package.infolist() if p.filename == "word/document.xml"]
-            if len(parts) != 1 or parts[0].file_size > MAX_WORD_XML:
-                raise SourceFormatError("Expected one Word main document part of at most 64 MiB.")
-            root = ET.fromstring(package.read(parts[0]), parser=ET.XMLParser(target=_WordTree()))
+            root = _word_xml(package, "word/document.xml")
+            styles = _word_styles(package) if outline is not None else None
     except (BadZipFile, ET.ParseError, RuntimeError) as exc:
         raise SourceFormatError(f"Cannot read the Word document body: {exc}") from exc
     namespace, _, local = root.tag.partition("}")
@@ -42,6 +117,11 @@ def word_units(path: Path):
         raise SourceFormatError("The main Word document has no body.")
     units = []
     limits = ["Body paragraphs and table cells in stored order. Paragraph and cell numbers count stored blocks. Page layout, style inheritance, automatic numbering, headers, footers, notes, drawings and embedded objects are outside this extraction."]
+    outline_level = _word_outline_lookup(styles, prefix) if outline is not None else None
+    if outline is not None:
+        limits[0] = ("Body paragraphs and table cells in stored order. Outline levels use direct paragraph settings "
+                     "and linked paragraph styles. Page layout, automatic numbering, headers, footers, notes, "
+                     "drawings and embedded objects are outside this extraction.")
     warnings = set()
 
     def kind(node):
@@ -88,7 +168,12 @@ def word_units(path: Path):
             tag = kind(child)
             if tag == "p":
                 paragraphs += 1
-                units.append((f"{parent}Paragraph {paragraphs}", inline(child)))
+                label = f"{parent}Paragraph {paragraphs}"
+                units.append((label, inline(child)))
+                if outline_level is not None:
+                    level = outline_level(child)
+                    if level is not None:
+                        outline[label] = level
             elif tag == "tbl":
                 tables += 1
                 rows = (r for r in children(child) if kind(r) == "tr")
@@ -128,11 +213,12 @@ def pdf_units(path: Path):
     return units, f"{pdf.__name__} {pdf.__version__}", warnings
 
 
-def project(path: Path):
+def project(path: Path, *, include_outline=False):
     """Map Unicode half-open offsets to original units; separators have no source location."""
     suffix = path.suffix.lower()
+    outline = {}
     if suffix == ".docx":
-        units, backend, limits = word_units(path)
+        units, backend, limits = word_units(path, outline=outline if include_outline else None)
     elif suffix == ".pdf":
         units, backend, limits = pdf_units(path)
     else:
@@ -148,7 +234,10 @@ def project(path: Path):
             start = cursor
             cursor += len(text)
             chunks.append(text)
-            locations.append({"location": label, "start": start, "end": cursor})
+            location = {"location": label, "start": start, "end": cursor}
+            if label in outline:
+                location["outline_level"] = outline[label]
+            locations.append(location)
         else:
             locations.append({"location": label, "start": None, "end": None})
     text = "\n".join(chunks)
