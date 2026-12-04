@@ -110,6 +110,10 @@ _REASONS = (rf"(?:explain\s+(?:why\s+(?:(?:the\s+)?{_ROLE}\s+)?"
 _PREFIX = r"^\s*(?:(?P<condition>(?:if|when|where|even when|upon|after|on|under)\s+[^,;:.?!]{1,160}),\s*)?"
 _DIRECT = {label: re.compile(_PREFIX + _SUBJECT + r"\s+" + _FORCE + rf"\s+(?P<act>{predicate})" + _END_OBJECT, re.I)
            for label, predicate in ((_EXPLANATION, _REASONS), (_REVISION, _REVISE))}
+_CHANGED = r"(?:reversed|revised|rescinded|revoked|withdrawn|overturned|varied|amended|modified|altered|changed|set aside|rolled back)"
+_PASSIVE = re.compile(_PREFIX + rf"(?P<target>{_TARGET})\s+{_FORCE}\s+"
+                      rf"(?P<act>be\s+{_CHANGED}(?:\s+or\s+{_CHANGED})?)"
+                      rf"(?:\s+by\s+{_SUBJECT})?" + _END_OBJECT, re.I)
 # Nominal forms in the existing processor include lines split during extraction.
 # Preserve those observations only with a governing provision to give an explanation.
 _NOMINAL = re.compile(r"\b(?:must|shall)\s+(?:design systems to\s+)?(?:give|provide)\s+"
@@ -171,6 +175,54 @@ def _example_parts(parts):
     return examples
 
 
+_MARK = r"(?:\([A-Za-z0-9]+\)|\d+[.)]|[-*•])\s+"
+_NOTICE_INTRO = re.compile(
+    rf"^(?:{_MARK})?(?:each|every|the|a|any)\s+(?:written\s+)?(?:notice|decision letter)"
+    r"(?:\s+(?:provided|issued|given|sent)\s+under\s+(?:subsection|paragraph|section)\s+[\w().-]+)?"
+    r"\s+(?P<force>must|shall)\s+(?:also\s+)?(?:include|contain|state|set out)"
+    r"\s+(?:(?:all|each)\s+of\s+)?the following\s*[:—–]$", re.I)
+_MERITS_ITEM = re.compile(
+    rf"^{_MARK}(?:(?:in (?:the )?case of|in the event of|for)\s+(?:a |an |the )?"
+    r"(?:denial|refusal|rejection),\s*)?"
+    r"(?P<act>(?:identify|specify|list|state|identification of|a statement of|a list of)\s+(?:the |which )?"
+    r"(?:(?:specific|eligibility)\s+)?(?:elements?|standards?|requirements?|conditions?|criteria)\s+"
+    r"(?:(?:which|that)\s+)?(?:(?:were|was|are|is)\s+)?(?:not met|unmet|not satisfied|not fulfilled)\s+"
+    r"(?:leading to|resulting in|that led to|that caused)\s+(?:the |this |that )?(?:denial|refusal|rejection))"
+    r"\s*[.;]?$", re.I)
+
+
+def _notice_requirements(text, examples):
+    """Find mandatory notice contents in the actual printed list hierarchy."""
+    if not re.search(r"\b(?:leading to|resulting in|that led to|that caused)\b", text, re.I):
+        return []
+    from scripts.laif_reading_structure import structure
+
+    nodes = structure(text, [])
+    by_offset = {node["start"]: node for node in nodes}
+    readings = []
+    for item in nodes:
+        if item["kind"] != "item" or item["lead_in"] is None:
+            continue
+        action = _MERITS_ITEM.fullmatch(item["text"])
+        if not action:
+            continue
+        introduction = by_offset[item["lead_in"]]
+        requirement = _NOTICE_INTRO.fullmatch(introduction["text"])
+        start, end = introduction["start"], item["end"]
+        if not requirement or end - start > 1600 or start in examples or item["start"] in examples:
+            continue
+        quotation = text[start:end]
+        if HYPOTHETICAL.search(quotation) or _SCOPE_CHANGE.search(quotation) or "\f" in quotation:
+            continue
+        witness = _witness(text, start, end, quotation, "EXPLICIT_REQUIREMENT")
+        witness["operative_wording"] = {
+            key: {"text": match[key], "start_char": offset + match.start(key), "end_char": offset + match.end(key)}
+            for key, match, offset in (("force", requirement, start), ("act", action, item["start"]))}
+        witness["reading_basis"] = "REQUIRED_NOTICE_CONTENTS"
+        readings.append(witness)
+    return readings
+
+
 def _witness(text, start, end, quote, polarity):
     return {"start_char": start, "end_char": end, "exact_quote": quote,
             "extracted_line": text.count("\n", 0, start) + 1, "polarity": polarity,
@@ -193,6 +245,8 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                         end, quote = next_end, text[start:next_end]
                 matched = all(re.search(pattern, quote, re.I) for pattern in patterns)
                 relation = _DIRECT[label].match(quote) if label in _DIRECT else None
+                if label == _REVISION and relation is None:
+                    relation = _PASSIVE.match(quote)
                 polarity = _component_reading(label, quote, matched, relation, start in examples)
                 if polarity is None:
                     continue
@@ -203,7 +257,9 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                     witness["operative_wording"] = {
                         key: {"text": relation[key], "start_char": start + relation.start(key),
                               "end_char": start + relation.end(key)}
-                        for key in ("subject", "force", "act", "condition") if relation[key]}
+                        for key, value in relation.groupdict().items() if value is not None}
+                    if relation.re is _PASSIVE:
+                        witness["reading_basis"] = "PASSIVE_REVISION"
                 witnesses.append(witness)
                 if label == _EXPLANATION and relation and polarity == "EXPLICIT_REQUIREMENT" and index + 1 < len(parts):
                     next_start, next_end, following = parts[index + 1]
@@ -214,6 +270,9 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                             and len(following) <= 1600 and not HYPOTHETICAL.search(following)
                             and not re.search(r"[,;]|\b(?:and|or)\b", quote, re.I)):
                         witnesses.append(_witness(text, next_start, next_end, following, "CONTRARY_REQUIREMENT"))
+            if label == _EXPLANATION and eligible:
+                witnesses.extend(_notice_requirements(text, examples))
+                witnesses.sort(key=lambda item: (item["start_char"], item["end_char"]))
             features.append({"component": label, "witnesses": witnesses,
                              "supported": any(w["polarity"] == "EXPLICIT_REQUIREMENT" for w in witnesses) if eligible else None,
                              "contrary": any(w["polarity"] == "CONTRARY_REQUIREMENT" for w in witnesses) if eligible else None})
@@ -245,7 +304,9 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                      "operational_status": "NOT_ESTABLISHED",
                      "confidence": "UNVALIDATED_RULE_BASED_INFERENCE",
                      "framework_basis": ASSESSMENT_CRITERIA[cid]["source"]})
-    return {"schema": SCHEMA, "method_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    sources = (Path(__file__), Path(__file__).with_name("laif_reading_structure.py"))
+    method_digest = hashlib.sha256(b"\x00".join(path.read_bytes() for path in sources)).hexdigest()
+    return {"schema": SCHEMA, "method_sha256": method_digest,
             "extracted_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "source_scope": source_scope, "evidence_eligible": eligible, "criteria": rows,
             "limitations": ["Rules cover explicit English wording and can miss equivalent formulations.",
@@ -282,7 +343,13 @@ def markdown(result):
                 lines += [f"  - Extracted line {witness['extracted_line']}; {polarity}", "",
                           *["> " + safe(line) for line in witness["exact_quote"].splitlines()], ""]
                 if row["determination"] != "REVIEW_REQUIRED":
-                    labels = {"subject": "Named actor", "force": "Duty or power", "act": "Action", "condition": "Condition"}
+                    labels = {"subject": "Named actor", "target": "Decision affected", "force": "Duty or power",
+                              "act": "Action", "condition": "Condition"}
+                    if witness.get("reading_basis") == "PASSIVE_REVISION" and "subject" not in witness["operative_wording"]:
+                        lines.append("  - Check the surrounding provision to identify who exercises this power.")
+                    if witness.get("reading_basis") == "REQUIRED_NOTICE_CONTENTS":
+                        lines.append("  - The notice must identify the unmet conditions that led to the adverse decision. "
+                                     "Check the governing provision for its issuer and recipient.")
                     for key, span in witness.get("operative_wording", {}).items():
                         lines.append(f"  - {labels[key]}: {safe(span['text'])}")
     lines += ["### Limits", "", *["- " + line for line in result["limitations"]], ""]

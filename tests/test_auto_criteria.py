@@ -135,6 +135,45 @@ class AutomaticCriteriaTests(unittest.TestCase):
         for exception in ("This delivery requirement does not apply here.", "An example of a waiver."):
             self.assertFalse(row(duty + " " + exception, "A.1")["components"][0]["contrary"])
 
+    def test_passive_revision_actor_and_conditions(self):
+        quote = "If the review establishes an error, the original decision must be reversed by the review panel."
+        feature = row(quote, "Q3")["components"][0]
+        self.assertTrue(feature["supported"])
+        w = feature["witnesses"][0]
+        self.assertEqual(w["reading_basis"], "PASSIVE_REVISION")
+        self.assertEqual(w["operative_wording"]["subject"]["text"], "the review panel")
+        self.assertEqual(w["operative_wording"]["target"]["text"], "the original decision")
+        for span in w["operative_wording"].values():
+            self.assertEqual(quote[span["start_char"]:span["end_char"]], span["text"])
+        for source in ("Suppose the original decision may be reversed.",
+                       "A request that the original decision shall be reversed is permitted.",
+                       "The original decision notice shall be revised.",
+                       "The original decision should be reversed."):
+            self.assertFalse(row(source, "Q3")["components"][0]["supported"])
+        w = row("The decision cannot be reversed.", "Q3")["components"][0]["witnesses"][0]
+        self.assertEqual(w["polarity"], "CONTRARY_REQUIREMENT")
+        self.assertNotIn("subject", w["operative_wording"])
+
+    def test_linked_notice_requires_an_operative_list_and_reasons_for_the_outcome(self):
+        head = "Each written notice must contain the following:"
+        item = "(2) Specify which conditions were not met leading to the refusal."
+        doc = head + "\n(1) The date of dispatch.\n\n" + item
+        result = row(doc, "A.1")["components"][0]
+        self.assertTrue(result["supported"])
+        w = result["witnesses"][0]
+        self.assertEqual(w["exact_quote"], doc)
+        self.assertEqual(w["reading_basis"], "REQUIRED_NOTICE_CONTENTS")
+        self.assertNotIn("subject", w["operative_wording"])
+        for span in w["operative_wording"].values():
+            self.assertEqual(doc[span["start_char"]:span["end_char"]], span["text"])
+        for changed in (doc.replace("must", "may"), doc.replace("written notice", "request"),
+                        head + "\n# New list\n" + item, doc.replace("leading to the refusal", "to file an appeal"),
+                        doc.replace("which conditions were not met", "the steps for applying again"),
+                        "Example:\n" + doc):
+            self.assertFalse(row(changed, "A.1")["components"][0]["supported"])
+        gated = judge(doc, evidence_eligible=False)["criteria"][0]["components"][0]
+        self.assertIsNone(gated["supported"])
+
     def test_real_nist_deactivation_clause_removal_changes_evidence(self):
         text = (ROOT / "docs/verified/raw/5f667a6f-NIST.AI.1001.md").read_text(encoding="utf-8")
         start = text.index("MANAGE 2.4:")
