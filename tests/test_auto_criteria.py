@@ -13,7 +13,7 @@ COMPLETE = {
     "Q1": "The provider must restrict access only if privacy rights are protected. The protection must have the same enforceable force as the restriction. Breached rights must have a remedy.",
     "Q2": "The policy must assess proportionate burdens on the smallest actor. The same reasoning must apply to all comparable actors. Exceptions must have documented justification.",
     "Q3": "The provider must allow revision of deployment decisions. The operator must decommission systems safely. Irreversible actions must have proportionate justification and approval.",
-    "G.1": "The governance committee must undergo independent review. People must be able to challenge governance decisions. The governance board must publish reasons for decisions.",
+    "G.1": "The governance committee must undergo independent review. People must be able to challenge governance decisions. The governance board must publish reasons for governance actions.",
 }
 
 
@@ -87,7 +87,8 @@ class AutomaticCriteriaTests(unittest.TestCase):
                         self.assertIsNone(component["supported"])
                         self.assertIsNone(component["contrary"])
                 found = assessment["criteria"][0]["components"][0]["witnesses"]
-                self.assertEqual(found, [dict(w, polarity="SOURCE_VERIFICATION_REQUIRED") for w in original]
+                self.assertEqual(found, [{**{k: v for k, v in w.items() if k != "operative_wording"},
+                                          "polarity": "SOURCE_VERIFICATION_REQUIRED"} for w in original]
                                  if source == text else [])
                 report = "\n".join(markdown(assessment))
                 self.assertIn("not assessed; check the original source", report)
@@ -95,6 +96,44 @@ class AutomaticCriteriaTests(unittest.TestCase):
                 self.assertNotIn("not established by explicit wording", report)
                 self.assertNotIn("CONTRARY_REQUIREMENT", report)
         self.assertEqual(row("No relevant wording.", "A.1")["supported_component_count"], 0)
+
+    def test_claim_needs_governing_operator_and_correct_decision_object(self):
+        pairs = [
+            ("A.1", "The officer must explain how a decision notice will be delivered.", False, False),
+            ("A.1", "The office must give written reasons for the ruling.", True, False),
+            ("A.1", "The office may explain the decision.", False, False),
+            ("A.1", "The office must explain the decision notice.", False, False),
+            ("Q3", "The officer must log an applicant's request to set aside the ruling.", False, False),
+            ("Q3", "The board has no power to set aside its own decision.", False, True),
+            ("Q3", "On appeal, the board may set aside the prior ruling.", True, False),
+            ("Q3", "The board need not revise the decision.", False, False),
+            ("Q3", "The board may change the decision notice.", False, False),
+            ("Q3", "Example:\nThe board may reverse the decision.", False, False),
+            ("Q3", "~~~text\nThe board must reverse the ruling.\n~~~", False, False),
+            ("Q3", "If the office may reverse the decision, it must notify the panel.", False, False),
+        ]
+        for cid, text, support, contrary in pairs:
+            with self.subTest(text=text):
+                component = row(text, cid)["components"][0]
+                self.assertEqual((component["supported"], component["contrary"]), (support, contrary))
+                for witness in component["witnesses"]:
+                    for span in witness.get("operative_wording", {}).values():
+                        self.assertEqual(text[span["start_char"]:span["end_char"]], span["text"])
+                if support or contrary:
+                    self.assertIn("subject", component["witnesses"][0]["operative_wording"])
+
+    def test_immediate_express_waiver_has_its_own_trace(self):
+        duty = "The board shall explain each decision."
+        waiver = "This obligation does not apply to emergency orders."
+        result = judge(duty + " " + waiver)
+        feature = result["criteria"][0]["components"][0]
+        self.assertTrue(feature["supported"] and feature["contrary"])
+        self.assertEqual([w["exact_quote"] for w in feature["witnesses"]], [duty, waiver])
+        self.assertIn("supporting and contrary wording", "\n".join(markdown(result)))
+        for suffix in ("\n\n" + waiver, " The registry sends a copy. " + waiver):
+            self.assertFalse(row(duty + suffix, "A.1")["components"][0]["contrary"])
+        for exception in ("This delivery requirement does not apply here.", "An example of a waiver."):
+            self.assertFalse(row(duty + " " + exception, "A.1")["components"][0]["contrary"])
 
     def test_real_nist_deactivation_clause_removal_changes_evidence(self):
         text = (ROOT / "docs/verified/raw/5f667a6f-NIST.AI.1001.md").read_text(encoding="utf-8")
