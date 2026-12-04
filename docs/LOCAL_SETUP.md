@@ -267,6 +267,18 @@ The lookup shows the enclosing lines in order, then the selected line and its im
 
 The reader marks explicit quoted definitions, references and words such as “unless”. A reference may have several matching heading labels, or none. Read the provision and referenced document to determine who acts and how any exception applies. This local command produces a structure record and leaves assessment judgments to the assessment workflow.
 
+### Open the quotations behind a saved component
+
+A PC assessment stores the exact passages its rules used. Give the reader the original file and its `.laif.json` report to see one component in plain English. For example, after processing `policy.md` into the `review` folder:
+
+```powershell
+py -3 -X utf8 scripts/laif_reading_structure.py policy.md --assessment review/policy.laif.json --component Q3.0
+```
+
+`Q3.0` concerns changing an earlier decision. Use `A.1.0` for explanations of a decision or output. The reader prints each saved quotation with its enclosing text and neighbouring lines. Look for the person who holds the power, the action they may take and any exception. A report can quote an exact sentence and still draw the wrong conclusion from it.
+
+The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. For PDFs, the reader can recover physical page numbers when the two extracts differ only in whitespace at page breaks. Other exact replays use extracted line numbers if native locations cannot be verified. If the assessed text cannot be reproduced, the command reports the mismatch.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
