@@ -1,0 +1,882 @@
+{
+  "schema": "laif.component-context-evaluation-b.v1",
+  "source_release": "U.S. Code, Office of the Law Revision Counsel, 119-124 through October 15, 2026",
+  "rows": [
+    {
+      "id": "B01",
+      "source_key": "5-555",
+      "title": "5 U.S.C. § 555: Ancillary matters",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s555/",
+      "source_html_sha256": "a38529ddfbb4d4c8310761e4fad3325d2658f39423f5858f8a360615e130dd47",
+      "location": "(e)",
+      "paragraph_indexes": [
+        4,
+        5
+      ],
+      "paragraph_ids": [
+        "e"
+      ],
+      "text_sha256": "07905cfa89455ecdca73c42252a903504e610c736c0d588d98934fd6b461cb14",
+      "text": "(e)  Prompt notice shall be given of the denial in whole or in part of a written application, petition, or other request of an interested person made in connection with any agency proceeding. Except in affirming a prior denial or when the denial is self-explanatory, the notice shall be accompanied by a brief statement of the grounds for denial.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "For this class of written requests a denial notice gives grounds, subject to the stated exceptions.",
+          "witnesses": [
+            {
+              "start": 271,
+              "end": 345,
+              "quote": "notice shall be accompanied by a brief statement of the grounds for denial"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "access for affected people",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The interested applicant must receive prompt notice of denial.",
+          "witnesses": [
+            {
+              "start": 5,
+              "end": 92,
+              "quote": "Prompt notice shall be given of the denial in whole or in part of a written application"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Notice and reasons alone do not grant a revision procedure.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "source_key": "5-557",
+      "title": "5 U.S.C. § 557: Initial decisions; conclusiveness; review by agency; submissions by parties; contents of decisions; record",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s557/",
+      "source_html_sha256": "ccb47df2739e32391b545cf348187400f8e3c3475262933156232c6d47e26d0a",
+      "location": "(c), final two sentences including (A) and (B)",
+      "paragraph_indexes": [
+        8,
+        11
+      ],
+      "paragraph_ids": [
+        null,
+        "c-A",
+        "c-B"
+      ],
+      "text_sha256": "978a1adeb09912443695c033d7491d893d53491ca927749186d088f0b8c55bd7",
+      "text": "The record shall show the ruling on each finding, conclusion, or exception presented. All decisions, including initial, recommended, and tentative decisions, are a part of the record and shall include a statement of⁠—\n\n(A)  findings and conclusions, and the reasons or basis therefor, on all the material issues of fact, law, or discretion presented on the record; and\n\n(B)  the appropriate rule, order, sanction, relief, or denial thereof.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The list inherits the duty from the preceding all-decisions lead-in.",
+          "witnesses": [
+            {
+              "start": 254,
+              "end": 339,
+              "quote": "the reasons or basis therefor, on all the material issues of fact, law, or discretion"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "access for affected people",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "The record must give reasons; furnishing the record to an affected person is not specified in these sentences.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "source_key": "5-605",
+      "title": "5 U.S.C. § 605: Avoidance of duplicative or unnecessary analyses",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s605/",
+      "source_html_sha256": "e08dd0c6c9e06bc2c77439c1cc6f976a85d290645d913df5250fd3c96ad09144",
+      "location": "(a)–(c)",
+      "paragraph_indexes": [
+        0,
+        3
+      ],
+      "paragraph_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "text_sha256": "5125e890af5ffa13b54a47910c3655aa2ce65d2249f57ee8b75601d85f7160d4",
+      "text": "(a)  Any Federal agency may perform the analyses required by sections 602, 603, and 604 of this title in conjunction with or as a part of any other agenda or analysis required by any other law if such other analysis satisfies the provisions of such sections.\n\n(b)  Sections 603 and 604 of this title shall not apply to any proposed or final rule if the head of the agency certifies that the rule will not, if promulgated, have a significant economic impact on a substantial number of small entities. If the head of the agency makes a certification under the preceding sentence, the agency shall publish such certification in the Federal Register at the time of publication of general notice of proposed rulemaking for the rule or at the time of publication of the final rule, along with a statement providing the factual basis for such certification. The agency shall provide such certification and statement to the Chief Counsel for Advocacy of the Small Business Administration.\n\n(c)  In order to avoid duplicative action, an agency may consider a series of closely related rules as one rule for the purposes of sections 602, 603, 604 and 610 of this title.",
+      "targets": [
+        {
+          "criterion_id": "Q2",
+          "component": "justified exceptions",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Exemption from specified analyses needs a certification and published factual basis.",
+          "witnesses": [
+            {
+              "start": 787,
+              "end": 849,
+              "quote": "a statement providing the factual basis for such certification"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "consideration of the smallest affected actor",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "A head seeking the exemption must consider the impact on a substantial number of small entities.",
+          "witnesses": [
+            {
+              "start": 427,
+              "end": 498,
+              "quote": "a significant economic impact on a substantial number of small entities"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Combined analyses and exemptions do not prescribe a route for revising an individual decision.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "source_key": "5-610",
+      "title": "5 U.S.C. § 610: Periodic review of rules",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s610/",
+      "source_html_sha256": "7046a45dbb71c7831dd067a866550fb557b9665c0a4eaaebcd8bb90a7ea1b7c0",
+      "location": "(a)",
+      "paragraph_indexes": [
+        0,
+        1
+      ],
+      "paragraph_ids": [
+        "a"
+      ],
+      "text_sha256": "418f2669e11435141c8e2c4a5265372a844e46b215830ce26174cfdcf20b0f5f",
+      "text": "(a)  Within one hundred and eighty days after the effective date of this chapter, each agency shall publish in the Federal Register a plan for the periodic review of the rules issued by the agency which have or will have a significant economic impact upon a substantial number of small entities. Such plan may be amended by the agency at any time by publishing the revision in the Federal Register. The purpose of the review shall be to determine whether such rules should be continued without change, or should be amended or rescinded, consistent with the stated objectives of applicable statutes, to minimize any significant economic impact of the rules upon a substantial number of such small entities. The plan shall provide for the review of all such agency rules existing on the effective date of this chapter within ten years of that date and for the review of such rules adopted after the effective date of this chapter within ten years of the publication of such rules as the final rule. If the head of the agency determines that completion of the review of existing rules is not feasible by the established date, he shall so certify in a statement published in the Federal Register and may extend the completion date by one year at a time for a total of not more than five years.",
+      "targets": [
+        {
+          "criterion_id": "Q2",
+          "component": "consideration of the smallest affected actor",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Review is directed to the impact on a substantial number of small entities.",
+          "witnesses": [
+            {
+              "start": 599,
+              "end": 704,
+              "quote": "to minimize any significant economic impact of the rules upon a substantial number of such small entities"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Mandatory periodic review must consider amendment or rescission of rules.",
+          "witnesses": [
+            {
+              "start": 447,
+              "end": 535,
+              "quote": "whether such rules should be continued without change, or should be amended or rescinded"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "safe decommissioning",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Rescinding a rule supplies no plan for safely decommissioning a system.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "source_key": "5-611",
+      "title": "5 U.S.C. § 611: Judicial review",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s611/",
+      "source_html_sha256": "6d0d4dcdfdc017318e7acabf3e37d1eb5c3b14f8fa2e155fcb539a55aa86e14d",
+      "location": "(a)(4)–(5)",
+      "paragraph_indexes": [
+        6,
+        10
+      ],
+      "paragraph_ids": [
+        "a-4",
+        "a-4-A",
+        "a-4-B",
+        "a-5"
+      ],
+      "text_sha256": "d722977a4cc37ccefd40c7da2edd76356909fb49b28d0fd4bf76a137887bab50",
+      "text": "(4)  In granting any relief in an action under this section, the court shall order the agency to take corrective action consistent with this chapter and chapter 7, including, but not limited to⁠—\n\n(A)  remanding the rule to the agency, and\n\n(B)  deferring the enforcement of the rule against small entities unless the court finds that continued enforcement of the rule is in the public interest.\n\n(5)  Nothing in this subsection shall be construed to limit the authority of any court to stay the effective date of any rule or provision thereof under any other provision of law or to grant any other relief in addition to the requirements of this section.",
+      "targets": [
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Where relief is granted, the court must order corrective action under the specified chapters.",
+          "witnesses": [
+            {
+              "start": 61,
+              "end": 119,
+              "quote": "the court shall order the agency to take corrective action"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "justified exceptions",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The exception to deferred enforcement requires a judicial public-interest finding.",
+          "witnesses": [
+            {
+              "start": 307,
+              "end": 394,
+              "quote": "unless the court finds that continued enforcement of the rule is in the public interest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "source_key": "5-705",
+      "title": "5 U.S.C. § 705: Relief pending review",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s705/",
+      "source_html_sha256": "37cdb797cb2d97011e0e62ce6d387ed1702e3acb5829938de6c7e2e611959f24",
+      "location": "entire section",
+      "paragraph_indexes": [
+        0,
+        1
+      ],
+      "paragraph_ids": [
+        null
+      ],
+      "text_sha256": "a00021e296aac34348c0a75bd2cd77728c13adcc14aa93d801f3638a9c016445",
+      "text": "When an agency finds that justice so requires, it may postpone the effective date of action taken by it, pending judicial review. On such conditions as may be required and to the extent necessary to prevent irreparable injury, the reviewing court, including the court to which a case may be taken on appeal from or on application for certiorari or other writ to a reviewing court, may issue all necessary and appropriate process to postpone the effective date of an agency action or to preserve status or rights pending conclusion of the review proceedings.",
+      "targets": [
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "An interim stay or postponement pending review does not specify final amendment or withdrawal of the decision.",
+          "witnesses": []
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "justification and authority for irreversible action",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "A power to avoid irreparable injury is not a procedure authorising an irreversible action.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "source_key": "5-8128",
+      "title": "5 U.S.C. § 8128: Review of award",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s8128/",
+      "source_html_sha256": "4324782fa365cc11ab510965fd9f4daa374542eeca44cdb7984af8ec4f3add52",
+      "location": "(a)–(b)",
+      "paragraph_indexes": [
+        0,
+        6
+      ],
+      "paragraph_ids": [
+        "a",
+        "a-1",
+        "a-2",
+        "b",
+        "b-1",
+        "b-2"
+      ],
+      "text_sha256": "b7f9a73fb74fdeb6c11325414eace28b76e319bd7c03538b1051a3cd33dbfb8c",
+      "text": "(a)  The Secretary of Labor may review an award for or against payment of compensation at any time on his own motion or on application. The Secretary, in accordance with the facts found on review, may⁠—\n\n(1)  end, decrease, or increase the compensation previously awarded; or\n\n(2)  award compensation previously refused or discontinued.\n\n(b)  The action of the Secretary or his designee in allowing or denying a payment under this subchapter is⁠—\n\n(1)  final and conclusive for all purposes and with respect to all questions of law and fact; and\n\n(2)  not subject to review by another official of the United States or by a court by mandamus or otherwise.",
+      "targets": [
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "The particular external route through another federal official or court is expressly foreclosed for the specified allowance or denial of payment; the Secretary retains a separate discretionary reconsideration power. This label is limited to the external route.",
+          "witnesses": [
+            {
+              "start": 552,
+              "end": 653,
+              "quote": "not subject to review by another official of the United States or by a court by mandamus or otherwise"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Award reconsideration and finality do not require an explanation to the employee here.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "source_key": "5-552a",
+      "title": "5 U.S.C. § 552a: Records maintained on individuals",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s552a/",
+      "source_html_sha256": "a545c462bf50a2dfa2074454e8be300cf8b8e883e6a6778f3f40a9478632f28e",
+      "location": "(d)(1)–(5), access target conditional on (d)(5)",
+      "paragraph_indexes": [
+        54,
+        64
+      ],
+      "paragraph_ids": [
+        "d",
+        "d-1",
+        "d-2",
+        "d-2-A",
+        "d-2-B",
+        "d-2-B-i",
+        "d-2-B-ii",
+        "d-3",
+        "d-4",
+        "d-5"
+      ],
+      "text_sha256": "bd2d73e10dd9209e5a5c88a8f24229c438706f917321eede0d8f85351aec88e6",
+      "text": "(d)  Access to Records.⁠—Each agency that maintains a system of rec­ords shall⁠—\n\n(1)  upon request by any individual to gain access to his record or to any information pertaining to him which is contained in the system, permit him and upon his request, a person of his own choosing to accompany him, to review the record and have a copy made of all or any portion thereof in a form comprehensible to him, except that the agency may require the individual to furnish a written statement authorizing discussion of that individual’s record in the accompanying person’s presence;\n\n(2)  permit the individual to request amendment of a record pertaining to him and⁠—\n\n(A)  not later than 10 days (excluding Saturdays, Sundays, and legal public holidays) after the date of receipt of such request, acknowledge in writing such receipt; and\n\n(B)  promptly, either⁠—\n\n(i)  make any correction of any portion thereof which the individual believes is not accurate, relevant, timely, or complete; or\n\n(ii)  inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal, the procedures established by the agency for the individual to request a review of that refusal by the head of the agency or an officer designated by the head of the agency, and the name and business address of that official;\n\n(3)  permit the individual who disagrees with the refusal of the agency to amend his record to request a review of such refusal, and not later than 30 days (excluding Saturdays, Sundays, and legal public holidays) from the date on which the individual requests such review, complete such review and make a final determination unless, for good cause shown, the head of the agency extends such 30-day period; and if, after his review, the reviewing official also refuses to amend the record in accordance with the request, permit the individual to file with the agency a concise statement setting forth the reasons for his disagreement with the refusal of the agency, and notify the individual of the provisions for judicial review of the reviewing official’s determination under subsection (g)(1)(A) of this section;\n\n(4)  in any disclosure, containing information about which the individual has filed a statement of disagreement, occurring after the filing of the statement under paragraph (3) of this subsection, clearly note any portion of the record which is disputed and provide copies of the statement and, if the agency deems it appropriate, copies of a concise statement of the reasons of the agency for not making the amendments requested, to persons or other agencies to whom the disputed record has been disclosed; and\n\n(5)  nothing in this section shall allow an individual access to any information compiled in reasonable anticipation of a civil action or proceeding.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "access for affected people",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "For information compiled anticipating civil proceedings, this section expressly gives no individual access. The grant for ordinary records and other legal sources are outside that narrow target.",
+          "witnesses": [
+            {
+              "start": 2674,
+              "end": 2817,
+              "quote": "nothing in this section shall allow an individual access to any information compiled in reasonable anticipation of a civil action or proceeding"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "In the separate refusal-to-amend branch the agency must inform the individual of the reason.",
+          "witnesses": [
+            {
+              "start": 995,
+              "end": 1110,
+              "quote": "inform the individual of its refusal to amend the record in accordance with his request, the reason for the refusal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "source_key": "38-5104",
+      "title": "38 U.S.C. § 5104: Decisions and notices of decisions",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t38/s5104/",
+      "source_html_sha256": "eec3f1cfb9508a90184815ab75dea832d6b12c6d5735aaabcff879e87b1be682",
+      "location": "(a)–(b)(7)",
+      "paragraph_indexes": [
+        0,
+        9
+      ],
+      "paragraph_ids": [
+        "a",
+        "b",
+        "b-1",
+        "b-2",
+        "b-3",
+        "b-4",
+        "b-5",
+        "b-6",
+        "b-7"
+      ],
+      "text_sha256": "efcc4ba3b9e7e86666b7371aa295f1dcbf73ea6aaf003f53329f5ebb0f2b3b06",
+      "text": "(a)  In the case of a decision by the Secretary under section 511 of this title affecting the provision of benefits to a claimant, the Secretary shall, on a timely basis, provide to the claimant (and to the claimant’s representative) notice of such decision. The notice shall include an explanation of the procedure for obtaining review of the decision.\n\n(b)  Each notice provided under subsection (a) shall also include all of the following:\n\n(1)  Identification of the issues adjudicated.\n\n(2)  A summary of the evidence considered by the Secretary.\n\n(3)  A summary of the applicable laws and regulations.\n\n(4)  Identification of findings favorable to the claimant.\n\n(5)  In the case of a denial, identification of elements not satisfied leading to the denial.\n\n(6)  An explanation of how to obtain or access evidence used in making the decision.\n\n(7)  If applicable, identification of the criteria that must be satisfied to grant service connection or the next higher level of compensation.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Notice must give sufficient decision-specific facts, evidence, findings and unmet elements when a claim is denied.",
+          "witnesses": [
+            {
+              "start": 674,
+              "end": 761,
+              "quote": "In the case of a denial, identification of elements not satisfied leading to the denial"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "access for affected people",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Claimant or representative receives timely notice.",
+          "witnesses": [
+            {
+              "start": 171,
+              "end": 257,
+              "quote": "provide to the claimant (and to the claimant’s representative) notice of such decision"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "uncertainty and limitations",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Giving reasons or unmet criteria does not require disclosure of uncertainty.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "source_key": "38-5109A",
+      "title": "38 U.S.C. § 5109A: Revision of decisions on grounds of clear and unmistakable error",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t38/s5109A/",
+      "source_html_sha256": "d33ded88fbca6669308dcc1fab441522fa71f788ca42890450311b1ee1e69d35",
+      "location": "(a)–(d)",
+      "paragraph_indexes": [
+        0,
+        4
+      ],
+      "paragraph_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "text_sha256": "b957eaa9fb68ecae34b911acec77656553535c2394958500f2161df539a1b1b3",
+      "text": "(a)  A decision by the Secretary under this chapter is subject to revision on the grounds of clear and unmistakable error. If evidence establishes the error, the prior decision shall be reversed or revised.\n\n(b)  For the purposes of authorizing benefits, a rating or other adjudicative decision that constitutes a reversal or revision of a prior decision on the grounds of clear and unmistakable error has the same effect as if the decision had been made on the date of the prior decision.\n\n(c)  Review to determine whether clear and unmistakable error exists in a case may be instituted by the Secretary on the Secretary’s own motion or upon request of the claimant.\n\n(d)  A request for revision of a decision of the Secretary based on clear and unmistakable error may be made at any time after that decision is made.",
+      "targets": [
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Established clear and unmistakable error requires reversal or revision.",
+          "witnesses": [
+            {
+              "start": 123,
+              "end": 206,
+              "quote": "If evidence establishes the error, the prior decision shall be reversed or revised."
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Retroactive effect is specified for corrected decisions authorizing benefits.",
+          "witnesses": [
+            {
+              "start": 402,
+              "end": 488,
+              "quote": "has the same effect as if the decision had been made on the date of the prior decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "source_key": "38-511",
+      "title": "38 U.S.C. § 511: Decisions of the Secretary; finality",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t38/s511/",
+      "source_html_sha256": "bba445e8b4d5baec6a3448cacbdab1f3382eab24acbe81e6f1f9e6bda9ea09e9",
+      "location": "(a)–(b)(4)",
+      "paragraph_indexes": [
+        0,
+        6
+      ],
+      "paragraph_ids": [
+        "a",
+        "b",
+        "b-1",
+        "b-2",
+        "b-3",
+        "b-4"
+      ],
+      "text_sha256": "94fa117a8a0efdec00bc3efe118f3e7717f1a0ba50dcd166eab75e5b36226a20",
+      "text": "(a)  The Secretary shall decide all questions of law and fact necessary to a decision by the Secretary under a law that affects the provision of benefits by the Secretary to veterans or the dependents or survivors of veterans. Subject to subsection (b), the decision of the Secretary as to any such question shall be final and conclusive and may not be reviewed by any other official or by any court, whether by an action in the nature of mandamus or otherwise.\n\n(b)  The second sentence of subsection (a) does not apply to⁠—\n\n(1)  matters subject to section 502 of this title;\n\n(2)  matters covered by sections 1975 and 1984 of this title;\n\n(3)  matters arising under chapter 37 of this title; and\n\n(4)  matters covered by chapter 72 of this title.",
+      "targets": [
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "For decisions within (a) and outside the enumerated (b) carve-outs, external officials and courts cannot revisit them. This says nothing about covered review pathways or internal revisions.",
+          "witnesses": [
+            {
+              "start": 342,
+              "end": 399,
+              "quote": "may not be reviewed by any other official or by any court"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "justified exceptions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "The carve-outs identify cross-referenced subject matter but do not require justification for an exception within this passage.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "source_key": "15-1691",
+      "title": "15 U.S.C. § 1691: Scope of prohibition",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t15/s1691/",
+      "source_html_sha256": "4d6547974591d753adc30a6360de7e77473cdaca28cf21546ab1e1f6c0de36cc",
+      "location": "(d)(1)–(5)",
+      "paragraph_indexes": [
+        19,
+        26
+      ],
+      "paragraph_ids": [
+        "d-1",
+        "d-2",
+        "d-2-A",
+        "d-2-B",
+        "d-3",
+        "d-4",
+        "d-5"
+      ],
+      "text_sha256": "cbd390c872634cf51c613e52928d8b4347a7614922366334ac2aaee5a80541f9",
+      "text": "(1)  Within thirty days (or such longer reasonable time as specified in regulations of the Bureau for any class of credit transaction) after receipt of a completed application for credit, a creditor shall notify the applicant of its action on the application.\n\n(2)  Each applicant against whom adverse action is taken shall be entitled to a statement of reasons for such action from the creditor. A creditor satisfies this obligation by⁠—\n\n(A)  providing statements of reasons in writing as a matter of course to applicants against whom adverse action is taken; or\n\n(B)  giving written notification of adverse action which discloses (i) the applicant’s right to a statement of reasons within thirty days after receipt by the creditor of a request made within sixty days after such notification, and (ii) the identity of the person or office from which such statement may be obtained. Such statement may be given orally if the written notification advises the applicant of his right to have the statement of reasons confirmed in writing on written request.\n\n(3)  A statement of reasons meets the requirements of this section only if it contains the specific reasons for the adverse action taken.\n\n(4)  Where a creditor has been requested by a third party to make a specific extension of credit directly or indirectly to an applicant, the notification and statement of reasons required by this subsection may be made directly by such creditor, or indirectly through the third party, provided in either case that the identity of the creditor is disclosed.\n\n(5)  The requirements of paragraph (2), (3), or (4) may be satisfied by verbal statements or notifications in the case of any creditor who did not act on more than one hundred and fifty applications during the calendar year preceding the calendar year in which the adverse action is taken, as determined under regulations of the Bureau.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Adverse credit action within the subsection requires specific reasons, subject to specified channels and timing.",
+          "witnesses": [
+            {
+              "start": 1135,
+              "end": 1193,
+              "quote": "contains the specific reasons for the adverse action taken"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "access for affected people",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The adverse-action applicant is expressly entitled to the reasons.",
+          "witnesses": [
+            {
+              "start": 266,
+              "end": 361,
+              "quote": "Each applicant against whom adverse action is taken shall be entitled to a statement of reasons"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "consideration of the smallest affected actor",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "A volume-based accommodation permits verbal compliance for creditors with no more than the stated number of applications. This is a concrete accommodation for low-volume operators.",
+          "witnesses": [
+            {
+              "start": 1676,
+              "end": 1752,
+              "quote": "any creditor who did not act on more than one hundred and fifty applications"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "source_key": "15-1681i",
+      "title": "15 U.S.C. § 1681i: Procedure in case of disputed accuracy",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t15/s1681i/",
+      "source_html_sha256": "6308b50fbbb9c54dbae186daa77a879ccc782372c25b83fa0da971d5a608f0d9",
+      "location": "(a)(3)(A)–(C)",
+      "paragraph_indexes": [
+        13,
+        22
+      ],
+      "paragraph_ids": [
+        "a-3",
+        "a-3-A",
+        null,
+        "a-3-B",
+        null,
+        "a-3-C",
+        null,
+        "a-3-C-i",
+        "a-3-C-ii"
+      ],
+      "text_sha256": "72aa3e2ecdd3baefcea5295fab3ebce91f7e4b3d5b6c19d6eb626ed3aef8d806",
+      "text": "(3)  Determination that dispute is frivolous or irrelevant\n\n(A)  In general\n\nNotwithstanding paragraph (1), a consumer reporting agency may terminate a reinvestigation of information disputed by a consumer under that paragraph if the agency reasonably determines that the dispute by the consumer is frivolous or irrelevant, including by reason of a failure by a consumer to provide sufficient information to investigate the disputed information.\n\n(B)  Notice of determination\n\nUpon making any determination in accordance with subparagraph (A) that a dispute is frivolous or irrelevant, a consumer reporting agency shall notify the consumer of such determination not later than 5 business days after making such determination, by mail or, if authorized by the consumer for that purpose, by any other means available to the agency.\n\n(C)  Contents of notice\n\nA notice under subparagraph (B) shall include⁠—\n\n(i)  the reasons for the determination under subparagraph (A); and\n\n(ii)  identification of any information required to investigate the disputed information, which may consist of a standardized form describing the general nature of such information.",
+      "targets": [
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "A cross-reference connects the required reasons to the five-day consumer notice.",
+          "witnesses": [
+            {
+              "start": 910,
+              "end": 966,
+              "quote": "the reasons for the determination under subparagraph (A)"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "justified exceptions",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Terminating a reinvestigation requires a reasonable determination of frivolousness or irrelevance, with reasons notified.",
+          "witnesses": [
+            {
+              "start": 227,
+              "end": 322,
+              "quote": "if the agency reasonably determines that the dispute by the consumer is frivolous or irrelevant"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "uncertainty and limitations",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "A lack of information submitted by a consumer is not a requirement to disclose uncertainty in outputs.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "source_key": "15-1681m",
+      "title": "15 U.S.C. § 1681m: Requirements on users of consumer reports",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t15/s1681m/",
+      "source_html_sha256": "bb88572d636658aaf7059b2a15af7518736ed8d1022ed20db749546b5fb1675f",
+      "location": "(h)(8)(A)–(B)",
+      "paragraph_indexes": [
+        118,
+        123
+      ],
+      "paragraph_ids": [
+        "h-8",
+        "h-8-A",
+        null,
+        "h-8-B",
+        null
+      ],
+      "text_sha256": "887bd558b52172c8e2f0130a2fa4897e84ba0e50919fc2bfa446aec4e0ceae6f",
+      "text": "(8)  Enforcement\n\n(A)  No civil actions\n\nSections 1681n and 1681o of this title shall not apply to any failure by any person to comply with this section.\n\n(B)  Administrative enforcement\n\nThis section shall be enforced exclusively under section 1681s of this title by the Federal agencies and officials identified in that section.",
+      "targets": [
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "No personal civil liability under the two specified sections for noncompliance with this section. Administrative enforcement continues separately; legal remedies elsewhere are unassessed.",
+          "witnesses": [
+            {
+              "start": 80,
+              "end": 152,
+              "quote": "shall not apply to any failure by any person to comply with this section"
+            },
+            {
+              "start": 201,
+              "end": 250,
+              "quote": "shall be enforced exclusively under section 1681s"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "Allocating enforcement jurisdiction does not require an adverse decision to be reconsidered.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "source_key": "26-172",
+      "title": "26 U.S.C. § 172: Net operating loss deduction",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t26/s172/",
+      "source_html_sha256": "e4a85e759be2f5a45a542be3385a807a3de31a5745dcd1f4a67fb0f551518c2a",
+      "location": "(b)(3)",
+      "paragraph_indexes": [
+        61,
+        63
+      ],
+      "paragraph_ids": [
+        "b-3",
+        null
+      ],
+      "text_sha256": "bb15c07bf7b52cb2a7f37eca458180dda373458acba4564d6672eb084f51b325",
+      "text": "(3)  Election to waive carryback\n\nAny taxpayer entitled to a carryback period under paragraph (1) may elect to relinquish the entire carryback period with respect to a net operating loss for any taxable year. Such election shall be made in such manner as may be prescribed by the Secretary, and shall be made by the due date (including extensions of time) for filing the taxpayer’s return for the taxable year of the net operating loss for which the election is to be in effect. Such election, once made for any taxable year, shall be irrevocable for such taxable year.",
+      "targets": [
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "Once made, the taxpayer cannot withdraw the carryback waiver for that taxable year.",
+          "witnesses": [
+            {
+              "start": 479,
+              "end": 569,
+              "quote": "Such election, once made for any taxable year, shall be irrevocable for such taxable year."
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q3",
+          "component": "justification and authority for irreversible action",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "There is statutory authority and a filing procedure but no requirement to justify the irreversible choice. Both elements would be needed for the paired target.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "source_key": "15-1691e",
+      "title": "15 U.S.C. § 1691e: Civil liability",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t15/s1691e/",
+      "source_html_sha256": "edca175c8761f0947c51f21c669862dd01a7bad2609c231f5af0f4b6ad944d4d",
+      "location": "(a)–(b)",
+      "paragraph_indexes": [
+        0,
+        4
+      ],
+      "paragraph_ids": [
+        "a",
+        null,
+        "b",
+        null
+      ],
+      "text_sha256": "b1210592bcfb3c5f2859ab099878cb72f9cc05da99cf5186a9f446220049fcc9",
+      "text": "(a)  Individual or class action for actual damages\n\nAny creditor who fails to comply with any requirement imposed under this subchapter shall be liable to the aggrieved applicant for any actual damages sustained by such applicant acting either in an individual capacity or as a member of a class.\n\n(b)  Recovery of punitive damages in individual and class action for actual damages; exemptions; maximum amount of punitive damages in individual actions; limitation on total recovery in class actions; factors determining amount of award\n\nAny creditor, other than a government or governmental subdivision or agency, who fails to comply with any requirement imposed under this subchapter shall be liable to the aggrieved applicant for punitive damages in an amount not greater than $10,000, in addition to any actual damages provided in subsection (a), except that in the case of a class action the total recovery under this subsection shall not exceed the lesser of $500,000 or 1 per centum of the net worth of the creditor. In determining the amount of such damages in any action, the court shall consider, among other relevant factors, the amount of any actual damages awarded, the frequency and persistence of failures of compliance by the creditor, the resources of the creditor, the number of persons adversely affected, and the extent to which the creditor’s failure of compliance was intentional.",
+      "targets": [
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The aggrieved applicant has a right to damages when a creditor violates a requirement and causes actual loss.",
+          "witnesses": [
+            {
+              "start": 136,
+              "end": 229,
+              "quote": "shall be liable to the aggrieved applicant for any actual damages sustained by such applicant"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "reasoning that applies across comparable actors",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "The same actual-damages entitlement covers both individual and class-member applicants for the same breach. The class limits in (b) qualify a different damages category.",
+          "witnesses": [
+            {
+              "start": 230,
+              "end": 295,
+              "quote": "acting either in an individual capacity or as a member of a class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "source_key": "28-1447",
+      "title": "28 U.S.C. § 1447: Procedure after removal generally",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t28/s1447/",
+      "source_html_sha256": "7b11784fcc2df89d38609b2c38e988cfb41e075d2ec9787029b2719932c3693e",
+      "location": "(c)–(e)",
+      "paragraph_indexes": [
+        2,
+        5
+      ],
+      "paragraph_ids": [
+        "c",
+        "d",
+        "e"
+      ],
+      "text_sha256": "c182dfa2630390d55b21cb6a37468dd814381ecfee5d4fb336177157e86c0b9a",
+      "text": "(c)  A motion to remand the case on the basis of any defect other than lack of subject matter jurisdiction must be made within 30 days after the filing of the notice of removal under section 1446(a). If at any time before final judgment it appears that the district court lacks subject matter jurisdiction, the case shall be remanded. An order remanding the case may require payment of just costs and any actual expenses, including attorney fees, incurred as a result of the removal. A certified copy of the order of remand shall be mailed by the clerk to the clerk of the State court. The State court may thereupon proceed with such case.\n\n(d)  An order remanding a case to the State court from which it was removed is not reviewable on appeal or otherwise, except that an order remanding a case to the State court from which it was removed pursuant to section 1442 or 1443 of this title shall be reviewable by appeal or otherwise.\n\n(e)  If after removal the plaintiff seeks to join additional defendants whose joinder would destroy subject matter jurisdiction, the court may deny joinder, or permit joinder and remand the action to the State court.",
+      "targets": [
+        {
+          "criterion_id": "Q3",
+          "component": "revision or withdrawal of decisions",
+          "expected": "CONTRARY",
+          "rationale_and_scope": "Appellate review of a remand order is explicitly barred within the default class outside the two enumerated grounds. The express exception is preserved in the quotation.",
+          "witnesses": [
+            {
+              "start": 717,
+              "end": 796,
+              "quote": "is not reviewable on appeal or otherwise, except that an order remanding a case"
+            }
+          ]
+        },
+        {
+          "criterion_id": "Q2",
+          "component": "justified exceptions",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "A categorical cross-reference defines the exceptions; this section gives no duty to justify exceptions on the merits.",
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "source_key": "5-5596",
+      "title": "5 U.S.C. § 5596: Back pay due to unjustified personnel action",
+      "source_url": "https://uscode.house.gov/us/usc/119-124/t5/s5596/",
+      "source_html_sha256": "004660e025afc534b90fd1de219854e08bea90955f5c66c53b2706823d84b90d",
+      "location": "(b)(1)(A)–(B)",
+      "paragraph_indexes": [
+        8,
+        15
+      ],
+      "paragraph_ids": [
+        "b-1",
+        "b-1-A",
+        "b-1-A-i",
+        "b-1-A-ii",
+        "b-1-B",
+        "b-1-B-i",
+        "b-1-B-ii"
+      ],
+      "text_sha256": "2d81a68717eed8b7c19d734ffd018f8755ea5d07fbc6ca3d77431efe0a70d3b9",
+      "text": "(b) (1)  An employee of an agency who, on the basis of a timely appeal or an administrative determination (including a decision relating to an unfair labor practice or a grievance) is found by appropriate authority under applicable law, rule, regulation, or collective bargaining agreement, to have been affected by an unjustified or unwarranted personnel action which has resulted in the withdrawal or reduction of all or part of the pay, allowances, or differentials of the employee⁠—\n\n(A)  is entitled, on correction of the personnel action, to receive for the period for which the personnel action was in effect⁠—\n\n(i)  an amount equal to all or any part of the pay, allowances, or differentials, as applicable which the employee normally would have earned or received during the period if the personnel action had not occurred, less any amounts earned by the employee through other employment during that period; and\n\n(ii)  reasonable attorney fees related to the personnel action which, with respect to any decision relating to an unfair labor practice or a grievance processed under a procedure negotiated in accordance with chapter 71 of this title, or under chapter 11 of title I of the Foreign Service Act of 1980, shall be awarded in accordance with standards established under section 7701(g) of this title; and\n\n(B)  for all purposes, is deemed to have performed service for the agency during that period, except that⁠—\n\n(i)  annual leave restored under this paragraph which is in excess of the maximum leave accumulation permitted by law shall be credited to a separate leave account for the employee and shall be available for use by the employee within the time limits prescribed by regulations of the Office of Personnel Management, and\n\n(ii)  annual leave credited under clause (i) of this subparagraph but unused and still available to the employee under regulations prescribed by the Office shall be included in the lump-sum payment under section 5551 or 5552(1) of this title but may not be retained to the credit of the employee under section 5552(2) of this title.",
+      "targets": [
+        {
+          "criterion_id": "Q1",
+          "component": "remedy when the protection fails",
+          "expected": "EXPLICIT",
+          "rationale_and_scope": "Affected employees have an express make-whole entitlement on correction after the required determination of an unjustified personnel action.",
+          "witnesses": [
+            {
+              "start": 624,
+              "end": 760,
+              "quote": "an amount equal to all or any part of the pay, allowances, or differentials, as applicable which the employee normally would have earned"
+            }
+          ]
+        },
+        {
+          "criterion_id": "A.1",
+          "component": "explanations of decisions or outputs",
+          "expected": "UNRESOLVED",
+          "rationale_and_scope": "The appropriate-authority finding is a prerequisite, not a duty here to explain a decision to the employee.",
+          "witnesses": []
+        }
+      ]
+    }
+  ]
+}

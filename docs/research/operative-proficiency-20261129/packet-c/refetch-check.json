@@ -1,0 +1,43 @@
+{
+  "verified_utc": "2026-11-29T06:46:58.068474+00:00",
+  "packet_a_exact_public_url_overlap": 0,
+  "packet_b_overlap": "not examined",
+  "retrieval": {
+    "drive": {
+      "normalized": true,
+      "raw": true
+    },
+    "centre": {
+      "normalized": true,
+      "raw": true
+    },
+    "post": {
+      "normalized": true,
+      "raw": true
+    },
+    "weather": {
+      "normalized": true,
+      "raw": true
+    },
+    "pass": {
+      "normalized": true,
+      "raw": true
+    },
+    "school": {
+      "normalized": true,
+      "raw": true
+    },
+    "council": {
+      "normalized": true,
+      "raw": false
+    },
+    "park": {
+      "normalized": true,
+      "raw": true
+    },
+    "terms": {
+      "normalized": true,
+      "raw": true
+    }
+  }
+}

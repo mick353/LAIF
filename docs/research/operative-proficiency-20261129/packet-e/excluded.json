@@ -1,0 +1,11 @@
+{
+  "source": {
+    "title": "US Department of State, Visa Denials",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html",
+    "jurisdiction": "United States",
+    "type": "Consular service guide"
+  },
+  "receipt": {
+    "error": "403 Client Error: Forbidden for url: https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html"
+  }
+}

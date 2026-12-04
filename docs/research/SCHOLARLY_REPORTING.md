@@ -164,6 +164,16 @@ Before rating a dossier, replay it with the original file:
 python3 scripts/laif_research_review.py /path/to/the.research_data.json --verify-source /path/to/original.pdf
 ~~~
 
+When a dossier admits no quotations, the report explains what happened during retrieval and extraction. It counts the primary quotation records, lower-confidence records, passages requiring verification and admitted passages. The counts refer to different stages and can overlap. Candidate line ranges are places to inspect in the original. A readable excerpt with no retrieval leads still warrants a reading for the research question.
+
+To open an inclusive range of extracted lines, use the example in the report or supply the line numbers yourself.
+
+~~~bash
+python3 -X utf8 scripts/laif_research_review.py /path/to/the.research_data.json --verify-source /path/to/original.pdf --lines 1 1
+~~~
+
+The result gives numbered text after checking the saved file identity and locations. Compare it with the original page layout and adjacent clauses. A retained dossier can use this command even when its earlier renderer recorded fewer details about retrieval.
+
 The command prints an offline JSON receipt. It hashes the same dossier bytes
 it reads, checks the original file and reproduces the recorded extraction. It
 checks the retrieved and authored quotation spans, saved locations, and any

@@ -109,7 +109,7 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
         mentions = any(f["witnesses"] for f in features)
         if not eligible:
             determination = "REVIEW_REQUIRED"
-            summary = "The extracted source is not suitable for an automatic conclusion. Inspect or replace the source before reviewing this check."
+            summary = "LAIF has no eligible source evidence for this automatic check. Review the original wording and its context before recording a conclusion."
         elif contrary:
             determination = "SOURCE_CONFLICT" if found else "NOT_ESTABLISHED"
             summary = "The text contains wording that denies or weakens a relevant requirement. Review the quoted wording and its exceptions before relying on this check."

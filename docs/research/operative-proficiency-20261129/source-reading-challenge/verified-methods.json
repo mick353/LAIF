@@ -1,0 +1,44 @@
+[
+  {
+    "name": "standard",
+    "source_revision": "bc3a70c2a2ff5262ee519bd425e3a36a05eaa3eb",
+    "runtime": [
+      {
+        "version": "0.40.16",
+        "profile": "selected-component-v1",
+        "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe",
+        "receipts": 11
+      }
+    ],
+    "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+    "elapsed_seconds": 116.31587649999983
+  },
+  {
+    "name": "scope-focused",
+    "source_revision": "bc3a70c2a2ff5262ee519bd425e3a36a05eaa3eb",
+    "runtime": [
+      {
+        "version": "0.40.16",
+        "profile": "component-scope-v2",
+        "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe",
+        "receipts": 11
+      }
+    ],
+    "script_sha256": "1081558ac73de448695818a82bef99babc85f48bef258429479c9a3149b9c951",
+    "elapsed_seconds": 122.50276799999938
+  },
+  {
+    "name": "fact-first",
+    "source_revision": "7d1c6a5891e02e16a16ca8667bf9ed513a7cd0c1",
+    "runtime": [
+      {
+        "version": "0.40.16",
+        "profile": "documentary-facts-v1",
+        "system_prompt_sha256": "cfb57ff886aa7c7f085f8c588b9c0703bf2933feefcb9b4e9654544aaa66e74c",
+        "receipts": 12
+      }
+    ],
+    "script_sha256": "3a708625ef4885383e3086c93dfdc667abf9950d9436b22e48575212f0ed8819",
+    "elapsed_seconds": 143.13555499999984
+  }
+]

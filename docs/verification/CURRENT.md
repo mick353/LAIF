@@ -1,5 +1,66 @@
 # Current verified state
 
+## Windows, private Workspace and source reading, 29 November 2026
+
+GitHub and the PC include local scan recovery, native Word and PDF processing and research-dossier guidance in PRs #171, #172 and #174. A batch processed the complete LAIF Word original and 44-page FCA PDF. Private Workspace v40 adds a Word/PDF handoff and keyboard jumps to unread source ranges. That journey passed on a genuine FCA scan. The previous v39 acceptance verified live report and case download bytes. [Acceptance record](2026-11-29-pc-source-and-workspace.md)
+
+The study of an optional PC reading profile found ten of twelve correct reference judgments versus seven on standard and eight on scope-focused. Complaint closure, an exception to a reasons duty and actor attribution remain error cases. The full FCA PDF still had one failed window. The complete ACT article repeated a notice-versus-reasons error and missed the express revision limit after a window failed. [Study](../research/operative-proficiency-20261129/source-reading-challenge/REPORT.md) · [Draft #175](https://github.com/mick353/LAIF/pull/175)
+
+## Decision authority and access to reasons, 29 November 2026
+
+On 11 previously unseen questions drawn from seven public service guides, the original local reader matched eight reference judgments and the revised reader matched seven. Each recognised five of seven decisive cases. Each returned eleven exact quotations, of which seven supported their assigned direction in context. On an entire ACT Ombudsman article, the revised reader correctly distinguished a request to reconsider from power to overturn a decision. It still credited a promise of information as a promise of reasons. PR #168 merged at 18:48 Canberra after owner review. The local checkout matched the approved release tree. The original question remains the default and the scope-focused question is optional. These commands run in the local Python toolkit. The hosted Workspace retains its separately pinned rule engine. These local tests used Codex reference judgments. [Unseen service-policy study](../research/operative-proficiency-20261129/packet-e/REPORT.md) · [Whole-article check](../research/operative-proficiency-20261129/whole-article/README.md) · [Merged local reader](https://github.com/mick353/LAIF/pull/168)
+
+A separate check covering honesty, containment, calibration and governance review matched seven of eight cases. Each criterion had one affirmative and one uncertain target. The missed case described an actual test for misleading behaviour. These results establish limited coverage and do not estimate accuracy across all LAIF components. [Exploratory coverage check](../research/operative-proficiency-20261129/coverage-probe/REPORT.md)
+
+## Documentary reading proficiency, 29 November 2026
+
+The [operative-reading study](../research/operative-proficiency-20261129/README.md) records three rule-development cycles and a prospective test of a local second reader. Corrected [draft #151](https://github.com/mick353/LAIF/pull/151), revision `cf44f039`, recovered express prohibitions and corrected a false credit for decision reversal. Its 22 whole-document runs preserved source identity and numerical scores. The exact Windows gate passed 743 tests with two Windows symlink skips. On previously unseen practical passages the corrected rules still identified none of twelve decisive judgments. An [opt-in local reader](https://github.com/mick353/LAIF/pull/168) identified six, with one misleading quotation in a correctly labelled result. The study includes all misses, withheld judgments and secondary testing. Both analytical approaches await dedicated review. The latest verified Workspace deployment is recorded below.
+
+## Source eligibility and exact wording in the Workspace reader, 29 November 2026
+
+The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+deployed v38 at 17:33 Canberra from Site source
+`209bb1db434eb0a9c0362653315b2a57c8e937f3`. Sites reported deployment
+`appgdep_6b0bc721af3881918af280db5ca107eb` succeeded, with one allowed
+owner and zero external visitors. Deployment archive SHA-256 was
+`c786154a4d8c629f68a457eeee2adb5d34240a592e7c37a8eca349344b5b30eb`.
+
+When the assessment flags its source for verification, the reader withholds
+automatic findings and wording counts. That rule applies to older v1 records
+as well as v2. Readers can distinguish contrary wording from a mixture of
+supporting and contrary wording in the same component. For eligible v2
+records that supply exact spans, the reader shows the named subject, duty
+or power, action and condition. These readings travel with report downloads
+and review briefs. Original engine files remain available for inspection.
+
+All 17 Site test scripts, TypeScript, the pinned Python runtime check, report
+rendering and the production build passed locally. In a separate replay of
+the candidate Python engine over eight controlled fixtures, all 31 supplied
+wording spans matched their Unicode offsets. Closing the source gate withheld
+automatic findings and counts on all eight checks. The published Python
+method remains `cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`; the Site release
+did not deploy the candidate detector or regenerate existing assessments.
+
+An anonymous live request received HTTP 401. The browser connection was
+unavailable for a signed-in v38 run, so the new interactions and downloads
+have local verification and a successful deployment receipt, with signed-in
+live acceptance still open.
+
+## Analytical proficiency, 29 November 2026
+
+A [bounded study of documentary reasoning](../research/coherence-proficiency-20261129/README.md)
+tested the current automatic method on unfamiliar language. Its detector and
+specification matched the v37 runtime bytes. On 45 prelabelled synthetic
+provisions targeting the three Coherence questions, main recognised one of
+18 grants or requirements and none of nine denials. It correctly left 18
+indeterminate provisions unresolved. Separate, frozen checks of 18
+transparency targets and 18 decision-revision targets gave 4 and 6 agreements
+on main, and 5 and 6 on the revised draft. These are Codex-authored engineering
+diagnostics, without independent human labels. [Draft #151](https://github.com/mick353/LAIF/pull/151)
+remains under development. [Draft #165](https://github.com/mick353/LAIF/pull/165)
+addresses the separate problem of crediting components when the quotation
+gate calls for abstention. Neither proposal is active in the Workspace.
+
 ## Source reading and offline assessment, 29 November 2026
 
 The owner-private [Research Workspace](https://laif-research-workspace.mick353.chatgpt.site)

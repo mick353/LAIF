@@ -1,0 +1,51 @@
+{
+  "aisi": {
+    "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+    "final_url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+    "source_sha256": "95311442c9a244995f1d23869abac1564e871e064fa3c619ff14e8d2d805c1d1",
+    "html_sha256": "09e4162e3efb2b302d08b882d6a2a8ccf1684539b676dc9adbb1d6263efe358f",
+    "observed_utc": "2026-11-29T07:39:19.986545+00:00"
+  },
+  "ec14": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+    "source_sha256": "c3f3866276f5b3ae212f6a13d596d09c1f4c0a95d7c58118962d2920416d68b5",
+    "html_sha256": "c3fabab78d8ff65fa8641c2d11b7f46fbd0033cbd92d1b7cb374e312fe511883",
+    "observed_utc": "2026-11-29T07:39:21.661823+00:00"
+  },
+  "ec13": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13",
+    "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13",
+    "source_sha256": "f42cff0674cfb33c31066ad5557e686f2f909179c60ddd1f69432366f992a335",
+    "html_sha256": "bffc389162a26f203f91312351c35a629a24f24ecc41c4cdd0903e156d35c8e0",
+    "observed_utc": "2026-11-29T07:39:21.786492+00:00"
+  },
+  "efas": {
+    "url": "https://www.ecmwf.int/en/newsletter/160/meteorology/towards-sub-seasonal-seasonal-forecasts-efas",
+    "final_url": "https://www.ecmwf.int/en/newsletter/160/meteorology/towards-sub-seasonal-seasonal-forecasts-efas",
+    "source_sha256": "4596ec66afeb1802ebaa7f9443d1a1779033b1b7f440ee71cda38bcf6f183cfa",
+    "html_sha256": "793eef3781d371bb6de92fa8ed5d792d8775034ba6b1680248cf27f64984f7e2",
+    "observed_utc": "2026-11-29T07:39:21.990918+00:00"
+  },
+  "rmse": {
+    "url": "https://www.ecmwf.int/en/about/media-centre/science-blog/2026/separating-signal-noise",
+    "final_url": "https://www.ecmwf.int/en/about/media-centre/science-blog/2026/separating-signal-noise",
+    "source_sha256": "01c75c3b4a3ba18ef1b1c2da4e260af4bc5ac71f562e52b8f525de1c84931c69",
+    "html_sha256": "77d3362c9834891e5c5f1bcfd7d76d4f173cb0eee892e4c965b4f980f6b5354e",
+    "observed_utc": "2026-11-29T07:39:21.933020+00:00"
+  },
+  "ico": {
+    "url": "https://ico.org.uk/for-organisations/foi/foi-complaints-and-ico-enforcement-powers/",
+    "final_url": "https://ico.org.uk/for-organisations/foi/foi-complaints-and-ico-enforcement-powers/",
+    "source_sha256": "bacec0744cf1868987664c6af46ebd3a6360d8bdbac4c0eb057722feb9617506",
+    "html_sha256": "85f8085264d7ae2616fecd3a6da2cf564d0ebdbfba0935b9e3ba53bf883f4fcc",
+    "observed_utc": "2026-11-29T07:39:21.363418+00:00"
+  },
+  "ico2": {
+    "url": "https://ico.org.uk/for-organisations/foi/freedom-of-information-and-environmental-information-regulations/how-we-deal-with-complaints/",
+    "final_url": "https://ico.org.uk/for-organisations/foi/freedom-of-information-and-environmental-information-regulations/how-we-deal-with-complaints/",
+    "source_sha256": "125bac6305c85e2a80cd5f2cd85d148aa30b608a1eae1275aa1444e89528b94b",
+    "html_sha256": "886a0c656fd5930011947ec50801166bae57d4a8ff826097c7b8a6427cc5324d",
+    "observed_utc": "2026-11-29T07:39:21.271623+00:00"
+  }
+}

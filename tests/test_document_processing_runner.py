@@ -1138,7 +1138,7 @@ If you are having difficulties with accessing this document, please email: suppo
             self.assertEqual(bundle["quote_bank"], [])
             report = next(out.glob("*.institutional_report.md")).read_text(encoding="utf-8")
             self.assertIn(
-                "No high-confidence complete primary quotes are presented because source text extraction quality is limited or poor. Evidence-bearing extracted passages are retained below as source-verification-required evidence and in the analyst bundle.",
+                "No primary quotation was admitted for this assessment. Review the original source document",
                 report,
             )
             self.assertIn("## Extracted evidence requiring source verification", report)
@@ -1299,7 +1299,7 @@ If you are having difficulties with accessing this document, please email: suppo
 
             report = next(out.glob("*.institutional_report.md")).read_text(encoding="utf-8")
             self.assertIn("## Key quoted evidence", report)
-            self.assertIn("No high-confidence complete primary quotes are presented because source text extraction quality is limited or poor", report)
+            self.assertIn("No primary quotation was admitted for this assessment.", report)
             self.assertIn("## Extracted evidence requiring source verification", report)
             key_section = report.split("## Key quoted evidence", 1)[1].split("## Extracted evidence requiring source verification", 1)[0]
             self.assertNotIn("- **Q", key_section)

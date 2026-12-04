@@ -1,0 +1,12 @@
+{
+  "purpose": "Bounded cross-criterion gap check on reported practice, requirements and unresolved wording.",
+  "frozen_reader_revision": "21566f1a19ac0b646a70e97fe360b56c6e1230dc",
+  "targets": 8,
+  "selection": "Purposive contrasts, two per criterion, four affirmative and four indeterminate. Targets expose only id, canonical component and source passage.",
+  "limits": "No independence from model pretraining; EU AI Act is familiar to the project. Passages selected by one Codex evaluator before predictions. No human consensus, operational test, validated population accuracy or legal determination.",
+  "normalization": "BeautifulSoup html.parser, remove script/style/noscript, join visible text nodes with spaces, remove U+200B and U+200D, collapse whitespace, UTF-8.",
+  "primary_metric": "Exact four-way label over all eight; technical failures remain in denominator and are reported separately.",
+  "witness_metric": "Each explicit target prespecifies alternative signed anchors. Credit if exact quoted source offsets and hash verify and at least one affirmative span contains an entire alternative. Assess any other quoted content in context separately.",
+  "scope": "Four components (A.2.2 A.3.1 A.4.0 G.1.1) have one positive; negatives cover A.2.2 A.3.1 A.4.0 G.1.0. No contrary or mixed targets. No conclusion about all 24 components.",
+  "rights": "Source pages, model inputs and verbatim answers stay local. Only URLs, locators, hashes, offsets, original evaluation rationales and counts may be published."
+}

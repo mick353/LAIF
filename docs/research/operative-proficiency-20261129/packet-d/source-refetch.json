@@ -1,0 +1,37 @@
+{
+  "time": "2026-11-29T06:59:30.396282+00:00",
+  "checks": {
+    "va": {
+      "normalized": true,
+      "raw": false
+    },
+    "land": {
+      "normalized": true,
+      "raw": false
+    },
+    "court": {
+      "normalized": true,
+      "raw": false
+    },
+    "exam": {
+      "normalized": true,
+      "raw": false
+    },
+    "registration": {
+      "normalized": true,
+      "raw": true
+    },
+    "med": {
+      "normalized": true,
+      "raw": true
+    },
+    "recruit": {
+      "normalized": true,
+      "raw": true
+    },
+    "scholar": {
+      "normalized": true,
+      "raw": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "A": {
+      "previous_urls_examined": 14,
+      "normalized_matches": 0
+    },
+    "B": {
+      "previous_urls_examined": 18,
+      "normalized_matches": 0
+    },
+    "C": {
+      "previous_urls_examined": 9,
+      "normalized_matches": 0
+    }
+  },
+  "method": "normalized host and path, dropping query, www prefix, trailing slash; no prior labels inspected"
+}

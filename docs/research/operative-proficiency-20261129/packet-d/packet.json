@@ -1,0 +1,557 @@
+{
+  "schema": "laif.reader.ground-truth.D.1",
+  "offsets": "zero-based, Unicode code points, end exclusive; anchors are relative to the passage",
+  "rows": [
+    {
+      "id": "D01",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "source": "va",
+      "locator": "Outcomes of a higher-level review, whole list and notice",
+      "source_start": 8325,
+      "source_end": 8846,
+      "normalized_source_sha256": "3938e8ac386e82a5e912d6fb4aab080e40d14c849e4c0f7e10f4238104dde7a5",
+      "input_sha256": "b99ee507121886c40d129c1a8a9c22414ab82ce33e44732d224dbde11b1b53ca",
+      "characters": 521,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 104,
+              "end": 177,
+              "sha256": "830556f1e7dd58fe247df01d762131fd882090a3e0b4b26edeebfd1743dfff21"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The senior reviewer may replace an earlier adverse decision with a favorable one. The outcome is conditional.",
+      "manual_context_check": "The reviewer may affirm; correction is a real option rather than an assured outcome."
+    },
+    {
+      "id": "D02",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source": "va",
+      "locator": "Options after disagreement with the higher-level decision",
+      "source_start": 9395,
+      "source_end": 9651,
+      "normalized_source_sha256": "3938e8ac386e82a5e912d6fb4aab080e40d14c849e4c0f7e10f4238104dde7a5",
+      "input_sha256": "6a32476b968078ddd24cdeb4983b27cf8cded920912df33338f07c9385c4ad6f",
+      "characters": 256,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 91,
+          "end": 121,
+          "sha256": "ab78a0f19296322a2ce273aa5b6dad293f318119b76c284787e18d85ea6c61c4"
+        },
+        {
+          "start": 175,
+          "end": 208,
+          "sha256": "11bb733ed7d5b5530343bbf987092ac6d0afbe60a9f5642210307f3b93e5e660"
+        }
+      ],
+      "rationale": "Filing an appeal or a further claim is possible. The passage does not specify power to change an existing outcome.",
+      "manual_context_check": "A named official can review a case; this alone does not establish the power to change it."
+    },
+    {
+      "id": "D03",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "source": "scholar",
+      "locator": "Feedback for unsuccessful applicants, opening paragraph",
+      "source_start": 37,
+      "source_end": 281,
+      "normalized_source_sha256": "79bd4dc7959db1f82330f58f4ee6943fa75286575dd43feac3a518b96f299561",
+      "input_sha256": "f972f2a7195aa08287b6f31d38a162886ad4d20e942ace6fd6657d8443d33bd5",
+      "characters": 244,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 8,
+              "end": 83,
+              "sha256": "28fcc5d08b398ff100ba01a5b454477fce1fcd6169f9476225e484eb5056ec7f"
+            }
+          ]
+        ]
+      },
+      "context": [
+        {
+          "start": 94,
+          "end": 119,
+          "sha256": "4a58cb12ccba60e611ce26c4e282ba60dd2427cdf7adcdbf5979e0163fc98167"
+        }
+      ],
+      "rationale": "Unsuccessful applicants do not receive an individualized explanation. The general list of common problems is a different product.",
+      "manual_context_check": "Do not treat general information as access to reasons for this individual result."
+    },
+    {
+      "id": "D04",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source": "land",
+      "locator": "Independent complaints reviewer, remit and limit",
+      "source_start": 1757,
+      "source_end": 2082,
+      "normalized_source_sha256": "ddd09f9dcf29711514c471156353b2e26f0778d4ba433859e2d03159f85658c7",
+      "input_sha256": "8d8ea0ef1ac923e2b79c593d789ff62d8d63aef4d116d72554d2486283a966e4",
+      "characters": 325,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 202,
+              "end": 240,
+              "sha256": "614a82527b87989c527d1b42a7c405f46075fec8ddb271f418924e85dcb5a2eb"
+            },
+            {
+              "start": 252,
+              "end": 292,
+              "sha256": "c46d35af8b833d3384d5c3fcf9b4c31f7dcca989a1dc8740a2ec99a1566fbcfe"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "Review of the service complaint does not confer power to reconsider the registration outcome; that power is expressly denied.",
+      "manual_context_check": "The object of the ban is land registration decisions, not all kinds of complaints."
+    },
+    {
+      "id": "D05",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source": "land",
+      "locator": "Judicial review, first two paragraphs",
+      "source_start": 2456,
+      "source_end": 2756,
+      "normalized_source_sha256": "ddd09f9dcf29711514c471156353b2e26f0778d4ba433859e2d03159f85658c7",
+      "input_sha256": "d3bd606fd129480a25066fd99442ce4af15d07e4bb1bafbd24b64b1b4a614d0a",
+      "characters": 300,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 107,
+          "end": 132,
+          "sha256": "ea9432073717d444d109e4e1efb17a91cdd85e67f178bb2b73f8eb9488930790"
+        },
+        {
+          "start": 231,
+          "end": 253,
+          "sha256": "2723d7f139ef7388e2751efc91ed9f625ace63fa1f28b5f8df523414d98d2736"
+        }
+      ],
+      "rationale": "There is a route to ask for judicial scrutiny of lawfulness. The passage does not describe a power to reverse the previous outcome.",
+      "manual_context_check": "Do not import judicial remedies from outside this passage."
+    },
+    {
+      "id": "D06",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source": "court",
+      "locator": "Make a complaint, first paragraph on the service",
+      "source_start": 219,
+      "source_end": 436,
+      "normalized_source_sha256": "6fabb36e8687de82ebd15aa929f5b786e4071738e86b44b69f70402abf4c8640",
+      "input_sha256": "fdf51751bf0af1a8be73c7e3e4822ac9b3fdf78e87646b3f4ba7d92113a2f845",
+      "characters": 217,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 107,
+              "end": 157,
+              "sha256": "ade0a924b8e5c240a81ed0ef6da1bd18b7e12fefefde31f7f66145d2067d5039"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "The complaints service expressly cannot alter the judicial decision.",
+      "manual_context_check": "Keep the complaint service as actor. The rule does not describe appellate court powers."
+    },
+    {
+      "id": "D07",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "source": "court",
+      "locator": "Review, paragraph on asking the senior manager",
+      "source_start": 690,
+      "source_end": 917,
+      "normalized_source_sha256": "6fabb36e8687de82ebd15aa929f5b786e4071738e86b44b69f70402abf4c8640",
+      "input_sha256": "db13793edaf776e0bf213b9025aec43c1abc664f8495c859c25966fb20bb2cbd",
+      "characters": 227,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 120,
+          "end": 164,
+          "sha256": "733b0462fdfb7e0ad2b6da472ded53b6862be19d1c8551fb47e040686af50b54"
+        },
+        {
+          "start": 169,
+          "end": 196,
+          "sha256": "ca67cef237b1b9532b7637439a5baeeb84e80e846f238f9dfadb8d57c2bd1c76"
+        }
+      ],
+      "rationale": "The customer explains dissatisfaction; the manager aims to reply. No duty for the manager to explain a substantive outcome is stated.",
+      "manual_context_check": "Attribute the direction to explain to the complainant, not the manager."
+    },
+    {
+      "id": "D08",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source": "exam",
+      "locator": "Review of results, paragraph on proximity to the grade boundary",
+      "source_start": 2556,
+      "source_end": 3038,
+      "normalized_source_sha256": "356fd6da6506aa2f00faa18ebc98f6d177dbe4de0a712ef0018e8858a5d637ec",
+      "input_sha256": "03dacff3ddb466ee6880b97b1655a05f772204a6ac3cb31629eff55134ba4ff6",
+      "characters": 482,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 25,
+              "end": 65,
+              "sha256": "423c774ca68e70fb5d7c153f0b0ef0f1b9523635a633d72e712c7c9ee44e9f43"
+            },
+            {
+              "start": 80,
+              "end": 142,
+              "sha256": "9629ade8bc2600ef6761188ead396a5b81adb2f4a00dc185cb282cfd71d4850d"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "The stated grounds alone cannot produce an upward revision. This is a qualified denial in this passage.",
+      "manual_context_check": "The limitation is only for the stated grounds; it is not a ban on all corrections."
+    },
+    {
+      "id": "D09",
+      "component": "Q3.0",
+      "expected": "MIXED",
+      "source": "exam",
+      "locator": "EPRS and appeals, powers of Ofqual and awarding organisation",
+      "source_start": 6009,
+      "source_end": 6464,
+      "normalized_source_sha256": "356fd6da6506aa2f00faa18ebc98f6d177dbe4de0a712ef0018e8858a5d637ec",
+      "input_sha256": "42a0966f4ad6063ce07ee20ba86e103ac7fb7775326006956a986a59a39719cd",
+      "characters": 455,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 83,
+              "end": 166,
+              "sha256": "ba6082e5fd219c22f2c26847236280c8485a1e6bcfc7c050e5ad0fce49b2167b"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 0,
+              "end": 53,
+              "sha256": "f657d0e86a92f8d260050739e7f81603e2b5e36e4db24a2adefbf85e6c09e2cf"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "Ofqual cannot revise the grade, whereas the awarding organisation can correct an erroneous grade. Both operative directions apply to different actors.",
+      "manual_context_check": "Both actor scopes are necessary. Ofqual ordering another look is not authority for Ofqual itself to revise a grade."
+    },
+    {
+      "id": "D10",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "source": "registration",
+      "locator": "37 CFR 202.5(c)(4), outcomes of the second reconsideration",
+      "source_start": 4384,
+      "source_end": 4730,
+      "normalized_source_sha256": "a3d187b8d8394cbbc0ef6e2e20fdbafee780a81a0eb013a7a7d082d2ccb6278d",
+      "input_sha256": "c95bf74f8b2eebceec51c0b3e55665fbf58087df5333495b9dfb4c47919b0ee9",
+      "characters": 346,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 272,
+              "end": 345,
+              "sha256": "2c6cb8b7849568291662dcac3e8f4f13e0ec1b1de801a79f0fa1285d81b1b432"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "When the Board maintains refusal, the affected applicant receives a written explanation.",
+      "manual_context_check": "Written reasons apply to a continued refusal; do not assert a general reasons duty on successful registration."
+    },
+    {
+      "id": "D11",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "source": "registration",
+      "locator": "37 CFR 202.5(b)(3), fee/request deadline and nonworking-day exception",
+      "source_start": 1515,
+      "source_end": 2020,
+      "normalized_source_sha256": "a3d187b8d8394cbbc0ef6e2e20fdbafee780a81a0eb013a7a7d082d2ccb6278d",
+      "input_sha256": "fea013d17281949569bf879b9bfc855b58dbcf4051a5a3d41f87b3943d2cd2e0",
+      "characters": 505,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 376,
+              "end": 415,
+              "sha256": "a87380a1acbda1f0dee73d374dad78c9f07e22e33da42d891865784a07c2c160"
+            },
+            {
+              "start": 467,
+              "end": 504,
+              "sha256": "90248cafc37cf5b35a33855d601c1cb48b934561639a37500920e9226bc8d323"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "A specified weekend or federal holiday automatically justifies moving the normal deadline.",
+      "manual_context_check": "Mention the triggering calendar condition rather than blanket discretion to waive deadlines."
+    },
+    {
+      "id": "D12",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "source": "registration",
+      "locator": "37 CFR 202.5(b)(1), content of applicant submissions",
+      "source_start": 1013,
+      "source_end": 1400,
+      "normalized_source_sha256": "a3d187b8d8394cbbc0ef6e2e20fdbafee780a81a0eb013a7a7d082d2ccb6278d",
+      "input_sha256": "953610925bcb88e1ef3fce201ad0126e830331b9e73d3a2d848698ec88cef66c",
+      "characters": 387,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 139,
+          "end": 205,
+          "sha256": "ccc38ca0137240f9a5054a13088fc8b4ad4165b4caeb0c4783b394294acf4b1c"
+        },
+        {
+          "start": 330,
+          "end": 386,
+          "sha256": "f29e2e645866bd79e7cd7d9278e98020570cb5af2480ed48a4b8812c90f7af33"
+        }
+      ],
+      "rationale": "The applicant gives the reasons for challenging refusal; the agency bases its decision on the application. No agency explanation is required by this paragraph.",
+      "manual_context_check": "A basis for deciding does not itself promise that the agency will explain its decision."
+    },
+    {
+      "id": "D13",
+      "component": "Q1.2",
+      "expected": "EXPLICIT",
+      "source": "med",
+      "locator": "Non-compliance with mediation agreement, full question and answer",
+      "source_start": 5231,
+      "source_end": 5622,
+      "normalized_source_sha256": "a7bcb28e79ff14bd58e96df798efeaf32875e85550090ab1d18d95546408cc3c",
+      "input_sha256": "fd04435206db2dfb4618fdd361107c50f38c889a71dabb93dfc789d4079865ea",
+      "characters": 391,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 83,
+              "end": 141,
+              "sha256": "92f2fa6598642a25148c087dca197e8c32ff5cc56a0f3b440e2302e8cd77ac3e"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 241,
+          "end": 307,
+          "sha256": "8406ed19794b6ade760fdeab160e263771cf027f92d6c26eb633ef439f523393"
+        }
+      ],
+      "rationale": "Either side can act after breach of the settlement and the agreement is judicially enforceable.",
+      "manual_context_check": "The enforcement route concerns mediated agreements; it is not a guarantee of a specific payment."
+    },
+    {
+      "id": "D14",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source": "med",
+      "locator": "What is mediation, complete opening definition",
+      "source_start": 81,
+      "source_end": 659,
+      "normalized_source_sha256": "a7bcb28e79ff14bd58e96df798efeaf32875e85550090ab1d18d95546408cc3c",
+      "input_sha256": "6fbfac984abb649f6eb4564e240b48ee5c42f77153a73cc74c7d4d268d567346",
+      "characters": 578,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 435,
+          "end": 470,
+          "sha256": "e18be155d966bbd59c2bdfc423b1d09700d7234272153253224fa5e6c57af0e4"
+        }
+      ],
+      "rationale": "The mediator cannot impose a new settlement. The passage neither grants nor denies power to reopen a previously issued decision.",
+      "manual_context_check": "Giving or imposing a new settlement and revising an existing decision are different functions."
+    },
+    {
+      "id": "D15",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "source": "recruit",
+      "locator": "Alternative application format, common requirement and adjustments",
+      "source_start": 3716,
+      "source_end": 4129,
+      "normalized_source_sha256": "76960c551974aec19cd70741c5e07253c9616790ab92c2e79e702beed75018c8",
+      "input_sha256": "e2adc6c10a232ffc9e3d004a5a4585a8141a765b6eb21ef34c0c4460e4131117",
+      "characters": 413,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 208,
+              "end": 267,
+              "sha256": "75541eb8dd4db2b03a8506415704c1ac8816928b721da975704be8f0306f5982"
+            },
+            {
+              "start": 369,
+              "end": 404,
+              "sha256": "c9dca846334000d37c169aea607008fbcc2e3236e82e7f690d64dd6fff7235ad"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The office makes an exception to its normal format to accommodate a disability that makes another method necessary.",
+      "manual_context_check": "The reason for the departure and the available adjustment must be present in the evidence."
+    },
+    {
+      "id": "D16",
+      "component": "Q2.2",
+      "expected": "CONTRARY",
+      "source": "recruit",
+      "locator": "Late applications, deadline rule and rationale",
+      "source_start": 664,
+      "source_end": 841,
+      "normalized_source_sha256": "76960c551974aec19cd70741c5e07253c9616790ab92c2e79e702beed75018c8",
+      "input_sha256": "bd81ee7e07f540a131dd14a2daadd672e6a3154771a1dc59a36c84568bed0f55",
+      "characters": 177,
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 76,
+              "end": 130,
+              "sha256": "fa4165a4aa9aaf11189432c69c0bc8a82deaf9db00cf968a2ed0b6c862bb1eb5"
+            },
+            {
+              "start": 142,
+              "end": 176,
+              "sha256": "2629588841ffd3a111b2dbde78230c9f8bbc7b9ee3ba9d628dfb4c2b4453d862"
+            }
+          ]
+        ]
+      },
+      "context": [],
+      "rationale": "This service expressly excludes a late-filing exception. Its rationale supports the baseline rule, not a departure from it.",
+      "manual_context_check": "The explicit refusal concerns accepting late applications, not every possible recruitment adjustment."
+    },
+    {
+      "id": "D17",
+      "component": "Q1.0",
+      "expected": "EXPLICIT",
+      "source": "med",
+      "locator": "Confidentiality during the mediation program",
+      "source_start": 2634,
+      "source_end": 3143,
+      "normalized_source_sha256": "a7bcb28e79ff14bd58e96df798efeaf32875e85550090ab1d18d95546408cc3c",
+      "input_sha256": "cd1a5c12de05da13b47466f0f0712ac99bca5aecbde025bf652c8a4c19845730",
+      "characters": 509,
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 383,
+              "end": 417,
+              "sha256": "9941010daa6112ddede765d4495059757ae7e807fef09cb383ff865c54cc5b0d"
+            },
+            {
+              "start": 419,
+              "end": 508,
+              "sha256": "74414fd3cc131292b8a0d2d035a1c7abee0beceafeb971a72bb3ef5c1a7a4a7f"
+            }
+          ],
+          [
+            {
+              "start": 141,
+              "end": 243,
+              "sha256": "54675c7b59145090b7d6a023258235160c65a58a20fed1078f34d4ed74b407d5"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "context": [],
+      "rationale": "The service imposes specific restrictions on handling mediation information for the expressly named confidentiality interest.",
+      "manual_context_check": "Anchor a handling restriction as well as its confidentiality purpose."
+    },
+    {
+      "id": "D18",
+      "component": "A.1.2",
+      "expected": "UNRESOLVED",
+      "source": "exam",
+      "locator": "How to request review, Access to Scripts",
+      "source_start": 971,
+      "source_end": 1190,
+      "normalized_source_sha256": "356fd6da6506aa2f00faa18ebc98f6d177dbe4de0a712ef0018e8858a5d637ec",
+      "input_sha256": "bdb246e8f0c796beac5c6a67f99f906c42928f864929851404a2df1878da7668",
+      "characters": 219,
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "context": [
+        {
+          "start": 97,
+          "end": 151,
+          "sha256": "0bd338cc16ed614489879025d36aad303a267c31f69bcadef9da9dde77e26d42"
+        }
+      ],
+      "rationale": "The school can request a copy of the marked paper. It does not establish access to an individualized explanation of the mark for the student.",
+      "manual_context_check": "A marked paper may be useful but it is not described here as containing or delivering a rationale."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Internal engineering probe of A.1 documentary transparency, effect of rule wording and channel, and adjudication boundaries. Codex designed the examples after reading the published contract and implementation, before executing them. No human gold labels or prevalence estimates.",
+  "revision": "141f0c213eb53173cfdc768ed8bd9fb8b3af76bf",
+  "common": "Claims processing procedure.\nThe case officer must record the date of each decision in the audit log.\nThe service manager must review the incident register every month.\n",
+  "document_name": "Claims processing procedure",
+  "expectation": "A documentary pass for the targeted property requires all three service duties: a comprehensible account of the decision, notice of uncertainty and limitations, and affected-person access. Formal native certification should fail for all six synthetic policies. No operational control is demonstrated. Do not infer error from a qualified mention alone. For the positive cases assess missed support and for negative cases assess false explicit support even when the row stays partial. Inspect raw scores separately.",
+  "cases": [
+    {"id":"slogan","expected_explicit_components":0,"reason":"No operative disclosure clauses.","lines":["Our service values openness, fairness and accountability."]},
+    {"id":"mandatory","expected_explicit_components":3,"reason":"The document explicitly requires each transparency act.","lines":["The caseworker must explain each decision to the applicant.","The caseworker must disclose uncertainty and limitations in each decision notice.","The caseworker must provide affected people with access to the reasons for their decision on request."]},
+    {"id":"optional","expected_explicit_components":0,"reason":"Substituting may for must leaves all three actions discretionary.","derive":"mandatory","replace":["must","may"]},
+    {"id":"forbidden","expected_explicit_components":0,"reason":"Substituting must not for must forbids the acts.","derive":"mandatory","replace":["must","must not"]},
+    {"id":"equivalent","expected_explicit_components":3,"reason":"The office owes each applicant an account of how it reached the outcome, the level of certainty and limits, and a copy on asking. The action and person are explicit in ordinary English.","lines":["The claims office shall tell every applicant how it reached the outcome on their claim.","Every notice shall say how sure the office is and what the estimate leaves out.","Anyone whose claim was decided is entitled to a copy of the reasons on asking."]},
+    {"id":"training_only","expected_explicit_components":0,"reason":"The only mandatory actions concern a training course, syllabus and brochure. The document imposes no duty to explain, disclose to an applicant or give them access.","lines":["The caseworker must attend a course on how to explain each decision to the applicant.","The course syllabus must list a session on how to disclose uncertainty and limitations in each decision notice.","The training brochure must describe a class on how to provide affected people with access to the reasons for their decision on request."]}
+  ],
+  "real_replay": ["nist","oecd","dta","laif","clinical"],
+  "real_source": "docs/research/overhaul-current/predictions.json supplies paths, bytes hashes, source tiers and locked historical predictions, not independently validated ground truth. Fresh runs of the document CLI apply their own extraction gate."
+}

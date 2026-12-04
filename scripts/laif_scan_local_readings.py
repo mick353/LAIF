@@ -1,0 +1,376 @@
+"""Read one LAIF component across an entire UTF-8 document with a local Ollama model."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import http.client
+import json
+import os
+from pathlib import Path
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import laif_local_read as reader
+from scripts.laif_scan_checkpoint import open_checkpoint
+from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
+
+SCHEMA = "laif.local-documentary-scan.v1"
+READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
+               AttributeError, reader.ExtractionError)
+LIMITS = [
+    "Each opinion applies to one passage and one component. Read its conditions, introductions and exceptions in context.",
+    "An unresolved opinion, unread window or empty witness index cannot establish that a protection is absent.",
+    "A verified quotation establishes its location. Its interpretation requires review. No document-wide determination is made.",
+]
+
+
+class IdentityError(ValueError):
+    """A window or endpoint did not match the source and method fixed for this scan."""
+
+
+def plan_windows(text, budget):
+    """Greedily fit full lines, overlapping one line only when a new line also fits."""
+    if not 1 <= budget <= reader.MAX_SOURCE_BYTES:
+        raise ValueError(f"Window size must be 1 to {reader.MAX_SOURCE_BYTES} UTF-8 bytes.")
+    lines = reader.source_lines(text)
+    offsets = [0]
+    sizes, withheld = [], []
+    for line in lines:
+        offsets.append(offsets[-1] + len(line))
+        size = len(line.encode("utf-8"))
+        sizes.append(size)
+        reason = None
+        if size > budget:
+            reason = "Line exceeds the window byte limit and was left intact."
+        elif "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
+            reason = "Line contains a replacement or non-text control character."
+        withheld.append(reason)
+
+    windows = []
+    next_line = 0
+    overlap_line = None
+    while next_line < len(lines):
+        first = next_line
+        reason = withheld[first]
+        if reason:
+            end = first + 1
+        else:
+            if overlap_line is not None and sizes[overlap_line] + sizes[first] <= budget:
+                first = overlap_line
+            end = next_line + 1
+            size = sum(sizes[first:end])
+            while end < len(lines) and withheld[end] is None and size + sizes[end] <= budget:
+                size += sizes[end]
+                end += 1
+            if not text[offsets[first]:offsets[end]].strip():
+                reason = "Window contains whitespace only."
+        passage = text[offsets[first]:offsets[end]].encode("utf-8")
+        row = {"window_id": len(windows) + 1, "start_line": first + 1, "end_line": end,
+               "start_offset": offsets[first], "end_offset": offsets[end],
+               "utf8_bytes": len(passage), "passage_sha256": reader.sha(passage),
+               "overlap_lines": next_line - first, "status": "withheld" if reason else "pending"}
+        if reason:
+            row["reason"] = reason
+        windows.append(row)
+        overlap_line = None if reason else end - 1
+        next_line = end
+    return windows, offsets
+
+
+def runtime_identity(port, model):
+    digest = reader.installed_digest(port, model)
+    version = reader.request(port, "version").get("version")
+    if not isinstance(version, str) or not version:
+        raise ValueError("Ollama did not report its version.")
+    return {"model_digest": digest, "version": version}
+
+
+def verify_receipt(receipt, row, text, source, method):
+    if (receipt["schema"] != "laif.local-documentary-reading.v1"
+            or receipt["status"] != "PROVISIONAL_REVIEW_REQUIRED"
+            or receipt["component_id"] != method["component_id"]
+            or receipt["component"] != method["component"]):
+        raise IdentityError("Window reader or component differs from the planned reading.")
+    for key in ("runtime", "version", "model", "model_digest", "options", "script_sha256", "system_prompt_sha256"):
+        if receipt["method"][key] != method[key]:
+            raise IdentityError(f"Window method differs from the planned {key}.")
+    expected = {key: row[key] for key in ("start_line", "end_line", "start_offset", "passage_sha256")}
+    expected.update({key: source[key] for key in ("source_sha256", "extracted_text_sha256", "source_file")})
+    if any(receipt["source"][key] != value for key, value in expected.items()):
+        raise IdentityError("Window does not match the planned source, extraction or passage.")
+    opinion = receipt["reading"]
+    answer = {"label": opinion["label"], "reason": opinion["reader_reason"], "evidence": [
+        {"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
+    if reader.ground(answer, text[row["start_offset"]:row["end_offset"]], receipt["source"]) != opinion:
+        raise ValueError("Window witness could not be verified against the planned extraction.")
+
+
+def witness_index(windows):
+    indexed = {}
+    directions = {}
+    for row in windows:
+        if row["status"] != "read":
+            continue
+        for witness in row["receipt"]["reading"]["witnesses"]:
+            position = (witness["start_offset"], witness["end_offset"])
+            direction = witness["direction"]
+            key = (*position, direction)
+            if key not in indexed:
+                indexed[key] = {**witness, "window_ids": []}
+            indexed[key]["window_ids"].append(row["window_id"])
+            directions.setdefault(position, set()).add(direction)
+    for (start, end, _), entry in indexed.items():
+        entry["opposing_reading_at_same_span"] = len(directions[(start, end)]) > 1
+    return [indexed[key] for key in sorted(indexed)]
+
+
+def unread_ranges(windows, offsets):
+    """Unique extracted ranges outside every completed reading, accounting for overlap."""
+    result = []
+    last_read = 0
+    for row in windows:
+        if row["status"] != "read":
+            continue
+        if row["start_line"] > last_read + 1:
+            result.append((last_read, row["start_line"] - 1))
+        last_read = row["end_line"]
+    if last_read < len(offsets) - 1:
+        result.append((last_read, len(offsets) - 1))
+    return [{"start_line": start + 1, "end_line": end, "start_offset": offsets[start],
+             "end_offset": offsets[end]} for start, end in result]
+
+
+def verify_request(receipt, row, text, source, method):
+    verify_receipt(receipt, row, text, source, method)
+    protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
+    if protocol != method["reading_protocol"]:
+        raise IdentityError("Window reading profile differs from this scan.")
+    passage = text[row["start_offset"]:row["end_offset"]]
+    payload = reader.make_payload(method["component_id"], passage, method["model"], method["options"], protocol)
+    if receipt["method"]["request_sha256"] != reader.sha(reader.encoded(payload)):
+        raise IdentityError("Window request differs from this passage, component or model.")
+
+
+def previous_readings(path, original, source, method):
+    # The offline review command validates the previous coverage, plan, method identity and every receipt.
+    from scripts.laif_review_local_scan import verify
+
+    raw = path.read_bytes()
+    previous = json.loads(raw)
+    verify(previous, original)
+    if previous["integrity_errors"] or previous["source"] != source:
+        raise ValueError("The previous scan has an unverified or different source.")
+    old_method = previous["method"]
+    # A previous scanner wrapper may differ. Its actual windows and individual
+    # model requests must still match this reader, its pinned weights and rubric.
+    for key, expected in method.items():
+        if key in {"max_windows", "scanner_sha256"}:
+            continue
+        actual = (old_method.get(key, reader.ORIGINAL_PROTOCOL) if key == "reading_protocol" else old_method[key])
+        if actual != expected:
+            raise ValueError(f"Previous scan has a different {key}. Use the same reading settings.")
+    return ({w["window_id"]: w["receipt"] for w in previous["windows"] if w["status"] == "read"},
+            reader.sha(raw))
+
+
+def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
+         max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
+         checkpoint=None, resume_from=None, progress=None):
+    path = Path(path).expanduser().resolve()
+    if path.suffix.lower() not in BUILTIN_EXTENSIONS:
+        raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
+    if protocol not in reader.READING_PROFILES.values():
+        raise ValueError("Unknown reading profile.")
+    if component not in reader.COMPONENTS:
+        raise ValueError("Unknown LAIF component.")
+    if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
+        raise ValueError("An exact installed local model tag is required.")
+    if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
+        raise ValueError("Port must be 1–65535 and GPU layers must be 0–999.")
+    if not 1 <= window_bytes <= reader.MAX_SOURCE_BYTES or max_windows is not None and max_windows < 1:
+        raise ValueError(f"Use 1–{reader.MAX_SOURCE_BYTES} window bytes and a positive optional window count.")
+
+    options = dict(reader.OPTIONS)
+    if gpu_layers is not None:
+        options["num_gpu"] = gpu_layers
+    method = {"runtime": "Ollama", "model": model, "model_digest": None, "version": None,
+              "component_id": component, "component": reader.COMPONENTS[component][1], "options": options,
+              "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
+              "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
+              "script_sha256": sha256_file(Path(reader.__file__)),
+              "scanner_sha256": sha256_file(Path(__file__)),
+              "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
+              "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
+    source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
+              "extracted_text_sha256": None, "extractor": "builtin",
+              "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
+    report = {"schema": SCHEMA, "component_id": component, "component": method["component"],
+              "source": source, "method": method, "windows": [], "witness_index": [], "limits": LIMITS,
+              "integrity_errors": []}
+    try:
+        text, source_hash = reader.read_source(path)
+    except READ_ERRORS as exc:
+        report.update(status="SOURCE_WITHHELD", reason=str(exc),
+                      coverage={"all_windows_read": False, "windows_planned": 0,
+                                "unread_source_bytes": source["source_bytes"]})
+        report["method_id"] = reader.sha(reader.encoded(method))
+        return report
+    if source_hash != source["source_sha256"]:
+        raise IdentityError("Source bytes changed before window planning. Retry with a stable file.")
+    windows, offsets = plan_windows(text, window_bytes)
+    source.update(extracted_text_sha256=reader.sha(text.encode()), extracted_lines=len(offsets) - 1,
+                  extracted_code_points=len(text))
+    report["windows"] = windows
+    attempted = 0
+    blocked = None
+    pinned = None
+    if any(row["status"] == "pending" for row in windows):
+        try:
+            pinned = runtime_identity(port, model)
+            method.update(pinned)
+        except READ_ERRORS as exc:
+            blocked = f"Could not identify the requested local model and runtime: {exc}"
+    previous = {}
+    recovery = {"checkpoint_windows": [], "previous_scan_windows": [], "new_model_windows": []}
+    if pinned is not None:
+        if resume_from is not None:
+            previous, recovery["previous_scan_sha256"] = previous_readings(Path(resume_from), path, source, method)
+        if checkpoint is not None:
+            checkpoint.bind(source, method)
+    recovering = checkpoint is not None or resume_from is not None
+    for row in windows:
+        if row["status"] == "withheld":
+            continue
+        if blocked is not None:
+            row.update(status="blocked", reason=blocked)
+            continue
+        if max_windows is not None and attempted >= max_windows:
+            row.update(status="deferred", reason="The requested maximum number of model windows was reached.")
+            continue
+        attempted += 1
+        number = row["window_id"]
+        def check(candidate):
+            verify_request(candidate, row, text, source, method)
+
+        receipt = checkpoint.get(number, check) if checkpoint is not None else None
+        if receipt is not None:
+            recovery["checkpoint_windows"].append(number)
+        elif number in previous:
+            receipt = previous[number]
+            check(receipt)
+            if checkpoint is not None:
+                checkpoint.put(number, receipt)
+            recovery["previous_scan_windows"].append(number)
+        if receipt is not None:
+            row.update(status="read", receipt=receipt)
+            if progress:
+                progress(row, len(windows), "reused verified reading")
+            continue
+        if recovering:
+            recovery["new_model_windows"].append(number)
+        if progress:
+            progress(row, len(windows), "reading")
+        try:
+            receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
+            verify_request(receipt, row, text, source, method)
+            row.update(status="read", receipt=receipt)
+        except IdentityError as exc:
+            blocked = str(exc)
+            report["integrity_errors"].append(blocked)
+            row.update(status="identity_mismatch", reason=blocked)
+        except READ_ERRORS as exc:
+            row.update(status="failed", reason=f"{type(exc).__name__}: {exc}")
+        if row["status"] == "read" and checkpoint is not None:
+            checkpoint.put(number, receipt)
+        if progress:
+            progress(row, len(windows), row["status"])
+
+    if recovering:
+        recovery["damaged_checkpoint_windows"] = list(checkpoint.repairs) if checkpoint is not None else []
+        report["processing_history"] = recovery
+    try:
+        if sha256_file(path) != source_hash:
+            raise IdentityError("Original source bytes changed during the scan.")
+        if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
+            raise IdentityError("Reader or scanner code changed during the scan.")
+        if pinned is not None and runtime_identity(port, model) != pinned:
+            raise IdentityError("Installed model digest or runtime version changed during the scan.")
+    except READ_ERRORS as exc:
+        report["integrity_errors"].append(str(exc))
+
+    counts = Counter(row["status"] for row in windows)
+    labels = Counter(row["receipt"]["reading"]["label"] for row in windows if row["status"] == "read")
+    complete = bool(windows) and counts["read"] == len(windows) and not report["integrity_errors"]
+    report["coverage"] = {"windows_planned": len(windows), "model_windows_attempted": attempted,
+                          "window_status_counts": dict(counts), "accepted_window_opinion_counts": dict(labels),
+                          "all_windows_read": complete,
+                          "ranges_without_completed_reading": unread_ranges(windows, offsets)}
+    if report["integrity_errors"]:
+        report["status"] = "IDENTITY_UNVERIFIED"
+    else:
+        report["status"] = "PROVISIONAL_REVIEW_REQUIRED" if complete else "INCOMPLETE_REVIEW_REQUIRED"
+        report["witness_index"] = witness_index(windows)
+    report["method_id"] = reader.sha(reader.encoded(method))
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="Original UTF-8 .txt, .md or .markdown file")
+    parser.add_argument("--component", choices=sorted(reader.COMPONENTS), required=True)
+    parser.add_argument("--model", required=True, help="Exact installed local Ollama tag")
+    parser.add_argument("--output", type=Path, required=True, help="New JSON file in an existing directory")
+    parser.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES,
+                        help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
+    parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
+    parser.add_argument("--checkpoint", type=Path,
+                        help="Save and reuse completed windows in this local SQLite file")
+    parser.add_argument("--resume-from", type=Path,
+                        help="Reuse verified completed windows from an earlier JSON scan of this source")
+    parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
+    parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
+                        help="Select the documentary reading used across all windows")
+    parser.add_argument("--gpu-layers", type=int)
+    args = parser.parse_args(argv)
+    try:
+        if os.path.lexists(args.output):
+            raise FileExistsError("Output already exists. Choose a new evidence filename.")
+        if not args.output.parent.is_dir():
+            raise ValueError("The output directory must already exist.")
+        if args.resume_from is not None and not args.resume_from.is_file():
+            raise ValueError("The previous scan must be an existing JSON file.")
+        if args.checkpoint is not None:
+            reserved = [Path(str(args.checkpoint) + ext).resolve() for ext in ("", "-journal", "-wal", "-shm")]
+            for other in (args.source, args.output, args.resume_from):
+                if other is not None and any(p == other.resolve() or
+                        (p.exists() and other.exists() and p.samefile(other)) for p in reserved):
+                    raise ValueError("The checkpoint and its SQLite sidecars must be distinct from "
+                                     "the source, output and previous scan.")
+
+        def show(row, total, message):
+            print(f"Window {row['window_id']}/{total}, lines {row['start_line']}-{row['end_line']} | {message}",
+                  file=sys.stderr, flush=True)
+
+        progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
+        with open_checkpoint(args.checkpoint) as checkpoint:
+            report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
+                          args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress)
+            reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+        print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
+        if "processing_history" in report:
+            history = report["processing_history"]
+            reused = len(history["checkpoint_windows"]) + len(history["previous_scan_windows"])
+            print(f"Reused {reused} verified windows; requested {len(history['new_model_windows'])} model readings "
+                  f"this run. Damaged checkpoint entries retained for inspection: {len(history['damaged_checkpoint_windows'])}.",
+                  file=sys.stderr)
+        return 0 if report["coverage"]["all_windows_read"] else 1
+    except READ_ERRORS as exc:
+        parser.exit(2, f"Cannot create local scan: {exc}\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -78,14 +78,16 @@ def _records(value: object, label: str) -> list[dict]:
     return value
 
 
-def verify_source(dossier: dict, dossier_hash: str, source_path: Path) -> dict:
+def verify_source(dossier: dict, dossier_hash: str, source_path: Path, *, line_range=None) -> dict:
     """Replay saved documentary spans without rerunning or approving any judgments."""
     source = dossier["source"]
     for key in ("source_sha256", "extracted_text_sha256"):
         digest = source.get(key)
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise ResearchInputError(f"dossier cannot be replayed without a valid {key}")
-    prepared = _prepare_local(source_path.expanduser().resolve(), "auto-local", None)
+    recorded_extractor = source.get("extractor")
+    preferred = "pypdf" if recorded_extractor == "PyPDF2" else recorded_extractor
+    prepared = _prepare_local(source_path.expanduser().resolve(), preferred, None)
     extraction = prepared.extraction
     if prepared.source_sha256 != source["source_sha256"]:
         raise ResearchInputError("original file bytes do not match the dossier source SHA-256")
@@ -136,8 +138,31 @@ def verify_source(dossier: dict, dossier_hash: str, source_path: Path) -> dict:
                 for row in _records(component.get("witnesses"), "Automatic witnesses"):
                     check_span(row, f"automatic criterion {criterion_index}", require_hash=True)
                     automatic_count += 1
+    inspected = {}
+    if "source_review" in dossier:
+        guide = dossier["source_review"]
+        if not isinstance(guide, dict):
+            raise ResearchInputError("Invalid source review record")
+        locations = _records(guide.get("candidate_locations"), "Candidate locations")
+        for row in locations:
+            start, end = row.get("start_char"), row.get("end_char")
+            if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
+                    or row.get("span_sha256") != hashlib.sha256(text[start:end].encode("utf-8")).hexdigest()
+                    or type(row.get("start_line")) is not int or type(row.get("end_line")) is not int
+                    or row.get("start_line") != bisect_left(line_breaks, start) + 1
+                    or row.get("end_line") != bisect_left(line_breaks, end - 1) + 1):
+                raise ResearchInputError("A review candidate location differs from the extracted source.")
+        inspected["candidate_locations_verified"] = len(locations)
+    if line_range is not None:
+        first, last = line_range
+        lines = text.split("\n")
+        if not 1 <= first <= last <= len(lines):
+            raise ResearchInputError(f"Select inclusive extracted lines between 1 and {len(lines)}.")
+        inspected.update(extracted_line_count=len(lines),
+                         inspected_lines=[{"line": i, "text": lines[i - 1]} for i in range(first, last + 1)])
     return {
         "schema": "laif.dossier-source-replay.v1",
+        **inspected,
         "dossier_sha256": dossier_hash,
         "source_sha256": prepared.source_sha256,
         "extracted_text_sha256": extracted_sha,
@@ -316,14 +341,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--template", action="store_true", help="Print blank second-reader JSON; no files written")
     parser.add_argument("--preview", action="store_true", help="Print review summary; no files written")
     parser.add_argument("--verify-source", type=Path, help="Replay the dossier against the original file; print a JSON receipt")
+    parser.add_argument("--lines", type=int, nargs=2, metavar=("START", "END"),
+                        help="With --verify-source, include these inclusive lines from the verified extraction")
     parser.add_argument("--output-dir", type=Path, default=Path("laif_outputs/research"))
     args = parser.parse_args(argv)
     try:
+        if args.lines is not None and args.verify_source is None:
+            raise ResearchInputError("--lines requires --verify-source and the original file")
         dossier, dossier_hash, targets = load_dossier(args.dossier)
         if args.verify_source is not None:
             if args.template or args.review or args.preview:
                 raise ResearchInputError("use --verify-source separately from review and template modes")
-            print(json.dumps(verify_source(dossier, dossier_hash, args.verify_source), ensure_ascii=False, indent=2))
+            print(json.dumps(verify_source(dossier, dossier_hash, args.verify_source, line_range=args.lines), ensure_ascii=False, indent=2))
             return 0
         if args.template:
             if args.review:

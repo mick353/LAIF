@@ -45,6 +45,24 @@ class SharedExtractionTests(unittest.TestCase):
         self.assertEqual(dossier["source"]["source_sha256"], source_sha256)
         self.assertEqual(report["assessment_result"]["automatic_criteria"], dossier["automatic_criteria"])
 
+    def test_readable_input_with_no_admitted_passage_gets_source_review_guidance(self):
+        self.source.write_text("Clouds move across the sky. Rain falls on the garden. " * 3, encoding="utf-8")
+        destination = self.root / "out"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(processor.main([str(self.source), "--extractor", "builtin",
+                                             "--output-dir", str(destination)]), 0)
+        bundle = json.loads((destination / "analyst/sample/analyst_bundle.json").read_text(encoding="utf-8"))
+        profile = bundle["extraction_quality_profile"]
+        self.assertEqual(profile["extraction_confidence"], "high")
+        self.assertIn(profile["extraction_quality_level"], {"moderate", "high"})
+        self.assertIs(profile["primary_quote_eligible"], False)
+        self.assertEqual(profile["primary_quote_count"], 0)
+        self.assertIn("admitted no complete primary passage", profile["source_text_reliability_warning"])
+        report = (destination / "sample.institutional_report.md").read_text(encoding="utf-8")
+        self.assertIn(profile["recommended_user_action"], report)
+        self.assertNotIn("Primary quotes may be used normally", profile["recommended_user_action"])
+        self.assertNotIn("extraction quality is limited or poor", report)
+
     def test_damaged_text_abstains_consistently_in_both_report_paths(self):
         damaged = ("Providers must explain decision outputs before the interac t directly "
                    "with natural persons are designed and developed in")
@@ -63,6 +81,17 @@ class SharedExtractionTests(unittest.TestCase):
         witness = first["components"][0]["witnesses"][0]
         self.assertEqual(witness["polarity"], "SOURCE_VERIFICATION_REQUIRED")
         self.assertEqual(damaged[witness["start_char"]:witness["end_char"]], witness["exact_quote"])
+        result = package["assessment_result"]
+        self.assertEqual(result["diagnostic_interpretation_status"], "SOURCE_VERIFICATION_REQUIRED")
+        self.assertEqual(result["strengths"], [])
+        self.assertEqual(result["executive_summary"]["strengths"], [])
+        self.assertTrue(result["withheld_strength_diagnostics"]["wording_signals"])
+        self.assertTrue(result["withheld_strength_diagnostics"]["rubric_summary"])
+        for name in ("sample.laif.md", "sample.institutional_report.md"):
+            rendered = (destination / name).read_text(encoding="utf-8")
+            self.assertIn("Positive wording requires source review", rendered)
+            self.assertNotIn("Positive wording detected in supplied document", rendered)
+            self.assertNotIn("Structure: mandatory obligation language", rendered)
         reports = [(destination / "sample.institutional_report.md").read_text(encoding="utf-8"),
                    research.render_markdown(dossier)]
         for report in reports:

@@ -84,7 +84,7 @@ def choose_task(requested: str | None, automatic: bool) -> str:
 
 def source_preview(source: Path, hide_excerpt: bool) -> tuple[str, str]:
     suffix = source.suffix.lower()
-    extractor = EXTRACTORS.get(suffix)
+    extractor = processor.preferred_word_extractor() if suffix == ".docx" else EXTRACTORS.get(suffix)
     if extractor is None:
         raise processor.ExtractionError(
             "Supported local formats: .txt, .md, .markdown, .docx and .pdf. "
@@ -147,7 +147,7 @@ def run(argv: list[str] | None = None) -> int:
             print("For a text PDF, install pypdf locally; image-only PDFs need separate OCR.",
                   file=sys.stderr)
         elif source.suffix.lower() == ".docx":
-            print("For a Word file, install python-docx locally.", file=sys.stderr)
+            print("Open the original Word file and check that it contains readable body text.", file=sys.stderr)
         return 2
     if args.inspect_only:
         print("\nInspection only: no report or processing index written.")
@@ -220,6 +220,8 @@ def run(argv: list[str] | None = None) -> int:
             return 2
         dossier = dossiers[0].resolve()
         print(f"  Resume candidate review: {review_command(dossier, source)}")
+        if source.suffix.lower() in {".txt", ".md", ".markdown"}:
+            print("  For a second reading using a local model, see docs/LOCAL_SETUP.md (Ask for a local second reading).")
         enter_review = args.review_now
         if not args.yes and not enter_review:
             try:

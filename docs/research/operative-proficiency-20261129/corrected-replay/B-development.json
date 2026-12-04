@@ -1,0 +1,464 @@
+{
+  "scope": "Exposed development replay. Method developer already saw B examples and outputs before freeze3. Original blinded comparison remains baseline versus freeze2.",
+  "baseline": "ecc92650d58a8524abcfa4271610351b5e65261d",
+  "freeze2": "ea588789ab5df1ecd7cb3aa41555e71be3aeaef8",
+  "candidate": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+  "packet_sha256": "eddb69a4808a6094c74d311c09bb8cb24103fec63dd4d534b5ce2085814e87af",
+  "protocol_sha256": "b0b5b04bbc0b345ed9a1bbdd5a3f97b0757651ea17b1c7f3ea949536e8348b20",
+  "receipt": {
+    "commit": "cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+    "packet_sha256": "eddb69a4808a6094c74d311c09bb8cb24103fec63dd4d534b5ce2085814e87af",
+    "protocol_sha256": "b0b5b04bbc0b345ed9a1bbdd5a3f97b0757651ea17b1c7f3ea949536e8348b20",
+    "runner_sha256": "17ca9836adc70e0e03b0d247033a971a64d2ac99630e75897c6886a566976673",
+    "python": "3.13.17",
+    "archive_sha256": "f2406a23d4a9a9ce69265763f7c4871c5d5c59a7307bd6b58a0f9277491de563",
+    "run_command": "py -3 -X utf8 replay.py --repo [canonical checkout] --revision cf44f0394bc5f0d17e7e55bc120ee5552047ae81",
+    "normalized_extractions": 0,
+    "modes": {
+      "natural": {
+        "total": 42,
+        "correct": 37,
+        "eligible": 40,
+        "gated": 2,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 19,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 5,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 13,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "CONTRARY": 5,
+            "UNRESOLVED": 1
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 19,
+            "UNRESOLVED": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 13,
+            "GATED": 1
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 24,
+        "any_anchor_overlap": 22,
+        "half_anchor_overlap": 22,
+        "scoped_denial_matches": 4
+      },
+      "direct": {
+        "total": 42,
+        "correct": 39,
+        "eligible": 42,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 20,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 5,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 14,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "CONTRARY": 5,
+            "UNRESOLVED": 1
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 20,
+            "UNRESOLVED": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 14
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 25,
+        "any_anchor_overlap": 23,
+        "half_anchor_overlap": 23,
+        "scoped_denial_matches": 4
+      }
+    }
+  },
+  "modes": {
+    "natural": {
+      "baseline_blind": {
+        "total": 42,
+        "correct": 12,
+        "eligible": 34,
+        "gated": 8,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 10,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 2,
+            "EXPLICIT": 1,
+            "GATED": 3
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 19,
+            "EXPLICIT": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 10,
+            "GATED": 4
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 2,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      },
+      "freeze2_blind": {
+        "total": 42,
+        "correct": 15,
+        "eligible": 40,
+        "gated": 2,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 13,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 6
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 19,
+            "EXPLICIT": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 13,
+            "GATED": 1
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 2,
+        "any_anchor_overlap": 2,
+        "half_anchor_overlap": 2,
+        "scoped_denial_matches": 0
+      },
+      "candidate_exposed": {
+        "total": 42,
+        "correct": 37,
+        "eligible": 40,
+        "gated": 2,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 19,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 5,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 13,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "CONTRARY": 5,
+            "UNRESOLVED": 1
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 19,
+            "UNRESOLVED": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 13,
+            "GATED": 1
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 24,
+        "any_anchor_overlap": 22,
+        "half_anchor_overlap": 22,
+        "scoped_denial_matches": 4
+      },
+      "all_witnesses_rechecked": {
+        "quotes": 41,
+        "wording_slots": 0,
+        "governing_lists": 3,
+        "linked_clauses": 4
+      },
+      "section_disjoint_exposed": {
+        "total": 34,
+        "correct": 29,
+        "eligible": 32,
+        "gated": 2,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 15,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 4,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 10,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 1,
+            "CONTRARY": 4
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 15,
+            "UNRESOLVED": 2,
+            "GATED": 1
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 10,
+            "GATED": 1
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 19,
+        "any_anchor_overlap": 17,
+        "half_anchor_overlap": 17,
+        "scoped_denial_matches": 3
+      },
+      "paired_with_freeze2": {
+        "gained": 22,
+        "regressed": 0
+      }
+    },
+    "direct": {
+      "baseline_blind": {
+        "total": 42,
+        "correct": 16,
+        "eligible": 42,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 14,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 5,
+            "EXPLICIT": 1
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 20,
+            "EXPLICIT": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 14
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 2,
+        "any_anchor_overlap": 1,
+        "half_anchor_overlap": 1,
+        "scoped_denial_matches": 0
+      },
+      "freeze2_blind": {
+        "total": 42,
+        "correct": 16,
+        "eligible": 42,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 2,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 0,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 14,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 6
+          },
+          "EXPLICIT": {
+            "UNRESOLVED": 20,
+            "EXPLICIT": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 14
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 2,
+        "any_anchor_overlap": 2,
+        "half_anchor_overlap": 2,
+        "scoped_denial_matches": 0
+      },
+      "candidate_exposed": {
+        "total": 42,
+        "correct": 39,
+        "eligible": 42,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 20,
+            "total": 22
+          },
+          "CONTRARY": {
+            "correct": 5,
+            "total": 6
+          },
+          "UNRESOLVED": {
+            "correct": 14,
+            "total": 14
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "CONTRARY": 5,
+            "UNRESOLVED": 1
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 20,
+            "UNRESOLVED": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 14
+          }
+        },
+        "directional_targets": 28,
+        "direction_matched": 25,
+        "any_anchor_overlap": 23,
+        "half_anchor_overlap": 23,
+        "scoped_denial_matches": 4
+      },
+      "all_witnesses_rechecked": {
+        "quotes": 42,
+        "wording_slots": 0,
+        "governing_lists": 3,
+        "linked_clauses": 5
+      },
+      "section_disjoint_exposed": {
+        "total": 34,
+        "correct": 31,
+        "eligible": 34,
+        "gated": 0,
+        "errors": 0,
+        "mixed": 0,
+        "class_results": {
+          "EXPLICIT": {
+            "correct": 16,
+            "total": 18
+          },
+          "CONTRARY": {
+            "correct": 4,
+            "total": 5
+          },
+          "UNRESOLVED": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "confusion": {
+          "CONTRARY": {
+            "UNRESOLVED": 1,
+            "CONTRARY": 4
+          },
+          "EXPLICIT": {
+            "EXPLICIT": 16,
+            "UNRESOLVED": 2
+          },
+          "UNRESOLVED": {
+            "UNRESOLVED": 11
+          }
+        },
+        "directional_targets": 23,
+        "direction_matched": 20,
+        "any_anchor_overlap": 18,
+        "half_anchor_overlap": 18,
+        "scoped_denial_matches": 3
+      },
+      "paired_with_freeze2": {
+        "gained": 23,
+        "regressed": 0
+      }
+    }
+  },
+  "closed_natural_sources": [
+    {
+      "id": "B18",
+      "criteria": 8,
+      "supported_components": 0,
+      "provisionally_supported": 0,
+      "positive_or_contrary_witnesses": 0
+    }
+  ]
+}

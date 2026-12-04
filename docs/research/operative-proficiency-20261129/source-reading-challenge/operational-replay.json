@@ -1,0 +1,98 @@
+[
+  {
+    "id": "T01",
+    "source_identical": true,
+    "reading_identical": false,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T02",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T03",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T04",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T05",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T06",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T07",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T08",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T09",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T10",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T11",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  },
+  {
+    "id": "T12",
+    "source_identical": true,
+    "reading_identical": true,
+    "request_identical": true,
+    "model_identical": true,
+    "options_identical": true
+  }
+]

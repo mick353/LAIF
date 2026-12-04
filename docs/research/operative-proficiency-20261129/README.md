@@ -1,0 +1,68 @@
+# Can LAIF tell what a rule requires, permits or excludes?
+
+## Reasons, revision authority and exceptions
+
+A twelve-passage test compared two released PC profiles with an evidence-first proposal. It matched ten reference judgments, compared with seven on standard and eight on scope-focused. It mistook complaint closure for revision and missed a reasons exemption. On a separate full PDF, it verified 15 of 16 windows compared with 10 on standard. [Frozen study](source-reading-challenge/REPORT.md)
+
+A local language model read the same new passages as the standard rules. Across 18 prespecified questions from eight public sources it correctly identified six genuine requirements, denials or mixed cases and left six genuinely uncertain cases unresolved. The two rule engines identified none of the twelve decisive cases. The second reader missed the other six. On a separate, previously disclosed service-policy packet it made three false affirmative judgments. This study assessed selected passages under one named component at a time. [Prospective judgments and exact-witness audit](packet-d/REPORT.md) · [Other service policies](second-reader-c/REPORT.md) · [Local reader implementation](https://github.com/mick353/LAIF/pull/168)
+
+### How much confidence does a quotation justify?
+
+Every quotation the local reader offered on the new packet matched the source exactly. Seven of eight supported the direction assigned to them in their immediate context. One authentic quote about asking another organisation to reconsider was treated as authority to change the outcome. On the previously exposed service policies, seven of fourteen quotations established the intended conclusion. These errors matter to anyone relying on a finding about who can act. No independent human consensus labels or operational outcomes were collected. Do not combine packets, treat multiple judgments from one document as independent, or read the fractions as a population accuracy estimate.
+
+## Does a more specific question improve the reading?
+
+The original and revised local readers both saw eleven fresh passages with the same three questions about reasons, access and revision authority. The original reader matched eight judgments and the revision matched seven. Both recognised five of seven decisive cases. The revision found one additional express exclusion, missed one affirmative obligation, and issued two unsupported denials. Two revised readings failed the quotation checks and stayed in the denominator. Seven of each reader's eleven exact quotations established the direction assigned in context. This targeted comparison does not establish an overall advantage for either reader. [Prospective paired study and error analysis](packet-e/REPORT.md)
+
+On a replay of the 18 passages already used to diagnose the original method, the revision identified two more decisive cases and lost two previously correct abstentions when its responses failed verification. Both matched 12/18 overall. Ten of the revision's eleven individual witnesses supported their assigned direction in context. These passages had been disclosed during development. [Replay and witness audit](packet-e/d-exposed-replay.md)
+
+## Honesty, containment, calibration and governance review
+
+A separate eight-passage check reached four additional LAIF criteria. The reader located evidence of human interruption, comparison of stated probabilities with measured outcomes, and an appeal against the regulator itself. It correctly left the four uncertain passages unresolved. It missed a documented test for misleading model behaviour because it looked for every element of the broader honesty criterion. There was one affirmative and one uncertain example per criterion, with no denials or mixed cases. These observations show which distinctions worked in this small sample. [Cases, scope and exact evidence](coverage-probe/REPORT.md)
+
+## Reading a complete complaint procedure
+
+We also asked the local reader to start at the beginning of the ACT Ombudsman's public complaints procedure and find relevant wording across the entire article. It located both promises to give reasons and the express limit on the office's power. It also treated a general promise of information as a promise of reasons. The revised reader corrected which body could overturn the decision. The same page had already exposed that error. All four scans covered every one of the 60 extracted lines. [Full-article test and exact evidence locations](whole-article/README.md)
+
+## Successive revisions to the standard rules
+
+On 29 November 2026, the third candidate matched 6 of 22 prelabelled judgments on previously unseen passages from public service procedures. It recognised a court's power to overturn an admissions decision but missed 11 of 12 explicit controls or powers and all five express exclusions. Four of its six matches came from correctly leaving a question unresolved after the earlier processor had withheld assessment of the source. The remaining matches were the court power and one unresolved case both revisions already handled. [Service procedure results](packet-c/REPORT.md) · [Paired decisions](packet-c/paired-results.json)
+
+## How the test worked
+
+A target is one question about a particular component in a specified passage and scope. Each question had one expected reading. The text explicitly supported the component, expressly denied or restricted it, or left it unresolved. The ordinary document route also allowed the engine to withhold a finding when its source checks prevented interpretation. The second route passed the identical text to the component rules with source eligibility enabled. Keeping the routes separate reveals whether a change let more passages through or improved how LAIF interpreted their wording. The denominator includes every labelled target, including cases the engine withheld. [Mixed-source protocol](packet-a/protocol.md) · [Statute protocol](packet-b/protocol.md) · [Service procedure protocol](packet-c/protocol.md)
+
+### Findings when the candidate first saw each set
+
+| Material selected for the test | Baseline through the document processor | Frozen candidate through the document processor | Baseline with text treated as eligible | Frozen candidate with text treated as eligible |
+| --- | ---: | ---: | ---: | ---: |
+| A. 20 official passages from 14 sources, 21 judgments | 0/21 | 0/21 | 7/21 | 7/21 |
+| A. 12 separately written stress cases, 12 judgments | 0/12 | 0/12 | 2/12 | 2/12 |
+| B. 18 US statutory sections, 42 judgments | 12/42 | 15/42 | 16/42 | 16/42 |
+| C. 19 public service passages from nine sources, 22 judgments | 1/22 | 6/22 | 5/22 | 6/22 |
+
+The common Git baseline was `ecc92650d58a8524abcfa4271610351b5e65261d`. A tested `6b9e30266c023eebe10df5fb5453153abb00f727`, B tested `ea588789ab5df1ecd7cb3aa41555e71be3aeaef8`, and C tested `4031221891a6677c1d06ab61e634ca9081f32fa5`. The evaluators recorded their inputs, target readings and source identities before disclosing the examples for the relevant candidate. A's author disclosed aggregate baseline counts before the candidate freeze. C's author knew A's findings. Shared terminology, public sources and prior model exposure remain possible. [A seal and study record](packet-a/REPORT.md) · [B freeze receipt](packet-b/freeze.json) · [C seal and exposure record](packet-c/REPORT.md)
+
+On A, the first proposal gained a correct reading of a creditor's duty to give reasons and lost a correct reading of a statistical regulator's requirement to communicate uncertainty. These changes cancelled out in the direct score. The ordinary processor withheld 17 of the 21 official judgments. Once A's examples had been disclosed, the second candidate matched 17/21 on ordinary processing and 19/21 with the text treated as eligible. It matched 11/12 on the disclosed stress cases through either route. Those are fixes on familiar examples. B and C tested subsequent transfer. [First candidate's decisions](packet-a/result-6b9e30266c023eebe10df5fb5453153abb00f727.json) · [Replay after disclosure](packet-a/result-ea588789ab5df1ecd7cb3aa41555e71be3aeaef8.json)
+
+On B, the candidate correctly read two of 22 explicit requirements and none of six contrary requirements. It correctly left 13 of 14 unresolved on the ordinary route. Both revisions supplied exact quotations for their two correct directional answers on the direct route. The candidate's quotations covered at least half of a prespecified operative phrase in both cases, compared with one of two for the baseline. Three sections occurred in A in another release. On the remaining 34 targets the baseline and candidate matched 9 and 11 respectively on the ordinary route, and 13 and 12 on the direct route. [Statutory results](packet-b/README.md) · [Scope and witness analysis](packet-b/directions-and-witnesses.md) · [Overlap audit](packet-b/overlap-audit.json)
+
+On C, the candidate returned unresolved even when a postal decision letter promised reasons and when an agency described an officer's power to change a decision. It made one positive finding and no contrary findings. Seeing few false positive findings in that setting gives little information about accuracy when the detector makes more substantive claims. An always-explicit guess would have matched 12/22 on this intentionally unbalanced sample. [Source-linked error analysis](packet-c/REPORT.md) · [Full recorded outcomes](packet-c/result-4031221891a6677c1d06ab61e634ca9081f32fa5.json)
+
+### Corrections tested on already disclosed material
+
+On 29 November, the corrected draft `cf44f0394bc5f0d17e7e55bc120ee5552047ae81` matched 19/21 official A targets through ordinary processing and 20/21 with text treated as eligible. It matched 11/12 on A's synthetic controls through either route. On B it matched 37/42 and 39/42 respectively. By then the developers had seen both sets. These figures measure regression performance on familiar material. The first-exposure results above retain their original revisions and denominators. [A replay](corrected-replay/A-development.json) · [B replay](corrected-replay/B-development.json)
+
+A further 22 native runs processed the same six synthetic policies and five archived documents in both modes. Input and extraction hashes, raw scores, formal-compliance fields and eligibility matched the baseline in every pair. On the archived documents, 14/40 check records changed label or explicit-component count. All 296 returned witnesses matched their text and offsets. A local replay through the v38 Workspace worker gave the same eight-check records as the Windows command on two procedural notices. Replacing the mandatory list introduction with optional wording removed support for the listed requirement. Each review ZIP contained 24 inventoried files whose hashes matched. This was a local compatibility check using 33 draft Git files and the published worker, with no change to the private Site. [Retained-source findings](corrected-replay/README.md) · [Worker and export receipt](corrected-replay/worker-compatibility.json)
+
+## What these results support
+
+A reader can inspect the quotation, its position and the particular action LAIF selected. A verified quotation can still attach the wrong action to a person, miss an exception or fail to recognise a genuine decision-making power. An unresolved result calls for reading the source. The tests indicate which failure to investigate next, especially the recipient of a duty, the scope of a denial and who has authority to change an earlier decision. Multiple targets share passages, labels come from AI evaluators, and the examples were deliberately selected. These fractions cannot estimate population accuracy, legal compliance or whether a control operates in practice. Each packet keeps its own denominator and test revision. [Earlier synthetic research](../coherence-proficiency-20261129/README.md) · [Directions and witnesses](packet-b/directions-and-witnesses.md)
+
+The v38 Workspace release added reading and download support for explicit and contrary wording and for exact clause spans. Its published Python method was still `cbf6e5d3b6fe5c7e4cd5dd85f18111dd86e507ca`. The Site receipt covers its local checks and successful private deployment. A signed-in v38 interaction remained outstanding at that checkpoint. The experiments here ran in local Python. [Workspace deployment receipt](https://github.com/mick353/LAIF/pull/167)
+
+## Sources and replay
+
+A and C publish URLs, locators, normalised-source and passage hashes, offsets, evaluator rationales and recorded results. Official webpage text and full publisher snapshots are excluded. A includes the evaluator's original synthetic stress cases. B reproduces selected US federal statutory text with section identifiers and dated Office of the Law Revision Counsel URLs. Website interfaces and editorial material are excluded. Source-specific rights and attribution continue to apply to third-party material. [A source inventory](packet-a/sources.json) · [B source inventory and provenance](packet-b/README.md) · [C source inventory](packet-c/sources.json)
+
+Follow each packet's replay instructions with the named Git revisions available. Use a copy of packet B under the checkout's ignored `.local-evidence/` directory for its replay outputs. A and C refetch the publisher text and verify its hash before scoring. A changed publisher page may require the archived source to reproduce that dated result. B's published source list covers the 18 selected sections. Its freeze receipt separately records the larger preselection inventory. [A replay](packet-a/REPORT.md) · [B replay and second-run check](packet-b/repeatability.json) · [C replay](packet-c/REPORT.md)

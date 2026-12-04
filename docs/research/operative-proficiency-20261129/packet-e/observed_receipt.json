@@ -1,0 +1,70 @@
+{
+  "child": {
+    "utc": "2026-11-29T07:15:20.568443+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/how-we-work-out-child-maintenance/how-we-work-out-child-maintenance",
+    "bytes": 223476,
+    "raw_sha256": "b0c8c4ade336a5e7eaec1a081c12e2d56a5f55ceb60e036fb0070385eee0c5e0",
+    "text_sha256": "52a46f7696fac486a7078e9647b6c3f2f090a728777e8f377d4a79c70c96aa0e",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "tax": {
+    "utc": "2026-11-29T07:15:19.966072+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/challenge-council-tax-band/after-you-make-challenge",
+    "bytes": 74447,
+    "raw_sha256": "61ae2fd2c88d66248ef863ce69974eca7939c15c3d2c1f122460bf2cd04de81f",
+    "text_sha256": "9f99e735bfc1f575dcec26dea39217d58e175891b0d3d772761713360ec8620e",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "study": {
+    "utc": "2026-11-29T07:15:19.191463+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/guidance/appeals-procedure",
+    "bytes": 88350,
+    "raw_sha256": "b342f4da14ee65513b5c5da2cd2e583dcd4b818f9ab9f92457af7ba05b7090c6",
+    "text_sha256": "ac3fec235d05b73a41f56f8b52cdce917375d8381e1349f8708415e6f049ca88",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cancel": {
+    "utc": "2026-11-29T07:15:19.994182+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/cancel-visa",
+    "bytes": 79477,
+    "raw_sha256": "20d69d663e939f7c515edf3b602fa711e4de5aaddeb97a3a2b4a50ecfddf3fb3",
+    "text_sha256": "b42986ca345c27c1634cc9bf7c3ccacf75d393e02af8cf4108f4906d6797c6c7",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "art": {
+    "utc": "2026-11-29T07:15:19.029998+00:00",
+    "http": 200,
+    "final_url": "https://www.nsw.gov.au/grants-and-funding/downing-centre-first-nations-art-commissions%E2%80%8B-eoi",
+    "bytes": 182156,
+    "raw_sha256": "12a013469211935160749d225c0f8147ed1316a85bdffc33e6adc28afefebc73",
+    "text_sha256": "de693a3dae678ab34c66009cf9e87f4e772705d9fb14972fad352a46bcfd8e87",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ballot": {
+    "utc": "2026-11-29T07:15:19.211236+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/guidance/india-young-professionals-scheme-visa-ballot-system",
+    "bytes": 82996,
+    "raw_sha256": "fe6d97fd6e6709d5de9c9a863b3db5b6825f30fd399ff50a812d1fa0b1d8fe12",
+    "text_sha256": "cc911075b7818956237609a834fb777a93a5f1afd4980bdd17b18bb4e89d2e46",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "benefit": {
+    "utc": "2026-11-29T07:15:36.748329+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/mandatory-reconsideration/before-you-start",
+    "bytes": 78929,
+    "raw_sha256": "facd1a0ad85d63ed181a3c4a346a3c8daa2964ad17182395de3b6cc7c2165e63",
+    "text_sha256": "fb8f66832070b793d4dd91de937bfc7aa627a8d76f2129041e1addb7ef1dc655"
+  }
+}

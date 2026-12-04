@@ -1,5 +1,7 @@
 # LAIF command and output reference
 
+For page and paragraph locations in optional PC scans, see [Read a Word or PDF source](READING_SOURCES.md).
+
 Use this guide for the local Python workflow. Start with [Local setup](../LOCAL_SETUP.md) for a repository copy, or [Getting started on the Site](../GETTING_STARTED.md) for browser use without installing Python.
 
 The optional [guided local start](../LOCAL_SETUP.md#guided-local-start)
@@ -25,6 +27,7 @@ The default mode is `external_framework`, the sector is automatically selected, 
 | `--output-dir PATH` | Choose where reports and analyst outputs are written |
 | `--extractor builtin` | Process text or Markdown without optional packages |
 | `--extractor python-docx` | Process Word documents using an installed optional parser |
+| `--extractor word-body` | Read Word body paragraphs and table cells in stored order using Python's standard library |
 | `--extractor pypdf` | Process PDFs using an installed optional parser |
 | `--fail-on-warnings` | Return a failure when extraction records warnings |
 | `--no-write --print-report` | Print the assessment without creating reports or an index |

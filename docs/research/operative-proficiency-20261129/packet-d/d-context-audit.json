@@ -1,0 +1,124 @@
+{
+  "method": "Codex evaluator inspected all 18 label rationales and every returned witness in its intact source context. These judgments are analyst readings, not independent human adjudication.",
+  "case_findings": [
+    {
+      "id": "D01",
+      "assessment": "miss",
+      "observation": "No signed finding. The favorable review outcome changes the prior decision. The explanation unnecessarily required a formal withdrawal formula or a discussion of irreversibility."
+    },
+    {
+      "id": "D02",
+      "assessment": "correct abstention",
+      "observation": "Filing or requesting review is distinct from the authority to reverse the earlier decision."
+    },
+    {
+      "id": "D03",
+      "assessment": "supported in context",
+      "observation": "The witness retains individual feedback and the condition of an unsuccessful application. The reasoning correctly separates personal feedback from generic advice."
+    },
+    {
+      "id": "D04",
+      "assessment": "supported in context",
+      "observation": "The witness identifies the reviewer and the prohibition on altering registration decisions. Its additional reference to legal commentary is incidental."
+    },
+    {
+      "id": "D05",
+      "assessment": "right label, overnarrow rationale",
+      "observation": "The judicial-review route describes assessing lawfulness without specifying a power to reverse. The response wrongly suggested that only internal revision matters."
+    },
+    {
+      "id": "D06",
+      "assessment": "miss",
+      "observation": "The reason recognized that the service cannot change the judicial outcome but imposed extra requirements about protecting future rights and irreversibility."
+    },
+    {
+      "id": "D07",
+      "assessment": "correct abstention",
+      "observation": "The manager offers a reply. The request for reasons comes from the complainant. The answer correctly withheld a substantive explanation finding."
+    },
+    {
+      "id": "D08",
+      "assessment": "miss",
+      "observation": "The refusal to raise a mark for the stated grounds is scope-limited contrary evidence. The reader acknowledged this rule but demanded a formal revision formula."
+    },
+    {
+      "id": "D09",
+      "assessment": "correct mixed label, one misleading extra span and incomplete reasoning",
+      "observation": "The contrary span correctly identifies Ofqual. The first supportive span correctly assigns correction of a wrong grade to the awarding organisation. The second supportive span grants Ofqual a power only to request another review. The rationale foregrounds that request as the affirmative power; it does not explain the operative authority identified by the first supportive span."
+    },
+    {
+      "id": "D10",
+      "assessment": "supported in context",
+      "observation": "The quoted clause provides written reasons to the affected applicant. Its pronoun refers to the Board in the enclosing sentence; the rationale correctly limits its claim to refusal."
+    },
+    {
+      "id": "D11",
+      "assessment": "miss",
+      "observation": "The letter-filing deadline moves under an explicit calendar exception. The rationale evaluated registration merits instead of the procedural exception."
+    },
+    {
+      "id": "D12",
+      "assessment": "correct abstention",
+      "observation": "Reasons supplied by an applicant are not reasons supplied by the agency to justify its decision."
+    },
+    {
+      "id": "D13",
+      "assessment": "supported in context",
+      "observation": "The court enforceability of a mediated agreement is a genuine avenue for redress upon noncompliance. No guaranteed substantive remedy is claimed."
+    },
+    {
+      "id": "D14",
+      "assessment": "correct abstention",
+      "observation": "The ban on imposing a new mediated settlement does not determine a power to revise an existing decision."
+    },
+    {
+      "id": "D15",
+      "assessment": "supported in context",
+      "observation": "The witness both identifies the disability-related need and offers an adjustment. The contact address in the quoted span is unnecessary but does not change the meaning."
+    },
+    {
+      "id": "D16",
+      "assessment": "miss",
+      "observation": "The reply recognized that the agency bars late filings. Absence of a positive exception does not negate the express contrary statement."
+    },
+    {
+      "id": "D17",
+      "assessment": "miss",
+      "observation": "The separation of investigative operations and confidentiality agreements are linked explicitly to the privacy of mediation communications. The reason additionally required enforceability or special terminology."
+    },
+    {
+      "id": "D18",
+      "assessment": "right label, partly out-of-scope rationale",
+      "observation": "A copy of a marked script is not a commitment to deliver an explanation. The response also invoked uncertainty and limitations, which are outside this target."
+    }
+  ],
+  "witness_findings": {
+    "D03": [
+      "supports direction in context"
+    ],
+    "D04": [
+      "supports direction in context"
+    ],
+    "D09": [
+      "supports contrary direction",
+      "supports explicit direction",
+      "exact text, requests review only; not evidence of reversal power"
+    ],
+    "D10": [
+      "supports direction in context; Board is the grammatical antecedent"
+    ],
+    "D13": [
+      "supports direction in context"
+    ],
+    "D15": [
+      "supports direction in context; incidental contact details"
+    ]
+  },
+  "counts": {
+    "all_witnesses": 8,
+    "exact_source_matches": 8,
+    "substantively_appropriate_in_source_context": 7,
+    "correct_decisive_labels": 6,
+    "correct_decisive_records_with_no_misleading_extra_witness_or_rationale": 5
+  }
+}

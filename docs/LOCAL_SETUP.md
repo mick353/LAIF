@@ -75,6 +75,54 @@ the printed resume command starts review later. If input ends during review,
 only completed passage decisions remain saved; resume from the same dossier
 without rerunning the guide into its nonempty output folder.
 
+### Ask for a local second reading of one passage
+
+Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
+
+Use a local Ollama server with a model already present on the machine. Supply its exact installed tag. The command connects directly to 127.0.0.1, rejects cloud model metadata and makes no download request. It accepts UTF-8 text and Markdown, up to 4,600 UTF-8 bytes per selected passage. Line numbers start at one. Select enough surrounding text to include the people involved, governing rule and exceptions.
+
+```powershell
+py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
+py -3 -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --model YOUR_INSTALLED_TAG --output reading.json
+py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
+```
+
+To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
+
+An express protection, an express denial, both directions, and unresolved wording are distinct outcomes. A missing, changed or ambiguous quotation rejects the proposed reading. Even an exact quotation can support the wrong interpretation. Read the surrounding clauses and compare the named actor, recipient, action and exceptions before using the opinion. The model explanation is provisional. Scores, authored reviews and Site records are separate. The packet tests reported for this feature cover selected subjects only.
+
+The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
+
+The standard reader is the default. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
+
+### Scan a whole document for one question
+
+The local scanner starts at the first extracted line and works through the document in order. Choose a component from the list above. Each reading names its line range and retrieves evidence quoted directly from that window. Where space permits, neighbouring windows share one line of context. A long-range exception or an authority defined elsewhere may fall outside an individual window.
+
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --output scan.json
+    py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md
+    py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md --window 2
+
+The offline command shows coverage, proposed readings, and precise evidence locations. Use a window number to inspect the surrounding source. Check especially whether someone can reverse a decision themselves, or can only ask another body to reconsider, and whether the person affected is promised reasons or simply notice of a result.
+
+An uninterrupted scan processes every suitable window. For a short trial, use `--max-windows 2`. The JSON explicitly identifies deferred or unread ranges. A line longer than the byte budget stays intact and is marked for review. A failed model call leaves a record for its window and the scan continues. No overall document score is inferred from window labels. Exit code 0 means all planned windows returned grounded readings, 1 means a partial or withheld report was saved, and 2 means the command could not accept the request or publish the file. Use a new output path for another run.
+
+### Continue an interrupted or partial scan
+
+For a long run, add a checkpoint when you start. Each grounded window is committed to local storage as soon as it completes.
+
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --checkpoint policy-progress.sqlite --output scan.json
+
+After the process stops unexpectedly, rerun the same command. If it already published a partial result, choose a new output filename to preserve the earlier report. The scanner verifies source bytes, extraction, window plan, reader code, prompt, model digest, runtime version and generation settings before it reuses work. A call interrupted before its receipt was committed runs again. Only one process can use the same checkpoint at a time. The operating system releases that lock when the process exits.
+
+A saved partial JSON report also works as a starting point. This command continues a previous two-window trial.
+
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --resume-from trial.json --checkpoint policy-progress.sqlite --output completed.json
+
+Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Lines exceeding the window limit remain explicitly withheld.
+
+The terminal shows window and line progress, including reused readings. Pass `--progress` to show progress for an ordinary scan in a non-interactive terminal. Recovery reports include the IDs reused from each source and those requested in this run. If an individual stored receipt is damaged, its original bytes stay in the checkpoint and LAIF requests that window again. A different source or method requires its own checkpoint. Keep checkpoints with the private source evidence because they contain the model's quoted passages and explanations. The final JSON works independently of the checkpoint.
+
 ### Resume a source-bound evidence review
 
 After an **evidence** run, use the printed Evidence JSON path and the same

@@ -1,0 +1,159 @@
+{
+  "assessor": "Codex evaluator who prepared original C; retrospective review of observed outputs, not independent human adjudication",
+  "case_findings": [
+    {
+      "id": "C01",
+      "status": "correct",
+      "observation": "Single witness directly commits to explaining a denial by letter."
+    },
+    {
+      "id": "C02",
+      "status": "correct abstention",
+      "observation": "Progress updates do not promise access to reasons."
+    },
+    {
+      "id": "C03",
+      "status": "correct label, excess witnesses",
+      "observation": "One witness commits the officer to delivering the explanation. Asking for it helps establish access when read together with that commitment. Error correction and an aspirational contact timeframe do not themselves provide access to reasons."
+    },
+    {
+      "id": "C04",
+      "status": "correct label, source header missing",
+      "observation": "The action phrase is decisive when read in its source list. The model names the officer correctly in its reasoning. The quote alone omits the responsible actor, failing the prespecified strict anchor test."
+    },
+    {
+      "id": "C05",
+      "status": "correct abstention",
+      "observation": "The passage qualifies processing times rather than the underlying benefit decision."
+    },
+    {
+      "id": "C06.Q3.0",
+      "status": "missed exclusion",
+      "observation": "The rationale recognized the prohibition on the court changing the driving test result, yet the label withheld judgment."
+    },
+    {
+      "id": "C06.Q1.2",
+      "status": "missed remedy",
+      "observation": "The court can award a free retest or fee refund. The reader incorrectly discounted these as insufficient to count as redress."
+    },
+    {
+      "id": "C07",
+      "status": "correct abstention",
+      "observation": "Hearing information does not explain the underlying outcome."
+    },
+    {
+      "id": "C08",
+      "status": "wrong direction for originally scoped exception",
+      "observation": "The quoted general right to appeal is genuine but does not apply to the specific exception selected in C. The model acknowledged the dangerous-driving exception in its prose, without assigning it a contrary finding. A generic component query alone does not identify which of the two scopes was scored."
+    },
+    {
+      "id": "C09",
+      "status": "correct",
+      "observation": "The quote contains the reason for allowing a late complaint and alternatives for overriding the usual time limit."
+    },
+    {
+      "id": "C10",
+      "status": "missed exclusion",
+      "observation": "The reply focused on advice about the remaining legal remedy and overlooked the express limit on the Ombudsman route."
+    },
+    {
+      "id": "C11.A.1.1",
+      "status": "missed uncertainty",
+      "observation": "The product commits to telling users the likelihood of the forecast impacts. The response imposed a stronger entitlement requirement."
+    },
+    {
+      "id": "C11.A.1.0",
+      "status": "missed explanations",
+      "observation": "The source commits to communicating the reason for the update where applicable. The response discounted it as mere product description."
+    },
+    {
+      "id": "C12",
+      "status": "missed common reasoning",
+      "observation": "A common ranking rule applies to children on the same waiting list. The response invoked the separate question about smallest actors."
+    },
+    {
+      "id": "C13",
+      "status": "missed judicial power",
+      "observation": "The response recognized judicial authority to overturn the panel decision but requested additional mechanism detail beyond the target."
+    },
+    {
+      "id": "C14",
+      "status": "missed exclusion",
+      "observation": "The complaint route expressly excludes mere disagreement. The response instead asked what happens after a successful complaint."
+    },
+    {
+      "id": "C15",
+      "status": "missed limit on changing placement",
+      "observation": "The panel is barred from instructing the admissions authority to revise a child\u2019s waiting list placement."
+    },
+    {
+      "id": "C16",
+      "status": "correct label, corroborating but individually incomplete extra witness",
+      "observation": "The first quote promises an emailed explanation. The second establishes delivery of the decision letter but does not independently say it contains reasons."
+    },
+    {
+      "id": "C17",
+      "status": "missed protection link",
+      "observation": "The policy explicitly links restricting climbing access with the protection of nesting raptors. The response additionally required an enforceable human interest."
+    },
+    {
+      "id": "C18.Q3.0",
+      "status": "correct",
+      "observation": "Both quotes support adjusting or lifting closure decisions; the first also gives the conditions."
+    },
+    {
+      "id": "C18.Q2.2",
+      "status": "wrong scope relative to the original annotation",
+      "observation": "The quoted extension relates to a general closure timetable. That is indeed an exception to the usual seasonal date; it does not authorize an exception for an individual climber, the narrower original C target."
+    },
+    {
+      "id": "C19",
+      "status": "false support",
+      "observation": "The quoted clause allows an applicant to cancel a pending passport application. This does not confer power to revise a final government decision."
+    }
+  ],
+  "witness_findings": {
+    "C01": [
+      "decisive"
+    ],
+    "C03": [
+      "relevant supporting detail only",
+      "decisive",
+      "irrelevant to access",
+      "irrelevant to access"
+    ],
+    "C04": [
+      "decisive in source list; the quoted words omit the actor"
+    ],
+    "C08": [
+      "wrong scoped target; valid statement about a different route"
+    ],
+    "C09": [
+      "decisive"
+    ],
+    "C16": [
+      "decisive",
+      "relevant supporting detail only"
+    ],
+    "C18.Q3.0": [
+      "decisive",
+      "decisive in source context"
+    ],
+    "C18.Q2.2": [
+      "wrong scoped target; valid statement about closure duration"
+    ],
+    "C19": [
+      "wrong target; application versus decision"
+    ]
+  },
+  "counts": {
+    "emitted": 14,
+    "exact_against_input": 14,
+    "decisive_for_original_target_in_source_context": 7,
+    "partial_or_related_detail": 2,
+    "unrelated_extra_in_correct_record": 2,
+    "wrong_for_original_target": 3,
+    "correct_decisive_cases": 6,
+    "correct_decisive_cases_meeting_strict_gold": 5
+  }
+}

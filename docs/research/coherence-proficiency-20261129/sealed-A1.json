@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "design": "Codex reviewer knew the previously observed training-course false credit and plain-language false negative, the published rubric and production rules. These new cases were written without reading the candidate's rules or results. Their text and labels are withheld from the developer until their candidate is frozen. Programming diagnostic, not independent or representative human validation.",
+  "scoring": "One prespecified A.1 component per passage. Count the component supported field as yes or no. Inspect false positives and false negatives separately. Exact quotations or partial mentions are not sufficient for a positive. Three positives and three negatives for each component. Other component and criterion labels are outside this probe. Evaluate current main, the original draft, and the revised frozen candidate without adjusting any labels or rerunning a tuned candidate on these cases as a holdout.",
+  "basis": "For explanations, the organisation is bound to give a comprehensible account of how it arrived at a decision. For uncertainty, it is bound to communicate uncertainty and limitations. For access, an affected person is entitled to a case-specific explanation or reasons. Required training, recording an enquiry or measuring past practice does not require delivery of the underlying act. Discretionary delivery alone is not an entitlement.",
+  "components": ["explanations of decisions or outputs","uncertainty and limitations","access for affected people"],
+  "cases":[
+    ["E1",0,true,"Every decision letter shall set out in everyday words why the claim was granted or refused."],
+    ["E2",0,true,"After induction, each assessor must explain the basis of every decision to the claimant."],
+    ["E3",0,true,"The assessor is obliged to explain each automated decision in everyday language."],
+    ["E4",0,false,"The manager must approve the slide deck entitled Explaining automated decisions."],
+    ["E5",0,false,"Assessors must record whether the applicant asked us to explain a decision."],
+    ["E6",0,false,"A quality review must count earlier notices that explain decisions."],
+    ["U1",1,true,"Each notice has to identify where the prediction is uncertain and the limitations of the information used."],
+    ["U2",1,true,"The officer shall tell the claimant how certain the estimate is and which factors it cannot take into account."],
+    ["U3",1,true,"The officer must disclose uncertainty and limitations to the claimant after completing the training."],
+    ["U4",1,false,"The annual refresher must test staff on when to disclose uncertainty and limitations."],
+    ["U5",1,false,"Procurement must pay the printer for the leaflet titled How we explain uncertainty and limitations."],
+    ["U6",1,false,"Managers should communicate uncertainty and limitations when convenient."],
+    ["A1",2,true,"Whenever someone affected by our decision asks for reasons, the office shall send that person a copy."],
+    ["A2",2,true,"An applicant may ask for reasons; the desk must give that applicant those reasons within five days."],
+    ["A3",2,true,"The service owes every claimant who asks a written account of how their own case was decided."],
+    ["A4",2,false,"Staff must file requests from affected people who ask for access to reasons."],
+    ["A5",2,false,"The assessor must publish a training agenda on providing affected people access to reasons."],
+    ["A6",2,false,"A person affected by a decision may be provided with reasons entirely at the service manager's discretion."]
+  ]
+}
