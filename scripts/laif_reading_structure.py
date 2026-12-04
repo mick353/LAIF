@@ -232,17 +232,29 @@ def main(argv=None):
     parser.add_argument("input", type=Path, help="Local TXT, Markdown, DOCX or text-bearing PDF")
     parser.add_argument("--at", type=int, help="Show the line at this reading-text offset, its ancestors and nearby lines")
     parser.add_argument("--expect-text-sha256", help="Require this reading-text digest before using a saved offset")
+    parser.add_argument("--assessment", type=Path, help="Saved PC .laif.json whose component quotations should be reopened")
+    parser.add_argument("--component", help="Component in the saved assessment, for example A.1.0 or Q3.0")
+    parser.add_argument("--json", action="store_true", help="Print component passages as JSON (default for other lookups)")
     args = parser.parse_args(argv)
+    if bool(args.assessment) != bool(args.component):
+        parser.error("Supply --assessment and --component together.")
+    if args.assessment and args.at is not None:
+        parser.error("Choose a component or a single text offset.")
     try:
-        result = inspect(args.input)
+        if args.assessment:
+            from scripts.laif_component_passages import readable, review_component
+            result = review_component(args.input, args.assessment, args.component)
+        else:
+            result = inspect(args.input)
         if args.expect_text_sha256 is not None and args.expect_text_sha256.lower() != result["extracted_text_sha256"]:
             raise ValueError("The extracted text differs from the supplied SHA-256. Check the source and extractor.")
         if args.at is not None:
             result = context_at(result, args.at)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, AttributeError) as exc:
         print(f"Could not read document structure: {exc}", file=sys.stderr)
         return 2
-    sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    output = readable(result) if args.assessment and not args.json else json.dumps(result, ensure_ascii=False, indent=2)
+    sys.stdout.buffer.write((output + "\n").encode("utf-8"))
     return 0
 
 

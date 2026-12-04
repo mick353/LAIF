@@ -5,7 +5,7 @@
 | Work | Owner | Status and next check |
 |---|---|---|
 | Trace document structure on the PC | Source reading | The local structure reader exposes exact line offsets, native Word outline levels, list introductions and reference candidates. The [local guide](../LOCAL_SETUP.md#trace-a-passage-to-its-heading-and-list-introduction) describes the command. Clause captions, automatic Word numbering and PDF visual hierarchy remain open. |
-| Withheld-source reports | Reporting | [PR #165](https://github.com/mick353/LAIF/pull/165) tracks the fix for component claims on gated documents. Dedicated semantic review is required before release. |
+| Withheld-source reports | Reporting | [PR #165](https://github.com/mick353/LAIF/pull/165) merged after owner approval. The released Windows processor withheld 336 component readings on 14 gated sources and preserved all 240 readings on ten eligible sources in the 24-run replay. The hosted engine has its own revision. |
 | Component-specific evidence | Assessment research | [Issue #93](https://github.com/mick353/LAIF/issues/93#issuecomment-7405689250) records wrong judgments after unrelated records text opened the evidence gate. The next analytical check is whether a quotation establishes the claimed actor, power and exception within its own context. |
 
 ## 29 November follow-through
