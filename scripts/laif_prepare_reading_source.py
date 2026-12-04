@@ -20,9 +20,9 @@ def render(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def material(original):
+def material(original, *, include_outline=False):
     digest = sha256_file(original)
-    text, manifest = project(original)
+    text, manifest = project(original, include_outline=include_outline)
     if sha256_file(original) != digest:
         raise ValueError("The original changed during extraction. Retry with a stable file.")
     manifest.update(schema="laif.located-text.v1", source_sha256=digest,
