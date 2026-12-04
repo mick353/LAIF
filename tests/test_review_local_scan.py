@@ -127,6 +127,14 @@ class ReviewLocalScanTests(unittest.TestCase):
         self.assertIn("what the exception limits", cue("A.1.2", keep, [keep], direction="CONTRARY"))
         protected = "The office shall not release source code to parties."
         self.assertIn("what the exception limits", cue("A.1.2", protected, [protected], direction="CONTRARY"))
+        container = "The court shall redact home addresses from the written reasons provided to the public."
+        self.assertIn("what the exception limits", cue("A.1.2", container, [container], direction="CONTRARY"))
+        genuinely_denied = "The office must omit names and the factual basis from the written reasons."
+        self.assertIsNone(cue("A.1.2", genuinely_denied, [genuinely_denied], direction="CONTRARY"))
+        barred = "An officer is prohibited from disclosing personal information."
+        self.assertIn("what the exception limits", cue("A.1.0", barred, [barred], direction="CONTRARY"))
+        petition = "A party may lodge a petition to annul the final suspension."
+        self.assertIn("who can change", cue("Q3.0", petition, [petition]))
 
     def test_normal_cli_prints_verified_report_and_rejects_invalid_window(self):
         saved = self.source.with_suffix(".json")

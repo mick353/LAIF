@@ -15,7 +15,8 @@ REQUEST = re.compile(
 REVISION = (r"(?:revers(?:e|es|ed|ing|al)|set(?:s|ting)? aside|withdraw(?:s|n|ing|als?)?|"
             r"overturn(?:s|ed|ing)?|chang(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|"
             r"revok(?:e|es|ed|ing)|vacat(?:e|es|ed|ing)|rescind(?:s|ed|ing)?|revis(?:e|es|ed|ing|ion)|"
-            r"reconsider(?:s|ed|ing|ation)?|substitut(?:e|es|ed|ing))")
+            r"reconsider(?:s|ed|ing|ation)?|substitut(?:e|es|ed|ing)|annul(?:s|led|ling|ment)?|"
+            r"nullif(?:y|ies|ied|ying|ication)|invalidat(?:e|es|ed|ing|ion))")
 DIRECT_POWER = re.compile(
     rf"\b(?:can|may|shall|will|must|authori[sz]ed to|empowered to|(?:power|authority) to)\s+{REVISION}\b", re.I)
 LIST_ITEM = re.compile(r"^\s*(?:[-+*•]|\d+[.)]|\([A-Za-z0-9]+\)|[A-Za-z][.)])\s")
@@ -30,12 +31,15 @@ CLAUSE_BREAK = re.compile(r"[;.!?]\s+|\n\s*\n")
 # references to confidentiality or exceptions are too weak on their own.
 RESTRICTS = re.compile(
     r"\b(?:withhold\w*|redact\w*|omit\w*|mask\w*|anonymi[sz]\w*|"
-    r"(?:must|may|shall|will|should)\s+not\s+(?:disclose|publish|reveal|release|include|identify)|"
+    r"(?:(?:must|may|shall|will|should)\s+not|(?:barred|forbidden|prohibited)\s+(?:to|from))"
+    r"\s+(?:disclos(?:e|ing)|publish(?:ing)?|reveal(?:ing)?|releas(?:e|ing)|includ(?:e|ing)|identif(?:y|ying))|"
     r"(?:keep|remain|be)\s+[^.!?;\n]{0,100}?\b(?:confidential|anonymous|undisclosed))\b", re.I)
 COLLATERAL = re.compile(
     r"\b(?:names?|identit(?:y|ies)|address(?:es)?|contact details?|personal (?:data|details|information)|"
     r"identif(?:ier|iers|ying details?)|trade secrets?|(?:bank|account|telephone|phone) numbers?|"
-    r"bid (?:prices?|amounts?)|proprietary (?:software|code|algorithms?)|source code)\b", re.I)
+    r"bid (?:prices?|amounts?)|proprietary (?:\w+\s+){0,2}(?:software|code|algorithms?)|source code)\b", re.I)
+
+REASONS_AS_CONTAINER = re.compile(r"\b(?:even\s+)?(?:in|from|within)\s+(?:the\s+)?(?:written\s+)?(?:reasons|explanation)\b", re.I)
 
 NOTICE_CUE = "Check whether the person receives the reasons for the decision. This quote may only promise notification."
 POWER_CUE = ("Check who can change the completed decision. "
@@ -75,7 +79,15 @@ def only_requests_revision(where):
 
 def restricts_separate_content(quote):
     clauses = re.split(r"[;.!?]\s+|\n\s*\n|,\s*(?:but|although|because|whereas|while)\b|\s+but\s+", quote, flags=re.I)
-    restricted = [clause for clause in clauses if RESTRICTS.search(clause)]
+    restricted = []
+    for clause in clauses:
+        if RESTRICTS.search(clause):
+            # "Withhold names from the reasons" identifies the receiving
+            # document, whereas "withhold reasons" identifies the object.
+            container = REASONS_AS_CONTAINER.search(clause)
+            if container and COLLATERAL.search(clause[:container.start()]):
+                clause = clause[:container.start()]
+            restricted.append(clause)
     return any(COLLATERAL.search(clause) for clause in restricted) and not any(
         GROUNDS.search(clause) for clause in restricted
     )
