@@ -98,6 +98,18 @@ class ComponentPassages(unittest.TestCase):
         self.assertEqual(opened["next_line"]["location"], "Line 4")
         self.assertEqual(opened["ending_enclosing"][-1]["text"], "The reviewer shall:")
 
+    def test_pdf_alignment_requires_every_page_body_in_order_and_real_breaks(self):
+        text = "duplicate\nUnicode 🪶\nduplicate"
+        units = [dict(location="Page 1", start=0, end=9), dict(location="Page 2", start=None, end=None),
+                 dict(location="Page 3", start=10, end=19), dict(location="Page 4", start=20, end=29)]
+        assessed = text.replace("\n", "\n   \n\n")
+        mapped = passages.assessed_pdf_pages(text, units, assessed)
+        self.assertEqual([u["location"] for u in mapped], [u["location"] for u in units])
+        self.assertEqual([assessed[u["start"]:u["end"]] for u in mapped if u["start"] is not None],
+                         ["duplicate", "Unicode 🪶", "duplicate"])
+        for invalid in (assessed + "extra", assessed.replace("🪶", "x"), text.replace("\n", " ")):
+            self.assertEqual(passages.assessed_pdf_pages(text, units, invalid), [])
+
     def test_fallback_uses_assessed_text_only_and_preserves_source_gate(self):
         self.save()
         different = dict(extracted_text_sha256="0"*64, source_sha256=self.source_hash, backend="other", units=[])

@@ -55,6 +55,27 @@ def readable(result):
     return display("\n".join(lines))
 
 
+def assessed_pdf_pages(located_text, units, assessed_text):
+    """Carry page locations across whitespace-only differences at physical page breaks."""
+    cursor = 0
+    mapped = []
+    for unit in units:
+        if unit["start"] is None:
+            mapped.append(unit)
+            continue
+        body = located_text[unit["start"]:unit["end"]]
+        gap_start = cursor
+        while cursor < len(assessed_text) and assessed_text[cursor].isspace():
+            cursor += 1
+        if gap_start and "\n" not in assessed_text[gap_start:cursor]:
+            return []
+        if not assessed_text.startswith(body, cursor):
+            return []
+        mapped.append(dict(location=unit["location"], start=cursor, end=cursor + len(body)))
+        cursor += len(body)
+    return mapped if not assessed_text[cursor:].strip() else []
+
+
 def review_component(path, assessment_path, component_id):
     raw = assessment_path.read_bytes()
     data = _read_json(raw, "PC assessment")
@@ -74,16 +95,17 @@ def review_component(path, assessment_path, component_id):
     location_basis = manifest["backend"]
     if manifest["extracted_text_sha256"] != assessed_digest:
         # The PDF runner and some Word readers use different separators or
-        # order. Independent offsets cannot be projected onto a native page.
+        # order. Rebuild offsets only after reproducing the complete assessment text.
         backend = data["extraction_metadata"]["extractor_used"]
         if backend not in {"pypdf", "PyPDF2", "python-docx", "word-body", "builtin"}:
             raise ValueError("The located text differs from the assessment. Its recorded extractor cannot be replayed here.")
         prepared = prepare_document(path, "pypdf" if backend == "PyPDF2" else backend)
-        text = prepared.extraction.text
-        if prepared.source_sha256 != manifest["source_sha256"] or digest(text.encode()) != assessed_digest:
+        assessed_text = prepared.extraction.text
+        if prepared.source_sha256 != manifest["source_sha256"] or digest(assessed_text.encode()) != assessed_digest:
             raise ValueError("The recorded extraction could not reproduce the assessed text exactly.")
-        units = []
-        location_basis = "Extracted lines only (" + backend + ")"
+        units = assessed_pdf_pages(text, units, assessed_text) if path.suffix.lower() == ".pdf" else []
+        location_basis = "Physical PDF pages verified against " + backend if units else "Extracted lines only (" + backend + ")"
+        text = assessed_text
     nodes = structure(text, units)
     starts = [node["start"] for node in nodes]
     by_start = {node["start"]: node for node in nodes}

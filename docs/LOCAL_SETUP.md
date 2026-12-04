@@ -277,7 +277,7 @@ py -3 -X utf8 scripts/laif_reading_structure.py policy.md --assessment review/po
 
 `Q3.0` concerns changing an earlier decision. Use `A.1.0` for explanations of a decision or output. The reader prints each saved quotation with its enclosing text and neighbouring lines. Look for the person who holds the power, the action they may take and any exception. A report can quote an exact sentence and still draw the wrong conclusion from it.
 
-The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. If a different local extractor reproduces the saved text exactly, the output labels its locations as extracted lines. Otherwise the command reports the mismatch.
+The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. For PDFs, the reader can recover physical page numbers when the two extracts differ only in whitespace at page breaks. Other exact replays use extracted line numbers if native locations cannot be verified. If the assessed text cannot be reproduced, the command reports the mismatch.
 
 ## Batch processing
 
