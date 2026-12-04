@@ -1426,8 +1426,11 @@ def build_extraction_quality_profile(extracted_text: str, extraction: dict, quot
     warning = ""
     action = "Primary quotes may be used normally while retaining exact extracted source traces."
     if level in {"limited", "poor"}:
-        warning = "Extraction quality limits clean primary quotation use but does not invalidate the source document or deterministic source-backed findings."
+        warning = "Extraction quality limits which passages can be quoted. Check any candidate wording against the original."
         action = "Review the original source document or produce a cleaner text extraction before treating verification-required passages as clean quotations."
+    elif not primary_quote_eligible:
+        warning = "The quotation search admitted no complete primary passage from this extraction."
+        action = "Inspect the original wording and its context before citing a passage or recording a finding."
     elif verification_count:
         warning = "Some evidence-bearing extracted passages require source verification before clean quotation use."
         action = "Use primary_quote_evidence for clean quotation and verify extraction-impaired passages against the source before quoting them as clean text."
@@ -3110,6 +3113,10 @@ def build_institutional_report(processing: dict, extraction: dict, assessment: d
         "determination, and not proof of what an organisation actually does.*", "",
         "## Executive finding", "",
     ]
+    primary_quote_eligible = extraction_quality_profile is None or extraction_quality_profile.get("primary_quote_eligible") is True
+    if not primary_quote_eligible:
+        lines += ["LAIF has withheld its automatic criterion findings and positive wording summary. "
+                  "Check the extracted passages against the original before using them as evidence.", ""]
     criterion_review = (assessment.get("submitted_review") or {}).get("criteria_review")
     if mode == "external_framework" and criterion_review:
         lines += [_safe_report_text(criterion_review["overall_reasoning"]), "",
@@ -3164,7 +3171,6 @@ def build_institutional_report(processing: dict, extraction: dict, assessment: d
             lines.append(f"| {item['property']} | {item['source_section']} | {item['signal_status']} |")
         lines += ["", "Substantive Coherence Test determination: source-based review required. Scores, terminology and gap registers do not provide that determination.", ""]
     lines += ["", "## Key quoted evidence", ""]
-    primary_quote_eligible = True if extraction_quality_profile is None else bool(extraction_quality_profile.get("primary_quote_eligible"))
     primary_quotes = _gate_passing_primary_quotes(quote_bank) if primary_quote_eligible else []
     if primary_quote_eligible:
         for q in primary_quotes:
@@ -3175,7 +3181,8 @@ def build_institutional_report(processing: dict, extraction: dict, assessment: d
     verification_required_evidence = verification_required_evidence or []
     if not primary_quotes:
         if not primary_quote_eligible:
-            lines.append("- No high-confidence complete primary quotes are presented because source text extraction quality is limited or poor. Evidence-bearing extracted passages are retained below as source-verification-required evidence and in the analyst bundle.")
+            lines.append("- No primary quotation was admitted for this assessment. "
+                         + (extraction_quality_profile.get("recommended_user_action") or "Check the original wording before citation."))
         elif verification_required_evidence:
             lines.append("- No high-confidence complete primary quotes were extracted. Evidence-bearing extracted passages are retained below as source-verification-required evidence and in the analyst bundle.")
         else:
@@ -3226,7 +3233,15 @@ def build_institutional_report(processing: dict, extraction: dict, assessment: d
                          + (f" Text: \u201c{repaired.strip()}\u201d" if context and not damaged
                             else " Source text withheld: extraction damage; verify in the source."))
         lines.append("")
-    lines += ["", "## Positive wording detected in supplied document", "", "These are wording and structure signals, not proof that a control is adopted, binding or operating.", "", _md_list(assessment.get("strengths", [])[:8], "No positive wording signal detected by these rules."), "", "## Control questions requiring review", ""]
+    if primary_quote_eligible:
+        lines += ["", "## Positive wording detected in supplied document", "",
+                  "These are wording and structure signals, not proof that a control is adopted, binding or operating.",
+                  "", _md_list(assessment.get("strengths", [])[:8], "No positive wording signal detected by these rules.")]
+    else:
+        lines += ["", "## Positive wording requires source review", "",
+                  "LAIF withheld this summary because the extraction supplied no eligible primary quotation. "
+                  "Review the original wording and its context before recording a strength."]
+    lines += ["", "## Control questions requiring review", ""]
     lines.append(_md_list(
         [g["gap_title"] + f" ({g['gap_id']})" for g in gaps[:8]],
         empty_register_meaning(assessment)))
@@ -3293,6 +3308,9 @@ def build_technical_appendix(processing: dict, extraction: dict, assessment: dic
     for item in assessment.get("integrity_requirement_diagnostics", []):
         lines.append(f"| {item['property']} | {item['source_section']} | {item['signal_status']} |")
     lines += ["", "Substantive Coherence Test determination: source-based review required. Scores, terminology and gap registers do not provide that determination.", ""]
+    if extraction_quality_profile is not None and not extraction_quality_profile.get("primary_quote_eligible"):
+        lines += ["", "Automatic criterion findings and strengths are withheld pending source review. "
+                  "The numerical rubric diagnostics below describe the extracted text only."]
     lines += ["", "## Scoring table", "", "| Score | Value |", "| --- | --- |"]
     for key in scores:
         lines.append(f"| {key} | {assessment.get(key)} |")
@@ -3720,7 +3738,6 @@ def run(args: argparse.Namespace, *, prepared: PreparedDocument | None = None) -
         runner_input_path=str(input_path),
         processed_at_utc=processed_at,
     )
-    assessment["diagnostic_interpretation_status"] = "UNREVIEWED_LEXICAL_RUBRIC_OUTPUT"
     source_scan = source_control_scan(extraction.text)
     assessment["source_control_observations"] = source_scan["observations"]
     assessment["source_evidence_requests"] = source_scan["requests"]
@@ -3741,6 +3758,15 @@ def run(args: argparse.Namespace, *, prepared: PreparedDocument | None = None) -
         if basis:
             processing["sector_basis"] = basis
     materials = prepare_report_materials(processing, extraction_metadata, assessment, extraction.text)
+    assessment["diagnostic_interpretation_status"] = "UNREVIEWED_LEXICAL_RUBRIC_OUTPUT"
+    if not assessment["automatic_criteria"]["evidence_eligible"]:
+        assessment["diagnostic_interpretation_status"] = "SOURCE_VERIFICATION_REQUIRED"
+        assessment["withheld_strength_diagnostics"] = {
+            "wording_signals": assessment["strengths"],
+            "rubric_summary": assessment["executive_summary"]["strengths"],
+        }
+        assessment["strengths"] = []
+        assessment["executive_summary"]["strengths"] = []
     with _reserve_output_stem(args.output_dir, output_stem, source_hash, no_write=args.no_write) as output_stem:
         processing.update(_output_paths(args.output_dir, output_stem, args.markdown, args.json_output))
         extraction_metadata["safe_output_stem"] = output_stem
