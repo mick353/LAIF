@@ -281,6 +281,20 @@ py -3 -X utf8 scripts/laif_reading_structure.py policy.md --assessment review/po
 
 The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. For PDFs, the reader can recover physical page numbers when the two extracts differ only in whitespace at page breaks. Other exact replays use extracted line numbers if native locations cannot be verified. If the assessed text cannot be reproduced, the command reports the mismatch.
 
+## Read an entire document using the local model
+
+The experimental whole-document reader accepts TXT, Markdown, native Word DOCX and text-bearing PDF. It examines every bounded, readable passage for each requested component. It does not use the automatic assessment's vocabulary to decide which passages get examined. The default is all 24 components. Start by seeing how many model calls the document will require:
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py plan policy.docx
+py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/policy-reading --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
+```
+
+The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
+
+The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. A long single line may exceed the window limit. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
