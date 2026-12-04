@@ -246,6 +246,27 @@ python scripts/laif_process_document.py /path/to/policy.pdf --extractor pypdf
 
 These packages are optional and installation needs network access. Text extraction runs locally. The runner does not silently perform OCR: image-only PDFs need a separate authorised extraction process. Always inspect extracted text and warnings before relying on the assessment. Docling and MarkItDown are additional optional adapters; they were not available for real-document testing in the published verification.
 
+## Trace a passage to its heading and list introduction
+
+Run the local structure reader when a quotation starts in the middle of a list or a finding depends on an exception. It reads UTF-8 TXT or Markdown, native Word body text or a text-bearing PDF. On Windows, for example:
+
+```powershell
+py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx
+```
+
+The JSON lists each visible line, its Word paragraph or PDF page when available, and the character offsets that reopen its text. `parent` points to the enclosing heading or item. `lead_in` points to the introduction of a list when its wording and layout identify one. Both pointers use the starting offset of the referenced line. Repeated headings have separate offsets.
+
+To open one quotation, copy its start and extracted-text digest from the same reading. This example selects the first line of the local Word original:
+
+```powershell
+$reading = py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx | ConvertFrom-Json
+py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx --at $reading.nodes[0].start --expect-text-sha256 $reading.extracted_text_sha256
+```
+
+The lookup shows the enclosing lines in order, then the selected line and its immediate neighbours. A changed digest or an offset in whitespace produces an error. Use the digest of the extracted reading text, since different extractors can order the same file differently. Word outline levels come from paragraph settings and linked styles. PDF locations identify physical pages. Automatic Word numbering, visual PDF headings and unmarked clause captions can be missed.
+
+The reader marks explicit quoted definitions, references and words such as “unless”. A reference may have several matching heading labels, or none. Read the provision and referenced document to determine who acts and how any exception applies. This local command produces a structure record and leaves assessment judgments to the assessment workflow.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
