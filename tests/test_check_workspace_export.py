@@ -95,6 +95,18 @@ class WorkspaceExportTests(unittest.TestCase):
         self.assertEqual(result["shared_extraction"], "MATCH")
         self.assertEqual(result["quotation_spans_verified"], 2)
 
+    def test_optional_wording_must_reopen_inside_its_own_witness(self):
+        run = self.shared_assessment()
+        automatic = run["payload"]["assessment_result"]["automatic_criteria"]
+        witness = automatic["criteria"][0]["components"][0]["witnesses"][0]
+        witness["operative_wording"] = {"act": {"start_char": 2, "end_char": 9, "text": "Explain"}}
+        result = check_review_bundle(self.write_bundle(edits=self.write_shared_artifacts(run)), source=self.source_path)
+        self.assertEqual(result["quotation_spans_verified"], 2)
+        for bad in ({"start_char": 0, "end_char": 1, "text": "🔍"}, {"start_char": 2, "end_char": 9, "text": "Declare"}):
+            witness["operative_wording"]["act"] = bad
+            with self.assertRaises(ExportError):
+                check_review_bundle(self.write_bundle(edits=self.write_shared_artifacts(run)), source=self.source_path)
+
     def assessment_with_note(self, kind="reviewer", schema="laif.automatic-criteria.v1"):
         run = self.shared_assessment()
         for automatic in (run["research"]["automatic_criteria"], run["payload"]["assessment_result"]["automatic_criteria"]):
