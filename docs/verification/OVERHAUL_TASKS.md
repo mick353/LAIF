@@ -4,7 +4,7 @@
 
 The whole-document reader continues [Claude's evidence-first design](https://github.com/mick353/LAIF/blob/f20eb2d42a88634f9717cdabdc29f3573e2cb4da/docs/reader-programme/PLAN.md). Its current PC route runs the existing local reader over every readable window for every requested component and replays verified receipts against the original. [Command and limits](../LOCAL_SETUP.md#read-an-entire-document-using-the-local-model)
 
-The current delivery covers local intake, resumable reading and source-bound replay. The next analytical dependency is carrying independently located definitions, referenced clauses and applicable exceptions into the reading request without suppressing unfamiliar passages. Cross-window adjudication and release decisions remain open. The reference-results artefacts emitted by the standard assessment are outside this experimental route.
+The PC draft adds a document-level LLM reading and a second call challenging the proposal. Larger inputs use source-wide model selection and exact excerpts. The report preserves disagreements, unselected passages and incomplete calls. Engineering owns local implementation and verification in PR #182. Unfamiliar-source evaluation, semantic review and the hosted integration have separate evidence and release decisions.
 
 ## 4 December reading work
 

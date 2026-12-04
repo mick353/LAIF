@@ -295,6 +295,19 @@ The `plan` and `replay` commands work offline. The `run` command requires an alr
 
 The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. A long single line may exceed the window limit. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
 
+### Ask the model to interpret the document and challenge its answer
+
+Use **consult** for a documentary opinion that brings different sections together. It uses the installed local Ollama model. The first reading explains the component in the source's own terms. A second call to the same model tries to disprove the answer using the source. Both explanations and their verified quotations appear together. Run all 24 questions, or select a smaller scope with repeated `--component` options.
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-consult --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-consult
+```
+
+Add `--json` for structured output. Repeating the original command reuses accepted calls and retries unfinished work. Offline replay needs the original file and the saved local folder. The folder contains the document passages sent to the model and its responses. Keep it with the private source.
+
+The model receives the whole extracted text when it fits. For a longer document it reads every block for each question, selects verbatim anchors including possible exceptions, then considers their surrounding passages together. Even an unbroken paragraph is split when needed. The final record shows the exact ranges considered together and identifies excessive evidence, missing readings and disagreements. A model can overlook an important provision in selecting evidence or make the same interpretation error twice. An unresolved question or empty selection warrants checking the original. A file supplied separately or an unextractable page requires separate review. This experimental PC command produces documentary opinions alongside the established assessment.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

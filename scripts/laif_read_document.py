@@ -12,6 +12,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_llm_session import ReadingFailure
 from scripts import laif_scan_local_readings as scanner
 from scripts.laif_prepare_reading_source import render, locations
 from scripts.laif_reading_structure import source, structure
@@ -213,9 +214,31 @@ def main(argv=None):
             sub.add_argument("--port", type=int, default=11434)
             sub.add_argument("--gpu-layers", type=int)
             sub.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
+    for action in ("consult", "consult-replay"):
+        sub = actions.add_parser(action, help="Read and challenge a document-level interpretation")
+        sub.add_argument("original", type=Path)
+        sub.add_argument("folder", type=Path, help="Local evidence folder for these model readings")
+        sub.add_argument("--json", action="store_true", help="Print the machine-readable review")
+        if action == "consult":
+            sub.add_argument("--model", required=True, help="Exact installed local model tag")
+            sub.add_argument("--port", type=int, default=11434)
+            sub.add_argument("--gpu-layers", type=int)
+            sub.add_argument("--component", action="append", choices=reader.COMPONENTS)
+            sub.add_argument("--passage-bytes", type=int, default=10500,
+                             help="Source byte budget for a model request (default 10500)")
     args = parser.parse_args(argv)
     try:
-        if args.action == "replay":
+        if args.action in ("consult", "consult-replay"):
+            from scripts import laif_llm_review as llm
+            if args.action == "consult":
+                result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
+                                    select(args.component), passage_bytes=args.passage_bytes)
+            else:
+                result = llm.review(args.original, args.folder, offline=True)
+            if not args.json:
+                sys.stdout.buffer.write(llm.display(result).encode("utf-8"))
+                return int(result["status"] == "INCOMPLETE_READING")
+        elif args.action == "replay":
             result = replay(args.original, args.folder)
         else:
             selected = select(args.component)
@@ -224,7 +247,7 @@ def main(argv=None):
             else:
                 result = run(args.original, args.folder, selected, args.model, args.port,
                              args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile])
-    except (*scanner.READ_ERRORS, IndexError) as exc:
+    except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")
     sys.stdout.buffer.write(render(result))
     return 1 if result.get("status") == "INCOMPLETE_READING" else 0
