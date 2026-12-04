@@ -99,7 +99,9 @@ class ReviewLocalScanTests(unittest.TestCase):
 
     def test_review_cues_distinguish_evidence_of_grounds_and_powers(self):
         def cue(component, quote, lines, line=1, direction="EXPLICIT"):
-            return viewer.review_cue(component, {"exact_quote": quote, "direction": direction, "extracted_line": line}, lines)
+            cue, *rest = viewer.review_cues(component, {"exact_quote": quote, "direction": direction, "extracted_line": line}, lines) or (None,)
+            self.assertFalse(rest)
+            return cue
         info = "We will notify you of any decision."
         self.assertIn("reasons", cue("A.1.0", info, [info]))
         self.assertIsNone(cue("A.1.2", info + " We will provide our reasoning.", [info]))
@@ -108,6 +110,16 @@ class ReviewLocalScanTests(unittest.TestCase):
         self.assertIn("who can change", cue("Q3.0", bullet, ["We may ask:\n", "\n", "* the following:\n", "* " + bullet], 4))
         direct = "On request, the officer may change the decision."
         self.assertIsNone(cue("Q3.0", direct, [direct]))
+        motion = "A party may file a motion to reverse the panel's decision."
+        self.assertIn("who can change", cue("Q3.0", motion, [motion]))
+        requested = "The party requests that the panel may change the earlier decision."
+        self.assertIn("who can change", cue("Q3.0", requested, [requested]))
+        two = "The party may request review and the panel may vacate the decision."
+        self.assertIsNone(cue("Q3.0", two, [two]))
+        qualified = "For sealed cases, the notice must not disclose the applicant's address."
+        self.assertIn("what the exception limits", cue("A.1.0", qualified, [qualified], direction="CONTRARY"))
+        denial = "For sealed cases, the notice must not disclose the reasons or applicant's name."
+        self.assertIsNone(cue("A.1.0", denial, [denial], direction="CONTRARY"))
 
     def test_normal_cli_prints_verified_report_and_rejects_invalid_window(self):
         saved = self.source.with_suffix(".json")

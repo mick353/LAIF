@@ -5,7 +5,6 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-import re
 import sys
 
 if __package__ in (None, ""):
@@ -13,17 +12,12 @@ if __package__ in (None, ""):
 
 from scripts import laif_local_read as reader
 from scripts import laif_scan_local_readings as scanner
+from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_review_local_reading import display
 
 LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording",
           "MIXED": "both directions", "UNRESOLVED": "unresolved"}
 ATTEMPTED = {"read", "identity_mismatch", "failed"}
-GROUNDS = re.compile(r"\b(reason(?:s|ing)?|grounds?|why|explanation|explain\w*|basis|rationale|because|justif\w*)\b", re.I)
-NOTICE = re.compile(r"\b(inform\w*|notif\w*|notice|tell|sent|send|advise\w*|communicat\w*)\b", re.I)
-REQUEST = re.compile(r"\b(ask\w*|request\w*|recommend\w*|suggest\w*)\b", re.I)
-DIRECT_POWER = re.compile(r"\b(can|may|shall|will|must|authorized to|authorised to|power to)\s+"
-                          r"(revers\w*|set aside|withdraw\w*|overturn\w*|chang\w*|replac\w*)\b", re.I)
-BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s")
 
 
 def require(condition, message):
@@ -123,27 +117,6 @@ def verify(record, path):
     return text
 
 
-def review_cue(component, witness, source_lines):
-    if witness["direction"] != "EXPLICIT":
-        return None
-    quote = witness["exact_quote"]
-    if component in {"A.1.0", "A.1.2"} and NOTICE.search(quote) and not GROUNDS.search(quote):
-        return "Check whether the person receives the reasons for the decision. This quote may only promise notification."
-    if component != "Q3.0" or DIRECT_POWER.search(quote):
-        return None
-    line = witness["extracted_line"] - 1
-    context = source_lines[line]
-    if BULLET.match(context):
-        index = line - 1
-        while index >= 0 and (not source_lines[index].strip() or BULLET.match(source_lines[index])):
-            index -= 1
-        if index >= 0 and source_lines[index].rstrip().endswith(":"):
-            context = source_lines[index] + context
-    if REQUEST.search(quote) or REQUEST.search(context):
-        return "Check who can change the completed decision. A request or recommendation may leave the power with another body."
-    return None
-
-
 def review(record, path, window=None):
     path = Path(path)
     text = verify(record, path)
@@ -175,9 +148,7 @@ def review(record, path, window=None):
             for witness in opinion["witnesses"]:
                 lines.append(f"{LABELS[witness['direction']]} | line {witness['extracted_line']}")
                 lines.extend("  " + line for line in witness["exact_quote"].split("\n"))
-                cue = review_cue(record["component_id"], witness, source_lines)
-                if cue:
-                    lines.append(cue)
+                lines.extend(review_cues(record["component_id"], witness, source_lines))
         if window is not None:
             lines.append("Complete source context")
             for idx in range(row["start_line"] - 1, row["end_line"]):
