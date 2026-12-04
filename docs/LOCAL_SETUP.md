@@ -103,6 +103,8 @@ The local scanner starts at the first extracted line and works through the docum
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md --window 2
 
+Both offline review commands may show a specific question beside a verified quotation. For example, they ask who can actually change a completed decision when the quotation describes filing a request, or what is being withheld when a quotation cited as an exception to giving reasons only names confidential material. The questions do not affirm or withdraw the saved reading. Read the surrounding source even when no question appears.
+
 The offline command shows coverage, proposed readings, and precise evidence locations. Use a window number to inspect the surrounding source. Check especially whether someone can reverse a decision themselves, or can only ask another body to reconsider, and whether the person affected is promised reasons or simply notice of a result.
 
 An uninterrupted scan processes every suitable window. For a short trial, use `--max-windows 2`. The JSON explicitly identifies deferred or unread ranges. A line longer than the byte budget stays intact and is marked for review. A failed model call leaves a record for its window and the scan continues. No overall document score is inferred from window labels. Exit code 0 means all planned windows returned grounded readings, 1 means a partial or withheld report was saved, and 2 means the command could not accept the request or publish the file. Use a new output path for another run.

@@ -99,7 +99,8 @@ class ReviewLocalScanTests(unittest.TestCase):
 
     def test_review_cues_distinguish_evidence_of_grounds_and_powers(self):
         def cue(component, quote, lines, line=1, direction="EXPLICIT"):
-            return viewer.review_cue(component, {"exact_quote": quote, "direction": direction, "extracted_line": line}, lines)
+            witness = {"exact_quote": quote, "direction": direction, "extracted_line": line}
+            return next(iter(viewer.review_cues(component, witness, lines)), None)
         info = "We will notify you of any decision."
         self.assertIn("reasons", cue("A.1.0", info, [info]))
         self.assertIsNone(cue("A.1.2", info + " We will provide our reasoning.", [info]))
@@ -108,6 +109,32 @@ class ReviewLocalScanTests(unittest.TestCase):
         self.assertIn("who can change", cue("Q3.0", bullet, ["We may ask:\n", "\n", "* the following:\n", "* " + bullet], 4))
         direct = "On request, the officer may change the decision."
         self.assertIsNone(cue("Q3.0", direct, [direct]))
+        motion = "A party may file a motion to reverse the panel's decision."
+        self.assertIn("who can change", cue("Q3.0", motion, [motion]))
+        requested = "The party requests that the panel may change the earlier decision."
+        self.assertIn("who can change", cue("Q3.0", requested, [requested]))
+        two = "The party may request review and the panel may vacate the decision."
+        self.assertIsNone(cue("Q3.0", two, [two]))
+        separate = "A party may file a motion to vacate. The court is empowered to overturn the ruling."
+        self.assertIsNone(cue("Q3.0", separate, [separate]))
+        referral = "A caseworker may forward a recommendation to revoke an earlier decision."
+        self.assertIn("who can change", cue("Q3.0", referral, [referral]))
+        qualified = "For sealed cases, the notice must not disclose the applicant's address."
+        self.assertIn("what the exception limits", cue("A.1.0", qualified, [qualified], direction="CONTRARY"))
+        denial = "For sealed cases, the notice must not disclose the reasons or applicant's name."
+        self.assertIsNone(cue("A.1.0", denial, [denial], direction="CONTRARY"))
+        keep = "The secretary must keep the names of independent panel members confidential."
+        self.assertIn("what the exception limits", cue("A.1.2", keep, [keep], direction="CONTRARY"))
+        protected = "The office shall not release source code to parties."
+        self.assertIn("what the exception limits", cue("A.1.2", protected, [protected], direction="CONTRARY"))
+        container = "The court shall redact home addresses from the written reasons provided to the public."
+        self.assertIn("what the exception limits", cue("A.1.2", container, [container], direction="CONTRARY"))
+        genuinely_denied = "The office must omit names and the factual basis from the written reasons."
+        self.assertIsNone(cue("A.1.2", genuinely_denied, [genuinely_denied], direction="CONTRARY"))
+        barred = "An officer is prohibited from disclosing personal information."
+        self.assertIn("what the exception limits", cue("A.1.0", barred, [barred], direction="CONTRARY"))
+        petition = "A party may lodge a petition to annul the final suspension."
+        self.assertIn("who can change", cue("Q3.0", petition, [petition]))
 
     def test_normal_cli_prints_verified_report_and_rejects_invalid_window(self):
         saved = self.source.with_suffix(".json")
