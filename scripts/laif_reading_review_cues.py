@@ -7,17 +7,17 @@ import re
 GROUNDS = re.compile(r"\b(reason(?:s|ing)?|grounds?|why|explanation|explain\w*|basis|rationale|because|justif\w*)\b", re.I)
 NOTICE = re.compile(r"\b(inform\w*|notif\w*|notice|tell|sent|send|advise\w*|communicat\w*)\b", re.I)
 REQUEST = re.compile(
-    r"\b(?:ask(?:s|ed|ing)?|request(?:s|ed|ing)?|recommend(?:s|ed|ing)?|suggest(?:s|ed|ing)?|"
+    r"\b(?:ask(?:s|ed|ing)?|request(?:s|ed|ing)?|recommend(?:s|ed|ing|ations?)?|suggest(?:s|ed|ing)?|"
     r"petition(?:s|ed|ing)?|(?:fil(?:e|es|ed|ing)|lodg(?:e|es|ed|ing)|submit(?:s|ted|ting)?|"
     r"mak(?:e|es|ing)|bring(?:s|ing)?)\s+(?:a|an|the|its|their)\s+(?:motion|application|petition|appeal)|"
     r"appl(?:y|ies|ied|ying)\s+(?:to|for)|seek(?:s|ing)?\s+(?:an?\s+)?(?:order|review|reversal|reconsideration)|"
     r"refer(?:s|red|ring)?\s+[^.;\n]{1,55}?\s+for\s+(?:review|reconsideration))\b", re.I)
-REVISION = (r"(?:revers(?:e|es|ed|ing|al)|set(?:s|ting)? aside|withdraw(?:s|n|ing)?|"
+REVISION = (r"(?:revers(?:e|es|ed|ing|al)|set(?:s|ting)? aside|withdraw(?:s|n|ing|als?)?|"
             r"overturn(?:s|ed|ing)?|chang(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|"
             r"revok(?:e|es|ed|ing)|vacat(?:e|es|ed|ing)|rescind(?:s|ed|ing)?|revis(?:e|es|ed|ing|ion)|"
             r"reconsider(?:s|ed|ing|ation)?|substitut(?:e|es|ed|ing))")
 DIRECT_POWER = re.compile(
-    rf"\b(?:can|may|shall|will|must|authori[sz]ed to|(?:power|authority) to)\s+{REVISION}\b", re.I)
+    rf"\b(?:can|may|shall|will|must|authori[sz]ed to|empowered to|(?:power|authority) to)\s+{REVISION}\b", re.I)
 LIST_ITEM = re.compile(r"^\s*(?:[-+*•]|\d+[.)]|\([A-Za-z0-9]+\)|[A-Za-z][.)])\s")
 # “On request” and “at a party's request” can introduce a direct grant.
 REQUEST_CONDITION = re.compile(r"^(?:\s*(?:on|upon|at|following|after)\b[^,;.!?\n]*,)", re.I)
@@ -31,11 +31,11 @@ CLAUSE_BREAK = re.compile(r"[;.!?]\s+|\n\s*\n")
 RESTRICTS = re.compile(
     r"\b(?:withhold\w*|redact\w*|omit\w*|mask\w*|anonymi[sz]\w*|"
     r"(?:must|may|shall|will|should)\s+not\s+(?:disclose|publish|reveal|release|include|identify)|"
-    r"(?:keep|remain|be)\s+(?:\w+\s+){0,3}(?:confidential|anonymous|undisclosed))\b", re.I)
+    r"(?:keep|remain|be)\s+[^.!?;\n]{0,100}?\b(?:confidential|anonymous|undisclosed))\b", re.I)
 COLLATERAL = re.compile(
     r"\b(?:names?|identit(?:y|ies)|address(?:es)?|contact details?|personal (?:data|details|information)|"
     r"identif(?:ier|iers|ying details?)|trade secrets?|(?:bank|account|telephone|phone) numbers?|"
-    r"bid (?:prices?|amounts?))\b", re.I)
+    r"bid (?:prices?|amounts?)|proprietary (?:software|code|algorithms?)|source code)\b", re.I)
 
 NOTICE_CUE = "Check whether the person receives the reasons for the decision. This quote may only promise notification."
 POWER_CUE = ("Check who can change the completed decision. "
@@ -57,20 +57,20 @@ def list_context(line, source_lines):
 
 
 def only_requests_revision(where):
+    request_found = False
     for clause in CLAUSE_BREAK.split(where):
         clause = REQUEST_CONDITION.sub("", clause)
         request = REQUEST.search(clause)
-        if not request:
-            continue
-        after = clause[request.end():]
-        # A modal in a requested outcome belongs to the request unless the
-        # quotation also states a separate action for a decision-maker.
         direct = DIRECT_POWER.search(clause)
-        if direct and (direct.start() < request.start() or SEPARATE_ACTION.search(clause[request.end():direct.start()])):
-            continue
-        if REQUEST_COMPLEMENT.search(after) or (not direct and REQUEST_OUTCOME.search(clause[request.start():])):
-            return True
-    return False
+        # A completed second clause can grant the power even if the first
+        # clause lets someone else ask for its exercise.
+        if direct and (not request or direct.start() < request.start()
+                       or SEPARATE_ACTION.search(clause[request.end():direct.start()])):
+            return False
+        if request and (REQUEST_COMPLEMENT.search(clause[request.end():])
+                        or (not direct and REQUEST_OUTCOME.search(clause[request.start():]))):
+            request_found = True
+    return request_found
 
 
 def restricts_separate_content(quote):
