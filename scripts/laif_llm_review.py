@@ -1,12 +1,14 @@
 """Read a supplied governance instrument with a local LLM and challenge its reading."""
 from __future__ import annotations
 
+from bisect import bisect_left
 import json
 import sys
 
 from scripts import laif_local_read as reader
+from scripts import laif_llm_citation_ids as citation_ids
 from scripts.laif_llm_passages import blocks, evidence_context
-from scripts.laif_llm_session import ReadingFailure, Session
+from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations
 from scripts.laif_reading_structure import source
 
@@ -57,12 +59,24 @@ ANSWER = record_schema(FIELDS)
 AUDIT = record_schema({**FIELDS, "verdict": {"type": "string", "enum": ["AGREES", "DISPUTES"]}})
 
 
+ID_MAP = record_schema({"ids": {"type": "array", "maxItems": MAP_LIMIT, "items": {"type": "integer", "minimum": 1}},
+                        "overflow": {"type": "boolean"}})
+ID_EVIDENCE = record_schema({"id": {"type": "integer", "minimum": 1},
+                             "direction": EVIDENCE["properties"]["direction"]})
+ID_FIELDS = {**FIELDS, "evidence": {"type": "array", "items": ID_EVIDENCE, "maxItems": 4}}
+ID_ANSWER = record_schema(ID_FIELDS)
+ID_AUDIT = record_schema({**ID_FIELDS, "verdict": AUDIT["properties"]["verdict"]})
+ID_INSTRUCTION = """This is a new reading from numbered source units. The bracketed IDs are
+location labels supplied by the program. Select IDs for exact source evidence in place
+of copying quotations. Use only IDs actually shown that support your own reading.
+If the evidence is insufficient, leave the question unresolved."""
+
 def exact(text, quote):
     if not isinstance(quote, str) or len(quote.strip()) < 4:
-        raise ValueError("A source anchor needs at least four nonblank characters of identifiable text.")
+        raise SourceCitationError("The proposed source anchor is too short to identify.")
     at = text.find(quote)
     if at < 0 or text.find(quote, at + 1) >= 0:
-        raise ValueError("A proposed quotation is missing or ambiguous in its cited passage.")
+        raise SourceCitationError("A proposed quotation is missing or ambiguous in its cited passage.")
     return at
 
 
@@ -77,11 +91,11 @@ def nominations(value, text, start):
         at = start + exact(text, quote)
         ranges.append((at, at + len(quote)))
     if len(set(ranges)) != len(ranges):
-        raise ValueError("Repeated anchor.")
+        raise SourceCitationError("Repeated anchor.")
     return sorted(ranges), value["overflow"]
 
 
-def ground(value, text, spans, manifest, audit=False):
+def ground(value, text, spans, manifest, audit=False, source_units=None):
     fields = AUDIT if audit else ANSWER
     if not isinstance(value, dict) or set(value) != set(fields["required"]):
         raise ValueError("Unexpected fields in the model's reading.")
@@ -92,25 +106,34 @@ def ground(value, text, spans, manifest, audit=False):
         raise ValueError("Invalid evidence list.")
     verified = []
     for entry in entries:
-        if not isinstance(entry, dict) or set(entry) != set(EVIDENCE["required"]):
-            raise ValueError("Invalid citation.")
-        number, quote, direction = entry["passage"], entry["quote"], entry["direction"]
-        if type(number) is not int or not 1 <= number <= len(spans) or direction not in reader.POLARITIES:
-            raise ValueError("Invalid citation location or direction.")
-        left, right = spans[number - 1]
-        start = left + exact(text[left:right], quote)
-        end = start + len(quote)
+        citation_schema = EVIDENCE if source_units is None else ID_EVIDENCE
+        if not isinstance(entry, dict) or set(entry) != set(citation_schema["required"]):
+            raise SourceCitationError("Invalid citation.")
+        direction = entry["direction"]
+        if direction not in reader.POLARITIES:
+            raise SourceCitationError("Invalid citation direction.")
+        if source_units is None:
+            number, quote = entry["passage"], entry["quote"]
+            if type(number) is not int or not 1 <= number <= len(spans):
+                raise SourceCitationError("Invalid citation location.")
+            left, right = spans[number - 1]
+            start = left + exact(text[left:right], quote)
+            end = start + len(quote)
+        else:
+            resolved = citation_ids.resolve(text, spans, source_units, entry["id"])
+            number, quote = resolved["passage"], resolved["quote"]
+            start, end = resolved["start"], resolved["end"]
         for prior in verified:
             if (start, end) == (prior["start"], prior["end"]):
-                raise ValueError("Repeated citation.")
+                raise SourceCitationError("Repeated citation.")
             if prior["direction"] != direction and start < prior["end"] and prior["start"] < end:
-                raise ValueError("Opposite readings cite overlapping text.")
+                raise SourceCitationError("Opposite readings cite overlapping text.")
         verified.append({"passage": number, "quote": quote, "direction": direction,
                          "start": start, "end": end, "sha256": reader.sha(quote.encode()),
                          "line": text.count("\n", 0, start) + 1, "locations": locations(manifest, start, end)})
     needed = set(reader.POLARITIES) if label == "MIXED" else set() if label == "UNRESOLVED" else {label}
     if {entry["direction"] for entry in verified} != needed:
-        raise ValueError("The label has no matching set of source citations.")
+        raise SourceCitationError("The label has no matching set of source citations.")
     result = {"label": label, "reason": reason.strip(), "evidence": verified}
     if audit:
         if value["verdict"] not in ("AGREES", "DISPUTES"):
@@ -119,11 +142,19 @@ def ground(value, text, spans, manifest, audit=False):
     return result
 
 
-def prompt(session, component, text, spans, instruction, schema, *, scope, proposal=None):
+def prompt(session, component, text, spans, instruction, schema, *, scope, proposal=None, source_units=None):
     criterion, name = reader.COMPONENTS[component]
     data = {"component": name, "broader_question": reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "coverage": scope, "source_passages": [
                 {"passage": i, "text": text[start:end]} for i, (start, end) in enumerate(spans, 1)]}
+    if source_units is not None:
+        catalog = []
+        for number, (start, end) in enumerate(spans, 1):
+            first = bisect_left(source_units, (start,))
+            last = bisect_left(source_units, (end,))
+            catalog.append({"passage": number, "text": citation_ids.catalog(text, source_units[first:last],
+                                                                           first_id=first + 1)})
+        data["source_passages"] = catalog
     if proposal is not None:
         data["first_reading"] = {"label": proposal["label"], "reason": proposal["reason"],
                                  "evidence": [{k: q[k] for k in ("passage", "quote", "direction")}
@@ -133,6 +164,41 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
             "prompt": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}
 
 
+def select_ids(value, text, spans, source_units):
+    if (not isinstance(value, dict) or set(value) != {"ids", "overflow"} or type(value["overflow"]) is not bool
+            or not isinstance(value["ids"], list) or len(value["ids"]) > MAP_LIMIT):
+        raise ValueError("Invalid source-unit selection.")
+    picked = [citation_ids.resolve(text, spans, source_units, index) for index in value["ids"]]
+    ranges = [(unit["start"], unit["end"]) for unit in picked]
+    if len(set(ranges)) != len(ranges):
+        raise ValueError("Repeated source-unit selection.")
+    return sorted(ranges), value["overflow"]
+
+
+def ask_stage(session, component, key, text, spans, manifest, instruction, schema, scope, *, proposal=None):
+    def verify(answer, source_units=None):
+        if schema is MAP_SCHEMA:
+            if source_units is not None:
+                return select_ids(answer, text, spans, source_units)
+            left, right = spans[0]
+            return nominations(answer, text[left:right], left)
+        return ground(answer, text, spans, manifest, audit=schema is AUDIT, source_units=source_units)
+
+    payload = prompt(session, component, text, spans, instruction, schema, scope=scope, proposal=proposal)
+    if not session.plan.get("citation_recovery"):
+        return session.ask(key, payload, verify)
+    try:
+        return session.ask(key, payload, verify, reuse_citation_failure=True)
+    except CitationFailure:
+        # A fresh model decision selects from the same source. Never guess what a
+        # misquotation meant, or substitute similar wording for a missing quote.
+        source_units = citation_ids.units(text, spans)
+        id_schema = ID_MAP if schema is MAP_SCHEMA else ID_AUDIT if schema is AUDIT else ID_ANSWER
+        numbered = prompt(session, component, text, spans, instruction + "\n" + ID_INSTRUCTION,
+                          id_schema, scope=scope, proposal=proposal, source_units=source_units)
+        return session.ask(key + "-source-ids", numbered, lambda answer: verify(answer, source_units))
+
+
 def read_component(session, component, text, manifest, parts, budget, row):
     if len(parts) == 1:
         spans = parts
@@ -140,10 +206,8 @@ def read_component(session, component, text, manifest, parts, budget, row):
     else:
         anchors, overflow = [], False
         for i, (start, end) in enumerate(parts):
-            payload = prompt(session, component, text, [(start, end)], NOMINATE, MAP_SCHEMA,
-                             scope=f"Source block {i + 1} of {len(parts)}")
-            picked, more = session.ask(f"{component}-map-{i + 1}", payload,
-                                       lambda v: nominations(v, text[start:end], start))
+            picked, more = ask_stage(session, component, f"{component}-map-{i + 1}", text, [(start, end)],
+                                     manifest, NOMINATE, MAP_SCHEMA, scope=f"Source block {i + 1} of {len(parts)}")
             row["blocks_examined_for_evidence"] += 1
             anchors.extend(picked)
             overflow |= more
@@ -165,12 +229,10 @@ def read_component(session, component, text, manifest, parts, budget, row):
         scope = "Selected original excerpts after reading every source block. Other text is outside this view."
     row["decision_spans"] = spans
     row["decision_scope"] = scope
-    first = session.ask(f"{component}-read", prompt(session, component, text, spans, DECIDE, ANSWER, scope=scope),
-                        lambda v: ground(v, text, spans, manifest))
+    first = ask_stage(session, component, f"{component}-read", text, spans, manifest, DECIDE, ANSWER, scope)
     row["proposal"] = first
-    second = session.ask(f"{component}-review", prompt(session, component, text, spans, DECIDE + "\n" + CHALLENGE,
-                                                       AUDIT, scope=scope, proposal=first),
-                         lambda v: ground(v, text, spans, manifest, audit=True))
+    second = ask_stage(session, component, f"{component}-review", text, spans, manifest,
+                       DECIDE + "\n" + CHALLENGE, AUDIT, scope, proposal=first)
     row["challenge"] = second
     if second["verdict"] == "DISPUTES" or first["label"] != second["label"]:
         row["status"] = "READERS_DISAGREE"

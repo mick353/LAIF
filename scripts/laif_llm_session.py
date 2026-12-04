@@ -23,6 +23,14 @@ class ReadingFailure(RuntimeError):
     """This call has no accepted result. Retry with the same settings."""
 
 
+class CitationFailure(ReadingFailure):
+    """The generated answer needs its source citations recovered."""
+
+
+class SourceCitationError(ValueError):
+    """A validation callback could not match the model's source citations."""
+
+
 def _request(port, endpoint, payload=None):
     try:
         return reader.request(port, endpoint, payload)
@@ -89,6 +97,16 @@ def _nonfinite(value):
     raise ValueError(f"Invalid JSON constant {value}.")
 
 
+def _failure(key, attempts):
+    if not attempts:
+        return ReadingFailure(f"No accepted response is saved for {key}.")
+    kind = attempts[-1].get("failure_kind", "reading")
+    reasons = list(dict.fromkeys(attempt["reason"] for attempt in attempts))
+    message = reasons[0] if len(reasons) == 1 else f"Recorded rejections for {key}: " + " | ".join(reasons)
+    error = {"reading": ReadingFailure, "citation": CitationFailure, "integrity": ValueError}[kind]
+    return error(message)
+
+
 def _answer(response, model, options, budget, context, validate):
     if (not isinstance(response, dict) or response.get("model") != model or response.get("error")
             or response.get("done") is not True or response.get("done_reason") != "stop"):
@@ -132,6 +150,9 @@ class Session:
             self.plan = {"schema": PLAN_SCHEMA, "manifest_sha256": source_id, "model": model,
                          "model_digest": identity["model_digest"], "runtime_version": identity["version"],
                          "options": options, "components": list(components), "passage_bytes": passage_bytes}
+            # Older plans and their linked evidence keep the exact original digest.
+            if saved is None or "citation_recovery" in saved:
+                self.plan["citation_recovery"] = True
             if saved is None:
                 if (self.folder / "session-calls").exists() or (self.folder / "session-rejections").exists():
                     raise ValueError("Call records exist without their original session plan.")
@@ -176,25 +197,31 @@ class Session:
             return self._load(pointer)
 
     def _verify_call(self, saved, schema, key, request_digest):
+        response_digest = _digest(saved.get("response"))
+        if schema == REJECTION_SCHEMA and saved.get("stage") in ("preflight", "generation") and saved.get("response") is None:
+            response_digest = None
         if (saved.get("schema") != schema or saved.get("key") != key
                 or saved.get("plan_sha256") != self.plan_sha256 or saved.get("request_sha256") != request_digest
                 or _digest(saved.get("request")) != request_digest
-                or _digest(saved.get("response")) != saved.get("response_sha256")):
+                or response_digest != saved.get("response_sha256")):
             raise ValueError(f"Saved request or response identity differs for {key}.")
 
     def _rejections(self, key, request_digest):
         directory = self.folder / "session-rejections" / key
-        reasons = []
+        attempts = []
         for pointer in sorted(directory.glob("*.sha256")):
             saved = self._load(pointer)
             self._verify_call(saved, REJECTION_SCHEMA, key, request_digest)
-            if _digest(saved) != pointer.stem or not isinstance(saved.get("reason"), str):
+            if (_digest(saved) != pointer.stem or not isinstance(saved.get("reason"), str)
+                    or type(saved.get("attempt", 0)) is not int or saved.get("attempt", 0) < 0
+                    or saved.get("failure_kind", "reading") not in ("reading", "citation", "integrity")):
                 raise ValueError(f"Invalid saved rejection for {key}.")
-            if saved["reason"] not in reasons:
-                reasons.append(saved["reason"])
-        return reasons
+            attempts.append({"attempt": saved.get("attempt", 0), "reason": saved["reason"],
+                             "failure_kind": saved.get("failure_kind", "reading")})
+        # Ties from concurrent attempts and older unnumbered records retain digest order.
+        return sorted(attempts, key=lambda item: item["attempt"])
 
-    def ask(self, key, payload, validate):
+    def ask(self, key, payload, validate, *, reuse_citation_failure=False):
         if not isinstance(key, str) or not CALL_KEY.fullmatch(key):
             raise ValueError("Invalid reading call key.")
         if payload.get("model") != self.model or _digest(payload.get("options")) != _digest(self.plan["options"]):
@@ -211,29 +238,44 @@ class Session:
         if pointer.exists():
             saved = self._load(pointer)
         else:
-            reasons = self._rejections(key, request_digest)
-            if self.offline:
-                detail = " Recorded rejections: " + " | ".join(reasons) if reasons else ""
-                raise ReadingFailure(f"No accepted response is saved for {key}.{detail}")
-            if budget > self.options["num_ctx"] or len(reader.encoded(payload["format"])) > 65536:
-                raise ReadingFailure("The request exceeds the conservative input or structured-format budget.")
-            self._check_identity()
-            response = _request(self.port, "generate", payload)
+            attempts = self._rejections(key, request_digest)
+            citation_is_latest = bool(attempts) and attempts[-1]["failure_kind"] == "citation"
+            if self.offline or (reuse_citation_failure and citation_is_latest):
+                raise _failure(key, attempts)
             record = {"key": key, "plan_sha256": self.plan_sha256, "request": payload,
-                      "request_sha256": request_digest, "response": response, "response_sha256": _digest(response)}
+                      "request_sha256": request_digest, "response": None, "response_sha256": None}
+            stage = "preflight"
             try:
+                if budget > self.options["num_ctx"] or len(reader.encoded(payload["format"])) > 65536:
+                    raise ReadingFailure("The request exceeds the conservative input or structured-format budget.")
+                self._check_identity()
+                stage = "generation"
+                response = _request(self.port, "generate", payload)
+                record.update(response=response, response_sha256=_digest(response))
+                stage = "validation"
                 context = _checked_context(self.port, self.plan)
                 record["context_length"] = context
                 self._check_identity()
                 try:
                     result = _answer(response, self.model, self.options, budget, context, validate)
+                except SourceCitationError as exc:
+                    raise CitationFailure(f"No accepted reading for {key}: {exc}") from exc
                 except (ValueError, TypeError, KeyError, IndexError) as exc:
                     raise ReadingFailure(f"No accepted reading for {key}: {exc}") from exc
             except (ReadingFailure, ValueError) as exc:
-                rejection = {**record, "schema": REJECTION_SCHEMA, "reason": str(exc)}
+                kind = "reading"
+                if isinstance(exc, CitationFailure):
+                    kind = "citation"
+                elif isinstance(exc, ValueError):
+                    kind = "integrity"
+                number = attempts[-1]["attempt"] + 1 if attempts else 1
+                rejection = {**record, "schema": REJECTION_SCHEMA, "reason": str(exc), "stage": stage,
+                             "attempt": number, "failure_kind": kind}
                 ref = self.folder / "session-rejections" / key / (_digest(rejection) + ".sha256")
                 self._publish(ref, rejection)
-                raise
+                if kind == "integrity":
+                    raise
+                raise _failure(key, self._rejections(key, request_digest)) from exc
             record.update(schema=CALL_SCHEMA, result_sha256=_digest(result))
             saved = self._publish(pointer, record)
             if saved is record:

@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import laif_llm_session as session
+from scripts.laif_llm_review import review
 from scripts import laif_local_read as reader
 
 
@@ -145,7 +146,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(record["response"], self.runtime.response)
         self.assertEqual(record["request"]["prompt"], self.payload(live)["prompt"])
         self.assertEqual(pointer.stem, reader.sha(path.read_bytes()))
-        with self.assertRaisesRegex(session.ReadingFailure, "Recorded rejections:.*Unrecognised reading"):
+        with self.assertRaisesRegex(session.ReadingFailure, "Unrecognised reading"):
             self.ask(self.offline())
         with self.assertRaisesRegex(ValueError, "identity"):
             self.ask(live, prompt="changed prompt")
@@ -154,12 +155,118 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.ask(self.offline()), ["accepted", "yes"])
         self.assertEqual(json.loads(path.read_bytes()), record)
 
+    def test_replay_and_live_failures_match_after_each_rejected_generation(self):
+        live = self.live()
+        responses = [({'response': '{"answer":"no"}'}, "Unrecognised reading"),
+                     ({"done_reason": "length"}, "did not finish")]
+        received = []
+        for response, reason in responses:
+            self.runtime.response.update(response)
+            with self.assertRaises(session.ReadingFailure) as online:
+                self.ask(live)
+            with self.assertRaises(session.ReadingFailure) as replay:
+                self.ask(self.offline())
+            received.append(reason)
+            self.assertEqual(str(online.exception), str(replay.exception))
+            for text in received:
+                self.assertIn(text, str(replay.exception))
+            if len(received) == 1:
+                self.assertEqual(str(replay.exception), "No accepted reading for Q3.0-read: Unrecognised reading")
+
+    def test_runtime_outage_and_oversize_replay_without_inventing_a_response(self):
+        live = self.live()
+        for stage in ("preflight", "generation"):
+            with self.subTest(stage=stage):
+                payload = self.payload(live)
+                if stage == "preflight":
+                    payload["prompt"] = "😀" * 4000
+                    reason = "budget"
+                else:
+                    def unavailable(port, endpoint, data=None):
+                        if endpoint == "generate":
+                            raise OSError("Runtime connection lost")
+                        return self.runtime(port, endpoint, data)
+                    self.network.side_effect = unavailable
+                    reason = "Runtime connection lost"
+                key = f"Q3.0-{stage}"
+                with self.assertRaisesRegex(session.ReadingFailure, reason) as online:
+                    live.ask(key, payload, self.validate)
+                with self.assertRaisesRegex(session.ReadingFailure, reason) as replay:
+                    self.offline().ask(key, payload, self.validate)
+                self.assertEqual(str(online.exception), str(replay.exception))
+                pointer, = (self.folder / "session-rejections" / key).glob("*.sha256")
+                receipt = json.loads(self.object_path(pointer).read_bytes())
+                self.assertIsNone(receipt.get("response"))
+                self.assertIsNone(receipt.get("response_sha256"))
+                self.assertEqual(receipt["request"]["prompt"], payload["prompt"])
+                self.assertIn(reason, receipt["reason"])
+
+    def test_incomplete_document_report_replays_byte_for_byte(self):
+        original = self.folder.parent / "session-demo.txt"
+        original.write_text("The panel may reopen a decision on written request.", encoding="utf-8")
+        live = review(original, self.folder, self.runtime.model, 11434, 0, ["Q3.0"], passage_bytes=10500)
+        self.assertEqual(live["status"], "INCOMPLETE_READING")
+        self.network.side_effect = AssertionError("Unexpected online request during replay")
+        replay = review(original, self.folder, offline=True)
+        self.assertEqual(reader.encoded(live), reader.encoded(replay))
+
+    def test_old_plan_preserves_digest_across_online_resume_and_offline_replay(self):
+        live = self.live()
+        self.assertIs(live.plan["citation_recovery"], True)
+        old_plan = {k: v for k, v in live.plan.items() if k != "citation_recovery"}
+        pointer = self.folder / "session-plan.sha256"
+        pointer.unlink()
+        live._publish(pointer, old_plan)
+        reference = pointer.read_bytes()
+        old = self.live()
+        self.assertEqual(old.plan, old_plan)
+        self.assertEqual(self.ask(old), self.ask(self.offline()))
+        self.assertEqual(self.offline().plan, old_plan)
+        self.assertEqual(pointer.read_bytes(), reference)
+
+    def test_citation_validation_is_recoverable_and_only_reused_on_request(self):
+        live = self.live()
+        payload = self.payload(live)
+        def missing_quote(_):
+            raise session.SourceCitationError("Passage number or quoted text is invalid")
+        with self.assertRaises(session.CitationFailure) as original:
+            live.ask("cite", payload, missing_quote)
+        pointer, = (self.folder / "session-rejections/cite").glob("*.sha256")
+        record = json.loads(self.object_path(pointer).read_bytes())
+        self.assertEqual(record["failure_kind"], "citation")
+        with self.assertRaises(session.CitationFailure) as replay:
+            self.offline().ask("cite", payload, self.validate)
+        with self.assertRaises(session.CitationFailure) as reused:
+            live.ask("cite", payload, self.validate, reuse_citation_failure=True)
+        self.assertEqual(str(original.exception), str(replay.exception))
+        self.assertEqual(str(original.exception), str(reused.exception))
+        self.assertEqual(self.runtime.calls.count("generate"), 1)
+        with self.assertRaisesRegex(ValueError, "identity"):
+            live.ask("cite", {**payload, "prompt": "changed"}, self.validate, reuse_citation_failure=True)
+        self.assertEqual(live.ask("cite", payload, self.validate), ["accepted", "yes"])
+        self.assertEqual(self.runtime.calls.count("generate"), 2)
+
+    def test_latest_failure_type_controls_recovery_with_multiple_attempts(self):
+        live = self.live()
+        payload = self.payload(live)
+        for issue in (session.SourceCitationError, ValueError):
+            def reject(_):
+                raise issue("same reason")
+            with self.assertRaises(session.ReadingFailure) as fail:
+                live.ask("mixed", payload, reject)
+            with self.assertRaises(type(fail.exception)) as replay:
+                self.offline().ask("mixed", payload, self.validate)
+            self.assertIs(type(fail.exception), session.CitationFailure if issue == session.SourceCitationError else session.ReadingFailure)
+            self.assertEqual(str(fail.exception), str(replay.exception))
+        self.assertEqual(live.ask("mixed", payload, self.validate, reuse_citation_failure=True), ["accepted", "yes"])
+        self.assertEqual(self.runtime.calls.count("generate"), 3)
+
     def test_context_budget_counts_utf8_and_actual_loaded_capacity(self):
         live = self.live()
         with self.assertRaises(session.ReadingFailure):
-            self.ask(live, prompt="😀" * 4000)
+            live.ask("large-prompt", {**self.payload(live), "prompt": "😀" * 4000}, self.validate)
         with self.assertRaises(session.ReadingFailure):
-            self.ask(live, format={"description": "a" * 66000})
+            live.ask("large-format", {**self.payload(live), "format": {"description": "a" * 66000}}, self.validate)
         self.assertNotIn("generate", self.runtime.calls)
         for capacity in (1024, None):
             with self.subTest(capacity=capacity):
