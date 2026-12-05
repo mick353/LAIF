@@ -31,7 +31,8 @@ def verify_windows(record, text, planned):
     attempted = 0
     limit = method["max_windows"]
     require(limit is None or type(limit) is int and limit > 0, "Invalid saved window limit.")
-    blocked = method["model_digest"] is None
+    # Backend readings record how identity was established; a local server may have no weights digest.
+    blocked = method.get("identity_basis") is None if method.get("backend") else method["model_digest"] is None
     protocols = set()
     for expected, row in zip(planned, rows):
         wid, state = row["window_id"], row["status"]
@@ -63,8 +64,7 @@ def verify_windows(record, text, planned):
         protocols.add(protocol)
         require("reading_protocol" not in method or method["reading_protocol"] == protocol,
                 "The saved window and scan specify different reading profiles.")
-        payload = reader.make_payload(method["component_id"], passage, method["model"], method["options"], protocol)
-        require(receipt["method"]["request_sha256"] == reader.sha(reader.encoded(payload)),
+        require(receipt["method"]["request_sha256"] == reader.expected_request_sha256(method, method["component_id"], passage, protocol),
                 f"Window {wid} request differs from its recorded component, passage or model.")
     require(len(protocols) <= 1, "The scan combines different reader protocols.")
     return attempted

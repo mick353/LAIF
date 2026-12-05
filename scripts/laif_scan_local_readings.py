@@ -87,6 +87,19 @@ def runtime_identity(port, model):
     return {"model_digest": digest, "version": version}
 
 
+def _backend_method(backend):
+    """Scan method fields for a reading through laif_model_backend (local server, recorded Ollama or replay)."""
+    ident = backend.identity()
+    return {"runtime": ident["runtime"], "model": ident["model"], "backend": ident["backend"],
+            "identity_basis": ident["identity_basis"], "location": ident["location"],
+            "options": ident.get("options", {})}
+
+
+def _pinned(backend):
+    ident = backend.identity()
+    return {"model_digest": ident.get("model_digest"), "version": ident.get("version")}
+
+
 def verify_receipt(receipt, row, text, source, method):
     if (receipt["schema"] != "laif.local-documentary-reading.v1"
             or receipt["status"] != "PROVISIONAL_REVIEW_REQUIRED"
@@ -148,8 +161,7 @@ def verify_request(receipt, row, text, source, method):
     if protocol != method["reading_protocol"]:
         raise IdentityError("Window reading profile differs from this scan.")
     passage = text[row["start_offset"]:row["end_offset"]]
-    payload = reader.make_payload(method["component_id"], passage, method["model"], method["options"], protocol)
-    if receipt["method"]["request_sha256"] != reader.sha(reader.encoded(payload)):
+    if receipt["method"]["request_sha256"] != reader.expected_request_sha256(method, method["component_id"], passage, protocol):
         raise IdentityError("Window request differs from this passage, component or model.")
 
 
@@ -177,7 +189,7 @@ def previous_readings(path, original, source, method):
 
 def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
-         checkpoint=None, resume_from=None, progress=None):
+         checkpoint=None, resume_from=None, progress=None, backend=None):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
@@ -185,6 +197,8 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
+    if backend is not None:
+        model = backend.identity()["model"]
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -203,6 +217,8 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
               "scanner_sha256": sha256_file(Path(__file__)),
               "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
               "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
+    if backend is not None:
+        method.update(_backend_method(backend))
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
               "extracted_text_sha256": None, "extractor": "builtin",
               "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
@@ -228,7 +244,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     pinned = None
     if any(row["status"] == "pending" for row in windows):
         try:
-            pinned = runtime_identity(port, model)
+            pinned = _pinned(backend) if backend is not None else runtime_identity(port, model)
             method.update(pinned)
         except READ_ERRORS as exc:
             blocked = f"Could not identify the requested local model and runtime: {exc}"
@@ -273,7 +289,10 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         if progress:
             progress(row, len(windows), "reading")
         try:
-            receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
+            if backend is not None:
+                receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol)
+            else:
+                receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
             verify_request(receipt, row, text, source, method)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
@@ -295,7 +314,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             raise IdentityError("Original source bytes changed during the scan.")
         if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
             raise IdentityError("Reader or scanner code changed during the scan.")
-        if pinned is not None and runtime_identity(port, model) != pinned:
+        if pinned is not None and (_pinned(backend) if backend is not None else runtime_identity(port, model)) != pinned:
             raise IdentityError("Installed model digest or runtime version changed during the scan.")
     except READ_ERRORS as exc:
         report["integrity_errors"].append(str(exc))
@@ -320,7 +339,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Original UTF-8 .txt, .md or .markdown file")
     parser.add_argument("--component", choices=sorted(reader.COMPONENTS), required=True)
-    parser.add_argument("--model", required=True, help="Exact installed local Ollama tag")
+    parser.add_argument("--model", required=True, help="Exact installed Ollama tag, or the model id a local server lists")
     parser.add_argument("--output", type=Path, required=True, help="New JSON file in an existing directory")
     parser.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES,
                         help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
@@ -334,6 +353,8 @@ def main(argv=None):
     parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
+    from scripts import laif_model_backend
+    laif_model_backend.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
         if os.path.lexists(args.output):
@@ -355,10 +376,16 @@ def main(argv=None):
                   file=sys.stderr, flush=True)
 
         progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
+        backend = None
+        if args.backend != "ollama" or args.records:
+            options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
+            if args.gpu_layers is not None:
+                options["num_gpu"] = args.gpu_layers
+            backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
                           args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
-                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress)
+                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
         if "processing_history" in report:

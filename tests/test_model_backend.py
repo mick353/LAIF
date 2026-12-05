@@ -39,7 +39,7 @@ class StubServer:
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 state.requests.append((self.path, body, self.headers.get("Authorization")))
-                text = json.dumps(ANSWER) if content is None else content
+                text = json.dumps(ANSWER) if content is None else content(body) if callable(content) else content
                 self._send({"choices": [{"message": {"content": text}, "finish_reason": finish}],
                             "usage": {"prompt_tokens": 100, "completion_tokens": 40}})
 
@@ -139,3 +139,51 @@ class ModelBackendTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackendScanTests(unittest.TestCase):
+    """Whole-document scans through the backend layer: live, recorded, replayed and reviewed offline."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.dir = Path(scratch.name)
+        self.path = self.dir / "policy.txt"
+        self.path.write_text("We give reasons.\nThe board meets monthly.\nWe give reasons.\n", encoding="utf-8")
+        def answer(body):
+            if "We give reasons." in body["messages"][1]["content"]:
+                return json.dumps({"label": "EXPLICIT", "reason": "Reasons are given.",
+                                   "evidence": [{"direction": "EXPLICIT", "quote": "We give reasons."}]})
+            return json.dumps({"label": "UNRESOLVED", "reason": "Not about reasons.", "evidence": []})
+        self.server = StubServer(content=answer)
+        self.addCleanup(self.server.close)
+
+    def scan(self, backend):
+        from scripts import laif_scan_local_readings as scanner
+        return scanner.scan(self.path, "A.1.2", "unused", window_bytes=26, backend=backend)
+
+    def test_scan_records_replays_and_verifies_offline(self):
+        from scripts import laif_review_local_scan as review
+        records = self.dir / "records.jsonl"
+        live = mb.RecordingBackend(mb.LocalServerBackend(self.server.url, "stub-model", options={"seed": 42}), records)
+        first = self.scan(live)
+        self.assertEqual(first["coverage"]["windows_planned"], 3)
+        self.assertEqual(first["status"], "PROVISIONAL_REVIEW_REQUIRED")
+        self.assertEqual(first["method"]["backend"], "local-server")
+        self.assertEqual(first["coverage"]["accepted_window_opinion_counts"], {"EXPLICIT": 2, "UNRESOLVED": 1})
+        review.verify(first, self.path)
+        self.server.close()
+        replay_a = self.scan(mb.ReplayBackend(records))
+        replay_b = self.scan(mb.ReplayBackend(records))
+        self.assertEqual(json.dumps(replay_a, sort_keys=True), json.dumps(replay_b, sort_keys=True))
+        self.assertEqual(replay_a["status"], "PROVISIONAL_REVIEW_REQUIRED")
+        self.assertEqual([w["receipt"]["reading"] for w in replay_a["windows"] if w["status"] == "read"],
+                         [w["receipt"]["reading"] for w in first["windows"] if w["status"] == "read"])
+        review.verify(replay_a, self.path)
+
+    def test_edited_backend_receipt_fails_offline_review(self):
+        from scripts import laif_review_local_scan as review
+        report = self.scan(mb.LocalServerBackend(self.server.url, "stub-model"))
+        report["windows"][0]["receipt"]["method"]["request_sha256"] = "0" * 64
+        with self.assertRaises(Exception):
+            review.verify(report, self.path)
