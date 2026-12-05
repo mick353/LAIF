@@ -164,9 +164,9 @@ def _check_shared_extraction(run, source_hash, files):
     if methods[1].get("method_sha256") != method_hash:
         raise ExportError("Report and research automatic methods differ.")
 
-    def exact_quote(record, start_field, end_field):
+    def exact_quote(record, start_field, end_field, text_field="exact_quote"):
         start, end = record.get(start_field), record.get(end_field)
-        quote = record.get("exact_quote")
+        quote = record.get(text_field)
         if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
                 or not isinstance(quote, str) or text[start:end] != quote):
             raise ExportError("An evidence quotation differs from the retained extracted text.")
@@ -185,6 +185,10 @@ def _check_shared_extraction(run, source_hash, files):
                     span = exact_quote(witness, "start_char", "end_char")
                     if hashlib.sha256(span[2].encode("utf-8")).hexdigest() != witness.get("quote_sha256"):
                         raise ExportError("An automatic quotation does not match its SHA-256.")
+                    for wording in _mapping(witness.get("operative_wording", {}), "Operative wording").values():
+                        subspan = exact_quote(_mapping(wording, "Operative wording span"), "start_char", "end_char", "text")
+                        if not span[0] <= subspan[0] < subspan[1] <= span[1]:
+                            raise ExportError("A wording span lies outside its witness quotation.")
                     witnesses.add(span)
     count = len(quote_bank) + len(witnesses)
     if type(checks.get("quotes_checked")) is not int or checks["quotes_checked"] != count:
