@@ -286,7 +286,8 @@ class LinkedEvidenceTests(unittest.TestCase):
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [3], "more_for_review": False}
         comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
-        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison,
+        effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3]}
+        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect,
                                 method=linked.RECONCILED_METHOD)
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
@@ -331,6 +332,25 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
         self.assertNotIn("provisional_label", row)
         self.assertEqual(row["remedy_exclusion_comparison"]["recovery"], ungrounded)
+
+    def test_remedy_denial_requires_a_direct_effect_on_redress(self):
+        self.doc.write_text(self.text.replace("Tras esa divulgación, el visitante no tiene derecho a exigir el retiro.",
+                                               "El operador no es responsable de una divulgación en el extranjero."),
+                            encoding="utf-8")
+        support = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Remedy follows the failure.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        effect = {"effect": "OTHER_EFFECT", "source_ids": [3]}
+        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect,
+                                method=linked.RECONCILED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertEqual(row["remedy_exclusion_comparison"]["relation"], "OTHER_EFFECT")
+        asked = json.loads(self.requests[-1]["prompt"])
+        self.assertEqual([item["source_id"] for item in asked["source_passages"][0]["units"]], [3])
+        self.assertNotIn("remedy_chain", asked)
 
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)

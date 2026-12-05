@@ -372,6 +372,38 @@ carve-out. If they address different failures or distinct processes, identify
 both processes. Use UNCLEAR if the original words cannot support the comparison."""
 
 
+CHECK_DENIAL_EFFECT = """Read only these numbered provisions. Determine what
+they expressly remove. Choose REDRESS_WITHHELD when the words directly bar a
+substantive remedy, such as a refund, repair, restoration or compensation, or
+state an equivalent withdrawal of relief. Include the words that actually
+remove the relief and any necessary class or list introduction. A statement
+about fault, responsibility for an event, scope of a service, billing or
+administrative processing may be material but does not itself say what relief
+is refused. For such a statement choose OTHER_EFFECT. Choose UNCLEAR if the
+supplied clauses are fragments or if they depend on an omitted provision.
+Use original source IDs for the stated effect."""
+
+
+def check_denial_effect(session, component, text, spans, scope, request, numbered, verified):
+    direct_ids = verified["restriction_ids"]
+    ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+    form = schema({"effect": {"type": "string", "enum": ["REDRESS_WITHHELD", "OTHER_EFFECT", "UNCLEAR"]},
+                   "source_ids": {**ids, "items": {"type": "integer", "enum": direct_ids}}})
+    payload, data = mechanism.numbered_request(session, component, text, spans, CHECK_DENIAL_EFFECT,
+                                               form, scope, request, numbered)
+    for passage in data["source_passages"]:
+        passage["units"] = [unit for unit in passage["units"] if unit["source_id"] in direct_ids]
+
+    def validate(value):
+        value = fields(value, form)
+        selected = source_ids(value["source_ids"], len(numbered))
+        if set(selected).difference(direct_ids):
+            raise ValueError("The effect check can cite only the supplied exclusion clauses.")
+        return value
+
+    return mechanism.ask(session, f"{component}-remedy-exclusion-effect", payload, data, validate)
+
+
 def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness):
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
     form = schema({
@@ -411,11 +443,19 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         common = set(active["restriction_ids"]).intersection(checked["restriction_ids"], focus)
         if grounded(checked) and active["relation"] == checked["relation"] and common:
             relation = active["relation"]
+    direct_effect = None
+    if relation == "DENIAL":
+        direct_effect = check_denial_effect(session, component, text, spans, scope, request, numbered, checked)
+        if not direct_effect["source_ids"] or direct_effect["effect"] == "UNCLEAR":
+            relation = "UNCLEAR"
+        elif direct_effect["effect"] == "OTHER_EFFECT":
+            relation = "OTHER_EFFECT"
     citations = proposed["restriction_ids"] + proposed["relationship_ids"]
     for review in (recovery, checked):
         if review is not None:
             citations += review["restriction_ids"] + review["relationship_ids"]
     return {"relation": relation, "proposal": proposed, "recovery": recovery, "verification": checked,
+            "direct_effect": direct_effect,
             "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
 
 
@@ -507,7 +547,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             row["remedy_exclusion_comparison"] = compared
             if compared["relation"] == "DENIAL":
                 accepted["CONTRARY"] = [witness(index, "CONTRARY")
-                                        for index in compared["verification"]["restriction_ids"]]
+                                        for index in compared["direct_effect"]["source_ids"]]
             partial = partial or compared["relation"] == "UNCLEAR"
         elif focus and "CONTRARY" not in accepted:
             required = required_parts(component, False, parts, restriction, complete=True, routes=True)

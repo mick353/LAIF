@@ -369,6 +369,8 @@ For this method's remedy question, the plain-text report uses original quotation
 
 Use `--method linked-evidence-reconciled` to check whether an apparent exception changes the same remedy. It requires original clauses from both the remedy and the candidate exception for any firm disposition. The exclusion can rely on a failure condition inherited from the remedy rule. If a comparison lacks one of its citations, the reader rechecks it once. The finding stays open for review when the model checks disagree on the effect or cited exclusion.
 
+A check of the exclusion wording also distinguishes express denial of relief from a statement about fault or responsibility. Restriction passages and their review status remain visible.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

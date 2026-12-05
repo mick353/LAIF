@@ -374,6 +374,7 @@ def display(result):
                 "DENIAL": "The source check confirmed that an express exclusion removes redress in a stated case.",
                 "TERMS_ONLY": "The cited text sets conditions on redress.",
                 "OUTSIDE_SCOPE": "The cited exclusion concerns a different scope.",
+                "OTHER_EFFECT": "The cited clause states another effect. Its words do not expressly withdraw the remedy.",
                 "UNCLEAR": "The relationship between the cited exclusion and this remedy needs review.",
             }
             lines.append("  Exclusion comparison — " + notes[comparison["relation"]])
