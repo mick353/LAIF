@@ -363,6 +363,8 @@ Use `--method linked-evidence-qualified` to show original eligibility, deadline 
 
 Use `--method linked-evidence-scoped` to withhold a remedy headline when an apparent source exclusion is also identified as operative in the opposing review but the review cannot complete the link. The report marks candidate exclusions as leads until the relation is verified.
 
+For this method's remedy question, the plain-text report uses original quotations and shows the outcome of the evidence checks. Model-generated explanations remain in the structured audit record for troubleshooting. Consult the original quoted conditions for eligibility, deadlines and exclusions.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

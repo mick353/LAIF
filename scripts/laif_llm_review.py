@@ -278,6 +278,12 @@ def read_component(session, component, text, manifest, parts, budget, row):
         row["provisional_label"] = first["label"]
 
 
+def remedy_proof_note(check):
+    if (check["object"], check["connection"], check["force"]) == ("SAME", "MATCH", "OPERATIVE"):
+        return "The source check supported the connection."
+    return "The source check could not confirm that these clauses establish the proposal."
+
+
 def display(result):
     lines = ["LAIF local document review", result["meaning"],
              f"Source {result['source_sha256']} | Model {result['model']}",
@@ -300,8 +306,17 @@ def display(result):
         "EVIDENCE_EXCEEDS_CONTEXT": "The selected evidence exceeds the space available for a joint reading",
         "INCOMPLETE_READING": "The model review was interrupted or its output could not be verified",
     }
+    chain_notes = {
+        "LINKED": "The cited clauses were proposed as a connected chain.",
+        "MISSING": "The reader found no complete connection.",
+        "SEPARATE": "The cited clauses did not establish the same case.",
+        "PARTIAL_CHAIN": "Unfilled evidence roles require review.",
+    }
     for row in result["components"]:
         lines.extend(["", f"{row['component']} | {row['question']}", descriptions[row["status"]]])
+        scoped_remedy = result.get("method") == linked_evidence.SCOPED_METHOD and row["component"] == "Q1.2"
+        if scoped_remedy:
+            lines.append("Check the quoted provisions for the remedy, eligibility, deadlines and any exclusions.")
         if "error" in row:
             lines.append(row["error"])
         if "decision_scope" in row:
@@ -325,7 +340,8 @@ def display(result):
                 check = row[key]
                 if "source_roles" in check:
                     title = "Support proposal" if key == "support" else "Restriction proposal"
-                lines.append(f"{title} — {check['reason']}")
+                note = chain_notes[check["result"]] if scoped_remedy else check["reason"]
+                lines.append(f"{title} — {note}")
                 if "source_roles" in check:
                     for role, citations in check["source_roles"].items():
                         title = role.replace("_", " ").capitalize()
@@ -336,18 +352,22 @@ def display(result):
                     source_id = f" Source {witness['source_id']}" if "source_roles" in check else ""
                     lines.extend([f"  [{place}]{source_id}", witness["quote"]])
         for key, proof in row.get("proof_verification", {}).items():
-            lines.append(f"  {key.capitalize()} verification — {proof['reason']}")
+            note = remedy_proof_note(proof) if scoped_remedy else proof["reason"]
+            lines.append(f"  {key.capitalize()} verification — {note}")
             for witness in proof["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
         if "restriction_qualification_recheck" in row:
             checked = row["restriction_qualification_recheck"]
-            lines.append(f"  Exclusion recheck — {checked['reason']}")
+            note = chain_notes[checked["result"]] if scoped_remedy else checked["reason"]
+            lines.append(f"  Exclusion recheck — {note}")
             for witness in checked["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
             if "scope_restriction_verification" in row:
-                lines.append("  Exclusion evidence check — " + row["scope_restriction_verification"]["reason"])
+                verification = row["scope_restriction_verification"]
+                note = remedy_proof_note(verification) if scoped_remedy else verification["reason"]
+                lines.append("  Exclusion evidence check — " + note)
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():

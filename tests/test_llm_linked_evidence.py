@@ -249,6 +249,23 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["provisional_label"], "EXPLICIT")
         self.assertNotIn("unresolved_exclusion_source_ids", row)
 
+    def test_scoped_remedy_display_uses_original_terms_when_model_prose_disagrees(self):
+        original_deadline = "El plazo es de 30 días hábiles."
+        self.doc.write_text(self.text + original_deadline + "\n", encoding="utf-8")
+        misleading = "Every visitor must claim within 30 calendar days."
+        verified = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": misleading, "source_ids": [2]}
+        scope = {"eligible_people": [1], "claim_conditions": [], "deadlines": [4],
+                 "excluded_cases": [3], "more_for_review": False}
+        partial = {**OPEN, "operation": [3], "reason": misleading}
+        result = self.run_local({**POSITIVE, "reason": misleading}, {**OPEN, "reason": misleading},
+                                {"support": verified}, scope, partial, method=linked.SCOPED_METHOD)
+        display = review.display(result)
+        self.assertIn(original_deadline, display)
+        self.assertIn("A possible restriction remains for source review.", display)
+        self.assertNotIn(misleading, display)
+        self.assertEqual(result["components"][0]["support"]["reason"], misleading)
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}
