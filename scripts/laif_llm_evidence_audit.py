@@ -7,7 +7,9 @@ from scripts.laif_llm_session import SourceCitationError
 
 METHOD = "evidence-audit"
 SCOPE_METHOD = "evidence-audit-v2"
-METHODS = (METHOD, SCOPE_METHOD)
+BOUNDED_METHOD = "evidence-audit-v3"
+SCOPE_METHODS = (SCOPE_METHOD, BOUNDED_METHOD)
+METHODS = (METHOD, *SCOPE_METHODS)
 READ = """Read the supplied numbered source units for the named component. Identify
 the rule or arrangement, who acts, what the actor can or must do, and when.
 Select up to three unit IDs for a provision supplying the component and up to
@@ -69,11 +71,21 @@ SCOPE_CHECK = schema({**CHECK["properties"], "shared_scope": {
     "type": "string", "enum": ["SAME", "DIFFERENT", "UNCLEAR"]}})
 
 
+def bounded_check(reading):
+    directions = {citation["direction"] for citation in reading["evidence"]}
+    status = {"type": "string", "enum": list(ASSESSMENT[:-1])}
+    fields = {side: status for side, direction in (("supports", "EXPLICIT"), ("excludes", "CONTRARY"))
+              if direction in directions}
+    return schema({**fields, "shared_scope": SCOPE_CHECK["properties"]["shared_scope"],
+                   "reason": {"type": "string", "minLength": 1, "maxLength": 420}})
+
+
 def reason(value, shape):
     if not isinstance(value, dict) or set(value) != set(shape["required"]):
         raise ValueError("Unexpected fields in the model response.")
     explanation = value["reason"]
-    if not isinstance(explanation, str) or not 1 <= len(explanation.strip()) <= 1800:
+    limit = shape["properties"]["reason"].get("maxLength", 1800)
+    if not isinstance(explanation, str) or not 1 <= len(explanation.strip()) <= limit:
         raise ValueError("The model must provide a bounded explanation.")
     return explanation.strip()
 
@@ -101,8 +113,13 @@ def opinion(value, text, spans, source_units, locate, *, scoped=False):
     return {"label": label, "reason": explanation, "evidence": evidence}
 
 
-def audit(value, reading, *, scoped=False):
-    explanation = reason(value, SCOPE_CHECK if scoped else CHECK)
+def audit(value, reading, *, scoped=False, bounded=False):
+    shape = bounded_check(reading) if bounded else SCOPE_CHECK if scoped else CHECK
+    explanation = reason(value, shape)
+    if bounded:
+        # An omitted direction was never asserted. The model only hears about
+        # decisions it needs to make, and consumers retain the same output shape.
+        value = {"supports": "NOT_ASSERTED", "excludes": "NOT_ASSERTED", **value}
     if scoped and value["shared_scope"] not in ("SAME", "DIFFERENT", "UNCLEAR"):
         raise ValueError("Invalid comparison of reading scope.")
     directions = {w["direction"] for w in reading["evidence"]}
@@ -119,7 +136,9 @@ def audit(value, reading, *, scoped=False):
 
 def adjudicate(session, component, text, spans, scope, request, locate, row):
     numbered = units(text, spans)
-    scoped = session.plan.get("method") == SCOPE_METHOD
+    method = session.plan.get("method")
+    scoped = method in SCOPE_METHODS
+    bounded = method == BOUNDED_METHOD
     extra = (" A single source unit may be specified in both arrays only when it separately grants "
              "the protection and expressly withholds it for a defined case." if scoped else "")
 
@@ -145,8 +164,14 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         row["status"] = "UNRESOLVED"
         return
     if scoped:
-        checked = ask("evidence-audit", VERIFY + "\n" + COMPARE, SCOPE_CHECK,
-                      lambda v: audit(v, first, scoped=True), proposal=first, comparison=second)
+        shape = bounded_check(first) if bounded else SCOPE_CHECK
+        instruction = VERIFY + "\n" + COMPARE
+        if bounded:
+            instruction += ("\nOnly evaluate the directions listed in the output schema. "
+                            "Explain the decisive source language or missing link in one or two short sentences, "
+                            "at most 420 characters. Avoid repeating the proposal.")
+        checked = ask("evidence-audit", instruction, shape,
+                      lambda v: audit(v, first, scoped=True, bounded=bounded), proposal=first, comparison=second)
     else:
         checked = ask("evidence-audit", VERIFY, CHECK, lambda v: audit(v, first), proposal=first)
     row["evidence_audit"] = checked

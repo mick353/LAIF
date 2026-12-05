@@ -95,6 +95,19 @@ class EvidenceAudit(unittest.TestCase):
         self.assertEqual(row["provisional_label"], "MIXED")
         self.assertEqual({entry["source_id"] for entry in row["proposal"]["evidence"]}, {1})
 
+    def test_bounded_check_only_requests_directions_the_proposal_asserts(self):
+        firm = {**MIXED, "excludes": []}
+        check = {"supports": "SUPPORTED", "shared_scope": "SAME", "reason": "Both identify the same power."}
+        result = self.run_live(firm, firm, check, method=protocol.BOUNDED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertEqual(row["evidence_audit"]["excludes"], "NOT_ASSERTED")
+        reading = row["proposal"]
+        with self.assertRaisesRegex(ValueError, "Unexpected fields"):
+            protocol.audit({**check, "excludes": "INSUFFICIENT"}, reading, scoped=True, bounded=True)
+        with self.assertRaisesRegex(ValueError, "bounded explanation"):
+            protocol.audit({**check, "reason": "x" * 421}, reading, scoped=True, bounded=True)
+
     def test_audit_cannot_add_a_direction(self):
         with self.assertRaises(ValueError):
             protocol.audit({"supports": "SUPPORTED", "excludes": "SUPPORTED", "reason": "Added a direction."},

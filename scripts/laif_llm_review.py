@@ -226,7 +226,7 @@ def read_component(session, component, text, manifest, parts, budget, row):
             row["status"] = "NO_PASSAGES_SELECTED"
             return
         try:
-            context = complete_line_context if session.plan.get("method") == evidence_audit.SCOPE_METHOD else evidence_context
+            context = complete_line_context if session.plan.get("method") in evidence_audit.SCOPE_METHODS else evidence_context
             spans = context(text, anchors, budget)
         except ValueError:
             row["status"] = "EVIDENCE_EXCEEDS_CONTEXT"

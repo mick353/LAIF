@@ -224,7 +224,7 @@ def main(argv=None):
             sub.add_argument("--port", type=int, default=11434)
             sub.add_argument("--gpu-layers", type=int)
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS)
-            sub.add_argument("--method", choices=("evidence-audit", "evidence-audit-v2"),
+            sub.add_argument("--method", choices=("evidence-audit", "evidence-audit-v2", "evidence-audit-v3"),
                              help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")
