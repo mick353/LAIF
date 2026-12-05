@@ -10,6 +10,18 @@ MAX_UNIT_BYTES = 380
 _SENTENCE_END = re.compile(r"""(?:[.!?]+["'”’»)\]]*(?=\s|$)|[。！？]+["'”’»）)\]]*)""")
 _LIST_PREFIX = re.compile(r"\s*(?:\d+(?:\.\d+)*|[A-Za-z])\.")
 
+# The opt-in protocol keeps legacy catalogues stable. Unicode decimal digits
+# cover localized enumerators. Marks that end sentences without a following
+# space remain separate from periods used inside decimals and section numbers.
+_CLOSING = r"""["'”’»›)\]）］】〕》〉」』]*"""
+_BIDI_MARKS = r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]*"
+_MULTILINGUAL_SENTENCE_END = re.compile(
+    rf"(?:[.!?．]+{_CLOSING}{_BIDI_MARKS}(?=\s|$)|[。！？؟۔।॥]+[!?]*{_CLOSING}{_BIDI_MARKS})"
+)
+_MULTILINGUAL_LIST_PREFIX = re.compile(
+    rf"\s*{_BIDI_MARKS}(?:\d+(?:[.．٫]\d+)*|[^\W\d_])[.．۔।॥]{_BIDI_MARKS}"
+)
+
 
 def _check_spans(text, spans):
     previous = 0
@@ -41,16 +53,18 @@ def _bounded(text, start, end):
             yield left, right
 
 
-def units(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """Split each parent passage independently. Whitespace between units is omitted."""
+def units(text: str, spans: list[tuple[int, int]], *, multilingual: bool = False) -> list[tuple[int, int]]:
+    """Split parent passages without rewriting their source text."""
     _check_spans(text, spans)
+    sentence_end = _MULTILINGUAL_SENTENCE_END if multilingual else _SENTENCE_END
+    list_prefix = _MULTILINGUAL_LIST_PREFIX if multilingual else _LIST_PREFIX
     result = []
     for left, right in spans:
         line_start = left
         for line in text[left:right].splitlines(keepends=True):
             sentence_start = 0
-            for mark in _SENTENCE_END.finditer(line):
-                if _LIST_PREFIX.fullmatch(line, sentence_start, mark.end()):
+            for mark in sentence_end.finditer(line):
+                if list_prefix.fullmatch(line, sentence_start, mark.end()):
                     continue
                 result.extend(_bounded(text, line_start + sentence_start, line_start + mark.end()))
                 sentence_start = mark.end()
