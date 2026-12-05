@@ -229,9 +229,22 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None,
             "usage": {k: response.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")}}
 
 
+def backend_request_sha256(component, passage, protocol):
+    """Request identity used by backend readings: everything the model is asked."""
+    from scripts.laif_model_backend import canonical
+    return sha(canonical({"system": INSTRUCTION, "prompt": make_prompt(component, passage, protocol), "schema": SCHEMA}))
+
+
+def expected_request_sha256(method, component, passage, protocol):
+    """Recompute a saved reading's request hash for either the Ollama path or a backend reading."""
+    if method.get("backend"):
+        return backend_request_sha256(component, passage, protocol)
+    return sha(encoded(make_payload(component, passage, method["model"], method["options"], protocol)))
+
+
 def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL):
     """Same reading through any backend in laif_model_backend (local chat-completions server, replay or recorded Ollama)."""
-    from scripts.laif_model_backend import BackendError, canonical
+    from scripts.laif_model_backend import BackendError
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
     _, passage, source = read_passage(path, first, last)
@@ -249,7 +262,7 @@ def assess_with_backend(path, component, backend, first=None, last=None, protoco
                        "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
                        "reading_protocol": protocol, "options": identity.get("options", {}),
                        "script_sha256": sha(Path(__file__).read_bytes()),
-                       "request_sha256": sha(canonical({"system": INSTRUCTION, "prompt": prompt, "schema": SCHEMA})),
+                       "request_sha256": backend_request_sha256(component, passage, protocol),
                        "system_prompt_sha256": sha(INSTRUCTION.encode())},
             "usage": answer.get("usage", {})}
 

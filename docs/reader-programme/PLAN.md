@@ -75,9 +75,14 @@ failure. A reader failure is reported as a failure and the run is incomplete.
      llama.cpp server, LM Studio or vLLM). Documents never leave the machine.
      The model is pinned by name and digest. Hardware profiles (laptop and
      workstation) are chosen by benchmark.
-  2. **Hosted**: not built. The repository currently forbids external AI API
-     code (`test_phase_3z_no_external_ai_api_network_patterns_added`). It needs
-     an owner decision (D2) before it is added.
+  2. **Bring your own cloud AI**: later and opt-in (owner decision D2,
+     5 December 2026). It is added after the core reader works:
+     - the user supplies their own key in an environment variable;
+     - each run gives an explicit notice that the document leaves the machine;
+     - every answer is sealed in a record;
+     - each provider and model is scored before it is called supported.
+
+     The no-external-AI-API test is narrowed to that one adapter.
   3. **Replay**: reads sealed reading records. It is used by tests, the
      release gate, report regeneration and anyone checking a published result.
      It needs no model.
@@ -175,6 +180,6 @@ The open decisions, with their status, are tracked in
 [PROGRESS.md](PROGRESS.md):
 
 - Confirm the pass marks.
-- Confirm local-only reading, or lift the no-external-AI-API invariant for an opt-in hosted backend.
+- (Decided D2: local by default; opt-in bring-your-own cloud AI later.)
 - Name the second annotator, or the source of annotators.
 - Choose which use-case domains the first held-out round covers.

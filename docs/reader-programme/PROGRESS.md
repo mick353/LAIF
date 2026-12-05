@@ -44,7 +44,7 @@ As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
 | P1 Structure | Partly done on main | #177: heading and list-introduction chain for TXT/MD/DOCX/PDF quotations, as a review navigation tool. Unmarked clause captions, Word auto-numbering and visual PDF hierarchy are open. Not yet feeding the reader as L0. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
-| P3 backend interface | Done for the single-passage reader (#185) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Tested against a stub server only; no real non-Ollama model has been run. The scan tool and #182 still call Ollama directly. |
+| P3 backend interface | Done for the single-passage reader (#185) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P6 Held-out round | Not started | Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
@@ -72,13 +72,7 @@ As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
 - [x] Put the plan and tracker on main (#183).
 - [x] P6 tooling: common scorer with sealed pass marks (`laif_reader_eval.py`).
 - [x] P3: backend interface and replay for `laif_local_read.py`.
-- [ ] **Next step.** Move `laif_scan_local_readings.py` onto `laif_model_backend`. Notes from the 2026-12-05 inspection:
-  - `scan()` calls `reader.assess(...)` per window. Switch it to `reader.assess_with_backend(...)` when a backend is given. Keep the Ollama path byte-identical, so existing scans and resume (#171) are unaffected.
-  - `runtime_identity(port, model)` and the post-run identity check must use `backend.identity()`.
-  - `verify_request()` recomputes the Ollama payload hash with `make_payload`. Backend readings record `request_sha256` over `{system, prompt, schema}`, so add a matching branch keyed on `method["backend"]`.
-  - `verify_receipt()` compares `runtime` and `version`. Backend receipts carry these, but `version` is `None` for local servers, so check that `None` round-trips.
-  - `scripts/laif_review_local_scan.py::verify` and `laif_scan_checkpoint.py` replay checks need the same branch.
-  - Tests: extend `tests/test_scan_local_readings.py` with a stub server (see `tests/test_model_backend.py::StubServer`), plus a record/replay round trip of a two-window scan.
+- [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [ ] Then: the #182 session (`laif_llm_session.py`, on the `codex/whole-document-evidence-reader` branch) calls Ollama through `reader.request`. Route its `_request` and generation through a backend after #182 is reviewed or merged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
@@ -97,7 +91,7 @@ As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
 | ID | Question | Recommendation | Status |
 |---|---|---|---|
 | D1 | Pass marks (PLAN §4) | As proposed | Open |
-| D2 | Default reader backend | Local (Ollama or a local chat-completions server). A hosted option would break an existing repository invariant: `test_phase_3z_no_external_ai_api_network_patterns_added` forbids external AI API code. It needs an explicit owner decision before anyone adds it. | Open |
+| D2 | Default reader backend | **Decided 2026-12-05 by the owner.** Local by default: Ollama or a local chat-completions server. Once the core reader works, add an opt-in bring-your-own cloud AI backend with these rules: the user's key in an environment variable; an explicit per-run notice that the document leaves the machine; sealed records; each provider and model scored against the pass marks before it is called supported. The no-external-AI-API test is then narrowed to that one adapter, off by default and never used by the gate. | Decided |
 | D3 | Second annotator source | Owner to name | Open |
 | D4 | Domains for held-out round 1 | AI governance, public administration, finance/consumer, health, organisational policy | Open |
 
@@ -124,3 +118,4 @@ As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
 | 2026-12-05 | Claude | Common reader scorer and importer, tests, EVALUATION.md | Next: P3 backend interface | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Model backend interface (Ollama, OpenAI-compatible, replay, sealed records) for the single-passage reader | Scan and #182 still Ollama-only | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #184 (scorer) and #185 (backend interface); wrote scan-migration notes | Scan migration not started; notes under Next actions | main @ `d68535d` |
+| 2026-12-05 | Claude | D2 recorded (local default, bring-your-own cloud AI later); scan, review and checkpoint moved onto the backend layer | #182 session still Ollama-only | `claude/provision-reader-heldout` |

@@ -127,6 +127,8 @@ The offline command shows coverage, proposed readings, and precise evidence loca
 
 An uninterrupted scan processes every suitable window. For a short trial, use `--max-windows 2`. The JSON explicitly identifies deferred or unread ranges. A line longer than the byte budget stays intact and is marked for review. A failed model call leaves a record for its window and the scan continues. No overall document score is inferred from window labels. Exit code 0 means all planned windows returned grounded readings, 1 means a partial or withheld report was saved, and 2 means the command could not accept the request or publish the file. Use a new output path for another run.
 
+The scan accepts the same `--backend server --base-url ...`, `--weights-sha256` and `--records` options as the single-passage reader. A scan saved with `--records` can be rebuilt with `--backend replay --records FILE` and no model. The offline scan review checks backend readings in the same way.
+
 ### Continue an interrupted or partial scan
 
 For a long run, add a checkpoint when you start. Each grounded window is committed to local storage as soon as it completes.
