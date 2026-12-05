@@ -1,0 +1,108 @@
+"""Run the local passage reader over a sealed evaluation packet and score it.
+
+One command for the PC: read every packet row with the chosen backend, write
+predictions, and score them with ``laif_reader_eval`` against the packet's
+sealed pass marks. With ``--records`` every model answer is sealed, so the
+same predictions can be rebuilt later with ``--backend replay`` and no model.
+
+python3 scripts/laif_reader_benchmark.py PACKET.json TEXTS.jsonl --expect-packet-sha256 HEX \
+    --model TAG [--backend ollama|server|replay] [--records FILE] --predictions OUT.jsonl [--result OUT.json]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import laif_local_read as reader
+from scripts import laif_model_backend as mb
+from scripts import laif_reader_eval as ev
+
+DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
+
+
+def to_prediction(row: dict, text: str, receipt: dict) -> dict:
+    reading = receipt["reading"]
+    witnesses = []
+    for w in reading["witnesses"]:
+        quote = w["exact_quote"]
+        start = text.find(quote)
+        # Offsets are re-anchored in the packet text; an absent or repeated quote stays unanchored and scores as inexact.
+        if start < 0 or text.find(quote, start + 1) >= 0:
+            start = -1
+        witnesses.append({"polarity": DIRECTIONS[w["direction"]], "start": start,
+                          "end": start + len(quote) if start >= 0 else -1, "quote": quote})
+    return {"id": row["id"], "component": row["component"], "input_sha256": row["input_sha256"],
+            "label": reading["label"], "witnesses": witnesses,
+            "method": {k: receipt["method"].get(k) for k in ("runtime", "model", "model_digest", "backend", "reading_protocol")}}
+
+
+def run(packet: dict, texts: dict, read_one) -> list:
+    predictions = []
+    with tempfile.TemporaryDirectory(prefix="laif-bench-") as tmp:
+        for row in packet["rows"]:
+            text = texts[row["id"]]
+            path = Path(tmp) / f"{row['id']}.txt"
+            path.write_bytes(text.encode("utf-8"))
+            try:
+                receipt = read_one(path, row["component"])
+                predictions.append(to_prediction(row, text, receipt))
+            except (OSError, ValueError, KeyError, TypeError, reader.ExtractionError) as exc:
+                predictions.append({"id": row["id"], "component": row["component"],
+                                    "input_sha256": row["input_sha256"], "error": f"{type(exc).__name__}: {exc}"})
+    return predictions
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("packet", type=Path)
+    ap.add_argument("texts", type=Path)
+    ap.add_argument("--expect-packet-sha256", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--port", type=int, default=11434)
+    ap.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
+    ap.add_argument("--predictions", type=Path, required=True, help="New JSONL file for the predictions")
+    ap.add_argument("--result", type=Path, help="New JSON file for the scored result")
+    mb.add_arguments(ap)
+    args = ap.parse_args(argv)
+    raw = args.packet.read_bytes()
+    if ev.sha(raw) != args.expect_packet_sha256:
+        ap.exit(2, "Packet bytes differ from the sealed digest.\n")
+    packet = json.loads(raw)
+    texts = {r["id"]: r["text"] for r in ev.read_jsonl(args.texts)}
+    ev.validate_packet(packet, texts)
+    for out in (args.predictions, args.result):
+        if out is not None and out.exists():
+            ap.exit(2, f"{out} already exists. Choose a new file.\n")
+    protocol = reader.READING_PROFILES[args.reading_profile]
+    if args.backend == "ollama" and not args.records:
+        def read_one(path, component):
+            return reader.assess(path, component, args.model, args.port, None, None, None, protocol)
+    else:
+        options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
+        backend = mb.from_arguments(args, args.model, options, args.port)
+
+        def read_one(path, component):
+            return reader.assess_with_backend(path, component, backend, None, None, protocol)
+    predictions = run(packet, texts, read_one)
+    args.predictions.write_bytes("".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n"
+                                         for p in predictions).encode("utf-8"))
+    result = ev.evaluate(args.packet, args.texts, args.predictions, args.expect_packet_sha256)
+    if args.result:
+        args.result.write_bytes((json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    s = result["summary"]
+    print(json.dumps({k: s[k]["value"] for k in ("exact_match_rate", "decisive_recall", "wrong_firm_rate",
+                                                 "not_stated_precision", "review_rate", "unavailable_rate",
+                                                 "exact_quote_rate")} | {"n": s["n"]}))
+    print("pass marks:", "ALL PASS" if result["pass_marks"]["all_pass"] else
+          ("NONE SET" if not result["pass_marks"]["checks"] else "FAIL"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
