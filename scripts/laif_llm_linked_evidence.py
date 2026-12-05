@@ -410,7 +410,8 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         "relation": {"type": "string", "enum": ["DENIAL", "TERMS_ONLY", "OUTSIDE_SCOPE", "UNCLEAR"]},
         "restriction_ids": ids, "relationship_ids": ids,
     })
-    support_ids = set(support["operation"])
+    remedy_ids = set(support["operation"])
+    protection_ids = set(support["protection"])
 
     def validate(value):
         value = fields(value, form)
@@ -419,8 +420,9 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         return value
 
     def grounded(value):
+        anchors = remedy_ids | protection_ids if value["relation"] == "OUTSIDE_SCOPE" else remedy_ids
         return (value["relation"] != "UNCLEAR" and bool(set(focus).intersection(value["restriction_ids"]))
-                and bool(support_ids.intersection(value["relationship_ids"])))
+                and bool(anchors.intersection(value["relationship_ids"])))
 
     payload, data = mechanism.numbered_request(session, component, text, spans, COMPARE_EXCLUSION, form,
                                                scope, request, numbered)

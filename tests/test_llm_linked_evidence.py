@@ -315,7 +315,7 @@ class LinkedEvidenceTests(unittest.TestCase):
                    "reason": "Remedy follows the failure.", "source_ids": [2]}
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [3], "more_for_review": False}
-        outside = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [2]}
+        outside = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [1]}
         row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside, outside,
                               method=linked.RECONCILED_METHOD)["components"]
         self.assertEqual(row["provisional_label"], "EXPLICIT")
