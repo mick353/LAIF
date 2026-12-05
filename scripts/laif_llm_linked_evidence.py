@@ -9,7 +9,8 @@ from scripts.laif_llm_evidence_audit import schema
 
 METHOD = mechanism.LINKED_METHOD
 VERIFY_METHOD = mechanism.VERIFY_LINKED_METHOD
-METHODS = (METHOD, VERIFY_METHOD)
+TRIGGER_METHOD = mechanism.TRIGGER_LINKED_METHOD
+METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD)
 
 # These are documentary prompts for existing components, not scoring rules.
 # The last field describes the disputed operation in each direction.
@@ -121,6 +122,67 @@ def verify_chains(session, component, text, spans, scope, request, numbered, cas
     return mechanism.ask(session, f"{component}-linked-verification", payload, data, validate)
 
 
+CHECK_TRIGGER = """Look for the exact trigger and response for the calibration
+control in A.4.2. This is a fresh check of the original, not agreement with an
+earlier verdict. An ordinary observed quantity, an accuracy or quantity
+comparison, counting a discrepancy, or signing a ledger is not a triggering
+condition plus a corrective response. Find the words stating the condition on
+which a response becomes required or is expressly withheld, such as exceeding
+a tolerance, detecting a failure or observing a relevant change. A trigger can
+be qualitative. Find the separate words establishing the response to that
+condition. Both must concern the same calibration or reliability mechanism,
+not a distinct safety or administrative operation. A response can be review,
+adjustment, suspension, retesting or another operative correction. Use APPLIES
+only if both exact fragments and the causal relationship exist for the proposed
+direction. Otherwise return MISSING or OTHER_CONTROL, describe the gap and
+leave both fragments empty. Copy each fragment exactly, once, in the original
+language and choose the source ID containing it. Never join two source units
+inside one fragment. Use source_id 0 only for an empty fragment."""
+
+
+def calibration_gate(session, component, text, spans, scope, request, numbered, cases, locate):
+    fragment = schema({"source_id": {"type": "integer", "enum": list(range(len(numbered) + 1))},
+                       "text": {"type": "string", "maxLength": 180}})
+    entry = schema({"status": {"type": "string", "enum": ["APPLIES", "MISSING", "OTHER_CONTROL"]},
+                    "trigger": fragment, "response": fragment, "reason": short(220)})
+    form = schema({key: entry for key in cases})
+    payload, data = mechanism.numbered_request(session, component, text, spans,
+                                               CHECK_TRIGGER, form, scope, request, numbered)
+    data["directions_to_check"] = {key: {role: case[role] for role in ("calibration", "trigger", "operation", "link")}
+                                   for key, case in cases.items()}
+
+    def validate(value):
+        value = fields(value, form)
+        for result in value.values():
+            fields(result, entry)
+            applies = result["status"] == "APPLIES"
+            for role in ("trigger", "response"):
+                part = result[role]
+                if not isinstance(part, dict) or set(part) != set(fragment["required"]):
+                    raise ValueError("Malformed calibration source fragment.")
+                index, quote = part["source_id"], part["text"]
+                if type(index) is not int or not isinstance(quote, str) or len(quote) > 180:
+                    raise ValueError("Malformed calibration trigger or response span.")
+                if not applies:
+                    if (index, quote) != (0, ""):
+                        raise ValueError("An unconfirmed trigger and response must be empty.")
+                    continue
+                unit = resolve(text, spans, numbered, index)
+                start = unit["quote"].find(quote)
+                if len(quote.strip()) < 3 or start < 0 or unit["quote"].find(quote, start + 1) >= 0:
+                    raise ValueError("A calibration trigger and response need exact original source fragments.")
+                offset = unit["start"] + start
+                result[role] = {**locate(unit["passage"], quote, offset, offset + len(quote), "REVIEW"),
+                                "source_id": index}
+            if applies:
+                trigger, response = result["trigger"], result["response"]
+                if trigger["start"] < response["end"] and response["start"] < trigger["end"]:
+                    raise ValueError("The trigger and its response need distinct source fragments.")
+        return value
+
+    return mechanism.ask(session, f"{component}-operative-trigger", payload, data, validate)
+
+
 def answer_shape(required, count):
     ids = mechanism.bounded_ids(mechanism.FINDING, count)["properties"]["source_ids"]
     return schema({"status": {"type": "string", "enum": ["LINKED", "SEPARATE", "MISSING"]},
@@ -177,7 +239,8 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             cases[key] = answer
             requirements[key] = required
             accepted[direction] = row[key]["evidence"]
-    if cases and session.plan.get("method") == VERIFY_METHOD:
+    method = session.plan.get("method")
+    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD):
         checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
         row["proof_verification"] = checks
         for key, result in checks.items():
@@ -186,6 +249,17 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
                 accepted.pop("EXPLICIT" if key == "support" else "CONTRARY")
         unknown = any("UNKNOWN" in (c["object"], c["connection"], c["force"]) for c in checks.values())
         if not accepted or unknown:
+            row["status"] = "EVIDENCE_NEEDS_REVIEW"
+            return
+    if component == "A.4.2" and method == TRIGGER_METHOD and accepted:
+        directions = {"support": "EXPLICIT", "restriction": "CONTRARY"}
+        remaining = {key: case for key, case in cases.items() if directions[key] in accepted}
+        gate = calibration_gate(session, component, text, spans, scope, request, numbered, remaining, locate)
+        row["calibration_gate"] = gate
+        for key, result in gate.items():
+            if result["status"] != "APPLIES":
+                accepted.pop(directions[key])
+        if not accepted:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
     if not accepted:

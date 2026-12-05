@@ -95,6 +95,39 @@ class LinkedEvidenceTests(unittest.TestCase):
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "EXPLICIT")
 
+    def test_calibration_threshold_requires_distinct_original_fragments(self):
+        self.text = "The score records calibration error.\nWhen the error exceeds tolerance, remove the score and recalibrate.\n"
+        self.doc.write_text(self.text, encoding="utf-8")
+        proposed = {"status": "LINKED", "reason": "The condition activates the response.",
+                    "calibration": [1], "trigger": [2], "operation": [2], "link": [2]}
+        open_case = {**proposed, "status": "MISSING", "operation": [], "link": []}
+        reviewed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "Review is linked to tolerance.", "source_ids": [2]}
+        final = {"status": "APPLIES", "reason": "The stated response occurs above tolerance.",
+                 "trigger": {"source_id": 2, "text": "When the error exceeds tolerance"},
+                 "response": {"source_id": 2, "text": "remove the score and recalibrate"}}
+        result = self.run_local(proposed, open_case, {"support": reviewed}, {"support": final},
+                                component="A.4.2", method=linked.TRIGGER_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        trigger = row["calibration_gate"]["support"]["trigger"]
+        self.assertEqual(self.text[trigger["start"]:trigger["end"]], trigger["quote"])
+        with patch.object(local, "request", side_effect=AssertionError("Replay should remain offline")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_calibration_gate_withholds_a_chain_without_an_activated_response(self):
+        proposed = {"status": "LINKED", "reason": "Candidate noticed a comparison.",
+                    "calibration": [1], "trigger": [1], "operation": [2], "link": [2]}
+        open_case = {**proposed, "status": "MISSING", "operation": [], "link": []}
+        reviewed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "Proposed link stands.", "source_ids": [2]}
+        missing = {"status": "MISSING", "reason": "There is no stated response to this trigger.",
+                   "trigger": {"source_id": 0, "text": ""}, "response": {"source_id": 0, "text": ""}}
+        row, = self.run_local(proposed, open_case, {"support": reviewed}, {"support": missing},
+                              component="A.4.2", method=linked.TRIGGER_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

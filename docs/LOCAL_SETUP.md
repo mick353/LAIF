@@ -351,6 +351,8 @@ Use `--method linked-evidence` to ask for exact source citations for each part o
 
 Add `--method linked-evidence-verify` to check a completed chain in a separate call using the same installed model. That check sees the original text and candidate citation IDs, and assesses the object, the connection and what the rule actually establishes. A proposed chain whose verification remains uncertain is referred for review.
 
+The `linked-evidence-trigger` follow-up also asks for exact original trigger and response fragments on the calibration threshold question (A.4.2). An ordinary measurement or comparison cannot supply both parts. A linked proposal without both source fragments remains for review.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

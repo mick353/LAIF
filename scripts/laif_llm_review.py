@@ -338,6 +338,11 @@ def display(result):
             for witness in proof["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
+        for key, check in row.get("calibration_gate", {}).items():
+            lines.append(f"  {key.capitalize()} trigger-response check — {check['reason']}")
+            if check["status"] == "APPLIES":
+                lines.append("  Trigger — " + check["trigger"]["quote"])
+                lines.append("  Response — " + check["response"]["quote"])
         if "relation_checks" in row:
             if "provisional_label" in row:
                 lines.append("Finding — " + row["provisional_label"].lower())
