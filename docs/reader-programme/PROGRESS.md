@@ -25,11 +25,32 @@ Token economy:
 
 ## Current state
 
-- **Working branch:** `claude/provision-reader-heldout`. It is based on
-  candidate `c1b7352` and is not merged. Main is at `bc4b2be`.
-- **Phase:** P0 complete. P1 not started.
-- **Detector code changed by this programme:** none yet.
-- **Last gate on this branch:** quick gate (`scripts/laif_verify.py`) passed 2026-12-01, documentation-only change; full gate not run.
+As of 2026-12-05. Main is at `42b3cdc`.
+
+- **This tracker is not on main.** It lives on `claude/provision-reader-heldout`
+  (provision-reader candidate `c1b7352` plus the held-out replay, PR #176
+  draft). Codex has been working from main and has not seen it. Until a
+  docs-only PR lands it on main, record Codex progress here by hand.
+- **Phase status against PLAN section 6:**
+
+| Phase | State | Evidence |
+|---|---|---|
+| P0 | Done | Held-out replay (#176); this plan |
+| P1 Structure | Partly done on main | #177: heading and list-introduction chain for TXT/MD/DOCX/PDF quotations, as a review navigation tool. Unmarked clause captions, Word auto-numbering and visual PDF hierarchy are open. Not yet feeding the reader as L0. |
+| P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
+| P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
+| P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
+| P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
+| P6 Held-out round | Not started | Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
+| P7 Ship | Not started | — |
+
+- **Main gaps against the goal:**
+  - Review holds are frequent: 6 of 11 cases in #182.
+  - Most work covers remedies (Q1.2) and a few components, not all twelve.
+  - No laptop-sized model has been tested.
+  - No independent held-out round has been run.
+- **Gate:** Codex reports a full Windows gate on `17b0f6c` (#182), with 889
+  tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
 
@@ -38,6 +59,8 @@ Token economy:
 - [x] P0: Plan and progress files.
 - [ ] Owner: answer decisions D1–D4 below. Work can start before then, but P4
   and P6 cannot end without the answers.
+- [ ] Owner: allow a docs-only PR so this plan and tracker reach main and Codex sees them.
+- [ ] Semantic review of #182 at `17b0f6c` (owner). It is the closest existing implementation of L2/L3.
 - [ ] P1: Inventory what `document_units.py`, `source_spans.py` and
   `provision_reader.py` already provide for structure (lists, lead-ins,
   headings), and write the L0 data model (`laif_engine/structure.py`
@@ -73,3 +96,4 @@ Token economy:
 |---|---|---|---|---|
 | 2026-11-30 | Claude | Held-out replay of three revisions on packets A, C, D, E | — | `claude/provision-reader-heldout` @ `ed3ec14` |
 | 2026-12-01 | Claude | Plan and progress files; entry-doc links | — | `claude/provision-reader-heldout` (this commit) |
+| 2026-12-05 | Claude | Caught up on Codex work (#165, #177, #178, #180, #181 merged; #182 open); updated phase table | Tracker still not on main | `claude/provision-reader-heldout` (this commit) |
