@@ -44,6 +44,7 @@ As of 2026-12-05. Main is at `a12f837` (#183 merged the plan and tracker).
 | P1 Structure | Partly done on main | #177: heading and list-introduction chain for TXT/MD/DOCX/PDF quotations, as a review navigation tool. Unmarked clause captions, Word auto-numbering and visual PDF hierarchy are open. Not yet feeding the reader as L0. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
+| P3 backend interface | Done for the single-passage reader (this PR) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Tested against a stub server only; no real non-Ollama model has been run. The scan tool and #182 still call Ollama directly. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P6 Held-out round | Not started | Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
@@ -70,7 +71,9 @@ As of 2026-12-05. Main is at `a12f837` (#183 merged the plan and tracker).
   and P6 cannot end without the answers.
 - [x] Put the plan and tracker on main (#183).
 - [x] P6 tooling: common scorer with sealed pass marks (`laif_reader_eval.py`).
-- [ ] P3: reader backend interface. Ollama stays the default; add an OpenAI-compatible adapter (llama.cpp server, LM Studio, vLLM, opt-in hosted) and replay. Test it with a stub server, because this cloud sandbox cannot reach model hosts.
+- [x] P3: backend interface and replay for `laif_local_read.py`.
+- [ ] P3: move `laif_scan_local_readings.py` and the #182 session (`laif_llm_session.py`) onto `laif_model_backend`, so whole-document reading also works with any server and replays from records.
+- [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
 - [ ] PC (needs the model): score #182 and the released local reader on the development pool with `laif_reader_eval.py`, after converting their outputs.
 - [ ] Semantic review of #182 at `17b0f6c` (owner). It is the closest existing implementation of L2/L3.
@@ -87,7 +90,7 @@ As of 2026-12-05. Main is at `a12f837` (#183 merged the plan and tracker).
 | ID | Question | Recommendation | Status |
 |---|---|---|---|
 | D1 | Pass marks (PLAN §4) | As proposed | Open |
-| D2 | Default reader backend | Local (Ollama/OpenAI-compatible); hosted opt-in | Open |
+| D2 | Default reader backend | Local (Ollama or a local chat-completions server). A hosted option would break an existing repository invariant: `test_phase_3z_no_external_ai_api_network_patterns_added` forbids external AI API code. It needs an explicit owner decision before anyone adds it. | Open |
 | D3 | Second annotator source | Owner to name | Open |
 | D4 | Domains for held-out round 1 | AI governance, public administration, finance/consumer, health, organisational policy | Open |
 
@@ -112,3 +115,4 @@ As of 2026-12-05. Main is at `a12f837` (#183 merged the plan and tracker).
 | 2026-12-05 | Claude | Caught up on Codex work (#165, #177, #178, #180, #181 merged; #182 open); updated phase table | Tracker still not on main | `claude/provision-reader-heldout` (this commit) |
 | 2026-12-05 | Claude | Took over; plan, tracker and held-out replay moved to main in a docs-only PR | Next: P3 backend interface | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Common reader scorer and importer, tests, EVALUATION.md | Next: P3 backend interface | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Model backend interface (Ollama, OpenAI-compatible, replay, sealed records) for the single-passage reader | Scan and #182 still Ollama-only | `claude/provision-reader-heldout` |

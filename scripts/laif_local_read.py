@@ -176,7 +176,7 @@ def installed_digest(port, model):
     raise ValueError("The exact model tag must already be installed on this machine.")
 
 
-def make_payload(component, passage, model, options, protocol):
+def make_prompt(component, passage, protocol):
     criterion, label = COMPONENTS[component]
     fields = {"component_id": component, "component_to_read": label,
               "broader_question": ASSESSMENT_CRITERIA[criterion]["question"], "passage": passage}
@@ -185,7 +185,11 @@ def make_payload(component, passage, model, options, protocol):
             fields["component_scope"] = COMPONENT_SCOPE[component]
     elif protocol != ORIGINAL_PROTOCOL:
         raise ValueError("Unknown local reader protocol.")
-    prompt = encoded(fields).decode()
+    return encoded(fields).decode()
+
+
+def make_payload(component, passage, model, options, protocol):
+    prompt = make_prompt(component, passage, protocol)
     return {"model": model, "system": INSTRUCTION, "prompt": prompt, "format": SCHEMA,
                "stream": False, "think": False, "keep_alive": "15m", "options": options}
 
@@ -225,6 +229,31 @@ def assess(path, component, model, port, first=None, last=None, gpu_layers=None,
             "usage": {k: response.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")}}
 
 
+def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL):
+    """Same reading through any backend in laif_model_backend (local chat-completions server, replay or recorded Ollama)."""
+    from scripts.laif_model_backend import BackendError, canonical
+    if component not in COMPONENTS:
+        raise ValueError("Unknown component.")
+    _, passage, source = read_passage(path, first, last)
+    prompt = make_prompt(component, passage, protocol)
+    identity = backend.identity()
+    answer = backend.generate(INSTRUCTION, prompt, SCHEMA, OPTIONS["num_predict"])
+    if answer.get("finish") != "stop" or not isinstance(answer.get("text"), str):
+        raise BackendError("The model did not finish the requested reading.")
+    reading = ground(json.loads(answer["text"]), passage, source)
+    return {"schema": "laif.local-documentary-reading.v1", "status": "PROVISIONAL_REVIEW_REQUIRED",
+            "component_id": component, "component": COMPONENTS[component][1], "source": source, "reading": reading,
+            "method": {"model": identity["model"], "model_digest": identity.get("model_digest"),
+                       "runtime": identity["runtime"], "version": identity.get("version"),
+                       "backend": identity["backend"], "identity_basis": identity["identity_basis"],
+                       "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
+                       "reading_protocol": protocol, "options": identity.get("options", {}),
+                       "script_sha256": sha(Path(__file__).read_bytes()),
+                       "request_sha256": sha(canonical({"system": INSTRUCTION, "prompt": prompt, "schema": SCHEMA})),
+                       "system_prompt_sha256": sha(INSTRUCTION.encode())},
+            "usage": answer.get("usage", {})}
+
+
 def write_new(path, report):
     # Publish the complete file in one operation and preserve any existing result.
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent,
@@ -251,7 +280,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
-    parser.add_argument("--model", required=True, help="Exact tag of an already installed local Ollama model")
+    parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
                         help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
@@ -259,12 +288,22 @@ def main():
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--output", type=Path, help="Create a new JSON evidence file (default: standard output)")
+    from scripts import laif_model_backend
+    laif_model_backend.add_arguments(parser)
     args = parser.parse_args()
     try:
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
-        result = assess(args.source, args.component, args.model, args.port,
-                        args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
+        if args.backend == "ollama" and not args.records:
+            result = assess(args.source, args.component, args.model, args.port,
+                            args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
+        else:
+            options = {k: v for k, v in OPTIONS.items() if k != "num_predict"}
+            if args.gpu_layers is not None:
+                options["num_gpu"] = args.gpu_layers
+            backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
+            result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                         READING_PROFILES[args.reading_profile])
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             write_new(args.output, report)

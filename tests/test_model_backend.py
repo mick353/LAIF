@@ -1,0 +1,141 @@
+"""Model backend selection, local-server reading, sealed records and replay (no real model)."""
+import json
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+from scripts import laif_local_read as reader
+from scripts import laif_model_backend as mb
+
+ANSWER = {"label": "MIXED", "reason": "A narrower exception applies.", "evidence": [
+    {"direction": "EXPLICIT", "quote": "We give reasons."},
+    {"direction": "CONTRARY", "quote": "Sealed cases receive no reasons."}]}
+
+
+class StubServer:
+    """Minimal chat-completions server on loopback."""
+
+    def __init__(self, finish="stop", content=None, models=("stub-model",)):
+        state = self
+        self.requests = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def _send(self, body):
+                raw = json.dumps(body).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_GET(self):
+                self._send({"data": [{"id": m} for m in models]})
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                state.requests.append((self.path, body, self.headers.get("Authorization")))
+                text = json.dumps(ANSWER) if content is None else content
+                self._send({"choices": [{"message": {"content": text}, "finish_reason": finish}],
+                            "usage": {"prompt_tokens": 100, "completion_tokens": 40}})
+
+        self.httpd = HTTPServer(("127.0.0.1", 0), Handler)
+        self.url = f"http://127.0.0.1:{self.httpd.server_port}/v1"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+
+class ModelBackendTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.dir = Path(scratch.name)
+        self.path = self.dir / "notice.txt"
+        self.path.write_bytes("Intro\nWe give reasons.\nSealed cases receive no reasons.\n".encode())
+
+    def server(self, **kw):
+        server = StubServer(**kw)
+        self.addCleanup(server.close)
+        return server
+
+    def test_local_server_reading_is_grounded(self):
+        server = self.server()
+        backend = mb.LocalServerBackend(server.url, "stub-model", options={"seed": 42, "temperature": 0})
+        result = reader.assess_with_backend(self.path, "A.1.2", backend, 2, 3)
+        self.assertEqual(result["reading"]["label"], "MIXED")
+        self.assertEqual(result["method"]["location"], "local")
+        self.assertIn("not pinned", result["method"]["identity_basis"])
+        path, body, auth = server.requests[0]
+        self.assertEqual(path, "/v1/chat/completions")
+        self.assertEqual(body["response_format"]["json_schema"]["schema"], reader.SCHEMA)
+        self.assertEqual((body["seed"], body["temperature"], auth), (42, 0, None))
+        self.assertEqual(result["method"]["backend"], "local-server")
+
+    def test_only_servers_on_this_machine_are_accepted(self):
+        for url in ("http://models.example.com/v1", "https://127.0.0.1:8080/v1", "http://10.0.0.5:8080/v1"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                mb.LocalServerBackend(url, "m")
+        for url in ("http://localhost:8080/v1", "http://[::1]:8080/v1", "http://127.0.0.1:8080/v1"):
+            self.assertEqual(mb.LocalServerBackend(url, "m").prefix, "/v1")
+        with self.assertRaisesRegex(ValueError, "weights_sha256"):
+            mb.LocalServerBackend("http://127.0.0.1:1/v1", "m", weights_sha256="xyz")
+
+    def test_incomplete_unlisted_or_ungrounded_answers_fail(self):
+        backend = mb.LocalServerBackend(self.server(finish="length").url, "stub-model")
+        with self.assertRaises(mb.BackendError):
+            reader.assess_with_backend(self.path, "A.1.2", backend, 2, 3)
+        with self.assertRaisesRegex(mb.BackendError, "does not list"):
+            mb.LocalServerBackend(self.server().url, "other-model").identity()
+        invented = json.dumps({"label": "EXPLICIT", "reason": "r", "evidence": [{"direction": "EXPLICIT", "quote": "We always explain."}]})
+        backend = mb.LocalServerBackend(self.server(content=invented).url, "stub-model")
+        with self.assertRaises(ValueError):
+            reader.assess_with_backend(self.path, "A.1.2", backend, 2, 3)
+
+    def test_recorded_reading_replays_byte_identically_without_a_model(self):
+        records = self.dir / "records.jsonl"
+        server = self.server()
+        live = mb.RecordingBackend(mb.LocalServerBackend(server.url, "stub-model", options={"seed": 1}), records)
+        original = reader.assess_with_backend(self.path, "A.1.2", live, 2, 3)
+        server.close()
+        first = reader.assess_with_backend(self.path, "A.1.2", mb.ReplayBackend(records), 2, 3)
+        second = reader.assess_with_backend(self.path, "A.1.2", mb.ReplayBackend(records), 2, 3)
+        self.assertEqual(json.dumps(first, sort_keys=True), json.dumps(second, sort_keys=True))
+        self.assertEqual(first["reading"], original["reading"])
+        self.assertTrue(first["method"]["replayed"])
+        with self.assertRaisesRegex(mb.BackendError, "No sealed reading record"):
+            reader.assess_with_backend(self.path, "A.1.0", mb.ReplayBackend(records), 2, 3)
+
+    def test_tampered_records_are_rejected(self):
+        records = self.dir / "records.jsonl"
+        live = mb.RecordingBackend(mb.LocalServerBackend(self.server().url, "stub-model"), records)
+        reader.assess_with_backend(self.path, "A.1.2", live, 2, 3)
+        rec = json.loads(records.read_text())
+        rec["response"]["text"] = rec["response"]["text"].replace("MIXED", "EXPLICIT")
+        records.write_text(json.dumps(rec) + "\n")
+        with self.assertRaisesRegex(mb.BackendError, "seal"):
+            mb.ReplayBackend(records)
+
+    def test_command_line_replay(self):
+        import subprocess
+        import sys
+        records = self.dir / "records.jsonl"
+        live = mb.RecordingBackend(mb.LocalServerBackend(self.server().url, "stub-model",
+                                                              options={"seed": 42, "temperature": 0, "num_ctx": 8192}), records)
+        reader.assess_with_backend(self.path, "A.1.2", live, 2, 3)
+        root = Path(__file__).resolve().parents[1]
+        done = subprocess.run([sys.executable, "-B", str(root / "scripts/laif_local_read.py"), str(self.path),
+                               "--component", "A.1.2", "--model", "stub-model", "--start-line", "2", "--end-line", "3",
+                               "--backend", "replay", "--records", str(records)], capture_output=True, cwd=root)
+        self.assertEqual(done.returncode, 0, done.stderr.decode())
+        self.assertEqual(json.loads(done.stdout)["reading"]["label"], "MIXED")
+
+
+if __name__ == "__main__":
+    unittest.main()

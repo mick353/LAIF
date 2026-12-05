@@ -75,8 +75,9 @@ failure. A reader failure is reported as a failure and the run is incomplete.
      llama.cpp server, LM Studio or vLLM). Documents never leave the machine.
      The model is pinned by name and digest. Hardware profiles (laptop and
      workstation) are chosen by benchmark.
-  2. **Hosted**: opt-in. The key is held in an environment variable, and the
-     user must explicitly allow documents to be sent off the machine.
+  2. **Hosted**: not built. The repository currently forbids external AI API
+     code (`test_phase_3z_no_external_ai_api_network_patterns_added`). It needs
+     an owner decision (D2) before it is added.
   3. **Replay**: reads sealed reading records. It is used by tests, the
      release gate, report regeneration and anyone checking a published result.
      It needs no model.
@@ -174,6 +175,6 @@ The open decisions, with their status, are tracked in
 [PROGRESS.md](PROGRESS.md):
 
 - Confirm the pass marks.
-- Confirm local-first as the default reader backend, with hosted as opt-in.
+- Confirm local-only reading, or lift the no-external-AI-API invariant for an opt-in hosted backend.
 - Name the second annotator, or the source of annotators.
 - Choose which use-case domains the first held-out round covers.
