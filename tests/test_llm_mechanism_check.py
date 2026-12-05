@@ -83,6 +83,14 @@ class MechanismCheck(unittest.TestCase):
         self.assertEqual(mechanism.bounded_ids(mechanism.FINDING, 0)["properties"]["source_ids"]["maxItems"], 0)
         self.assertNotIn("enum", mechanism.FINDING["properties"]["source_ids"]["items"])
 
+    def test_terms_of_permission_cannot_supply_a_denial_in_the_bounded_method(self):
+        restriction = {**FOUND, "source_ids": [2]}
+        finding = {"result": "SAME_CONTROL", "operative_effect": "SETS_TERMS",
+                   "reason": "This clause sets the terms of an available procedure.", "source_ids": [2]}
+        row, = self.review(FOUND, restriction, finding, method=mechanism.BOUNDED_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertEqual(len(row["evidence"]), 1)
+
     def test_confirmed_denial_must_link_to_at_least_one_actual_restriction_unit(self):
         result = self.review(FOUND, {**FOUND, "source_ids": [2]},
                              {"result": "SAME_CONTROL", "reason": "Unlinked.", "source_ids": [1]})

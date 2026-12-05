@@ -19,6 +19,14 @@ FINDING = schema({"result": {"type": "string", "enum": ["FOUND", "OPEN"]},
                   "reason": short(320), "source_ids": IDS})
 LINK = schema({"result": {"type": "string", "enum": ["SAME_CONTROL", "OTHER_CONTROL", "UNCLEAR"]},
                "reason": short(300), "source_ids": IDS})
+EFFECTS = ("EXPRESSLY_DENIES", "SETS_TERMS", "OTHER_ACTION", "UNCLEAR")
+BOUNDED_LINK = schema({**LINK["properties"], "operative_effect": {"type": "string", "enum": list(EFFECTS)}})
+EFFECT_CHECK = """State the operative effect separately from the relationship.
+EXPRESSLY_DENIES means the original text bars the same protection or denies authority to
+supply it in a stated case. SETS_TERMS means the text supplies the mechanism subject to
+conditions or procedural steps without an express denial in the cited words. A condition
+on permission does not, by itself, show a contrary provision. OTHER_ACTION concerns a
+different action. UNCLEAR means what the clause actually does cannot be determined."""
 
 USAGE = """Analyze the text in the language and institutional context supplied.
 The source IDs are the JSON source_id values, never numbers printed inside source
@@ -114,10 +122,11 @@ def finding(value, source_count):
     return value
 
 
-def linked(value, source_count, proposed):
-    value = fields(value, LINK)
+def linked(value, source_count, proposed, *, bounded=False):
+    value = fields(value, BOUNDED_LINK if bounded else LINK)
     ids = source_ids(value["source_ids"], source_count)
-    if value["result"] == "SAME_CONTROL" and not set(ids).intersection(proposed):
+    effect = value.get("operative_effect", "EXPRESSLY_DENIES")
+    if value["result"] == "SAME_CONTROL" and effect == "EXPRESSLY_DENIES" and not set(ids).intersection(proposed):
         raise ValueError("A confirmed restriction needs an original citation from the proposed denial.")
     return value
 
@@ -144,17 +153,22 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     positive = row["support"]["evidence"]
     negative = []
     if row["restriction"]["evidence"]:
-        payload, data = numbered_request(session, component, text, spans, VERIFY, LINK, scope, request, numbered)
+        bounded = session.plan.get("method") == BOUNDED_METHOD
+        instruction = VERIFY + ("\n" + EFFECT_CHECK if bounded else "")
+        shape = BOUNDED_LINK if bounded else LINK
+        payload, data = numbered_request(session, component, text, spans, instruction, shape, scope, request, numbered)
         data["proposed_restriction"] = lanes["restriction"]
         if positive:
             data["proposed_control"] = lanes["support"]
         review = ask(session, f"{component}-same-mechanism", payload, data,
-                     lambda value: linked(value, len(numbered), lanes["restriction"]["source_ids"]))
+                     lambda value: linked(value, len(numbered), lanes["restriction"]["source_ids"],
+                                          bounded=bounded))
         row["mechanism_check"] = {**review, "evidence": witnesses(review["source_ids"], "REVIEW")}
-        if review["result"] == "UNCLEAR":
+        effect = review.get("operative_effect", "EXPRESSLY_DENIES")
+        if review["result"] == "UNCLEAR" or effect == "UNCLEAR":
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-        if review["result"] == "SAME_CONTROL":
+        if review["result"] == "SAME_CONTROL" and effect == "EXPRESSLY_DENIES":
             negative = witnesses(review["source_ids"], "CONTRARY")
 
     if not positive and not negative:
