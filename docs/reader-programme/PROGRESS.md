@@ -47,7 +47,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | P3 backend interface | Done for the single-passage reader (#185) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
-| P6 Held-out round | Not started | Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
+| P6 Held-out round | Sealed, awaiting exact snapshots | The first annotator's 60 judgments across 27 sources are sealed. The Windows retrieval check matched 6 raw pages and 26 normalized texts. The UK Consumer Credit Act section 157 source failed both hashes. A second, blind Codex session starts after the originals and the main-branch tooling are available. Owner adjudication and model scoring remain open. |
 | P6 tooling | Done (#184) | `scripts/laif_reader_eval.py` scores any reader against a sealed packet with pass marks, intervals, strata and annotator agreement ([guide](EVALUATION.md)). Reproduces the published D/E held-out counts exactly. |
 | P7 Ship | Not started | — |
 
@@ -74,7 +74,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
-- [ ] P6 prep: held-out round 1 is being built by a separate annotator session (`session_018yQrZnELokzNMVQb2SPdmA`, branch `claude/heldout-round-1`, started 2026-12-05) so that reader builders stay blind. Reader builders must not open its labels.
+- [ ] P6 prep: recover the exact archived publisher snapshots from the Claude annotation session. Match the raw and normalized hashes in the committed receipt before materializing the passages. Keep the packet labels out of the reader-building session.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
   - [ ] Codex labels blind: follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Tooling (`combine_labels.py check/combine`) tested end to end on synthetic labels.
@@ -139,3 +139,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | Started the separate held-out annotator session; added the 24-component coverage summary | Waiting on PC round 2 and the annotator session | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Held-out round 1 annotator-1 packet built and sealed (`docs/research/heldout-round-1/`); scorer accepts it with every row unavailable | Codex blind annotation (annotator 2), then owner adjudication, then scoring | `claude/heldout-round-1` |
 | 2026-12-05 | Claude (annotator session) | Merged main into `claude/heldout-round-1`; added `combine_labels.py` (blind check, combine, adjudication) and the annotator-2 brief | Codex annotation, adjudication, reader freeze, scoring | `claude/heldout-round-1` |
+| 2026-12-06 | Codex (integration check) | Verified the sealed file manifest at `a9e6b14`; retrieved all 27 publisher pages at 03:41 Canberra and found six exact files, twenty text-only matches, and one mismatch in both | Archive owner to supply exact snapshots; main integration, separate blind Codex annotation, owner adjudication, reader freeze and scoring remain open | `codex/heldout-round-1-handoff` |
