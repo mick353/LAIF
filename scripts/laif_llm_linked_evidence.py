@@ -1,6 +1,8 @@
 """Require separate evidence for the parts of a composite LAIF component."""
 from __future__ import annotations
 
+from bisect import bisect_left
+
 from scripts import laif_llm_mechanism_check as mechanism
 from scripts.laif_llm_citation_ids import resolve, units
 from scripts.laif_llm_claim_scope import fields, short, source_ids
@@ -482,6 +484,19 @@ use UNCLEAR. Cite the candidate clauses only."""
     return mechanism.ask(session, f"{component}-remedy-{stage}{stage_suffix}", payload, data, validate)
 
 
+def complete_cited_lines(text, numbered, selected):
+    """Return the numbered statements sharing the selected original lines."""
+    context = set(selected)
+    for index in selected:
+        start, end = numbered[index - 1]
+        line_start = text.rfind("\n", 0, start) + 1
+        line_end = text.find("\n", end)
+        first = bisect_left(numbered, (line_start,))
+        stop = len(numbered) if line_end < 0 else bisect_left(numbered, (line_end,))
+        context.update(range(first + 1, stop + 1))
+    return sorted(context)
+
+
 def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness,
                         *, stage_suffix="", linked_anchors=False):
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
@@ -534,6 +549,7 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
             relation = active["relation"]
     direct_effect = None
     effect_recheck = None
+    effect_context = None
     if relation == "DENIAL":
         negative_ids = checked["restriction_ids"]
         if linked_anchors:
@@ -543,20 +559,22 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
                                             negative_ids, denial=True, stage_suffix=stage_suffix,
                                             entitlement=linked_anchors)
+        confirmed = set(checked["restriction_ids"])
+        if linked_anchors:
+            confirmed.intersection_update(focus)
         if linked_anchors and direct_effect["effect"] in ("OTHER_EFFECT", "UNCLEAR"):
+            effect_context = complete_cited_lines(text, numbered, negative_ids)
             effect_recheck = check_remedy_effect(
-                session, component, text, spans, scope, request, numbered, negative_ids, denial=True,
-                stage_suffix=stage_suffix + "-remedy-context", entitlement=True,
+                session, component, text, spans, scope, request, numbered, effect_context, denial=True,
+                stage_suffix=stage_suffix + "-remedy-context-full-line", entitlement=True,
                 original_remedy=checked["relationship_ids"],
             )
             if effect_recheck["effect"] != direct_effect["effect"]:
                 if effect_recheck["effect"] in ("REDRESS_WITHHELD", "ENTITLEMENT_EXCLUDED"):
+                    confirmed.update(set(complete_cited_lines(text, numbered, sorted(confirmed))).intersection(focus))
                     effect_recheck, direct_effect = direct_effect, effect_recheck
                 else:
                     relation = "UNCLEAR"
-        confirmed = set(checked["restriction_ids"])
-        if linked_anchors:
-            confirmed.intersection_update(focus)
         if not confirmed.intersection(direct_effect["source_ids"]) or direct_effect["effect"] == "UNCLEAR":
             relation = "UNCLEAR"
         elif relation != "UNCLEAR" and direct_effect["effect"] == "OTHER_EFFECT":
@@ -570,6 +588,7 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
               "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
     if effect_recheck is not None:
         result["other_effect_check"] = effect_recheck
+        result["contextual_effect_evidence"] = [witness(index, "REVIEW") for index in effect_context]
     return result
 
 

@@ -557,6 +557,12 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertNotIn("provisional_label", row)
         self.assertNotIn("evidence", row)
 
+    def test_effect_check_keeps_other_statements_on_the_same_original_line(self):
+        text = "General policy.\nPayment may be withheld. The opt-out depends on a written request.\nOther rule."
+        numbered = linked.units(text, [(0, len(text))], multilingual=True)
+        self.assertEqual(linked.complete_cited_lines(text, numbered, [2]), [2, 3])
+        self.assertEqual(linked.complete_cited_lines(text, numbered, [4]), [4])
+
     def test_oversized_indexed_view_retries_with_the_same_anchors_in_compact_context(self):
         row = {"remedy_index": {"overflow": False}}
         indexed = {"outcomes": [2], "exclusions": [3], "scope": [1]}
