@@ -75,7 +75,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
-  - Claude selects the sources and writes annotator-1 labels.
+  - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
   - Codex labels blind.
   - The packet is sealed before any run.
   - **Builder rule:** no session may read `docs/research/heldout-round-1/` labels while changing reader code, until the round is scored.
@@ -132,3 +132,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | PC job saved as `PC_TASK.md`. The cloud session cannot start PC sessions: the trust approval from the desktop app was not recorded, twice ('elevate_not_confirmed'). The bridge environment `GOBBOSPC:Z:\LAIF` exists and is active. | PC benchmark not yet run | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude (PC session) | PC benchmark: D and E × standard and scope-focused on `qwen3.8:27b-q8_0` (digest `8f5fb6b7`). All four runs fail the D1 marks. Result JSON is in `docs/research/reader-benchmark-20261205/`. D standard replay was byte-identical. | Laptop-sized model not run, because no local server was serving one | `claude/pc-benchmark-20261205` |
 | 2026-12-05 | Claude | Merged PC round 1 (#194); error analysis; added `directed` reading profile; PC_TASK round 2 request | Needs PC round 2 run | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Held-out round 1 annotator-1 packet built and sealed (`docs/research/heldout-round-1/`); scorer accepts it with every row unavailable | Codex blind annotation (annotator 2), then owner adjudication, then scoring | `claude/heldout-round-1` |

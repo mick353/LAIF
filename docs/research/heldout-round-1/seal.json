@@ -1,0 +1,19 @@
+{
+  "sealed_utc": "2026-12-05T14:46:38.419353+00:00",
+  "annotator": "claude-annotator-1",
+  "eval_packet_sha256": "8434b309afc61fa2a135014e7a883d98377d965fe99c2510fe491f39b7be11dd",
+  "note": "inputs.jsonl is the locally materialized {id, component, text} file; it is not committed.",
+  "digest_sha256": "1a6ae21a1ef4534c7144440b2e878925c989febea547513fd1e73eac4cf89605",
+  "files": {
+    "README.md": "50eb6675e5c4e1c79a0d5b73edf3fa689a04f348126469c8be84c35d8fd079ef",
+    "sources.json": "8ca8882da7a6c1cc616af1ba9192b05dbda950e7e8f83f5e7a3846859d8c8f1e",
+    "observed_receipt.json": "f089dfa2150c7ecf06cc15a932f987e3a860175dcd4bf500670b716d23353332",
+    "excluded.json": "95d65630eca726eb62ee18b3d382cff4a02d9f2f8827d620728857d6e75d1c95",
+    "retrieve.py": "047e0ed15b09930adc1a5e57c8fbf49c4a647ea1e1ede4e8dc238fc10d27a585",
+    "materialize_inputs.py": "6e46cb12430e05ac83d098c744741bd5fdfc4890b31eab9e317069d92bba3f55",
+    "add_strata.py": "4ec5e0ad81e9eefd93735d93feb8bc1dd582ca4732c315640e40663de7f9471a",
+    "packet-source.json": "62a27c537b03c26b49d4fa1147624b368657e314cf64d9f4a58412ce12528c06",
+    "eval-packet.json": "8434b309afc61fa2a135014e7a883d98377d965fe99c2510fe491f39b7be11dd",
+    "inputs.jsonl": "f333e99e88073e19d58e554e8c5fd86fd2094d5921c5c5737aa0c9705c62c88b"
+  }
+}

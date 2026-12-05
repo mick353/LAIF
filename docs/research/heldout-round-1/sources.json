@@ -1,0 +1,191 @@
+{
+  "ai_playbook": {
+    "title": "UK Government, Artificial Intelligence Playbook for the UK Government",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "government AI framework"
+  },
+  "atr_uc_advances": {
+    "title": "DWP, Algorithmic transparency record: Universal Credit Advances Model",
+    "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-universal-credit-advances-model",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "algorithmic transparency record (system card)"
+  },
+  "atr_cms_analytics": {
+    "title": "DWP, Algorithmic transparency record: Child Maintenance Service predictive analytics",
+    "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-child-maintenance-service-cms-predictive-analytics-compliance",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "algorithmic transparency record (system card)"
+  },
+  "atrs_guidance": {
+    "title": "DSIT, Algorithmic Transparency Recording Standard guidance for public sector bodies",
+    "url": "https://www.gov.uk/government/publications/guidance-for-organisations-using-the-algorithmic-transparency-recording-standard/algorithmic-transparency-recording-standard-guidance-for-public-sector-bodies",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "government AI transparency guidance"
+  },
+  "nsw_housing_appeals": {
+    "title": "Homes NSW, Appeals policy (social housing)",
+    "url": "https://www.nsw.gov.au/departments-and-agencies/homes-nsw/social-housing-resources/appeals-policy",
+    "jurisdiction": "New South Wales, Australia",
+    "domain": "public_service",
+    "type": "agency appeals policy"
+  },
+  "uk_benefit_appeal": {
+    "title": "GOV.UK, Appeal a benefit decision",
+    "url": "https://www.gov.uk/appeal-benefit-decision",
+    "jurisdiction": "UK (Great Britain)",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "va_supplemental": {
+    "title": "U.S. Department of Veterans Affairs, Supplemental Claims",
+    "url": "https://www.va.gov/decision-reviews/supplemental-claim/",
+    "jurisdiction": "US federal",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "va_board_appeal": {
+    "title": "U.S. Department of Veterans Affairs, Board Appeals",
+    "url": "https://www.va.gov/decision-reviews/board-appeal/",
+    "jurisdiction": "US federal",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "nsw_dcs_complaints": {
+    "title": "NSW Department of Customer Service, Complaints",
+    "url": "https://www.nsw.gov.au/departments-and-agencies/customer-service/contact-us/department-of-customer-service-complaints",
+    "jurisdiction": "New South Wales, Australia",
+    "domain": "public_service",
+    "type": "agency complaints page"
+  },
+  "cfpb_reg_b_1002_9": {
+    "title": "CFPB, Regulation B 12 CFR 1002.9 Notifications, with official interpretation",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+    "jurisdiction": "US federal",
+    "domain": "consumer_finance",
+    "type": "regulation"
+  },
+  "cfpb_reg_e_1005_11": {
+    "title": "CFPB, Regulation E 12 CFR 1005.11 Procedures for resolving errors, with official interpretation",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+    "jurisdiction": "US federal",
+    "domain": "consumer_finance",
+    "type": "regulation"
+  },
+  "uk_cca_s157": {
+    "title": "Consumer Credit Act 1974, section 157 (legislation.gov.uk revised text)",
+    "url": "https://www.legislation.gov.uk/ukpga/1974/39/section/157",
+    "jurisdiction": "UK",
+    "domain": "consumer_finance",
+    "type": "statute"
+  },
+  "uk_breathing_space": {
+    "title": "HM Treasury/Insolvency Service, Debt Respite Scheme (Breathing Space) guidance for creditors",
+    "url": "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors",
+    "jurisdiction": "England and Wales",
+    "domain": "consumer_finance",
+    "type": "statutory scheme guidance"
+  },
+  "nhs_constitution": {
+    "title": "DHSC, The NHS Constitution for England",
+    "url": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england/the-nhs-constitution-for-england",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "charter of rights and pledges"
+  },
+  "cqc_reg16": {
+    "title": "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 16",
+    "url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/16",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "regulation"
+  },
+  "cqc_reg11": {
+    "title": "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 11",
+    "url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/11",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "regulation"
+  },
+  "atr_nhsbt_organ": {
+    "title": "NHS Blood and Transplant, Algorithmic transparency record: Organ Offering Scheme Algorithms",
+    "url": "https://www.gov.uk/algorithmic-transparency-records/nhs-blood-and-transplant-organ-offering-scheme-algorithms",
+    "jurisdiction": "UK",
+    "domain": "health_care",
+    "type": "algorithmic transparency record (system card)"
+  },
+  "eeoc_filing_charge": {
+    "title": "U.S. EEOC, Filing a Charge of Discrimination",
+    "url": "https://www.eeoc.gov/filing-charge-discrimination",
+    "jurisdiction": "US federal",
+    "domain": "employment",
+    "type": "regulator guidance"
+  },
+  "eeoc_prohibited": {
+    "title": "U.S. EEOC, Prohibited Employment Policies/Practices",
+    "url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+    "jurisdiction": "US federal",
+    "domain": "employment",
+    "type": "regulator guidance"
+  },
+  "uk_flexible_after": {
+    "title": "GOV.UK, Flexible working: after the application",
+    "url": "https://www.gov.uk/flexible-working/after-the-application",
+    "jurisdiction": "UK (Great Britain)",
+    "domain": "employment",
+    "type": "service guide"
+  },
+  "uk_dismissal": {
+    "title": "GOV.UK, Dismissal: your rights (overview)",
+    "url": "https://www.gov.uk/dismissal",
+    "jurisdiction": "UK (Great Britain)",
+    "domain": "employment",
+    "type": "service guide"
+  },
+  "uk_dismissal_reasons": {
+    "title": "GOV.UK, Dismissal: reasons you can be dismissed",
+    "url": "https://www.gov.uk/dismissal/reasons-you-can-be-dismissed",
+    "jurisdiction": "UK (Great Britain)",
+    "domain": "employment",
+    "type": "service guide"
+  },
+  "uk_whistleblowing_employers": {
+    "title": "DBT, Whistleblowing: guidance for employers",
+    "url": "https://www.gov.uk/guidance/whistleblowing-guidance-for-employers",
+    "jurisdiction": "UK",
+    "domain": "employment",
+    "type": "employer guidance"
+  },
+  "hmrc_privacy": {
+    "title": "HMRC, Data protection: information HMRC holds about you (privacy notice)",
+    "url": "https://www.gov.uk/government/publications/data-protection-act-dpa-information-hm-revenue-and-customs-hold-about-you/data-protection-act-dpa-information-hm-revenue-and-customs-hold-about-you",
+    "jurisdiction": "UK",
+    "domain": "privacy",
+    "type": "privacy notice"
+  },
+  "dwp_info_charter": {
+    "title": "DWP, Personal information charter",
+    "url": "https://www.gov.uk/government/organisations/department-for-work-pensions/about/personal-information-charter",
+    "jurisdiction": "UK",
+    "domain": "privacy",
+    "type": "privacy notice"
+  },
+  "cfpb_privacy": {
+    "title": "CFPB, Website privacy policy",
+    "url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+    "jurisdiction": "US federal",
+    "domain": "privacy",
+    "type": "privacy notice"
+  },
+  "va_privacy": {
+    "title": "U.S. Department of Veterans Affairs, VA.gov privacy policy",
+    "url": "https://www.va.gov/privacy-policy/",
+    "jurisdiction": "US federal",
+    "domain": "privacy",
+    "type": "privacy notice"
+  }
+}
