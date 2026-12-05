@@ -10,6 +10,8 @@ from scripts.laif_llm_evidence_audit import schema
 
 
 METHOD = "mechanism-check"
+BOUNDED_METHOD = "mechanism-bounded"
+METHODS = (METHOD, BOUNDED_METHOD)
 IDS = items({"type": "integer", "minimum": 1}, 4)
 GAPS = schema({"source_ids": items({"type": "integer", "minimum": 1}, 6), "overflow": {"type": "boolean"}})
 FINDING = schema({"result": {"type": "string", "enum": ["FOUND", "OPEN"]},
@@ -60,7 +62,17 @@ For SAME_CONTROL, cite at least one of the restriction's source IDs. For the oth
 results, cite an original unit if it establishes the distinction."""
 
 
+def bounded_ids(shape, count):
+    """Constrain generation to the IDs usable in this request; retain validation on reply."""
+    ids = shape["properties"]["source_ids"]
+    bounded = ({**ids, "items": {"type": "integer", "enum": list(range(1, count + 1))}}
+               if count else {**ids, "maxItems": 0})
+    return {**shape, "properties": {**shape["properties"], "source_ids": bounded}}
+
+
 def numbered_request(session, component, text, spans, instruction, shape, scope, request, source_units):
+    if session.plan.get("method") == BOUNDED_METHOD:
+        shape = bounded_ids(shape, len(source_units))
     payload = request(session, component, text, spans, USAGE + "\n" + instruction, shape, scope=scope)
     data = json.loads(payload["prompt"])
     passages = []

@@ -345,6 +345,8 @@ py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.txt .local-evi
 
 This experiment reads the source in its original language and explains findings in English. It searches separately for evidence establishing the requested control and an express restriction. A third model call checks whether a proposed restriction actually targets that control. The review shows the original words and locations even when the interpretation is open or withheld. New citation units recognize additional punctuation and numbered headings without transliterating the source. TXT and Markdown input must be UTF-8. Word and PDF depend on the extracted text, and visual ordering or missing scanned text requires review of the original. Working in one language or jurisdiction does not establish accuracy in another.
 
+Use `--method mechanism-bounded` to constrain the model to the citation IDs that actually exist in each request. The reader still verifies the source offsets and reports incomplete results when a response fails validation.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
