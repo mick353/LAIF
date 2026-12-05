@@ -29,11 +29,11 @@ Token economy:
 
 ## Current state
 
-As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
+As of 2026-12-05. Main is at `3dcf239`. #183–#187 are merged.
 
 - **Active agent:** Claude, from 2026-12-05, until handed back.
 - **Open reader PRs:**
-  - #182: local whole-document reader, Codex. Awaits owner semantic review.
+  - #182: local whole-document reader, Codex. Awaits owner semantic review. On 2026-12-05 it merged cleanly with main `3dcf239`, and its 109 `test_llm*` tests plus the shared reader tests passed on the merged tree. It is the critical path: model-based whole-document reading, scoring and backend migration all wait on it.
   - #176: provision-reader rules, Claude draft. Not recommended for merge.
   - #179, #175, #151: research drafts.
 - **Phase status against PLAN section 6:**
@@ -119,3 +119,4 @@ As of 2026-12-05. Main is at `d68535d`. #183, #184 and #185 are merged.
 | 2026-12-05 | Claude | Model backend interface (Ollama, OpenAI-compatible, replay, sealed records) for the single-passage reader | Scan and #182 still Ollama-only | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #184 (scorer) and #185 (backend interface); wrote scan-migration notes | Scan migration not started; notes under Next actions | main @ `d68535d` |
 | 2026-12-05 | Claude | D2 recorded (local default, bring-your-own cloud AI later); scan, review and checkpoint moved onto the backend layer | #182 session still Ollama-only | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Merged #187 (scan on backend layer); checked #182 against main (clean merge, tests pass) | #182 awaits owner review; next model-free step is the per-component coverage record (P2) | main @ `3dcf239` |
