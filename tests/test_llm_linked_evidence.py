@@ -185,6 +185,18 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertIn("operation", row["restriction"]["missing_roles"])
         self.assertNotIn("provisional_label", row)
 
+    def test_remedy_route_keeps_eligibility_and_verifies_the_requested_outcome(self):
+        support = {**POSITIVE, "reason": "Eligible people may apply for removal; award depends on review."}
+        checked = {"support": {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                               "reason": "The same failure permits requesting removal.", "source_ids": [2]}}
+        row, = self.run_local(support, OPEN, checked, method=linked.ROUTES_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        payload = json.loads(self.requests[0]["prompt"])
+        self.assertIn("without guaranteeing success", payload["required_source_parts"]["operation"])
+        self.assertIn("eligibility", payload["scope_check"])
+        negative_request = json.loads(self.requests[1]["prompt"])
+        self.assertIn("through an authorized party", negative_request["required_source_parts"]["operation"])
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

@@ -357,6 +357,8 @@ Use `--method linked-evidence-indexed` to select numbered original clauses for t
 
 Use `--method linked-evidence-complete` for a bounded second read when a model asserts a link despite missing source evidence. The report keeps the missing roles and any partial evidence available for review. An unresolved partial chain withholds a one-sided conclusion. For irreversible action it tests substantive justification separately from authority, and looks for an express waiver or denial in the opposing direction.
 
+Use `--method linked-evidence-routes` to review an available procedure for requesting a specific remedy after a failure. Eligibility rules and the claim lead-in can establish access to a procedure. The report keeps that scope distinct from an award, and from channels that merely take a complaint.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

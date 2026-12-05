@@ -12,7 +12,9 @@ VERIFY_METHOD = mechanism.VERIFY_LINKED_METHOD
 TRIGGER_METHOD = mechanism.TRIGGER_LINKED_METHOD
 INDEXED_METHOD = mechanism.INDEXED_LINKED_METHOD
 COMPLETE_METHOD = mechanism.COMPLETE_LINKED_METHOD
-METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD)
+ROUTES_METHOD = mechanism.ROUTES_LINKED_METHOD
+COMPLETE_METHODS = (COMPLETE_METHOD, ROUTES_METHOD)
+METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS)
 
 # These are documentary prompts for existing components, not scoring rules.
 # The last field describes the disputed operation in each direction.
@@ -168,7 +170,7 @@ def bind_indexed_trigger(result, text, spans, numbered, locate):
 
 
 def calibration_gate(session, component, text, spans, scope, request, numbered, cases, locate):
-    indexed = session.plan.get("method") in (INDEXED_METHOD, COMPLETE_METHOD)
+    indexed = session.plan.get("method") in (INDEXED_METHOD, *COMPLETE_METHODS)
     id_field = {"type": "integer", "enum": list(range(len(numbered) + 1))}
     fragment = schema({"source_id": id_field, "text": {"type": "string", "maxLength": 180}})
     evidence = ({"trigger_id": id_field, "response_id": id_field,
@@ -236,7 +238,20 @@ def validate(value, shape, required, count, *, complete=False):
     return {**value, "status": "PARTIAL_CHAIN", "attempted_status": "LINKED", "missing_roles": missing}
 
 
-def required_parts(component, positive, parts, target, *, complete):
+def required_parts(component, positive, parts, target, *, complete, routes=False):
+    if routes and component == "Q1.2":
+        return {
+            "protection": "The guarantee, right or protective service commitment applicable to the affected case.",
+            "failure": "The breach or failure of that same guarantee, right or commitment.",
+            "operation": (
+                "An available corrective or restorative action, including a stated route to apply for a specific "
+                "repair, refund or comparable remedy on that failure. Eligibility conditions can establish a "
+                "claim route without guaranteeing success. A notification or bare complaint channel is insufficient."
+                if positive else
+                "An express exclusion of a substantive remedy for that failure and affected class. A filing "
+                "condition or a rule requiring a claim through an authorized party does not by itself eliminate the remedy."
+            ),
+        }
     if not complete or component != "Q3.2":
         return {**parts, "operation": target}
     action = "The action at issue and its substantially irreversible outcome."
@@ -260,6 +275,10 @@ def propose_chain(session, component, text, spans, scope, request, numbered, key
                                                instruction + "\n" + CONNECTION, shape, scope, request, numbered)
     data["required_source_parts"] = required
     data["link"] = "Original source text showing the parts apply to the same mechanism and case."
+    if session.plan.get("method") == ROUTES_METHOD and component == "Q1.2":
+        data["scope_check"] = ("Read each eligibility or criteria item under its original lead-in. The claim provision "
+                               "and the failure condition can be separated in a list. Say which class can invoke "
+                               "what outcome without presenting an application as a guaranteed result.")
 
     def check(value):
         return validate(value, shape, required, len(numbered), complete=complete)
@@ -284,10 +303,10 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
 
     parts, support, restriction = CONTRACTS[component]
     method = session.plan.get("method")
-    complete = method == COMPLETE_METHOD
-    row["linked_evidence_parts"] = list(parts)
-    if complete:
-        row["linked_evidence_parts"] = list(required_parts(component, True, parts, support, complete=True))[:-1]
+    complete = method in COMPLETE_METHODS
+    routes = method == ROUTES_METHOD
+    row["linked_evidence_parts"] = list(required_parts(component, True, parts, support,
+                                                      complete=complete, routes=routes))[:-1]
     accepted = {}
     cases = {}
     requirements = {}
@@ -296,7 +315,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         ("support", support, FIND_SUPPORT, "EXPLICIT"),
         ("restriction", restriction, FIND_LIMIT, "CONTRARY"),
     ):
-        required = required_parts(component, key == "support", parts, target, complete=complete)
+        required = required_parts(component, key == "support", parts, target, complete=complete, routes=routes)
         answer, first = propose_chain(session, component, text, spans, scope, request, numbered,
                                       key, instruction, required, complete)
         citations = {}
@@ -323,7 +342,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             cases[key] = answer
             requirements[key] = required
             accepted[direction] = row[key]["evidence"]
-    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD):
+    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS):
         checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
         row["proof_verification"] = checks
         for key, result in checks.items():
@@ -334,7 +353,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted or unknown:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-    if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD) and accepted:
+    if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS) and accepted:
         directions = {"support": "EXPLICIT", "restriction": "CONTRARY"}
         remaining = {key: case for key, case in cases.items() if directions[key] in accepted}
         gate = calibration_gate(session, component, text, spans, scope, request, numbered, remaining, locate)
