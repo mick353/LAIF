@@ -377,6 +377,8 @@ For the remedy question, `--method linked-evidence-recovery` checks inconclusive
 
 For a large index, the reader can narrow groups of original provisions before the joint check. Each group can retain an exclusion whose related remedy is in a different group. The saved reading preserves the original index and group selections.
 
+The exclusion check distinguishes a rule that makes relief unavailable from a rule that removes an entitlement to a specific remedy. Other remedies or discretionary relief can still be available.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

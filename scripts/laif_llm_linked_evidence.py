@@ -403,6 +403,15 @@ administrative processing may be material but does not itself say what relief
 is refused. For such a statement choose OTHER_EFFECT. Choose UNCLEAR if the
 supplied clauses are fragments or if they depend on an omitted provision.
 Use original source IDs for the stated effect."""
+CHECK_ENTITLEMENT_EFFECT = """Distinguish an unavailable form of relief from an
+express exemption from the obligation to provide it. REDRESS_WITHHELD means the
+source expressly makes the relief unavailable. ENTITLEMENT_EXCLUDED means the
+original wording expressly removes a duty to provide this specific relief
+in the stated case. A named remedy may be discretionary after an exemption,
+and other remedies may survive. Do not infer that all possible redress is
+forbidden. Use OTHER_EFFECT for generic responsibility, fault or procedural
+conditions when the original words say nothing about this relief. Use UNCLEAR
+if the scope or the type of relief cannot be determined from these clauses."""
 
 CHECK_REMEDY_ACTION = """Read only the numbered clauses. Does the source state
 a concrete corrective or restorative outcome, or a route to request one?
@@ -417,11 +426,14 @@ not supplied, use UNCLEAR. Mark the original words that establish the effect."""
 
 
 def check_remedy_effect(session, component, text, spans, scope, request, numbered, direct_ids, *, denial,
-                        stage_suffix=""):
+                        stage_suffix="", entitlement=False):
     instruction = CHECK_DENIAL_EFFECT if denial else CHECK_REMEDY_ACTION
-    expected = "REDRESS_WITHHELD" if denial else "SPECIFIC_REDRESS"
+    effects = ["REDRESS_WITHHELD" if denial else "SPECIFIC_REDRESS", "OTHER_EFFECT", "UNCLEAR"]
+    if entitlement:
+        instruction += "\n" + CHECK_ENTITLEMENT_EFFECT
+        effects.append("ENTITLEMENT_EXCLUDED")
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
-    form = schema({"effect": {"type": "string", "enum": [expected, "OTHER_EFFECT", "UNCLEAR"]},
+    form = schema({"effect": {"type": "string", "enum": effects},
                    "source_ids": {**ids, "items": {"type": "integer", "enum": direct_ids}}})
     payload, data = mechanism.numbered_request(session, component, text, spans, instruction, form,
                                                scope, request, numbered)
@@ -436,6 +448,8 @@ def check_remedy_effect(session, component, text, spans, scope, request, numbere
         return value
 
     stage = "exclusion-effect" if denial else "action-effect"
+    if entitlement:
+        stage += "-entitlement"
     return mechanism.ask(session, f"{component}-remedy-{stage}{stage_suffix}", payload, data, validate)
 
 
@@ -492,7 +506,8 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
     direct_effect = None
     if relation == "DENIAL":
         direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
-                                            checked["restriction_ids"], denial=True, stage_suffix=stage_suffix)
+                                            checked["restriction_ids"], denial=True, stage_suffix=stage_suffix,
+                                            entitlement=linked_anchors)
         if not direct_effect["source_ids"] or direct_effect["effect"] == "UNCLEAR":
             relation = "UNCLEAR"
         elif direct_effect["effect"] == "OTHER_EFFECT":
@@ -638,9 +653,10 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
         partial = action["effect"] != "SPECIFIC_REDRESS" or not action["source_ids"]
     if index is not None and "CONTRARY" in accepted and "EXPLICIT" not in accepted:
         denial = check_remedy_effect(session, component, text, spans, scope, request, numbered,
-                                    cases["restriction"]["operation"], denial=True, stage_suffix=stage_suffix)
+                                    cases["restriction"]["operation"], denial=True, stage_suffix=stage_suffix,
+                                    entitlement=True)
         row["remedy_denial_check"] = {**denial, "evidence": [witness(item, "REVIEW") for item in denial["source_ids"]]}
-        partial |= denial["effect"] != "REDRESS_WITHHELD" or not denial["source_ids"]
+        partial |= denial["effect"] not in ("REDRESS_WITHHELD", "ENTITLEMENT_EXCLUDED") or not denial["source_ids"]
     if partial:
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
     elif not accepted:

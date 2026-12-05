@@ -432,7 +432,10 @@ def display(result):
                 "OTHER_EFFECT": "The cited clause states another effect. Its words do not expressly withdraw the remedy.",
                 "UNCLEAR": "The relationship between the cited exclusion and this remedy needs review.",
             }
-            lines.append("  Exclusion comparison — " + notes[comparison["relation"]])
+            note = notes[comparison["relation"]]
+            if (comparison.get("direct_effect") or {}).get("effect") == "ENTITLEMENT_EXCLUDED":
+                note = "The cited rule removes the entitlement to this remedy in a stated case."
+            lines.append("  Exclusion comparison — " + note)
             for witness in comparison["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])

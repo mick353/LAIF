@@ -429,6 +429,23 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["provisional_label"], "EXPLICIT")
         self.assertNotIn("remedy_index", row)
 
+    def test_recovered_exclusion_can_remove_the_entitlement_without_forbidding_relief(self):
+        self.doc.write_text(self.text.replace("Tras esa divulgación, el visitante no tiene derecho a exigir el retiro.",
+                                               "Si el visitante pidió divulgar el nombre, el operador no está "
+                                               "obligado a retirarlo."), encoding="utf-8")
+        mapped = {"outcomes": [2], "exclusions": [3], "scope": [1], "overflow": False}
+        checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "The original rule requires removal on request.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        effect = {"effect": "ENTITLEMENT_EXCLUDED", "source_ids": [3]}
+        result = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
+                                comparison, comparison, effect, ACTION, method=linked.RECOVERY_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertIn("removes the entitlement to this remedy", review.display(result))
+
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)
         folder = self.folder / "records"
