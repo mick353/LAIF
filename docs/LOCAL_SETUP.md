@@ -103,6 +103,8 @@ The local scanner starts at the first extracted line and works through the docum
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md --window 2
 
+Both offline review commands may show a specific question beside a verified quotation. For example, they ask who can actually change a completed decision when the quotation describes filing a request, or what is being withheld when a quotation cited as an exception to giving reasons only names confidential material. The questions do not affirm or withdraw the saved reading. Read the surrounding source even when no question appears.
+
 The offline command shows coverage, proposed readings, and precise evidence locations. Use a window number to inspect the surrounding source. Check especially whether someone can reverse a decision themselves, or can only ask another body to reconsider, and whether the person affected is promised reasons or simply notice of a result.
 
 An uninterrupted scan processes every suitable window. For a short trial, use `--max-windows 2`. The JSON explicitly identifies deferred or unread ranges. A line longer than the byte budget stays intact and is marked for review. A failed model call leaves a record for its window and the scan continues. No overall document score is inferred from window labels. Exit code 0 means all planned windows returned grounded readings, 1 means a partial or withheld report was saved, and 2 means the command could not accept the request or publish the file. Use a new output path for another run.
@@ -245,6 +247,39 @@ python scripts/laif_process_document.py /path/to/policy.pdf --extractor pypdf
 ```
 
 These packages are optional and installation needs network access. Text extraction runs locally. The runner does not silently perform OCR: image-only PDFs need a separate authorised extraction process. Always inspect extracted text and warnings before relying on the assessment. Docling and MarkItDown are additional optional adapters; they were not available for real-document testing in the published verification.
+
+## Trace a passage to its heading and list introduction
+
+Run the local structure reader when a quotation starts in the middle of a list or a finding depends on an exception. It reads UTF-8 TXT or Markdown, native Word body text or a text-bearing PDF. On Windows, for example:
+
+```powershell
+py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx
+```
+
+The JSON lists each visible line, its Word paragraph or PDF page when available, and the character offsets that reopen its text. `parent` points to the enclosing heading or item. `lead_in` points to the introduction of a list when its wording and layout identify one. Both pointers use the starting offset of the referenced line. Repeated headings have separate offsets.
+
+To open one quotation, copy its start and extracted-text digest from the same reading. This example selects the first line of the local Word original:
+
+```powershell
+$reading = py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx | ConvertFrom-Json
+py -3 -X utf8 scripts/laif_reading_structure.py LAIF_v1.2.docx --at $reading.nodes[0].start --expect-text-sha256 $reading.extracted_text_sha256
+```
+
+The lookup shows the enclosing lines in order, then the selected line and its immediate neighbours. A changed digest or an offset in whitespace produces an error. Use the digest of the extracted reading text, since different extractors can order the same file differently. Word outline levels come from paragraph settings and linked styles. PDF locations identify physical pages. Automatic Word numbering, visual PDF headings and unmarked clause captions can be missed.
+
+The reader marks explicit quoted definitions, references and words such as “unless”. A reference may have several matching heading labels, or none. Read the provision and referenced document to determine who acts and how any exception applies. This local command produces a structure record and leaves assessment judgments to the assessment workflow.
+
+### Open the quotations behind a saved component
+
+A PC assessment stores the exact passages its rules used. Give the reader the original file and its `.laif.json` report to see one component in plain English. For example, after processing `policy.md` into the `review` folder:
+
+```powershell
+py -3 -X utf8 scripts/laif_reading_structure.py policy.md --assessment review/policy.laif.json --component Q3.0
+```
+
+`Q3.0` concerns changing an earlier decision. Use `A.1.0` for explanations of a decision or output. The reader prints each saved quotation with its enclosing text and neighbouring lines. Look for the person who holds the power, the action they may take and any exception. A report can quote an exact sentence and still draw the wrong conclusion from it.
+
+The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. For PDFs, the reader can recover physical page numbers when the two extracts differ only in whitespace at page breaks. Other exact replays use extracted line numbers if native locations cannot be verified. If the assessed text cannot be reproduced, the command reports the mismatch.
 
 ## Batch processing
 

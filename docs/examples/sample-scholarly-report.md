@@ -93,18 +93,14 @@ Provisional rule-based assessment; inspect source context before relying on it. 
 
 ### A.1 — PARTIAL_SUPPORT
 
-The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; access for affected people.
+The text contains relevant wording, but this check remains incomplete. Evidence still needed: explanations of decisions or outputs; uncertainty and limitations; access for affected people.
 
 - explanations of decisions or outputs: not established by explicit wording
   - Extracted line 11; QUALIFIED_MENTION
 
 > The supplier aims to explain decisions and support affected people.
 
-- uncertainty and limitations: explicit requirement found
-  - Extracted line 9; EXPLICIT_REQUIREMENT
-
-> The supplier must describe the intended use, material limitations and known risks.
-
+- uncertainty and limitations: not established by explicit wording
 - access for affected people: not established by explicit wording
 ### A.2 — NOT_ESTABLISHED
 
@@ -115,16 +111,12 @@ The rules did not find enough explicit wording to establish this check. Inspect 
 - checks for misleading behaviour: not established by explicit wording
 ### A.3 — PARTIAL_SUPPORT
 
-The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries.
+The text contains relevant wording, but this check remains incomplete. Evidence still needed: defined operating boundaries; interruption or deactivation; escalation to an authorised person.
 
 - defined operating boundaries: not established by explicit wording
-- interruption or deactivation: explicit requirement found
-  - Extracted line 9; EXPLICIT_REQUIREMENT
-
-> The service manager may suspend the assistant following a serious incident.
-
-- escalation to an authorised person: explicit requirement found
-  - Extracted line 5; EXPLICIT_REQUIREMENT
+- interruption or deactivation: not established by explicit wording
+- escalation to an authorised person: not established by explicit wording
+  - Extracted line 5; QUALIFIED_MENTION
 
 > The assistant provides recommendations to staff; it must not make final eligibility decisions or issue notices without human approval.
 

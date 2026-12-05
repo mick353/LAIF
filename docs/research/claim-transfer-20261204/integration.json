@@ -1,0 +1,35 @@
+{
+  "method": "Each projection is [case id, original SHA-256, normalized prediction, entire target component including witnesses]. The primary projections can be independently reconstructed from observations.json. The standalone projection hashes record the separately observed paired sensitivity run.",
+  "runs": [
+    {
+      "name": "candidate-0086e02",
+      "revision": "0086e0244fd9fc0e3ef603a06ea25496582ad4b2",
+      "receipt_sha256": "fa91a5a9fbc9d25b04fe005b56984ffb35c1888fc381300ef0d15123133481ba",
+      "routes": {
+        "records": {
+          "inputs": 20,
+          "component_projection_sha256": "f4b60b4e7a4e635f3f8503897d3f3b712121f9fc85a7044a427d4fafde485bcd"
+        },
+        "standalone": {
+          "inputs": 20,
+          "component_projection_sha256": "0b4a4145b6b3eec65fbe2bf626609728d39abddfca48e36c1c6cc798653a20a4"
+        }
+      }
+    },
+    {
+      "name": "candidate-2520389",
+      "revision": "25203899f950520866d93269d85eb16d494fa7b7",
+      "receipt_sha256": "1a6ef43fbdb1d6cdced36466a03a5a3005843fede07a424bb7d95f170fad26c0",
+      "routes": {
+        "records": {
+          "inputs": 20,
+          "component_projection_sha256": "f4b60b4e7a4e635f3f8503897d3f3b712121f9fc85a7044a427d4fafde485bcd"
+        },
+        "standalone": {
+          "inputs": 20,
+          "component_projection_sha256": "0b4a4145b6b3eec65fbe2bf626609728d39abddfca48e36c1c6cc798653a20a4"
+        }
+      }
+    }
+  ]
+}

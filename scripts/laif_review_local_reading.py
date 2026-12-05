@@ -11,6 +11,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
 
 
@@ -30,7 +31,7 @@ def review(record, path, dossier=None):
     if record["component"] != label:
         raise ValueError("The recorded component does not match the rubric.")
     saved = record["source"]
-    _, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
+    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
@@ -70,9 +71,11 @@ def review(record, path, dossier=None):
         lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
     lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]],
                   "Model explanation: " + opinion["reader_reason"]])
+    source_lines = reader.source_lines(text)
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
+        lines.extend(review_cues(cid, item, source_lines))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])

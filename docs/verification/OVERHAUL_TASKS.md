@@ -1,5 +1,14 @@
 # Overhaul delivery record
 
+## 4 December reading work
+
+| Work | Owner | Status and next check |
+|---|---|---|
+| Trace document structure on the PC | Source reading | The local structure reader exposes exact line offsets, native Word outline levels, list introductions and reference candidates. The [local guide](../LOCAL_SETUP.md#trace-a-passage-to-its-heading-and-list-introduction) describes the command. Clause captions, automatic Word numbering and PDF visual hierarchy remain open. |
+| Withheld-source reports | Reporting | [PR #165](https://github.com/mick353/LAIF/pull/165) merged after owner approval. The released Windows processor withheld 336 component readings on 14 gated sources and preserved all 240 readings on ten eligible sources in the 24-run replay. The hosted engine has its own revision. |
+| Evidence reader programme | Claude and Codex, alternating | [Plan](../reader-programme/PLAN.md) and [progress](../reader-programme/PROGRESS.md), which carries phase status, next actions and the handoff log. |
+| Component-specific evidence | Assessment research | [Issue #93](https://github.com/mick353/LAIF/issues/93#issuecomment-7405689250) records wrong judgments after unrelated records text opened the evidence gate. The [20-case study](../research/claim-transfer-20261204/README.md) tested actor, power and exception scope. Experimental rules missed all 13 decisive cases. The optional local reader recovered eleven and made two wrong firm calls. The remaining work is to catch those unsupported claims while preserving correct readings on fresh material. |
+
 ## 29 November follow-through
 
 | Work | Owner | Status and dependency |
@@ -8,7 +17,6 @@
 | Word and PDF intake | Engineering | #172 merged, both ordinary batch originals processed and reopened. |
 | Dossier holds and line review | Reporting | #174 merged, public source replays and full Windows gate passed. |
 | Hosted PC reading and downloads | Workspace owner | v40 live, keyboard jump to unread source and narrow reflow checked. v39 report and case download bytes checked. Device, zoom and screen reader observations tracked in #110. |
-| Evidence reader programme | Engineering/research | Plan and held-out baseline on `claude/provision-reader-heldout`; status in [PROGRESS.md](../reader-programme/PROGRESS.md). |
 | Optional evidence-first reading | Research | Draft #175 with sealed passages and two whole-source scans. Explanation and revision regressions remain open. |
 
 [Release and acceptance details](2026-11-29-pc-source-and-workspace.md)

@@ -67,6 +67,22 @@ class ReviewLocalReadingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review(self.record, self.source, self.dossier)
 
+    def test_verified_confidentiality_citation_displays_specific_prompt(self):
+        self.source.write_text("The panel shall withhold the names of competing bidders.", encoding="utf-8")
+        _, passage, source = reader.read_passage(self.source)
+        answer = {"label": "CONTRARY", "evidence": [{"direction": "CONTRARY", "quote": passage}],
+                  "reason": "The local reader interpreted withheld names as withholding reasons."}
+        self.record["reading"] = reader.ground(answer, passage, source)
+        self.record["source"] = source
+        method = self.record["method"]
+        payload = reader.make_payload("A.1.0", passage, method["model"], method["options"],
+                                      method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
+        method["request_sha256"] = reader.sha(reader.encoded(payload))
+        result = review(self.record, self.source)
+        self.assertIn("Check what the exception limits", result)
+        self.assertIn("Provisional local reading — CONTRARY", result)
+        self.assertIn(passage, result)
+
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))
         self.assertNotIn("\u202e", display("a\u202eb"))

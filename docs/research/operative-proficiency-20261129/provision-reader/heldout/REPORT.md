@@ -11,7 +11,7 @@ They are not population accuracy.
 |---|---|---|
 | Baseline | `bc4b2be6448ceb7a2f11f32c5b875ee86a98c8c8` | `main` |
 | Draft #151 | `cf44f0394bc5f0d17e7e55bc120ee5552047ae81` | Corrective rules |
-| Candidate | `c1b7352cb9d5ddbf61e950bfd75579de81e99f7e` | Provision reader ([development record](../README.md)) |
+| Candidate | `c1b7352cb9d5ddbf61e950bfd75579de81e99f7e` | Provision reader (development record in draft PR #176; not merged) |
 
 ## Headline
 

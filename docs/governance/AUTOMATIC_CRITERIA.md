@@ -9,41 +9,12 @@ native certification and source-bound authored reasoning remain separate.
 
 ## Decision contract
 
-Each criterion has three explicit components, recorded in the result. Since the
-provision-reader release, `laif_engine/provision_reader.py` reads each
-provision (a sentence, or a numbered list item together with the lead-in it
-depends on) for who must, may or may not do what:
-
-- **Concept and context.** A component needs its concept wording and its
-  context in the same provision. A list item may take context from its lead-in;
-  the concept must be in the item.
-- **Governing operator.** The operator nearest the concept decides its force.
-  "Must", "shall" and "is entitled" establish; "should", "aims to", "shall aim
-  to" and "will work to" are qualified mentions. "May" establishes only powers
-  and rights (for example authority to revise a decision or a right to see the
-  record). Asking someone to reconsider is not a power to change the outcome.
-  Items inherit the operator of their lead-in ("shall include all of the
-  following: … (5) identification of elements not satisfied"); a sibling item is
-  not treated as part of the previous item's list.
-- **Negation bound to the concept.** "Not", "no", "never" and "without" negate
-  only what they directly govern, with connective words between them; "will not
-  have a significant impact on small entities" does not negate a duty to consider
-  small entities. "Prohibited", "withhold" or "waive" can reach further. Caps and
-  time limits ("shall not exceed $10,000", "not later than") are not denials.
-  "No decision may be taken without human review" is a requirement for review,
-  not a denial of it. "No system shall be configured to require …" negates the
-  operator.
-- **Express bars.** Wording such as "final and conclusive", "no standing to
-  enforce" or "owes no account" records a contrary requirement whenever the
-  provision concerns the component.
-
-Word lists or matches assembled from disconnected passages cannot support a
-component. The result retains the exact provision, character offsets,
-extracted-text line, quote hash, the concept and operator spans that decided its
-polarity, and any stated qualifications (unless, except, subject to). All
-matching provisions remain available; deleting one cannot silently retain it as
-evidence. Reports may repair PDF word-split spacing for display; the exact quote
-stays in the data.
+Each criterion has three explicit components, recorded in the result. A witness
+must match all patterns for its component in one contiguous source clause.
+Word lists or matches assembled from disconnected passages cannot support it.
+The result retains the exact clause, character offsets, extracted-text line,
+quote hash and its classification. All matching clauses remain available;
+deleting one cannot silently retain that clause as evidence.
 
 | Automatic determination | Meaning |
 |---|---|
@@ -53,10 +24,10 @@ stays in the data.
 | SOURCE_CONFLICT | Supporting requirements coexist with detected contrary wording; scope and exceptions need review |
 | REVIEW_REQUIRED | Input is empty or the extraction-quality gate does not admit documentary conclusions |
 
-Recommendations, hypothetical/historical examples and provisions longer than 2,400
+Recommendations, hypothetical/historical examples and clauses longer than 1,600
 characters are retained as qualified/context evidence rather than sufficient
 requirements. Explicit denial phrases cannot count as positive support. These
-are bounded English reading rules, not complete negation, exception or legal analysis.
+are bounded lexical rules, not complete negation, exception or legal analysis.
 The absence of a match does not demonstrate absence of a safeguard.
 
 Every criterion supplies a separate plain reader summary, missing components,
@@ -66,6 +37,29 @@ does not silently assign NOT_APPLICABLE. Operational status remains
 NOT_ESTABLISHED even when documentary requirements are provisionally supported.
 
 ## Interpretation limits
+
+In `laif.automatic-criteria.v2`, when the extraction gate closes or the retained text is blank, all eight
+judgments abstain. Each component keeps its name. Its `supported` and
+`contrary` values, the criterion's `supported_component_count` and its
+`missing_components` are JSON null. The required component count still
+describes the rubric. An eligible source with no match can instead produce
+a measured count of zero. Consumers must preserve this distinction.
+Located words in an ineligible extraction retain their quotation, offsets,
+line and digest as `SOURCE_VERIFICATION_REQUIRED` leads for checking the
+original. Historic runs preserve their original method identity and fields.
+A reader of an earlier `REVIEW_REQUIRED` row should also withhold component
+counts and substantive polarity until the source has been checked.
+
+For a new single-document run with a closed gate, the institutional report
+also withholds the positive wording summary. If the extraction is readable but
+the search admits no passage, the report directs the reader to inspect the
+original before citation. In its JSON, the top-level and
+executive-summary `strengths` lists are empty and
+`diagnostic_interpretation_status` is `SOURCE_VERIFICATION_REQUIRED`.
+Raw wording signals and their rubric summary remain available in
+`withheld_strength_diagnostics` for tracing. The empty display lists indicate
+withheld interpretation. The original source, numerical diagnostics and any
+attributed human reasoning retain their own identities.
 
 Components can occur in different clauses; the software does not establish that
 their actors, scope, dates and exceptions align. Inspect the quotations together.

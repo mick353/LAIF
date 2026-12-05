@@ -2,35 +2,40 @@
 
 Single source of truth for status. Design: [PLAN.md](PLAN.md).
 
-## How to work on this (any agent or person)
+## How to work on this (Claude, Codex or a person)
 
-1. Read this file, then PLAN.md, `CLAUDE.md` and `AGENTS.md`. Check open PRs
-   and the branch below with `git fetch`.
-2. Take the first unchecked item in "Next actions". Do one phase step per
-   session. Keep commits small.
-3. Before stopping, even mid-task, update this file:
-   - the "Current state" lines;
-   - tick or add items in "Next actions";
-   - one line in the handoff log (date, agent, what changed, what is
-     half-done, exact branch and commit).
-4. Push. Never leave unpushed work: the next agent may be on another machine.
+Claude and Codex alternate on this programme, depending on usage limits. This
+file is the handoff. It lives on main so that every session sees it.
+
+1. Read this file, then PLAN.md, `CLAUDE.md` and `AGENTS.md`. Fetch main and
+   check the open PRs listed under "Current state".
+2. Take the first unchecked item in "Next actions". Branch from current main,
+   do one step, and keep the PR small.
+3. Every reader PR updates this file in the same PR:
+   - the phase table;
+   - the next actions;
+   - one handoff-log line (date, agent, PR, what is half-done).
+4. Before stopping mid-task, push the branch and add a handoff line saying
+   exactly where you stopped, even if no PR exists yet.
 5. Never record a result you did not run. Write "not run" when that is the
-   case.
+   case. Packets A–E, B and the #180/#182 study cases are development
+   material, so scores on them are not held-out evidence.
 
 Token economy:
 
 - Read only the files a step names.
-- Prefer focused tests during work and run the full gate once per phase exit.
-- Do not paste large outputs into this file. Link to them instead.
+- Run focused tests while working and the full gate once per PR.
+- Link to large outputs instead of pasting them.
 
 ## Current state
 
 As of 2026-12-05. Main is at `42b3cdc`.
 
-- **This tracker is not on main.** It lives on `claude/provision-reader-heldout`
-  (provision-reader candidate `c1b7352` plus the held-out replay, PR #176
-  draft). Codex has been working from main and has not seen it. Until a
-  docs-only PR lands it on main, record Codex progress here by hand.
+- **Active agent:** Claude, from 2026-12-05, until handed back.
+- **Open reader PRs:**
+  - #182: local whole-document reader, Codex. Awaits owner semantic review.
+  - #176: provision-reader rules, Claude draft. Not recommended for merge.
+  - #179, #175, #151: research drafts.
 - **Phase status against PLAN section 6:**
 
 | Phase | State | Evidence |
@@ -59,7 +64,7 @@ As of 2026-12-05. Main is at `42b3cdc`.
 - [x] P0: Plan and progress files.
 - [ ] Owner: answer decisions D1–D4 below. Work can start before then, but P4
   and P6 cannot end without the answers.
-- [ ] Owner: allow a docs-only PR so this plan and tracker reach main and Codex sees them.
+- [x] Put the plan and tracker on main (docs-only PR from `claude/provision-reader-heldout`).
 - [ ] Semantic review of #182 at `17b0f6c` (owner). It is the closest existing implementation of L2/L3.
 - [ ] P1: Inventory what `document_units.py`, `source_spans.py` and
   `provision_reader.py` already provide for structure (lists, lead-ins,
@@ -97,3 +102,4 @@ As of 2026-12-05. Main is at `42b3cdc`.
 | 2026-11-30 | Claude | Held-out replay of three revisions on packets A, C, D, E | — | `claude/provision-reader-heldout` @ `ed3ec14` |
 | 2026-12-01 | Claude | Plan and progress files; entry-doc links | — | `claude/provision-reader-heldout` (this commit) |
 | 2026-12-05 | Claude | Caught up on Codex work (#165, #177, #178, #180, #181 merged; #182 open); updated phase table | Tracker still not on main | `claude/provision-reader-heldout` (this commit) |
+| 2026-12-05 | Claude | Took over; plan, tracker and held-out replay moved to main in a docs-only PR | Next: P3 backend interface | `claude/provision-reader-heldout` |
