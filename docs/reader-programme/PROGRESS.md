@@ -29,11 +29,11 @@ Token economy:
 
 ## Current state
 
-As of 2026-12-05. Main is at `3dcf239`. #183–#187 are merged.
+As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 are merged.
 
 - **Active agent:** Claude, from 2026-12-05, until handed back.
 - **Open reader PRs:**
-  - #182: local whole-document reader, Codex. Awaits owner semantic review. On 2026-12-05 it merged cleanly with main `3dcf239`, and its 109 `test_llm*` tests plus the shared reader tests passed on the merged tree. It is the critical path: model-based whole-document reading, scoring and backend migration all wait on it.
+  - #182 merged 2026-12-05 with owner approval in chat. The full gate on the merged tree passed with 907 tests.
   - #176: provision-reader rules, Claude draft. Not recommended for merge.
   - #179, #175, #151: research drafts.
 - **Phase status against PLAN section 6:**
@@ -73,17 +73,14 @@ As of 2026-12-05. Main is at `3dcf239`. #183–#187 are merged.
 - [x] P6 tooling: common scorer with sealed pass marks (`laif_reader_eval.py`).
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
-- [ ] Then: the #182 session (`laif_llm_session.py`, on the `codex/whole-document-evidence-reader` branch) calls Ollama through `reader.request`. Route its `_request` and generation through a backend after #182 is reviewed or merged.
+- [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
 - [ ] PC (needs the model): score #182 and the released local reader on the development pool with `laif_reader_eval.py`, after converting their outputs.
-- [ ] Semantic review of #182 at `17b0f6c` (owner). It is the closest existing implementation of L2/L3.
-- [ ] P1: Inventory what `document_units.py`, `source_spans.py` and
-  `provision_reader.py` already provide for structure (lists, lead-ins,
-  headings), and write the L0 data model (`laif_engine/structure.py`
-  proposal) in PLAN.md section 3 before coding.
-- [ ] P1: Implement the section tree for TXT, with tests on packets A–E
-  development inputs. Then DOCX, then PDF.
+- [x] Owner approval of #182 (given in chat 2026-12-05; merged).
+- [ ] P2: per-component coverage record so that "not stated" is an auditable finding. For each component, record what was read (scan windows or consult blocks), what was not, which candidates were rejected and why. Build it from existing scan and consult outputs; no model needed.
+- [ ] P1: Word automatic list numbering and unmarked clause captions in the structure trace (`laif_reading_structure.py`). PDF visual hierarchy follows.
+- [ ] P4: adopt the PLAN section 3 status set (established, excluded, qualified, not stated, needs review) for consult and scan outputs. This needs semantic review.
 - [ ] P2–P8: see PLAN.md section 6.
 
 ## Decisions
@@ -120,3 +117,4 @@ As of 2026-12-05. Main is at `3dcf239`. #183–#187 are merged.
 | 2026-12-05 | Claude | Merged #184 (scorer) and #185 (backend interface); wrote scan-migration notes | Scan migration not started; notes under Next actions | main @ `d68535d` |
 | 2026-12-05 | Claude | D2 recorded (local default, bring-your-own cloud AI later); scan, review and checkpoint moved onto the backend layer | #182 session still Ollama-only | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #187 (scan on backend layer); checked #182 against main (clean merge, tests pass) | #182 awaits owner review; next model-free step is the per-component coverage record (P2) | main @ `3dcf239` |
+| 2026-12-05 | Claude | Merged #182 after full gate (907 OK); consult sessions run through local servers | Next: per-component coverage record (P2) | `claude/provision-reader-heldout` |

@@ -597,7 +597,7 @@ def save_report(destination, text, report):
 
 
 def review(original, folder, model=None, port=None, gpu_layers=None, components=None, *,
-           offline=False, passage_bytes=None, method=None, report_dir=None):
+           offline=False, passage_bytes=None, method=None, report_dir=None, backend=None):
     if report_dir is not None:
         destination = report_dir.resolve()
         archive = folder.resolve()
@@ -611,7 +611,7 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
         raise ValueError("Unknown documentary reading method.")
     method_args = {"method": method} if method is not None else {}
     session = Session(folder, manifest, model, port, gpu_layers, components,
-                      offline=offline, passage_bytes=passage_bytes, **method_args)
+                      offline=offline, passage_bytes=passage_bytes, backend=backend, **method_args)
     method = session.plan.get("method")
     if method is not None and method not in METHODS:
         raise ValueError("Unknown saved documentary reading method.")
