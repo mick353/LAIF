@@ -557,6 +557,26 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertNotIn("provisional_label", row)
         self.assertNotIn("evidence", row)
 
+    def test_oversized_indexed_view_retries_with_the_same_anchors_in_compact_context(self):
+        row = {"remedy_index": {"overflow": False}}
+        indexed = {"outcomes": [2], "exclusions": [3], "scope": [1]}
+        narrower = {"outcomes": [1], "exclusions": [2], "scope": []}
+
+        def adjudicate(*args, **kwargs):
+            if kwargs["stage_suffix"] == "-indexed-v2":
+                raise RequestCapacityFailure("numbered units exceed the input budget")
+            self.assertEqual(kwargs["index"], narrower)
+            args[-1].update(status="PROVISIONAL_SCOPE_READING", provisional_label="MIXED",
+                            support={"result": "LINKED", "source_roles": {"operation": []}})
+
+        with patch.object(review.remedy_index, "index", return_value=([(0, 6)], indexed)), \
+                patch.object(review.remedy_index, "tighter_view", return_value=([(2, 6)], narrower)), \
+                patch.object(linked, "adjudicate", side_effect=adjudicate):
+            review.read_indexed_remedy(None, "Q1.2", self.text, {}, 1024, row)
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual(row["decision_spans"], [(2, 6)])
+        self.assertEqual(row["oversized_remedy_view"]["spans"], [(0, 6)])
+
     def test_dense_initial_request_can_fall_back_to_the_smaller_source_index(self):
         class RecoverySession:
             plan = {"method": linked.RECOVERY_METHOD}

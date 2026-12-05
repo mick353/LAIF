@@ -134,6 +134,13 @@ def decision_view(text, selected, budget):
     return spans, {key: sorted(numbered[interval] for interval in selected[key]) for key in ROLES}
 
 
+def tighter_view(text, budget, row):
+    record = row["remedy_index"]
+    original = record.get("selection", record)
+    selected = {role: original[role] for role in ROLES}
+    return decision_view(text, selected, min(budget, 5100))
+
+
 def index(text, budget, session, component, request, row):
     split_budget = min(budget, 4600)
     source_blocks = blocks(text, split_budget)

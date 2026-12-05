@@ -221,12 +221,28 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         return
     scope = "Original excerpts indexed separately for remedies, exclusions and protection scope."
     row.update(decision_spans=spans, decision_scope=scope)
+
     def locate_source(*args):
         return locate(text, manifest, *args)
 
     result = {}
-    linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result,
-                               index=indexed, stage_suffix="-indexed-v2")
+    stage = "-indexed-v2"
+    try:
+        linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result,
+                                   index=indexed, stage_suffix=stage)
+    except RequestCapacityFailure as exc:
+        row["oversized_remedy_view"] = {"error": str(exc), "spans": spans}
+        narrower, narrowed_index = remedy_index.tighter_view(text, budget, row)
+        if not narrower or narrower == spans:
+            row["status"] = "EVIDENCE_EXCEEDS_CONTEXT"
+            return
+        spans, indexed = narrower, narrowed_index
+        scope = "Original remedy excerpts with less surrounding context to fit the model input."
+        row.update(decision_spans=spans, decision_scope=scope)
+        result = {}
+        stage = "-indexed-compact"
+        linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result,
+                                   index=indexed, stage_suffix=stage)
     action = result.get("remedy_action_check", {})
     needs_alternative = (result["support"]["result"] != "LINKED"
                          or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
@@ -237,7 +253,7 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         attempt = {}
         alternate_index = {**indexed, "outcomes": candidates}
         linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, attempt,
-                                   index=alternate_index, stage_suffix="-indexed-v2-alternative")
+                                   index=alternate_index, stage_suffix=stage + "-alternative")
         restored = "provisional_label" in attempt
         prior = result if restored else attempt
         result = attempt if restored else result
