@@ -15,7 +15,9 @@ COMPLETE_METHOD = mechanism.COMPLETE_LINKED_METHOD
 ROUTES_METHOD = mechanism.ROUTES_LINKED_METHOD
 QUALIFIED_METHOD = mechanism.QUALIFIED_LINKED_METHOD
 SCOPED_METHOD = mechanism.SCOPED_LINKED_METHOD
-QUALIFICATION_METHODS = (QUALIFIED_METHOD, SCOPED_METHOD)
+RECONCILED_METHOD = mechanism.RECONCILED_LINKED_METHOD
+SOURCE_DISPLAY_METHODS = (SCOPED_METHOD, RECONCILED_METHOD)
+QUALIFICATION_METHODS = (QUALIFIED_METHOD, *SOURCE_DISPLAY_METHODS)
 ROUTES_METHODS = (ROUTES_METHOD, *QUALIFICATION_METHODS)
 COMPLETE_METHODS = (COMPLETE_METHOD, *ROUTES_METHODS)
 METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS)
@@ -338,6 +340,66 @@ def qualify_remedy(session, component, text, spans, scope, request, numbered, op
             "source_roles": {key: [witness(index, "REVIEW") for index in selection[key]] for key in names}}
 
 
+COMPARE_EXCLUSION = """Compare the original remedy with the candidate exclusions.
+DENIAL means that an express carve-out withdraws substantive redress for the
+same kind of failure within the otherwise covered service, activity or class.
+Follow the original headings, definitions, scope and cross-references. A
+carve-out can inherit the failure condition from the rule it modifies without
+repeating that condition in the exclusion. Establish that relationship from the
+source. Check whether another substantive remedy for that failure survives.
+TERMS_ONLY means the cited text sets filing conditions, limits amount, or
+changes the available route without removing substantive redress.
+OUTSIDE_SCOPE means the provision concerns a different promise, failure or
+mechanism, or a class outside the scope of the original protection itself.
+UNCLEAR means material scope cannot be resolved from the supplied text.
+When any candidate could change the conclusion and its relation cannot be
+resolved, use UNCLEAR unless another candidate establishes a DENIAL.
+For DENIAL, give the source IDs establishing both the express denial and its
+relationship to the remedy; include the original remedy provision. Source IDs
+are indexes only. Use the original text for your judgment."""
+
+
+def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness):
+    ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+    form = schema({
+        "relation": {"type": "string", "enum": ["DENIAL", "TERMS_ONLY", "OUTSIDE_SCOPE", "UNCLEAR"]},
+        "restriction_ids": ids, "relationship_ids": ids,
+    })
+    support_ids = set(support["operation"])
+
+    def validate(value):
+        value = fields(value, form)
+        if value["relation"] not in form["properties"]["relation"]["enum"]:
+            raise ValueError("Invalid remedy exception relation.")
+        clause = source_ids(value["restriction_ids"], len(numbered))
+        connection = source_ids(value["relationship_ids"], len(numbered))
+        if value["relation"] == "DENIAL" and (
+                not set(focus).intersection(clause) or not support_ids.intersection(connection)):
+            raise ValueError("An express denial needs original citations for both the exclusion and the remedy.")
+        return value
+
+    payload, data = mechanism.numbered_request(session, component, text, spans, COMPARE_EXCLUSION, form,
+                                               scope, request, numbered)
+    data["remedy_chain"] = {role: support[role] for role in ("protection", "failure", "operation", "link")}
+    data["candidate_exclusion_source_ids"] = focus
+    proposed = mechanism.ask(session, f"{component}-remedy-exclusion", payload, data, validate)
+    checked = None
+    if proposed["relation"] == "DENIAL":
+        payload["system"] += ("\nVerify the original scope and operative effect independently. In particular, "
+                              "check whether the same failure would retain substantive redress through another route.")
+        data["candidate_exclusion_source_ids"] = proposed["restriction_ids"]
+        checked = mechanism.ask(session, f"{component}-remedy-exclusion-verify", payload, data, validate)
+    relation = proposed["relation"]
+    if checked is not None and (checked["relation"] != "DENIAL" or
+                                not set(proposed["restriction_ids"]).intersection(checked["restriction_ids"], focus)):
+        relation = "UNCLEAR"
+    citations = proposed["restriction_ids"] + proposed["relationship_ids"]
+    if checked is not None:
+        citations += checked["restriction_ids"] + checked["relationship_ids"]
+    return {"relation": relation, "proposal": proposed, "verification": checked,
+            "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
+
+
 def bind_chain(answer, required, direction, witness):
     evidence = {}
 
@@ -419,8 +481,16 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         row["remedy_qualifications"] = scope_check
         partial = partial or scope_check["more_for_review"]
         excluded = scope_check["source_roles"]["excluded_cases"]
-        if excluded and "CONTRARY" not in accepted:
-            focus = [item["source_id"] for item in excluded]
+        focus = [item["source_id"] for item in excluded]
+        if focus and "CONTRARY" not in accepted and method == RECONCILED_METHOD:
+            compared = reconcile_exclusion(session, component, text, spans, scope, request, numbered,
+                                           cases["support"], focus, witness)
+            row["remedy_exclusion_comparison"] = compared
+            if compared["relation"] == "DENIAL":
+                accepted["CONTRARY"] = [witness(index, "CONTRARY")
+                                        for index in compared["verification"]["restriction_ids"]]
+            partial = partial or compared["relation"] == "UNCLEAR"
+        elif focus and "CONTRARY" not in accepted:
             required = required_parts(component, False, parts, restriction, complete=True, routes=True)
             revised, first = propose_chain(session, component, text, spans, scope, request, numbered,
                                            "restriction", FIND_LIMIT, required, True, focus=focus)

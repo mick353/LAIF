@@ -314,7 +314,7 @@ def display(result):
     }
     for row in result["components"]:
         lines.extend(["", f"{row['component']} | {row['question']}", descriptions[row["status"]]])
-        scoped_remedy = result.get("method") == linked_evidence.SCOPED_METHOD and row["component"] == "Q1.2"
+        scoped_remedy = result.get("method") in linked_evidence.SOURCE_DISPLAY_METHODS and row["component"] == "Q1.2"
         if scoped_remedy:
             lines.append("Check the quoted provisions for the remedy, eligibility, deadlines and any exclusions.")
         if "error" in row:
@@ -368,13 +368,25 @@ def display(result):
                 verification = row["scope_restriction_verification"]
                 note = remedy_proof_note(verification) if scoped_remedy else verification["reason"]
                 lines.append("  Exclusion evidence check — " + note)
+        if "remedy_exclusion_comparison" in row:
+            comparison = row["remedy_exclusion_comparison"]
+            notes = {
+                "DENIAL": "The source check confirmed that an express exclusion removes redress in a stated case.",
+                "TERMS_ONLY": "The cited text sets conditions on redress.",
+                "OUTSIDE_SCOPE": "The cited exclusion concerns a different scope.",
+                "UNCLEAR": "The relationship between the cited exclusion and this remedy needs review.",
+            }
+            lines.append("  Exclusion comparison — " + notes[comparison["relation"]])
+            for witness in comparison["evidence"]:
+                place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+                lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():
                 for witness in witnesses:
                     place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                     title = role.replace("_", " ").capitalize()
-                    if role == "excluded_cases" and result.get("method") == linked_evidence.SCOPED_METHOD:
+                    if role == "excluded_cases" and scoped_remedy:
                         title = "Candidate exclusion"
                     lines.extend([f"  {title} [{place}]", witness["quote"]])
             if "unresolved_exclusion_source_ids" in row:

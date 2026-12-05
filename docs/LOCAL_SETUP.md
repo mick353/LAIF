@@ -365,6 +365,8 @@ Use `--method linked-evidence-scoped` to withhold a remedy headline when an appa
 
 For this method's remedy question, the plain-text report uses original quotations and shows the outcome of the evidence checks. Model-generated explanations remain in the structured audit record for troubleshooting. Consult the original quoted conditions for eligibility, deadlines and exclusions.
 
+Use `--method linked-evidence-reconciled` to check whether an apparent exception changes the same remedy. It traces the original clauses establishing the remedy and the exclusion together. The exclusion can rely on a failure condition inherited from the remedy rule. Agreement on the cited exclusion from a separate model check is required for an opposing finding. Filing terms and unrelated scope remain visible as evidence context.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

@@ -273,3 +273,47 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "UNRESOLVED")
         self.assertNotIn("linked_evidence_parts", row)
         self.assertEqual(self.requests[0]["format"]["properties"]["source_ids"]["items"]["enum"], [1, 2, 3])
+
+    def test_reconciled_exclusion_inherits_failure_from_the_original_rule(self):
+        self.text = ("El operador garantiza la privacidad de los nombres.\n"
+                     "Si hay una divulgación, los afectados pueden exigir la retirada.\n"
+                     "La retirada no está disponible para los titulares de visados de tránsito.\n")
+        self.doc.write_text(self.text, encoding="utf-8")
+        support = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Remedy follows the failure.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison,
+                                method=linked.RECONCILED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual([item["source_id"] for item in row["evidence"] if item["direction"] == "CONTRARY"], [3])
+        self.assertIn("express exclusion removes redress", review.display(result))
+        self.assertNotIn("Remedy follows the failure.", self.requests[-1]["prompt"])
+        with patch.object(local, "request", side_effect=AssertionError("Network used in replay")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_reconciled_exclusion_disagreement_is_retained_for_review(self):
+        support = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Remedy follows the failure.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        first = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        second = {**first, "relation": "TERMS_ONLY"}
+        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, first, second,
+                              method=linked.RECONCILED_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertEqual(row["remedy_exclusion_comparison"]["verification"]["relation"], "TERMS_ONLY")
+
+    def test_explicit_remedy_survives_an_exclusion_outside_its_scope(self):
+        support = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Remedy follows the failure.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        outside = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [2]}
+        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside,
+                              method=linked.RECONCILED_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertIsNone(row["remedy_exclusion_comparison"]["verification"])
