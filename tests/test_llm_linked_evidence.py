@@ -30,7 +30,7 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.doc.write_text(self.text, encoding="utf-8")
         self.requests = []
 
-    def run_local(self, *answers, component="Q1.2"):
+    def run_local(self, *answers, component="Q1.2", method=linked.METHOD):
         runtime = LocalRuntime()
         replies = iter(answers)
 
@@ -42,7 +42,7 @@ class LinkedEvidenceTests(unittest.TestCase):
 
         with patch.object(local, "request", side_effect=respond):
             return review.review(self.doc, self.folder / "records", runtime.model, 11434, 0, [component],
-                                 passage_bytes=1024, method=linked.METHOD)
+                                 passage_bytes=1024, method=method)
 
     def test_recovery_and_denial_cite_their_separate_linked_provisions(self):
         result = self.run_local(POSITIVE, NEGATIVE)
@@ -74,6 +74,26 @@ class LinkedEvidenceTests(unittest.TestCase):
                 linked.validate({**POSITIVE, field: []}, shape, ["protection", "failure", "operation"], 3)
         with self.assertRaisesRegex(ValueError, "does not identify"):
             linked.validate({**POSITIVE, "link": [200]}, shape, ["protection", "failure", "operation"], 3)
+
+    def test_independent_check_withholds_a_wrong_connection(self):
+        rejected = {"object": "SAME", "connection": "NO_MATCH", "force": "OPERATIVE",
+                    "reason": "The provisions concern two unrelated failures.", "source_ids": [3]}
+        row, = self.run_local(POSITIVE, OPEN, {"support": rejected}, method=linked.VERIFY_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertEqual(row["proof_verification"]["support"]["evidence"][0]["line"], 3)
+        data = json.loads(self.requests[-1]["prompt"])
+        self.assertNotIn(POSITIVE["reason"], self.requests[-1]["prompt"])
+        self.assertIn("required_parts", data["candidate_chains"]["support"])
+
+    def test_rejected_unrelated_denial_does_not_erase_confirmed_positive(self):
+        accepted = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "The same failure activates removal.", "source_ids": [2]}
+        unrelated = {**accepted, "object": "DIFFERENT", "source_ids": [3]}
+        result = self.run_local(POSITIVE, NEGATIVE, {"support": accepted, "restriction": unrelated},
+                                method=linked.VERIFY_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
 
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",

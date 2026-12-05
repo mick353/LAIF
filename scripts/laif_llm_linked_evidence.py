@@ -8,6 +8,8 @@ from scripts.laif_llm_evidence_audit import schema
 
 
 METHOD = mechanism.LINKED_METHOD
+VERIFY_METHOD = mechanism.VERIFY_LINKED_METHOD
+METHODS = (METHOD, VERIFY_METHOD)
 
 # These are documentary prompts for existing components, not scoring rules.
 # The last field describes the disputed operation in each direction.
@@ -71,6 +73,54 @@ but do not call them linked without a source basis. Paraphrase the decisive
 connection or gap in one short English sentence. Use source IDs for quotations."""
 
 
+CHECK_LINK = """Independently inspect each nominated source chain. The IDs are an
+index only and the previous reader's words are not supplied. Inspect what the
+original clause actually says and what the component requires.
+Object: SAME only if the items address the required system, protected object,
+mechanism or class. A threshold for one operation and a correction for another
+are different objects even when both appear in the same section.
+Connection: MATCH only if the source actually supplies the required relation.
+For a trigger/action question find a condition and an action it activates.
+An observed count, comparison or fixed timetable alone is not a trigger plus
+corrective step. Analogously, an actual objective and a promise must be compared
+for the same system, and a remedy must be available for the stated failure.
+Force: OPERATIVE only if the source establishes the actual permission, duty,
+authority, comparison or express denial required in this direction. Silence or
+a condition attached to an available mechanism is not an express denial.
+Use UNKNOWN if genuinely unresolved. State the decisive issue in one short
+sentence. Cite original unit IDs where the linkage or distinction is visible."""
+
+
+def verify_chains(session, component, text, spans, scope, request, numbered, cases, required):
+    ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+    def choice(*values):
+        return {"type": "string", "enum": [*values, "UNKNOWN"]}
+
+    check = schema({"object": choice("SAME", "DIFFERENT"),
+                    "connection": choice("MATCH", "NO_MATCH"),
+                    "force": choice("OPERATIVE", "NOT_OPERATIVE"),
+                    "reason": short(220), "source_ids": ids})
+    form = schema({key: check for key in cases})
+    payload, data = mechanism.numbered_request(session, component, text, spans,
+                                               CHECK_LINK, form, scope, request, numbered)
+    data["candidate_chains"] = {
+        key: {"required_parts": required[key], "source_roles": {role: case[role]
+               for role in (*required[key], "link")}} for key, case in cases.items()
+    }
+
+    def validate(value):
+        fields(value, form)
+        for key, result in value.items():
+            fields(result, check)
+            anchors = source_ids(result["source_ids"], len(numbered))
+            passed = (result["object"], result["connection"], result["force"]) == ("SAME", "MATCH", "OPERATIVE")
+            if passed and not set(anchors).intersection(cases[key]["operation"] + cases[key]["link"]):
+                raise ValueError("Verification needs an original citation tied to the proposed operative link.")
+        return value
+
+    return mechanism.ask(session, f"{component}-linked-verification", payload, data, validate)
+
+
 def answer_shape(required, count):
     ids = mechanism.bounded_ids(mechanism.FINDING, count)["properties"]["source_ids"]
     return schema({"status": {"type": "string", "enum": ["LINKED", "SEPARATE", "MISSING"]},
@@ -88,9 +138,16 @@ def validate(value, shape, required, count):
 
 def adjudicate(session, component, text, spans, scope, request, locate, row):
     numbered = units(text, spans, multilingual=True)
+    def witness(index, direction):
+        unit = resolve(text, spans, numbered, index)
+        return {**locate(unit["passage"], unit["quote"], unit["start"], unit["end"], direction),
+                "source_id": index}
+
     parts, support, restriction = CONTRACTS[component]
     row["linked_evidence_parts"] = list(parts)
     accepted = {}
+    cases = {}
+    requirements = {}
     for key, target, instruction, direction in (
         ("support", support, FIND_SUPPORT, "EXPLICIT"),
         ("restriction", restriction, FIND_LIMIT, "CONTRARY"),
@@ -108,19 +165,29 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         def for_role(role):
             witnesses = []
             for index in answer[role]:
-                unit = resolve(text, spans, numbered, index)
                 label = direction if answer["status"] == "LINKED" else "REVIEW"
-                witness = {**locate(unit["passage"], unit["quote"], unit["start"], unit["end"], label),
-                           "source_id": index}
-                citations[index] = witness
-                witnesses.append(witness)
+                citations[index] = located = witness(index, label)
+                witnesses.append(located)
             return witnesses
 
         row[key] = {"result": answer["status"], "reason": answer["reason"],
                     "source_roles": {role: for_role(role) for role in (*required, "link")},
                     "evidence": list(citations.values())}
         if answer["status"] == "LINKED":
+            cases[key] = answer
+            requirements[key] = required
             accepted[direction] = row[key]["evidence"]
+    if cases and session.plan.get("method") == VERIFY_METHOD:
+        checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
+        row["proof_verification"] = checks
+        for key, result in checks.items():
+            result["evidence"] = [witness(index, "REVIEW") for index in result["source_ids"]]
+            if (result["object"], result["connection"], result["force"]) != ("SAME", "MATCH", "OPERATIVE"):
+                accepted.pop("EXPLICIT" if key == "support" else "CONTRARY")
+        unknown = any("UNKNOWN" in (c["object"], c["connection"], c["force"]) for c in checks.values())
+        if not accepted or unknown:
+            row["status"] = "EVIDENCE_NEEDS_REVIEW"
+            return
     if not accepted:
         row["status"] = "UNRESOLVED"
     else:

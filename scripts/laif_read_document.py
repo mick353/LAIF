@@ -226,7 +226,8 @@ def main(argv=None):
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS)
             sub.add_argument("--method", choices=("evidence-audit", "evidence-audit-v2", "evidence-audit-v3",
                                                 "claim-scope", "claim-source-force", "claim-source-only",
-                                                "mechanism-check", "mechanism-bounded", "linked-evidence"),
+                                                "mechanism-check", "mechanism-bounded", "linked-evidence",
+                                                "linked-evidence-verify"),
                              help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")

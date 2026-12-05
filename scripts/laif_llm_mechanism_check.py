@@ -12,8 +12,9 @@ from scripts.laif_llm_evidence_audit import schema
 METHOD = "mechanism-check"
 BOUNDED_METHOD = "mechanism-bounded"
 LINKED_METHOD = "linked-evidence"
-METHODS = (METHOD, BOUNDED_METHOD, LINKED_METHOD)
-BOUNDED_METHODS = (BOUNDED_METHOD, LINKED_METHOD)
+VERIFY_LINKED_METHOD = "linked-evidence-verify"
+METHODS = (METHOD, BOUNDED_METHOD, LINKED_METHOD, VERIFY_LINKED_METHOD)
+BOUNDED_METHODS = (BOUNDED_METHOD, LINKED_METHOD, VERIFY_LINKED_METHOD)
 IDS = items({"type": "integer", "minimum": 1}, 4)
 GAPS = schema({"source_ids": items({"type": "integer", "minimum": 1}, 6), "overflow": {"type": "boolean"}})
 FINDING = schema({"result": {"type": "string", "enum": ["FOUND", "OPEN"]},

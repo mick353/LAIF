@@ -248,7 +248,7 @@ def read_component(session, component, text, manifest, parts, budget, row):
         scope = "Selected original excerpts after reading every source block. Other text is outside this view."
     row["decision_spans"] = spans
     row["decision_scope"] = scope
-    if method == linked_evidence.METHOD and component in linked_evidence.CONTRACTS:
+    if method in linked_evidence.METHODS and component in linked_evidence.CONTRACTS:
         linked_evidence.adjudicate(session, component, text, spans, scope, prompt,
                                    lambda *args: locate(text, manifest, *args), row)
         return
@@ -333,6 +333,11 @@ def display(result):
                     place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                     source_id = f" Source {witness['source_id']}" if "source_roles" in check else ""
                     lines.extend([f"  [{place}]{source_id}", witness["quote"]])
+        for key, proof in row.get("proof_verification", {}).items():
+            lines.append(f"  {key.capitalize()} verification — {proof['reason']}")
+            for witness in proof["evidence"]:
+                place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+                lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
         if "relation_checks" in row:
             if "provisional_label" in row:
                 lines.append("Finding — " + row["provisional_label"].lower())
@@ -414,7 +419,7 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
                               "A separate call checked that any proposed restriction addresses the same control. "
                               "Quotes preserve the supplied extraction in its original language. "
                               "Findings are provisional and scoped to the supplied source.")
-    if method == linked_evidence.METHOD:
+    if method in linked_evidence.METHODS:
         result["meaning"] = ("For supported composite components, the local reader requires separate citations "
                              "for each part and a passage linking them. Other components use the bounded "
                              "same-control check. The report describes the supplied source in its original language "

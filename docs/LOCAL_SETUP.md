@@ -349,6 +349,8 @@ Use `--method mechanism-bounded` to constrain the model to the citation IDs in e
 
 Use `--method linked-evidence` to ask for exact source citations for each part of a composite component and the provision connecting them. A remedy finding, for example, requires evidence of the protection, its failure and the corrective step that follows. The earlier bounded check is used for components without a linked-evidence prompt. These experimental readings describe the supplied source and leave released scoring and the standard workflow as before.
 
+Add `--method linked-evidence-verify` to check a completed chain in a separate call using the same installed model. That check sees the original text and candidate citation IDs, and assesses the object, the connection and what the rule actually establishes. A proposed chain whose verification remains uncertain is referred for review.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
