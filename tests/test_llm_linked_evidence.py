@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -7,6 +8,7 @@ from unittest.mock import patch
 from scripts import laif_local_read as local
 from scripts import laif_llm_linked_evidence as linked
 from scripts import laif_llm_review as review
+from scripts.laif_prepare_reading_source import render
 from tests.test_llm_session import LocalRuntime
 
 
@@ -329,3 +331,22 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
         self.assertNotIn("provisional_label", row)
         self.assertEqual(row["remedy_exclusion_comparison"]["recovery"], ungrounded)
+
+    def test_offline_report_export_binds_the_exact_review_and_extraction(self):
+        original = self.run_local(POSITIVE, NEGATIVE)
+        folder = self.folder / "records"
+        destination = self.folder / "output"
+        with patch.object(local, "request", side_effect=AssertionError("Network used in replay")):
+            saved = review.review(self.doc, folder, offline=True, report_dir=destination)
+            with self.assertRaisesRegex(ValueError, "new report directory"):
+                review.review(self.doc, folder, offline=True, report_dir=destination)
+            with self.assertRaisesRegex(ValueError, "separate from the saved model records"):
+                review.review(self.doc, folder, offline=True, report_dir=folder / "unsafe")
+        self.assertEqual(original, saved)
+        self.assertEqual((destination / "reading.json").read_bytes(), render(saved))
+        self.assertEqual((destination / "reading.txt").read_bytes(), review.display(saved).encode("utf-8"))
+        self.assertEqual((destination / "source.txt").read_bytes(), review.source(self.doc)[0].encode("utf-8"))
+        receipt = json.loads((destination / "export.json").read_bytes())
+        for name, digest in receipt["files"].items():
+            self.assertEqual(hashlib.sha256((destination / name).read_bytes()).hexdigest(), digest)
+        self.assertEqual(receipt["files"]["source.txt"], saved["extracted_sha256"])

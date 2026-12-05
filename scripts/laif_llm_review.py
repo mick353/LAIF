@@ -13,7 +13,7 @@ from scripts import laif_llm_mechanism_check as mechanism
 from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
-from scripts.laif_prepare_reading_source import locations
+from scripts.laif_prepare_reading_source import locations, render
 from scripts.laif_reading_structure import source
 
 METHODS = (*evidence_audit.METHODS, *claim_scope.METHODS, *mechanism.METHODS)
@@ -419,8 +419,30 @@ def display(result):
     return "\n".join(lines) + "\n"
 
 
+def save_report(destination, text, report):
+    documents = {"reading.txt": display(report), "reading.json": render(report).decode("utf-8"),
+                 "source.txt": text}
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, contents in documents.items():
+        reader.write_new(destination / name, contents)
+    receipt = {
+        "schema": "laif.local-review-export.v1",
+        "status": report["status"],
+        "source_sha256": report["source_sha256"],
+        "runtime_plan_sha256": report["runtime_plan_sha256"],
+        "files": {name: reader.sha(contents.encode("utf-8")) for name, contents in documents.items()},
+    }
+    reader.write_new(destination / "export.json", render(receipt).decode("utf-8"))
+
+
 def review(original, folder, model=None, port=None, gpu_layers=None, components=None, *,
-           offline=False, passage_bytes=None, method=None):
+           offline=False, passage_bytes=None, method=None, report_dir=None):
+    if report_dir is not None:
+        destination = report_dir.resolve()
+        archive = folder.resolve()
+        if (destination.exists() or destination == archive or destination in archive.parents
+                or archive in destination.parents):
+            raise ValueError("Choose a new report directory separate from the saved model records.")
     text, manifest = source(original)
     if not text.strip() or "\ufffd" in text or any(ord(c) < 32 and c not in "\t\n" for c in text):
         raise ValueError("Extraction is empty or contains damaged text. Review the original.")
@@ -484,4 +506,6 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
                              "for each part and a passage linking them. Other components use the bounded "
                              "same-control check. The report describes the supplied source in its original language "
                              "and the findings remain provisional.")
+    if report_dir is not None:
+        save_report(destination, text, result)
     return result

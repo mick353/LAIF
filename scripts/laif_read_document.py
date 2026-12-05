@@ -219,6 +219,8 @@ def main(argv=None):
         sub.add_argument("original", type=Path)
         sub.add_argument("folder", type=Path, help="Local evidence folder for these model readings")
         sub.add_argument("--json", action="store_true", help="Print the machine-readable review")
+        sub.add_argument("--report-dir", type=Path,
+                         help="Save the reading and exact extracted text in a new directory")
         if action == "consult":
             sub.add_argument("--model", required=True, help="Exact installed local model tag")
             sub.add_argument("--port", type=int, default=11434)
@@ -238,11 +240,13 @@ def main(argv=None):
     try:
         if args.action in ("consult", "consult-replay"):
             from scripts import laif_llm_review as llm
+            export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
                 result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
-                                    select(args.component), passage_bytes=args.passage_bytes, method=args.method)
+                                    select(args.component), passage_bytes=args.passage_bytes, method=args.method,
+                                    **export)
             else:
-                result = llm.review(args.original, args.folder, offline=True)
+                result = llm.review(args.original, args.folder, offline=True, **export)
             if not args.json:
                 sys.stdout.buffer.write(llm.display(result).encode("utf-8"))
                 return int(result["status"] == "INCOMPLETE_READING")
