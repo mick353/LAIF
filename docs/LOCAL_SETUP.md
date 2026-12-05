@@ -373,7 +373,7 @@ A check of the exclusion wording distinguishes express denial of relief from a s
 
 The reader also checks whether the cited action gives a specific corrective outcome or a route to request it. A complaint or oversight procedure whose corrective outcome is unclear stays open for review.
 
-For the remedy question, `--method linked-evidence-recovery` keeps independent indexes of relief, exclusions and scope across the source blocks. It traces an original remedy back to its triggering failure. If the first attempt finds an unsupported action and an indexed alternative is available, the reader checks that alternative once. The report preserves holds if its excerpt budget cannot capture all selected clauses or if the index records material overflow.
+For the remedy question, `--method linked-evidence-recovery` checks inconclusive readings and one-sided findings on longer sources against separate indexes of relief, exclusions and scope. It traces an original remedy back to its triggering failure and can check an alternative once. The report marks material provisions that could not be fully reviewed. A finding applies to the cited reading of the supplied text.
 
 ## Batch processing
 

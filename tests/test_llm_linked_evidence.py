@@ -376,7 +376,7 @@ class LinkedEvidenceTests(unittest.TestCase):
                  "excluded_cases": [], "more_for_review": False}
         comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
         effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3]}
-        result = self.run_local(mapped, POSITIVE, OPEN, {"support": checked}, scope,
+        result = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
                                 comparison, comparison, effect, ACTION, method=linked.RECOVERY_METHOD)
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
@@ -396,7 +396,7 @@ class LinkedEvidenceTests(unittest.TestCase):
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [], "more_for_review": False}
         substitute = {**POSITIVE, "failure": [3], "operation": [3], "link": [3]}
-        result = self.run_local(mapped, POSITIVE, OPEN, {"support": complaint}, scope,
+        result = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": complaint}, scope,
                                 {"effect": "OTHER_EFFECT", "source_ids": [2]}, substitute, OPEN,
                                 {"support": checked}, scope, {"effect": "SPECIFIC_REDRESS", "source_ids": [3]},
                                 method=linked.RECOVERY_METHOD)
@@ -411,10 +411,20 @@ class LinkedEvidenceTests(unittest.TestCase):
                    "reason": "The outcome is explicit.", "source_ids": [2]}
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [], "more_for_review": False}
-        row, = self.run_local(mapped, POSITIVE, OPEN, {"support": checked}, scope, ACTION,
+        row, = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope, ACTION,
                               method=linked.RECOVERY_METHOD)["components"]
         self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
         self.assertNotIn("provisional_label", row)
+
+    def test_index_pass_preserves_a_completed_short_reading(self):
+        checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "The original clause allows removal.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        row, = self.run_local(POSITIVE, OPEN, {"support": checked}, scope, ACTION,
+                              method=linked.RECOVERY_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertNotIn("remedy_index", row)
 
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)

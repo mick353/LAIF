@@ -221,7 +221,8 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         return locate(text, manifest, *args)
 
     result = {}
-    linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result, index=indexed)
+    linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result,
+                               index=indexed, stage_suffix="-indexed")
     action = result.get("remedy_action_check", {})
     needs_alternative = (result["support"]["result"] != "LINKED"
                          or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
@@ -232,24 +233,21 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         attempt = {}
         alternate_index = {**indexed, "outcomes": candidates}
         linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, attempt,
-                                   index=alternate_index, stage_suffix="-alternative")
+                                   index=alternate_index, stage_suffix="-indexed-alternative")
         restored = "provisional_label" in attempt
         prior = result if restored else attempt
         result = attempt if restored else result
         result["remedy_alternative"] = {"status": "RECOVERED" if restored else "NOT_ESTABLISHED",
                                         "unretained_attempt": prior}
-    if row["remedy_index"]["overflow"]:
+    if row["remedy_index"]["overflow"] and result.get("provisional_label") != "MIXED":
         result.update(status="EVIDENCE_NEEDS_REVIEW")
         result.pop("provisional_label", None)
         result.pop("evidence", None)
     row.update(result)
 
 
-def read_component(session, component, text, manifest, parts, budget, row):
+def initial_component_reading(session, component, text, manifest, parts, budget, row):
     method = session.plan.get("method")
-    if method == linked_evidence.RECOVERY_METHOD and component == "Q1.2":
-        read_indexed_remedy(session, component, text, manifest, budget, row)
-        return
     if len(parts) == 1:
         spans = parts
         scope = "Entire extracted text"
@@ -314,6 +312,25 @@ def read_component(session, component, text, manifest, parts, budget, row):
     else:
         row["status"] = "PROVISIONAL_SOURCE_READING"
         row["provisional_label"] = first["label"]
+
+
+def read_component(session, component, text, manifest, parts, budget, row):
+    initial_component_reading(session, component, text, manifest, parts, budget, row)
+    if session.plan.get("method") != linked_evidence.RECOVERY_METHOD or component != "Q1.2":
+        return
+    initial_label = row.get("provisional_label")
+    if initial_label and (initial_label != "EXPLICIT" or len(parts) == 1):
+        return
+    attempt = {"blocks_examined_for_evidence": 0}
+    read_indexed_remedy(session, component, text, manifest, budget, attempt)
+    outcome = attempt.get("provisional_label")
+    if (not initial_label and (outcome or "support" in attempt)) or outcome == "MIXED":
+        previous = row.copy()
+        row.clear()
+        row.update(component=component, question=previous["question"], **attempt)
+        row["initial_remedy_reading"] = previous
+    else:
+        row["remedy_recovery"] = attempt
 
 
 def remedy_proof_note(check):
@@ -427,6 +444,10 @@ def display(result):
                 lines.append("  Remedy action check — Check what corrective outcome the cited process can actually provide.")
         if row.get("remedy_alternative", {}).get("status") == "RECOVERED":
             lines.append("  An alternative corrective provision passed the source checks.")
+        if row.get("remedy_index", {}).get("overflow"):
+            lines.append("  Additional material provisions in the source need review.")
+        if "remedy_recovery" in row:
+            lines.append("  A separate source index did not establish a stronger remedy finding.")
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():

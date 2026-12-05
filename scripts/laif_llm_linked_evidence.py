@@ -308,7 +308,7 @@ def propose_chain(session, component, text, spans, scope, request, numbered, key
 
     if index is not None:
         data["indexed_original_clauses"] = index
-        if stage_suffix:
+        if stage_suffix.endswith("-alternative"):
             payload["system"] += ("\nFind another operative outcome in the original clauses. Start with the indexed "
                                   "outcomes outside the unsupported proposal and test their actual conditions. "
                                   "Return MISSING if no alternative independently closes the chain.")
