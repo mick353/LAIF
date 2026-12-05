@@ -79,7 +79,8 @@ def verify(record, path):
             method["broader_question"] == reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "Scan component differs from its recorded method or rubric.")
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
-    require(method["system_prompt_sha256"] == reader.sha(reader.INSTRUCTION.encode()) and
+    protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
+    require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
             method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)) and method["max_overlap_lines"] == 1,
             "Unsupported prompt, answer schema or window method.")
     require(source["source_sha256"] == scanner.sha256_file(path) and source["source_bytes"] == path.stat().st_size

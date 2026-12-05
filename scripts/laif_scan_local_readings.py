@@ -215,7 +215,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
               "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
               "scanner_sha256": sha256_file(Path(__file__)),
-              "system_prompt_sha256": reader.sha(reader.INSTRUCTION.encode()),
+              "system_prompt_sha256": reader.sha(reader.instruction_for(protocol).encode()),
               "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
     if backend is not None:
         method.update(_backend_method(backend))

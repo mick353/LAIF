@@ -231,3 +231,22 @@ class BackendSessionTests(unittest.TestCase):
         with self.assertRaises(self.session.ReadingFailure):
             live.ask("q1", self.payload(live), lambda v: v)
         self.assertTrue(any((self.folder / "session-rejections" / "q1").glob("*.sha256")))
+
+
+class DirectedProfileTests(unittest.TestCase):
+    def test_directed_profile_sends_its_own_instruction_and_earlier_profiles_are_unchanged(self):
+        self.assertIs(reader.instruction_for(reader.ORIGINAL_PROTOCOL), reader.INSTRUCTION)
+        self.assertIs(reader.instruction_for(reader.PROTOCOL), reader.INSTRUCTION)
+        self.assertEqual(reader.READING_PROFILES["directed"], reader.DIRECTED_PROTOCOL)
+        server = StubServer()
+        self.addCleanup(server.close)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "notice.txt"
+            path.write_bytes("Intro\nWe give reasons.\nSealed cases receive no reasons.\n".encode())
+            backend = mb.LocalServerBackend(server.url, "stub-model")
+            result = reader.assess_with_backend(path, "A.1.2", backend, 2, 3, reader.DIRECTED_PROTOCOL)
+        sent = server.requests[-1][1]["messages"]
+        self.assertEqual(sent[0]["content"], reader.DIRECTED_INSTRUCTION)
+        self.assertIn("component_scope", json.loads(sent[1]["content"]))
+        self.assertEqual(result["method"]["system_prompt_sha256"], reader.sha(reader.DIRECTED_INSTRUCTION.encode()))
+        self.assertEqual(result["method"]["reading_protocol"], reader.DIRECTED_PROTOCOL)
