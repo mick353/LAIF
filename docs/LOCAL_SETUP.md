@@ -129,6 +129,26 @@ An uninterrupted scan processes every suitable window. For a short trial, use `-
 
 The scan accepts the same `--backend server --base-url ...`, `--weights-sha256` and `--records` options as the single-passage reader. A scan saved with `--records` can be rebuilt with `--backend replay --records FILE` and no model. The offline scan review checks backend readings in the same way.
 
+### Turn a finished scan into a coverage record
+
+```powershell
+py -3 -X utf8 scripts/laif_coverage_record.py scan.json policy.txt --markdown
+```
+
+The command first re-verifies the scan against the original file, offline.
+It then reports how much of the text was read, what each window concluded and
+why, the verified quotations, and one provisional outcome:
+
+- `STATED` or `EXPRESSLY_WITHHELD`: verified quotations point one way.
+- `QUALIFIED_NEEDS_REVIEW`: verified quotations point both ways.
+- `NOT_STATED_IN_DOCUMENT`: the whole text was read and nothing stated or
+  withheld the component.
+- `INCOMPLETE`: some text was not read, so "not stated" cannot be concluded.
+
+"Not stated" describes this document's text only. It is not a finding that a
+protection is absent in practice, nor a breach. The outcome is a rule over
+model readings, kept separate from LAIF scores and authored reasoning.
+
 ### Continue an interrupted or partial scan
 
 For a long run, add a checkpoint when you start. Each grounded window is committed to local storage as soon as it completes.
