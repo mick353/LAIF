@@ -78,7 +78,8 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
 - [ ] PC (needs the model): score #182 and the released local reader on the development pool with `laif_reader_eval.py`, after converting their outputs.
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
-- [ ] P2: per-component coverage record so that "not stated" is an auditable finding. For each component, record what was read (scan windows or consult blocks), what was not, which candidates were rejected and why. Build it from existing scan and consult outputs; no model needed.
+- [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. **Owner semantic sign-off needed** on the NOT_STATED_IN_DOCUMENT wording and rule (whole text read, no window stated or withheld) before it appears in any report.
+- [ ] P2: same record for consult sessions (#182 outputs), and a 24-component roll-up across scans.
 - [ ] P1: Word automatic list numbering and unmarked clause captions in the structure trace (`laif_reading_structure.py`). PDF visual hierarchy follows.
 - [ ] P4: adopt the PLAN section 3 status set (established, excluded, qualified, not stated, needs review) for consult and scan outputs. This needs semantic review.
 - [ ] P2–P8: see PLAN.md section 6.
@@ -118,3 +119,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | D2 recorded (local default, bring-your-own cloud AI later); scan, review and checkpoint moved onto the backend layer | #182 session still Ollama-only | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #187 (scan on backend layer); checked #182 against main (clean merge, tests pass) | #182 awaits owner review; next model-free step is the per-component coverage record (P2) | main @ `3dcf239` |
 | 2026-12-05 | Claude | Merged #182 after full gate (907 OK); consult sessions run through local servers | Next: per-component coverage record (P2) | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Merged #189 (consult via local servers); added coverage record from scans | Consult coverage record; owner sign-off on NOT_STATED wording | `claude/provision-reader-heldout` |
