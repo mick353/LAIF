@@ -401,7 +401,7 @@ class LinkedEvidenceTests(unittest.TestCase):
                          "excluded_cases": [], "more_for_review": False}
                 comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
                 effect = {"effect": actual_effect, "source_ids": [3]}
-                support_check = (ACTION,) if actual_effect == "ENTITLEMENT_EXCLUDED" else (effect,)
+                support_check = (ACTION,) if actual_effect == "ENTITLEMENT_EXCLUDED" else (effect, {"source_ids": [3]})
                 row, = self.run_local(OPEN, OPEN, indexed, POSITIVE, NEGATIVE,
                                       {"support": verified, "restriction": disputed}, scope,
                                       comparison, comparison, effect, *support_check,
@@ -413,6 +413,27 @@ class LinkedEvidenceTests(unittest.TestCase):
                     self.assertEqual([q["source_id"] for q in row["evidence"] if q["direction"] == "CONTRARY"], [3])
                 else:
                     self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+
+    def test_targeted_source_pass_rechecks_a_previously_missed_exclusion(self):
+        self.doc.write_text("El operador protege los nombres.\n"
+                            "Si se divulga un nombre, el titular puede exigir su retiro.\n"
+                            "El operador no causó toda divulgación.\n"
+                            "El operador está exento de retirarlo si la publicación fue autorizada.\n",
+                            encoding="utf-8")
+        mapped = {"outcomes": [2], "exclusions": [3], "scope": [1], "overflow": False}
+        verified = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "Removal follows the event.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        unclear = {"relation": "UNCLEAR", "restriction_ids": [3], "relationship_ids": [2]}
+        denial = {"relation": "DENIAL", "restriction_ids": [4], "relationship_ids": [2]}
+        effect = {"effect": "ENTITLEMENT_EXCLUDED", "source_ids": [4]}
+        row, = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": verified}, scope, unclear, unclear,
+                              {"source_ids": [4]}, POSITIVE, OPEN, {"support": verified}, scope,
+                              denial, denial, effect, ACTION, method=linked.RECOVERY_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual(row["initial_indexed_remedy_reading"]["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertEqual([item["line"] for item in row["evidence"] if item["direction"] == "CONTRARY"], [4])
 
     def test_indexed_remedy_looks_past_an_unsupported_complaint(self):
         self.doc.write_text("Los datos se mantienen bajo reserva.\n"

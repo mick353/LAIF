@@ -243,11 +243,46 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         result = attempt if restored else result
         result["remedy_alternative"] = {"status": "RECOVERED" if restored else "NOT_ESTABLISHED",
                                         "unretained_attempt": prior}
+    if result.get("status") == "EVIDENCE_NEEDS_REVIEW" and not row["remedy_index"]["overflow"]:
+        verified = result.get("proof_verification", {}).get("support", {})
+        comparison = result.get("remedy_exclusion_comparison", {})
+        proof = (verified.get("object"), verified.get("connection"), verified.get("force"))
+        if proof == ("SAME", "MATCH", "OPERATIVE") and comparison.get("relation") in ("UNCLEAR", "OTHER_EFFECT"):
+            result = review_matching_remedy_exclusions(session, component, text, manifest, budget, result, row)
     if row["remedy_index"]["overflow"] and result.get("provisional_label") != "MIXED":
         result.update(status="EVIDENCE_NEEDS_REVIEW")
         result.pop("provisional_label", None)
         result.pop("evidence", None)
     row.update(result)
+
+
+def review_matching_remedy_exclusions(session, component, text, manifest, budget, result, row):
+    verified = result["proof_verification"]["support"]["evidence"]
+    remedy_spans = [(item["start"], item["end"]) for item in verified]
+    exclusions = remedy_index.matching_exclusions(session, component, text, prompt, remedy_spans)
+    if not exclusions:
+        return result
+    result["matching_remedy_leads"] = [locate(text, manifest, number, text[start:end], start, end, "REVIEW")
+                                      for number, (start, end) in enumerate(exclusions, 1)]
+    prior = result["remedy_exclusion_comparison"]["evidence"]
+    if set(exclusions).issubset({(item["start"], item["end"]) for item in prior}):
+        return result
+
+    view, indexed = remedy_index.decision_view(text, {"outcomes": remedy_spans, "exclusions": exclusions,
+                                                      "scope": []}, budget)
+    if not view:
+        return result
+    scope = "Original excerpts checking exclusions against the previously verified remedy."
+    attempt = {}
+    linked_evidence.adjudicate(session, component, text, view, scope, prompt,
+                               lambda *args: locate(text, manifest, *args), attempt,
+                               index=indexed, stage_suffix="-matching-exclusions")
+    if attempt.get("provisional_label") == "MIXED":
+        row.update(decision_spans=view, decision_scope=scope)
+        attempt["initial_indexed_remedy_reading"] = result
+        return attempt
+    result["matching_remedy_review"] = attempt
+    return result
 
 
 def initial_component_reading(session, component, text, manifest, parts, budget, row):
@@ -469,6 +504,9 @@ def display(result):
             lines.append("  Additional material provisions in the source need review.")
         if "remedy_recovery" in row:
             lines.append("  A separate source index did not establish a stronger remedy finding.")
+        for witness in row.get("matching_remedy_leads", []):
+            place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+            lines.append(f"  Check this possible remedy exclusion [{place}] {witness['quote']}")
         for witness in row.get("remedy_channel_leads", []):
             place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
             lines.append(f"  Check this channel's power to provide relief [{place}] {witness['quote']}")

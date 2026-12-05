@@ -201,3 +201,37 @@ the actor or channel if needed. Return an empty list if no such wording appears.
     if result["source_ids"]:
         row["remedy_channel_spans"] = [numbered[index - 1] for index in result["source_ids"]]
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
+
+def matching_exclusions(session, component, text, request, remedy_spans):
+    """Search original text specifically for a limit on one verified benefit."""
+    block_budget = 4000
+    # This second targeted search is bounded independently of the first index.
+    if len(text.encode("utf-8")) > 2 * block_budget:
+        return []
+    instruction = """Find original provisions expressly withholding the same
+concrete benefit identified in the remedy clauses. Look for a stated case in
+which the entitlement, the provider's duty to grant it, or the remedy itself
+is expressly removed. A governing list introduction can carry that effect into
+its items. Include both if needed. Keep the actual actor, benefit and affected
+case together. Do not nominate general fault disclaimers, limits on a different
+benefit, or conditions on how to apply. Return no IDs if absent from this block."""
+    found = set()
+    for number, span in enumerate(blocks(text, block_budget), 1):
+        numbered = units(text, [span], multilingual=True)
+        if not numbered:
+            continue
+        ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+        form = schema({"source_ids": ids})
+        payload, data = mechanism.numbered_request(session, component, text, [span], instruction, form,
+                                                   "Original block examined for a specific remedy limit",
+                                                   request, numbered)
+        data["original_remedy_clauses"] = [text[start:end] for start, end in remedy_spans]
+
+        def validate(value):
+            value = fields(value, form)
+            source_ids(value["source_ids"], len(numbered))
+            return value
+
+        result = mechanism.ask(session, f"{component}-source-matching-exclusions-{number}", payload, data, validate)
+        found.update(numbered[index - 1] for index in result["source_ids"])
+    return sorted(found)
