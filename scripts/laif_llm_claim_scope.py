@@ -8,6 +8,8 @@ from scripts.laif_llm_evidence_audit import schema
 
 
 METHOD = "claim-scope"
+FORCE_METHOD = "claim-source-force"
+METHODS = (METHOD, FORCE_METHOD)
 MAX_CLAIMS = 5
 FORCE = ("DUTY", "POWER", "PROHIBITION", "DESCRIPTION", "ADVICE")
 DECISIONS = ("ESTABLISHES", "WITHHOLDS", "DIFFERENT_CONTROL", "CONTEXT", "INSUFFICIENT")
@@ -40,6 +42,21 @@ similar wording are insufficient for a firm conclusion. Report only what this
 source establishes about the named component, within the supplied view."""
 
 
+RECHECK = """The first extraction is a possibly incorrect index. Judge the original
+quoted source rather than scoring accuracy of the index. Set source_force from the
+actual source: DUTY for a required act, POWER for a permission or entitlement,
+PROHIBITION for an act expressly barred, DESCRIPTION for a reported practice or fact,
+and ADVICE for a recommendation. If only the force was wrong, correct it and classify
+the same clause on its merits. Incorrect extracted metadata is not itself a different
+control. If the proposed actor, action or object is materially wrong, say which
+original wording dispels it and assess only a clearly identifiable source proposition.
+Do not mistake what happens to individual cases for a rule about governance decisions,
+or a check of inputs or processing for a check of the required outcome. More generally,
+test that the source addresses the same subject, outcome and scope as the named component.
+For overlooked text identify a specific material gap. A unit already cited can contain
+another proposition, but re-list it only if the missing proposition could change the result."""
+
+
 def short(limit):
     return {"type": "string", "minLength": 1, "maxLength": limit}
 
@@ -57,6 +74,8 @@ EXTRACTION = schema({"propositions": items(PROPOSITION, MAX_CLAIMS)})
 ASSESSMENT = schema({"index": POSITIVE_ID, "relation": {"type": "string", "enum": list(DECISIONS)},
                      "reason": short(170)})
 REVIEW = schema({"assessments": items(ASSESSMENT, MAX_CLAIMS), "overlooked_sources": SOURCE_IDS})
+FORCE_ASSESSMENT = schema({**ASSESSMENT["properties"], "source_force": PROPOSITION["properties"]["force"]})
+FORCE_REVIEW = schema({**REVIEW["properties"], "assessments": items(FORCE_ASSESSMENT, MAX_CLAIMS)})
 
 
 def fields(value, shape):
@@ -92,9 +111,9 @@ def proposals(value, source_count):
     return [{"index": i, **claim} for i, claim in enumerate(found, 1)]
 
 
-def classify(value, claims, source_count):
-    value = fields(value, REVIEW)
-    assessed = [fields(item, ASSESSMENT) for item in value["assessments"]]
+def classify(value, claims, source_count, *, correct_force=False):
+    value = fields(value, FORCE_REVIEW if correct_force else REVIEW)
+    assessed = [fields(item, FORCE_ASSESSMENT if correct_force else ASSESSMENT) for item in value["assessments"]]
     indexes = source_ids([item["index"] for item in assessed], len(claims))
     if len(indexes) != len(claims):
         raise ValueError("Every extracted proposition needs its own assessment.")
@@ -109,11 +128,15 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     candidates = session.ask(f"{component}-propositions", extract, lambda v: proposals(v, len(numbered)))
     row["propositions"] = candidates
 
-    check = request(session, component, text, spans, CHECK, REVIEW, scope=scope, source_units=numbered)
+    correct_force = session.plan.get("method") == FORCE_METHOD
+    instruction = CHECK + ("\n" + RECHECK if correct_force else "")
+    check = request(session, component, text, spans, instruction, FORCE_REVIEW if correct_force else REVIEW,
+                    scope=scope, source_units=numbered)
     data = json.loads(check["prompt"])
     data["candidate_propositions"] = candidates
     check["prompt"] = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    assessment = session.ask(f"{component}-relations", check, lambda v: classify(v, candidates, len(numbered)))
+    assessment = session.ask(f"{component}-relations", check,
+                             lambda v: classify(v, candidates, len(numbered), correct_force=correct_force))
 
     def witness(index, direction):
         item = resolve(text, spans, numbered, index)
@@ -124,6 +147,8 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     for check in assessment["assessments"]:
         claim = candidates[check["index"] - 1]
         direction = decisions.get(check["relation"])
+        if correct_force:
+            check["force_corrected"] = claim["force"] != check["source_force"]
         check["evidence"] = [witness(index, direction or "CONTEXT") for index in claim["sources"]]
         if direction:
             for entry in check["evidence"]:

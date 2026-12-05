@@ -31,7 +31,7 @@ class ClaimScope(unittest.TestCase):
                                  encoding="utf-8")
         self.requests = []
 
-    def exercise(self, claims, decisions, leads=()):
+    def exercise(self, claims, decisions, leads=(), *, method=scope.METHOD):
         runtime = LocalRuntime()
         replies = iter(({"propositions": claims}, {"assessments": decisions, "overlooked_sources": list(leads)}))
 
@@ -43,7 +43,7 @@ class ClaimScope(unittest.TestCase):
 
         with patch.object(local, "request", side_effect=run):
             return review.review(self.original, self.root / "review", runtime.model, 11434, 0,
-                                 ["Q3.0"], passage_bytes=1024, method=scope.METHOD)
+                                 ["Q3.0"], passage_bytes=1024, method=method)
 
     def test_other_restriction_does_not_negate_supported_control(self):
         out = self.exercise([proposition("replace refusals", "POWER", [1]),
@@ -90,6 +90,18 @@ class ClaimScope(unittest.TestCase):
         self.assertEqual(out["status"], "INCOMPLETE_READING")
         self.assertNotIn("provisional_label", row)
         self.assertNotIn("evidence", row)
+
+    def test_source_force_correction_preserves_claim_and_recovered_evidence(self):
+        claim = proposition("replace refusals", "PROHIBITION", [1])
+        verdict = {**relation(1, "ESTABLISHES"), "source_force": "POWER"}
+        row, = self.exercise([claim], [verdict], method=scope.FORCE_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertEqual(row["propositions"][0]["force"], "PROHIBITION")
+        self.assertEqual(row["relation_checks"][0]["source_force"], "POWER")
+        self.assertTrue(row["relation_checks"][0]["force_corrected"])
+        with self.assertRaises(ValueError):
+            scope.classify({"assessments": [relation(1, "ESTABLISHES")], "overlooked_sources": []},
+                           [claim], 1, correct_force=True)
 
     def test_review_must_cover_each_candidate_and_resolve_each_source_id(self):
         claim = proposition("revise", "POWER", [1, 3])

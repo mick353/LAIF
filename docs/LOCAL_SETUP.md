@@ -332,6 +332,8 @@ py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-ev
 
 This experiment first extracts the actor, action, object, force and conditions of specific provisions. A second call to the same local model checks each proposition against the original numbered text and the named LAIF component. It can distinguish a rule that establishes the control, an express exception, a different control and context. An overlooked provision that could change the finding is shown for review. An unreadable PDF page withholds a document-level finding. The report displays the proposed propositions, exact citations and the reasons for each classification. Use a new evidence folder so replay can recover the saved method.
 
+Use `--method claim-source-force` to have the checker identify and report the original clause's force when the extraction mistook a duty for a prohibition or another category. This keeps the first reading and its correction visible.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
