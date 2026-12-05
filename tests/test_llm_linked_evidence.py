@@ -313,7 +313,19 @@ class LinkedEvidenceTests(unittest.TestCase):
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [3], "more_for_review": False}
         outside = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [2]}
-        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside,
+        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside, outside,
                               method=linked.RECONCILED_METHOD)["components"]
         self.assertEqual(row["provisional_label"], "EXPLICIT")
-        self.assertIsNone(row["remedy_exclusion_comparison"]["verification"])
+        self.assertEqual(row["remedy_exclusion_comparison"]["verification"]["relation"], "OUTSIDE_SCOPE")
+
+    def test_remedy_exclusion_cannot_be_dismissed_without_a_citation_to_the_original_rule(self):
+        support = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Remedy follows the failure.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        ungrounded = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [3]}
+        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, ungrounded, ungrounded,
+                              method=linked.RECONCILED_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertEqual(row["remedy_exclusion_comparison"]["recovery"], ungrounded)

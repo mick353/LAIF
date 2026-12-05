@@ -341,22 +341,35 @@ def qualify_remedy(session, component, text, spans, scope, request, numbered, op
 
 
 COMPARE_EXCLUSION = """Compare the original remedy with the candidate exclusions.
-DENIAL means that an express carve-out withdraws substantive redress for the
-same kind of failure within the otherwise covered service, activity or class.
-Follow the original headings, definitions, scope and cross-references. A
-carve-out can inherit the failure condition from the rule it modifies without
-repeating that condition in the exclusion. Establish that relationship from the
-source. Check whether another substantive remedy for that failure survives.
-TERMS_ONLY means the cited text sets filing conditions, limits amount, or
-changes the available route without removing substantive redress.
-OUTSIDE_SCOPE means the provision concerns a different promise, failure or
-mechanism, or a class outside the scope of the original protection itself.
+First read the positive rule on its own. Identify its original coverage before
+applying any limitation of the remedy. Then read the candidate provisions as
+written, including list introductions, category names, and linked headings.
+DENIAL means a stated exception removes access to a substantive remedy covered
+by the positive rule for a subset of the same cases. A refusal of one substantive
+form can narrow the remedy even if a different form survives. Keep those effects
+distinguishable. A separate exception can inherit the original failure condition.
+TERMS_ONLY means the clause sets an application rule, amount, delivery method
+or another term on relief that remains available.
+OUTSIDE_SCOPE means the candidate concerns a different mechanism, or the
+original rule itself limits coverage to a different class. The fact that a
+remedy is denied in a separate clause does not show that the original protection
+was out of scope. Identify the original source basis for that distinction.
 UNCLEAR means material scope cannot be resolved from the supplied text.
 When any candidate could change the conclusion and its relation cannot be
 resolved, use UNCLEAR unless another candidate establishes a DENIAL.
-For DENIAL, give the source IDs establishing both the express denial and its
-relationship to the remedy; include the original remedy provision. Source IDs
-are indexes only. Use the original text for your judgment."""
+For any definitive relation, give original source IDs for both sides:
+restriction_ids for the candidate restriction and its necessary context,
+relationship_ids for the original remedy alongside any clause establishing
+the scope match or difference. Use the original text for your judgment."""
+
+RECHECK_EXCLUSION = """Establish both sides from the original, without relying on
+an earlier finding. Consider whether the candidate's affected class would be
+covered by the stated remedy rule if that candidate were omitted. If a separate
+provision prevents that class entering the original rule, identify it. If the
+same activity is covered in general and the candidate removes one substantive
+remedy for a stated subclass, identify the broad original rule and the exact
+carve-out. If they address different failures or distinct processes, identify
+both processes. Use UNCLEAR if the original words cannot support the comparison."""
 
 
 def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness):
@@ -369,34 +382,40 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
 
     def validate(value):
         value = fields(value, form)
-        if value["relation"] not in form["properties"]["relation"]["enum"]:
-            raise ValueError("Invalid remedy exception relation.")
-        clause = source_ids(value["restriction_ids"], len(numbered))
-        connection = source_ids(value["relationship_ids"], len(numbered))
-        if value["relation"] == "DENIAL" and (
-                not set(focus).intersection(clause) or not support_ids.intersection(connection)):
-            raise ValueError("An express denial needs original citations for both the exclusion and the remedy.")
+        source_ids(value["restriction_ids"], len(numbered))
+        source_ids(value["relationship_ids"], len(numbered))
         return value
+
+    def grounded(value):
+        return (value["relation"] != "UNCLEAR" and bool(set(focus).intersection(value["restriction_ids"]))
+                and bool(support_ids.intersection(value["relationship_ids"])))
 
     payload, data = mechanism.numbered_request(session, component, text, spans, COMPARE_EXCLUSION, form,
                                                scope, request, numbered)
+    original_system = payload["system"]
     data["remedy_chain"] = {role: support[role] for role in ("protection", "failure", "operation", "link")}
     data["candidate_exclusion_source_ids"] = focus
     proposed = mechanism.ask(session, f"{component}-remedy-exclusion", payload, data, validate)
+    recovery = None
+    active = proposed
+    if not grounded(proposed):
+        payload["system"] += "\n" + RECHECK_EXCLUSION
+        recovery = mechanism.ask(session, f"{component}-remedy-exclusion-recover", payload, data, validate)
+        active = recovery
     checked = None
-    if proposed["relation"] == "DENIAL":
-        payload["system"] += ("\nVerify the original scope and operative effect independently. In particular, "
-                              "check whether the same failure would retain substantive redress through another route.")
-        data["candidate_exclusion_source_ids"] = proposed["restriction_ids"]
+    relation = "UNCLEAR"
+    if grounded(active):
+        payload["system"] = (original_system + "\nReconstruct the relationship from source words before "
+                             "accepting any candidate link. " + RECHECK_EXCLUSION)
         checked = mechanism.ask(session, f"{component}-remedy-exclusion-verify", payload, data, validate)
-    relation = proposed["relation"]
-    if checked is not None and (checked["relation"] != "DENIAL" or
-                                not set(proposed["restriction_ids"]).intersection(checked["restriction_ids"], focus)):
-        relation = "UNCLEAR"
+        common = set(active["restriction_ids"]).intersection(checked["restriction_ids"], focus)
+        if grounded(checked) and active["relation"] == checked["relation"] and common:
+            relation = active["relation"]
     citations = proposed["restriction_ids"] + proposed["relationship_ids"]
-    if checked is not None:
-        citations += checked["restriction_ids"] + checked["relationship_ids"]
-    return {"relation": relation, "proposal": proposed, "verification": checked,
+    for review in (recovery, checked):
+        if review is not None:
+            citations += review["restriction_ids"] + review["relationship_ids"]
+    return {"relation": relation, "proposal": proposed, "recovery": recovery, "verification": checked,
             "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
 
 
