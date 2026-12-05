@@ -18,6 +18,7 @@ NEGATIVE = {"status": "LINKED", "reason": "This group has no removal route after
             "protection": [1], "failure": [3], "operation": [3], "link": [3]}
 OPEN = {"status": "MISSING", "reason": "No remedy in the supplied scope.",
         "protection": [1], "failure": [], "operation": [], "link": []}
+ACTION = {"effect": "SPECIFIC_REDRESS", "source_ids": [2]}
 
 
 class LinkedEvidenceTests(unittest.TestCase):
@@ -287,7 +288,7 @@ class LinkedEvidenceTests(unittest.TestCase):
                  "excluded_cases": [3], "more_for_review": False}
         comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
         effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3]}
-        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect,
+        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect, ACTION,
                                 method=linked.RECONCILED_METHOD)
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
@@ -316,7 +317,7 @@ class LinkedEvidenceTests(unittest.TestCase):
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [3], "more_for_review": False}
         outside = {"relation": "OUTSIDE_SCOPE", "restriction_ids": [3], "relationship_ids": [1]}
-        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside, outside,
+        row, = self.run_local(POSITIVE, OPEN, {"support": support}, scope, outside, outside, ACTION,
                               method=linked.RECONCILED_METHOD)["components"]
         self.assertEqual(row["provisional_label"], "EXPLICIT")
         self.assertEqual(row["remedy_exclusion_comparison"]["verification"]["relation"], "OUTSIDE_SCOPE")
@@ -343,14 +344,29 @@ class LinkedEvidenceTests(unittest.TestCase):
                  "excluded_cases": [3], "more_for_review": False}
         comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
         effect = {"effect": "OTHER_EFFECT", "source_ids": [3]}
-        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect,
+        result = self.run_local(POSITIVE, OPEN, {"support": support}, scope, comparison, comparison, effect, ACTION,
                                 method=linked.RECONCILED_METHOD)
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "EXPLICIT")
         self.assertEqual(row["remedy_exclusion_comparison"]["relation"], "OTHER_EFFECT")
-        asked = json.loads(self.requests[-1]["prompt"])
+        asked = json.loads(self.requests[-2]["prompt"])
         self.assertEqual([item["source_id"] for item in asked["source_passages"][0]["units"]], [3])
         self.assertNotIn("remedy_chain", asked)
+
+    def test_a_reconciled_remedy_cannot_sign_a_bare_complaint_procedure(self):
+        self.doc.write_text(self.text.replace("el titular puede exigir su retiro", "se puede presentar una queja"),
+                            encoding="utf-8")
+        confirmed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                     "reason": "The complaint is available.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        action = {"effect": "OTHER_EFFECT", "source_ids": [2]}
+        result = self.run_local(POSITIVE, OPEN, {"support": confirmed}, scope, action,
+                                method=linked.RECONCILED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertIn("Check what corrective outcome", review.display(result))
 
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)

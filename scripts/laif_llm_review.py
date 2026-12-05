@@ -381,6 +381,12 @@ def display(result):
             for witness in comparison["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
+        if "remedy_action_check" in row:
+            action = row["remedy_action_check"]
+            if action["effect"] == "SPECIFIC_REDRESS" and action["source_ids"]:
+                lines.append("  Remedy action check — The original words identify a corrective outcome or a route to request it.")
+            else:
+                lines.append("  Remedy action check — Check what corrective outcome the cited process can actually provide.")
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():

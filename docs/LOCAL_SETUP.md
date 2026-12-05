@@ -371,6 +371,8 @@ Use `--method linked-evidence-reconciled` to check whether an apparent exception
 
 A check of the exclusion wording distinguishes express denial of relief from a statement about fault or responsibility. A class outside the original protection can be identified from the scope of that protection. Restriction passages and their review status remain visible.
 
+The reader also checks whether the cited action gives a specific corrective outcome or a route to request it. A complaint or oversight procedure whose corrective outcome is unclear stays open for review.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

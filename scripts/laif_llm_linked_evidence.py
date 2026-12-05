@@ -383,14 +383,26 @@ is refused. For such a statement choose OTHER_EFFECT. Choose UNCLEAR if the
 supplied clauses are fragments or if they depend on an omitted provision.
 Use original source IDs for the stated effect."""
 
+CHECK_REMEDY_ACTION = """Read only the numbered clauses. Does the source state
+a concrete corrective or restorative outcome, or a route to request one?
+Select SPECIFIC_REDRESS when it states a substantive action such as a refund,
+indemnity, replacement, repair, enforceable correction, or another material
+remedy. A conditional route to request that action qualifies when the outcome
+is identified. A general responsibility to ensure compliance, receiving or
+investigating a complaint, providing a response, or referring to oversight
+does not alone establish what correction is available. Mark such clauses
+OTHER_EFFECT. If linked text is necessary to tell what can happen and it was
+not supplied, use UNCLEAR. Mark the original words that establish the effect."""
 
-def check_denial_effect(session, component, text, spans, scope, request, numbered, verified):
-    direct_ids = verified["restriction_ids"]
+
+def check_remedy_effect(session, component, text, spans, scope, request, numbered, direct_ids, *, denial):
+    instruction = CHECK_DENIAL_EFFECT if denial else CHECK_REMEDY_ACTION
+    expected = "REDRESS_WITHHELD" if denial else "SPECIFIC_REDRESS"
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
-    form = schema({"effect": {"type": "string", "enum": ["REDRESS_WITHHELD", "OTHER_EFFECT", "UNCLEAR"]},
+    form = schema({"effect": {"type": "string", "enum": [expected, "OTHER_EFFECT", "UNCLEAR"]},
                    "source_ids": {**ids, "items": {"type": "integer", "enum": direct_ids}}})
-    payload, data = mechanism.numbered_request(session, component, text, spans, CHECK_DENIAL_EFFECT,
-                                               form, scope, request, numbered)
+    payload, data = mechanism.numbered_request(session, component, text, spans, instruction, form,
+                                               scope, request, numbered)
     for passage in data["source_passages"]:
         passage["units"] = [unit for unit in passage["units"] if unit["source_id"] in direct_ids]
 
@@ -398,10 +410,11 @@ def check_denial_effect(session, component, text, spans, scope, request, numbere
         value = fields(value, form)
         selected = source_ids(value["source_ids"], len(numbered))
         if set(selected).difference(direct_ids):
-            raise ValueError("The effect check can cite only the supplied exclusion clauses.")
+            raise ValueError("The effect check can cite only the supplied clauses.")
         return value
 
-    return mechanism.ask(session, f"{component}-remedy-exclusion-effect", payload, data, validate)
+    stage = "exclusion-effect" if denial else "action-effect"
+    return mechanism.ask(session, f"{component}-remedy-{stage}", payload, data, validate)
 
 
 def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness):
@@ -447,7 +460,8 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
             relation = active["relation"]
     direct_effect = None
     if relation == "DENIAL":
-        direct_effect = check_denial_effect(session, component, text, spans, scope, request, numbered, checked)
+        direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
+                                            checked["restriction_ids"], denial=True)
         if not direct_effect["source_ids"] or direct_effect["effect"] == "UNCLEAR":
             relation = "UNCLEAR"
         elif direct_effect["effect"] == "OTHER_EFFECT":
@@ -575,6 +589,13 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
                 if overlap:
                     row["unresolved_exclusion_source_ids"] = overlap
                     partial = True
+    if component == "Q1.2" and method == RECONCILED_METHOD and "EXPLICIT" in accepted and not partial:
+        support = cases["support"]
+        action_ids = list(dict.fromkeys(support["operation"] + support["link"]))
+        action = check_remedy_effect(session, component, text, spans, scope, request, numbered, action_ids, denial=False)
+        row["remedy_action_check"] = {**action, "evidence": [witness(index, "REVIEW")
+                                                              for index in action["source_ids"]]}
+        partial = action["effect"] != "SPECIFIC_REDRESS" or not action["source_ids"]
     if partial:
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
     elif not accepted:
