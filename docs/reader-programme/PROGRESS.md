@@ -126,3 +126,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | Merged #189 (consult via local servers); added coverage record from scans | Consult coverage record; owner sign-off on NOT_STATED wording | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #190 (coverage record); added one-command benchmark and PC runbook | Real-model benchmark must run on the PC | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Decided D1, D3, D4, D5 under owner delegation; adopted pass marks | PC run blocked: no LAIF Remote Control folder | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | PC job saved as `PC_TASK.md`. The cloud session cannot start PC sessions: the trust approval from the desktop app was not recorded, twice ('elevate_not_confirmed'). The bridge environment `GOBBOSPC:Z:\LAIF` exists and is active. | PC benchmark not yet run | `claude/provision-reader-heldout` |
