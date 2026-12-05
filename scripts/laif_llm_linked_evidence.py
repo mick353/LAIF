@@ -440,13 +440,16 @@ def check_remedy_effect(session, component, text, spans, scope, request, numbere
 
 
 def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness,
-                        *, stage_suffix=""):
+                        *, stage_suffix="", linked_anchors=False):
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
     form = schema({
         "relation": {"type": "string", "enum": ["DENIAL", "TERMS_ONLY", "OUTSIDE_SCOPE", "UNCLEAR"]},
         "restriction_ids": ids, "relationship_ids": ids,
     })
     remedy_ids = set(support["operation"])
+    if linked_anchors:
+        remedy_ids.update(support["link"])
+        stage_suffix += "-bound"
     protection_ids = set(support["protection"])
 
     def validate(value):
@@ -462,6 +465,11 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
 
     payload, data = mechanism.numbered_request(session, component, text, spans, COMPARE_EXCLUSION, form,
                                                scope, request, numbered)
+    if linked_anchors:
+        payload["system"] += ("\nFor a matching remedy exception, cite an original clause naming the same concrete "
+                              "relief in both scopes. An operative clause can serve as a link and as evidence "
+                              "of relief. A broad heading or a clause addressing a different form is insufficient.")
+        data["available_positive_anchors"] = sorted(remedy_ids)
     original_system = payload["system"]
     data["remedy_chain"] = {role: support[role] for role in ("protection", "failure", "operation", "link")}
     data["candidate_exclusion_source_ids"] = focus
@@ -589,7 +597,8 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
             focus = sorted(set(focus))
         if focus and "CONTRARY" not in accepted and method in RECONCILIATION_METHODS:
             compared = reconcile_exclusion(session, component, text, spans, scope, request, numbered,
-                                           cases["support"], focus, witness, stage_suffix=stage_suffix)
+                                           cases["support"], focus, witness, stage_suffix=stage_suffix,
+                                           linked_anchors=index is not None)
             row["remedy_exclusion_comparison"] = compared
             if compared["relation"] == "DENIAL":
                 accepted["CONTRARY"] = [witness(index, "CONTRARY")

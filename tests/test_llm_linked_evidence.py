@@ -369,14 +369,17 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertIn("Check what corrective outcome", review.display(result))
 
     def test_indexed_remedy_keeps_an_exclusion_missed_by_qualification(self):
+        self.doc.write_text(self.text.replace("El operador guarda en reserva la lista de nombres.",
+                                               "El operador guarda los nombres y debe retirarlos si se divulgan."),
+                            encoding="utf-8")
         mapped = {"outcomes": [2], "exclusions": [3], "scope": [1], "overflow": False}
         checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
                    "reason": "Same protection and corrective route.", "source_ids": [2]}
         scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
                  "excluded_cases": [], "more_for_review": False}
-        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [1]}
         effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3]}
-        result = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
+        result = self.run_local(OPEN, OPEN, mapped, {**POSITIVE, "link": [1]}, OPEN, {"support": checked}, scope,
                                 comparison, comparison, effect, ACTION, method=linked.RECOVERY_METHOD)
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
