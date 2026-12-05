@@ -232,7 +232,7 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
                                    index=indexed, stage_suffix=stage)
     except RequestCapacityFailure as exc:
         row["oversized_remedy_view"] = {"error": str(exc), "spans": spans}
-        narrower, narrowed_index = remedy_index.tighter_view(text, budget, row)
+        narrower, narrowed_index = remedy_index.tighter_view(text, budget, session, component, prompt, row)
         if not narrower or narrower == spans:
             row["status"] = "EVIDENCE_EXCEEDS_CONTEXT"
             return

@@ -134,11 +134,17 @@ def decision_view(text, selected, budget):
     return spans, {key: sorted(numbered[interval] for interval in selected[key]) for key in ROLES}
 
 
-def tighter_view(text, budget, row):
+def tighter_view(text, budget, session, component, request, row):
     record = row["remedy_index"]
+    limit = min(budget, 5100)
     original = record.get("selection", record)
-    selected = {role: original[role] for role in ROLES}
-    return decision_view(text, selected, min(budget, 5100))
+    selected = {role: set(original[role]) for role in ROLES}
+    spans, numbered = decision_view(text, selected, limit)
+    if spans or "selection" in record:
+        return spans, numbered
+
+    ranked = rank_index(session, component, text, selected, request, limit, row)
+    return decision_view(text, ranked, limit) if ranked else ([], {})
 
 
 def index(text, budget, session, component, request, row):

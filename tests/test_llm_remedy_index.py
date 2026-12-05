@@ -36,6 +36,20 @@ class RemedyIndexTests(unittest.TestCase):
                          ["relief one", "denied one"])
         self.assertEqual(len(row["remedy_index"]["ranked_groups"][0]), 3)
 
+    def test_compact_retry_ranks_before_dropping_material_clauses(self):
+        text = "grant.\ntopic.\ndeny.\n"
+        original = {"outcomes": [(0, 6)], "scope": [(7, 13)], "exclusions": [(14, 19)],
+                    "overflow": False}
+        first = {"outcomes": [1], "scope": [], "exclusions": [], "overflow": False}
+        second = {"outcomes": [], "scope": [], "exclusions": [1], "overflow": False}
+        combined = {"outcomes": [1], "scope": [], "exclusions": [2], "overflow": False}
+        session = RankSession([first, second, combined])
+        row = {"remedy_index": original}
+        spans, clauses = remedy.tighter_view(text, 14, session, "Q1.2", request, row)
+        self.assertEqual([text[start:end].strip() for start, end in spans], ["grant.", "deny."])
+        self.assertEqual(clauses, {"outcomes": [1], "scope": [], "exclusions": [2]})
+        self.assertEqual(row["remedy_index"]["selection"]["exclusions"], [(14, 19)])
+
     def test_groups_count_utf8_bytes_and_keep_scope_roles(self):
         text = "語語abcé"
         selected = {"outcomes": {(0, 2)}, "scope": {(0, 2), (2, 5)}, "exclusions": {(5, 6)}}
