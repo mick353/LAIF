@@ -317,7 +317,9 @@ py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/
 py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-audit
 ```
 
-Use a new evidence folder for this method. Replay uses the method recorded in that folder. The second pass uses the same model in a separate call, so the two can share the same blind spots. The report shows the readings, quotations and evidence check, including findings whose citations do not support their full scope. When reading an extract, provide any external clauses or evidence needed to interpret it.
+Use `--method evidence-audit-v2` to check whether matching labels refer to the same actor, power and conditions, and keep whole extracted lines around selected evidence in longer documents. If the required lines exceed the reading budget, LAIF reports incomplete coverage. The cited text can contain both a rule and its express exception. The check must support each direction.
+
+Use a new evidence folder for each method. Replay uses the method recorded in that folder. The second pass uses the same model in a separate call, so the two can share the same blind spots. The report shows the readings, quotations and evidence check, including findings whose citations do not support their full scope. When reading an extract, provide any external clauses or evidence needed to interpret it.
 
 ## Batch processing
 

@@ -27,7 +27,7 @@ class EvidenceAudit(unittest.TestCase):
         self.runtime = LocalRuntime()
         self.sent = []
 
-    def run_live(self, *replies):
+    def run_live(self, *replies, method=protocol.METHOD):
         queue = iter(replies)
 
         def respond(port, endpoint, payload=None):
@@ -38,7 +38,7 @@ class EvidenceAudit(unittest.TestCase):
 
         with patch.object(reader, "request", side_effect=respond):
             return review.review(self.original, self.root / "results", self.runtime.model, 11434, 0,
-                                 ["Q3.0"], passage_bytes=1024, method=protocol.METHOD)
+                                 ["Q3.0"], passage_bytes=1024, method=method)
 
     def test_blind_comparison_never_passes_the_first_answer_and_can_withhold_it(self):
         result = self.run_live(MIXED, OPEN)
@@ -72,6 +72,28 @@ class EvidenceAudit(unittest.TestCase):
         row, = result["components"]
         self.assertEqual(row["status"], "INCOMPLETE_READING")
         self.assertNotIn("provisional_label", row)
+
+    def test_matching_directions_can_have_different_material_scope(self):
+        second = {**MIXED, "reason": "A separate commission acts on an earlier draft."}
+        result = self.run_live(MIXED, second, {"supports": "SUPPORTED", "excludes": "SUPPORTED",
+                                              "shared_scope": "DIFFERENT", "reason": "The actors disagree."},
+                               method=protocol.SCOPE_METHOD)
+        row, = result["components"]
+        self.assertNotIn("first_reading", self.sent[1])
+        self.assertEqual(self.sent[2]["second_reading"]["reason"], second["reason"])
+        self.assertEqual(row["status"], "READERS_DISAGREE")
+        self.assertNotIn("provisional_label", row)
+
+    def test_same_sentence_can_supply_both_directions(self):
+        self.original.write_text("The panel may replace allocations except finals, which it must leave intact.",
+                                 encoding="utf-8")
+        mixed = {"supports": [1], "excludes": [1], "reason": "The grant excludes final allocations."}
+        result = self.run_live(mixed, mixed, {"supports": "SUPPORTED", "excludes": "SUPPORTED",
+                                              "shared_scope": "SAME", "reason": "Power stops at final allocations."},
+                               method=protocol.SCOPE_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual({entry["source_id"] for entry in row["proposal"]["evidence"]}, {1})
 
     def test_audit_cannot_add_a_direction(self):
         with self.assertRaises(ValueError):

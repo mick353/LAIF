@@ -1,5 +1,6 @@
 """Plan exact half-open character spans of source text under UTF-8 byte budgets."""
 
+from bisect import bisect_left, bisect_right
 import re
 
 
@@ -140,3 +141,18 @@ def evidence_context(text: str, witnesses: list[tuple[int, int]], max_bytes: int
         if remaining == available:
             break
     return _translate_ranges(_merge(ranges), lambda a, b: len(data[a:b].decode("utf-8")))
+
+
+def complete_line_context(text, witnesses, max_bytes):
+    """Keep intact extracted lines around every anchor within the source byte budget."""
+    ends = [0, *(match.end() for match in re.finditer(r"\n", text))]
+    if ends[-1] < len(text):
+        ends.append(len(text))
+    required = []
+    for start, end in witnesses:
+        if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text):
+            raise ValueError("A witness has an invalid source character range.")
+        required.append((ends[bisect_right(ends, start) - 1], ends[bisect_left(ends, end)]))
+    padded = evidence_context(text, required, max_bytes)
+    return [(ends[bisect_left(ends, start)], ends[bisect_right(ends, end) - 1])
+            for start, end in padded]

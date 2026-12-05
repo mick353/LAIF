@@ -6,6 +6,8 @@ from scripts.laif_llm_session import SourceCitationError
 
 
 METHOD = "evidence-audit"
+SCOPE_METHOD = "evidence-audit-v2"
+METHODS = (METHOD, SCOPE_METHOD)
 READ = """Read the supplied numbered source units for the named component. Identify
 the rule or arrangement, who acts, what the actor can or must do, and when.
 Select up to three unit IDs for a provision supplying the component and up to
@@ -36,6 +38,20 @@ specific missing link or qualification. A plausible conclusion with the wrong
 citation still fails this check. Do not issue a replacement finding in this pass."""
 
 
+COMPARE = """The second reading was prepared without seeing the first. Begin by
+comparing the actual provisions and claims, not their category names. For every
+direction, do both readings identify the same material actor, action, object
+and conditions? Different phrasing or adjacent citations may describe the same
+rule. Different powers, affected groups, conditions or provisions are materially
+different. Return SAME, DIFFERENT or UNCLEAR as appropriate. Independently
+test the first reading's citations as instructed. A shared source unit may
+carry both a general rule and an express exception. If both directions cite
+the same unit, verify an identifiable statement for each and explain each
+statement's scope. A mere absence or a qualification without an express
+restriction cannot supply the opposing direction.
+Never treat an assertion that a control is used as proof that it works."""
+
+
 def schema(fields):
     return {"type": "object", "properties": fields, "required": list(fields),
             "additionalProperties": False}
@@ -49,6 +65,10 @@ CHECK = schema({"supports": {"type": "string", "enum": list(ASSESSMENT)},
                 "reason": {"type": "string"}})
 
 
+SCOPE_CHECK = schema({**CHECK["properties"], "shared_scope": {
+    "type": "string", "enum": ["SAME", "DIFFERENT", "UNCLEAR"]}})
+
+
 def reason(value, shape):
     if not isinstance(value, dict) or set(value) != set(shape["required"]):
         raise ValueError("Unexpected fields in the model response.")
@@ -58,7 +78,7 @@ def reason(value, shape):
     return explanation.strip()
 
 
-def opinion(value, text, spans, source_units, locate):
+def opinion(value, text, spans, source_units, locate, *, scoped=False):
     explanation = reason(value, OPINION)
     positions = set()
     evidence = []
@@ -68,9 +88,12 @@ def opinion(value, text, spans, source_units, locate):
             raise SourceCitationError("A direction must use at most three source units.")
         for source_id in ids:
             unit = resolve(text, spans, source_units, source_id)
-            if source_id in positions:
-                raise SourceCitationError("Each cited unit must have a single direction.")
-            positions.add(source_id)
+            key = (source_id, direction) if scoped else source_id
+            if key in positions:
+                message = ("Repeated evidence in the same direction." if scoped
+                           else "Each cited unit must have a single direction.")
+                raise SourceCitationError(message)
+            positions.add(key)
             evidence.append({**locate(unit["passage"], unit["quote"], unit["start"], unit["end"], direction),
                              "source_id": source_id})
     label = ("MIXED" if value["excludes"] else "EXPLICIT") if value["supports"] else (
@@ -78,8 +101,10 @@ def opinion(value, text, spans, source_units, locate):
     return {"label": label, "reason": explanation, "evidence": evidence}
 
 
-def audit(value, reading):
-    explanation = reason(value, CHECK)
+def audit(value, reading, *, scoped=False):
+    explanation = reason(value, SCOPE_CHECK if scoped else CHECK)
+    if scoped and value["shared_scope"] not in ("SAME", "DIFFERENT", "UNCLEAR"):
+        raise ValueError("Invalid comparison of reading scope.")
     directions = {w["direction"] for w in reading["evidence"]}
     agreed = True
     for field, direction in (("supports", "EXPLICIT"), ("excludes", "CONTRARY")):
@@ -94,18 +119,24 @@ def audit(value, reading):
 
 def adjudicate(session, component, text, spans, scope, request, locate, row):
     numbered = units(text, spans)
+    scoped = session.plan.get("method") == SCOPE_METHOD
+    extra = (" A single source unit may be specified in both arrays only when it separately grants "
+             "the protection and expressly withholds it for a defined case." if scoped else "")
 
-    def ask(key, instruction, shape, validate, *, proposal=None):
+    def ask(key, instruction, shape, validate, *, proposal=None, comparison=None):
+        extra_args = {"comparison": comparison} if comparison is not None else {}
         payload = request(session, component, text, spans, instruction, shape, scope=scope,
-                          proposal=proposal, source_units=numbered)
+                          proposal=proposal, source_units=numbered, **extra_args)
         return session.ask(f"{component}-{key}", payload, validate)
 
     def bind(answer):
-        return opinion(answer, text, spans, numbered, locate)
+        return opinion(answer, text, spans, numbered, locate, scoped=scoped)
 
-    first = ask("source-reading", READ, OPINION, bind)
+    first_instruction = READ.replace("three different unit IDs", "three unit IDs") if scoped else READ
+    second_instruction = BLIND.replace("three different IDs", "three IDs") if scoped else BLIND
+    first = ask("source-reading", first_instruction + extra, OPINION, bind)
     row["proposal"] = first
-    second = ask("blind-reading", BLIND, OPINION, bind)
+    second = ask("blind-reading", second_instruction + extra, OPINION, bind)
     row["blind_reading"] = second
     if first["label"] != second["label"]:
         row["status"] = "READERS_DISAGREE"
@@ -113,9 +144,15 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     if first["label"] == "UNRESOLVED":
         row["status"] = "UNRESOLVED"
         return
-    checked = ask("evidence-audit", VERIFY, CHECK, lambda v: audit(v, first), proposal=first)
+    if scoped:
+        checked = ask("evidence-audit", VERIFY + "\n" + COMPARE, SCOPE_CHECK,
+                      lambda v: audit(v, first, scoped=True), proposal=first, comparison=second)
+    else:
+        checked = ask("evidence-audit", VERIFY, CHECK, lambda v: audit(v, first), proposal=first)
     row["evidence_audit"] = checked
-    if checked["upheld"]:
+    if scoped and checked["shared_scope"] != "SAME":
+        row["status"] = "READERS_DISAGREE"
+    elif checked["upheld"]:
         row.update(status="PROVISIONAL_SOURCE_READING", provisional_label=first["label"])
     else:
         row["status"] = "EVIDENCE_NOT_UPHELD"

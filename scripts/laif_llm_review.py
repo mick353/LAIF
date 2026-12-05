@@ -8,7 +8,7 @@ import sys
 from scripts import laif_local_read as reader
 from scripts import laif_llm_citation_ids as citation_ids
 from scripts import laif_llm_evidence_audit as evidence_audit
-from scripts.laif_llm_passages import blocks, evidence_context
+from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations
 from scripts.laif_reading_structure import source
@@ -147,7 +147,8 @@ def ground(value, text, spans, manifest, audit=False, source_units=None):
     return result
 
 
-def prompt(session, component, text, spans, instruction, schema, *, scope, proposal=None, source_units=None):
+def prompt(session, component, text, spans, instruction, schema, *, scope, proposal=None,
+           source_units=None, comparison=None):
     criterion, name = reader.COMPONENTS[component]
     data = {"component": name, "broader_question": reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "coverage": scope, "source_passages": [
@@ -160,10 +161,11 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
             catalog.append({"passage": number, "text": citation_ids.catalog(text, source_units[first:last],
                                                                            first_id=first + 1)})
         data["source_passages"] = catalog
-    if proposal is not None:
-        data["first_reading"] = {"label": proposal["label"], "reason": proposal["reason"],
-                                 "evidence": [{k: q[k] for k in ("passage", "quote", "direction", "source_id")
-                                               if k in q} for q in proposal["evidence"]]}
+    for key, reading in (("first_reading", proposal), ("second_reading", comparison)):
+        if reading is not None:
+            data[key] = {"label": reading["label"], "reason": reading["reason"],
+                         "evidence": [{k: q[k] for k in ("passage", "quote", "direction", "source_id")
+                                       if k in q} for q in reading["evidence"]]}
     return {"model": session.model, "options": session.options, "format": schema, "think": False,
             "stream": False, "keep_alive": "5m", "system": ROLE + "\n" + instruction,
             "prompt": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}
@@ -224,7 +226,8 @@ def read_component(session, component, text, manifest, parts, budget, row):
             row["status"] = "NO_PASSAGES_SELECTED"
             return
         try:
-            spans = evidence_context(text, anchors, budget)
+            context = complete_line_context if session.plan.get("method") == evidence_audit.SCOPE_METHOD else evidence_context
+            spans = context(text, anchors, budget)
         except ValueError:
             row["status"] = "EVIDENCE_EXCEEDS_CONTEXT"
             return
@@ -234,7 +237,7 @@ def read_component(session, component, text, manifest, parts, budget, row):
         scope = "Selected original excerpts after reading every source block. Other text is outside this view."
     row["decision_spans"] = spans
     row["decision_scope"] = scope
-    if session.plan.get("method") == evidence_audit.METHOD:
+    if session.plan.get("method") in evidence_audit.METHODS:
         evidence_audit.adjudicate(session, component, text, spans, scope, prompt,
                                   lambda *args: locate(text, manifest, *args), row)
         return
@@ -262,7 +265,7 @@ def display(result):
         lines.append("No extractable text in: " + ", ".join(result["source_units_without_text"]))
     descriptions = {
         "PROVISIONAL_SOURCE_READING": "The model upheld its reading on challenge",
-        "READERS_DISAGREE": ("The two blind readings differ" if result.get("method") == evidence_audit.METHOD
+        "READERS_DISAGREE": ("The two blind readings differ" if result.get("method") in evidence_audit.METHODS
                              else "The challenge did not uphold the first reading"),
         "EVIDENCE_NOT_UPHELD": "The source check found a material gap in the proposed conclusion",
         "UNRESOLVED": "The evidence leaves this question open",
@@ -296,13 +299,13 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
     text, manifest = source(original)
     if not text.strip() or "\ufffd" in text or any(ord(c) < 32 and c not in "\t\n" for c in text):
         raise ValueError("Extraction is empty or contains damaged text. Review the original.")
-    if method not in (None, evidence_audit.METHOD):
+    if method is not None and method not in evidence_audit.METHODS:
         raise ValueError("Unknown documentary reading method.")
     method_args = {"method": method} if method is not None else {}
     session = Session(folder, manifest, model, port, gpu_layers, components,
                       offline=offline, passage_bytes=passage_bytes, **method_args)
     method = session.plan.get("method")
-    if method not in (None, evidence_audit.METHOD):
+    if method is not None and method not in evidence_audit.METHODS:
         raise ValueError("Unknown saved documentary reading method.")
     budget = session.plan["passage_bytes"]
     parts = blocks(text, budget)
@@ -329,7 +332,7 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
             "meaning": "The same local model proposed and challenged each reading. Quoted words and locations were "
                        "verified. Agreement is provisional. Unselected evidence, unread material and silence "
                        "cannot establish that a control is absent."}
-    if method == evidence_audit.METHOD:
+    if method in evidence_audit.METHODS:
         result.update(method=method,
                       meaning="The same local model read the source twice without sharing answers. A separate call "
                               "checked the proposed conclusion against its evidence. Agreement remains provisional. "
