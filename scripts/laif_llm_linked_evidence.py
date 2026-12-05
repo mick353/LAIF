@@ -10,7 +10,8 @@ from scripts.laif_llm_evidence_audit import schema
 METHOD = mechanism.LINKED_METHOD
 VERIFY_METHOD = mechanism.VERIFY_LINKED_METHOD
 TRIGGER_METHOD = mechanism.TRIGGER_LINKED_METHOD
-METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD)
+INDEXED_METHOD = mechanism.INDEXED_LINKED_METHOD
+METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD)
 
 # These are documentary prompts for existing components, not scoring rules.
 # The last field describes the disputed operation in each direction.
@@ -134,20 +135,50 @@ condition. Both must concern the same calibration or reliability mechanism,
 not a distinct safety or administrative operation. A response can be review,
 adjustment, suspension, retesting or another operative correction. Use APPLIES
 only if both exact fragments and the causal relationship exist for the proposed
-direction. Otherwise return MISSING or OTHER_CONTROL, describe the gap and
+direction."""
+COPY_TRIGGER = """ Otherwise return MISSING or OTHER_CONTROL, describe the gap and
 leave both fragments empty. Copy each fragment exactly, once, in the original
 language and choose the source ID containing it. Never join two source units
 inside one fragment. Use source_id 0 only for an empty fragment."""
+INDEX_TRIGGER = """ Otherwise return MISSING or OTHER_CONTROL and describe the gap.
+For APPLIES, choose one original numbered unit for the trigger
+and one for the response. Do not copy or translate the source words. Use
+ONE_CLAUSE when the same unit contains both distinct operative provisions and
+LINKED_CLAUSES when different units supply them. For MISSING or OTHER_CONTROL,
+return 0 for both IDs and NOT_LINKED. Keep the reason to one complete sentence."""
+
+
+def bind_indexed_trigger(result, text, spans, numbered, locate):
+    applies = result["status"] == "APPLIES"
+    trigger, response = result["trigger_id"], result["response_id"]
+    if type(trigger) is not int or type(response) is not int:
+        raise ValueError("Calibration evidence needs integer source IDs.")
+    if not applies:
+        if (trigger, response, result["relationship"]) != (0, 0, "NOT_LINKED"):
+            raise ValueError("An unconfirmed calibration mechanism must leave the source IDs empty.")
+        return
+    expected = "ONE_CLAUSE" if trigger == response else "LINKED_CLAUSES"
+    if result["relationship"] != expected:
+        raise ValueError("The stated linkage must agree with the located trigger and response.")
+    for key, index in (("trigger", trigger), ("response", response)):
+        unit = resolve(text, spans, numbered, index)
+        result[key] = {**locate(unit["passage"], unit["quote"], unit["start"], unit["end"], "REVIEW"),
+                       "source_id": index}
 
 
 def calibration_gate(session, component, text, spans, scope, request, numbered, cases, locate):
-    fragment = schema({"source_id": {"type": "integer", "enum": list(range(len(numbered) + 1))},
-                       "text": {"type": "string", "maxLength": 180}})
+    indexed = session.plan.get("method") == INDEXED_METHOD
+    id_field = {"type": "integer", "enum": list(range(len(numbered) + 1))}
+    fragment = schema({"source_id": id_field, "text": {"type": "string", "maxLength": 180}})
+    evidence = ({"trigger_id": id_field, "response_id": id_field,
+                 "relationship": {"type": "string", "enum": ["ONE_CLAUSE", "LINKED_CLAUSES", "NOT_LINKED"]}}
+                if indexed else {"trigger": fragment, "response": fragment})
     entry = schema({"status": {"type": "string", "enum": ["APPLIES", "MISSING", "OTHER_CONTROL"]},
-                    "trigger": fragment, "response": fragment, "reason": short(220)})
+                    **evidence, "reason": short(220)})
     form = schema({key: entry for key in cases})
+    instruction = CHECK_TRIGGER + (INDEX_TRIGGER if indexed else COPY_TRIGGER)
     payload, data = mechanism.numbered_request(session, component, text, spans,
-                                               CHECK_TRIGGER, form, scope, request, numbered)
+                                               instruction, form, scope, request, numbered)
     data["directions_to_check"] = {key: {role: case[role] for role in ("calibration", "trigger", "operation", "link")}
                                    for key, case in cases.items()}
 
@@ -155,6 +186,9 @@ def calibration_gate(session, component, text, spans, scope, request, numbered, 
         value = fields(value, form)
         for result in value.values():
             fields(result, entry)
+            if indexed:
+                bind_indexed_trigger(result, text, spans, numbered, locate)
+                continue
             applies = result["status"] == "APPLIES"
             for role in ("trigger", "response"):
                 part = result[role]
@@ -240,7 +274,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             requirements[key] = required
             accepted[direction] = row[key]["evidence"]
     method = session.plan.get("method")
-    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD):
+    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD):
         checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
         row["proof_verification"] = checks
         for key, result in checks.items():
@@ -251,7 +285,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted or unknown:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-    if component == "A.4.2" and method == TRIGGER_METHOD and accepted:
+    if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD) and accepted:
         directions = {"support": "EXPLICIT", "restriction": "CONTRARY"}
         remaining = {key: case for key, case in cases.items() if directions[key] in accepted}
         gate = calibration_gate(session, component, text, spans, scope, request, numbered, remaining, locate)

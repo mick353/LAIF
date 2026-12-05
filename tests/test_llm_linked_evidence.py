@@ -128,6 +128,24 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
         self.assertNotIn("provisional_label", row)
 
+    def test_indexed_trigger_quotes_source_without_asking_model_to_copy_it(self):
+        proposed = {"status": "LINKED", "reason": "A trigger activates recalibration.",
+                    "calibration": [1], "trigger": [2], "operation": [2], "link": [2]}
+        open_case = {**proposed, "status": "MISSING", "operation": [], "link": []}
+        reviewed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "Review is linked to tolerance.", "source_ids": [2]}
+        selected = {"status": "APPLIES", "reason": "The second clause supplies both parts.",
+                    "trigger_id": 2, "response_id": 2, "relationship": "ONE_CLAUSE"}
+        row, = self.run_local(proposed, open_case, {"support": reviewed}, {"support": selected},
+                              component="A.4.2", method=linked.INDEXED_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        check = row["calibration_gate"]["support"]
+        self.assertEqual(check["response"]["quote"], self.text.splitlines()[1])
+        self.assertEqual(check["trigger"]["quote"], self.text.splitlines()[1])
+        invalid = {**selected, "relationship": "LINKED_CLAUSES"}
+        with self.assertRaisesRegex(ValueError, "linkage"):
+            linked.bind_indexed_trigger(invalid, self.text, [], [], None)
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

@@ -353,6 +353,8 @@ Add `--method linked-evidence-verify` to check a completed chain in a separate c
 
 The `linked-evidence-trigger` follow-up also asks for exact original trigger and response fragments on the calibration threshold question (A.4.2). An ordinary measurement or comparison cannot supply both parts. A linked proposal without both source fragments remains for review.
 
+Use `--method linked-evidence-indexed` to select numbered original clauses for the trigger and response. The software copies the exact source text. One clause can supply both parts if it contains the actual condition and what that condition activates.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
