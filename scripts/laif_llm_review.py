@@ -214,6 +214,10 @@ def ask_stage(session, component, key, text, spans, manifest, instruction, schem
 def read_indexed_remedy(session, component, text, manifest, budget, row):
     spans, indexed = remedy_index.index(text, budget, session, component, prompt, row)
     if not spans:
+        leads = row.pop("remedy_channel_spans", [])
+        if leads:
+            row["remedy_channel_leads"] = [locate(text, manifest, 1, text[start:end], start, end, "REVIEW")
+                                           for start, end in leads]
         return
     scope = "Original excerpts indexed separately for remedies, exclusions and protection scope."
     row.update(decision_spans=spans, decision_scope=scope)
@@ -325,7 +329,9 @@ def read_component(session, component, text, manifest, parts, budget, row):
     if not recovery:
         return
     initial_label = row.get("provisional_label")
-    if initial_label == "EXPLICIT" and len(parts) == 1:
+    confirmed_exclusion = row.get("remedy_exclusion_comparison", {}).get("direct_effect") or {}
+    if len(parts) == 1 and (initial_label == "EXPLICIT" or (
+            initial_label == "MIXED" and confirmed_exclusion.get("effect") == "REDRESS_WITHHELD")):
         return
     attempt = {"blocks_examined_for_evidence": 0}
     read_indexed_remedy(session, component, text, manifest, budget, attempt)
@@ -335,7 +341,8 @@ def read_component(session, component, text, manifest, parts, budget, row):
         row.update(status="EVIDENCE_NEEDS_REVIEW")
         row.pop("provisional_label", None)
         row.pop("evidence", None)
-    elif (not initial_label and (outcome or "support" in attempt)) or (outcome and outcome in ("MIXED", initial_label)):
+    elif (not initial_label and (outcome or "support" in attempt or attempt.get("remedy_channel_leads"))) or (
+            outcome and outcome in ("MIXED", initial_label)):
         previous = row.copy()
         row.clear()
         row.update(component=component, question=previous["question"], **attempt)
@@ -462,6 +469,9 @@ def display(result):
             lines.append("  Additional material provisions in the source need review.")
         if "remedy_recovery" in row:
             lines.append("  A separate source index did not establish a stronger remedy finding.")
+        for witness in row.get("remedy_channel_leads", []):
+            place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+            lines.append(f"  Check this channel's power to provide relief [{place}] {witness['quote']}")
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():
@@ -555,6 +565,8 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
                 row.pop("evidence", None)
                 row["status"] = "SOURCE_INCOMPLETE"
         except ReadingFailure as exc:
+            row.pop("provisional_label", None)
+            row.pop("evidence", None)
             row.update(status="INCOMPLETE_READING", error=str(exc))
     incomplete = any(row["status"] in ("INCOMPLETE_READING", "EVIDENCE_EXCEEDS_SELECTION_LIMIT",
                                        "EVIDENCE_EXCEEDS_CONTEXT", "SOURCE_INCOMPLETE") for row in rows)

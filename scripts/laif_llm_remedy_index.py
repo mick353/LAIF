@@ -167,6 +167,8 @@ def index(text, budget, session, component, request, row):
     anchors = set().union(*selected.values())
     if not anchors:
         row["status"] = "EVIDENCE_EXCEEDS_SELECTION_LIMIT" if overflow else "UNRESOLVED"
+        if not overflow and len(source_blocks) == 1 and source_units:
+            locate_channel_limit(session, component, text, source_blocks, request, source_units, row)
         return [], {}
     spans, numbered = decision_view(text, selected, budget)
     if not spans:
@@ -176,3 +178,26 @@ def index(text, budget, session, component, request, row):
         if not spans:
             row["status"] = "EVIDENCE_EXCEEDS_CONTEXT"
     return spans, numbered
+
+def locate_channel_limit(session, component, text, spans, request, numbered, row):
+    instruction = """Identify only an express limit on the remedy this actor can
+provide through the process described. Search for the specific corrective action
+the actor is barred from taking or says it lacks authority to take on a person's
+behalf. Another actor or route may still provide redress. Intake of a complaint,
+silence, refusal to give advice and ordinary filing conditions do not establish
+a limit on a corrective action. Cite the original numbered clauses, including
+the actor or channel if needed. Return an empty list if no such wording appears."""
+    ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+    form = schema({"source_ids": ids})
+    payload, data = mechanism.numbered_request(session, component, text, spans, instruction,
+                                               form, "Explicit remedy limit within this channel", request, numbered)
+
+    def validate(value):
+        value = fields(value, form)
+        source_ids(value["source_ids"], len(numbered))
+        return value
+
+    result = mechanism.ask(session, f"{component}-remedy-channel-limit", payload, data, validate)
+    if result["source_ids"]:
+        row["remedy_channel_spans"] = [numbered[index - 1] for index in result["source_ids"]]
+        row["status"] = "EVIDENCE_NEEDS_REVIEW"

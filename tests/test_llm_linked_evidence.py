@@ -498,6 +498,26 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual([unit["source_id"] for unit in prompted["source_passages"][0]["units"]], [3, 4])
         self.assertEqual(len(prompted["original_remedy_clauses"]), 1)
 
+    def test_empty_general_index_can_still_give_an_exact_channel_limit_for_review(self):
+        mapped = {"outcomes": [], "exclusions": [], "scope": [], "overflow": False}
+        result = self.run_local(OPEN, OPEN, mapped, {"source_ids": [3]}, method=linked.RECOVERY_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        witness, = row["remedy_channel_leads"]
+        self.assertEqual(witness["quote"], self.text.splitlines()[2])
+        self.assertIn("Check this channel's power to provide relief", review.display(result))
+
+    def test_unbound_check_is_preserved_without_stopping_the_remaining_review(self):
+        unbound = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Removal is available.", "source_ids": [3]}
+        mapped = {"outcomes": [], "exclusions": [], "scope": [], "overflow": False}
+        row, = self.run_local(POSITIVE, OPEN, {"support": unbound}, mapped, {"source_ids": []},
+                              method=linked.RECOVERY_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertEqual(row["proof_verification"]["support"]["connection"], "UNKNOWN")
+        self.assertNotIn("provisional_label", row)
+
     def test_disputed_early_mixed_reading_does_not_keep_a_firm_headline(self):
         class RecoverySession:
             plan = {"method": linked.RECOVERY_METHOD}

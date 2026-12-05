@@ -379,6 +379,10 @@ For a large index, the reader can narrow groups of original provisions before th
 
 The exclusion check distinguishes a rule that makes relief unavailable from a rule that removes an entitlement to a specific remedy. Other remedies or discretionary relief can still be available.
 
+Use the experimental `--method linked-evidence-recovery` with `consult` for a second look at remedy clauses. The reader searches separate source blocks for concrete outcomes, exclusions and the scope of the protection. It can retry with smaller blocks if the initial call exceeds the model's input budget. It checks that an exclusion and an available remedy concern the same relief. An actor's express inability to offer a particular remedy can appear as a source lead when the component reading stays open. A review referral identifies evidence to check and does not amount to a finding.
+
+Add `--report-dir PATH` to export `reading.json`, `source.txt`, a plain-text report and file hashes. In the private Research Workspace, open the PC reading view and select `reading.json` and `source.txt` from the same export. The Workspace checks the exact words and locations against the extracted source. Replay the PC records with `consult-replay` to reproduce the original review using the existing archive.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

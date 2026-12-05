@@ -146,7 +146,10 @@ def verify_chains(session, component, text, spans, scope, request, numbered, cas
             anchors = source_ids(result["source_ids"], len(numbered))
             passed = (result["object"], result["connection"], result["force"]) == ("SAME", "MATCH", "OPERATIVE")
             if passed and not set(anchors).intersection(cases[key]["operation"] + cases[key]["link"]):
-                raise ValueError("Verification needs an original citation tied to the proposed operative link.")
+                if session.plan.get("method") != RECOVERY_METHOD:
+                    raise ValueError("Verification needs an original citation tied to the proposed operative link.")
+                value[key] = {**result, "connection": "UNKNOWN",
+                              "reason": "The verification cited no nominated operative clause or link."}
         return value
 
     return mechanism.ask(session, f"{component}-linked-verification{stage_suffix}", payload, data, validate)
