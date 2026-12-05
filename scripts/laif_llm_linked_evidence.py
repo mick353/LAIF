@@ -87,6 +87,13 @@ oversight power alone gives no corrective outcome. If multiple remedies have
 support, prefer one with clear original clauses establishing its application
 and any material exclusion to that same remedy. Do not combine exclusions
 from one remedy with unrelated access to another."""
+FIND_EXCLUSION_FIRST = """Start with the provision expressly limiting a
+specific corrective outcome. Identify the case or alleged contravention to
+which the limit applies and the affected protection in the original text.
+An institution can expressly disclaim a particular form of redress for matters
+reported to its channel without eliminating other routes. Use the actual
+remedy, actor and inquiry scope. Do not treat general complaint handling, an
+ordinary condition or a disclaimer about legal advice as a direct remedy bar."""
 CONNECTION = """For each field give the IDs of only the numbered source units
 that establish that part. For 'link' give the source IDs showing how the parts
 apply together. Return LINKED only if every part and that connection is actually
@@ -505,10 +512,16 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
             relation = active["relation"]
     direct_effect = None
     if relation == "DENIAL":
+        negative_ids = checked["restriction_ids"]
+        if linked_anchors:
+            # Preserve a proposed list introduction when the verifier selected its
+            # applicable item. The check must still cite a confirmed source clause.
+            negative_ids = list(dict.fromkeys(active["restriction_ids"] + negative_ids))
         direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
-                                            checked["restriction_ids"], denial=True, stage_suffix=stage_suffix,
+                                            negative_ids, denial=True, stage_suffix=stage_suffix,
                                             entitlement=linked_anchors)
-        if not direct_effect["source_ids"] or direct_effect["effect"] == "UNCLEAR":
+        if (not set(direct_effect["source_ids"]).intersection(checked["restriction_ids"])
+                or direct_effect["effect"] == "UNCLEAR"):
             relation = "UNCLEAR"
         elif direct_effect["effect"] == "OTHER_EFFECT":
             relation = "OTHER_EFFECT"
@@ -557,7 +570,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
     partial = False
     for key, target, instruction, direction in (
         ("support", support, FIND_REMEDY_FIRST if index is not None else FIND_SUPPORT, "EXPLICIT"),
-        ("restriction", restriction, FIND_LIMIT, "CONTRARY"),
+        ("restriction", restriction, FIND_EXCLUSION_FIRST if index is not None else FIND_LIMIT, "CONTRARY"),
     ):
         required = required_parts(component, key == "support", parts, target, complete=complete, routes=routes)
         answer, first = propose_chain(session, component, text, spans, scope, request, numbered,

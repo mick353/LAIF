@@ -13,7 +13,7 @@ from scripts import laif_llm_mechanism_check as mechanism
 from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts import laif_llm_remedy_index as remedy_index
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
-from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
+from scripts.laif_llm_session import CitationFailure, ReadingFailure, RequestCapacityFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations, render
 from scripts.laif_reading_structure import source
 
@@ -222,7 +222,7 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
 
     result = {}
     linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result,
-                               index=indexed, stage_suffix="-indexed")
+                               index=indexed, stage_suffix="-indexed-v2")
     action = result.get("remedy_action_check", {})
     needs_alternative = (result["support"]["result"] != "LINKED"
                          or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
@@ -233,7 +233,7 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
         attempt = {}
         alternate_index = {**indexed, "outcomes": candidates}
         linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, attempt,
-                                   index=alternate_index, stage_suffix="-indexed-alternative")
+                                   index=alternate_index, stage_suffix="-indexed-v2-alternative")
         restored = "provisional_label" in attempt
         prior = result if restored else attempt
         result = attempt if restored else result
@@ -315,8 +315,14 @@ def initial_component_reading(session, component, text, manifest, parts, budget,
 
 
 def read_component(session, component, text, manifest, parts, budget, row):
-    initial_component_reading(session, component, text, manifest, parts, budget, row)
-    if session.plan.get("method") != linked_evidence.RECOVERY_METHOD or component != "Q1.2":
+    recovery = session.plan.get("method") == linked_evidence.RECOVERY_METHOD and component == "Q1.2"
+    try:
+        initial_component_reading(session, component, text, manifest, parts, budget, row)
+    except RequestCapacityFailure as exc:
+        if not recovery:
+            raise
+        row.update(status="INCOMPLETE_READING", error=str(exc))
+    if not recovery:
         return
     initial_label = row.get("provisional_label")
     if initial_label and (initial_label != "EXPLICIT" or len(parts) == 1):

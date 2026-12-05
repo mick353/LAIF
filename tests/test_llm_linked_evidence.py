@@ -8,6 +8,7 @@ from unittest.mock import patch
 from scripts import laif_local_read as local
 from scripts import laif_llm_linked_evidence as linked
 from scripts import laif_llm_review as review
+from scripts.laif_llm_session import RequestCapacityFailure
 from scripts.laif_prepare_reading_source import render
 from tests.test_llm_session import LocalRuntime
 
@@ -445,6 +446,39 @@ class LinkedEvidenceTests(unittest.TestCase):
         row, = result["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
         self.assertIn("removes the entitlement to this remedy", review.display(result))
+
+    def test_recovered_denial_keeps_the_list_introduction_for_its_exact_item(self):
+        self.doc.write_text("El operador protege los nombres.\n"
+                            "Si se divulga un nombre, el titular puede exigir su retiro.\n"
+                            "El retiro no se ofrece en estos casos:\n"
+                            "El titular autorizó la publicación oficial.\n", encoding="utf-8")
+        checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "The protected name was disclosed.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        mapped = {"outcomes": [2], "exclusions": [3, 4], "scope": [1], "overflow": False}
+        proposal = {"relation": "DENIAL", "restriction_ids": [3, 4], "relationship_ids": [2]}
+        verification = {**proposal, "restriction_ids": [4]}
+        effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3, 4]}
+        row, = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
+                              proposal, verification, effect, ACTION, method=linked.RECOVERY_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        prompted = json.loads(self.requests[-2]["prompt"])
+        self.assertEqual([unit["source_id"] for unit in prompted["source_passages"][0]["units"]], [3, 4])
+
+    def test_dense_initial_request_can_fall_back_to_the_smaller_source_index(self):
+        class RecoverySession:
+            plan = {"method": linked.RECOVERY_METHOD}
+
+        def recovered(*args):
+            args[-1].update(status="PROVISIONAL_SCOPE_READING", provisional_label="MIXED")
+
+        row = {"component": "Q1.2", "question": "Is there a remedy?", "blocks_examined_for_evidence": 0}
+        with patch.object(review, "initial_component_reading", side_effect=RequestCapacityFailure("input budget")), \
+                patch.object(review, "read_indexed_remedy", side_effect=recovered):
+            review.read_component(RecoverySession(), "Q1.2", self.text, {}, [(0, 3)], 1024, row)
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual(row["initial_remedy_reading"]["error"], "input budget")
 
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)

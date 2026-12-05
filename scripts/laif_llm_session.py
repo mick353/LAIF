@@ -27,6 +27,10 @@ class CitationFailure(ReadingFailure):
     """The generated answer needs its source citations recovered."""
 
 
+class RequestCapacityFailure(ReadingFailure):
+    """The prepared request is larger than the checked input budget."""
+
+
 class SourceCitationError(ValueError):
     """A validation callback could not match the model's source citations."""
 
@@ -103,7 +107,8 @@ def _failure(key, attempts):
     kind = attempts[-1].get("failure_kind", "reading")
     reasons = list(dict.fromkeys(attempt["reason"] for attempt in attempts))
     message = reasons[0] if len(reasons) == 1 else f"Recorded rejections for {key}: " + " | ".join(reasons)
-    error = {"reading": ReadingFailure, "citation": CitationFailure, "integrity": ValueError}[kind]
+    error = {"reading": ReadingFailure, "citation": CitationFailure, "integrity": ValueError,
+             "capacity": RequestCapacityFailure}[kind]
     return error(message)
 
 
@@ -217,7 +222,7 @@ class Session:
             self._verify_call(saved, REJECTION_SCHEMA, key, request_digest)
             if (_digest(saved) != pointer.stem or not isinstance(saved.get("reason"), str)
                     or type(saved.get("attempt", 0)) is not int or saved.get("attempt", 0) < 0
-                    or saved.get("failure_kind", "reading") not in ("reading", "citation", "integrity")):
+                    or saved.get("failure_kind", "reading") not in ("reading", "citation", "integrity", "capacity")):
                 raise ValueError(f"Invalid saved rejection for {key}.")
             attempts.append({"attempt": saved.get("attempt", 0), "reason": saved["reason"],
                              "failure_kind": saved.get("failure_kind", "reading")})
@@ -250,7 +255,7 @@ class Session:
             stage = "preflight"
             try:
                 if budget > self.options["num_ctx"] or len(reader.encoded(payload["format"])) > 65536:
-                    raise ReadingFailure("The request exceeds the conservative input or structured-format budget.")
+                    raise RequestCapacityFailure("The request exceeds the conservative input or structured-format budget.")
                 self._check_identity()
                 stage = "generation"
                 response = _request(self.port, "generate", payload)
@@ -269,6 +274,8 @@ class Session:
                 kind = "reading"
                 if isinstance(exc, CitationFailure):
                     kind = "citation"
+                elif isinstance(exc, RequestCapacityFailure):
+                    kind = "capacity"
                 elif isinstance(exc, ValueError):
                     kind = "integrity"
                 number = attempts[-1]["attempt"] + 1 if attempts else 1
