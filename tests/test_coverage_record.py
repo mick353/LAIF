@@ -82,3 +82,17 @@ class CoverageRecordTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoverageSummaryTests(CoverageRecordTests):
+    def test_summary_lists_all_components_and_marks_unscanned(self):
+        from scripts import laif_coverage_summary as summary
+        _, explicit_scan = self.record([("We give reasons.", "EXPLICIT", "EXPLICIT")])
+        result = summary.summarize(self.source, [explicit_scan])
+        self.assertEqual(len(result["components"]), 24)
+        by_id = {r["component_id"]: r for r in result["components"]}
+        self.assertEqual(by_id["A.1.2"]["outcome"], "STATED")
+        self.assertEqual(result["outcome_counts"], {"NOT_SCANNED": 23, "STATED": 1})
+        self.assertIn("| A.1.2 |", summary.render(result))
+        with self.assertRaisesRegex(ValueError, "More than one scan"):
+            summary.summarize(self.source, [explicit_scan, explicit_scan])

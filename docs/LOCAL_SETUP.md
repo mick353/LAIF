@@ -149,6 +149,16 @@ why, the verified quotations, and one provisional outcome:
 protection is absent in practice, nor a breach. The outcome is a rule over
 model readings, kept separate from LAIF scores and authored reasoning.
 
+To see all 24 questions for one document, scan each component you need, then
+run the following:
+
+```powershell
+py -3 -X utf8 scripts/laif_coverage_summary.py policy.txt scan-A.1.0.json scan-A.1.2.json --markdown
+```
+
+Every scan is re-verified. A component with no scan is shown as `NOT_SCANNED`,
+never as answered.
+
 ### Continue an interrupted or partial scan
 
 For a long run, add a checkpoint when you start. Each grounded window is committed to local storage as soon as it completes.
