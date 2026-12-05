@@ -325,12 +325,17 @@ def read_component(session, component, text, manifest, parts, budget, row):
     if not recovery:
         return
     initial_label = row.get("provisional_label")
-    if initial_label and (initial_label != "EXPLICIT" or len(parts) == 1):
+    if initial_label == "EXPLICIT" and len(parts) == 1:
         return
     attempt = {"blocks_examined_for_evidence": 0}
     read_indexed_remedy(session, component, text, manifest, budget, attempt)
     outcome = attempt.get("provisional_label")
-    if (not initial_label and (outcome or "support" in attempt)) or outcome == "MIXED":
+    if initial_label in ("MIXED", "CONTRARY") and outcome not in ("MIXED", initial_label):
+        row["remedy_recovery"] = attempt
+        row.update(status="EVIDENCE_NEEDS_REVIEW")
+        row.pop("provisional_label", None)
+        row.pop("evidence", None)
+    elif (not initial_label and (outcome or "support" in attempt)) or (outcome and outcome in ("MIXED", initial_label)):
         previous = row.copy()
         row.clear()
         row.update(component=component, question=previous["question"], **attempt)

@@ -433,7 +433,7 @@ not supplied, use UNCLEAR. Mark the original words that establish the effect."""
 
 
 def check_remedy_effect(session, component, text, spans, scope, request, numbered, direct_ids, *, denial,
-                        stage_suffix="", entitlement=False):
+                        stage_suffix="", entitlement=False, original_remedy=()):
     instruction = CHECK_DENIAL_EFFECT if denial else CHECK_REMEDY_ACTION
     effects = ["REDRESS_WITHHELD" if denial else "SPECIFIC_REDRESS", "OTHER_EFFECT", "UNCLEAR"]
     if entitlement:
@@ -446,6 +446,18 @@ def check_remedy_effect(session, component, text, spans, scope, request, numbere
                                                scope, request, numbered)
     for passage in data["source_passages"]:
         passage["units"] = [unit for unit in passage["units"] if unit["source_id"] in direct_ids]
+    if original_remedy:
+        payload["system"] = mechanism.USAGE + """
+Use the original remedy clause only to name the benefit. Read the candidate
+clauses as written, preserving the connection between a list introduction and
+its items. Is there at least one stated case in which the original words say
+a person will not receive this benefit, or lose their entitlement to it?
+Return REDRESS_WITHHELD or ENTITLEMENT_EXCLUDED with the exact operative
+clauses and the affected case. If every candidate only states other effects,
+use OTHER_EFFECT. If the supplied text leaves a material issue unresolved,
+use UNCLEAR. Cite the candidate clauses only."""
+        original_spans = [numbered[number - 1] for number in original_remedy]
+        data["original_remedy_clauses"] = [text[start:end] for start, end in original_spans]
 
     def validate(value):
         value = fields(value, form)
@@ -511,6 +523,7 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         if grounded(checked) and active["relation"] == checked["relation"] and common:
             relation = active["relation"]
     direct_effect = None
+    effect_recheck = None
     if relation == "DENIAL":
         negative_ids = checked["restriction_ids"]
         if linked_anchors:
@@ -520,18 +533,34 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
         direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
                                             negative_ids, denial=True, stage_suffix=stage_suffix,
                                             entitlement=linked_anchors)
-        if (not set(direct_effect["source_ids"]).intersection(checked["restriction_ids"])
-                or direct_effect["effect"] == "UNCLEAR"):
+        if linked_anchors and direct_effect["effect"] in ("OTHER_EFFECT", "UNCLEAR"):
+            effect_recheck = check_remedy_effect(
+                session, component, text, spans, scope, request, numbered, negative_ids, denial=True,
+                stage_suffix=stage_suffix + "-remedy-context", entitlement=True,
+                original_remedy=checked["relationship_ids"],
+            )
+            if effect_recheck["effect"] != direct_effect["effect"]:
+                if effect_recheck["effect"] in ("REDRESS_WITHHELD", "ENTITLEMENT_EXCLUDED"):
+                    effect_recheck, direct_effect = direct_effect, effect_recheck
+                else:
+                    relation = "UNCLEAR"
+        confirmed = set(checked["restriction_ids"])
+        if linked_anchors:
+            confirmed.intersection_update(focus)
+        if not confirmed.intersection(direct_effect["source_ids"]) or direct_effect["effect"] == "UNCLEAR":
             relation = "UNCLEAR"
-        elif direct_effect["effect"] == "OTHER_EFFECT":
+        elif relation != "UNCLEAR" and direct_effect["effect"] == "OTHER_EFFECT":
             relation = "OTHER_EFFECT"
     citations = proposed["restriction_ids"] + proposed["relationship_ids"]
     for review in (recovery, checked):
         if review is not None:
             citations += review["restriction_ids"] + review["relationship_ids"]
-    return {"relation": relation, "proposal": proposed, "recovery": recovery, "verification": checked,
-            "direct_effect": direct_effect,
-            "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
+    result = {"relation": relation, "proposal": proposed, "recovery": recovery, "verification": checked,
+              "direct_effect": direct_effect,
+              "evidence": [witness(index, "REVIEW") for index in dict.fromkeys(citations)]}
+    if effect_recheck is not None:
+        result["other_effect_check"] = effect_recheck
+    return result
 
 
 def bind_chain(answer, required, direction, witness):
@@ -568,6 +597,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
     cases = {}
     requirements = {}
     partial = False
+    disputed_restriction = []
     for key, target, instruction, direction in (
         ("support", support, FIND_REMEDY_FIRST if index is not None else FIND_SUPPORT, "EXPLICIT"),
         ("restriction", restriction, FIND_EXCLUSION_FIRST if index is not None else FIND_LIMIT, "CONTRARY"),
@@ -596,7 +626,9 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
             if (result["object"], result["connection"], result["force"]) != ("SAME", "MATCH", "OPERATIVE"):
                 accepted.pop("EXPLICIT" if key == "support" else "CONTRARY")
         unknown = any("UNKNOWN" in (c["object"], c["connection"], c["force"]) for c in checks.values())
-        if not accepted or unknown:
+        if index is not None and "EXPLICIT" in accepted and "restriction" in checks and "CONTRARY" not in accepted:
+            disputed_restriction = cases["restriction"]["operation"] + checks["restriction"]["source_ids"]
+        if not accepted or (unknown and not disputed_restriction):
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
     if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS) and accepted:
@@ -619,19 +651,22 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
         focus = [item["source_id"] for item in excluded]
         if index is not None:
             focus.extend(index["exclusions"])
+            focus.extend(disputed_restriction)
             if "CONTRARY" in accepted:
                 focus.extend(cases["restriction"]["operation"])
                 accepted.pop("CONTRARY")
             focus = sorted(set(focus))
         if focus and "CONTRARY" not in accepted and method in RECONCILIATION_METHODS:
             compared = reconcile_exclusion(session, component, text, spans, scope, request, numbered,
-                                           cases["support"], focus, witness, stage_suffix=stage_suffix,
+                                           cases["support"], focus, witness,
+                                           stage_suffix=stage_suffix + ("-disputed" if disputed_restriction else ""),
                                            linked_anchors=index is not None)
             row["remedy_exclusion_comparison"] = compared
             if compared["relation"] == "DENIAL":
                 accepted["CONTRARY"] = [witness(index, "CONTRARY")
                                         for index in compared["direct_effect"]["source_ids"]]
-            partial = partial or compared["relation"] == "UNCLEAR"
+            partial = (partial or compared["relation"] == "UNCLEAR"
+                       or bool(disputed_restriction and compared["relation"] != "DENIAL"))
         elif focus and "CONTRARY" not in accepted:
             required = required_parts(component, False, parts, restriction, complete=True, routes=True)
             revised, first = propose_chain(session, component, text, spans, scope, request, numbered,

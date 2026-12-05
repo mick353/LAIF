@@ -388,6 +388,32 @@ class LinkedEvidenceTests(unittest.TestCase):
         with patch.object(local, "request", side_effect=AssertionError("Network used in replay")):
             self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
 
+    def test_indexed_remedy_resolves_disputed_negative_lane_without_discarding_verified_support(self):
+        for actual_effect in ("ENTITLEMENT_EXCLUDED", "OTHER_EFFECT"):
+            with self.subTest(actual_effect=actual_effect):
+                self.setUp()
+                indexed = {"outcomes": [2], "exclusions": [], "scope": [1], "overflow": False}
+                verified = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                            "reason": "The source allows removal.", "source_ids": [2]}
+                disputed = {"object": "SAME", "connection": "NO_MATCH", "force": "UNKNOWN",
+                            "reason": "The negative proposal has no independently stated trigger.", "source_ids": [3]}
+                scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                         "excluded_cases": [], "more_for_review": False}
+                comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+                effect = {"effect": actual_effect, "source_ids": [3]}
+                support_check = (ACTION,) if actual_effect == "ENTITLEMENT_EXCLUDED" else (effect,)
+                row, = self.run_local(OPEN, OPEN, indexed, POSITIVE, NEGATIVE,
+                                      {"support": verified, "restriction": disputed}, scope,
+                                      comparison, comparison, effect, *support_check,
+                                      method=linked.RECOVERY_METHOD)["components"]
+                self.assertEqual(row["proof_verification"]["restriction"]["force"], "UNKNOWN")
+                self.assertEqual(row.get("provisional_label"),
+                                 "MIXED" if actual_effect == "ENTITLEMENT_EXCLUDED" else None)
+                if actual_effect == "ENTITLEMENT_EXCLUDED":
+                    self.assertEqual([q["source_id"] for q in row["evidence"] if q["direction"] == "CONTRARY"], [3])
+                else:
+                    self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+
     def test_indexed_remedy_looks_past_an_unsupported_complaint(self):
         self.doc.write_text("Los datos se mantienen bajo reserva.\n"
                             "Si se divulgan, la persona puede presentar una queja.\n"
@@ -459,12 +485,36 @@ class LinkedEvidenceTests(unittest.TestCase):
         mapped = {"outcomes": [2], "exclusions": [3, 4], "scope": [1], "overflow": False}
         proposal = {"relation": "DENIAL", "restriction_ids": [3, 4], "relationship_ids": [2]}
         verification = {**proposal, "restriction_ids": [4]}
+        ambiguous = {"effect": "OTHER_EFFECT", "source_ids": [3, 4]}
         effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3, 4]}
         row, = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
-                              proposal, verification, effect, ACTION, method=linked.RECOVERY_METHOD)["components"]
+                              proposal, verification, ambiguous, effect, ACTION,
+                              method=linked.RECOVERY_METHOD)["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
+        comparison = row["remedy_exclusion_comparison"]
+        self.assertEqual(comparison["other_effect_check"], ambiguous)
+        self.assertEqual(comparison["direct_effect"], effect)
         prompted = json.loads(self.requests[-2]["prompt"])
         self.assertEqual([unit["source_id"] for unit in prompted["source_passages"][0]["units"]], [3, 4])
+        self.assertEqual(len(prompted["original_remedy_clauses"]), 1)
+
+    def test_disputed_early_mixed_reading_does_not_keep_a_firm_headline(self):
+        class RecoverySession:
+            plan = {"method": linked.RECOVERY_METHOD}
+
+        def early(*args):
+            args[-1].update(status="PROVISIONAL_SCOPE_READING", provisional_label="MIXED", evidence=[{}])
+
+        def recovered(*args):
+            args[-1].update(status="EVIDENCE_NEEDS_REVIEW")
+
+        row = {"component": "Q1.2", "question": "Is there a remedy?", "blocks_examined_for_evidence": 0}
+        with patch.object(review, "initial_component_reading", side_effect=early), \
+                patch.object(review, "read_indexed_remedy", side_effect=recovered):
+            review.read_component(RecoverySession(), "Q1.2", self.text, {}, [(0, 3)], 1024, row)
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertNotIn("evidence", row)
 
     def test_dense_initial_request_can_fall_back_to_the_smaller_source_index(self):
         class RecoverySession:
