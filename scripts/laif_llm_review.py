@@ -247,14 +247,24 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
     needs_alternative = (result["support"]["result"] != "LINKED"
                          or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
     rejected = {item["source_id"] for item in result["support"]["source_roles"]["operation"]}
+    additional_benefit = (result.get("provisional_label") == "EXPLICIT" and
+                          result.get("remedy_exclusion_comparison", {}).get("relation") in
+                          ("OTHER_EFFECT", "OUTSIDE_SCOPE"))
+    if additional_benefit:
+        rejected.update(item["source_id"] for item in result["support"]["source_roles"]["link"])
     candidates = sorted(set(indexed["outcomes"]).difference(rejected))
-    if (needs_alternative and candidates and "provisional_label" not in result
+    if (candidates and (additional_benefit or (needs_alternative and "provisional_label" not in result))
             and not row["remedy_index"]["overflow"]):
         attempt = {}
         alternate_index = {**indexed, "outcomes": candidates}
+        suffix = "-another-benefit" if additional_benefit else "-alternative"
         linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, attempt,
-                                   index=alternate_index, stage_suffix=stage + "-alternative")
-        restored = "provisional_label" in attempt
+                                   index=alternate_index, stage_suffix=stage + suffix)
+        if additional_benefit:
+            checked = attempt.get("remedy_action_check", {}).get("source_ids", [])
+            restored = attempt.get("provisional_label") == "MIXED" and bool(set(candidates).intersection(checked))
+        else:
+            restored = "provisional_label" in attempt
         prior = result if restored else attempt
         result = attempt if restored else result
         result["remedy_alternative"] = {"status": "RECOVERED" if restored else "NOT_ESTABLISHED",
@@ -380,9 +390,11 @@ def read_component(session, component, text, manifest, parts, budget, row):
     if not recovery:
         return
     initial_label = row.get("provisional_label")
-    confirmed_exclusion = row.get("remedy_exclusion_comparison", {}).get("direct_effect") or {}
-    if len(parts) == 1 and (initial_label == "EXPLICIT" or (
-            initial_label == "MIXED" and confirmed_exclusion.get("effect") == "REDRESS_WITHHELD")):
+    exclusion = row.get("remedy_exclusion_comparison", {})
+    direct_effect = exclusion.get("direct_effect") or {}
+    may_limit_another_remedy = exclusion.get("relation") in ("OTHER_EFFECT", "OUTSIDE_SCOPE")
+    if len(parts) == 1 and ((initial_label == "EXPLICIT" and not may_limit_another_remedy) or (
+            initial_label == "MIXED" and direct_effect.get("effect") == "REDRESS_WITHHELD")):
         return
     attempt = {"blocks_examined_for_evidence": 0}
     read_indexed_remedy(session, component, text, manifest, budget, attempt)

@@ -318,6 +318,13 @@ def propose_chain(session, component, text, spans, scope, request, numbered, key
 
     if index is not None:
         data["indexed_original_clauses"] = index
+        if stage_suffix.endswith("-another-benefit") and key == "support":
+            payload["system"] += (
+                "\nStart with the listed alternative outcome provisions. Find another concrete benefit "
+                "that the cited failure activates. A different form of relief or a provisional relief "
+                "available during a process can have separate eligibility. Earlier outcome provisions "
+                "are context only. Use MISSING if the listed alternatives give no separate benefit."
+            )
         if stage_suffix.endswith("-alternative"):
             payload["system"] += ("\nFind another operative outcome in the original clauses. Start with the indexed "
                                   "outcomes outside the unsupported proposal and test their actual conditions. "
