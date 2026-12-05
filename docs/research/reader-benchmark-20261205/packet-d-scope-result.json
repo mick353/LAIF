@@ -1,0 +1,1322 @@
+{
+  "annotator_agreement": null,
+  "by_stratum": {
+    "source=court": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=exam": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "CONTRARY/UNRESOLVED": 1,
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 3,
+      "not_stated_precision": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=land": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "UNRESOLVED/UNAVAILABLE": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=med": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1,
+        "EXPLICIT/UNRESOLVED": 1,
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 3,
+      "not_stated_precision": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=recruit": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          1
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=registration": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1,
+        "EXPLICIT/UNRESOLVED": 1,
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 3,
+      "not_stated_precision": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=scholar": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=va": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1,
+        "UNRESOLVED/UNAVAILABLE": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    }
+  },
+  "packet_sha256": "3c7df610ddbfbc9699c70c0fd7671defea2adb5bc1caa31f4bb67e046f6c6b7b",
+  "pass_marks": {
+    "all_pass": false,
+    "checks": {
+      "decisive_recall": {
+        "direction": ">=",
+        "mark": 0.9,
+        "pass": false,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "direction": ">=",
+        "mark": 1.0,
+        "pass": true,
+        "value": 1.0
+      },
+      "not_stated_precision": {
+        "direction": ">=",
+        "mark": 0.95,
+        "pass": false,
+        "value": 0.5
+      },
+      "review_rate": {
+        "direction": "<=",
+        "mark": 0.1,
+        "pass": true,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "direction": "<=",
+        "mark": 0.02,
+        "pass": true,
+        "value": 0.0
+      }
+    }
+  },
+  "predictions_sha256": "3f658230a443aff21c02e54a47d88cee8d2cba85655a1cbd095abc3c473e060d",
+  "reader": null,
+  "rows": [
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "D01",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "source": "va"
+      },
+      "witnesses": [
+        {
+          "end": 178,
+          "exact": true,
+          "polarity": "support",
+          "start": 100
+        },
+        {
+          "end": 455,
+          "exact": true,
+          "polarity": "support",
+          "start": 369
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D02",
+      "issues": [
+        "unrecognised label",
+        "reader error"
+      ],
+      "match": false,
+      "predicted": "UNAVAILABLE",
+      "strata": {
+        "source": "va"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "D03",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "source": "scholar"
+      },
+      "witnesses": [
+        {
+          "end": 84,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "D04",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "source": "land"
+      },
+      "witnesses": [
+        {
+          "end": 325,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 198
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D05",
+      "issues": [
+        "unrecognised label",
+        "reader error"
+      ],
+      "match": false,
+      "predicted": "UNAVAILABLE",
+      "strata": {
+        "source": "land"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "D06",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "source": "court"
+      },
+      "witnesses": [
+        {
+          "end": 157,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 107
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D07",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "court"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": false,
+      "id": "D08",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "exam"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "MIXED",
+      "grounded": true,
+      "id": "D09",
+      "issues": [],
+      "match": true,
+      "predicted": "MIXED",
+      "strata": {
+        "source": "exam"
+      },
+      "witnesses": [
+        {
+          "end": 54,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        },
+        {
+          "end": 167,
+          "exact": true,
+          "polarity": "support",
+          "start": 55
+        },
+        {
+          "end": 455,
+          "exact": true,
+          "polarity": "support",
+          "start": 239
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "D10",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "source": "registration"
+      },
+      "witnesses": [
+        {
+          "end": 345,
+          "exact": true,
+          "polarity": "support",
+          "start": 264
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "D11",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "registration"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D12",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "registration"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "D13",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "source": "med"
+      },
+      "witnesses": [
+        {
+          "end": 240,
+          "exact": true,
+          "polarity": "support",
+          "start": 80
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D14",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "med"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "D15",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "source": "recruit"
+      },
+      "witnesses": [
+        {
+          "end": 413,
+          "exact": true,
+          "polarity": "support",
+          "start": 208
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": false,
+      "id": "D16",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "recruit"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "D17",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "med"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "D18",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "source": "exam"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    }
+  ],
+  "schema": "laif.reader-eval-result.v1",
+  "summary": {
+    "class_recall": {
+      "CONTRARY": [
+        3,
+        5
+      ],
+      "EXPLICIT": [
+        4,
+        6
+      ],
+      "MIXED": [
+        1,
+        1
+      ],
+      "UNRESOLVED": [
+        4,
+        6
+      ]
+    },
+    "confusion": {
+      "CONTRARY/CONTRARY": 3,
+      "CONTRARY/UNRESOLVED": 2,
+      "EXPLICIT/EXPLICIT": 4,
+      "EXPLICIT/UNRESOLVED": 2,
+      "MIXED/MIXED": 1,
+      "UNRESOLVED/UNAVAILABLE": 2,
+      "UNRESOLVED/UNRESOLVED": 4
+    },
+    "decisive_recall": {
+      "ci95": [
+        0.3906,
+        0.8619
+      ],
+      "k": 8,
+      "n": 12,
+      "value": 0.6667
+    },
+    "exact_match_rate": {
+      "ci95": [
+        0.4375,
+        0.8372
+      ],
+      "k": 12,
+      "n": 18,
+      "value": 0.6667
+    },
+    "exact_quote_rate": {
+      "ci95": [
+        0.7412,
+        1.0
+      ],
+      "k": 11,
+      "n": 11,
+      "value": 1.0
+    },
+    "grounded_decisive_rate": {
+      "ci95": [
+        0.3906,
+        0.8619
+      ],
+      "k": 8,
+      "n": 12,
+      "value": 0.6667
+    },
+    "n": 18,
+    "not_stated_precision": {
+      "ci95": [
+        0.2152,
+        0.7848
+      ],
+      "k": 4,
+      "n": 8,
+      "value": 0.5
+    },
+    "review_rate": {
+      "ci95": [
+        0.0,
+        0.1759
+      ],
+      "k": 0,
+      "n": 18,
+      "value": 0.0
+    },
+    "unavailable_rate": {
+      "ci95": [
+        0.031,
+        0.328
+      ],
+      "k": 2,
+      "n": 18,
+      "value": 0.1111
+    },
+    "wrong_firm_rate": {
+      "ci95": [
+        0.0,
+        0.3244
+      ],
+      "k": 0,
+      "n": 8,
+      "value": 0.0
+    }
+  },
+  "unexpected_prediction_ids": []
+}
