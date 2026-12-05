@@ -34,14 +34,17 @@ alternative if the passages give a separate, substantive corrective outcome.
 Do not pair relief under one remedy with a denial of a different remedy.
 Mark overflow when an omitted original provision could materially change the
 scope of the selected findings. Cite only the original IDs supplied here."""
+PARTIAL_RANK = """Reduce this portion of a larger source index. Keep the
+strongest original passages for concrete corrective outcomes and for express
+exclusions, even if the other side of a rule lies in another portion. Keep
+nearby governing conditions and distinct affected classes. Prefer operative
+clauses over several examples of the same rule. Mark overflow if distinct
+material relief or an exclusion cannot be retained for the later joint check.
+Use only the supplied original IDs."""
 
 
-def rank_index(session, component, text, selected, request, budget, row):
+def rank_once(session, component, text, selected, request, *, stage=""):
     candidates = sorted(set().union(*selected.values()))
-    # A long source may already have more indexed material than a single safe request.
-    # Leave that limit explicit rather than quietly dropping any part of the index.
-    if sum(len(text[a:b].encode("utf-8")) for a, b in candidates) > budget:
-        return None
     identifiers = {interval: number for number, interval in enumerate(candidates, 1)}
     offered = {key: sorted(identifiers[interval] for interval in selected[key]) for key in ROLES}
     form = schema({
@@ -50,7 +53,8 @@ def rank_index(session, component, text, selected, request, budget, row):
            for key in ROLES},
         "overflow": {"type": "boolean"},
     })
-    payload = request(session, component, text, [], mechanism.USAGE + "\n" + RANK, form,
+    instruction = PARTIAL_RANK if stage else RANK
+    payload = request(session, component, text, [], mechanism.USAGE + "\n" + instruction, form,
                       scope="Original clauses indexed across all source blocks")
     data = {"roles": offered, "source_units": [{"source_id": number, "text": text[a:b]}
                                                for (a, b), number in identifiers.items()]}
@@ -65,10 +69,55 @@ def rank_index(session, component, text, selected, request, budget, row):
                 raise ValueError("A ranked clause must belong to the offered source role.")
         return value
 
-    result = mechanism.ask(session, f"{component}-remedy-index-rank", payload, data, validate)
-    row["remedy_index"]["selection"] = {key: [candidates[index - 1] for index in result[key]] for key in ROLES}
-    row["remedy_index"]["overflow"] |= result["overflow"]
-    return {key: {candidates[index - 1] for index in result[key]} for key in ROLES}
+    result = mechanism.ask(session, f"{component}-remedy-index-rank{stage}", payload, data, validate)
+    return {key: {candidates[index - 1] for index in result[key]} for key in ROLES}, result["overflow"]
+
+
+def ranking_groups(text, selected, budget):
+    groups = []
+    current = set()
+    size = 0
+    for start, end in sorted(set().union(*selected.values())):
+        width = len(text[start:end].encode("utf-8"))
+        if width > budget:
+            return []
+        if current and (size + width > budget or len(current) == 72):
+            groups.append(current)
+            current, size = set(), 0
+        current.add((start, end))
+        size += width
+    if current:
+        groups.append(current)
+    return [{role: selected[role].intersection(group) for role in ROLES} for group in groups]
+
+
+def rank_index(session, component, text, selected, request, budget, row):
+    record = row["remedy_index"]
+    limit = 2
+    for level in range(1, limit + 1):
+        groups = ranking_groups(text, selected, budget)
+        if not groups:
+            return None
+        if len(groups) == 1:
+            break
+        merged = {key: set() for key in ROLES}
+        local_spans = []
+        for number, group in enumerate(groups, 1):
+            ranked, overflow = rank_once(session, component, text, group, request, stage=f"-group-{level}-{number}")
+            local_spans.append({key: sorted(ranked[key]) for key in ROLES})
+            record["overflow"] |= overflow
+            for key in ROLES:
+                merged[key].update(ranked[key])
+        record.setdefault("ranked_groups", []).append(local_spans)
+        if all(merged[key] == selected[key] for key in ROLES):
+            return None
+        selected = merged
+    if len(ranking_groups(text, selected, budget)) != 1:
+        return None
+    ranked, overflow = rank_once(session, component, text, selected, request)
+    record["selection"] = {key: sorted(ranked[key]) for key in ROLES}
+    record["overflow"] |= overflow
+    return ranked
 
 
 def decision_view(text, selected, budget):

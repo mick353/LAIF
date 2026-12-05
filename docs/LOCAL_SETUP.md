@@ -375,6 +375,8 @@ The reader also checks whether the cited action gives a specific corrective outc
 
 For the remedy question, `--method linked-evidence-recovery` checks inconclusive readings and one-sided findings on longer sources against separate indexes of relief, exclusions and scope. It traces an original remedy back to its triggering failure and can check an alternative once. The report marks material provisions that could not be fully reviewed. A finding applies to the cited reading of the supplied text.
 
+For a large index, the reader can narrow groups of original provisions before the joint check. Each group can retain an exclusion whose related remedy is in a different group. The saved reading preserves the original index and group selections.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
