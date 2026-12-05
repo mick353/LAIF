@@ -76,7 +76,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
-- [ ] PC (needs the model): score #182 and the released local reader on the development pool with `laif_reader_eval.py`, after converting their outputs.
+- [ ] **PC (needs the model): follow [PC_RUNBOOK.md](PC_RUNBOOK.md)** on packets D and E with `qwen3.8:27b-q8_0`, standard and scope-focused profiles, then one laptop-sized model through `--backend server`. Record the metrics here. (`laif_reader_benchmark.py` is ready and tested against a stub server.)
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
 - [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. **Owner semantic sign-off needed** on the NOT_STATED_IN_DOCUMENT wording and rule (whole text read, no window stated or withheld) before it appears in any report.
 - [ ] P2: same record for consult sessions (#182 outputs), and a 24-component roll-up across scans.
@@ -120,3 +120,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | Merged #187 (scan on backend layer); checked #182 against main (clean merge, tests pass) | #182 awaits owner review; next model-free step is the per-component coverage record (P2) | main @ `3dcf239` |
 | 2026-12-05 | Claude | Merged #182 after full gate (907 OK); consult sessions run through local servers | Next: per-component coverage record (P2) | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #189 (consult via local servers); added coverage record from scans | Consult coverage record; owner sign-off on NOT_STATED wording | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Merged #190 (coverage record); added one-command benchmark and PC runbook | Real-model benchmark must run on the PC | `claude/provision-reader-heldout` |
