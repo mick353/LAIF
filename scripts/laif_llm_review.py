@@ -323,6 +323,8 @@ def display(result):
                 if key not in row:
                     continue
                 check = row[key]
+                if "source_roles" in check:
+                    title = "Support proposal" if key == "support" else "Restriction proposal"
                 lines.append(f"{title} — {check['reason']}")
                 if "source_roles" in check:
                     for role, citations in check["source_roles"].items():

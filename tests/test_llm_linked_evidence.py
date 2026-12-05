@@ -65,7 +65,9 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "UNRESOLVED")
         self.assertNotIn("provisional_label", row)
         self.assertEqual(row["support"]["source_roles"]["operation"][0]["direction"], "REVIEW")
-        self.assertIn("no cited passage", review.display(result))
+        output = review.display(result)
+        self.assertIn("Support proposal", output)
+        self.assertIn("no cited passage", output)
 
     def test_a_valid_quote_cannot_replace_a_missing_part_or_link(self):
         shape = linked.answer_shape(["protection", "failure", "operation"], 3)
