@@ -323,6 +323,15 @@ The `evidence-audit-v3` option adds a shorter final evidence check that only ask
 
 Use a new evidence folder for each method. Replay uses the method recorded in that folder. The second pass uses the same model in a separate call, so the two can share the same blind spots. The report shows the readings, quotations and evidence check, including findings whose citations do not support their full scope. When reading an extract, provide any external clauses or evidence needed to interpret it.
 
+### Check whether a provision applies to the control
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-claims --model YOUR_INSTALLED_TAG --method claim-scope
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-claims
+```
+
+This experiment first extracts the actor, action, object, force and conditions of specific provisions. A second call to the same local model checks each proposition against the original numbered text and the named LAIF component. It can distinguish a rule that establishes the control, an express exception, a different control and context. An overlooked provision that could change the finding is shown for review. An unreadable PDF page withholds a document-level finding. The report displays the proposed propositions, exact citations and the reasons for each classification. Use a new evidence folder so replay can recover the saved method.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
