@@ -74,6 +74,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
+- [ ] P6 prep: held-out round 1 is being built by a separate annotator session (`session_018yQrZnELokzNMVQb2SPdmA`, branch `claude/heldout-round-1`, started 2026-12-05) so that reader builders stay blind. Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - Claude selects the sources and writes annotator-1 labels.
   - Codex labels blind.
@@ -85,7 +86,8 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [ ] **PC round 2:** run `Do docs/reader-programme/PC_TASK.md` (its "Current request" asks for packets D and E with `directed`). If recall improves without new wrong firm answers, the next step is a sealed held-out round. Packets D and E informed this change, so their scores are now development fit only.
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
 - [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. Wording approved for records (D5); report use gated on held-out precision.
-- [ ] P2: same record for consult sessions (#182 outputs), and a 24-component roll-up across scans.
+- [x] P2: 24-component roll-up across scans (`laif_coverage_summary.py`). Unscanned components are shown as NOT_SCANNED.
+- [ ] P2: coverage record for consult sessions (#182 outputs). Mapping consult statuses to outcomes is a semantic decision. Proposal: PROVISIONAL readings map to STATED/WITHHELD/QUALIFIED by label; READERS_DISAGREE, EVIDENCE_NOT_UPHELD and EVIDENCE_NEEDS_REVIEW map to QUALIFIED_NEEDS_REVIEW; anything incomplete maps to INCOMPLETE. NOT_STATED is used only when every block was examined and no passage was selected.
 - [ ] P1: Word automatic list numbering and unmarked clause captions in the structure trace (`laif_reading_structure.py`). PDF visual hierarchy follows.
 - [ ] P4: adopt the PLAN section 3 status set (established, excluded, qualified, not stated, needs review) for consult and scan outputs. This needs semantic review.
 - [ ] P2–P8: see PLAN.md section 6.
@@ -132,3 +134,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | PC job saved as `PC_TASK.md`. The cloud session cannot start PC sessions: the trust approval from the desktop app was not recorded, twice ('elevate_not_confirmed'). The bridge environment `GOBBOSPC:Z:\LAIF` exists and is active. | PC benchmark not yet run | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude (PC session) | PC benchmark: D and E × standard and scope-focused on `qwen3.8:27b-q8_0` (digest `8f5fb6b7`). All four runs fail the D1 marks. Result JSON is in `docs/research/reader-benchmark-20261205/`. D standard replay was byte-identical. | Laptop-sized model not run, because no local server was serving one | `claude/pc-benchmark-20261205` |
 | 2026-12-05 | Claude | Merged PC round 1 (#194); error analysis; added `directed` reading profile; PC_TASK round 2 request | Needs PC round 2 run | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Started the separate held-out annotator session; added the 24-component coverage summary | Waiting on PC round 2 and the annotator session | `claude/provision-reader-heldout` |
