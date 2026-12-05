@@ -40,14 +40,15 @@ python3 scripts/laif_reader_eval.py PACKET.json TEXTS.jsonl PREDICTIONS.jsonl \
 Each metric is reported with its count, denominator and a 95% Wilson interval,
 overall and per stratum.
 
-| Metric | Meaning | Proposed pass mark (decision D1) |
+| Metric | Meaning | Pass mark (D1, adopted 5 December 2026) |
 |---|---|---|
 | `decisive_recall` | Stated provisions (explicit, contrary or mixed) labelled correctly | ≥ 0.90 |
 | `wrong_firm_rate` | Firm directional answers that were wrong | ≤ 0.02 |
 | `not_stated_precision` | "Not stated" answers that were right | ≥ 0.95 |
 | `exact_quote_rate` | Emitted witnesses that are byte-exact at their offsets | 1.00 |
 | `grounded_decisive_rate` | Correct decisive answers whose witnesses cover the reference evidence | reported |
-| `review_rate`, `unavailable_rate` | Held for review; failed or missing | reported (can carry a mark) |
+| `review_rate` | Held for review | ≤ 0.10 |
+| `unavailable_rate` | Failed or missing | reported |
 | `exact_match_rate` | All labels | reported |
 
 When a row has two or more annotators, raw agreement and Cohen's kappa for the
