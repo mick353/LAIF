@@ -13,7 +13,9 @@ TRIGGER_METHOD = mechanism.TRIGGER_LINKED_METHOD
 INDEXED_METHOD = mechanism.INDEXED_LINKED_METHOD
 COMPLETE_METHOD = mechanism.COMPLETE_LINKED_METHOD
 ROUTES_METHOD = mechanism.ROUTES_LINKED_METHOD
-COMPLETE_METHODS = (COMPLETE_METHOD, ROUTES_METHOD)
+QUALIFIED_METHOD = mechanism.QUALIFIED_LINKED_METHOD
+ROUTES_METHODS = (ROUTES_METHOD, QUALIFIED_METHOD)
+COMPLETE_METHODS = (COMPLETE_METHOD, *ROUTES_METHODS)
 METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS)
 
 # These are documentary prompts for existing components, not scoring rules.
@@ -96,7 +98,7 @@ Use UNKNOWN if genuinely unresolved. State the decisive issue in one short
 sentence. Cite original unit IDs where the linkage or distinction is visible."""
 
 
-def verify_chains(session, component, text, spans, scope, request, numbered, cases, required):
+def verify_chains(session, component, text, spans, scope, request, numbered, cases, required, *, stage_suffix=""):
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
     def choice(*values):
         return {"type": "string", "enum": [*values, "UNKNOWN"]}
@@ -123,7 +125,7 @@ def verify_chains(session, component, text, spans, scope, request, numbered, cas
                 raise ValueError("Verification needs an original citation tied to the proposed operative link.")
         return value
 
-    return mechanism.ask(session, f"{component}-linked-verification", payload, data, validate)
+    return mechanism.ask(session, f"{component}-linked-verification{stage_suffix}", payload, data, validate)
 
 
 CHECK_TRIGGER = """Look for the exact trigger and response for the calibration
@@ -269,21 +271,28 @@ def required_parts(component, positive, parts, target, *, complete, routes=False
     }
 
 
-def propose_chain(session, component, text, spans, scope, request, numbered, key, instruction, required, complete):
+def propose_chain(session, component, text, spans, scope, request, numbered, key, instruction, required, complete,
+                  *, focus=None):
     shape = answer_shape(required, len(numbered))
     payload, data = mechanism.numbered_request(session, component, text, spans,
                                                instruction + "\n" + CONNECTION, shape, scope, request, numbered)
     data["required_source_parts"] = required
     data["link"] = "Original source text showing the parts apply to the same mechanism and case."
-    if session.plan.get("method") == ROUTES_METHOD and component == "Q1.2":
+    if session.plan.get("method") in ROUTES_METHODS and component == "Q1.2":
         data["scope_check"] = ("Read each eligibility or criteria item under its original lead-in. The claim provision "
                                "and the failure condition can be separated in a list. Say which class can invoke "
                                "what outcome without presenting an application as a guaranteed result.")
 
+    if focus:
+        data["possible_exclusion_source_ids"] = focus
+        payload["system"] += ("\nReconsider these original exclusion passages together with the proposed protection and failure. "
+                              "An express bar on a remedy for a class still within the protected scope can establish "
+                              "a contrary lane. A procedural requirement alone cannot. Cite the appropriate source roles.")
+
     def check(value):
         return validate(value, shape, required, len(numbered), complete=complete)
 
-    stage = f"{component}-{key}-linked"
+    stage = f"{component}-{key}-linked" + ("-scope" if focus else "")
     first = mechanism.ask(session, stage, payload, data, check)
     if first["status"] != "PARTIAL_CHAIN":
         return first, None
@@ -292,6 +301,56 @@ def propose_chain(session, component, text, spans, scope, request, numbered, key
                           "Re-examine the original independently for those parts. Use MISSING or SEPARATE if "
                           "the complete chain is unsupported. Cite passages that actually fill each required role.")
     return mechanism.ask(session, stage + "-recheck", payload, data, check), first
+
+
+QUALIFY = """Locate the source conditions on the specific remedy being reviewed.
+The candidate IDs identify the remedy; inspect the rest of the original source
+for all applicable eligibility, claim conditions, deadlines and express
+exclusions, including sentences outside the candidate IDs. A rule that only a
+certain party can apply belongs under eligible people. Preserve the distinction
+between calendar days, business days and other time units by selecting the
+source ID rather than writing any summary. Put a class or event expressly
+outside scope under excluded cases. Use only exact numbered source IDs and
+leave a list empty if no applicable unit is selected. Set more_for_review when
+the supplied space or number of references cannot capture a material scope limit."""
+
+
+def qualify_remedy(session, component, text, spans, scope, request, numbered, operation, witness):
+    names = ("eligible_people", "claim_conditions", "deadlines", "excluded_cases")
+    ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
+    form = schema({**{key: ids for key in names}, "more_for_review": {"type": "boolean"}})
+    payload, data = mechanism.numbered_request(session, component, text, spans,
+                                               QUALIFY, form, scope, request, numbered)
+    data["remedy_source_ids"] = operation
+
+    def validate_qualification(value):
+        value = fields(value, form)
+        if type(value["more_for_review"]) is not bool:
+            raise ValueError("Invalid scope coverage flag.")
+        for key in names:
+            source_ids(value[key], len(numbered))
+        return value
+
+    selection = mechanism.ask(session, f"{component}-remedy-qualifications", payload, data, validate_qualification)
+    return {"more_for_review": selection["more_for_review"],
+            "source_roles": {key: [witness(index, "REVIEW") for index in selection[key]] for key in names}}
+
+
+def bind_chain(answer, required, direction, witness):
+    evidence = {}
+
+    def for_role(role):
+        located = []
+        for index in answer[role]:
+            label = direction if answer["status"] == "LINKED" else "REVIEW"
+            item = witness(index, label)
+            evidence[index] = item
+            located.append(item)
+        return located
+
+    return {"result": answer["status"], "reason": answer["reason"],
+            "source_roles": {role: for_role(role) for role in (*required, "link")},
+            "evidence": list(evidence.values())}
 
 
 def adjudicate(session, component, text, spans, scope, request, locate, row):
@@ -304,7 +363,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     parts, support, restriction = CONTRACTS[component]
     method = session.plan.get("method")
     complete = method in COMPLETE_METHODS
-    routes = method == ROUTES_METHOD
+    routes = method in ROUTES_METHODS
     row["linked_evidence_parts"] = list(required_parts(component, True, parts, support,
                                                       complete=complete, routes=routes))[:-1]
     accepted = {}
@@ -318,19 +377,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         required = required_parts(component, key == "support", parts, target, complete=complete, routes=routes)
         answer, first = propose_chain(session, component, text, spans, scope, request, numbered,
                                       key, instruction, required, complete)
-        citations = {}
-
-        def for_role(role):
-            witnesses = []
-            for index in answer[role]:
-                label = direction if answer["status"] == "LINKED" else "REVIEW"
-                citations[index] = located = witness(index, label)
-                witnesses.append(located)
-            return witnesses
-
-        row[key] = {"result": answer["status"], "reason": answer["reason"],
-                    "source_roles": {role: for_role(role) for role in (*required, "link")},
-                    "evidence": list(citations.values())}
+        row[key] = bind_chain(answer, required, direction, witness)
         if first is not None:
             row[key]["recheck"] = {"first_attempt_missing_roles": first["missing_roles"],
                                    "result": answer["status"]}
@@ -364,6 +411,32 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
+    if component == "Q1.2" and method == QUALIFIED_METHOD and "EXPLICIT" in accepted:
+        scope_check = qualify_remedy(session, component, text, spans, scope, request, numbered,
+                                     cases["support"]["operation"], witness)
+        row["remedy_qualifications"] = scope_check
+        partial = partial or scope_check["more_for_review"]
+        excluded = scope_check["source_roles"]["excluded_cases"]
+        if excluded and "CONTRARY" not in accepted:
+            focus = [item["source_id"] for item in excluded]
+            required = required_parts(component, False, parts, restriction, complete=True, routes=True)
+            revised, first = propose_chain(session, component, text, spans, scope, request, numbered,
+                                           "restriction", FIND_LIMIT, required, True, focus=focus)
+            row["restriction_qualification_recheck"] = bind_chain(revised, required, "CONTRARY", witness)
+            if first is not None:
+                row["restriction_qualification_recheck"]["first_attempt_missing_roles"] = first["missing_roles"]
+            if revised["status"] == "PARTIAL_CHAIN":
+                partial = True
+            elif revised["status"] == "LINKED":
+                checks = verify_chains(session, component, text, spans, scope, request, numbered,
+                                       {"restriction": revised}, {"restriction": required}, stage_suffix="-scope")
+                check = checks["restriction"]
+                check["evidence"] = [witness(index, "REVIEW") for index in check["source_ids"]]
+                row["scope_restriction_verification"] = check
+                decision = (check["object"], check["connection"], check["force"])
+                if decision == ("SAME", "MATCH", "OPERATIVE"):
+                    accepted["CONTRARY"] = row["restriction_qualification_recheck"]["evidence"]
+                partial = partial or "UNKNOWN" in decision
     if partial:
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
     elif not accepted:

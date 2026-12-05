@@ -340,6 +340,22 @@ def display(result):
             for witness in proof["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
+        if "restriction_qualification_recheck" in row:
+            checked = row["restriction_qualification_recheck"]
+            lines.append(f"  Exclusion recheck — {checked['reason']}")
+            for witness in checked["evidence"]:
+                place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+                lines.extend([f"  [{place}] Source {witness['source_id']}", witness["quote"]])
+            if "scope_restriction_verification" in row:
+                lines.append("  Exclusion evidence check — " + row["scope_restriction_verification"]["reason"])
+        if "remedy_qualifications" in row:
+            lines.append("  Remedy conditions in the supplied source")
+            for role, witnesses in row["remedy_qualifications"]["source_roles"].items():
+                for witness in witnesses:
+                    place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
+                    lines.extend([f"  {role.replace('_', ' ').capitalize()} [{place}]", witness["quote"]])
+            if row["remedy_qualifications"]["more_for_review"]:
+                lines.append("  Additional material conditions require source review.")
         for key, check in row.get("calibration_gate", {}).items():
             lines.append(f"  {key.capitalize()} trigger-response check — {check['reason']}")
             if check["status"] == "APPLIES":

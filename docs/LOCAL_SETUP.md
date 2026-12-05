@@ -359,6 +359,8 @@ Use `--method linked-evidence-complete` for a bounded second read when a model a
 
 Use `--method linked-evidence-routes` to review an available procedure for requesting a specific remedy after a failure. Eligibility rules and the claim lead-in can establish access to a procedure. The report keeps that scope distinct from an award, and from channels that merely take a complaint.
 
+Use `--method linked-evidence-qualified` to show original eligibility, deadline and exclusion passages alongside a linked remedy finding. Where further material conditions need review, the method withholds the headline. This is a bounded selection of source clauses.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

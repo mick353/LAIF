@@ -197,6 +197,35 @@ class LinkedEvidenceTests(unittest.TestCase):
         negative_request = json.loads(self.requests[1]["prompt"])
         self.assertIn("through an authorized party", negative_request["required_source_parts"]["operation"])
 
+    def test_remedy_scope_shows_exact_deadline_and_rechecks_the_excluded_group(self):
+        confirmed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                     "reason": "The source ties the same failure to the remedy.", "source_ids": [2]}
+        exclusions = {"eligible_people": [1], "claim_conditions": [], "deadlines": [], "excluded_cases": [3],
+                      "more_for_review": False}
+        verified_restriction = {**confirmed, "source_ids": [3]}
+        result = self.run_local(POSITIVE, OPEN, {"support": confirmed}, exclusions,
+                                NEGATIVE, {"restriction": verified_restriction}, method=linked.QUALIFIED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual(row["remedy_qualifications"]["source_roles"]["excluded_cases"][0]["line"], 3)
+        focus = json.loads(self.requests[4]["prompt"])
+        self.assertEqual(focus["possible_exclusion_source_ids"], [3])
+        self.assertIn("Exclusion evidence check", review.display(result))
+        with patch.object(local, "request", side_effect=AssertionError("Network used during replay")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_remedy_scope_retains_deadline_words_without_converting_them(self):
+        self.text += "El plazo es de 30 días hábiles.\n"
+        self.doc.write_text(self.text, encoding="utf-8")
+        confirmed = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                     "reason": "The relevant remedy is available.", "source_ids": [2]}
+        selected = {"eligible_people": [], "claim_conditions": [], "deadlines": [4], "excluded_cases": [],
+                    "more_for_review": False}
+        row, = self.run_local(POSITIVE, OPEN, {"support": confirmed}, selected,
+                              method=linked.QUALIFIED_METHOD)["components"]
+        deadline, = row["remedy_qualifications"]["source_roles"]["deadlines"]
+        self.assertEqual(deadline["quote"], "El plazo es de 30 días hábiles.")
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

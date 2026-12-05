@@ -229,7 +229,7 @@ def main(argv=None):
                                                 "mechanism-check", "mechanism-bounded", "linked-evidence",
                                                 "linked-evidence-verify", "linked-evidence-trigger",
                                                 "linked-evidence-indexed", "linked-evidence-complete",
-                                                "linked-evidence-routes"),
+                                                "linked-evidence-routes", "linked-evidence-qualified"),
                              help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")
