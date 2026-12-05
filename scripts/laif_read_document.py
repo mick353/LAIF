@@ -237,12 +237,22 @@ def main(argv=None):
                              help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")
+            sub.add_argument("--backend", choices=("ollama", "server"), default="ollama",
+                             help="ollama (default) or a local chat-completions server (llama.cpp, LM Studio, vLLM)")
+            sub.add_argument("--base-url", help="Local server base URL, for example http://127.0.0.1:8080/v1")
+            sub.add_argument("--weights-sha256", help="Declared SHA-256 of the model weights file")
     args = parser.parse_args(argv)
     try:
         if args.action in ("consult", "consult-replay"):
             from scripts import laif_llm_review as llm
             export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
+                if args.backend == "server":
+                    from scripts.laif_model_backend import LocalServerBackend
+                    if not args.base_url:
+                        raise ValueError("--backend server needs --base-url.")
+                    export["backend"] = LocalServerBackend(args.base_url, args.model, weights_sha256=args.weights_sha256,
+                                                           options={"temperature": 0, "seed": 42})
                 result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
                                     select(args.component), passage_bytes=args.passage_bytes, method=args.method,
                                     **export)

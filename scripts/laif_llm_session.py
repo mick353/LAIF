@@ -1,4 +1,9 @@
-"""Bind local Ollama calls to a source and replay accepted responses offline."""
+"""Bind local model calls to a source and replay accepted responses offline.
+
+Ollama is the default. A ``backend`` from ``laif_model_backend`` (a local
+chat-completions server) can be supplied instead. Its answers are saved in the
+same call records, so offline replay is identical for both.
+"""
 from __future__ import annotations
 
 import http.client
@@ -47,6 +52,26 @@ def _identity(port, model):
         return runtime_identity(port, model)
     except RUNTIME_ERRORS as exc:
         raise ReadingFailure(f"Cannot verify the installed model and runtime: {exc}") from exc
+
+
+def _backend_identity(backend):
+    try:
+        ident = backend.identity()
+    except RUNTIME_ERRORS as exc:
+        raise ReadingFailure(f"Cannot verify the local model server: {exc}") from exc
+    return {**ident, "model_digest": ident.get("model_digest"), "version": ident.get("version") or ident["runtime"]}
+
+
+def _backend_generate(backend, payload, model):
+    """Ask a backend and return the answer in the response shape saved for Ollama calls."""
+    try:
+        answer = backend.generate(payload["system"], payload["prompt"], payload["format"], payload["options"]["num_predict"])
+    except RUNTIME_ERRORS as exc:
+        raise ReadingFailure(f"Local model server could not complete generate: {exc}") from exc
+    usage = answer.get("usage") or {}
+    return {"model": model, "done": answer.get("finish") == "stop", "done_reason": answer.get("finish"),
+            "response": answer.get("text"), "prompt_eval_count": usage.get("prompt_tokens"),
+            "eval_count": usage.get("output_tokens")}
 
 
 def _local_model(port, model):
@@ -130,10 +155,11 @@ def _answer(response, model, options, budget, context, validate):
 
 class Session:
     def __init__(self, folder, manifest, model, port, gpu_layers, components, *, offline=False,
-                 passage_bytes=10500, method=None):
+                 passage_bytes=10500, method=None, backend=None):
         self.folder = Path(folder)
         self.offline = offline
         self.port = port
+        self.backend = backend
         pointer = self.folder / "session-plan.sha256"
         saved = self._load(pointer) if pointer.exists() else None
         source_id = _digest(manifest)
@@ -145,17 +171,24 @@ class Session:
             self.plan = saved
         else:
             options = _options(gpu_layers)
-            if type(port) is not int or not 1 <= port <= 65535:
+            if backend is None and (type(port) is not int or not 1 <= port <= 65535):
                 raise ValueError("Use a local TCP port between 1 and 65535.")
             if not components or len(set(components)) != len(components) or any(c not in reader.COMPONENTS for c in components):
                 raise ValueError("Select a nonempty set of distinct LAIF components.")
             if type(passage_bytes) is not int or not 1 <= passage_bytes <= OPTIONS["num_ctx"]:
                 raise ValueError("Choose a positive passage byte budget within the model context.")
-            _local_model(port, model)
-            identity = _identity(port, model)
+            if backend is None:
+                _local_model(port, model)
+                identity = _identity(port, model)
+            else:
+                identity = _backend_identity(backend)
+                model = identity["model"]
             self.plan = {"schema": PLAN_SCHEMA, "manifest_sha256": source_id, "model": model,
                          "model_digest": identity["model_digest"], "runtime_version": identity["version"],
                          "options": options, "components": list(components), "passage_bytes": passage_bytes}
+            if backend is not None:
+                # Recorded only for backend sessions, so existing Ollama plans keep their exact digest.
+                self.plan["backend"] = {k: identity[k] for k in ("backend", "runtime", "identity_basis", "location")}
             if method is not None:
                 self.plan["method"] = method
             # Older plans and their linked evidence keep the exact original digest.
@@ -258,10 +291,16 @@ class Session:
                     raise RequestCapacityFailure("The request exceeds the conservative input or structured-format budget.")
                 self._check_identity()
                 stage = "generation"
-                response = _request(self.port, "generate", payload)
+                response = (_request(self.port, "generate", payload) if self.backend is None
+                            else _backend_generate(self.backend, payload, self.model))
                 record.update(response=response, response_sha256=_digest(response))
                 stage = "validation"
-                context = _checked_context(self.port, self.plan)
+                if self.backend is None:
+                    context = _checked_context(self.port, self.plan)
+                else:
+                    # A chat-completions server does not report its loaded context; the configured window is declared.
+                    context = self.options["num_ctx"]
+                    record["context_length_basis"] = "declared num_ctx (server does not report it)"
                 record["context_length"] = context
                 self._check_identity()
                 try:
@@ -300,6 +339,7 @@ class Session:
         return result
 
     def _check_identity(self):
-        identity = _identity(self.port, self.model)
+        identity = (_identity(self.port, self.model) if self.backend is None
+                    else {k: v for k, v in _backend_identity(self.backend).items() if k in ("model_digest", "version")})
         if identity != {"model_digest": self.plan["model_digest"], "version": self.plan["runtime_version"]}:
             raise ValueError("Model digest or runtime version changed during the session.")

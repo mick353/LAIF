@@ -187,3 +187,47 @@ class BackendScanTests(unittest.TestCase):
         report["windows"][0]["receipt"]["method"]["request_sha256"] = "0" * 64
         with self.assertRaises(Exception):
             review.verify(report, self.path)
+
+
+class BackendSessionTests(unittest.TestCase):
+    """Whole-document consultation sessions (#182) through a local chat-completions server."""
+
+    def setUp(self):
+        from scripts import laif_llm_session as session
+        self.session = session
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.folder = Path(scratch.name) / "session"
+        self.manifest = {"source_sha256": "2" * 64, "extracted_text_sha256": "3" * 64,
+                         "backend": "builtin", "units": [], "limitations": []}
+        self.server = StubServer(content='{"answer":"yes"}')
+        self.addCleanup(self.server.close)
+
+    def payload(self, s):
+        return {"model": s.model, "options": s.options, "system": "Read the source.",
+                "prompt": "The panel may withdraw a decision.", "format": {"type": "object"}}
+
+    def test_session_reads_through_local_server_and_replays_offline(self):
+        backend = mb.LocalServerBackend(self.server.url, "stub-model")
+        live = self.session.Session(self.folder, self.manifest, "ignored", None, None, ["Q3.0"], backend=backend)
+        self.assertEqual(live.plan["model"], "stub-model")
+        self.assertEqual(live.plan["backend"]["backend"], "local-server")
+        self.assertIsNone(live.plan["model_digest"])
+        self.assertEqual(live.ask("q1", self.payload(live), lambda v: v), {"answer": "yes"})
+        sent = self.server.requests[-1][1]
+        self.assertEqual(sent["max_tokens"], live.options["num_predict"])
+        self.server.close()
+        offline = self.session.Session(self.folder, self.manifest, None, None, None, None, offline=True, passage_bytes=None)
+        self.assertEqual(offline.ask("q1", self.payload(offline), lambda v: v), {"answer": "yes"})
+        with self.assertRaises(self.session.ReadingFailure):
+            offline.ask("q2", self.payload(offline), lambda v: v)
+
+    def test_unfinished_server_answer_is_rejected_and_recorded(self):
+        self.server.close()
+        server = StubServer(content='{"answer":"yes"}', finish="length")
+        self.addCleanup(server.close)
+        live = self.session.Session(self.folder, self.manifest, "x", None, None, ["Q3.0"],
+                                    backend=mb.LocalServerBackend(server.url, "stub-model"))
+        with self.assertRaises(self.session.ReadingFailure):
+            live.ask("q1", self.payload(live), lambda v: v)
+        self.assertTrue(any((self.folder / "session-rejections" / "q1").glob("*.sha256")))

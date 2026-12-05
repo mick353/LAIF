@@ -326,6 +326,11 @@ py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-ev
 
 Add `--json` for structured output. Repeating the original command reuses accepted calls and retries unfinished work. Offline replay needs the original file and the saved local folder. The folder contains the document passages sent to the model and its responses. Keep it with the private source.
 
+**consult** can also run through another chat-completions server on this machine instead of Ollama: add `--backend server --base-url http://127.0.0.1:8080/v1`, and give `--model` the id that server lists.
+- **Weights.** Add `--weights-sha256 FILE_HASH` to record the weights hash, labelled as declared.
+- **Context window.** These servers do not report the context window they loaded, so the session records the configured `num_ctx` (16384) as declared. Load the model with at least that much context.
+- **Replay.** `consult-replay` replays these sessions offline exactly like Ollama sessions.
+
 Add `--report-dir <new-folder>` to either consultation command to save the readable report, the structured reading and the exact extracted text. The completed export includes `export.json`, which lists the hashes and reading status. A report can preserve unresolved or incomplete results. The original file and the saved model records are still needed to replay the reading.
 
 The model receives the whole extracted text when it fits. For a longer document it reads every block for each question, selects verbatim anchors including possible exceptions, then considers their surrounding passages together. Even an unbroken paragraph is split when needed. The final record shows the exact ranges considered together and identifies excessive evidence, missing readings and disagreements. If a quoted phrase cannot be located uniquely, the model can make one fresh selection from numbered source units. The program inserts the exact selected text and retains the rejected attempt. A model can select the wrong unit, overlook an important provision or make the same interpretation error twice. An unresolved question or empty selection warrants checking the original. A file supplied separately or an unextractable page requires separate review. This experimental PC command produces documentary opinions alongside the established assessment.
