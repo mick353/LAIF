@@ -9,7 +9,8 @@ from scripts.laif_llm_evidence_audit import schema
 
 METHOD = "claim-scope"
 FORCE_METHOD = "claim-source-force"
-METHODS = (METHOD, FORCE_METHOD)
+SOURCE_ONLY_METHOD = "claim-source-only"
+METHODS = (METHOD, FORCE_METHOD, SOURCE_ONLY_METHOD)
 MAX_CLAIMS = 5
 FORCE = ("DUTY", "POWER", "PROHIBITION", "DESCRIPTION", "ADVICE")
 DECISIONS = ("ESTABLISHES", "WITHHOLDS", "DIFFERENT_CONTROL", "CONTEXT", "INSUFFICIENT")
@@ -57,6 +58,21 @@ For overlooked text identify a specific material gap. A unit already cited can c
 another proposition, but re-list it only if the missing proposition could change the result."""
 
 
+SOURCE_ONLY_CHECK = """The groups are proposed source locations only. No prior
+interpretation is supplied. Determine anew what each group establishes about the
+named component. Read surrounding original units to recover actor, action,
+object, binding force, conditions and exceptions. Use BOTH_DIRECTIONS only if one
+group explicitly establishes the component in one scope and withholds that
+same component in a different stated scope. Explain both scopes in that case.
+For a firm relation, mark the exact source IDs that support each asserted
+direction. Leave the unused directions empty. Quote only original source IDs
+listed for that group or essential linked statements in the supplied view.
+Lack of a duty is different from prohibition. A related object, descriptive
+example, incidental name or action on someone else's decision does not establish
+the requested mechanism. For overlooked text, list only units needed to
+establish or defeat a material proposition that the source groups missed."""
+
+
 def short(limit):
     return {"type": "string", "minLength": 1, "maxLength": limit}
 
@@ -76,6 +92,10 @@ ASSESSMENT = schema({"index": POSITIVE_ID, "relation": {"type": "string", "enum"
 REVIEW = schema({"assessments": items(ASSESSMENT, MAX_CLAIMS), "overlooked_sources": SOURCE_IDS})
 FORCE_ASSESSMENT = schema({**ASSESSMENT["properties"], "source_force": PROPOSITION["properties"]["force"]})
 FORCE_REVIEW = schema({**REVIEW["properties"], "assessments": items(FORCE_ASSESSMENT, MAX_CLAIMS)})
+SOURCE_ASSESSMENT = schema({**ASSESSMENT["properties"], "relation": {
+    "type": "string", "enum": [*DECISIONS, "BOTH_DIRECTIONS"]},
+    "support_sources": SOURCE_IDS, "withholding_sources": SOURCE_IDS})
+SOURCE_REVIEW = schema({**REVIEW["properties"], "assessments": items(SOURCE_ASSESSMENT, MAX_CLAIMS)})
 
 
 def fields(value, shape):
@@ -111,12 +131,22 @@ def proposals(value, source_count):
     return [{"index": i, **claim} for i, claim in enumerate(found, 1)]
 
 
-def classify(value, claims, source_count, *, correct_force=False):
-    value = fields(value, FORCE_REVIEW if correct_force else REVIEW)
-    assessed = [fields(item, FORCE_ASSESSMENT if correct_force else ASSESSMENT) for item in value["assessments"]]
+def classify(value, claims, source_count, *, correct_force=False, source_only=False):
+    shape = SOURCE_REVIEW if source_only else FORCE_REVIEW if correct_force else REVIEW
+    value = fields(value, shape)
+    assessed = [fields(item, shape["properties"]["assessments"]["items"]) for item in value["assessments"]]
     indexes = source_ids([item["index"] for item in assessed], len(claims))
     if len(indexes) != len(claims):
         raise ValueError("Every extracted proposition needs its own assessment.")
+    if source_only:
+        for item in assessed:
+            relation = item["relation"]
+            group = set(claims[item["index"] - 1]["sources"])
+            for field, allowed in (("support_sources", ("ESTABLISHES", "BOTH_DIRECTIONS")),
+                                   ("withholding_sources", ("WITHHOLDS", "BOTH_DIRECTIONS"))):
+                ids = source_ids(item[field], source_count)
+                if bool(ids) != (relation in allowed) or (ids and group.isdisjoint(ids)):
+                    raise ValueError("Each firm direction requires a cited source unit in the group.")
     return {"assessments": sorted(assessed, key=lambda item: item["index"]),
             "overlooked_sources": source_ids(value["overlooked_sources"], source_count)}
 
@@ -128,31 +158,46 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     candidates = session.ask(f"{component}-propositions", extract, lambda v: proposals(v, len(numbered)))
     row["propositions"] = candidates
 
-    correct_force = session.plan.get("method") == FORCE_METHOD
-    instruction = CHECK + ("\n" + RECHECK if correct_force else "")
-    check = request(session, component, text, spans, instruction, FORCE_REVIEW if correct_force else REVIEW,
-                    scope=scope, source_units=numbered)
+    method = session.plan.get("method")
+    correct_force = method == FORCE_METHOD
+    source_only = method == SOURCE_ONLY_METHOD
+    qualifier = SOURCE_ONLY_CHECK if source_only else RECHECK if correct_force else ""
+    instruction = CHECK + ("\n" + qualifier if qualifier else "")
+    shape = SOURCE_REVIEW if source_only else FORCE_REVIEW if correct_force else REVIEW
+    check = request(session, component, text, spans, instruction, shape, scope=scope, source_units=numbered)
     data = json.loads(check["prompt"])
-    data["candidate_propositions"] = candidates
+    if source_only:
+        data["source_groups"] = [{key: claim[key] for key in ("index", "sources")} for claim in candidates]
+    else:
+        data["candidate_propositions"] = candidates
     check["prompt"] = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     assessment = session.ask(f"{component}-relations", check,
-                             lambda v: classify(v, candidates, len(numbered), correct_force=correct_force))
+                             lambda v: classify(v, candidates, len(numbered),
+                                                correct_force=correct_force, source_only=source_only))
 
     def witness(index, direction):
         item = resolve(text, spans, numbered, index)
         return {**locate(item["passage"], item["quote"], item["start"], item["end"], direction), "source_id": index}
 
-    decisions = {"ESTABLISHES": "EXPLICIT", "WITHHOLDS": "CONTRARY"}
+    decisions = {"ESTABLISHES": ("EXPLICIT",), "WITHHOLDS": ("CONTRARY",),
+                 "BOTH_DIRECTIONS": ("EXPLICIT", "CONTRARY")}
     evidence = {}
     for check in assessment["assessments"]:
         claim = candidates[check["index"] - 1]
-        direction = decisions.get(check["relation"])
+        directions = decisions.get(check["relation"], ())
         if correct_force:
             check["force_corrected"] = claim["force"] != check["source_force"]
-        check["evidence"] = [witness(index, direction or "CONTEXT") for index in claim["sources"]]
-        if direction:
+        if source_only and directions:
+            check["evidence"] = [witness(index, direction)
+                                 for direction, field in (("EXPLICIT", "support_sources"),
+                                                          ("CONTRARY", "withholding_sources"))
+                                 for index in check[field]]
+        else:
+            check["evidence"] = [witness(index, direction) for direction in directions or ("CONTEXT",)
+                                 for index in claim["sources"]]
+        if directions:
             for entry in check["evidence"]:
-                evidence[entry["source_id"], direction] = entry
+                evidence[entry["source_id"], entry["direction"]] = entry
     row["relation_checks"] = assessment["assessments"]
     row["overlooked"] = [witness(index, "REVIEW") for index in assessment["overlooked_sources"]]
     if row["overlooked"]:

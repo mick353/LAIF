@@ -303,8 +303,9 @@ def display(result):
             if "provisional_label" in row:
                 lines.append("Finding — " + row["provisional_label"].lower())
             for claim, checked in zip(row["propositions"], row["relation_checks"], strict=True):
-                lines.append(f"  {claim['actor']} | {claim['action']} | {claim['object']} | "
-                             f"{claim['force'].lower()} | {claim['condition']}")
+                if result.get("method") != claim_scope.SOURCE_ONLY_METHOD:
+                    lines.append(f"  {claim['actor']} | {claim['action']} | {claim['object']} | "
+                                 f"{claim['force'].lower()} | {claim['condition']}")
                 if checked.get("force_corrected"):
                     lines.append(f"  Corrected source force — {checked['source_force'].lower()}")
                 lines.append(f"  {checked['relation'].lower().replace('_', ' ')} — {checked['reason']}")

@@ -103,6 +103,20 @@ class ClaimScope(unittest.TestCase):
             scope.classify({"assessments": [relation(1, "ESTABLISHES")], "overlooked_sources": []},
                            [claim], 1, correct_force=True)
 
+    def test_source_only_check_hides_proposed_force_action_and_actor(self):
+        initial = proposition("misread demolition", "PROHIBITION", [1, 3])
+        verdict = {**relation(1, "BOTH_DIRECTIONS"), "support_sources": [1], "withholding_sources": [3]}
+        row, = self.exercise([initial], [verdict], method=scope.SOURCE_ONLY_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertNotIn("candidate_propositions", self.requests[-1])
+        self.assertEqual(self.requests[-1]["source_groups"], [{"index": 1, "sources": [1, 3]}])
+        self.assertNotIn("misread demolition", json.dumps(self.requests[-1]))
+        self.assertEqual([(e["source_id"], e["direction"]) for e in row["evidence"]],
+                         [(1, "EXPLICIT"), (3, "CONTRARY")])
+        with self.assertRaises(ValueError):
+            scope.classify({"assessments": [{**verdict, "withholding_sources": [2]}], "overlooked_sources": []},
+                           [initial], 3, source_only=True)
+
     def test_review_must_cover_each_candidate_and_resolve_each_source_id(self):
         claim = proposition("revise", "POWER", [1, 3])
         for bad in ([1, 1], [True], [4]):

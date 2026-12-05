@@ -334,6 +334,8 @@ This experiment first extracts the actor, action, object, force and conditions o
 
 Use `--method claim-source-force` to have the checker identify and report the original clause's force when the extraction mistook a duty for a prohibition or another category. This keeps the first reading and its correction visible.
 
+Use `--method claim-source-only` to give the checker the source groups without the initial model’s paraphrases. The human-readable report shows the evidence check and original text. The JSON also retains the initial propositions for audit.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
