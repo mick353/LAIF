@@ -1,0 +1,272 @@
+{
+  "ai_playbook": {
+    "utc": "2026-12-05T14:36:43.875909+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "bytes": 674035,
+    "raw_sha256": "66c10653e2efcd41823bd7fc0402ae8d370a27166c1874acab68bc3e17d7abf8",
+    "text_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "atr_uc_advances": {
+    "utc": "2026-12-05T14:36:43.037459+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/algorithmic-transparency-records/dwp-universal-credit-advances-model",
+    "bytes": 131375,
+    "raw_sha256": "873daef05fd617203a0f834997821e0e980ad1e47aaf1d8034c5919a0d500f4c",
+    "text_sha256": "f0d53c9e2473bbd8d10bfcf612b3b72cb894b550089b53e4a40b5243b4496359",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "atr_cms_analytics": {
+    "utc": "2026-12-05T14:36:43.001582+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/algorithmic-transparency-records/dwp-child-maintenance-service-cms-predictive-analytics-compliance",
+    "bytes": 150352,
+    "raw_sha256": "a682708c8c51049afb1158d987df7a9d0c0bd606fba65051c2112596c62672e6",
+    "text_sha256": "6c1422881308b661792e03aeceef4951481b3648513ac3aae36e8e16b961a47c",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "atrs_guidance": {
+    "utc": "2026-12-05T14:36:43.006285+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/guidance-for-organisations-using-the-algorithmic-transparency-recording-standard/algorithmic-transparency-recording-standard-guidance-for-public-sector-bodies",
+    "bytes": 173496,
+    "raw_sha256": "2edc4ecde133fb0fd6ccad7562027da3bea55535b8baebd548ce263eb2d41d30",
+    "text_sha256": "a7be0502a741aec50e6e8a2e966276041609c00cd65fbb4827816c33c00c4780",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nsw_housing_appeals": {
+    "utc": "2026-12-05T14:36:42.852391+00:00",
+    "http": 200,
+    "final_url": "https://www.nsw.gov.au/departments-and-agencies/homes-nsw/social-housing-resources/appeals-policy",
+    "bytes": 212150,
+    "raw_sha256": "237c140f6ec19c4e57c7cb24cddc2549d7976436b09c601bf7cfb4b5e916e301",
+    "text_sha256": "7a6f5560c3422d078454ee2217f1a15210bb9f5a1609d56b742b92e0851d72c1",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_benefit_appeal": {
+    "utc": "2026-12-05T14:36:43.496297+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/appeal-benefit-decision",
+    "bytes": 108158,
+    "raw_sha256": "5e810f91781f6b16c9c381374f75ec85405fd75ab0cd30758196799248b22980",
+    "text_sha256": "e89be85c40e20aa7064d3d5456a80850596fdd11eda9f6eaf3ed024310dc093e",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "va_supplemental": {
+    "utc": "2026-12-05T14:36:43.108586+00:00",
+    "http": 200,
+    "final_url": "https://www.va.gov/decision-reviews/supplemental-claim/",
+    "bytes": 96033,
+    "raw_sha256": "43cec7261d01e65f64a9b6398426193646775081bbcbdcd5222e20b595def50d",
+    "text_sha256": "71beab29fab867fd40f90beae13eb443e60ca6e62f8d5ef8a029ecaff37dd806",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "va_board_appeal": {
+    "utc": "2026-12-05T14:36:43.594163+00:00",
+    "http": 200,
+    "final_url": "https://www.va.gov/decision-reviews/board-appeal/",
+    "bytes": 90369,
+    "raw_sha256": "1d0ba6989a43744cf3ab70c29fae715873819b207367be3de19bb623d65f0d5a",
+    "text_sha256": "c23e59bf2a118657d5596c2cad1de4ab6f115e7edddf7cdd8ce61a6f5f31c238",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nsw_dcs_complaints": {
+    "utc": "2026-12-05T14:36:43.431089+00:00",
+    "http": 200,
+    "final_url": "https://www.nsw.gov.au/departments-and-agencies/customer-service/contact-us/department-of-customer-service-complaints",
+    "bytes": 142077,
+    "raw_sha256": "e23485947e40f7c6c6605e5e6bda8bd4eb20abce59e36931dd5ffbb4b9f082bb",
+    "text_sha256": "343298fb235fd54ed5b292527090bdb2651dac9ecdc321db18473d17e4e30bff",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cfpb_reg_b_1002_9": {
+    "utc": "2026-12-05T14:36:43.531510+00:00",
+    "http": 200,
+    "final_url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+    "bytes": 200160,
+    "raw_sha256": "316aa683a697a21d00519b697a6391c891842e0e48e0a892d894e63c7be36a85",
+    "text_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cfpb_reg_e_1005_11": {
+    "utc": "2026-12-05T14:36:43.573759+00:00",
+    "http": 200,
+    "final_url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+    "bytes": 198389,
+    "raw_sha256": "3d52f751f9f53e230ffd853e4e23cbdc2c232009f281e71b883ee38454a11ffb",
+    "text_sha256": "1d5ec325130065f660eb5861337ea9cf59428180e4e34362aaa6114058ed60b4",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_cca_s157": {
+    "utc": "2026-12-05T14:36:43.474481+00:00",
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/ukpga/1974/39/section/157",
+    "bytes": 58224,
+    "raw_sha256": "c4c3b4e0329b0d7dd63381dc6982df31a59bb743ed802f8d4d60191634083625",
+    "text_sha256": "2a0f40fd9ba9a3cff030913c3ceaba07cedf015944e0701e2b250bf9db369a31",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_breathing_space": {
+    "utc": "2026-12-05T14:36:43.791044+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors",
+    "bytes": 181624,
+    "raw_sha256": "d8286ea467305d09a69fe594e2bf8a24c196e6763c1309dc4b87169fa9e3816d",
+    "text_sha256": "b54e57f4d703ceafdc4ac91893d2cd76cd201b9aaa59fc5cbcd6dcbc870d3926",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nhs_constitution": {
+    "utc": "2026-12-05T14:36:43.959193+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england/the-nhs-constitution-for-england",
+    "bytes": 137555,
+    "raw_sha256": "904454a8e7287f6e14734a09ab90665e46f0de00f3b21ae7c76ef0e5f057fe77",
+    "text_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cqc_reg16": {
+    "utc": "2026-12-05T14:36:43.918352+00:00",
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/16",
+    "bytes": 33861,
+    "raw_sha256": "ee4f669b95aad23bd781e40a6b117bcf8ab0e05201b3029485c0e194cca2957d",
+    "text_sha256": "3b4b2578cc0c85aafc095da8c763b0331971705e1df7bb6452a27d9c434b9653",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cqc_reg11": {
+    "utc": "2026-12-05T14:36:43.929902+00:00",
+    "http": 200,
+    "final_url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/11",
+    "bytes": 33183,
+    "raw_sha256": "73ab24914d734fd198a58bc1cab4abf2e3628723e8d936dcf535388e4201b0db",
+    "text_sha256": "1038d06f3fdff7d876a498320248921b99b3a74fa5805d2e3e2cde15722b1e96",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "atr_nhsbt_organ": {
+    "utc": "2026-12-05T14:36:44.229696+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/algorithmic-transparency-records/nhs-blood-and-transplant-organ-offering-scheme-algorithms",
+    "bytes": 159763,
+    "raw_sha256": "dce6f8c2ef89fc6ce1ee29918600e06516b452e602d9fcc5fe50defb6f410979",
+    "text_sha256": "9f031eecfc29a67cc1b12bbda3ae8777cd8d9c82a64dd5f2d8221009d1b66db8",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "eeoc_filing_charge": {
+    "utc": "2026-12-05T14:36:44.114846+00:00",
+    "http": 200,
+    "final_url": "https://www.eeoc.gov/filing-charge-discrimination",
+    "bytes": 77560,
+    "raw_sha256": "5e61f5f20db0c9ec33c8eb5eaea83bb981568360cf0d6e0d8ebad20a521f43ff",
+    "text_sha256": "31e1500bfd9ee70135b95cb61f3765aa06a1ed481607a7b8cec94344132834c6",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "eeoc_prohibited": {
+    "utc": "2026-12-05T14:36:44.351378+00:00",
+    "http": 200,
+    "final_url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+    "bytes": 93787,
+    "raw_sha256": "b11c62703b291a7520bc99b7bf1201cc6de4bcedb0f9d9685dab5382f801924f",
+    "text_sha256": "cb88d70d7ded4698d69eb325620c19e9277158bbdea87d34409cd45a94b85c89",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_flexible_after": {
+    "utc": "2026-12-05T14:36:44.419762+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/flexible-working/after-the-application",
+    "bytes": 73987,
+    "raw_sha256": "1e88169a24c9e0b62f81224ed0e8c8f6646974020afa5790940e026e14611677",
+    "text_sha256": "570daf3f4a702a9d0a3ce732322202bc479baa9caedf37208ee48ff9764cab4b",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_dismissal": {
+    "utc": "2026-12-05T14:36:44.536042+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/dismissal",
+    "bytes": 82363,
+    "raw_sha256": "076d35bed9bfa78ecbe4d3bf4f8dd4cc5f68b722247144fe84bface2f846008a",
+    "text_sha256": "6248f657b90a17e74f24bfe2acdfcc4bf728d50b471c1d9048f688b34b808684",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_dismissal_reasons": {
+    "utc": "2026-12-05T14:36:44.443388+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/dismissal/reasons-you-can-be-dismissed",
+    "bytes": 73701,
+    "raw_sha256": "644bf786f60efcfa8dc6ce75d57a6166a7003b16949fd427d9cb1a4aed62dad6",
+    "text_sha256": "d8f9bbcfd21e561d5413d38e1f74c6d047230907f761d599ebfc9c2b5e75fa91",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_whistleblowing_employers": {
+    "utc": "2026-12-05T14:36:45.113620+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/guidance/whistleblowing-guidance-for-employers",
+    "bytes": 102748,
+    "raw_sha256": "291da16e234e63c5b054a09293c7c081d7d86316d743292749ad1de6c40f14a8",
+    "text_sha256": "5fc66d462279130ae87310c6317801199316ea1f3596e88b00adf571541cf5b1",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "hmrc_privacy": {
+    "utc": "2026-12-05T14:36:45.229415+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/data-protection-act-dpa-information-hm-revenue-and-customs-hold-about-you/data-protection-act-dpa-information-hm-revenue-and-customs-hold-about-you",
+    "bytes": 166397,
+    "raw_sha256": "e8b9d6d85faed5292758387bb0dd1b64d16568701e3c872deb99dcb6c3e78b8b",
+    "text_sha256": "44de748dbf53bf4b53b2f69bf5293710d8eae0a65df2ffb134810456b794cda3",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "dwp_info_charter": {
+    "utc": "2026-12-05T14:36:44.807382+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/organisations/department-for-work-pensions/about/personal-information-charter",
+    "bytes": 162507,
+    "raw_sha256": "2ebabe6efe67bfd63dcc722dd973e793840915ab790f8f2c92baa0f7398677b7",
+    "text_sha256": "e749b3ffd0ec615e78102fe9ad5c2e7020e2a5687333e51c442f0020405951af",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cfpb_privacy": {
+    "utc": "2026-12-05T14:36:44.867866+00:00",
+    "http": 200,
+    "final_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+    "bytes": 159436,
+    "raw_sha256": "d54437d2a9d04ddde63c18be52e92169ea333f476a2a4775d6bdc7558e8f30cc",
+    "text_sha256": "d6b0b1404622384dc7c1f59aaa9b95f02a5692d9ebb672d4e68b405252a2bf13",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "va_privacy": {
+    "utc": "2026-12-05T14:36:45.240512+00:00",
+    "http": 200,
+    "final_url": "https://www.va.gov/privacy-policy/",
+    "bytes": 83596,
+    "raw_sha256": "dc4076f3c3bf3c78f66e0b4c589d9084fbaf42a3b2fe51eaf590af644018e0b9",
+    "text_sha256": "373d2f5807b544c5630b77389b2e27aa7729ee26b80a178997aaec02518bdbb6",
+    "raw_match": true,
+    "normalized_match": true
+  }
+}

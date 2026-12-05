@@ -1,0 +1,303 @@
+{
+  "screened_utc_date": "2026-12-05",
+  "note": "Screening fetches used the packet D normalization. No text was reconstructed for any excluded page. Hosts outside the session network allowlist could not be reached from the cloud environment.",
+  "excluded": [
+    {
+      "candidate": "ps_uk_mr",
+      "url": "https://www.gov.uk/mandatory-reconsideration",
+      "reason": "already present in this repository (packet E sources); excluded before fetching"
+    },
+    {
+      "candidate": "ai_au_policy",
+      "url": "https://www.digital.gov.au/policy/ai/policy",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ai_ca_guide",
+      "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ai_nz_framework",
+      "url": "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ai_nsw",
+      "url": "https://www.digital.nsw.gov.au/policy/artificial-intelligence/nsw-artificial-intelligence-assessment-framework",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ai_ico_explain",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/part-1-the-basics-of-explaining-ai/legal-framework/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ps_us_ssa",
+      "url": "https://www.ssa.gov/apply/appeal-decision-we-made",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ps_nz_msd",
+      "url": "https://www.workandincome.govt.nz/about-work-and-income/complaints/review-of-decision.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ps_uk_tax",
+      "url": "https://www.gov.uk/tax-appeals",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    },
+    {
+      "candidate": "ps_au_ombudsman",
+      "url": "https://www.ombudsman.gov.au/complaints/how-we-handle-complaints",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "ps_ie_appeals",
+      "url": "https://www.gov.ie/en/social-welfare-appeals-office/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "fin_uk_fos",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "fin_au_afca",
+      "url": "https://www.afca.org.au/make-a-complaint",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "fin_ca_fcac",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/complaints.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "fin_uk_fca_disp",
+      "url": "https://www.handbook.fca.org.uk/handbook/DISP/1/4.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_cqc_reg16",
+      "url": "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-16",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_cqc_reg11",
+      "url": "https://www.cqc.org.uk/guidance-providers/regulations/regulation-11-need-consent",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_nz_hdc",
+      "url": "https://www.hdc.org.nz/your-rights/about-the-code/code-of-health-and-disability-services-consumers-rights/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_us_hipaa",
+      "url": "https://www.hhs.gov/hipaa/for-individuals/guidance-materials-for-consumers/index.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_nhs_complaint",
+      "url": "https://www.england.nhs.uk/contact-us/complaint/complaining-to-nhse/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_ahpra",
+      "url": "https://www.ahpra.gov.au/Notifications/Concerns-about-practitioners.aspx",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "hl_us_hipaa_access",
+      "url": "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "em_acas_code",
+      "url": "https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures/html",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "em_au_fwo",
+      "url": "https://www.fairwork.gov.au/ending-employment/unfair-dismissal",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "em_on_esa",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "em_uk_ssp",
+      "url": "https://www.gov.uk/statutory-sick-pay",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    },
+    {
+      "candidate": "pv_ico",
+      "url": "https://ico.org.uk/global/privacy-notice/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "pv_oaic",
+      "url": "https://www.oaic.gov.au/privacy-policy",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "pv_opc",
+      "url": "https://www.priv.gc.ca/en/privacy-policy/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "pv_ico_erasure",
+      "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/",
+      "reason": "connection refused by the environment network proxy (host not on the allowlist); page not loaded"
+    },
+    {
+      "candidate": "sa_ai1",
+      "url": "https://www.servicesaustralia.gov.au/automation-and-artificial-intelligence-ai-transparency-statement",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "sa_ai2",
+      "url": "https://www.servicesaustralia.gov.au/artificial-intelligence-transparency-statement",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "sa_ai3",
+      "url": "https://www.servicesaustralia.gov.au/automation-and-artificial-intelligence-strategy",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "sa_review1",
+      "url": "https://www.servicesaustralia.gov.au/reviews-and-appeals",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "sa_review2",
+      "url": "https://www.servicesaustralia.gov.au/how-to-ask-for-review-decision",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "sa_review3",
+      "url": "https://www.servicesaustralia.gov.au/review-centrelink-decision",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "pv_sa",
+      "url": "https://www.servicesaustralia.gov.au/privacy-policy",
+      "reason": "read timeout after 25 s; page not loaded"
+    },
+    {
+      "candidate": "nsw_ai1",
+      "url": "https://www.nsw.gov.au/digital-government/artificial-intelligence",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "nsw_ai2",
+      "url": "https://www.nsw.gov.au/ai",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "wn_complaints",
+      "url": "https://www.westnorthants.gov.uk/complaints-compliments-and-comments",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "wn_complaints2",
+      "url": "https://www.westnorthants.gov.uk/your-council/complaints-and-feedback",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "wn_asc_complaints",
+      "url": "https://www.westnorthants.gov.uk/adult-social-care/adult-social-care-complaints",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "pv_wn",
+      "url": "https://www.westnorthants.gov.uk/your-council/privacy-notice",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "va_rights",
+      "url": "https://www.va.gov/health/rights/patientrights.asp",
+      "reason": "redirected to department.va.gov, which the environment network proxy refused; page not loaded"
+    },
+    {
+      "candidate": "pv_usps",
+      "url": "https://www.usps.com/privacypolicy/",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    },
+    {
+      "candidate": "nsw_ai_policy",
+      "url": "https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence/nsw-ai-operational-policy",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    },
+    {
+      "candidate": "nsw_hac",
+      "url": "https://www.nsw.gov.au/housing-and-construction/social-affordable/appealing-a-decision",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    },
+    {
+      "candidate": "nsw_yj_appeal",
+      "url": "https://www.nsw.gov.au/legal-and-justice/youth-justice/procedures/appeal-procedure",
+      "reason": "page loaded but normalized main text was under 1000 characters (packet D threshold)"
+    }
+  ],
+  "loaded_not_selected": [
+    {
+      "candidate": "fin_us_cfpb",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "fin_us_cfpb_process",
+      "url": "https://www.consumerfinance.gov/complaint/process/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "cfpb_regz",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "em_whistle_oisc",
+      "url": "https://www.gov.uk/government/publications/oisc-whistleblowing-policy",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "em_monitoring",
+      "url": "https://www.gov.uk/monitoring-work-workers-rights",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "nsw_ai_framework",
+      "url": "https://www.nsw.gov.au/nsw-government/digital-nsw/case-studies/ai-assessment-framework",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "nsw_privacy",
+      "url": "https://www.nsw.gov.au/departments-and-agencies/customer-service/privacy-and-personal-information",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "nsw_privacy_statement",
+      "url": "https://www.nsw.gov.au/nsw-government/about-website/privacy-statement",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "uk_cs_code",
+      "url": "https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "uk_care_guidance",
+      "url": "https://www.gov.uk/government/publications/care-act-statutory-guidance/care-and-support-statutory-guidance",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "atr_onelogin",
+      "url": "https://www.gov.uk/algorithmic-transparency-records/dsit-gov-dot-uk-one-login-liveness-and-likeness-checks",
+      "reason": "loaded during screening but not selected for passages"
+    }
+  ]
+}
