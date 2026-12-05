@@ -508,16 +508,18 @@ class LinkedEvidenceTests(unittest.TestCase):
         verification = {**proposal, "restriction_ids": [4]}
         ambiguous = {"effect": "OTHER_EFFECT", "source_ids": [3, 4]}
         effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3, 4]}
+        match = {"relation": "SAME", "positive_ids": [2], "negative_ids": [3, 4]}
         row, = self.run_local(OPEN, OPEN, mapped, POSITIVE, OPEN, {"support": checked}, scope,
-                              proposal, verification, ambiguous, effect, ACTION,
+                              proposal, verification, ambiguous, effect, match, ACTION,
                               method=linked.RECOVERY_METHOD)["components"]
         self.assertEqual(row["provisional_label"], "MIXED")
         comparison = row["remedy_exclusion_comparison"]
         self.assertEqual(comparison["other_effect_check"], ambiguous)
         self.assertEqual(comparison["direct_effect"], effect)
-        prompted = json.loads(self.requests[-2]["prompt"])
+        prompted = json.loads(self.requests[-3]["prompt"])
         self.assertEqual([unit["source_id"] for unit in prompted["source_passages"][0]["units"]], [3, 4])
         self.assertEqual(len(prompted["original_remedy_clauses"]), 1)
+        self.assertEqual(comparison["benefit_match"], match)
 
     def test_empty_general_index_can_still_give_an_exact_channel_limit_for_review(self):
         mapped = {"outcomes": [], "exclusions": [], "scope": [], "overflow": False}

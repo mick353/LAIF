@@ -484,6 +484,42 @@ use UNCLEAR. Cite the candidate clauses only."""
     return mechanism.ask(session, f"{component}-remedy-{stage}{stage_suffix}", payload, data, validate)
 
 
+def check_matched_benefit(session, component, text, spans, scope, request, numbered,
+                          positive_ids, negative_ids, *, stage_suffix):
+    instruction = """Does an original positive clause grant the specific form of
+redress addressed by the negative clause? Compare the actual outcome, the actor
+and the affected case. General authority to correct a problem does not establish
+the availability of every different remedy. Interim relief, final settlement,
+replacement and reimbursement can be separate. Use SAME only when the positive
+words provide the very benefit that the negative words withhold in a stated case.
+Cite original IDs on each side. Use DISTINCT or UNCLEAR when necessary."""
+    form = schema({
+        "relation": {"type": "string", "enum": ["SAME", "DISTINCT", "UNCLEAR"]},
+        "positive_ids": {"type": "array", "items": {"type": "integer", "enum": positive_ids}, "maxItems": 4},
+        "negative_ids": {"type": "array", "items": {"type": "integer", "enum": negative_ids}, "maxItems": 4},
+    })
+    payload, data = mechanism.numbered_request(session, component, text, spans, instruction, form,
+                                               scope, request, numbered)
+    def original(ids):
+        clauses = []
+        for number in ids:
+            start, end = numbered[number - 1]
+            clauses.append({"source_id": number, "text": text[start:end]})
+        return clauses
+
+    data["source_passages"] = {"positive": original(positive_ids), "negative": original(negative_ids)}
+
+    def validate(value):
+        value = fields(value, form)
+        for key, offered in (("positive_ids", positive_ids), ("negative_ids", negative_ids)):
+            chosen = source_ids(value[key], len(numbered))
+            if set(chosen).difference(offered) or (value["relation"] == "SAME" and not chosen):
+                raise ValueError("A shared benefit needs a cited original clause from each direction.")
+        return value
+
+    return mechanism.ask(session, f"{component}-same-remedy-benefit{stage_suffix}", payload, data, validate)
+
+
 def complete_cited_lines(text, numbered, selected):
     """Return the numbered statements sharing the selected original lines."""
     context = set(selected)
@@ -550,6 +586,7 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
     direct_effect = None
     effect_recheck = None
     effect_context = None
+    benefit_match = None
     if relation == "DENIAL":
         negative_ids = checked["restriction_ids"]
         if linked_anchors:
@@ -570,9 +607,17 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
                 original_remedy=checked["relationship_ids"],
             )
             if effect_recheck["effect"] != direct_effect["effect"]:
-                if effect_recheck["effect"] in ("REDRESS_WITHHELD", "ENTITLEMENT_EXCLUDED"):
+                if effect_recheck["source_ids"] and effect_recheck["effect"] in (
+                        "REDRESS_WITHHELD", "ENTITLEMENT_EXCLUDED"):
                     confirmed.update(set(complete_cited_lines(text, numbered, sorted(confirmed))).intersection(focus))
-                    effect_recheck, direct_effect = direct_effect, effect_recheck
+                    benefit_match = check_matched_benefit(
+                        session, component, text, spans, scope, request, numbered, checked["relationship_ids"],
+                        effect_recheck["source_ids"], stage_suffix=stage_suffix,
+                    )
+                    if benefit_match["relation"] == "SAME":
+                        effect_recheck, direct_effect = direct_effect, effect_recheck
+                    else:
+                        relation = "UNCLEAR"
                 else:
                     relation = "UNCLEAR"
         if not confirmed.intersection(direct_effect["source_ids"]) or direct_effect["effect"] == "UNCLEAR":
@@ -589,6 +634,8 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
     if effect_recheck is not None:
         result["other_effect_check"] = effect_recheck
         result["contextual_effect_evidence"] = [witness(index, "REVIEW") for index in effect_context]
+    if benefit_match is not None:
+        result["benefit_match"] = benefit_match
     return result
 
 
@@ -694,6 +741,9 @@ def adjudicate(session, component, text, spans, scope, request, locate, row, *, 
             if compared["relation"] == "DENIAL":
                 accepted["CONTRARY"] = [witness(index, "CONTRARY")
                                         for index in compared["direct_effect"]["source_ids"]]
+                for index in compared.get("benefit_match", {}).get("positive_ids", []):
+                    if not any(item["source_id"] == index for item in accepted["EXPLICIT"]):
+                        accepted["EXPLICIT"].append(witness(index, "EXPLICIT"))
             partial = (partial or compared["relation"] == "UNCLEAR"
                        or bool(disputed_restriction and compared["relation"] != "DENIAL"))
         elif focus and "CONTRARY" not in accepted:

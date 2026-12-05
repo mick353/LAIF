@@ -247,9 +247,12 @@ def read_indexed_remedy(session, component, text, manifest, budget, row):
     needs_alternative = (result["support"]["result"] != "LINKED"
                          or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
     rejected = {item["source_id"] for item in result["support"]["source_roles"]["operation"]}
-    additional_benefit = (result.get("provisional_label") == "EXPLICIT" and
-                          result.get("remedy_exclusion_comparison", {}).get("relation") in
-                          ("OTHER_EFFECT", "OUTSIDE_SCOPE"))
+    comparison = result.get("remedy_exclusion_comparison", {})
+    additional_benefit = (
+        (result.get("provisional_label") == "EXPLICIT" and comparison.get("relation") in
+         ("OTHER_EFFECT", "OUTSIDE_SCOPE")) or
+        comparison.get("benefit_match", {}).get("relation") == "DISTINCT"
+    )
     if additional_benefit:
         rejected.update(item["source_id"] for item in result["support"]["source_roles"]["link"])
     candidates = sorted(set(indexed["outcomes"]).difference(rejected))
