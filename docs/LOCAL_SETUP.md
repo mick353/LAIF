@@ -93,6 +93,24 @@ An express protection, an express denial, both directions, and unresolved wordin
 
 The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
 
+#### Other local model servers, saved readings and replay
+
+Ollama is the default. `--backend server --base-url http://127.0.0.1:8080/v1`
+reads through another chat-completions server on this machine, such as
+llama.cpp server, LM Studio or vLLM. `--model` takes the id that server lists.
+
+- **Local only.** Only loopback addresses are accepted, so the passage never
+  leaves the computer.
+- **Pinning weights.** That kind of server cannot prove which weights it
+  loaded. Pass `--weights-sha256` with the SHA-256 of the model file to record
+  it, labelled as *declared*.
+
+Add `--records readings.jsonl` to save every model answer as a sealed record.
+`--backend replay --records readings.jsonl` rebuilds the same reading from those
+records with no model and no network. It is refused if a record was edited or
+the request differs in any way. The output's `method` block names the backend
+and how the model identity was established.
+
 The standard reader is the default. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
 
 ### Scan a whole document for one question
