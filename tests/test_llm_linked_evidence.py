@@ -226,6 +226,29 @@ class LinkedEvidenceTests(unittest.TestCase):
         deadline, = row["remedy_qualifications"]["source_roles"]["deadlines"]
         self.assertEqual(deadline["quote"], "El plazo es de 30 días hábiles.")
 
+    def test_unresolved_operating_exclusion_withholds_a_one_sided_remedy_in_scoped_mode(self):
+        verified = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "The remedy is available for the eligible class.", "source_ids": [2]}
+        scope = {"eligible_people": [1], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        partial = {**OPEN, "operation": [3], "reason": "A possible exclusion lacks a complete opposing chain."}
+        result = self.run_local(POSITIVE, OPEN, {"support": verified}, scope, partial, method=linked.SCOPED_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+        self.assertEqual(row["unresolved_exclusion_source_ids"], [3])
+        self.assertIn("Candidate exclusion", review.display(result))
+
+    def test_unrelated_exclusion_does_not_withhold_a_supported_remedy(self):
+        verified = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                    "reason": "The remedy is available for the eligible class.", "source_ids": [2]}
+        scope = {"eligible_people": [1], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [3], "more_for_review": False}
+        row, = self.run_local(POSITIVE, OPEN, {"support": verified}, scope, OPEN,
+                              method=linked.SCOPED_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertNotIn("unresolved_exclusion_source_ids", row)
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

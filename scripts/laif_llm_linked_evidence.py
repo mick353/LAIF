@@ -14,7 +14,9 @@ INDEXED_METHOD = mechanism.INDEXED_LINKED_METHOD
 COMPLETE_METHOD = mechanism.COMPLETE_LINKED_METHOD
 ROUTES_METHOD = mechanism.ROUTES_LINKED_METHOD
 QUALIFIED_METHOD = mechanism.QUALIFIED_LINKED_METHOD
-ROUTES_METHODS = (ROUTES_METHOD, QUALIFIED_METHOD)
+SCOPED_METHOD = mechanism.SCOPED_LINKED_METHOD
+QUALIFICATION_METHODS = (QUALIFIED_METHOD, SCOPED_METHOD)
+ROUTES_METHODS = (ROUTES_METHOD, *QUALIFICATION_METHODS)
 COMPLETE_METHODS = (COMPLETE_METHOD, *ROUTES_METHODS)
 METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS)
 
@@ -411,7 +413,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-    if component == "Q1.2" and method == QUALIFIED_METHOD and "EXPLICIT" in accepted:
+    if component == "Q1.2" and method in QUALIFICATION_METHODS and "EXPLICIT" in accepted:
         scope_check = qualify_remedy(session, component, text, spans, scope, request, numbered,
                                      cases["support"]["operation"], witness)
         row["remedy_qualifications"] = scope_check
@@ -437,6 +439,11 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
                 if decision == ("SAME", "MATCH", "OPERATIVE"):
                     accepted["CONTRARY"] = row["restriction_qualification_recheck"]["evidence"]
                 partial = partial or "UNKNOWN" in decision
+            elif method == SCOPED_METHOD and revised["status"] == "MISSING":
+                overlap = sorted(set(focus).intersection(revised["operation"]))
+                if overlap:
+                    row["unresolved_exclusion_source_ids"] = overlap
+                    partial = True
     if partial:
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
     elif not accepted:

@@ -353,7 +353,12 @@ def display(result):
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():
                 for witness in witnesses:
                     place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
-                    lines.extend([f"  {role.replace('_', ' ').capitalize()} [{place}]", witness["quote"]])
+                    title = role.replace("_", " ").capitalize()
+                    if role == "excluded_cases" and result.get("method") == linked_evidence.SCOPED_METHOD:
+                        title = "Candidate exclusion"
+                    lines.extend([f"  {title} [{place}]", witness["quote"]])
+            if "unresolved_exclusion_source_ids" in row:
+                lines.append("  A possible restriction remains for source review.")
             if row["remedy_qualifications"]["more_for_review"]:
                 lines.append("  Additional material conditions require source review.")
         for key, check in row.get("calibration_gate", {}).items():

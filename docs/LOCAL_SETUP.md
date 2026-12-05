@@ -361,6 +361,8 @@ Use `--method linked-evidence-routes` to review an available procedure for reque
 
 Use `--method linked-evidence-qualified` to show original eligibility, deadline and exclusion passages alongside a linked remedy finding. Where further material conditions need review, the method withholds the headline. This is a bounded selection of source clauses.
 
+Use `--method linked-evidence-scoped` to withhold a remedy headline when an apparent source exclusion is also identified as operative in the opposing review but the review cannot complete the link. The report marks candidate exclusions as leads until the relation is verified.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
