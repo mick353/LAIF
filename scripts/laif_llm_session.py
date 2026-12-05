@@ -124,7 +124,8 @@ def _answer(response, model, options, budget, context, validate):
 
 
 class Session:
-    def __init__(self, folder, manifest, model, port, gpu_layers, components, *, offline=False, passage_bytes=10500):
+    def __init__(self, folder, manifest, model, port, gpu_layers, components, *, offline=False,
+                 passage_bytes=10500, method=None):
         self.folder = Path(folder)
         self.offline = offline
         self.port = port
@@ -150,6 +151,8 @@ class Session:
             self.plan = {"schema": PLAN_SCHEMA, "manifest_sha256": source_id, "model": model,
                          "model_digest": identity["model_digest"], "runtime_version": identity["version"],
                          "options": options, "components": list(components), "passage_bytes": passage_bytes}
+            if method is not None:
+                self.plan["method"] = method
             # Older plans and their linked evidence keep the exact original digest.
             if saved is None or "citation_recovery" in saved:
                 self.plan["citation_recovery"] = True

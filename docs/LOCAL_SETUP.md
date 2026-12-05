@@ -308,6 +308,17 @@ Add `--json` for structured output. Repeating the original command reuses accept
 
 The model receives the whole extracted text when it fits. For a longer document it reads every block for each question, selects verbatim anchors including possible exceptions, then considers their surrounding passages together. Even an unbroken paragraph is split when needed. The final record shows the exact ranges considered together and identifies excessive evidence, missing readings and disagreements. If a quoted phrase cannot be located uniquely, the model can make one fresh selection from numbered source units. The program inserts the exact selected text and retains the rejected attempt. A model can select the wrong unit, overlook an important provision or make the same interpretation error twice. An unresolved question or empty selection warrants checking the original. A file supplied separately or an unextractable page requires separate review. This experimental PC command produces documentary opinions alongside the established assessment.
 
+### Compare blind readings and check the cited evidence
+
+Add `--method evidence-audit` to **consult** for two readings that do not see each other's answers. Both use the installed local model. Each cites numbered source units separately for a rule that supplies the control and a provision that expressly withholds it. The program derives the label from those directions. A different answer between readings is visible in the report. When both readers reach the same firm label, the model checks the proposal against its cited text and surrounding source. A material gap in that check withholds the provisional finding.
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-audit --model YOUR_INSTALLED_TAG --method evidence-audit
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-audit
+```
+
+Use a new evidence folder for this method. Replay uses the method recorded in that folder. The second pass uses the same model in a separate call, so the two can share the same blind spots. The report shows the readings, quotations and evidence check, including findings whose citations do not support their full scope. When reading an extract, provide any external clauses or evidence needed to interpret it.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

@@ -224,6 +224,8 @@ def main(argv=None):
             sub.add_argument("--port", type=int, default=11434)
             sub.add_argument("--gpu-layers", type=int)
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS)
+            sub.add_argument("--method", choices=("evidence-audit",),
+                             help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")
     args = parser.parse_args(argv)
@@ -232,7 +234,7 @@ def main(argv=None):
             from scripts import laif_llm_review as llm
             if args.action == "consult":
                 result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
-                                    select(args.component), passage_bytes=args.passage_bytes)
+                                    select(args.component), passage_bytes=args.passage_bytes, method=args.method)
             else:
                 result = llm.review(args.original, args.folder, offline=True)
             if not args.json:

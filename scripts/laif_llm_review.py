@@ -7,6 +7,7 @@ import sys
 
 from scripts import laif_local_read as reader
 from scripts import laif_llm_citation_ids as citation_ids
+from scripts import laif_llm_evidence_audit as evidence_audit
 from scripts.laif_llm_passages import blocks, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations
@@ -95,6 +96,12 @@ def nominations(value, text, start):
     return sorted(ranges), value["overflow"]
 
 
+def locate(text, manifest, number, quote, start, end, direction):
+    return {"passage": number, "quote": quote, "direction": direction, "start": start, "end": end,
+            "sha256": reader.sha(quote.encode()), "line": text.count("\n", 0, start) + 1,
+            "locations": locations(manifest, start, end)}
+
+
 def ground(value, text, spans, manifest, audit=False, source_units=None):
     fields = AUDIT if audit else ANSWER
     if not isinstance(value, dict) or set(value) != set(fields["required"]):
@@ -128,9 +135,7 @@ def ground(value, text, spans, manifest, audit=False, source_units=None):
                 raise SourceCitationError("Repeated citation.")
             if prior["direction"] != direction and start < prior["end"] and prior["start"] < end:
                 raise SourceCitationError("Opposite readings cite overlapping text.")
-        verified.append({"passage": number, "quote": quote, "direction": direction,
-                         "start": start, "end": end, "sha256": reader.sha(quote.encode()),
-                         "line": text.count("\n", 0, start) + 1, "locations": locations(manifest, start, end)})
+        verified.append(locate(text, manifest, number, quote, start, end, direction))
     needed = set(reader.POLARITIES) if label == "MIXED" else set() if label == "UNRESOLVED" else {label}
     if {entry["direction"] for entry in verified} != needed:
         raise SourceCitationError("The label has no matching set of source citations.")
@@ -157,8 +162,8 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
         data["source_passages"] = catalog
     if proposal is not None:
         data["first_reading"] = {"label": proposal["label"], "reason": proposal["reason"],
-                                 "evidence": [{k: q[k] for k in ("passage", "quote", "direction")}
-                                              for q in proposal["evidence"]]}
+                                 "evidence": [{k: q[k] for k in ("passage", "quote", "direction", "source_id")
+                                               if k in q} for q in proposal["evidence"]]}
     return {"model": session.model, "options": session.options, "format": schema, "think": False,
             "stream": False, "keep_alive": "5m", "system": ROLE + "\n" + instruction,
             "prompt": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}
@@ -229,6 +234,10 @@ def read_component(session, component, text, manifest, parts, budget, row):
         scope = "Selected original excerpts after reading every source block. Other text is outside this view."
     row["decision_spans"] = spans
     row["decision_scope"] = scope
+    if session.plan.get("method") == evidence_audit.METHOD:
+        evidence_audit.adjudicate(session, component, text, spans, scope, prompt,
+                                  lambda *args: locate(text, manifest, *args), row)
+        return
     first = ask_stage(session, component, f"{component}-read", text, spans, manifest, DECIDE, ANSWER, scope)
     row["proposal"] = first
     second = ask_stage(session, component, f"{component}-review", text, spans, manifest,
@@ -253,7 +262,9 @@ def display(result):
         lines.append("No extractable text in: " + ", ".join(result["source_units_without_text"]))
     descriptions = {
         "PROVISIONAL_SOURCE_READING": "The model upheld its reading on challenge",
-        "READERS_DISAGREE": "The challenge did not uphold the first reading",
+        "READERS_DISAGREE": ("The two blind readings differ" if result.get("method") == evidence_audit.METHOD
+                             else "The challenge did not uphold the first reading"),
+        "EVIDENCE_NOT_UPHELD": "The source check found a material gap in the proposed conclusion",
         "UNRESOLVED": "The evidence leaves this question open",
         "NO_PASSAGES_SELECTED": "The model selected no evidence for this question",
         "EVIDENCE_EXCEEDS_SELECTION_LIMIT": "The model found more relevant passages than it could retain",
@@ -266,7 +277,8 @@ def display(result):
             lines.append(row["error"])
         if "decision_scope" in row:
             lines.append("Text considered together: " + row["decision_scope"])
-        for stage, title in (("proposal", "First reading"), ("challenge", "Challenge")):
+        for stage, title in (("proposal", "First reading"), ("challenge", "Challenge"),
+                             ("blind_reading", "Second reading")):
             if stage not in row:
                 continue
             reading = row[stage]
@@ -274,16 +286,24 @@ def display(result):
             for witness in reading["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
                 lines.append(f"  [{place}] {witness['quote']}")
+        if "evidence_audit" in row:
+            lines.append("Evidence check — " + row["evidence_audit"]["reason"])
     return "\n".join(lines) + "\n"
 
 
 def review(original, folder, model=None, port=None, gpu_layers=None, components=None, *,
-           offline=False, passage_bytes=None):
+           offline=False, passage_bytes=None, method=None):
     text, manifest = source(original)
     if not text.strip() or "\ufffd" in text or any(ord(c) < 32 and c not in "\t\n" for c in text):
         raise ValueError("Extraction is empty or contains damaged text. Review the original.")
+    if method not in (None, evidence_audit.METHOD):
+        raise ValueError("Unknown documentary reading method.")
+    method_args = {"method": method} if method is not None else {}
     session = Session(folder, manifest, model, port, gpu_layers, components,
-                      offline=offline, passage_bytes=passage_bytes)
+                      offline=offline, passage_bytes=passage_bytes, **method_args)
+    method = session.plan.get("method")
+    if method not in (None, evidence_audit.METHOD):
+        raise ValueError("Unknown saved documentary reading method.")
     budget = session.plan["passage_bytes"]
     parts = blocks(text, budget)
     rows = []
@@ -300,7 +320,7 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
             row.update(status="INCOMPLETE_READING", error=str(exc))
     incomplete = any(row["status"] in ("INCOMPLETE_READING", "EVIDENCE_EXCEEDS_SELECTION_LIMIT",
                                        "EVIDENCE_EXCEEDS_CONTEXT") for row in rows)
-    return {"schema": "laif.llm-document-review.v1", "source_sha256": manifest["source_sha256"],
+    result = {"schema": "laif.llm-document-review.v1", "source_sha256": manifest["source_sha256"],
             "extracted_sha256": manifest["extracted_text_sha256"], "extractor": manifest["backend"],
             "source_units_without_text": [u["location"] for u in manifest["units"] if u["start"] is None],
             "extraction_limitations": manifest["limitations"], "runtime_plan_sha256": reader.sha(reader.encoded(session.plan)),
@@ -309,3 +329,9 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
             "meaning": "The same local model proposed and challenged each reading. Quoted words and locations were "
                        "verified. Agreement is provisional. Unselected evidence, unread material and silence "
                        "cannot establish that a control is absent."}
+    if method == evidence_audit.METHOD:
+        result.update(method=method,
+                      meaning="The same local model read the source twice without sharing answers. A separate call "
+                              "checked the proposed conclusion against its evidence. Agreement remains provisional. "
+                              "Review the cited scope and any source material the model could not read.")
+    return result
