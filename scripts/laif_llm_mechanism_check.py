@@ -11,7 +11,9 @@ from scripts.laif_llm_evidence_audit import schema
 
 METHOD = "mechanism-check"
 BOUNDED_METHOD = "mechanism-bounded"
-METHODS = (METHOD, BOUNDED_METHOD)
+LINKED_METHOD = "linked-evidence"
+METHODS = (METHOD, BOUNDED_METHOD, LINKED_METHOD)
+BOUNDED_METHODS = (BOUNDED_METHOD, LINKED_METHOD)
 IDS = items({"type": "integer", "minimum": 1}, 4)
 GAPS = schema({"source_ids": items({"type": "integer", "minimum": 1}, 6), "overflow": {"type": "boolean"}})
 FINDING = schema({"result": {"type": "string", "enum": ["FOUND", "OPEN"]},
@@ -79,7 +81,7 @@ def bounded_ids(shape, count):
 
 
 def numbered_request(session, component, text, spans, instruction, shape, scope, request, source_units):
-    if session.plan.get("method") == BOUNDED_METHOD:
+    if session.plan.get("method") in BOUNDED_METHODS and "source_ids" in shape["properties"]:
         shape = bounded_ids(shape, len(source_units))
     payload = request(session, component, text, spans, USAGE + "\n" + instruction, shape, scope=scope)
     data = json.loads(payload["prompt"])
@@ -153,7 +155,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     positive = row["support"]["evidence"]
     negative = []
     if row["restriction"]["evidence"]:
-        bounded = session.plan.get("method") == BOUNDED_METHOD
+        bounded = session.plan.get("method") in BOUNDED_METHODS
         instruction = VERIFY + ("\n" + EFFECT_CHECK if bounded else "")
         shape = BOUNDED_LINK if bounded else LINK
         payload, data = numbered_request(session, component, text, spans, instruction, shape, scope, request, numbered)

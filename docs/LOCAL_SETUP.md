@@ -347,6 +347,8 @@ This experiment reads the source in its original language and explains findings 
 
 Use `--method mechanism-bounded` to constrain the model to the citation IDs in each request and check the effect of a proposed restriction separately from whether it concerns the same control. A requirement to satisfy the terms of a permission cannot by itself supply an express denial. The reader verifies the source offsets and reports incomplete results when the response fails validation.
 
+Use `--method linked-evidence` to ask for exact source citations for each part of a composite component and the provision connecting them. A remedy finding, for example, requires evidence of the protection, its failure and the corrective step that follows. The earlier bounded check is used for components without a linked-evidence prompt. These experimental readings describe the supplied source and leave released scoring and the standard workflow as before.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or

@@ -10,6 +10,7 @@ from scripts import laif_llm_citation_ids as citation_ids
 from scripts import laif_llm_evidence_audit as evidence_audit
 from scripts import laif_llm_claim_scope as claim_scope
 from scripts import laif_llm_mechanism_check as mechanism
+from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations
@@ -247,6 +248,10 @@ def read_component(session, component, text, manifest, parts, budget, row):
         scope = "Selected original excerpts after reading every source block. Other text is outside this view."
     row["decision_spans"] = spans
     row["decision_scope"] = scope
+    if method == linked_evidence.METHOD and component in linked_evidence.CONTRACTS:
+        linked_evidence.adjudicate(session, component, text, spans, scope, prompt,
+                                   lambda *args: locate(text, manifest, *args), row)
+        return
     if method in mechanism.METHODS:
         mechanism.adjudicate(session, component, text, spans, scope, prompt,
                              lambda *args: locate(text, manifest, *args), row)
@@ -319,9 +324,15 @@ def display(result):
                     continue
                 check = row[key]
                 lines.append(f"{title} — {check['reason']}")
+                if "source_roles" in check:
+                    for role, citations in check["source_roles"].items():
+                        title = role.replace("_", " ").capitalize()
+                        evidence = ", ".join(str(witness["source_id"]) for witness in citations)
+                        lines.append(f"  {title} — " + (f"source IDs {evidence}" if evidence else "no cited passage"))
                 for witness in check["evidence"]:
                     place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
-                    lines.extend([f"  [{place}]", witness["quote"]])
+                    source_id = f" Source {witness['source_id']}" if "source_roles" in check else ""
+                    lines.extend([f"  [{place}]{source_id}", witness["quote"]])
         if "relation_checks" in row:
             if "provisional_label" in row:
                 lines.append("Finding — " + row["provisional_label"].lower())
@@ -403,4 +414,9 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
                               "A separate call checked that any proposed restriction addresses the same control. "
                               "Quotes preserve the supplied extraction in its original language. "
                               "Findings are provisional and scoped to the supplied source.")
+    if method == linked_evidence.METHOD:
+        result["meaning"] = ("For supported composite components, the local reader requires separate citations "
+                             "for each part and a passage linking them. Other components use the bounded "
+                             "same-control check. The report describes the supplied source in its original language "
+                             "and the findings remain provisional.")
     return result

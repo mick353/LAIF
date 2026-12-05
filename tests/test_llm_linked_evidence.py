@@ -1,0 +1,84 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import laif_local_read as local
+from scripts import laif_llm_linked_evidence as linked
+from scripts import laif_llm_review as review
+from tests.test_llm_session import LocalRuntime
+
+
+POSITIVE = {"status": "LINKED", "reason": "Unauthorized disclosure activates removal.",
+            "protection": [1], "failure": [2], "operation": [2], "link": [2]}
+NEGATIVE = {"status": "LINKED", "reason": "This group has no removal route after the same disclosure.",
+            "protection": [1], "failure": [3], "operation": [3], "link": [3]}
+OPEN = {"status": "MISSING", "reason": "No remedy in the supplied scope.",
+        "protection": [1], "failure": [], "operation": [], "link": []}
+
+
+class LinkedEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        self.doc = self.folder / "reglas.txt"
+        self.text = ("El operador guarda en reserva la lista de nombres.\n"
+                     "Si se revela un nombre, el titular puede exigir su retiro.\n"
+                     "Tras esa divulgación, el visitante no tiene derecho a exigir el retiro.\n")
+        self.doc.write_text(self.text, encoding="utf-8")
+        self.requests = []
+
+    def run_local(self, *answers, component="Q1.2"):
+        runtime = LocalRuntime()
+        replies = iter(answers)
+
+        def respond(port, endpoint, payload=None):
+            if endpoint != "generate":
+                return runtime(port, endpoint, payload)
+            self.requests.append(payload)
+            return {**runtime.response, "response": json.dumps(next(replies))}
+
+        with patch.object(local, "request", side_effect=respond):
+            return review.review(self.doc, self.folder / "records", runtime.model, 11434, 0, [component],
+                                 passage_bytes=1024, method=linked.METHOD)
+
+    def test_recovery_and_denial_cite_their_separate_linked_provisions(self):
+        result = self.run_local(POSITIVE, NEGATIVE)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual([q["line"] for q in row["support"]["source_roles"]["operation"]], [2])
+        self.assertEqual([q["line"] for q in row["restriction"]["source_roles"]["operation"]], [3])
+        for q in row["evidence"]:
+            self.assertEqual(self.text[q["start"]:q["end"]], q["quote"])
+        data = json.loads(self.requests[1]["prompt"])
+        self.assertNotIn("proposed_control", data)
+        self.assertEqual(self.requests[1]["format"]["properties"]["operation"]["items"]["enum"], [1, 2, 3])
+        with patch.object(local, "request", side_effect=AssertionError("Network used in replay")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_unlinked_protection_and_separate_correction_stay_open(self):
+        proposed = {**POSITIVE, "status": "SEPARATE", "link": []}
+        result = self.run_local(proposed, OPEN)
+        row, = result["components"]
+        self.assertEqual(row["status"], "UNRESOLVED")
+        self.assertNotIn("provisional_label", row)
+        self.assertEqual(row["support"]["source_roles"]["operation"][0]["direction"], "REVIEW")
+        self.assertIn("no cited passage", review.display(result))
+
+    def test_a_valid_quote_cannot_replace_a_missing_part_or_link(self):
+        shape = linked.answer_shape(["protection", "failure", "operation"], 3)
+        for field in ("protection", "failure", "operation", "link"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "every part"):
+                linked.validate({**POSITIVE, field: []}, shape, ["protection", "failure", "operation"], 3)
+        with self.assertRaisesRegex(ValueError, "does not identify"):
+            linked.validate({**POSITIVE, "link": [200]}, shape, ["protection", "failure", "operation"], 3)
+
+    def test_other_components_use_the_existing_bounded_check(self):
+        opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
+                  "reason": "No reversal authority.", "source_ids": []}
+        row, = self.run_local(opened, opened, component="Q3.0")["components"]
+        self.assertEqual(row["status"], "UNRESOLVED")
+        self.assertNotIn("linked_evidence_parts", row)
+        self.assertEqual(self.requests[0]["format"]["properties"]["source_ids"]["items"]["enum"], [1, 2, 3])
