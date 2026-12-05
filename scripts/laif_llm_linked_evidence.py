@@ -11,7 +11,8 @@ METHOD = mechanism.LINKED_METHOD
 VERIFY_METHOD = mechanism.VERIFY_LINKED_METHOD
 TRIGGER_METHOD = mechanism.TRIGGER_LINKED_METHOD
 INDEXED_METHOD = mechanism.INDEXED_LINKED_METHOD
-METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD)
+COMPLETE_METHOD = mechanism.COMPLETE_LINKED_METHOD
+METHODS = (METHOD, VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD)
 
 # These are documentary prompts for existing components, not scoring rules.
 # The last field describes the disputed operation in each direction.
@@ -167,7 +168,7 @@ def bind_indexed_trigger(result, text, spans, numbered, locate):
 
 
 def calibration_gate(session, component, text, spans, scope, request, numbered, cases, locate):
-    indexed = session.plan.get("method") == INDEXED_METHOD
+    indexed = session.plan.get("method") in (INDEXED_METHOD, COMPLETE_METHOD)
     id_field = {"type": "integer", "enum": list(range(len(numbered) + 1))}
     fragment = schema({"source_id": id_field, "text": {"type": "string", "maxLength": 180}})
     evidence = ({"trigger_id": id_field, "response_id": id_field,
@@ -223,13 +224,55 @@ def answer_shape(required, count):
                    "reason": short(250), "link": ids, **{role: ids for role in required}})
 
 
-def validate(value, shape, required, count):
+def validate(value, shape, required, count, *, complete=False):
     value = fields(value, shape)
     for key in (*required, "link"):
         source_ids(value[key], count)
-    if value["status"] == "LINKED" and (not all(value[key] for key in required) or not value["link"]):
+    missing = [key for key in (*required, "link") if not value[key]]
+    if value["status"] != "LINKED" or not missing:
+        return value
+    if not complete:
         raise ValueError("A linked result needs original evidence for every part and the connection.")
-    return value
+    return {**value, "status": "PARTIAL_CHAIN", "attempted_status": "LINKED", "missing_roles": missing}
+
+
+def required_parts(component, positive, parts, target, *, complete):
+    if not complete or component != "Q3.2":
+        return {**parts, "operation": target}
+    action = "The action at issue and its substantially irreversible outcome."
+    if positive:
+        return {
+            "irreversible_action": action,
+            "justification": "A substantive reason or justification required before this particular irreversible action. "
+                             "A consequence, acknowledgement, consent or procedural step is insufficient by itself.",
+            "operation": "The actor's authority or the approval required to take that same action.",
+        }
+    return {
+        "irreversible_action": action,
+        "operation": "An express removal, waiver or denial of the need for justification or approval for this very action. "
+                     "A different action, an available procedure or silence about reasons does not waive a requirement.",
+    }
+
+
+def propose_chain(session, component, text, spans, scope, request, numbered, key, instruction, required, complete):
+    shape = answer_shape(required, len(numbered))
+    payload, data = mechanism.numbered_request(session, component, text, spans,
+                                               instruction + "\n" + CONNECTION, shape, scope, request, numbered)
+    data["required_source_parts"] = required
+    data["link"] = "Original source text showing the parts apply to the same mechanism and case."
+
+    def check(value):
+        return validate(value, shape, required, len(numbered), complete=complete)
+
+    stage = f"{component}-{key}-linked"
+    first = mechanism.ask(session, stage, payload, data, check)
+    if first["status"] != "PARTIAL_CHAIN":
+        return first, None
+    data["missing_roles_in_prior_attempt"] = first["missing_roles"]
+    payload["system"] += ("\nThe earlier response claimed a link but did not supply source IDs for the named fields. "
+                          "Re-examine the original independently for those parts. Use MISSING or SEPARATE if "
+                          "the complete chain is unsupported. Cite passages that actually fill each required role.")
+    return mechanism.ask(session, stage + "-recheck", payload, data, check), first
 
 
 def adjudicate(session, component, text, spans, scope, request, locate, row):
@@ -240,22 +283,22 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
                 "source_id": index}
 
     parts, support, restriction = CONTRACTS[component]
+    method = session.plan.get("method")
+    complete = method == COMPLETE_METHOD
     row["linked_evidence_parts"] = list(parts)
+    if complete:
+        row["linked_evidence_parts"] = list(required_parts(component, True, parts, support, complete=True))[:-1]
     accepted = {}
     cases = {}
     requirements = {}
+    partial = False
     for key, target, instruction, direction in (
         ("support", support, FIND_SUPPORT, "EXPLICIT"),
         ("restriction", restriction, FIND_LIMIT, "CONTRARY"),
     ):
-        required = {**parts, "operation": target}
-        shape = answer_shape(required, len(numbered))
-        payload, data = mechanism.numbered_request(session, component, text, spans,
-                                                   instruction + "\n" + CONNECTION, shape, scope, request, numbered)
-        data["required_source_parts"] = required
-        data["link"] = "Original source text showing the parts apply to the same mechanism and case."
-        answer = mechanism.ask(session, f"{component}-{key}-linked", payload, data,
-                               lambda value: validate(value, shape, required, len(numbered)))
+        required = required_parts(component, key == "support", parts, target, complete=complete)
+        answer, first = propose_chain(session, component, text, spans, scope, request, numbered,
+                                      key, instruction, required, complete)
         citations = {}
 
         def for_role(role):
@@ -269,12 +312,18 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         row[key] = {"result": answer["status"], "reason": answer["reason"],
                     "source_roles": {role: for_role(role) for role in (*required, "link")},
                     "evidence": list(citations.values())}
+        if first is not None:
+            row[key]["recheck"] = {"first_attempt_missing_roles": first["missing_roles"],
+                                   "result": answer["status"]}
+        if answer["status"] == "PARTIAL_CHAIN":
+            partial = True
+            row[key]["reason"] = "The proposed connection lacked source evidence for: " + ", ".join(answer["missing_roles"])
+            row[key]["missing_roles"] = answer["missing_roles"]
         if answer["status"] == "LINKED":
             cases[key] = answer
             requirements[key] = required
             accepted[direction] = row[key]["evidence"]
-    method = session.plan.get("method")
-    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD):
+    if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD):
         checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
         row["proof_verification"] = checks
         for key, result in checks.items():
@@ -285,7 +334,7 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted or unknown:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-    if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD) and accepted:
+    if component == "A.4.2" and method in (TRIGGER_METHOD, INDEXED_METHOD, COMPLETE_METHOD) and accepted:
         directions = {"support": "EXPLICIT", "restriction": "CONTRARY"}
         remaining = {key: case for key, case in cases.items() if directions[key] in accepted}
         gate = calibration_gate(session, component, text, spans, scope, request, numbered, remaining, locate)
@@ -296,7 +345,9 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
         if not accepted:
             row["status"] = "EVIDENCE_NEEDS_REVIEW"
             return
-    if not accepted:
+    if partial:
+        row["status"] = "EVIDENCE_NEEDS_REVIEW"
+    elif not accepted:
         row["status"] = "UNRESOLVED"
     else:
         row.update(status="PROVISIONAL_SCOPE_READING",

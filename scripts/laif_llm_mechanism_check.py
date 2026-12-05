@@ -15,10 +15,11 @@ LINKED_METHOD = "linked-evidence"
 VERIFY_LINKED_METHOD = "linked-evidence-verify"
 TRIGGER_LINKED_METHOD = "linked-evidence-trigger"
 INDEXED_LINKED_METHOD = "linked-evidence-indexed"
+COMPLETE_LINKED_METHOD = "linked-evidence-complete"
 METHODS = (METHOD, BOUNDED_METHOD, LINKED_METHOD, VERIFY_LINKED_METHOD, TRIGGER_LINKED_METHOD,
-           INDEXED_LINKED_METHOD)
+           INDEXED_LINKED_METHOD, COMPLETE_LINKED_METHOD)
 BOUNDED_METHODS = (BOUNDED_METHOD, LINKED_METHOD, VERIFY_LINKED_METHOD, TRIGGER_LINKED_METHOD,
-                   INDEXED_LINKED_METHOD)
+                   INDEXED_LINKED_METHOD, COMPLETE_LINKED_METHOD)
 IDS = items({"type": "integer", "minimum": 1}, 4)
 GAPS = schema({"source_ids": items({"type": "integer", "minimum": 1}, 6), "overflow": {"type": "boolean"}})
 FINDING = schema({"result": {"type": "string", "enum": ["FOUND", "OPEN"]},

@@ -148,6 +148,43 @@ class LinkedEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "linkage"):
             linked.bind_indexed_trigger(invalid, self.text, [], [], None)
 
+    def test_completion_rechecks_an_unsupported_waiver_then_leaves_question_open(self):
+        positive = {"status": "MISSING", "reason": "Procedure and permanent effect are specified.",
+                    "irreversible_action": [1], "justification": [], "operation": [2], "link": []}
+        partial = {"status": "LINKED", "reason": "The model has proposed a waiver.",
+                   "irreversible_action": [1], "operation": [], "link": []}
+        rechecked = {**partial, "status": "MISSING", "reason": "The source leaves a waiver open."}
+        result = self.run_local(positive, partial, rechecked, component="Q3.2", method=linked.COMPLETE_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["status"], "UNRESOLVED")
+        self.assertEqual(row["restriction"]["recheck"]["first_attempt_missing_roles"], ["operation", "link"])
+        self.assertNotIn("provisional_label", row)
+        with patch.object(local, "request", side_effect=AssertionError("Unexpected network during replay")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_express_waiver_does_not_require_separate_positive_justification(self):
+        positive = {"status": "MISSING", "reason": "No required reasons.", "irreversible_action": [1],
+                    "justification": [], "operation": [2], "link": []}
+        negative = {"status": "LINKED", "reason": "The same irreversible act expressly needs no approval.",
+                    "irreversible_action": [1], "operation": [3], "link": [3]}
+        checked = {"restriction": {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                                   "reason": "This is an express approval waiver.", "source_ids": [3]}}
+        row, = self.run_local(positive, negative, checked, component="Q3.2",
+                              method=linked.COMPLETE_METHOD)["components"]
+        self.assertEqual(row["provisional_label"], "CONTRARY")
+        self.assertNotIn("justification", row["restriction"]["source_roles"])
+
+    def test_repeated_partial_opposition_does_not_silently_publish_support(self):
+        partial = {**NEGATIVE, "operation": [], "link": []}
+        checked = {"support": {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                               "reason": "The positive part is linked.", "source_ids": [2]}}
+        row, = self.run_local(POSITIVE, partial, partial, checked,
+                              method=linked.COMPLETE_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertEqual(row["support"]["result"], "LINKED")
+        self.assertIn("operation", row["restriction"]["missing_roles"])
+        self.assertNotIn("provisional_label", row)
+
     def test_other_components_use_the_existing_bounded_check(self):
         opened = {"result": "OPEN", "subject": "panel", "mechanism": "decision reversal", "conditions": "unspecified",
                   "reason": "No reversal authority.", "source_ids": []}

@@ -355,6 +355,8 @@ The `linked-evidence-trigger` follow-up also asks for exact original trigger and
 
 Use `--method linked-evidence-indexed` to select numbered original clauses for the trigger and response. The software copies the exact source text. One clause can supply both parts if it contains the actual condition and what that condition activates.
 
+Use `--method linked-evidence-complete` for a bounded second read when a model asserts a link despite missing source evidence. The report keeps the missing roles and any partial evidence available for review. An unresolved partial chain withholds a one-sided conclusion. For irreversible action it tests substantive justification separately from authority, and looks for an express waiver or denial in the opposing direction.
+
 ## Batch processing
 
 For one case spanning supplied policy, contract, procedure, test, incident or
