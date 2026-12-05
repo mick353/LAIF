@@ -16,7 +16,9 @@ ROUTES_METHOD = mechanism.ROUTES_LINKED_METHOD
 QUALIFIED_METHOD = mechanism.QUALIFIED_LINKED_METHOD
 SCOPED_METHOD = mechanism.SCOPED_LINKED_METHOD
 RECONCILED_METHOD = mechanism.RECONCILED_LINKED_METHOD
-SOURCE_DISPLAY_METHODS = (SCOPED_METHOD, RECONCILED_METHOD)
+RECOVERY_METHOD = mechanism.RECOVERY_LINKED_METHOD
+RECONCILIATION_METHODS = (RECONCILED_METHOD, RECOVERY_METHOD)
+SOURCE_DISPLAY_METHODS = (SCOPED_METHOD, *RECONCILIATION_METHODS)
 QUALIFICATION_METHODS = (QUALIFIED_METHOD, *SOURCE_DISPLAY_METHODS)
 ROUTES_METHODS = (ROUTES_METHOD, *QUALIFICATION_METHODS)
 COMPLETE_METHODS = (COMPLETE_METHOD, *ROUTES_METHODS)
@@ -74,6 +76,17 @@ Find an actual opposing provision for the same protection, action or comparison
 in a stated case. Terms on an available remedy or permission do not show denial.
 An unrelated prohibition cannot close the chain. Use an empty ID list for a
 missing part."""
+FIND_REMEDY_FIRST = """Start from an original rule making a concrete remedy
+available, then trace the triggering adverse event and the protected activity
+or entitlement that event defeats. A single provision can identify the service
+or right, its failure and a remedy. A service schedule or promised transaction
+can supply the protected expectation where the source makes its failure the
+trigger of redress. A remedy rule can state that connection without a separate
+guarantee heading or a formal finding of fault. A complaint, referral or general
+oversight power alone gives no corrective outcome. If multiple remedies have
+support, prefer one with clear original clauses establishing its application
+and any material exclusion to that same remedy. Do not combine exclusions
+from one remedy with unrelated access to another."""
 CONNECTION = """For each field give the IDs of only the numbered source units
 that establish that part. For 'link' give the source IDs showing how the parts
 apply together. Return LINKED only if every part and that connection is actually
@@ -276,7 +289,7 @@ def required_parts(component, positive, parts, target, *, complete, routes=False
 
 
 def propose_chain(session, component, text, spans, scope, request, numbered, key, instruction, required, complete,
-                  *, focus=None):
+                  *, focus=None, index=None, stage_suffix=""):
     shape = answer_shape(required, len(numbered))
     payload, data = mechanism.numbered_request(session, component, text, spans,
                                                instruction + "\n" + CONNECTION, shape, scope, request, numbered)
@@ -293,10 +306,17 @@ def propose_chain(session, component, text, spans, scope, request, numbered, key
                               "An express bar on a remedy for a class still within the protected scope can establish "
                               "a contrary lane. A procedural requirement alone cannot. Cite the appropriate source roles.")
 
+    if index is not None:
+        data["indexed_original_clauses"] = index
+        if stage_suffix:
+            payload["system"] += ("\nFind another operative outcome in the original clauses. Start with the indexed "
+                                  "outcomes outside the unsupported proposal and test their actual conditions. "
+                                  "Return MISSING if no alternative independently closes the chain.")
+
     def check(value):
         return validate(value, shape, required, len(numbered), complete=complete)
 
-    stage = f"{component}-{key}-linked" + ("-scope" if focus else "")
+    stage = f"{component}-{key}-linked" + ("-scope" if focus else "") + stage_suffix
     first = mechanism.ask(session, stage, payload, data, check)
     if first["status"] != "PARTIAL_CHAIN":
         return first, None
@@ -319,7 +339,7 @@ leave a list empty if no applicable unit is selected. Set more_for_review when
 the supplied space or number of references cannot capture a material scope limit."""
 
 
-def qualify_remedy(session, component, text, spans, scope, request, numbered, operation, witness):
+def qualify_remedy(session, component, text, spans, scope, request, numbered, operation, witness, *, stage_suffix=""):
     names = ("eligible_people", "claim_conditions", "deadlines", "excluded_cases")
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
     form = schema({**{key: ids for key in names}, "more_for_review": {"type": "boolean"}})
@@ -335,7 +355,8 @@ def qualify_remedy(session, component, text, spans, scope, request, numbered, op
             source_ids(value[key], len(numbered))
         return value
 
-    selection = mechanism.ask(session, f"{component}-remedy-qualifications", payload, data, validate_qualification)
+    selection = mechanism.ask(session, f"{component}-remedy-qualifications{stage_suffix}", payload, data,
+                              validate_qualification)
     return {"more_for_review": selection["more_for_review"],
             "source_roles": {key: [witness(index, "REVIEW") for index in selection[key]] for key in names}}
 
@@ -395,7 +416,8 @@ OTHER_EFFECT. If linked text is necessary to tell what can happen and it was
 not supplied, use UNCLEAR. Mark the original words that establish the effect."""
 
 
-def check_remedy_effect(session, component, text, spans, scope, request, numbered, direct_ids, *, denial):
+def check_remedy_effect(session, component, text, spans, scope, request, numbered, direct_ids, *, denial,
+                        stage_suffix=""):
     instruction = CHECK_DENIAL_EFFECT if denial else CHECK_REMEDY_ACTION
     expected = "REDRESS_WITHHELD" if denial else "SPECIFIC_REDRESS"
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
@@ -414,10 +436,11 @@ def check_remedy_effect(session, component, text, spans, scope, request, numbere
         return value
 
     stage = "exclusion-effect" if denial else "action-effect"
-    return mechanism.ask(session, f"{component}-remedy-{stage}", payload, data, validate)
+    return mechanism.ask(session, f"{component}-remedy-{stage}{stage_suffix}", payload, data, validate)
 
 
-def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness):
+def reconcile_exclusion(session, component, text, spans, scope, request, numbered, support, focus, witness,
+                        *, stage_suffix=""):
     ids = mechanism.bounded_ids(mechanism.FINDING, len(numbered))["properties"]["source_ids"]
     form = schema({
         "relation": {"type": "string", "enum": ["DENIAL", "TERMS_ONLY", "OUTSIDE_SCOPE", "UNCLEAR"]},
@@ -442,26 +465,26 @@ def reconcile_exclusion(session, component, text, spans, scope, request, numbere
     original_system = payload["system"]
     data["remedy_chain"] = {role: support[role] for role in ("protection", "failure", "operation", "link")}
     data["candidate_exclusion_source_ids"] = focus
-    proposed = mechanism.ask(session, f"{component}-remedy-exclusion", payload, data, validate)
+    proposed = mechanism.ask(session, f"{component}-remedy-exclusion{stage_suffix}", payload, data, validate)
     recovery = None
     active = proposed
     if not grounded(proposed):
         payload["system"] += "\n" + RECHECK_EXCLUSION
-        recovery = mechanism.ask(session, f"{component}-remedy-exclusion-recover", payload, data, validate)
+        recovery = mechanism.ask(session, f"{component}-remedy-exclusion-recover{stage_suffix}", payload, data, validate)
         active = recovery
     checked = None
     relation = "UNCLEAR"
     if grounded(active):
         payload["system"] = (original_system + "\nReconstruct the relationship from source words before "
                              "accepting any candidate link. " + RECHECK_EXCLUSION)
-        checked = mechanism.ask(session, f"{component}-remedy-exclusion-verify", payload, data, validate)
+        checked = mechanism.ask(session, f"{component}-remedy-exclusion-verify{stage_suffix}", payload, data, validate)
         common = set(active["restriction_ids"]).intersection(checked["restriction_ids"], focus)
         if grounded(checked) and active["relation"] == checked["relation"] and common:
             relation = active["relation"]
     direct_effect = None
     if relation == "DENIAL":
         direct_effect = check_remedy_effect(session, component, text, spans, scope, request, numbered,
-                                            checked["restriction_ids"], denial=True)
+                                            checked["restriction_ids"], denial=True, stage_suffix=stage_suffix)
         if not direct_effect["source_ids"] or direct_effect["effect"] == "UNCLEAR":
             relation = "UNCLEAR"
         elif direct_effect["effect"] == "OTHER_EFFECT":
@@ -492,7 +515,7 @@ def bind_chain(answer, required, direction, witness):
             "evidence": list(evidence.values())}
 
 
-def adjudicate(session, component, text, spans, scope, request, locate, row):
+def adjudicate(session, component, text, spans, scope, request, locate, row, *, index=None, stage_suffix=""):
     numbered = units(text, spans, multilingual=True)
     def witness(index, direction):
         unit = resolve(text, spans, numbered, index)
@@ -510,12 +533,12 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
     requirements = {}
     partial = False
     for key, target, instruction, direction in (
-        ("support", support, FIND_SUPPORT, "EXPLICIT"),
+        ("support", support, FIND_REMEDY_FIRST if index is not None else FIND_SUPPORT, "EXPLICIT"),
         ("restriction", restriction, FIND_LIMIT, "CONTRARY"),
     ):
         required = required_parts(component, key == "support", parts, target, complete=complete, routes=routes)
         answer, first = propose_chain(session, component, text, spans, scope, request, numbered,
-                                      key, instruction, required, complete)
+                                      key, instruction, required, complete, index=index, stage_suffix=stage_suffix)
         row[key] = bind_chain(answer, required, direction, witness)
         if first is not None:
             row[key]["recheck"] = {"first_attempt_missing_roles": first["missing_roles"],
@@ -529,7 +552,8 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             requirements[key] = required
             accepted[direction] = row[key]["evidence"]
     if cases and method in (VERIFY_METHOD, TRIGGER_METHOD, INDEXED_METHOD, *COMPLETE_METHODS):
-        checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements)
+        checks = verify_chains(session, component, text, spans, scope, request, numbered, cases, requirements,
+                               stage_suffix=stage_suffix)
         row["proof_verification"] = checks
         for key, result in checks.items():
             result["evidence"] = [witness(index, "REVIEW") for index in result["source_ids"]]
@@ -552,14 +576,20 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
             return
     if component == "Q1.2" and method in QUALIFICATION_METHODS and "EXPLICIT" in accepted:
         scope_check = qualify_remedy(session, component, text, spans, scope, request, numbered,
-                                     cases["support"]["operation"], witness)
+                                     cases["support"]["operation"], witness, stage_suffix=stage_suffix)
         row["remedy_qualifications"] = scope_check
         partial = partial or scope_check["more_for_review"]
         excluded = scope_check["source_roles"]["excluded_cases"]
         focus = [item["source_id"] for item in excluded]
-        if focus and "CONTRARY" not in accepted and method == RECONCILED_METHOD:
+        if index is not None:
+            focus.extend(index["exclusions"])
+            if "CONTRARY" in accepted:
+                focus.extend(cases["restriction"]["operation"])
+                accepted.pop("CONTRARY")
+            focus = sorted(set(focus))
+        if focus and "CONTRARY" not in accepted and method in RECONCILIATION_METHODS:
             compared = reconcile_exclusion(session, component, text, spans, scope, request, numbered,
-                                           cases["support"], focus, witness)
+                                           cases["support"], focus, witness, stage_suffix=stage_suffix)
             row["remedy_exclusion_comparison"] = compared
             if compared["relation"] == "DENIAL":
                 accepted["CONTRARY"] = [witness(index, "CONTRARY")
@@ -589,13 +619,19 @@ def adjudicate(session, component, text, spans, scope, request, locate, row):
                 if overlap:
                     row["unresolved_exclusion_source_ids"] = overlap
                     partial = True
-    if component == "Q1.2" and method == RECONCILED_METHOD and "EXPLICIT" in accepted and not partial:
+    if component == "Q1.2" and method in RECONCILIATION_METHODS and "EXPLICIT" in accepted and not partial:
         support = cases["support"]
         action_ids = list(dict.fromkeys(support["operation"] + support["link"]))
-        action = check_remedy_effect(session, component, text, spans, scope, request, numbered, action_ids, denial=False)
+        action = check_remedy_effect(session, component, text, spans, scope, request, numbered, action_ids,
+                                    denial=False, stage_suffix=stage_suffix)
         row["remedy_action_check"] = {**action, "evidence": [witness(index, "REVIEW")
                                                               for index in action["source_ids"]]}
         partial = action["effect"] != "SPECIFIC_REDRESS" or not action["source_ids"]
+    if index is not None and "CONTRARY" in accepted and "EXPLICIT" not in accepted:
+        denial = check_remedy_effect(session, component, text, spans, scope, request, numbered,
+                                    cases["restriction"]["operation"], denial=True, stage_suffix=stage_suffix)
+        row["remedy_denial_check"] = {**denial, "evidence": [witness(item, "REVIEW") for item in denial["source_ids"]]}
+        partial |= denial["effect"] != "REDRESS_WITHHELD" or not denial["source_ids"]
     if partial:
         row["status"] = "EVIDENCE_NEEDS_REVIEW"
     elif not accepted:

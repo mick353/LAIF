@@ -368,6 +368,54 @@ class LinkedEvidenceTests(unittest.TestCase):
         self.assertNotIn("provisional_label", row)
         self.assertIn("Check what corrective outcome", review.display(result))
 
+    def test_indexed_remedy_keeps_an_exclusion_missed_by_qualification(self):
+        mapped = {"outcomes": [2], "exclusions": [3], "scope": [1], "overflow": False}
+        checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "Same protection and corrective route.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        comparison = {"relation": "DENIAL", "restriction_ids": [3], "relationship_ids": [2]}
+        effect = {"effect": "REDRESS_WITHHELD", "source_ids": [3]}
+        result = self.run_local(mapped, POSITIVE, OPEN, {"support": checked}, scope,
+                                comparison, comparison, effect, ACTION, method=linked.RECOVERY_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "MIXED")
+        self.assertEqual([q["source_id"] for q in row["evidence"] if q["direction"] == "CONTRARY"], [3])
+        with patch.object(local, "request", side_effect=AssertionError("Network used in replay")):
+            self.assertEqual(review.review(self.doc, self.folder / "records", offline=True), result)
+
+    def test_indexed_remedy_looks_past_an_unsupported_complaint(self):
+        self.doc.write_text("Los datos se mantienen bajo reserva.\n"
+                            "Si se divulgan, la persona puede presentar una queja.\n"
+                            "Tras la divulgación, la persona puede exigir la retirada.\n",
+                            encoding="utf-8")
+        mapped = {"outcomes": [3], "exclusions": [], "scope": [1], "overflow": False}
+        complaint = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                     "reason": "The complaint procedure addresses the disclosure.", "source_ids": [2]}
+        checked = {**complaint, "reason": "The source provides a corrective outcome.", "source_ids": [3]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        substitute = {**POSITIVE, "failure": [3], "operation": [3], "link": [3]}
+        result = self.run_local(mapped, POSITIVE, OPEN, {"support": complaint}, scope,
+                                {"effect": "OTHER_EFFECT", "source_ids": [2]}, substitute, OPEN,
+                                {"support": checked}, scope, {"effect": "SPECIFIC_REDRESS", "source_ids": [3]},
+                                method=linked.RECOVERY_METHOD)
+        row, = result["components"]
+        self.assertEqual(row["provisional_label"], "EXPLICIT")
+        self.assertEqual(row["remedy_alternative"]["status"], "RECOVERED")
+        self.assertEqual([q["source_id"] for q in row["remedy_action_check"]["evidence"]], [3])
+
+    def test_essential_index_overflow_withholds_a_firm_remedy(self):
+        mapped = {"outcomes": [2], "exclusions": [], "scope": [1], "overflow": True}
+        checked = {"object": "SAME", "connection": "MATCH", "force": "OPERATIVE",
+                   "reason": "The outcome is explicit.", "source_ids": [2]}
+        scope = {"eligible_people": [], "claim_conditions": [], "deadlines": [],
+                 "excluded_cases": [], "more_for_review": False}
+        row, = self.run_local(mapped, POSITIVE, OPEN, {"support": checked}, scope, ACTION,
+                              method=linked.RECOVERY_METHOD)["components"]
+        self.assertEqual(row["status"], "EVIDENCE_NEEDS_REVIEW")
+        self.assertNotIn("provisional_label", row)
+
     def test_offline_report_export_binds_the_exact_review_and_extraction(self):
         original = self.run_local(POSITIVE, NEGATIVE)
         folder = self.folder / "records"

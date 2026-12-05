@@ -11,6 +11,7 @@ from scripts import laif_llm_evidence_audit as evidence_audit
 from scripts import laif_llm_claim_scope as claim_scope
 from scripts import laif_llm_mechanism_check as mechanism
 from scripts import laif_llm_linked_evidence as linked_evidence
+from scripts import laif_llm_remedy_index as remedy_index
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, Session, SourceCitationError
 from scripts.laif_prepare_reading_source import locations, render
@@ -210,8 +211,45 @@ def ask_stage(session, component, key, text, spans, manifest, instruction, schem
         return session.ask(key + "-source-ids", numbered, lambda answer: verify(answer, source_units))
 
 
+def read_indexed_remedy(session, component, text, manifest, budget, row):
+    spans, indexed = remedy_index.index(text, budget, session, component, prompt, row)
+    if not spans:
+        return
+    scope = "Original excerpts indexed separately for remedies, exclusions and protection scope."
+    row.update(decision_spans=spans, decision_scope=scope)
+    def locate_source(*args):
+        return locate(text, manifest, *args)
+
+    result = {}
+    linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, result, index=indexed)
+    action = result.get("remedy_action_check", {})
+    needs_alternative = (result["support"]["result"] != "LINKED"
+                         or action.get("effect") in ("UNCLEAR", "OTHER_EFFECT"))
+    rejected = {item["source_id"] for item in result["support"]["source_roles"]["operation"]}
+    candidates = sorted(set(indexed["outcomes"]).difference(rejected))
+    if (needs_alternative and candidates and "provisional_label" not in result
+            and not row["remedy_index"]["overflow"]):
+        attempt = {}
+        alternate_index = {**indexed, "outcomes": candidates}
+        linked_evidence.adjudicate(session, component, text, spans, scope, prompt, locate_source, attempt,
+                                   index=alternate_index, stage_suffix="-alternative")
+        restored = "provisional_label" in attempt
+        prior = result if restored else attempt
+        result = attempt if restored else result
+        result["remedy_alternative"] = {"status": "RECOVERED" if restored else "NOT_ESTABLISHED",
+                                        "unretained_attempt": prior}
+    if row["remedy_index"]["overflow"]:
+        result.update(status="EVIDENCE_NEEDS_REVIEW")
+        result.pop("provisional_label", None)
+        result.pop("evidence", None)
+    row.update(result)
+
+
 def read_component(session, component, text, manifest, parts, budget, row):
     method = session.plan.get("method")
+    if method == linked_evidence.RECOVERY_METHOD and component == "Q1.2":
+        read_indexed_remedy(session, component, text, manifest, budget, row)
+        return
     if len(parts) == 1:
         spans = parts
         scope = "Entire extracted text"
@@ -387,6 +425,8 @@ def display(result):
                 lines.append("  Remedy action check — The original words identify a corrective outcome or a route to request it.")
             else:
                 lines.append("  Remedy action check — Check what corrective outcome the cited process can actually provide.")
+        if row.get("remedy_alternative", {}).get("status") == "RECOVERED":
+            lines.append("  An alternative corrective provision passed the source checks.")
         if "remedy_qualifications" in row:
             lines.append("  Remedy conditions in the supplied source")
             for role, witnesses in row["remedy_qualifications"]["source_roles"].items():
