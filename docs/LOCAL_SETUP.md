@@ -111,7 +111,7 @@ records with no model and no network. It is refused if a record was edited or
 the request differs in any way. The output's `method` block names the backend
 and how the model identity was established.
 
-The standard reader is the default. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
+The standard reader is the default. An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
 
 ### Scan a whole document for one question
 

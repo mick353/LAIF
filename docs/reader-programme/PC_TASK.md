@@ -1,5 +1,18 @@
 # PC task: measure the real local model
 
+## Current request (update this section for each PC round)
+
+Round 2, 2026-12-05.
+- Run packets D and E with `--reading-profile directed` only, keeping the same
+  model and pass marks.
+- Use output names `*-directed.*` and the results folder
+  `docs/research/reader-benchmark-20261205-directed/`.
+- Skip the standard and scope-focused runs. Those were measured in round 1
+  (#194), and their code is unchanged.
+- Step 4 (smaller model) applies only if a server is already running.
+
+## Standing procedure
+
 For a Claude Code or Codex session running on the owner's PC in the LAIF
 checkout. Do not change reader or detector code. Do not open
 `docs/research/heldout-round-*/` labels.

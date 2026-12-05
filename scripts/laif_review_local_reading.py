@@ -38,7 +38,8 @@ def review(record, path, dossier=None):
     method = record["method"]
     payload = reader.make_payload(cid, passage, method["model"], method["options"],
                                   protocol=method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
-    if (method.get("system_prompt_sha256") != reader.sha(reader.INSTRUCTION.encode()) or
+    protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
+    if (method.get("system_prompt_sha256") != reader.sha(reader.instruction_for(protocol).encode()) or
             method.get("request_sha256") != reader.sha(reader.encoded(payload))):
         raise ValueError("The recorded request does not match this source, component, model and prompt.")
     opinion = record["reading"]
