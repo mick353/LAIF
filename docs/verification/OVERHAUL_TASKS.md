@@ -1,5 +1,11 @@
 # Overhaul delivery record
 
+## Evidence reader programme
+
+The whole-document reader continues [Claude's evidence-first design](https://github.com/mick353/LAIF/blob/f20eb2d42a88634f9717cdabdc29f3573e2cb4da/docs/reader-programme/PLAN.md). Its current PC route runs the existing local reader over every readable window for every requested component and replays verified receipts against the original. [Command and limits](../LOCAL_SETUP.md#read-an-entire-document-using-the-local-model)
+
+The PC draft adds a document-level LLM reading and a second call challenging the proposal. Larger inputs use source-wide model selection and exact excerpts. The report preserves disagreements, unselected passages and incomplete calls. Engineering owns local implementation and verification in PR #182. Unfamiliar-source evaluation, semantic review and the hosted integration have separate evidence and release decisions.
+
 ## 4 December reading work
 
 | Work | Owner | Status and next check |

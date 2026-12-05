@@ -261,7 +261,7 @@ For `.docx` and PDF files, choose an installed optional extractor. For example, 
 ```bash
 python3 -m venv .venv
 # Activate the environment using the command appropriate to your operating system.
-python -m pip install python-docx pypdf
+python -m pip install python-docx "pypdf[crypto]"
 python scripts/laif_process_document.py /path/to/policy.docx --extractor python-docx
 python scripts/laif_process_document.py /path/to/policy.pdf --extractor pypdf
 ```
@@ -300,6 +300,108 @@ py -3 -X utf8 scripts/laif_reading_structure.py policy.md --assessment review/po
 `Q3.0` concerns changing an earlier decision. Use `A.1.0` for explanations of a decision or output. The reader prints each saved quotation with its enclosing text and neighbouring lines. Look for the person who holds the power, the action they may take and any exception. A report can quote an exact sentence and still draw the wrong conclusion from it.
 
 The command verifies the original bytes, the assessed reading text, and every selected quotation's wording, line, offsets and digest before displaying any passages. When the source was held for verification, the output identifies the passages as leads for checking the original. An empty list means the component has no saved quotations. Add `--json` for a machine-readable record with source, assessment and method identities. For PDFs, the reader can recover physical page numbers when the two extracts differ only in whitespace at page breaks. Other exact replays use extracted line numbers if native locations cannot be verified. If the assessed text cannot be reproduced, the command reports the mismatch.
+
+## Read an entire document using the local model
+
+The experimental whole-document reader accepts TXT, Markdown, native Word DOCX and text-bearing PDF. It examines every bounded, readable passage for each requested component. It does not use the automatic assessment's vocabulary to decide which passages get examined. The default is all 24 components. Start by seeing how many model calls the document will require:
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py plan policy.docx
+py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/policy-reading --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
+```
+
+The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
+
+The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. A long single line may exceed the window limit. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
+
+### Ask the model to interpret the document and challenge its answer
+
+Use **consult** for a documentary opinion that brings different sections together. It uses the installed local Ollama model. The first reading explains the component in the source's own terms. A second call to the same model tries to disprove the answer using the source. Both explanations and their verified quotations appear together. Run all 24 questions, or select a smaller scope with repeated `--component` options.
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-consult --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-consult
+```
+
+Add `--json` for structured output. Repeating the original command reuses accepted calls and retries unfinished work. Offline replay needs the original file and the saved local folder. The folder contains the document passages sent to the model and its responses. Keep it with the private source.
+
+Add `--report-dir <new-folder>` to either consultation command to save the readable report, the structured reading and the exact extracted text. The completed export includes `export.json`, which lists the hashes and reading status. A report can preserve unresolved or incomplete results. The original file and the saved model records are still needed to replay the reading.
+
+The model receives the whole extracted text when it fits. For a longer document it reads every block for each question, selects verbatim anchors including possible exceptions, then considers their surrounding passages together. Even an unbroken paragraph is split when needed. The final record shows the exact ranges considered together and identifies excessive evidence, missing readings and disagreements. If a quoted phrase cannot be located uniquely, the model can make one fresh selection from numbered source units. The program inserts the exact selected text and retains the rejected attempt. A model can select the wrong unit, overlook an important provision or make the same interpretation error twice. An unresolved question or empty selection warrants checking the original. A file supplied separately or an unextractable page requires separate review. This experimental PC command produces documentary opinions alongside the established assessment.
+
+### Compare blind readings and check the cited evidence
+
+Add `--method evidence-audit` to **consult** for two readings that do not see each other's answers. Both use the installed local model. Each cites numbered source units separately for a rule that supplies the control and a provision that expressly withholds it. The program derives the label from those directions. A different answer between readings is visible in the report. When both readers reach the same firm label, the model checks the proposal against its cited text and surrounding source. A material gap in that check withholds the provisional finding.
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-audit --model YOUR_INSTALLED_TAG --method evidence-audit
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-audit
+```
+
+Use `--method evidence-audit-v2` to check whether matching labels refer to the same actor, power and conditions, and keep whole extracted lines around selected evidence in longer documents. If the required lines exceed the reading budget, LAIF reports incomplete coverage. The cited text can contain both a rule and its express exception. The check must support each direction.
+
+The `evidence-audit-v3` option adds a shorter final evidence check that only asks about directions the proposal actually asserts.
+
+Use a new evidence folder for each method. Replay uses the method recorded in that folder. The second pass uses the same model in a separate call, so the two can share the same blind spots. The report shows the readings, quotations and evidence check, including findings whose citations do not support their full scope. When reading an extract, provide any external clauses or evidence needed to interpret it.
+
+### Check whether a provision applies to the control
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-claims --model YOUR_INSTALLED_TAG --method claim-scope
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-claims
+```
+
+This experiment first extracts the actor, action, object, force and conditions of specific provisions. A second call to the same local model checks each proposition against the original numbered text and the named LAIF component. It can distinguish a rule that establishes the control, an express exception, a different control and context. An overlooked provision that could change the finding is shown for review. An unreadable PDF page withholds a document-level finding. The report displays the proposed propositions, exact citations and the reasons for each classification. Use a new evidence folder so replay can recover the saved method.
+
+Use `--method claim-source-force` to have the checker identify and report the original clause's force when the extraction mistook a duty for a prohibition or another category. This keeps the first reading and its correction visible.
+
+Use `--method claim-source-only` to give the checker the source groups without the initial model’s paraphrases. The human-readable report shows the evidence check and original text. The JSON also retains the initial propositions for audit.
+
+### Read a document in its original language
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py consult policy.txt .local-evidence/policy-mechanisms --model YOUR_INSTALLED_TAG --method mechanism-check
+py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.txt .local-evidence/policy-mechanisms
+```
+
+This experiment reads the source in its original language and explains findings in English. It searches separately for evidence establishing the requested control and an express restriction. A third model call checks whether a proposed restriction actually targets that control. The review shows the original words and locations even when the interpretation is open or withheld. New citation units recognize additional punctuation and numbered headings without transliterating the source. TXT and Markdown input must be UTF-8. Word and PDF depend on the extracted text, and visual ordering or missing scanned text requires review of the original. Working in one language or jurisdiction does not establish accuracy in another.
+
+Use `--method mechanism-bounded` to constrain the model to the citation IDs in each request and check the effect of a proposed restriction separately from whether it concerns the same control. A requirement to satisfy the terms of a permission cannot by itself supply an express denial. The reader verifies the source offsets and reports incomplete results when the response fails validation.
+
+Use `--method linked-evidence` to ask for exact source citations for each part of a composite component and the provision connecting them. A remedy finding, for example, requires evidence of the protection, its failure and the corrective step that follows. The earlier bounded check is used for components without a linked-evidence prompt. These experimental readings describe the supplied source and leave released scoring and the standard workflow as before.
+
+Add `--method linked-evidence-verify` to check a completed chain in a separate call using the same installed model. That check sees the original text and candidate citation IDs, and assesses the object, the connection and what the rule actually establishes. A proposed chain whose verification remains uncertain is referred for review.
+
+The `linked-evidence-trigger` follow-up also asks for exact original trigger and response fragments on the calibration threshold question (A.4.2). An ordinary measurement or comparison cannot supply both parts. A linked proposal without both source fragments remains for review.
+
+Use `--method linked-evidence-indexed` to select numbered original clauses for the trigger and response. The software copies the exact source text. One clause can supply both parts if it contains the actual condition and what that condition activates.
+
+Use `--method linked-evidence-complete` for a bounded second read when a model asserts a link despite missing source evidence. The report keeps the missing roles and any partial evidence available for review. An unresolved partial chain withholds a one-sided conclusion. For irreversible action it tests substantive justification separately from authority, and looks for an express waiver or denial in the opposing direction.
+
+Use `--method linked-evidence-routes` to review an available procedure for requesting a specific remedy after a failure. Eligibility rules and the claim lead-in can establish access to a procedure. The report keeps that scope distinct from an award, and from channels that merely take a complaint.
+
+Use `--method linked-evidence-qualified` to show original eligibility, deadline and exclusion passages alongside a linked remedy finding. Where further material conditions need review, the method withholds the headline. This is a bounded selection of source clauses.
+
+Use `--method linked-evidence-scoped` to withhold a remedy headline when an apparent source exclusion is also identified as operative in the opposing review but the review cannot complete the link. The report marks candidate exclusions as leads until the relation is verified.
+
+For this method's remedy question, the plain-text report uses original quotations and shows the outcome of the evidence checks. Model-generated explanations remain in the structured audit record for troubleshooting. Consult the original quoted conditions for eligibility, deadlines and exclusions.
+
+Use `--method linked-evidence-reconciled` to check whether an apparent exception changes the same remedy. It requires original clauses from both the remedy and the candidate exception for any firm disposition. The exclusion can rely on a failure condition inherited from the remedy rule. If a comparison lacks one of its citations, the reader rechecks it once. The finding stays open for review when the model checks disagree on the effect or cited exclusion.
+
+A check of the exclusion wording distinguishes express denial of relief from a statement about fault or responsibility. A class outside the original protection can be identified from the scope of that protection. Restriction passages and their review status remain visible.
+
+The reader also checks whether the cited action gives a specific corrective outcome or a route to request it. A complaint or oversight procedure whose corrective outcome is unclear stays open for review.
+
+For the remedy question, `--method linked-evidence-recovery` checks inconclusive readings and one-sided findings on longer sources against separate indexes of relief, exclusions and scope. It traces an original remedy back to its triggering failure and can check an alternative once. The report marks material provisions that could not be fully reviewed. A finding applies to the cited reading of the supplied text.
+
+For a large index, the reader can narrow groups of original provisions before the joint check. Each group can retain an exclusion whose related remedy is in a different group. The saved reading preserves the original index and group selections.
+
+The exclusion check distinguishes a rule that makes relief unavailable from a rule that removes an entitlement to a specific remedy. Other remedies or discretionary relief can still be available.
+
+Use the experimental `--method linked-evidence-recovery` with `consult` for a second look at remedy clauses. The reader searches separate source blocks for concrete outcomes, exclusions and the scope of the protection. It can retry with smaller blocks if the initial call exceeds the model's input budget. It checks that an exclusion and an available remedy concern the same relief. For short sources with a verified remedy and a disputed exclusion, it looks again for clauses addressing that specific benefit. An actor's express inability to offer a particular remedy can appear as a source lead when the component reading stays open. A review referral identifies evidence to check and does not amount to a finding.
+
+Add `--report-dir PATH` to export `reading.json`, `source.txt`, a plain-text report and file hashes. In the private Research Workspace, open the PC reading view and select `reading.json` and `source.txt` from the same export. The Workspace checks the exact words and locations against the extracted source. Replay the PC records with `consult-replay` to reproduce the original review using the existing archive.
 
 ## Batch processing
 
