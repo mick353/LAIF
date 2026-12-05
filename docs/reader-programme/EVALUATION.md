@@ -1,0 +1,68 @@
+# Scoring a reader against a sealed packet
+
+Every reader version is scored the same way, whatever produced its answers:
+keyword rules, the local model, a hosted model or replay. The scorer never
+runs a reader. Pass marks live inside the sealed packet, so they cannot be
+changed after a run.
+
+The scorer and the importer use only the Python standard library.
+
+```bash
+python3 scripts/laif_reader_eval.py PACKET.json TEXTS.jsonl PREDICTIONS.jsonl \
+  --expect-packet-sha256 <digest recorded when the packet was sealed> --out RESULT.json
+```
+
+## Inputs
+
+- **Packet** (`laif.reader-eval-packet.v1`). Each row has:
+  - `id`, `component` and `input_sha256`;
+  - one or more annotator `labels`, each with `annotator`, `label` and
+    optional `evidence` (`{"support"|"contrary": [[{start, end, sha256}, ...] alternatives]}`);
+  - an `adjudicated` label when the annotators disagree;
+  - optional `strata`, such as domain, document type or jurisdiction.
+
+  The packet also carries `pass_marks`.
+- **Texts** (`{id, text}` JSONL). The exact passages, materialized locally from
+  pinned sources and checked against `input_sha256`. Publisher text is not
+  committed.
+- **Predictions** (`{id, component, input_sha256, label, witnesses}` JSONL).
+  `label` is EXPLICIT, CONTRARY, MIXED, UNRESOLVED or REVIEW. Each witness is
+  `{polarity: support|contrary, start, end, quote}`.
+
+  The scorer treats a prediction as unavailable, and as a miss, when:
+  - it is missing;
+  - its id is duplicated;
+  - its hash or component is wrong;
+  - it carries an error.
+
+## Metrics
+
+Each metric is reported with its count, denominator and a 95% Wilson interval,
+overall and per stratum.
+
+| Metric | Meaning | Proposed pass mark (decision D1) |
+|---|---|---|
+| `decisive_recall` | Stated provisions (explicit, contrary or mixed) labelled correctly | ≥ 0.90 |
+| `wrong_firm_rate` | Firm directional answers that were wrong | ≤ 0.02 |
+| `not_stated_precision` | "Not stated" answers that were right | ≥ 0.95 |
+| `exact_quote_rate` | Emitted witnesses that are byte-exact at their offsets | 1.00 |
+| `grounded_decisive_rate` | Correct decisive answers whose witnesses cover the reference evidence | reported |
+| `review_rate`, `unavailable_rate` | Held for review; failed or missing | reported (can carry a mark) |
+| `exact_match_rate` | All labels | reported |
+
+When a row has two or more annotators, raw agreement and Cohen's kappa for the
+first two are reported before adjudication.
+
+## Existing studies
+
+`scripts/laif_reader_eval_import.py` converts existing material into this
+format:
+
+- `packet` converts packets in the D/E layout.
+- `replay` converts `replay_rules.py`/`replay_external.py` results for one
+  route. A gated result becomes REVIEW.
+
+Converting the held-out replay of packets D and E reproduced every published
+exact-match count for all three revisions on both routes (1 December record).
+Packets A–E are development material. Scores on them are not held-out
+evidence.

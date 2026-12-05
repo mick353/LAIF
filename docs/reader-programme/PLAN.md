@@ -102,6 +102,8 @@ The model choice can change later without changing anything else.
 
 ## 4. Evaluation programme
 
+Scoring tool and packet format: [EVALUATION.md](EVALUATION.md).
+
 Better development scores never count as proof.
 
 - **Pools.**

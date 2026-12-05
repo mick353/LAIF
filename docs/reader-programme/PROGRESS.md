@@ -29,7 +29,7 @@ Token economy:
 
 ## Current state
 
-As of 2026-12-05. Main is at `42b3cdc`.
+As of 2026-12-05. Main is at `a12f837` (#183 merged the plan and tracker).
 
 - **Active agent:** Claude, from 2026-12-05, until handed back.
 - **Open reader PRs:**
@@ -47,6 +47,7 @@ As of 2026-12-05. Main is at `42b3cdc`.
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P6 Held-out round | Not started | Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
+| P6 tooling | Done (this PR) | `scripts/laif_reader_eval.py` scores any reader against a sealed packet with pass marks, intervals, strata and annotator agreement ([guide](EVALUATION.md)). Reproduces the published D/E held-out counts exactly. |
 | P7 Ship | Not started | — |
 
 - **Main gaps against the goal:**
@@ -54,6 +55,9 @@ As of 2026-12-05. Main is at `42b3cdc`.
   - Most work covers remedies (Q1.2) and a few components, not all twelve.
   - No laptop-sized model has been tested.
   - No independent held-out round has been run.
+- **Environment limit:** the Claude cloud sandbox cannot reach Hugging Face,
+  Ollama or other model hosts. Model runs happen on the owner's PC, through
+  Codex or the owner.
 - **Gate:** Codex reports a full Windows gate on `17b0f6c` (#182), with 889
   tests passing and 2 skipped. This was not rerun here.
 
@@ -64,7 +68,11 @@ As of 2026-12-05. Main is at `42b3cdc`.
 - [x] P0: Plan and progress files.
 - [ ] Owner: answer decisions D1–D4 below. Work can start before then, but P4
   and P6 cannot end without the answers.
-- [x] Put the plan and tracker on main (docs-only PR from `claude/provision-reader-heldout`).
+- [x] Put the plan and tracker on main (#183).
+- [x] P6 tooling: common scorer with sealed pass marks (`laif_reader_eval.py`).
+- [ ] P3: reader backend interface. Ollama stays the default; add an OpenAI-compatible adapter (llama.cpp server, LM Studio, vLLM, opt-in hosted) and replay. Test it with a stub server, because this cloud sandbox cannot reach model hosts.
+- [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
+- [ ] PC (needs the model): score #182 and the released local reader on the development pool with `laif_reader_eval.py`, after converting their outputs.
 - [ ] Semantic review of #182 at `17b0f6c` (owner). It is the closest existing implementation of L2/L3.
 - [ ] P1: Inventory what `document_units.py`, `source_spans.py` and
   `provision_reader.py` already provide for structure (lists, lead-ins,
@@ -103,3 +111,4 @@ As of 2026-12-05. Main is at `42b3cdc`.
 | 2026-12-01 | Claude | Plan and progress files; entry-doc links | — | `claude/provision-reader-heldout` (this commit) |
 | 2026-12-05 | Claude | Caught up on Codex work (#165, #177, #178, #180, #181 merged; #182 open); updated phase table | Tracker still not on main | `claude/provision-reader-heldout` (this commit) |
 | 2026-12-05 | Claude | Took over; plan, tracker and held-out replay moved to main in a docs-only PR | Next: P3 backend interface | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Common reader scorer and importer, tests, EVALUATION.md | Next: P3 backend interface | `claude/provision-reader-heldout` |
