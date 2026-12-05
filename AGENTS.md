@@ -2,7 +2,7 @@
 
 **Current verified state:** See [CURRENT.md](docs/verification/CURRENT.md) for the dated repository, Site and acceptance checkpoint. Consult the [verification index](docs/verification/INDEX.md) for historical evidence. Recheck live Git/PR and deployment state before release claims; main remains authoritative.
 
-**Evidence reader programme:** Claude and Codex alternate on this work. Read [PROGRESS.md](docs/reader-programme/PROGRESS.md) first (design in [PLAN.md](docs/reader-programme/PLAN.md)), and update it in every reader PR and before stopping.
+**Evidence reader programme:** Claude and Codex alternate on this work. Read [PROGRESS.md](docs/reader-programme/PROGRESS.md) first (design in [PLAN.md](docs/reader-programme/PLAN.md)), and update it in every reader PR and before stopping. While changing reader code, do not open held-out packet labels (`docs/research/heldout-round-*/`) until that round is scored.
 
 ## Local working folders
 

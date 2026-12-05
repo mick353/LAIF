@@ -8,7 +8,7 @@ nothing from `.local-evidence/`.
 Packets D and E are development material. These runs measure fit on known
 passages, not held-out accuracy.
 
-The pass marks are the proposals in `pass-marks-proposed.json` (decision D1).
+The pass marks are in `pass-marks.json` (decision D1, adopted 5 December 2026).
 
 ## 1. Recover the exact passages (packet D, then the same for E)
 
@@ -27,7 +27,7 @@ substitute text.
 ## 2. Convert the labels into a sealed evaluation packet
 
 ```powershell
-py -3 -B -X utf8 scripts/laif_reader_eval_import.py packet "$packet/packet.json" "$d/eval-packet.json" --annotator packet-d-evaluator --title "Packet D development" --pass-marks docs/reader-programme/pass-marks-proposed.json
+py -3 -B -X utf8 scripts/laif_reader_eval_import.py packet "$packet/packet.json" "$d/eval-packet.json" --annotator packet-d-evaluator --title "Packet D development" --pass-marks docs/reader-programme/pass-marks.json
 ```
 
 The command prints the packet digest. Use it as `$digest` below.

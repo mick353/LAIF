@@ -67,18 +67,21 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P0: Held-out replay of baseline, #151 and candidate
   ([report](../research/operative-proficiency-20261129/provision-reader/heldout/REPORT.md)).
 - [x] P0: Plan and progress files.
-- [ ] Owner: answer decisions D1–D4 below. Work can start before then, but P4
-  and P6 cannot end without the answers.
+- [x] Decisions D1–D5 recorded (2026-12-05).
 - [x] Put the plan and tracker on main (#183).
 - [x] P6 tooling: common scorer with sealed pass marks (`laif_reader_eval.py`).
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
-- [ ] P6 prep: assemble held-out round 1 sources and annotator-1 labels. Seal them before any run, and leave the second-annotator slot open (D3).
-- [ ] **PC (needs the model): follow [PC_RUNBOOK.md](PC_RUNBOOK.md)** on packets D and E with `qwen3.8:27b-q8_0`, standard and scope-focused profiles, then one laptop-sized model through `--backend server`. Record the metrics here. (`laif_reader_benchmark.py` is ready and tested against a stub server.)
+- [ ] P6 prep: assemble held-out round 1 under D3/D4.
+  - Claude selects the sources and writes annotator-1 labels.
+  - Codex labels blind.
+  - The packet is sealed before any run.
+  - **Builder rule:** no session may read `docs/research/heldout-round-1/` labels while changing reader code, until the round is scored.
+- [ ] **PC (needs the model): follow [PC_RUNBOOK.md](PC_RUNBOOK.md).** The PC is not reachable from cloud sessions yet: the Remote Control list has no LAIF folder, and the PC offers none to cloud sessions. The owner must add the LAIF checkout in the Claude desktop app (Settings, Claude Code, Remote Control). Alternatively, Codex or a Claude session running on the PC can do this step. on packets D and E with `qwen3.8:27b-q8_0`, standard and scope-focused profiles, then one laptop-sized model through `--backend server`. Record the metrics here. (`laif_reader_benchmark.py` is ready and tested against a stub server.)
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
-- [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. **Owner semantic sign-off needed** on the NOT_STATED_IN_DOCUMENT wording and rule (whole text read, no window stated or withheld) before it appears in any report.
+- [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. Wording approved for records (D5); report use gated on held-out precision.
 - [ ] P2: same record for consult sessions (#182 outputs), and a 24-component roll-up across scans.
 - [ ] P1: Word automatic list numbering and unmarked clause captions in the structure trace (`laif_reading_structure.py`). PDF visual hierarchy follows.
 - [ ] P4: adopt the PLAN section 3 status set (established, excluded, qualified, not stated, needs review) for consult and scan outputs. This needs semantic review.
@@ -88,10 +91,11 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 
 | ID | Question | Recommendation | Status |
 |---|---|---|---|
-| D1 | Pass marks (PLAN §4) | As proposed | Open |
+| D1 | Pass marks | **Adopted 2026-12-05** (Claude, under the owner's delegation "make the decisions"). Marks: stated-provision recall ≥ 0.90, wrong firm answers ≤ 2%, exact quotes 100%, "not stated" precision ≥ 0.95, review holds ≤ 10% (added because the owner rejects "can't tell" as an outcome). File: `pass-marks.json`. Each held-out packet seals a copy. | Decided |
 | D2 | Default reader backend | **Decided 2026-12-05 by the owner.** Local by default: Ollama or a local chat-completions server. Once the core reader works, add an opt-in bring-your-own cloud AI backend with these rules: the user's key in an environment variable; an explicit per-run notice that the document leaves the machine; sealed records; each provider and model scored against the pass marks before it is called supported. The no-external-AI-API test is then narrowed to that one adapter, off by default and never used by the gate. | Decided |
-| D3 | Second annotator source | Owner to name | Open |
-| D4 | Domains for held-out round 1 | AI governance, public administration, finance/consumer, health, organisational policy | Open |
+| D3 | Annotators | **Decided 2026-12-05** (Claude, delegated). Annotator 1 is Claude. Annotator 2 is Codex, working blind to annotator 1's labels. The owner adjudicates disagreements, or spot-checks them when unavailable. Reports must say these are AI annotators. Agreement figures are AI–AI agreement, not human reliability. An independent human annotator remains desirable before any external accuracy claim. | Decided |
+| D4 | Held-out round 1 domains | **Decided 2026-12-05** (Claude, delegated). Six domains: AI governance (organisational AI policies, frameworks, model or system cards); public-service decision and appeal procedures; consumer finance and complaints; health and care governance; employment and workplace policy; privacy notices. Several jurisdictions, English only in round 1. About 60 passage–component judgments, balanced across stated, withheld, mixed and not stated. | Decided |
+| D5 | "Not stated" wording in coverage records | **Approved for coverage records 2026-12-05** (Claude, delegated), with the boundary sentence unchanged. It appears in LAIF's main reports only after a held-out round shows "not stated" precision ≥ 0.95. | Decided |
 
 ## Known risks
 
@@ -121,3 +125,4 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude | Merged #182 after full gate (907 OK); consult sessions run through local servers | Next: per-component coverage record (P2) | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #189 (consult via local servers); added coverage record from scans | Consult coverage record; owner sign-off on NOT_STATED wording | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Merged #190 (coverage record); added one-command benchmark and PC runbook | Real-model benchmark must run on the PC | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Decided D1, D3, D4, D5 under owner delegation; adopted pass marks | PC run blocked: no LAIF Remote Control folder | `claude/provision-reader-heldout` |
