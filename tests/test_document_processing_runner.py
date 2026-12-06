@@ -1473,13 +1473,19 @@ If you are having difficulties with accessing this document, please email: suppo
             self.assertIn("low-confidence trace only", prompt)
 
     def test_phase_3z_no_external_ai_api_network_patterns_added(self) -> None:
+        # Decision D2 (2026-12-05): the one opt-in bring-your-own cloud adapter and its loopback-stub test are the
+        # only exceptions, and only for their own provider's name. Everything else stays free of external AI calls.
+        adapter = (REPO_ROOT / "scripts" / "laif_cloud_backend.py", REPO_ROOT / "tests" / "test_cloud_backend.py")
         haystack = "\n".join(
             path.read_text(encoding="utf-8")
             for root in (REPO_ROOT / "scripts", REPO_ROOT / "tests", REPO_ROOT / "laif_engine")
-            for path in root.rglob("*.py")
+            for path in root.rglob("*.py") if path not in adapter
         ) + (REPO_ROOT / "assessment_engine.py").read_text(encoding="utf-8")
         forbidden = ("op" + "enai", "anth" + "ropic", "gem" + "ini", "google" + ".generativeai", "requests" + ".post", "ht" + "tpx", "urllib" + ".request")
         self.assertFalse(any(token in haystack for token in forbidden))
+        for path in adapter:
+            text = path.read_text(encoding="utf-8")
+            self.assertFalse(any(token in text for token in forbidden if token != "anth" + "ropic"), path.name)
 
 
     # ── Usability review 2026-09 regressions ─────────────────────────────
