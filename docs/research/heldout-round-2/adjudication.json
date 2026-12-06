@@ -1,0 +1,9 @@
+{
+  "H007": {"label": "MIXED", "note": "The right to the reasoning is granted, and a separate sentence states those rights may be limited by a national-security exemption. As with agreed rows H016 and H017, a stated power to limit the same function is contrary evidence."},
+  "H018": {"label": "EXPLICIT", "note": "A copy of one's own information can be requested at any time. The secrecy sentence bounds how open the office can be but states no refusal or withholding, so it is a condition, not contrary evidence."},
+  "H021": {"label": "UNRESOLVED", "note": "The passage tells the appellant whom to contact for information and documents but does not say they will be provided or refused. Directions on where to ask do not by themselves establish access."},
+  "H028": {"label": "CONTRARY", "note": "Permission to make a claim does not by itself establish enforceable protection, and the passage expressly says the Court's recommendation is not legally binding on the employer."},
+  "H037": {"label": "UNRESOLVED", "note": "The passage says when a dismissal may be unfair and bars claiming redundancy as well, a different route. It presupposes a claim but states no remedy, so the function is neither established nor ruled out."},
+  "H055": {"label": "UNRESOLVED", "note": "The bar on appeal does not bar the separate review route, and permission to request a review does not by itself establish a power to change the decision."},
+  "H056": {"label": "UNRESOLVED", "note": "The bar on a second review limits one route; the passage does not say whether a decision can or cannot be revised, so revision is neither established nor ruled out."}
+}
