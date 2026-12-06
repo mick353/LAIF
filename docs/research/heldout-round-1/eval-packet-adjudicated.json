@@ -1,0 +1,2646 @@
+{
+  "combined_from_sha256": "8434b309afc61fa2a135014e7a883d98377d965fe99c2510fe491f39b7be11dd",
+  "converted_from_sha256": "62a27c537b03c26b49d4fa1147624b368657e314cf64d9f4a58412ce12528c06",
+  "pass_marks": {
+    "decisive_recall": 0.9,
+    "exact_quote_rate": 1.0,
+    "not_stated_precision": 0.95,
+    "review_rate": 0.1,
+    "wrong_firm_rate": 0.02
+  },
+  "rows": [
+    {
+      "component": "A.1.0",
+      "id": "H001",
+      "input_sha256": "27d5c597e64769a77df66444844ca93814332a4143fe1c11ad190acfd805ee46",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 559,
+                  "sha256": "6e35064c4aa75c85e65b42ce2b8b2eb0f84f5b14705669cdc2a0f2db978af0fc",
+                  "start": 406
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 462,
+                  "sha256": "a0b6e417417fd50b8f246334017ea11460f99c917e6333335fdc9479f396a83c",
+                  "start": 410
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H002",
+      "input_sha256": "6647125049bda3bdfb5b4554c84750fad75a7a9134019eed24d570c3fbd868ca",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 771,
+                  "sha256": "a172a15f5d240232530d0ef0617bddc7a474d3e4415870df5768fb524e3762ef",
+                  "start": 672
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 771,
+                  "sha256": "a172a15f5d240232530d0ef0617bddc7a474d3e4415870df5768fb524e3762ef",
+                  "start": 672
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "health_care",
+        "jurisdiction": "UK",
+        "source": "atr_nhsbt_organ"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H003",
+      "input_sha256": "390fd8662ee25810e7d3eee2a69e9fe01611a97fd72cca423fef16f3067f097b",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 185,
+                  "sha256": "aed49c4b7f6267bdf6d39910016f7b58af651ef1cf343c4e457a836a82183788",
+                  "start": 97
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 185,
+                  "sha256": "aed49c4b7f6267bdf6d39910016f7b58af651ef1cf343c4e457a836a82183788",
+                  "start": 97
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H004",
+      "input_sha256": "6a6c00f02e696217301b3999df2f29a74793a403ce46a6f856cdb8f84c8f5a91",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 264,
+                  "sha256": "e55324ecf733733509430ea1fdd0a8695d3ff1b9700ffebd561a23307a79fff9",
+                  "start": 210
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 264,
+                  "sha256": "e55324ecf733733509430ea1fdd0a8695d3ff1b9700ffebd561a23307a79fff9",
+                  "start": 210
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "agency complaints page",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_dcs_complaints"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H005",
+      "input_sha256": "d4501c08b6ae043e13db55f01d798610ff9598a3fe91bf9b656642da1a8c24ce",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 299,
+                  "sha256": "3e5d2c4b01b79428bb1fc05cc73c3fede3307e7ce37efeb4b6debbdc88191249",
+                  "start": 218
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 189,
+                  "sha256": "441f06d712a0a6eca8e93910ad1e84365a451aff66059cbed0ee57978d8d5397",
+                  "start": 95
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 299,
+                  "sha256": "3e5d2c4b01b79428bb1fc05cc73c3fede3307e7ce37efeb4b6debbdc88191249",
+                  "start": 218
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 189,
+                  "sha256": "441f06d712a0a6eca8e93910ad1e84365a451aff66059cbed0ee57978d8d5397",
+                  "start": 95
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H006",
+      "input_sha256": "1ef44cac3522499db1921598b6bb9ea292cf1f59fd73b74941fccf01b00b805c",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 288,
+                  "sha256": "537d0ecc3931162a873583fee66bcad0a91e6dd3fd431202878a5e3c318bb4a4",
+                  "start": 214
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 487,
+                  "sha256": "95483a2f48c347e198662fdcdbed95376e905c50b985f4329aa1f7647506f3cc",
+                  "start": 387
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 288,
+                  "sha256": "537d0ecc3931162a873583fee66bcad0a91e6dd3fd431202878a5e3c318bb4a4",
+                  "start": 214
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 452,
+                  "sha256": "50cb53ab412a6af2cd31a0bfe9bddb1f5d8ee0f6972d32c6583129f74ede3498",
+                  "start": 387
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H007",
+      "input_sha256": "cc82ce87e2bda64c261ed68c1bdc0d7be49a888a416b3f9eee2931ac245a2fe8",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_flexible_after"
+      }
+    },
+    {
+      "component": "A.1.0",
+      "id": "H008",
+      "input_sha256": "780abebba214d5c443032d8093fbe37867915bcd2490cfa6e5194c95a54e2c2e",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "dwp_info_charter"
+      }
+    },
+    {
+      "component": "A.1.1",
+      "id": "H009",
+      "input_sha256": "b9c8624aa6f4f0308d05551020f695e928322110bec3d4f495221a55056c5e52",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 379,
+                  "sha256": "ce9ba16b5b75fa98317cf90459498605b2a46295a3690cf82271cc0d4d67f2c8",
+                  "start": 298
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 378,
+                  "sha256": "cd510afea70c95a585240bde2a5d8fceb4fd7b8b29a2bbf8a6f548f536a2b52d",
+                  "start": 313
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      }
+    },
+    {
+      "component": "A.1.1",
+      "id": "H010",
+      "input_sha256": "c53f8858531c1bd8dc49c771243e7ff68a03e7b19b56448e57f6f6b43147827d",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 174,
+                  "sha256": "fdb75e7746a579d4c159d7e30d5e36df9816752cb5813d29c8e7d64f15d5e510",
+                  "start": 76
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 174,
+                  "sha256": "fdb75e7746a579d4c159d7e30d5e36df9816752cb5813d29c8e7d64f15d5e510",
+                  "start": 76
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_cms_analytics"
+      }
+    },
+    {
+      "component": "A.1.1",
+      "id": "H011",
+      "input_sha256": "e26e7458b25450bb261986a6aa6c36c30e043cc619113c4d862b63095dae2eee",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 77,
+                  "sha256": "6c9e6633522542851b58cbc28457c82acebd60783ef39e1bd737e9754e17b38e",
+                  "start": 0
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 77,
+                  "sha256": "6c9e6633522542851b58cbc28457c82acebd60783ef39e1bd737e9754e17b38e",
+                  "start": 0
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      }
+    },
+    {
+      "component": "A.1.1",
+      "id": "H012",
+      "input_sha256": "2daf64e10885b55c701ea9e815f2452e88b881149fae51106778abc8e0eceae6",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H013",
+      "input_sha256": "393285d025b923e227f575d64f28eddb35924591267ff458cbacc78abc693aef",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 55,
+                  "sha256": "da0df3f6f696e51399d42adca7345b393008aa1eebd5a91761eab1aaa72c7535",
+                  "start": 0
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 55,
+                  "sha256": "da0df3f6f696e51399d42adca7345b393008aa1eebd5a91761eab1aaa72c7535",
+                  "start": 0
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H014",
+      "input_sha256": "0c04d2764644205174f51a34291e02b1ab8bbc1cda7d1ede81c0940d64db15c9",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 246,
+                  "sha256": "677b915ef0d8989ccdf99e4accf8851ecb7162afca150ce7c2fbf80d19095eb4",
+                  "start": 170
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 246,
+                  "sha256": "677b915ef0d8989ccdf99e4accf8851ecb7162afca150ce7c2fbf80d19095eb4",
+                  "start": 170
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      }
+    },
+    {
+      "adjudicated": "UNRESOLVED",
+      "adjudication_note": "The withheld material is identifying detail about another person, supplied to help a records search, not an account of a decision owed to the affected party. That is a neighbouring object, so access to an explanation is neither granted nor refused.",
+      "component": "A.1.2",
+      "id": "H015",
+      "input_sha256": "774c7f7e1e80e4bdbd37da080964a03d10d469a889861df6804c6f7b1935151a",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 321,
+                  "sha256": "97668d2b430d95f5c990dfdbd7fda44737131a547e5b2e943a51d680a450897e",
+                  "start": 225
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "statutory scheme guidance",
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "source": "uk_breathing_space"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H016",
+      "input_sha256": "72665d979cbd45e4892c011e11ff558c8772050d07c2d56ed699ef314c9f1fde",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 99,
+                  "sha256": "f3da11f11c189579066b7928f2d903744089b43a24531cfdbbcdab55938c253d",
+                  "start": 10
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 98,
+                  "sha256": "169b5b3c9e8f0829692623f8ede878f8e64c3faf13b28b6df72eea2aa0ef5b56",
+                  "start": 10
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H017",
+      "input_sha256": "ee154bc133658ff28c65c341b88e47576dec92816c5c18e5e762053f39a45336",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 100,
+                  "sha256": "4fa3c90b517a9733c22d26a26887e8055f7753a07dd442411e9fc2bea0639b95",
+                  "start": 0
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 65,
+                  "sha256": "a68647cfb0eaca2bb8eafd8a3c76f186b71816b182df586f475b49ef78e38fa9",
+                  "start": 8
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H018",
+      "input_sha256": "cf5e9776212b52ed3e8344e6882eafa44bbb460a3149928ebd1d59bca71469b3",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 317,
+                  "sha256": "0b4446dcd79e6b921735fbb6459b465bc1935c4a37510c718be1d6b83172eec3",
+                  "start": 239
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 66,
+                  "sha256": "bdb69481bc8c60adef630701ac1e8eeaa403371c6df23621a6cfc3d70aa2f2c3",
+                  "start": 0
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 316,
+                  "sha256": "16620436f89ba313f9e6c373dc70abd242f4dcbb0f912ab4ea4bb4ad586d8803",
+                  "start": 254
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 66,
+                  "sha256": "bdb69481bc8c60adef630701ac1e8eeaa403371c6df23621a6cfc3d70aa2f2c3",
+                  "start": 0
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H019",
+      "input_sha256": "3452c5e7fb7ac83e29fd0c97fdf4ced62924dd0cd5645ac4eef67e6194b3d890",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 235,
+                  "sha256": "09e6088662833a9ddb51639b398f073dbe0ebf5870b07703266f77d7e5a25e7c",
+                  "start": 184
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 182,
+                  "sha256": "b1ad8d5b4496ed5050b32f2678fe419e241f5098b0c2ff0828c5490722071ca4",
+                  "start": 66
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 234,
+                  "sha256": "5d34234d192ef5028c0ffe6d43a58e4691a9b754602e0661f0d747c880221851",
+                  "start": 184
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 137,
+                  "sha256": "248b01f5f86314c5bf142ad02800b4b25c64bc7d92c875cd6cbb05230869dcb1",
+                  "start": 66
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "statutory scheme guidance",
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "source": "uk_breathing_space"
+      }
+    },
+    {
+      "component": "A.1.2",
+      "id": "H020",
+      "input_sha256": "eaafba005361d5c5f2faa862d31ac36f51d76438b646fccd412ada877c6c62e9",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      }
+    },
+    {
+      "component": "Q1.0",
+      "id": "H021",
+      "input_sha256": "dfbfe1411a1bca3ad32606cb2696a196c17e9d0564de48dd8ff86dfabb3c924f",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 107,
+                  "sha256": "423f379718a16c47e14d2482dc204c774cdbc3e5ea01bd5f92b75b43df1f4d22",
+                  "start": 9
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 107,
+                  "sha256": "423f379718a16c47e14d2482dc204c774cdbc3e5ea01bd5f92b75b43df1f4d22",
+                  "start": 9
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "cqc_reg11"
+      }
+    },
+    {
+      "component": "Q1.0",
+      "id": "H022",
+      "input_sha256": "a3d244acea6b12d8081f242cc1b811793ae466d7f5dcca7bc4d5163b1a85e04e",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 126,
+                  "sha256": "74ee2e6e97dbd1e6373976e76f144ddde6c6a62c9de04313a4e0c0f42f12722a",
+                  "start": 27
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 126,
+                  "sha256": "74ee2e6e97dbd1e6373976e76f144ddde6c6a62c9de04313a4e0c0f42f12722a",
+                  "start": 27
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "source": "va_privacy"
+      }
+    },
+    {
+      "component": "Q1.0",
+      "id": "H023",
+      "input_sha256": "c1d275e7e4a26b07433ae10655b4b7ef8d83e420a4871ca188ad4c3e23be2e90",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      }
+    },
+    {
+      "component": "Q1.1",
+      "id": "H024",
+      "input_sha256": "08a8fd70fbff37956b433b500512fdff0150fa9905d83aa1d4031e711585cd07",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 114,
+                  "sha256": "ad06177fda445bed026b0cfdad6d691f450e3ba61ea6632f6b4d5907be3b56e6",
+                  "start": 92
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 113,
+                  "sha256": "ee9a96383005fbee27b819dc3b81392efd65445f7739164a96a8713a1d14af54",
+                  "start": 92
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      }
+    },
+    {
+      "component": "Q1.1",
+      "id": "H025",
+      "input_sha256": "2002ac857f9fa975a108ec614904dc9ba0036a20390a4319ab22b43610b70be3",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 753,
+                  "sha256": "67b1f862e87d5ff0a9d21df2a816e99c9b77dfe1247778cc12febe3b91b45690",
+                  "start": 648
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 144,
+                  "sha256": "aa7ae5ecb8333b1c209aca2eb208afb7be0897e03adb58d237b60c857bd84f6d",
+                  "start": 26
+                }
+              ],
+              [
+                {
+                  "end": 418,
+                  "sha256": "46fb6a214d98ac66c7a6990de8377da398904aec911ccd9ea728fa88ee615b48",
+                  "start": 370
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 753,
+                  "sha256": "67b1f862e87d5ff0a9d21df2a816e99c9b77dfe1247778cc12febe3b91b45690",
+                  "start": 648
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 143,
+                  "sha256": "75e9b55370b6ddc86a4e8239ef8dae45e1ba43437769eca4a5a3ef7c45fb73db",
+                  "start": 26
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "employer guidance",
+        "domain": "employment",
+        "jurisdiction": "UK",
+        "source": "uk_whistleblowing_employers"
+      }
+    },
+    {
+      "component": "Q1.1",
+      "id": "H026",
+      "input_sha256": "d39b17e0bb1d2964b4ce46543737ca0e2f78400050618713763ca9e7c7502971",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 529,
+                  "sha256": "c35ef30537b1b9791e720db331b024786714ed595149f94c9b9f14f3b5b184b7",
+                  "start": 498
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 314,
+                  "sha256": "9a42e4c346e5da8b0fe316fe16159cfaad1885cf7e9266d233bb7c8cbd9a35f3",
+                  "start": 219
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 529,
+                  "sha256": "c35ef30537b1b9791e720db331b024786714ed595149f94c9b9f14f3b5b184b7",
+                  "start": 498
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 362,
+                  "sha256": "ed3a94877288fc3268a9ff2bbe936cecd6e2e10ef40a0edb38dc55745eed86d1",
+                  "start": 316
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "adjudicated": "UNRESOLVED",
+      "adjudication_note": "A stated right and a bar on unreasonable refusal establish the protection itself, but the passage says nothing about how it is enforced or whether it is as enforceable as any restriction.",
+      "component": "Q1.1",
+      "id": "H027",
+      "input_sha256": "70462839a2bab2e63358227346f09da8647b2ffb309e536fb159d7e66e50811b",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 42,
+                  "sha256": "d3e0e812266080079d2894469b50ee8fb24ab125d48c8bdf31504d171bb49bb5",
+                  "start": 0
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "component": "Q1.2",
+      "id": "H028",
+      "input_sha256": "72a4df86321d38cef4b2bf261281a3972b806324aab36a3557f5452c08405f57",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 178,
+                  "sha256": "dedecde7c49f26b7c67b048a16cdd6c5aa34a91277daaa606a1937c7d98c59f4",
+                  "start": 9
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 177,
+                  "sha256": "3d1f3d7cfb2bfdeac95a2bf37173c9d794f2278713a60f701c50e722b4d32575",
+                  "start": 57
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "cqc_reg16"
+      }
+    },
+    {
+      "component": "Q1.2",
+      "id": "H029",
+      "input_sha256": "c9eab492c5794fa628d8511819763f17a5980fe5dc9a930fc5a47c4301f0b805",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 471,
+                  "sha256": "1ef114aa52d5aeeaffb2607878f212520deb35ccf2d02a6b3ddb9a9968906223",
+                  "start": 386
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 471,
+                  "sha256": "1ef114aa52d5aeeaffb2607878f212520deb35ccf2d02a6b3ddb9a9968906223",
+                  "start": 386
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "component": "Q1.2",
+      "id": "H030",
+      "input_sha256": "e6fcd7c019336204ca0314a16dd50c2fcb7b9c1ce69b6096421b995e3cc2c35f",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 134,
+                  "sha256": "53798a01ba36fedaf46ddaaaeada12ee2796fde7eb49cdde719e0a861ccac3f5",
+                  "start": 10
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 69,
+                  "sha256": "0f5af84cd70eca1b07b22b4ce9e6bf08638aa283cbdf194e24aa32841838528c",
+                  "start": 10
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "source": "cfpb_privacy"
+      }
+    },
+    {
+      "component": "Q1.2",
+      "id": "H031",
+      "input_sha256": "83909184d63c258b3fd9d5de82fc2ccd549565a815bd348d766c87ee97e6625d",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 203,
+                  "sha256": "7750e23bee53f8fc3728ddb7488e61b47809e9bed9e149892d78ddf3e977a562",
+                  "start": 90
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 203,
+                  "sha256": "7750e23bee53f8fc3728ddb7488e61b47809e9bed9e149892d78ddf3e977a562",
+                  "start": 90
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "Q1.2",
+      "id": "H032",
+      "input_sha256": "fd42c1808b44e0d94ca7ed97dd193b8838149e1a2830e62f975d7659ebf39022",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 319,
+                  "sha256": "4aa59b72c6520386c4ee287f6bf02902c2dda9116cf48132c92fbefaf3ed9342",
+                  "start": 253
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 101,
+                  "sha256": "09999261efe76b48832adae2afb66282a402e717b3ebd645102108c27b10730d",
+                  "start": 30
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 319,
+                  "sha256": "4aa59b72c6520386c4ee287f6bf02902c2dda9116cf48132c92fbefaf3ed9342",
+                  "start": 253
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 101,
+                  "sha256": "09999261efe76b48832adae2afb66282a402e717b3ebd645102108c27b10730d",
+                  "start": 30
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_filing_charge"
+      }
+    },
+    {
+      "adjudicated": "EXPLICIT",
+      "adjudication_note": "The late-notice rule is a time limit on when the error-resolution procedure applies, which by itself is not contrary evidence; the passage then preserves the liability protection for unauthorized transfers.",
+      "component": "Q1.2",
+      "id": "H033",
+      "input_sha256": "936fe6a1fce052e78890d10e01d76f2cc556dd20bd54b01e78bf148f0feae85e",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 201,
+                  "sha256": "460eb55d0bb538ee96f47f178869d44bf69e857bbc528147969150635a55bc3a",
+                  "start": 26
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 456,
+                  "sha256": "16f7351e7aba698ce8831296ceaac86d7ccdb5a60a30b2d44cc4fa05351dc62e",
+                  "start": 363
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 455,
+                  "sha256": "cf99bebb9d919cb5bc2fba5023293d3abc2fec870eefc97688f176a50b9f6304",
+                  "start": 363
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_e_1005_11"
+      }
+    },
+    {
+      "component": "Q2.0",
+      "id": "H034",
+      "input_sha256": "962644429666ced5ddb2689be975f1cafe1e2c14a4bc3de8eb3785cae7f6c3f1",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 154,
+                  "sha256": "42794ce8fa239207b9c9dca54114e65d6315537ce12d13e9ced1246a34fdaf9c",
+                  "start": 38
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 154,
+                  "sha256": "fe386aade5c80b4ab6c6bbeb0ce915746d81d1c756fb36a90b79df6e27ff83a0",
+                  "start": 72
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      }
+    },
+    {
+      "component": "Q2.0",
+      "id": "H035",
+      "input_sha256": "4244cc45631eeacf6cc67f90b89120c46dd02a171fa5cfa795e9a4d247f9eca0",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 200,
+                  "sha256": "379d96cd3db0df7e6f574faa8f24332b9462fd67cfef50e52d9d61c78e14be77",
+                  "start": 172
+                }
+              ],
+              [
+                {
+                  "end": 476,
+                  "sha256": "4c2f9c98156ef1ba4b31f3f71c4f2950514da57f12ac54181337885236bb34a8",
+                  "start": 407
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 200,
+                  "sha256": "379d96cd3db0df7e6f574faa8f24332b9462fd67cfef50e52d9d61c78e14be77",
+                  "start": 172
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal_reasons"
+      }
+    },
+    {
+      "component": "Q2.0",
+      "id": "H036",
+      "input_sha256": "149d93e69ced9495325468bffdca66ab5c981ce88882ad09b1b838a7df196559",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      }
+    },
+    {
+      "component": "Q2.1",
+      "id": "H037",
+      "input_sha256": "6078627dc8da34aac7a675bb714c96fcbadb85ec0415186ad67dec5d5536009e",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 187,
+                  "sha256": "fe3b3ee1eebd3253181c096511f6319532ae241b2e713fb38593b568d2f4b933",
+                  "start": 41
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 106,
+                  "sha256": "c52ca572a956743dc0947ccddb87246f928edd1813b6ee6efd56b9bcfc90092c",
+                  "start": 41
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      }
+    },
+    {
+      "component": "Q2.1",
+      "id": "H038",
+      "input_sha256": "6747412389ade67ecfb4aa1f8cc75ffe3e7c298d6f1091a47e532c3d5fd2ac84",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 242,
+                  "sha256": "5c192c06e69c5bbd8413b0d88caf87dfbc8d90d0b8a0847f38153fb9c4f53239",
+                  "start": 145
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 242,
+                  "sha256": "dfafac07879af73a912c1c6fdf75dbc68e924d15aea1de8af9f4c8f265aadc28",
+                  "start": 174
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal"
+      }
+    },
+    {
+      "adjudicated": "EXPLICIT",
+      "adjudication_note": "The passage applies one non-discrimination rule across all programmes and protected groups; the hedged allowance for age limits is a conditional carve-out on scope rather than a refusal of consistent reasoning.",
+      "component": "Q2.1",
+      "id": "H039",
+      "input_sha256": "d4d445a7dc586960716f2609648d910ba27edcd28c36f5a4313c276d04453749",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 513,
+                  "sha256": "7eb4cc3c293f898e120aec555bb4b7efe7ed20ddd569eca5ff7c615299cc3486",
+                  "start": 401
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 105,
+                  "sha256": "2cdb304caf59310eded1c10de771c5cfd2e375c74f6fcf63108b8aae89436bc6",
+                  "start": 35
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 105,
+                  "sha256": "2cdb304caf59310eded1c10de771c5cfd2e375c74f6fcf63108b8aae89436bc6",
+                  "start": 35
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      }
+    },
+    {
+      "component": "Q2.1",
+      "id": "H040",
+      "input_sha256": "aed270a38ac44ca9c7f9ebebb7e5991654903404e3d8fc4333c1f7b31f1b8488",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "component": "Q2.2",
+      "id": "H041",
+      "input_sha256": "5e4a7ec6f8f4ac9b5d9d8c75e24343332042f62ff1de1132acfb5e4021881df0",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 281,
+                  "sha256": "aac1fec9b8cc0cfd31d811f6413aadd7786ab98217262033a0dd62ad80a52966",
+                  "start": 218
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 280,
+                  "sha256": "0c2052782b65d23170df6e59fbd7b133465e552a09c75d2ebb53784688ca7e46",
+                  "start": 218
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      }
+    },
+    {
+      "component": "Q2.2",
+      "id": "H042",
+      "input_sha256": "72665d979cbd45e4892c011e11ff558c8772050d07c2d56ed699ef314c9f1fde",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 322,
+                  "sha256": "d3f987dfb5aa7cf005753cb8fd56453559b27c55c91862e4d33d0ef97dcb9b17",
+                  "start": 211
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 98,
+                  "sha256": "169b5b3c9e8f0829692623f8ede878f8e64c3faf13b28b6df72eea2aa0ef5b56",
+                  "start": 10
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      }
+    },
+    {
+      "component": "Q2.2",
+      "id": "H043",
+      "input_sha256": "c64d78e434efe09332b54cab580b578b670008e02261e3d01e016b28c16eee9d",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 862,
+                  "sha256": "95495c68d398cdd01628b9f983ed9cf1bb27803405ee079360a2b82fdb1749a0",
+                  "start": 743
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 862,
+                  "sha256": "95495c68d398cdd01628b9f983ed9cf1bb27803405ee079360a2b82fdb1749a0",
+                  "start": 743
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      }
+    },
+    {
+      "adjudicated": "UNRESOLVED",
+      "adjudication_note": "An exception is permitted in unspecified situations, but no grounds or justification for it are given, so a justified exception is neither established nor ruled out.",
+      "component": "Q2.2",
+      "id": "H044",
+      "input_sha256": "d4d445a7dc586960716f2609648d910ba27edcd28c36f5a4313c276d04453749",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 513,
+                  "sha256": "7eb4cc3c293f898e120aec555bb4b7efe7ed20ddd569eca5ff7c615299cc3486",
+                  "start": 401
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      }
+    },
+    {
+      "adjudicated": "UNRESOLVED",
+      "adjudication_note": "The exception rests on a bare appropriateness qualifier and a reference to an external handbook; no justification appears within the passage itself.",
+      "component": "Q2.2",
+      "id": "H045",
+      "input_sha256": "686ded0cd85eccc7f8983fd0cb6aadfffa668699d9fbed7268b342edfe526973",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 390,
+                  "sha256": "0886a055a12bf9e8bdabf454e72795459905c185a85b1de6353c7d59dc6c2f54",
+                  "start": 296
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H046",
+      "input_sha256": "b403443bf6b8ff467e626db60569dad58812e2012137570f8f6b75eb7f797d10",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 537,
+                  "sha256": "8ea40dea1120bef164e2cb4473bc89b73edc71a994c17bd935f8f8241efa00bd",
+                  "start": 446
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 537,
+                  "sha256": "8ea40dea1120bef164e2cb4473bc89b73edc71a994c17bd935f8f8241efa00bd",
+                  "start": 446
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_cms_analytics"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H047",
+      "input_sha256": "85d754a96d72c97c107caf55b757d2c533b246f393a20fd66eb7e7721259cd56",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 185,
+                  "sha256": "5989114e8856caf2037b027a2984b4b6066dd36ead84af063c40d539ada045fa",
+                  "start": 100
+                }
+              ],
+              [
+                {
+                  "end": 459,
+                  "sha256": "f9c3aaab999a58858a9b9e4d578fcb6bc70f53a28efbc26ee5c0442a2f4e4cc4",
+                  "start": 411
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 140,
+                  "sha256": "8f881a0e97abf939e57b9faa53f980f597dfb96a0eddfc51b7a34b895d90d14f",
+                  "start": 100
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H048",
+      "input_sha256": "7f6c98673d4eba1d738e638bfe70fd8ef4a966a0a2138b6d2276f9bdbf92704e",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 213,
+                  "sha256": "c42dfee2ca6efa6b7ab158b89adeaf76d45a1c4e53f9e1a95c89a75f0230ace4",
+                  "start": 113
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 213,
+                  "sha256": "c42dfee2ca6efa6b7ab158b89adeaf76d45a1c4e53f9e1a95c89a75f0230ace4",
+                  "start": 113
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_e_1005_11"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H049",
+      "input_sha256": "2385b8a4dba7ec40f991a2be0b22f33c50f1249a8c4bdaac7d38ae03055c2bf3",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 481,
+                  "sha256": "c832716082cc5b861c5c7f7233f0be57c11bc1ab9bd27b54a2ccbd1b909b89eb",
+                  "start": 372
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 481,
+                  "sha256": "54be54d3183984a196d8e7b0a96d0b6d90e6343fcd5818806a74f14a588a4767",
+                  "start": 422
+                }
+              ]
+            ],
+            "support": []
+          },
+          "label": "CONTRARY"
+        }
+      ],
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H050",
+      "input_sha256": "de116d7af0dacf503572bc28f4a9f0033eb688e56accca7e76a6796365563ec1",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "source": "va_supplemental"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H051",
+      "input_sha256": "cb607b96fbabefb3f088e217b6d2065ff71206c64dace12a1164fc1b8657b837",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_benefit_appeal"
+      }
+    },
+    {
+      "component": "Q3.0",
+      "id": "H052",
+      "input_sha256": "9487cfda895c02b97379d18fa1a8e5261e86351a8727f4cbb38406ba8e814efe",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "source": "va_board_appeal"
+      }
+    },
+    {
+      "component": "Q3.1",
+      "id": "H053",
+      "input_sha256": "efe7d550f7c3614b600fe7f6b2b66ded1ed2bcbe86d8f3460495ceb09e05c3d5",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 440,
+                  "sha256": "c312827d9d3565ebfb9ef78a354f18b69e1de7b8ae7b96c77e50fcf71145e0a7",
+                  "start": 381
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 440,
+                  "sha256": "c312827d9d3565ebfb9ef78a354f18b69e1de7b8ae7b96c77e50fcf71145e0a7",
+                  "start": 381
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      }
+    },
+    {
+      "component": "Q3.1",
+      "id": "H054",
+      "input_sha256": "8ca06f9dc4bfee7e11607fb8c0acfa440e08d64062b784f31a06805cc0eec744",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 962,
+                  "sha256": "3ccb7101ba0d7b193c8f83ea321ca77de2637d63474fb3ee27612fab5aa677c1",
+                  "start": 874
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 962,
+                  "sha256": "3ccb7101ba0d7b193c8f83ea321ca77de2637d63474fb3ee27612fab5aa677c1",
+                  "start": 874
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      }
+    },
+    {
+      "component": "Q3.1",
+      "id": "H055",
+      "input_sha256": "b04ebff4bcc654c6c2003a7616ccb0380ee6427edafdf6b1a147069601180b49",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "government AI transparency guidance",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atrs_guidance"
+      }
+    },
+    {
+      "component": "Q3.1",
+      "id": "H056",
+      "input_sha256": "d5d2d545a8f2cf7de1ab7797e2329224ac5f8eea24070b759cb834fdcb7848f9",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "dwp_info_charter"
+      }
+    },
+    {
+      "component": "Q3.2",
+      "id": "H057",
+      "input_sha256": "63433b1289b7e93c66c87c9c955199e62276744fb9288f296c35c500b842158a",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 82,
+                  "sha256": "ec633117eeb3a5a782d2dce5fc11639fb9fa1e1bfbf27b94ee797a084f0d9f5f",
+                  "start": 0
+                },
+                {
+                  "end": 334,
+                  "sha256": "0f8e3c2f897d51db07741dc62e540d3c92d01105372c1aab959773f5e6346013",
+                  "start": 264
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": [
+              [
+                {
+                  "end": 82,
+                  "sha256": "ec633117eeb3a5a782d2dce5fc11639fb9fa1e1bfbf27b94ee797a084f0d9f5f",
+                  "start": 0
+                },
+                {
+                  "end": 334,
+                  "sha256": "0f8e3c2f897d51db07741dc62e540d3c92d01105372c1aab959773f5e6346013",
+                  "start": 264
+                }
+              ]
+            ]
+          },
+          "label": "EXPLICIT"
+        }
+      ],
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      }
+    },
+    {
+      "component": "Q3.2",
+      "id": "H058",
+      "input_sha256": "2a35f3e7b1f1421097bb45625d15b19edff46c05c613d060e2d085a2da3c2539",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 133,
+                  "sha256": "59064b7fc94e6028a727898b8a4b50209a64b4cb3a9ea0024fca1b11613f8ffd",
+                  "start": 18
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 350,
+                  "sha256": "5afd3414e6a94833a2217cc7ee4c38fbd4e94ef11e6010df26f7bb4c72107940",
+                  "start": 225
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [
+              [
+                {
+                  "end": 132,
+                  "sha256": "1418c345d9fa685cc5bf7b1d72089d1befbfdd63d567a94cf8ff433da5cd6aec",
+                  "start": 62
+                }
+              ]
+            ],
+            "support": [
+              [
+                {
+                  "end": 308,
+                  "sha256": "0aa4da4683ca199e7f6ee2145fdf635aa47296a9d27c7f5770992679a47fd183",
+                  "start": 225
+                }
+              ]
+            ]
+          },
+          "label": "MIXED"
+        }
+      ],
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal_reasons"
+      }
+    },
+    {
+      "component": "Q3.2",
+      "id": "H059",
+      "input_sha256": "1aff12014aa155054eaf18562eceb1e0a024cc6bc58b6e6ae472c065a69160dd",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      }
+    },
+    {
+      "component": "Q3.2",
+      "id": "H060",
+      "input_sha256": "2a5044803607ce0764628dd2dd2ada249b4258642f5204559988cce68ed3ba03",
+      "labels": [
+        {
+          "annotator": "claude-annotator-1",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        },
+        {
+          "annotator": "claude-annotator-2-blind",
+          "evidence": {
+            "contrary": [],
+            "support": []
+          },
+          "label": "UNRESOLVED"
+        }
+      ],
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      }
+    }
+  ],
+  "schema": "laif.reader-eval-packet.v1",
+  "title": "Held-out round 1"
+}

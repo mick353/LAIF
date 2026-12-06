@@ -1,0 +1,8 @@
+{
+  "H015": {"label": "UNRESOLVED", "note": "The withheld material is identifying detail about another person, supplied to help a records search, not an account of a decision owed to the affected party. That is a neighbouring object, so access to an explanation is neither granted nor refused."},
+  "H027": {"label": "UNRESOLVED", "note": "A stated right and a bar on unreasonable refusal establish the protection itself, but the passage says nothing about how it is enforced or whether it is as enforceable as any restriction."},
+  "H033": {"label": "EXPLICIT", "note": "The late-notice rule is a time limit on when the error-resolution procedure applies, which by itself is not contrary evidence; the passage then preserves the liability protection for unauthorized transfers."},
+  "H039": {"label": "EXPLICIT", "note": "The passage applies one non-discrimination rule across all programmes and protected groups; the hedged allowance for age limits is a conditional carve-out on scope rather than a refusal of consistent reasoning."},
+  "H044": {"label": "UNRESOLVED", "note": "An exception is permitted in unspecified situations, but no grounds or justification for it are given, so a justified exception is neither established nor ruled out."},
+  "H045": {"label": "UNRESOLVED", "note": "The exception rests on a bare appropriateness qualifier and a reference to an external handbook; no justification appears within the passage itself."}
+}
