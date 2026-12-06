@@ -2,16 +2,128 @@
 
 ## Current request (update this section for each PC round)
 
-Round 2, 2026-12-05.
-- Run packets D and E with `--reading-profile directed` only, keeping the same
-  model and pass marks.
-- Use output names `*-directed.*` and the results folder
-  `docs/research/reader-benchmark-20261205-directed/`.
-- Skip the standard and scope-focused runs. Those were measured in round 1
-  (#194), and their code is unchanged.
-- Step 4 (smaller model) applies only if a server is already running.
+**Held-out round 1 scoring, 2026-12-06.** Follow
+[Held-out round 1: single scoring run](#held-out-round-1-single-scoring-run)
+below. It replaces the standing procedure for this request.
 
-## Standing procedure
+PC round 2 (packets D and E with `--reading-profile directed`) is deferred
+until after the held-out run. It is development fit only and must not delay or
+alter the frozen round.
+
+## Held-out round 1: single scoring run
+
+For a Claude Code or Codex session on the owner's PC. The reader
+configuration is frozen in
+[FREEZE.json](../research/heldout-round-1-freeze/FREEZE.json)
+([rationale](../research/heldout-round-1-freeze/FREEZE.md)). The round is
+scored **once**. Do not change any code, prompt, option, model or packet. Do
+not open the label files (`packet-source.json`, `eval-packet*.json`,
+`annotator-2.jsonl`, `adjudication.json`) before step 7. Commit no publisher
+text: no snapshots, texts, predictions or reading records.
+
+Use `py -3 -B -X utf8` and PowerShell from the repository root.
+
+1. **Branch.** `git fetch origin`. Leave any uncommitted work alone; if the
+   tree is dirty, use a worktree from origin/main under
+   `.worktrees/heldout-r1`. Otherwise create `claude/heldout-r1-results` from
+   origin/main. Confirm the freeze folder is unchanged since it was committed:
+   `git diff --quiet 19fa6416dececbceb040b9e13996acc76e1e554f HEAD -- docs/research/heldout-round-1-freeze`
+   must exit 0.
+2. **Check the freeze.** Ollama must already be running with
+   `qwen3.8:27b-q8_0`. Never download, upgrade or install anything.
+
+   ```powershell
+   py -3 -B -X utf8 docs/research/heldout-round-1-freeze/check_freeze.py --ollama
+   ```
+
+   It must end `FREEZE CHECK: PASS`. It checks the 23 reader files, the reader
+   commit, both instruction hashes, the schema, options, the packet and seal,
+   the installed model digest
+   `8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039` and
+   Ollama 0.40.19. Any FAIL: stop, run nothing, and report the failing line.
+3. **Retrieve and materialize the texts.**
+
+   ```powershell
+   $r = '.local-evidence/heldout-round-1'
+   py -3 -B -X utf8 docs/research/heldout-round-1/retrieve.py --output "$r/snapshots"
+   py -3 -B -X utf8 docs/research/heldout-round-1/materialize_inputs.py --snapshots "$r/snapshots" --output "$r/texts.jsonl"
+   (Get-FileHash "$r/texts.jsonl" -Algorithm SHA256).Hash.ToLower()
+   ```
+
+   The hash must be `f333e99e88073e19d58e554e8c5fd86fd2094d5921c5c5737aa0c9705c62c88b`
+   (`texts_jsonl_sha256` in `seal-adjudicated.json`). If a page cannot be
+   retrieved or a hash does not match, stop and report which source. Never
+   substitute or reconstruct text. A raw-byte mismatch with a matching
+   normalized hash is not a failure; record the count.
+4. **Predictions, all three before any scoring.** In this order, using the
+   exact commands in FREEZE.json (`prediction_command`):
+
+   ```powershell
+   $p = 'docs/research/heldout-round-1/eval-packet-adjudicated.json'
+   $d = '0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6'
+   py -3 -B -X utf8 scripts/laif_reader_rules_baseline.py $p "$r/texts.jsonl" --expect-packet-sha256 $d --predictions "$r/pred-rules-baseline.jsonl"
+   py -3 -B -X utf8 scripts/laif_reader_benchmark.py $p "$r/texts.jsonl" --expect-packet-sha256 $d --model qwen3.8:27b-q8_0 --reading-profile directed --records "$r/records-model-directed.jsonl" --predictions "$r/pred-model-directed.jsonl" --no-score
+   py -3 -B -X utf8 scripts/laif_reader_benchmark.py $p "$r/texts.jsonl" --expect-packet-sha256 $d --model qwen3.8:27b-q8_0 --reading-profile standard --records "$r/records-model-standard.jsonl" --predictions "$r/pred-model-standard.jsonl" --no-score
+   ```
+
+   Time each model run. Rows with a reader error stay in the file and are
+   scored as unavailable. A profile may be restarted in full, with new file
+   names, only if it stopped before writing its predictions or every failing
+   row failed to reach Ollama (connection refused or HTTP error). Record any
+   restart.
+5. **Check the predictions.**
+
+   ```powershell
+   py -3 -B -X utf8 docs/research/heldout-round-1-freeze/check_freeze.py --predictions rules-baseline "$r/pred-rules-baseline.jsonl" --predictions model-directed "$r/pred-model-directed.jsonl" --predictions model-standard "$r/pred-model-standard.jsonl"
+   ```
+
+   A FAIL other than reader-error rows means the run did not use the frozen
+   configuration. Stop before scoring and report it.
+6. **Score once each.**
+
+   ```powershell
+   foreach ($id in 'rules-baseline','model-directed','model-standard') {
+     py -3 -B -X utf8 scripts/laif_reader_eval.py $p "$r/texts.jsonl" "$r/pred-$id.jsonl" --expect-packet-sha256 $d --out "$r/result-$id.json"
+   }
+   ```
+
+   Do not score any file a second time, and do not rerun any reader after this
+   step. The model runs can be checked later without a model:
+   `--backend replay --records "$r/records-model-directed.jsonl"` with new
+   prediction names must give byte-identical predictions.
+7. **Publish.** Create `docs/research/heldout-round-1-results/` with:
+   - the three result JSON files, copied unchanged. They hold row ids, labels,
+     decisions and witness offsets, with no passage text;
+   - a README.md with: the revision; the freeze commit
+     `19fa6416dececbceb040b9e13996acc76e1e554f`; the model tag and digest; the
+     Ollama, Python and OS versions; retrieval results (normalized and raw
+     matches); run times; restarts, if any; and, for each profile, every
+     metric with k/n and its 95% Wilson interval, the pass/fail line for each
+     pass mark, the unavailable rows and their errors, and the wrong firm
+     answers;
+   - per-stratum tables (domain, document type, jurisdiction, component and
+     source, from `by_stratum`) with k/n and intervals. Say that per-stratum
+     counts are small;
+   - the SHA-256 of each predictions and records file (the files themselves
+     stay local);
+   - the limits from FREEZE.md: same-model AI annotators and adjudicator, 60
+     rows, purposive sample, passage reading only, and no certification,
+     legal or model-safety claim.
+
+   Report failures as plainly as passes. The primary result is
+   `model-directed`; do not promote another profile after seeing the scores.
+   From now on the packet is development material.
+8. **Progress, gate and push.** Tick the scoring item in
+   [PROGRESS.md](PROGRESS.md), update the P6 row, and add one handoff-log
+   line. Run `py -3 -X utf8 scripts/laif_verify.py --full --base-ref origin/main`
+   (unshallow first if the clone is shallow). Commit only the results folder
+   and PROGRESS.md, and push the branch. Do not merge.
+9. **Report.** The branch and commit; the metrics table for each profile
+   (exact match, stated-provision recall, wrong firm rate, not-stated
+   precision, review rate, exact quote rate, unavailable rate, pass/fail);
+   anything that failed or was not run.
+
+## Standing procedure (development packets D and E)
 
 For a Claude Code or Codex session running on the owner's PC in the LAIF
 checkout. Do not change reader or detector code. Do not open
