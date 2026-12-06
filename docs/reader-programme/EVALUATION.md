@@ -74,6 +74,15 @@ revisions).
 predictions without scoring them. With both, every reader in a held-out round
 is run before the sealed packet is scored once.
 
+## Reader v2 profile `decomposed`
+
+`laif_reader_benchmark.py --reading-profile decomposed` runs the reader v2
+profile (`scripts/laif_decomposed_read.py`). The model returns separate lists
+of quotes that provide and that rule out the component's function, each
+tagged for relevance and force; the label is derived in code from the quotes
+that verify byte for byte. It always uses the backend layer (`--backend
+ollama|server|replay`, with `--records` for sealed records).
+
 ## Existing studies
 
 `scripts/laif_reader_eval_import.py` converts existing material into this
