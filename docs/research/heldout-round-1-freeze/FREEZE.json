@@ -1,0 +1,132 @@
+{
+  "schema": "laif.heldout-reader-freeze.v1",
+  "round": "heldout-round-1",
+  "frozen_at_utc": "2026-12-06T02:49:24Z",
+  "status": "Frozen before any scoring. Nothing in this file or in the listed reader files may change for this round.",
+  "reader_code_commit": "1ca5724d56727233c77609d4f73d80f54dea219b",
+  "checker": {
+    "path": "docs/research/heldout-round-1-freeze/check_freeze.py",
+    "sha256": "1998bfdc8b25122429dbae42cafa35f091cb4e812ddede9edcf0ba23271c4f79"
+  },
+  "packet": {
+    "path": "docs/research/heldout-round-1/eval-packet-adjudicated.json",
+    "sha256": "0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6",
+    "seal_path": "docs/research/heldout-round-1/seal-adjudicated.json",
+    "seal_file_sha256": "5d00959b49e1f7377f9e7413e6f9b4ae7ff0f7ee87b263961f7a79fcb7f0839e",
+    "texts_jsonl_sha256": "f333e99e88073e19d58e554e8c5fd86fd2094d5921c5c5737aa0c9705c62c88b",
+    "rows": 60
+  },
+  "runtime": {
+    "backend": "ollama",
+    "runtime": "Ollama",
+    "version": "0.40.19",
+    "port": 11434,
+    "location": "loopback (127.0.0.1)",
+    "model": "qwen3.8:27b-q8_0",
+    "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+    "model_digest_source": "docs/research/reader-benchmark-20261205/README.md and the reading records in docs/research/operative-proficiency-20261129/second-reader-c/c-scored.json; the repository code records but does not enforce a digest, so check_freeze.py --ollama enforces it",
+    "request_fields": {
+      "format": "response schema (laif_local_read.SCHEMA)",
+      "stream": false,
+      "think": false,
+      "keep_alive": "15m"
+    },
+    "sealed_records": true,
+    "gpu_layers": "not set (runtime default)"
+  },
+  "profiles": {
+    "rules-baseline": {
+      "kind": "keyword-rules",
+      "role": "baseline",
+      "primary": false,
+      "route": "eligible_text",
+      "source_scope": "single source passage",
+      "rules_sha256": "7b0dea9ad85870b27bc49b80749b8080220b9affbbe4530bba5e1f4f2e7702ff",
+      "predictions": ".local-evidence/heldout-round-1/pred-rules-baseline.jsonl",
+      "result": ".local-evidence/heldout-round-1/result-rules-baseline.json",
+      "prediction_command": "py -3 -B -X utf8 scripts/laif_reader_rules_baseline.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --predictions .local-evidence/heldout-round-1/pred-rules-baseline.jsonl",
+      "scoring_command": "py -3 -B -X utf8 scripts/laif_reader_eval.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl .local-evidence/heldout-round-1/pred-rules-baseline.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --out .local-evidence/heldout-round-1/result-rules-baseline.json"
+    },
+    "model-directed": {
+      "kind": "local-model",
+      "response_schema_sha256": "135abdd60d5b81cc1ea4534a0eb156fa545b0707899787edb71da5c6f5f0e300",
+      "component_scope_sha256": "d24320d030be64f731c2f99b8042354a38bedda0e80637dda9ad59890f3f5504",
+      "options": {
+        "num_ctx": 8192,
+        "seed": 42,
+        "temperature": 0
+      },
+      "num_predict": 450,
+      "role": "primary candidate",
+      "primary": true,
+      "reading_profile": "directed",
+      "reading_protocol": "directed-reading-v3",
+      "system_prompt_sha256": "a70107068360f7ffdb321321574b8f68336a170dedc03cdf87529bb12702d8b2",
+      "component_scope_in_prompt": true,
+      "predictions": ".local-evidence/heldout-round-1/pred-model-directed.jsonl",
+      "records": ".local-evidence/heldout-round-1/records-model-directed.jsonl",
+      "result": ".local-evidence/heldout-round-1/result-model-directed.json",
+      "prediction_command": "py -3 -B -X utf8 scripts/laif_reader_benchmark.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --model qwen3.8:27b-q8_0 --reading-profile directed --records .local-evidence/heldout-round-1/records-model-directed.jsonl --predictions .local-evidence/heldout-round-1/pred-model-directed.jsonl --no-score",
+      "scoring_command": "py -3 -B -X utf8 scripts/laif_reader_eval.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl .local-evidence/heldout-round-1/pred-model-directed.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --out .local-evidence/heldout-round-1/result-model-directed.json"
+    },
+    "model-standard": {
+      "kind": "local-model",
+      "response_schema_sha256": "135abdd60d5b81cc1ea4534a0eb156fa545b0707899787edb71da5c6f5f0e300",
+      "component_scope_sha256": "d24320d030be64f731c2f99b8042354a38bedda0e80637dda9ad59890f3f5504",
+      "options": {
+        "num_ctx": 8192,
+        "seed": 42,
+        "temperature": 0
+      },
+      "num_predict": 450,
+      "role": "released default reading profile",
+      "primary": false,
+      "reading_profile": "standard",
+      "reading_protocol": "selected-component-v1",
+      "system_prompt_sha256": "05b7af9b29e2bc6bf340326462338bf94bee7992f0a881609c4445990f5e91fe",
+      "component_scope_in_prompt": false,
+      "predictions": ".local-evidence/heldout-round-1/pred-model-standard.jsonl",
+      "records": ".local-evidence/heldout-round-1/records-model-standard.jsonl",
+      "result": ".local-evidence/heldout-round-1/result-model-standard.json",
+      "prediction_command": "py -3 -B -X utf8 scripts/laif_reader_benchmark.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --model qwen3.8:27b-q8_0 --reading-profile standard --records .local-evidence/heldout-round-1/records-model-standard.jsonl --predictions .local-evidence/heldout-round-1/pred-model-standard.jsonl --no-score",
+      "scoring_command": "py -3 -B -X utf8 scripts/laif_reader_eval.py docs/research/heldout-round-1/eval-packet-adjudicated.json .local-evidence/heldout-round-1/texts.jsonl .local-evidence/heldout-round-1/pred-model-standard.jsonl --expect-packet-sha256 0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6 --out .local-evidence/heldout-round-1/result-model-standard.json"
+    }
+  },
+  "run_order": [
+    "rules-baseline",
+    "model-directed",
+    "model-standard"
+  ],
+  "rules": [
+    "Run check_freeze.py (with --ollama) before any prediction; any FAIL stops the round.",
+    "Produce all three prediction files before scoring any of them; then run each scoring command exactly once.",
+    "Score every row, including reader errors, which count as unavailable. Do not rerun, edit, drop or replace individual rows.",
+    "A profile run may be restarted in full, with new file names, only if it stopped before writing its predictions file or if every failing row failed to reach the runtime (connection refused or HTTP error), and only before any scoring. Record every restart.",
+    "No reader, prompt, option, model, rule or packet change for this round. Profiles not listed here are not scored on this packet."
+  ],
+  "reader_files": {
+    "assessment_engine.py": "6c40fa82f19f961a7c83607bb228a76d00326fca137abf5d31e2fdf7b555346c",
+    "laif_engine/__init__.py": "0df89a8efe3a0697d4662ea54d68b40f18def5ab786ecfda45538feaf317cc66",
+    "laif_engine/assessment.py": "0b4a4138038f90dfce4aeef4cea15a672692d83d536d758cf05689fe64a66646",
+    "laif_engine/classification.py": "023bb3081fc1d95c11ddf3dba37f46d2bc56ac55433fdf9325b79cc861c33b83",
+    "laif_engine/detection.py": "76f8853587e34eab12c80710a145e45bf6635a5e5c5a72c7adb3621b9bc43bda",
+    "laif_engine/evidence.py": "a07ae0aa17b2082b776b61c55dfac707ec5bbce68fe6cb55d82486575405cf51",
+    "laif_engine/findings.py": "e9da5e2262b5168ac04f559d586501472a0853eec4b4b7171f367ec081428692",
+    "laif_engine/identity.py": "89a0be5eace792cc3c061a8a8e01890703010670db9fc7af7f40eb9610986d29",
+    "laif_engine/report_helpers.py": "00526f0d7b8c2e1b3fbf70e7247ad5f2b5aa9358570f3911cf6aeebd08ff7326",
+    "laif_engine/reporting.py": "484b12f96ac0660f67ad8b84f682de772d44dd387d1d5418c32f1c501405585b",
+    "laif_engine/source_display.py": "42966b500de9aabbf0080811b2b0ed886efe9f2da956e1981ce84dea4ff37189",
+    "laif_engine/source_spans.py": "23d17282a5847c98819d715b654d1c5fffaa970e305c7c44b8b8e5e3ca233373",
+    "laif_spec.py": "5ebd4a4733d8c3c56c5ac075a3b89a2047fc7beae9c9eed1b86068b848bd66e4",
+    "scripts/laif_auto_criteria.py": "7b0dea9ad85870b27bc49b80749b8080220b9affbbe4530bba5e1f4f2e7702ff",
+    "scripts/laif_evidence_display.py": "ddd39c727589c879beeac0ab0eb97b7c42732cc165d334019cd86eb0b9afcd4c",
+    "scripts/laif_local_read.py": "42d6fdb9c0bc40a8c432a832509464e6359ce7167340b7b5952e8a7e08b1771b",
+    "scripts/laif_model_backend.py": "08fd1a5b157b5faac66c99aaa2c494665fc7e38ab669a3a7474dfdbdcaeef311",
+    "scripts/laif_process_document.py": "555d4cc31eabeb41057f7fe65f0336a0da7ab6dc99fa55dd07ba605d6484c9f6",
+    "scripts/laif_reader_benchmark.py": "95c322a6030f9a96fc97bebb3492960bca3e93d13f548e7fbc62af18886ac04a",
+    "scripts/laif_reader_eval.py": "32130450f7086594fde7ca1b56d7b8bed1f5fca6b83ca8187b9d8a7b36f98df8",
+    "scripts/laif_reader_rules_baseline.py": "87d4381a4bc17fec29c95f66a2faa2248767fd5733423f1b0a68ddbd9ba11a7f",
+    "scripts/laif_reader_summaries.py": "39683213ddfe66dc90dfd147c26a19126663608eda5861467ea00d86b7fd5131",
+    "validate.py": "1149fe3aacfeff798124c73318f8ee065b4ef3e0d1a242090de41fc41340d61b"
+  }
+}
