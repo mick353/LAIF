@@ -81,7 +81,15 @@ profile (`scripts/laif_decomposed_read.py`). The model returns separate lists
 of quotes that provide and that rule out the component's function, each
 tagged for relevance and force; the label is derived in code from the quotes
 that verify byte for byte. It always uses the backend layer (`--backend
-ollama|server|replay`, with `--records` for sealed records).
+ollama|server|replay|cloud`, with `--records` for sealed records).
+
+`--backend cloud --allow-external-ai` is the opt-in bring-your-own cloud
+backend (decision D2). It sends passage text to the provider with the user's
+own `ANTHROPIC_API_KEY`, prints that notice on every run, and seals every
+answer; `--backend replay --records FILE` rebuilds the predictions offline.
+Hosted models cannot be pinned by digest, so the records, not reruns, are the
+reproducible result. A hosted model is not supported until it has been scored
+against the pass marks.
 
 ## Existing studies
 

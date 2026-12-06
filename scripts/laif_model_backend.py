@@ -17,6 +17,11 @@ Backends:
   recorded as declared, not verified.
 * ``ReplayBackend``: answers only from sealed reading records. It is used for
   tests, the release gate, report regeneration and checking published results.
+* ``--backend cloud`` (opt-in, decision D2): the bring-your-own cloud AI
+  adapter in ``laif_cloud_backend``. It is the only module allowed to call an
+  external AI service; it is imported only when chosen, needs
+  ``--allow-external-ai`` and prints a notice that text leaves the machine on
+  every run. It is never used by the gate or tests.
 
 Standard library only.
 """
@@ -250,11 +255,17 @@ class RecordingBackend:
 def add_arguments(parser) -> None:
     """Shared command-line options for choosing a backend."""
     group = parser.add_argument_group("model backend")
-    group.add_argument("--backend", choices=("ollama", "server", "replay"), default="ollama",
-                       help="ollama (default), server for a local chat-completions server, or replay of sealed records")
+    group.add_argument("--backend", choices=("ollama", "server", "replay", "cloud"), default="ollama",
+                       help="ollama (default), server for a local chat-completions server, replay of sealed records, "
+                            "or cloud (opt-in: your own key; passage text leaves this machine)")
     group.add_argument("--base-url", help="Local server base URL, for example http://127.0.0.1:8080/v1")
     group.add_argument("--weights-sha256", help="Declared SHA-256 of the model weights file (recorded as declared)")
     group.add_argument("--records", type=Path, help="Append sealed reading records here (live) or read them (replay)")
+    group.add_argument("--allow-external-ai", action="store_true",
+                       help="Required with --backend cloud: confirm that passage text may be sent off this machine")
+    group.add_argument("--cloud-effort", default="high", help="Cloud backend effort level (default high)")
+    group.add_argument("--cloud-max-output-tokens", type=int, default=16000,
+                       help="Cloud backend output budget, including the model's thinking (default 16000)")
 
 
 def from_arguments(args, model: str, options: dict, port: int = 11434):
@@ -262,6 +273,12 @@ def from_arguments(args, model: str, options: dict, port: int = 11434):
         if not args.records:
             raise ValueError("--backend replay needs --records.")
         return ReplayBackend(args.records)
+    if args.backend == "cloud":
+        from scripts import laif_cloud_backend  # imported only on explicit opt-in
+        live = laif_cloud_backend.CloudBackend(model, effort=args.cloud_effort,
+                                               max_output_tokens=args.cloud_max_output_tokens,
+                                               acknowledged=args.allow_external_ai)
+        return RecordingBackend(live, args.records) if args.records else live
     if args.backend == "server":
         if not args.base_url:
             raise ValueError("--backend server needs --base-url.")
