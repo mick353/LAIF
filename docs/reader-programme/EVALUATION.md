@@ -54,6 +54,22 @@ overall and per stratum.
 When a row has two or more annotators, raw agreement and Cohen's kappa for the
 first two are reported before adjudication.
 
+## Keyword-rules baseline
+
+`scripts/laif_reader_rules_baseline.py` writes predictions for any sealed
+packet from the released automatic-criteria rules (`laif_auto_criteria.judge`
+on each passage as eligible text, the `eligible_text` route of the earlier
+replays). It runs no model and scores nothing:
+
+```bash
+python3 scripts/laif_reader_rules_baseline.py PACKET.json TEXTS.jsonl \
+  --expect-packet-sha256 <digest> --predictions RULES.jsonl
+```
+
+On development packets D and E it reproduces the committed `eligible_text`
+replay labels for packet D row for row (18/18 against both replayed
+revisions).
+
 ## Existing studies
 
 `scripts/laif_reader_eval_import.py` converts existing material into this
