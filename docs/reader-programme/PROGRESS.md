@@ -74,12 +74,12 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
-- [ ] P6 prep: held-out round 1 is being built by a separate annotator session (`session_018yQrZnELokzNMVQb2SPdmA`, branch `claude/heldout-round-1`, started 2026-12-05) so that reader builders stay blind. Reader builders must not open its labels.
+- [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
-  - [ ] Annotator 2 labels blind (a fresh Claude session since D6; was Codex): follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Tooling (`combine_labels.py check/combine`) tested end to end on synthetic labels.
+  - [x] Annotator 2 labels blind (a fresh Claude session since D6; was Codex): follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Done 2026-12-06 (#199, `annotator-2.jsonl`, 60 labels).
   - [x] Owner adjudicates disagreements (`combine_labels.py combine --adjudication`), then seals the adjudicated packet (2026-12-06: delegated to a Claude adjudicator under D6; 6 rows adjudicated; digest in [seal-adjudicated.json](../research/heldout-round-1/seal-adjudicated.json)).
-  - [ ] Reader builders freeze the exact configuration to be scored before the single scoring run.
+  - [ ] Reader builders freeze the exact configuration to be scored before the single scoring run. Score against the adjudicated digest in [seal-adjudicated.json](../research/heldout-round-1/seal-adjudicated.json). Model readings run on the owner's PC; do not score a rules-only baseline on its own first, because the round can be scored once.
   - The packet is sealed before any run.
   - **Builder rule:** no session may read `docs/research/heldout-round-1/` labels while changing reader code, until the round is scored.
 - [x] **PC benchmark** on packets D and E with `qwen3.8:27b-q8_0`, standard and scope-focused profiles (2026-12-05, [results](../research/reader-benchmark-20261205/README.md)). No run meets the D1 pass marks. Stated-provision recall was 0.50–0.86. Wrong firm rate on E was 0.25–0.29. Exact quotes were 100%. These are development packets, not held-out evidence. The laptop-sized model was not run, because no LM Studio or llama.cpp server was serving one; see the `--backend server` item above.
