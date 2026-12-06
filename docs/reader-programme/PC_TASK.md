@@ -13,22 +13,32 @@ For a Claude Code or Codex session on the owner's PC. Change no code.
    `.worktrees/` if the tree is dirty). Use `py -3 -B -X utf8`.
 2. Ollama must already be running with `qwen3.8:27b-q8_0` (digest
    `8f5fb6b7…`). Install or download nothing.
-3. Run the new `decomposed` profile on round 1, packet D and packet E:
+3. Run both reader v2 profiles on round 1, packet D and packet E, in this
+   order (the first command retrieves the sources; the second reuses them):
 
    ```powershell
-   py -3 -B -X utf8 scripts/laif_reader_dev_eval.py --run-name decomposed-qwen27b --retrieve --reading-profile decomposed --model qwen3.8:27b-q8_0 --backend ollama
+   py -3 -B -X utf8 scripts/laif_reader_dev_eval.py --run-name sentences-qwen27b --retrieve --reading-profile sentences --model qwen3.8:27b-q8_0 --backend ollama
+   py -3 -B -X utf8 scripts/laif_reader_dev_eval.py --run-name decomposed-qwen27b --reading-profile decomposed --model qwen3.8:27b-q8_0 --backend ollama
    ```
 
-   It retrieves and materializes each packet's sources (a changed source
-   stops that packet; never substitute text), seals every answer in
-   `.local-evidence/reader-dev/<packet>/decomposed-qwen27b/records-1.jsonl`,
-   scores each packet separately and prints a summary. Rows with reader
-   errors stay and count as unavailable.
-4. Replay check without the model, for each packet:
-   `scripts/laif_reader_dev_eval.py --run-name decomposed-qwen27b --packets <p> --reading-profile decomposed --model qwen3.8:27b-q8_0 --backend replay --records .local-evidence/reader-dev/<p>/decomposed-qwen27b/records-1.jsonl`
+   `sentences` asks the model two narrow questions per row (which numbered
+   segments provide the function, which rule it out) and builds exact
+   witnesses from the segment text; `decomposed` asks for quotes. Each command
+   retrieves/materializes (a changed source stops that packet; never
+   substitute text), seals every answer in
+   `.local-evidence/reader-dev/<packet>/<run-name>/records-1.jsonl`, scores each
+   packet separately and prints a summary. Expected files per packet
+   (`r1`, `d`, `e`) and run name: `pred-1.jsonl`, `records-1.jsonl`,
+   `result-1.json`. Rows with reader errors stay and count as unavailable.
+   If LM Studio or a llama.cpp server is already serving a smaller model, also
+   run `--run-name sentences-small --reading-profile sentences --backend server --base-url <its /v1 url> --model <listed id>`.
+   Install nothing.
+4. Replay check without the model, for each packet `<p>` and each run `<run>`
+   with profile `<profile>`:
+   `scripts/laif_reader_dev_eval.py --run-name <run> --packets <p> --reading-profile <profile> --model qwen3.8:27b-q8_0 --backend replay --records .local-evidence/reader-dev/<p>/<run>/records-1.jsonl`
    then compare `pred-1.jsonl` and `pred-2.jsonl` byte for byte.
-5. Publish only the three `result-1.json` files (no texts, predictions or
-   records) in `docs/research/reader-v2-dev/decomposed-qwen27b/` with a README:
+5. Publish only the `result-1.json` files (no texts, predictions or records)
+   in `docs/research/reader-v2-dev/<run-name>/<packet>-result.json`, with one README:
    revision, model digest, Ollama and Python versions, run times, metrics with
    k/n per packet (never pooled), pass/fail per mark, unavailable rows, the
    replay check, and the note that these are development scores on packets
