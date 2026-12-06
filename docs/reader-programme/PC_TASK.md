@@ -45,8 +45,8 @@ Use `py -3 -B -X utf8` and PowerShell from the repository root.
 
    ```powershell
    $r = '.local-evidence/heldout-round-1'
-   py -3 -B -X utf8 docs/research/heldout-round-1/retrieve.py --output "$r/snapshots"
-   py -3 -B -X utf8 docs/research/heldout-round-1/materialize_inputs.py --snapshots "$r/snapshots" --output "$r/texts.jsonl"
+   py -3 -B -X utf8 docs/research/heldout-round-1/retrieve.py --output "$r/snapshots" --keep-changed
+   py -3 -B -X utf8 docs/research/heldout-round-1/materialize_inputs.py --snapshots "$r/snapshots" --output "$r/texts.jsonl" --allow-source-drift
    (Get-FileHash "$r/texts.jsonl" -Algorithm SHA256).Hash.ToLower()
    ```
 
@@ -55,6 +55,19 @@ Use `py -3 -B -X utf8` and PowerShell from the repository root.
    retrieved or a hash does not match, stop and report which source. Never
    substitute or reconstruct text. A raw-byte mismatch with a matching
    normalized hash is not a failure; record the count.
+
+   **Source drift (added 6 December 2026).** A page whose normalized text
+   changed after sealing (for example the legislation.gov.uk "up to date ...
+   on or before" date banner on `uk_cca_s157`) is saved unaltered and listed
+   as DRIFTED. `--allow-source-drift` then accepts it only if every sealed
+   passage from that page occurs in it byte for byte (exactly one match of the
+   sealed passage hash); otherwise it stops. A DRIFTED line is not a failure
+   when materialize prints all passages verified and the texts hash above
+   matches. Record the drifted sources, their observed hashes and the offset
+   shifts from `$r/drift-report.json` in the results. Any other outcome: stop.
+   The scripts and `seal.json` were re-sealed for this
+   (`amendments` in `seal.json`); the packet digests and texts hash are
+   unchanged.
 4. **Predictions, all three before any scoring.** In this order, using the
    exact commands in FREEZE.json (`prediction_command`):
 
