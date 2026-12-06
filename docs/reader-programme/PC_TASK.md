@@ -2,13 +2,40 @@
 
 ## Current request (update this section for each PC round)
 
-**Held-out round 1 scoring, 2026-12-06.** Follow
-[Held-out round 1: single scoring run](#held-out-round-1-single-scoring-run)
-below. It replaces the standing procedure for this request.
+**Reader v2 development evaluation (requested 2026-12-06).** Held-out round 1
+is finished; its procedure below is kept as the record of that run. This
+request is development fit only. Do not open `docs/research/heldout-round-2/`
+labels or texts.
 
-PC round 2 (packets D and E with `--reading-profile directed`) is deferred
-until after the held-out run. It is development fit only and must not delay or
-alter the frozen round.
+For a Claude Code or Codex session on the owner's PC. Change no code.
+
+1. Branch `claude/reader-v2-dev-pc` from origin/main (worktree under
+   `.worktrees/` if the tree is dirty). Use `py -3 -B -X utf8`.
+2. Ollama must already be running with `qwen3.8:27b-q8_0` (digest
+   `8f5fb6b7…`). Install or download nothing.
+3. Run the new `decomposed` profile on round 1, packet D and packet E:
+
+   ```powershell
+   py -3 -B -X utf8 scripts/laif_reader_dev_eval.py --run-name decomposed-qwen27b --retrieve --reading-profile decomposed --model qwen3.8:27b-q8_0 --backend ollama
+   ```
+
+   It retrieves and materializes each packet's sources (a changed source
+   stops that packet; never substitute text), seals every answer in
+   `.local-evidence/reader-dev/<packet>/decomposed-qwen27b/records-1.jsonl`,
+   scores each packet separately and prints a summary. Rows with reader
+   errors stay and count as unavailable.
+4. Replay check without the model, for each packet:
+   `scripts/laif_reader_dev_eval.py --run-name decomposed-qwen27b --packets <p> --reading-profile decomposed --model qwen3.8:27b-q8_0 --backend replay --records .local-evidence/reader-dev/<p>/decomposed-qwen27b/records-1.jsonl`
+   then compare `pred-1.jsonl` and `pred-2.jsonl` byte for byte.
+5. Publish only the three `result-1.json` files (no texts, predictions or
+   records) in `docs/research/reader-v2-dev/decomposed-qwen27b/` with a README:
+   revision, model digest, Ollama and Python versions, run times, metrics with
+   k/n per packet (never pooled), pass/fail per mark, unavailable rows, the
+   replay check, and the note that these are development scores on packets
+   whose misses informed the profile.
+6. Tick the step 4 item in [PROGRESS.md](PROGRESS.md), add a handoff line,
+   run `py -3 -X utf8 scripts/laif_verify.py --full --base-ref origin/main`,
+   commit and push. Do not merge.
 
 ## Held-out round 1: single scoring run
 
