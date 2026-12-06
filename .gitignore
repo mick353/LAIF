@@ -17,3 +17,4 @@ laif_outputs/
 !/laif_inputs/failed/.gitkeep
 /laif_inputs/batch_summaries/*
 !/laif_inputs/batch_summaries/.gitkeep
+.claude/settings.local.json
