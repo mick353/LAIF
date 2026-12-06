@@ -70,6 +70,10 @@ On development packets D and E it reproduces the committed `eligible_text`
 replay labels for packet D row for row (18/18 against both replayed
 revisions).
 
+`scripts/laif_reader_benchmark.py --no-score` likewise writes model
+predictions without scoring them. With both, every reader in a held-out round
+is run before the sealed packet is scored once.
+
 ## Existing studies
 
 `scripts/laif_reader_eval_import.py` converts existing material into this

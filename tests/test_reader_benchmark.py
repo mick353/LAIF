@@ -63,6 +63,23 @@ class ReaderBenchmarkTests(unittest.TestCase):
             bench.main([str(self.packet), str(self.texts), "--expect-packet-sha256", "0" * 64, "--model", "m",
                         "--predictions", str(self.dir / "new.jsonl")])
 
+    def test_no_score_writes_the_same_predictions_and_no_result(self):
+        server = StubServer(content=answer)
+        self.addCleanup(server.close)
+        records = self.dir / "records.jsonl"
+        args = [str(self.packet), str(self.texts), "--expect-packet-sha256", self.digest, "--model", "stub-model",
+                "--backend", "server", "--base-url", server.url, "--records", str(records)]
+        self.assertEqual(bench.main(args + ["--predictions", str(self.dir / "only.jsonl"), "--no-score"]), 0)
+        self.assertEqual(len((self.dir / "only.jsonl").read_text().splitlines()), 4)
+        self.assertEqual(list(self.dir.glob("*.json")), [self.dir / "packet.json"])
+        server.close()
+        replay = [str(self.packet), str(self.texts), "--expect-packet-sha256", self.digest, "--model", "stub-model",
+                  "--backend", "replay", "--records", str(records), "--predictions", str(self.dir / "again.jsonl")]
+        self.assertEqual(bench.main(replay + ["--no-score"]), 0)
+        self.assertEqual((self.dir / "only.jsonl").read_bytes(), (self.dir / "again.jsonl").read_bytes())
+        with self.assertRaises(SystemExit):
+            bench.main(replay[:-1] + [str(self.dir / "x.jsonl"), "--no-score", "--result", str(self.dir / "x.json")])
+
 
 if __name__ == "__main__":
     unittest.main()

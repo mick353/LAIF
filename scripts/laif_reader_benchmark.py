@@ -6,7 +6,10 @@ sealed pass marks. With ``--records`` every model answer is sealed, so the
 same predictions can be rebuilt later with ``--backend replay`` and no model.
 
 python3 scripts/laif_reader_benchmark.py PACKET.json TEXTS.jsonl --expect-packet-sha256 HEX \
-    --model TAG [--backend ollama|server|replay] [--records FILE] --predictions OUT.jsonl [--result OUT.json]
+    --model TAG [--backend ollama|server|replay] [--records FILE] --predictions OUT.jsonl [--result OUT.json | --no-score]
+
+``--no-score`` writes the predictions only, so that several readers can be run
+before a sealed packet is scored once with ``laif_reader_eval.py``.
 """
 from __future__ import annotations
 
@@ -68,8 +71,11 @@ def main(argv=None) -> int:
     ap.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
     ap.add_argument("--predictions", type=Path, required=True, help="New JSONL file for the predictions")
     ap.add_argument("--result", type=Path, help="New JSON file for the scored result")
+    ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
     mb.add_arguments(ap)
     args = ap.parse_args(argv)
+    if args.no_score and args.result:
+        ap.error("--no-score and --result cannot be combined.")
     raw = args.packet.read_bytes()
     if ev.sha(raw) != args.expect_packet_sha256:
         ap.exit(2, "Packet bytes differ from the sealed digest.\n")
@@ -92,6 +98,10 @@ def main(argv=None) -> int:
     predictions = run(packet, texts, read_one)
     args.predictions.write_bytes("".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n"
                                          for p in predictions).encode("utf-8"))
+    if args.no_score:
+        print(json.dumps({"rows": len(predictions), "errors": sum("error" in p for p in predictions),
+                          "predictions_sha256": ev.sha(args.predictions.read_bytes())}))
+        return 0
     result = ev.evaluate(args.packet, args.texts, args.predictions, args.expect_packet_sha256)
     if args.result:
         args.result.write_bytes((json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"))
