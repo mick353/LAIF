@@ -77,7 +77,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [ ] P6 prep: held-out round 1 is being built by a separate annotator session (`session_018yQrZnELokzNMVQb2SPdmA`, branch `claude/heldout-round-1`, started 2026-12-05) so that reader builders stay blind. Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
-  - [ ] Codex labels blind: follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Tooling (`combine_labels.py check/combine`) tested end to end on synthetic labels.
+  - [ ] Annotator 2 labels blind (a fresh Claude session since D6; was Codex): follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Tooling (`combine_labels.py check/combine`) tested end to end on synthetic labels.
   - [ ] Owner adjudicates disagreements (`combine_labels.py combine --adjudication`), then seals the adjudicated packet.
   - [ ] Reader builders freeze the exact configuration to be scored before the single scoring run.
   - The packet is sealed before any run.
@@ -103,6 +103,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | D3 | Annotators | **Decided 2026-12-05** (Claude, delegated). Annotator 1 is Claude. Annotator 2 is Codex, working blind to annotator 1's labels. The owner adjudicates disagreements, or spot-checks them when unavailable. Reports must say these are AI annotators. Agreement figures are AI–AI agreement, not human reliability. An independent human annotator remains desirable before any external accuracy claim. | Decided |
 | D4 | Held-out round 1 domains | **Decided 2026-12-05** (Claude, delegated). Six domains: AI governance (organisational AI policies, frameworks, model or system cards); public-service decision and appeal procedures; consumer finance and complaints; health and care governance; employment and workplace policy; privacy notices. Several jurisdictions, English only in round 1. About 60 passage–component judgments, balanced across stated, withheld, mixed and not stated. | Decided |
 | D5 | "Not stated" wording in coverage records | **Approved for coverage records 2026-12-05** (Claude, delegated), with the boundary sentence unchanged. It appears in LAIF's main reports only after a held-out round shows "not stated" precision ≥ 0.95. | Decided |
+| D6 | Annotator 2 for held-out round 1 | **Decided 2026-12-06 by the owner** ("progress without Codex"). Annotator 2 becomes a fresh Claude session that never sees annotator 1's labels and does not build the reader. Reports must say both annotators are Claude sessions, so agreement is same-model AI–AI agreement and weaker evidence than a cross-model or human check. | Decided |
 
 ## Known risks
 

@@ -1,7 +1,8 @@
-# Held-out round 1: annotator 2 task (Codex, blind)
+# Held-out round 1: annotator 2 task (blind, separate session)
 
-Decision D3: annotator 2 is Codex, labelling blind to annotator 1. This file
-is the whole brief. Read it, `CLAUDE.md`, `AGENTS.md` and
+Decision D3 as amended on 6 December 2026 (D6): annotator 2 is a separate AI
+session, originally Codex and now a fresh Claude session, labelling blind to
+annotator 1. This file is the whole brief. Read it, `CLAUDE.md`, `AGENTS.md` and
 [EVALUATION.md](EVALUATION.md) only.
 
 ## Blindness rules
@@ -17,7 +18,7 @@ is the whole brief. Read it, `CLAUDE.md`, `AGENTS.md` and
 ## Steps
 
 From the repository root, on a fresh branch from current main
-(`codex/heldout-round-1-annotator-2`):
+(for example `claude/heldout-round-1-annotator-2`):
 
 ```bash
 H=docs/research/heldout-round-1
@@ -107,7 +108,7 @@ The canonical questions behind them are `ASSESSMENT_CRITERIA` in `laif_spec.py`.
 
    ```bash
    python3 $H/combine_labels.py combine $H/eval-packet.json $E/texts.jsonl \
-     $H/annotator-2.jsonl $H/eval-packet-adjudicated.json --annotator codex-annotator-2
+     $H/annotator-2.jsonl $H/eval-packet-adjudicated.json --annotator <annotator-2 name>
    ```
 
    It prints raw agreement and lists the rows that need adjudication. Record
