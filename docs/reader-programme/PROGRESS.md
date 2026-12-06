@@ -76,8 +76,10 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 - [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
 - [ ] P6 prep: held-out round 1 is being built by a separate annotator session (`session_018yQrZnELokzNMVQb2SPdmA`, branch `claude/heldout-round-1`, started 2026-12-05) so that reader builders stay blind. Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
-  - Claude selects the sources and writes annotator-1 labels.
-  - Codex labels blind.
+  - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
+  - [ ] Annotator 2 labels blind (a fresh Claude session since D6; was Codex): follow [HELDOUT_R1_ANNOTATOR2.md](HELDOUT_R1_ANNOTATOR2.md). Tooling (`combine_labels.py check/combine`) tested end to end on synthetic labels.
+  - [ ] Owner adjudicates disagreements (`combine_labels.py combine --adjudication`), then seals the adjudicated packet.
+  - [ ] Reader builders freeze the exact configuration to be scored before the single scoring run.
   - The packet is sealed before any run.
   - **Builder rule:** no session may read `docs/research/heldout-round-1/` labels while changing reader code, until the round is scored.
 - [x] **PC benchmark** on packets D and E with `qwen3.8:27b-q8_0`, standard and scope-focused profiles (2026-12-05, [results](../research/reader-benchmark-20261205/README.md)). No run meets the D1 pass marks. Stated-provision recall was 0.50–0.86. Wrong firm rate on E was 0.25–0.29. Exact quotes were 100%. These are development packets, not held-out evidence. The laptop-sized model was not run, because no LM Studio or llama.cpp server was serving one; see the `--backend server` item above.
@@ -101,6 +103,7 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | D3 | Annotators | **Decided 2026-12-05** (Claude, delegated). Annotator 1 is Claude. Annotator 2 is Codex, working blind to annotator 1's labels. The owner adjudicates disagreements, or spot-checks them when unavailable. Reports must say these are AI annotators. Agreement figures are AI–AI agreement, not human reliability. An independent human annotator remains desirable before any external accuracy claim. | Decided |
 | D4 | Held-out round 1 domains | **Decided 2026-12-05** (Claude, delegated). Six domains: AI governance (organisational AI policies, frameworks, model or system cards); public-service decision and appeal procedures; consumer finance and complaints; health and care governance; employment and workplace policy; privacy notices. Several jurisdictions, English only in round 1. About 60 passage–component judgments, balanced across stated, withheld, mixed and not stated. | Decided |
 | D5 | "Not stated" wording in coverage records | **Approved for coverage records 2026-12-05** (Claude, delegated), with the boundary sentence unchanged. It appears in LAIF's main reports only after a held-out round shows "not stated" precision ≥ 0.95. | Decided |
+| D6 | Annotator 2 for held-out round 1 | **Decided 2026-12-06 by the owner** ("progress without Codex"). Annotator 2 becomes a fresh Claude session that never sees annotator 1's labels and does not build the reader. Reports must say both annotators are Claude sessions, so agreement is same-model AI–AI agreement and weaker evidence than a cross-model or human check. | Decided |
 
 ## Known risks
 
@@ -135,3 +138,5 @@ As of 2026-12-05. Main is at `4bd25b0`. #182 (owner-approved) and #183–#188 ar
 | 2026-12-05 | Claude (PC session) | PC benchmark: D and E × standard and scope-focused on `qwen3.8:27b-q8_0` (digest `8f5fb6b7`). All four runs fail the D1 marks. Result JSON is in `docs/research/reader-benchmark-20261205/`. D standard replay was byte-identical. | Laptop-sized model not run, because no local server was serving one | `claude/pc-benchmark-20261205` |
 | 2026-12-05 | Claude | Merged PC round 1 (#194); error analysis; added `directed` reading profile; PC_TASK round 2 request | Needs PC round 2 run | `claude/provision-reader-heldout` |
 | 2026-12-05 | Claude | Started the separate held-out annotator session; added the 24-component coverage summary | Waiting on PC round 2 and the annotator session | `claude/provision-reader-heldout` |
+| 2026-12-05 | Claude | Held-out round 1 annotator-1 packet built and sealed (`docs/research/heldout-round-1/`); scorer accepts it with every row unavailable | Codex blind annotation (annotator 2), then owner adjudication, then scoring | `claude/heldout-round-1` |
+| 2026-12-05 | Claude (annotator session) | Merged main into `claude/heldout-round-1`; added `combine_labels.py` (blind check, combine, adjudication) and the annotator-2 brief | Codex annotation, adjudication, reader freeze, scoring | `claude/heldout-round-1` |

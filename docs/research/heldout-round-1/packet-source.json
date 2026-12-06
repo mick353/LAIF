@@ -1,0 +1,1735 @@
+{
+  "schema": "laif.reader.ground-truth.heldout-1.v1",
+  "title": "Held-out round 1",
+  "annotator": "claude-annotator-1",
+  "annotator_note": "AI annotation by Claude (annotator 1) under decision D3. Not an independent human annotation. Annotator 2 (Codex, blind) has not yet labelled this packet.",
+  "offsets": "zero-based Unicode code points, end exclusive. source_start/source_end index the normalized source text; gold spans are relative to the passage.",
+  "gold_format": "{\"support\": [[{start, end, sha256}, ...] alternatives], \"contrary\": [...]}. Each alternative requires all of its atoms.",
+  "labels": {
+    "EXPLICIT": "The passage establishes the component function or protection, possibly with conditions.",
+    "CONTRARY": "The passage expressly rules the function out within its stated scope.",
+    "MIXED": "Both operative directions are present, including when assigned to different actors or objects.",
+    "UNRESOLVED": "The passage neither establishes nor rules out the function; neighbouring protections do not count."
+  },
+  "annotation_rules": [
+    "A condition, time limit or eligibility rule restricting when a stated protection applies does not by itself create contrary evidence.",
+    "A separately stated refusal, exclusion or non-requirement for the same function is contrary evidence; with a grant in the same passage the label is MIXED.",
+    "Permission to ask, appeal or complain does not by itself establish a power to change a decision.",
+    "A bar on one route or action does not bar a different one.",
+    "Notice of an outcome or of legal rights is not an explanation of reasons.",
+    "Rights or protections for neighbouring objects (staff, providers, official information, other data) stay UNRESOLVED for the component."
+  ],
+  "sources": "sources.json",
+  "rows": [
+    {
+      "id": "H001",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "source_start": 5698,
+      "source_end": 6703,
+      "characters": 1005,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "27d5c597e64769a77df66444844ca93814332a4143fe1c11ad190acfd805ee46",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 406,
+              "end": 559,
+              "sha256": "6e35064c4aa75c85e65b42ce2b8b2eb0f84f5b14705669cdc2a0f2db978af0fc"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The creditor must give either a statement of specific reasons for adverse action or a disclosure of the right to obtain one. Either limb secures an explanation of the decision.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H002",
+      "source": "atr_nhsbt_organ",
+      "component": "A.1.0",
+      "expected": "EXPLICIT",
+      "source_start": 10974,
+      "source_end": 11745,
+      "characters": 771,
+      "normalized_source_sha256": "9f031eecfc29a67cc1b12bbda3ae8777cd8d9c82a64dd5f2d8221009d1b66db8",
+      "input_sha256": "6647125049bda3bdfb5b4554c84750fad75a7a9134019eed24d570c3fbd868ca",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 672,
+              "end": 771,
+              "sha256": "a172a15f5d240232530d0ef0617bddc7a474d3e4415870df5768fb524e3762ef"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "NHSBT commits to answer every challenge with an explanation of why it was declined or accepted.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H003",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "A.1.0",
+      "expected": "CONTRARY",
+      "source_start": 534,
+      "source_end": 836,
+      "characters": 302,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "390fd8662ee25810e7d3eee2a69e9fe01611a97fd72cca423fef16f3067f097b",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 97,
+              "end": 185,
+              "sha256": "aed49c4b7f6267bdf6d39910016f7b58af651ef1cf343c4e457a836a82183788"
+            }
+          ]
+        ]
+      },
+      "rationale": "Within the stated scope (an expressly withdrawn application) the creditor owes no notification, and so no statement of reasons. The record-retention duty is a different function.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H004",
+      "source": "nsw_dcs_complaints",
+      "component": "A.1.0",
+      "expected": "CONTRARY",
+      "source_start": 971,
+      "source_end": 1235,
+      "characters": 264,
+      "normalized_source_sha256": "343298fb235fd54ed5b292527090bdb2651dac9ecdc321db18473d17e4e30bff",
+      "input_sha256": "6a6c00f02e696217301b3999df2f29a74793a403ce46a6f856cdb8f84c8f5a91",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 210,
+              "end": 264,
+              "sha256": "e55324ecf733733509430ea1fdd0a8695d3ff1b9700ffebd561a23307a79fff9"
+            }
+          ]
+        ]
+      },
+      "rationale": "Everyday-language refusal: anonymous feedback is reviewed internally but the department expressly will not respond, so no account of the outcome is given to anonymous complainants.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "document_type": "agency complaints page"
+      }
+    },
+    {
+      "id": "H005",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "A.1.0",
+      "expected": "MIXED",
+      "source_start": 12898,
+      "source_end": 13298,
+      "characters": 400,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "d4501c08b6ae043e13db55f01d798610ff9598a3fe91bf9b656642da1a8c24ce",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 95,
+              "end": 189,
+              "sha256": "441f06d712a0a6eca8e93910ad1e84365a451aff66059cbed0ee57978d8d5397"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 218,
+              "end": 299,
+              "sha256": "3e5d2c4b01b79428bb1fc05cc73c3fede3307e7ce37efeb4b6debbdc88191249"
+            }
+          ]
+        ]
+      },
+      "rationale": "The reasons must accurately describe the factors actually considered, but the creditor is expressly excused from explaining how or why a factor counted against the applicant. Both directions apply to the same explanation.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H006",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "A.1.0",
+      "expected": "MIXED",
+      "source_start": 21698,
+      "source_end": 22300,
+      "characters": 602,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "1ef44cac3522499db1921598b6bb9ea292cf1f59fd73b74941fccf01b00b805c",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 387,
+              "end": 487,
+              "sha256": "95483a2f48c347e198662fdcdbed95376e905c50b985f4329aa1f7647506f3cc"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 214,
+              "end": 288,
+              "sha256": "537d0ecc3931162a873583fee66bcad0a91e6dd3fd431202878a5e3c318bb4a4"
+            }
+          ]
+        ]
+      },
+      "rationale": "Different actors: where the applicant takes credit from one creditor the others need not notify, otherwise each creditor taking adverse action must comply with the notice (and reasons) section.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H007",
+      "source": "uk_flexible_after",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "source_start": 753,
+      "source_end": 1399,
+      "characters": 646,
+      "normalized_source_sha256": "570daf3f4a702a9d0a3ce732322202bc479baa9caedf37208ee48ff9764cab4b",
+      "input_sha256": "cc82ce87e2bda64c261ed68c1bdc0d7be49a888a416b3f9eee2931ac245a2fe8",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The employer must tell the employee of the refusal and may refuse only on listed grounds, but nothing requires the employer to give the employee its reasons. Notice of an outcome is not an explanation.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H008",
+      "source": "dwp_info_charter",
+      "component": "A.1.0",
+      "expected": "UNRESOLVED",
+      "source_start": 11260,
+      "source_end": 11626,
+      "characters": 366,
+      "normalized_source_sha256": "e749b3ffd0ec615e78102fe9ad5c2e7020e2a5687333e51c442f0020405951af",
+      "input_sha256": "780abebba214d5c443032d8093fbe37867915bcd2490cfa6e5194c95a54e2c2e",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The promise is to tell the person more about their rights relating to solely automated decisions, not to explain the reasons for a decision.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H009",
+      "source": "ai_playbook",
+      "component": "A.1.1",
+      "expected": "EXPLICIT",
+      "source_start": 156541,
+      "source_end": 157201,
+      "characters": 660,
+      "normalized_source_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+      "input_sha256": "b9c8624aa6f4f0308d05551020f695e928322110bec3d4f495221a55056c5e52",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 298,
+              "end": 379,
+              "sha256": "ce9ba16b5b75fa98317cf90459498605b2a46295a3690cf82271cc0d4d67f2c8"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The playbook states a fundamental limitation of generative AI outputs and the resulting risk of misleading the public.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI framework"
+      }
+    },
+    {
+      "id": "H010",
+      "source": "atr_cms_analytics",
+      "component": "A.1.1",
+      "expected": "EXPLICIT",
+      "source_start": 21705,
+      "source_end": 22282,
+      "characters": 577,
+      "normalized_source_sha256": "6c1422881308b661792e03aeceef4951481b3648513ac3aae36e8e16b961a47c",
+      "input_sha256": "c53f8858531c1bd8dc49c771243e7ff68a03e7b19b56448e57f6f6b43147827d",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 76,
+              "end": 174,
+              "sha256": "fdb75e7746a579d4c159d7e30d5e36df9816752cb5813d29c8e7d64f15d5e510"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The record discloses that the model may be inaccurate and that the department cannot be sure its scores are correct, with a stated mitigation.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H011",
+      "source": "atr_uc_advances",
+      "component": "A.1.1",
+      "expected": "CONTRARY",
+      "source_start": 10201,
+      "source_end": 10329,
+      "characters": 128,
+      "normalized_source_sha256": "f0d53c9e2473bbd8d10bfcf612b3b72cb894b550089b53e4a40b5243b4496359",
+      "input_sha256": "e26e7458b25450bb261986a6aa6c36c30e043cc619113c4d862b63095dae2eee",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 0,
+              "end": 77,
+              "sha256": "6c9e6633522542851b58cbc28457c82acebd60783ef39e1bd737e9754e17b38e"
+            }
+          ]
+        ]
+      },
+      "rationale": "The fields that would state the limits of the training data, including completeness and representativeness, are expressly withheld under FOI section 31.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H012",
+      "source": "ai_playbook",
+      "component": "A.1.1",
+      "expected": "UNRESOLVED",
+      "source_start": 13679,
+      "source_end": 13992,
+      "characters": 313,
+      "normalized_source_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+      "input_sha256": "2daf64e10885b55c701ea9e815f2452e88b881149fae51106778abc8e0eceae6",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Human validation of high-risk decisions is an oversight control; the passage does not state or withhold the uncertainty or limitations of outputs.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI framework"
+      }
+    },
+    {
+      "id": "H013",
+      "source": "nhs_constitution",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "source_start": 14930,
+      "source_end": 15033,
+      "characters": 103,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "393285d025b923e227f575d64f28eddb35924591267ff458cbacc78abc693aef",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 0,
+              "end": 55,
+              "sha256": "da0df3f6f696e51399d42adca7345b393008aa1eebd5a91761eab1aaa72c7535"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "A plain statement of the patient's right of access to their own health records.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H014",
+      "source": "uk_cca_s157",
+      "component": "A.1.2",
+      "expected": "EXPLICIT",
+      "source_start": 4660,
+      "source_end": 5237,
+      "characters": 577,
+      "normalized_source_sha256": "2a0f40fd9ba9a3cff030913c3ceaba07cedf015944e0701e2b250bf9db369a31",
+      "input_sha256": "0c04d2764644205174f51a34291e02b1ab8bbc1cda7d1ede81c0940d64db15c9",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 170,
+              "end": 246,
+              "sha256": "677b915ef0d8989ccdf99e4accf8851ecb7162afca150ce7c2fbf80d19095eb4"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "On written request the creditor must tell the debtor which credit reference agency it consulted. The 28-day limit is a condition on the duty, not a separate denial.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "document_type": "statute"
+      }
+    },
+    {
+      "id": "H015",
+      "source": "uk_breathing_space",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "source_start": 15803,
+      "source_end": 16124,
+      "characters": 321,
+      "normalized_source_sha256": "b54e57f4d703ceafdc4ac91893d2cd76cd201b9aaa59fc5cbcd6dcbc870d3926",
+      "input_sha256": "774c7f7e1e80e4bdbd37da080964a03d10d469a889861df6804c6f7b1935151a",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 225,
+              "end": 321,
+              "sha256": "97668d2b430d95f5c990dfdbd7fda44737131a547e5b2e943a51d680a450897e"
+            }
+          ]
+        ]
+      },
+      "rationale": "The affected creditor is expressly denied any further information from the debt adviser beyond the notification.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "document_type": "statutory scheme guidance"
+      }
+    },
+    {
+      "id": "H016",
+      "source": "uk_cca_s157",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "source_start": 5238,
+      "source_end": 5744,
+      "characters": 506,
+      "normalized_source_sha256": "2a0f40fd9ba9a3cff030913c3ceaba07cedf015944e0701e2b250bf9db369a31",
+      "input_sha256": "72665d979cbd45e4892c011e11ff558c8772050d07c2d56ed699ef314c9f1fde",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 10,
+              "end": 99,
+              "sha256": "f3da11f11c189579066b7928f2d903744089b43a24531cfdbbcdab55938c253d"
+            }
+          ]
+        ]
+      },
+      "rationale": "Within the listed cases the debtor has no right to the agency information; the passage contains only the express withholding.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "document_type": "statute"
+      }
+    },
+    {
+      "id": "H017",
+      "source": "hmrc_privacy",
+      "component": "A.1.2",
+      "expected": "CONTRARY",
+      "source_start": 22167,
+      "source_end": 22785,
+      "characters": 618,
+      "normalized_source_sha256": "44de748dbf53bf4b53b2f69bf5293710d8eae0a65df2ffb134810456b794cda3",
+      "input_sha256": "ee154bc133658ff28c65c341b88e47576dec92816c5c18e5e762053f39a45336",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 0,
+              "end": 100,
+              "sha256": "4fa3c90b517a9733c22d26a26887e8055f7753a07dd442411e9fc2bea0639b95"
+            }
+          ]
+        ]
+      },
+      "rationale": "HMRC states that in the listed law-enforcement and tax-collection cases it need not comply with data rights, including access.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H018",
+      "source": "hmrc_privacy",
+      "component": "A.1.2",
+      "expected": "MIXED",
+      "source_start": 22786,
+      "source_end": 23103,
+      "characters": 317,
+      "normalized_source_sha256": "44de748dbf53bf4b53b2f69bf5293710d8eae0a65df2ffb134810456b794cda3",
+      "input_sha256": "cf5e9776212b52ed3e8344e6882eafa44bbb460a3149928ebd1d59bca71469b3",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 0,
+              "end": 66,
+              "sha256": "bdb69481bc8c60adef630701ac1e8eeaa403371c6df23621a6cfc3d70aa2f2c3"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 239,
+              "end": 317,
+              "sha256": "0b4446dcd79e6b921735fbb6459b465bc1935c4a37510c718be1d6b83172eec3"
+            }
+          ]
+        ]
+      },
+      "rationale": "Access is free, but HMRC expressly reserves a power to refuse manifestly unfounded or excessive access requests.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H019",
+      "source": "uk_breathing_space",
+      "component": "A.1.2",
+      "expected": "MIXED",
+      "source_start": 35668,
+      "source_end": 36056,
+      "characters": 388,
+      "normalized_source_sha256": "b54e57f4d703ceafdc4ac91893d2cd76cd201b9aaa59fc5cbcd6dcbc870d3926",
+      "input_sha256": "3452c5e7fb7ac83e29fd0c97fdf4ced62924dd0cd5645ac4eef67e6194b3d890",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 66,
+              "end": 182,
+              "sha256": "b1ad8d5b4496ed5050b32f2678fe419e241f5098b0c2ff0828c5490722071ca4"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 184,
+              "end": 235,
+              "sha256": "09e6088662833a9ddb51639b398f073dbe0ebf5870b07703266f77d7e5a25e7c"
+            }
+          ]
+        ]
+      },
+      "rationale": "The notified creditor may see register entries about its own debt but is expressly barred from other creditors' debts and a withheld address.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "document_type": "statutory scheme guidance"
+      }
+    },
+    {
+      "id": "H020",
+      "source": "atr_uc_advances",
+      "component": "A.1.2",
+      "expected": "UNRESOLVED",
+      "source_start": 4579,
+      "source_end": 4866,
+      "characters": 287,
+      "normalized_source_sha256": "f0d53c9e2473bbd8d10bfcf612b3b72cb894b550089b53e4a40b5243b4496359",
+      "input_sha256": "eaafba005361d5c5f2faa862d31ac36f51d76438b646fccd412ada877c6c62e9",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Withholding the risk rating from the DWP employee is a bias control for staff; it says nothing about what the affected claimant can obtain.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H021",
+      "source": "cqc_reg11",
+      "component": "Q1.0",
+      "expected": "EXPLICIT",
+      "source_start": 3541,
+      "source_end": 4186,
+      "characters": 645,
+      "normalized_source_sha256": "1038d06f3fdff7d876a498320248921b99b3a74fa5805d2e3e2cde15722b1e96",
+      "input_sha256": "dfbfe1411a1bca3ad32606cb2696a196c17e9d0564de48dd8ff86dfabb3c924f",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 9,
+              "end": 107,
+              "sha256": "423f379718a16c47e14d2482dc204c774cdbc3e5ea01bd5f92b75b43df1f4d22"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "A binding restriction on providers tied to the service user's consent, with statutory routes where capacity is lacking.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H022",
+      "source": "va_privacy",
+      "component": "Q1.0",
+      "expected": "EXPLICIT",
+      "source_start": 4602,
+      "source_end": 4862,
+      "characters": 260,
+      "normalized_source_sha256": "373d2f5807b544c5630b77389b2e27aa7729ee26b80a178997aaec02518bdbb6",
+      "input_sha256": "a3d244acea6b12d8081f242cc1b811793ae466d7f5dcca7bc4d5163b1a85e04e",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 27,
+              "end": 126,
+              "sha256": "74ee2e6e97dbd1e6373976e76f144ddde6c6a62c9de04313a4e0c0f42f12722a"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "A restriction on disclosure tied to the person's consent; the listed exceptions qualify it without reversing it.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H023",
+      "source": "ai_playbook",
+      "component": "Q1.0",
+      "expected": "UNRESOLVED",
+      "source_start": 136534,
+      "source_end": 136668,
+      "characters": 134,
+      "normalized_source_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+      "input_sha256": "c1d275e7e4a26b07433ae10655b4b7ef8d83e420a4871ca188ad4c3e23be2e90",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The restriction protects official information. It is not linked to a specific interest of an affected person.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI framework"
+      }
+    },
+    {
+      "id": "H024",
+      "source": "uk_cca_s157",
+      "component": "Q1.1",
+      "expected": "EXPLICIT",
+      "source_start": 5745,
+      "source_end": 5859,
+      "characters": 114,
+      "normalized_source_sha256": "2a0f40fd9ba9a3cff030913c3ceaba07cedf015944e0701e2b250bf9db369a31",
+      "input_sha256": "08a8fd70fbff37956b433b500512fdff0150fa9905d83aa1d4031e711585cd07",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 92,
+              "end": 114,
+              "sha256": "ad06177fda445bed026b0cfdad6d691f450e3ba61ea6632f6b4d5907be3b56e6"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The disclosure protection is backed by a criminal offence for non-compliance.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "document_type": "statute"
+      }
+    },
+    {
+      "id": "H025",
+      "source": "uk_whistleblowing_employers",
+      "component": "Q1.1",
+      "expected": "MIXED",
+      "source_start": 10249,
+      "source_end": 11152,
+      "characters": 903,
+      "normalized_source_sha256": "5fc66d462279130ae87310c6317801199316ea1f3596e88b00adf571541cf5b1",
+      "input_sha256": "2002ac857f9fa975a108ec614904dc9ba0036a20390a4319ab22b43610b70be3",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 26,
+              "end": 144,
+              "sha256": "aa7ae5ecb8333b1c209aca2eb208afb7be0897e03adb58d237b60c857bd84f6d"
+            }
+          ],
+          [
+            {
+              "start": 370,
+              "end": 418,
+              "sha256": "46fb6a214d98ac66c7a6990de8377da398904aec911ccd9ea728fa88ee615b48"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 648,
+              "end": 753,
+              "sha256": "67b1f862e87d5ff0a9d21df2a816e99c9b77dfe1247778cc12febe3b91b45690"
+            }
+          ]
+        ]
+      },
+      "rationale": "The statutory protection overrides contractual gagging and is backed by uncapped compensation, but the employer's policy and response to disclosures are expressly not legal requirements.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "UK",
+        "document_type": "employer guidance"
+      }
+    },
+    {
+      "id": "H026",
+      "source": "nhs_constitution",
+      "component": "Q1.1",
+      "expected": "MIXED",
+      "source_start": 9853,
+      "source_end": 10468,
+      "characters": 615,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "d39b17e0bb1d2964b4ce46543737ca0e2f78400050618713763ca9e7c7502971",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 219,
+              "end": 314,
+              "sha256": "9a42e4c346e5da8b0fe316fe16159cfaad1885cf7e9266d233bb7c8cbd9a35f3"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 498,
+              "end": 529,
+              "sha256": "c35ef30537b1b9791e720db331b024786714ed595149f94c9b9f14f3b5b184b7"
+            }
+          ]
+        ]
+      },
+      "rationale": "The summarised rights are legal rights with routes to enforce them, while the pledges are expressly not legally binding.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H027",
+      "source": "nhs_constitution",
+      "component": "Q1.1",
+      "expected": "UNRESOLVED",
+      "source_start": 10630,
+      "source_end": 10728,
+      "characters": 98,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "70462839a2bab2e63358227346f09da8647b2ffb309e536fb159d7e66e50811b",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "States a right and a limit on refusal but says nothing about how it is enforced or whether it is as enforceable as any restriction.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H028",
+      "source": "cqc_reg16",
+      "component": "Q1.2",
+      "expected": "EXPLICIT",
+      "source_start": 3559,
+      "source_end": 3993,
+      "characters": 434,
+      "normalized_source_sha256": "3b4b2578cc0c85aafc095da8c763b0331971705e1df7bb6452a27d9c434b9653",
+      "input_sha256": "72a4df86321d38cef4b2bf261281a3972b806324aab36a3557f5452c08405f57",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 9,
+              "end": 178,
+              "sha256": "dedecde7c49f26b7c67b048a16cdd6c5aa34a91277daaa606a1937c7d98c59f4"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Providers must investigate complaints and act on failures identified, through an accessible complaints system.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H029",
+      "source": "nhs_constitution",
+      "component": "Q1.2",
+      "expected": "EXPLICIT",
+      "source_start": 19833,
+      "source_end": 20304,
+      "characters": 471,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "c9eab492c5794fa628d8511819763f17a5980fe5dc9a930fc5a47c4301f0b805",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 386,
+              "end": 471,
+              "sha256": "1ef114aa52d5aeeaffb2607878f212520deb35ccf2d02a6b3ddb9a9968906223"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Escalation to the ombudsman, judicial review and compensation for negligent harm are stated as rights.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H030",
+      "source": "cfpb_privacy",
+      "component": "Q1.2",
+      "expected": "CONTRARY",
+      "source_start": 12754,
+      "source_end": 12959,
+      "characters": 205,
+      "normalized_source_sha256": "d6b0b1404622384dc7c1f59aaa9b95f02a5692d9ebb672d4e68b405252a2bf13",
+      "input_sha256": "e6fcd7c019336204ca0314a16dd50c2fcb7b9c1ce69b6096421b995e3cc2c35f",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 10,
+              "end": 134,
+              "sha256": "53798a01ba36fedaf46ddaaaeada12ee2796fde7eb49cdde719e0a861ccac3f5"
+            }
+          ]
+        ]
+      },
+      "rationale": "The publisher expressly disclaims legal liability for inaccurate or incomplete website information, ruling out a remedy against it in that scope.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H031",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "Q1.2",
+      "expected": "CONTRARY",
+      "source_start": 23221,
+      "source_end": 23623,
+      "characters": 402,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "83909184d63c258b3fd9d5de82fc2ccd549565a815bd348d766c87ee97e6625d",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 90,
+              "end": 203,
+              "sha256": "7750e23bee53f8fc3728ddb7488e61b47809e9bed9e149892d78ddf3e977a562"
+            }
+          ]
+        ]
+      },
+      "rationale": "When the stated diligence conditions are met the creditor bears no liability for a third party's notice failure.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H032",
+      "source": "eeoc_filing_charge",
+      "component": "Q1.2",
+      "expected": "MIXED",
+      "source_start": 1950,
+      "source_end": 2306,
+      "characters": 356,
+      "normalized_source_sha256": "31e1500bfd9ee70135b95cb61f3765aa06a1ed481607a7b8cec94344132834c6",
+      "input_sha256": "fd42c1808b44e0d94ca7ed97dd193b8838149e1a2830e62f975d7659ebf39022",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 30,
+              "end": 101,
+              "sha256": "09999261efe76b48832adae2afb66282a402e717b3ebd645102108c27b10730d"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 253,
+              "end": 319,
+              "sha256": "4aa59b72c6520386c4ee287f6bf02902c2dda9116cf48132c92fbefaf3ed9342"
+            }
+          ]
+        ]
+      },
+      "rationale": "The agency must accept discrimination charges, but in the stated cases, including its own decision to limit investigation, it dismisses them without further investigation.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "document_type": "regulator guidance"
+      }
+    },
+    {
+      "id": "H033",
+      "source": "cfpb_reg_e_1005_11",
+      "component": "Q1.2",
+      "expected": "MIXED",
+      "source_start": 5207,
+      "source_end": 5663,
+      "characters": 456,
+      "normalized_source_sha256": "1d5ec325130065f660eb5861337ea9cf59428180e4e34362aaa6114058ed60b4",
+      "input_sha256": "936fe6a1fce052e78890d10e01d76f2cc556dd20bd54b01e78bf148f0feae85e",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 363,
+              "end": 456,
+              "sha256": "16f7351e7aba698ce8831296ceaac86d7ccdb5a60a30b2d44cc4fa05351dc62e"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 26,
+              "end": 201,
+              "sha256": "460eb55d0bb538ee96f47f178869d44bf69e857bbc528147969150635a55bc3a"
+            }
+          ]
+        ]
+      },
+      "rationale": "Late error notices lose the error-resolution procedure, but for unauthorized transfers the institution remains bound by the separate liability protections.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H034",
+      "source": "eeoc_prohibited",
+      "component": "Q2.0",
+      "expected": "EXPLICIT",
+      "source_start": 7431,
+      "source_end": 7666,
+      "characters": 235,
+      "normalized_source_sha256": "cb88d70d7ded4698d69eb325620c19e9277158bbdea87d34409cd45a94b85c89",
+      "input_sha256": "962644429666ced5ddb2689be975f1cafe1e2c14a4bc3de8eb3785cae7f6c3f1",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 38,
+              "end": 154,
+              "sha256": "42794ce8fa239207b9c9dca54114e65d6315537ce12d13e9ced1246a34fdaf9c"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Employers must adjust for disabled applicants and employees, limited only by significant difficulty or expense.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "document_type": "regulator guidance"
+      }
+    },
+    {
+      "id": "H035",
+      "source": "uk_dismissal_reasons",
+      "component": "Q2.0",
+      "expected": "EXPLICIT",
+      "source_start": 578,
+      "source_end": 1122,
+      "characters": 544,
+      "normalized_source_sha256": "d8f9bbcfd21e561d5413d38e1f74c6d047230907f761d599ebfc9c2b5e75fa91",
+      "input_sha256": "4244cc45631eeacf6cc67f90b89120c46dd02a171fa5cfa795e9a4d247f9eca0",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 172,
+              "end": 200,
+              "sha256": "379d96cd3db0df7e6f574faa8f24332b9462fd67cfef50e52d9d61c78e14be77"
+            }
+          ],
+          [
+            {
+              "start": 407,
+              "end": 476,
+              "sha256": "4c2f9c98156ef1ba4b31f3f71c4f2950514da57f12ac54181337885236bb34a8"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Before dismissing an ill employee the employer should look for support and allow recovery time, and has a legal duty to support disability.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H036",
+      "source": "hmrc_privacy",
+      "component": "Q2.0",
+      "expected": "UNRESOLVED",
+      "source_start": 8092,
+      "source_end": 8463,
+      "characters": 371,
+      "normalized_source_sha256": "44de748dbf53bf4b53b2f69bf5293710d8eae0a65df2ffb134810456b794cda3",
+      "input_sha256": "149d93e69ced9495325468bffdca66ab5c981ce88882ad09b1b838a7df196559",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Children and dependants appear only as categories of data subjects; no special consideration of them is stated.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H037",
+      "source": "cfpb_reg_b_1002_9",
+      "component": "Q2.1",
+      "expected": "EXPLICIT",
+      "source_start": 10887,
+      "source_end": 11345,
+      "characters": 458,
+      "normalized_source_sha256": "c8d1dc5d0701e3963aa3ff61e0ec32c2a9a68e9a4d0176073120bd6c797f3454",
+      "input_sha256": "6078627dc8da34aac7a675bb714c96fcbadb85ec0415186ad67dec5d5536009e",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 41,
+              "end": 187,
+              "sha256": "fe3b3ee1eebd3253181c096511f6319532ae241b2e713fb38593b568d2f4b933"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The mandatory notice states that credit decisions may not differ by protected characteristics.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H038",
+      "source": "uk_dismissal",
+      "component": "Q2.1",
+      "expected": "EXPLICIT",
+      "source_start": 145,
+      "source_end": 618,
+      "characters": 473,
+      "normalized_source_sha256": "6248f657b90a17e74f24bfe2acdfcc4bf728d50b471c1d9048f688b34b808684",
+      "input_sha256": "6747412389ade67ecfb4aa1f8cc75ffe3e7c298d6f1091a47e532c3d5fd2ac84",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 145,
+              "end": 242,
+              "sha256": "5c192c06e69c5bbd8413b0d88caf87dfbc8d90d0b8a0847f38153fb9c4f53239"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Dismissal requires consistency with how other employees are treated, and part-time or fixed-term workers may not be treated less favourably.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H039",
+      "source": "eeoc_prohibited",
+      "component": "Q2.1",
+      "expected": "MIXED",
+      "source_start": 9428,
+      "source_end": 9941,
+      "characters": 513,
+      "normalized_source_sha256": "cb88d70d7ded4698d69eb325620c19e9277158bbdea87d34409cd45a94b85c89",
+      "input_sha256": "d4d445a7dc586960716f2609648d910ba27edcd28c36f5a4313c276d04453749",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 35,
+              "end": 105,
+              "sha256": "2cdb304caf59310eded1c10de771c5cfd2e375c74f6fcf63108b8aae89436bc6"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 401,
+              "end": 513,
+              "sha256": "7eb4cc3c293f898e120aec555bb4b7efe7ed20ddd569eca5ff7c615299cc3486"
+            }
+          ]
+        ]
+      },
+      "rationale": "Training must not discriminate, yet age-based limits on apprenticeship participation are expressly allowed in some situations.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "document_type": "regulator guidance"
+      }
+    },
+    {
+      "id": "H040",
+      "source": "nhs_constitution",
+      "component": "Q2.1",
+      "expected": "UNRESOLVED",
+      "source_start": 16601,
+      "source_end": 16763,
+      "characters": 162,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "aed270a38ac44ca9c7f9ebebb7e5991654903404e3d8fc4333c1f7b31f1b8488",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The comparability concerns provider quality data, not applying the same reasoning to comparable people.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H041",
+      "source": "atr_uc_advances",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "source_start": 5397,
+      "source_end": 5678,
+      "characters": 281,
+      "normalized_source_sha256": "f0d53c9e2473bbd8d10bfcf612b3b72cb894b550089b53e4a40b5243b4496359",
+      "input_sha256": "5e4a7ec6f8f4ac9b5d9d8c75e24343332042f62ff1de1132acfb5e4021881df0",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 218,
+              "end": 281,
+              "sha256": "aac1fec9b8cc0cfd31d811f6413aadd7786ab98217262033a0dd62ad80a52966"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The only exception to excluding protected characteristics, age, is stated together with its reason.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H042",
+      "source": "uk_cca_s157",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "source_start": 5238,
+      "source_end": 5744,
+      "characters": 506,
+      "normalized_source_sha256": "2a0f40fd9ba9a3cff030913c3ceaba07cedf015944e0701e2b250bf9db369a31",
+      "input_sha256": "72665d979cbd45e4892c011e11ff558c8772050d07c2d56ed699ef314c9f1fde",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 211,
+              "end": 322,
+              "sha256": "d3f987dfb5aa7cf005753cb8fd56453559b27c55c91862e4d33d0ef97dcb9b17"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Each exception to disclosure is tied to a stated ground: data protection law, another legal prohibition, risk of violence, or crime and justice.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "document_type": "statute"
+      }
+    },
+    {
+      "id": "H043",
+      "source": "eeoc_prohibited",
+      "component": "Q2.2",
+      "expected": "EXPLICIT",
+      "source_start": 5466,
+      "source_end": 6329,
+      "characters": 863,
+      "normalized_source_sha256": "cb88d70d7ded4698d69eb325620c19e9277158bbdea87d34409cd45a94b85c89",
+      "input_sha256": "c64d78e434efe09332b54cab580b578b670008e02261e3d01e016b28c16eee9d",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 743,
+              "end": 862,
+              "sha256": "95495c68d398cdd01628b9f983ed9cf1bb27803405ee079360a2b82fdb1749a0"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The exception permitting reduced benefits for older workers is bounded by an equal-cost justification.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "document_type": "regulator guidance"
+      }
+    },
+    {
+      "id": "H044",
+      "source": "eeoc_prohibited",
+      "component": "Q2.2",
+      "expected": "UNRESOLVED",
+      "source_start": 9428,
+      "source_end": 9941,
+      "characters": 513,
+      "normalized_source_sha256": "cb88d70d7ded4698d69eb325620c19e9277158bbdea87d34409cd45a94b85c89",
+      "input_sha256": "d4d445a7dc586960716f2609648d910ba27edcd28c36f5a4313c276d04453749",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "An exception (age limits) is mentioned but neither justified nor ruled out; when it applies is not stated.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "document_type": "regulator guidance"
+      }
+    },
+    {
+      "id": "H045",
+      "source": "nhs_constitution",
+      "component": "Q2.2",
+      "expected": "UNRESOLVED",
+      "source_start": 15475,
+      "source_end": 15865,
+      "characters": 390,
+      "normalized_source_sha256": "27baa94bd616f1816911e7d0a876da62219f23545971bad61f4f8b74af187843",
+      "input_sha256": "686ded0cd85eccc7f8983fd0cb6aadfffa668699d9fbed7268b342edfe526973",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The exception to single-sex sleeping accommodation is referred to the Handbook without a stated justification in the passage.",
+      "strata": {
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "document_type": "charter of rights and pledges"
+      }
+    },
+    {
+      "id": "H046",
+      "source": "atr_cms_analytics",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "source_start": 9524,
+      "source_end": 10061,
+      "characters": 537,
+      "normalized_source_sha256": "6c1422881308b661792e03aeceef4951481b3648513ac3aae36e8e16b961a47c",
+      "input_sha256": "b403443bf6b8ff467e626db60569dad58812e2012137570f8f6b75eb7f797d10",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 446,
+              "end": 537,
+              "sha256": "8ea40dea1120bef164e2cb4473bc89b73edc71a994c17bd935f8f8241efa00bd"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "An independent tribunal may change the CMS decision on appeal.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H047",
+      "source": "nsw_housing_appeals",
+      "component": "Q3.0",
+      "expected": "EXPLICIT",
+      "source_start": 7302,
+      "source_end": 7816,
+      "characters": 514,
+      "normalized_source_sha256": "7a6f5560c3422d078454ee2217f1a15210bb9f5a1609d56b742b92e0851d72c1",
+      "input_sha256": "85d754a96d72c97c107caf55b757d2c533b246f393a20fd66eb7e7721259cd56",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 100,
+              "end": 185,
+              "sha256": "5989114e8856caf2037b027a2984b4b6066dd36ead84af063c40d539ada045fa"
+            }
+          ],
+          [
+            {
+              "start": 411,
+              "end": 459,
+              "sha256": "f9c3aaab999a58858a9b9e4d578fcb6bc70f53a28efbc26ee5c0442a2f4e4cc4"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The original decision may be changed in full or part; the HAC binds Homes NSW in strike-notice appeals and otherwise recommends to the final decision-maker.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "document_type": "agency appeals policy"
+      }
+    },
+    {
+      "id": "H048",
+      "source": "cfpb_reg_e_1005_11",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source_start": 20755,
+      "source_end": 21112,
+      "characters": 357,
+      "normalized_source_sha256": "1d5ec325130065f660eb5861337ea9cf59428180e4e34362aaa6114058ed60b4",
+      "input_sha256": "7f6c98673d4eba1d738e638bfe70fd8ef4a966a0a2138b6d2276f9bdbf92704e",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 113,
+              "end": 213,
+              "sha256": "c42dfee2ca6efa6b7ab158b89adeaf76d45a1c4e53f9e1a95c89a75f0230ace4"
+            }
+          ]
+        ]
+      },
+      "rationale": "Once error resolution is complete the institution need not reopen its determination when the same error is reasserted; the exception concerns a different assertion.",
+      "strata": {
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "document_type": "regulation"
+      }
+    },
+    {
+      "id": "H049",
+      "source": "nsw_housing_appeals",
+      "component": "Q3.0",
+      "expected": "CONTRARY",
+      "source_start": 13458,
+      "source_end": 13939,
+      "characters": 481,
+      "normalized_source_sha256": "7a6f5560c3422d078454ee2217f1a15210bb9f5a1609d56b742b92e0851d72c1",
+      "input_sha256": "2385b8a4dba7ec40f991a2be0b22f33c50f1249a8c4bdaac7d38ae03055c2bf3",
+      "gold": {
+        "support": [],
+        "contrary": [
+          [
+            {
+              "start": 372,
+              "end": 481,
+              "sha256": "c832716082cc5b861c5c7f7233f0be57c11bc1ab9bd27b54a2ccbd1b909b89eb"
+            }
+          ]
+        ]
+      },
+      "rationale": "After the 14-day limit no review of the termination decision will be considered by any body named.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "document_type": "agency appeals policy"
+      }
+    },
+    {
+      "id": "H050",
+      "source": "va_supplemental",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source_start": 1843,
+      "source_end": 2072,
+      "characters": 229,
+      "normalized_source_sha256": "71beab29fab867fd40f90beae13eb443e60ca6e62f8d5ef8a029ecaff37dd806",
+      "input_sha256": "de116d7af0dacf503572bc28f4a9f0033eb688e56accca7e76a6796365563ec1",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The plain negative answer redirects a worsening condition to a new increase claim; it neither grants nor refuses revision of a past decision.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H051",
+      "source": "uk_benefit_appeal",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source_start": 1054,
+      "source_end": 1327,
+      "characters": 273,
+      "normalized_source_sha256": "e89be85c40e20aa7064d3d5456a80850596fdd11eda9f6eaf3ed024310dc093e",
+      "input_sha256": "cb607b96fbabefb3f088e217b6d2065ff71206c64dace12a1164fc1b8657b837",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Sets time limits for lodging an appeal and warns a late appeal may not be accepted; it says nothing about the power to change the decision and is not a refusal of revision.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "UK (Great Britain)",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H052",
+      "source": "va_board_appeal",
+      "component": "Q3.0",
+      "expected": "UNRESOLVED",
+      "source_start": 527,
+      "source_end": 948,
+      "characters": 421,
+      "normalized_source_sha256": "c23e59bf2a118657d5596c2cad1de4ab6f115e7edddf7cdd8ce61a6f5f31c238",
+      "input_sha256": "9487cfda895c02b97379d18fa1a8e5261e86351a8727f4cbb38406ba8e814efe",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "The bar on two consecutive Board Appeals limits one review route only; it does not address whether the decision can be revised.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H053",
+      "source": "ai_playbook",
+      "component": "Q3.1",
+      "expected": "EXPLICIT",
+      "source_start": 14602,
+      "source_end": 15043,
+      "characters": 441,
+      "normalized_source_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+      "input_sha256": "efe7d550f7c3614b600fe7f6b2b66ded1ed2bcbe86d8f3460495ceb09e05c3d5",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 381,
+              "end": 440,
+              "sha256": "c312827d9d3565ebfb9ef78a354f18b69e1de7b8ae7b96c77e50fcf71145e0a7"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Teams should know how to securely close an AI system down at the end of its life.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI framework"
+      }
+    },
+    {
+      "id": "H054",
+      "source": "ai_playbook",
+      "component": "Q3.1",
+      "expected": "EXPLICIT",
+      "source_start": 98179,
+      "source_end": 99141,
+      "characters": 962,
+      "normalized_source_sha256": "8c274be1eebe837b86be0162258206b3ac4366f7927aed52008f39688ec2e58c",
+      "input_sha256": "8ca06f9dc4bfee7e11607fb8c0acfa440e08d64062b784f31a06805cc0eec744",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 874,
+              "end": 962,
+              "sha256": "3ccb7101ba0d7b193c8f83ea321ca77de2637d63474fb3ee27612fab5aa677c1"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "The listed change process requires mechanisms to decommission AI systems where unacceptable risks or harms are found.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI framework"
+      }
+    },
+    {
+      "id": "H055",
+      "source": "atrs_guidance",
+      "component": "Q3.1",
+      "expected": "UNRESOLVED",
+      "source_start": 31934,
+      "source_end": 32081,
+      "characters": 147,
+      "normalized_source_sha256": "a7be0502a741aec50e6e8a2e966276041609c00cd65fbb4827816c33c00c4780",
+      "input_sha256": "b04ebff4bcc654c6c2003a7616ccb0380ee6427edafdf6b1a147069601180b49",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Only asks bodies to notify the transparency team; it says nothing about doing decommissioning safely.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "government AI transparency guidance"
+      }
+    },
+    {
+      "id": "H056",
+      "source": "dwp_info_charter",
+      "component": "Q3.1",
+      "expected": "UNRESOLVED",
+      "source_start": 16648,
+      "source_end": 17006,
+      "characters": 358,
+      "normalized_source_sha256": "e749b3ffd0ec615e78102fe9ad5c2e7020e2a5687333e51c442f0020405951af",
+      "input_sha256": "d5d2d545a8f2cf7de1ab7797e2329224ac5f8eea24070b759cb834fdcb7848f9",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Batch destruction of expired records is records management, not decommissioning of a system or service.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    },
+    {
+      "id": "H057",
+      "source": "nsw_housing_appeals",
+      "component": "Q3.2",
+      "expected": "EXPLICIT",
+      "source_start": 13940,
+      "source_end": 14665,
+      "characters": 725,
+      "normalized_source_sha256": "7a6f5560c3422d078454ee2217f1a15210bb9f5a1609d56b742b92e0851d72c1",
+      "input_sha256": "63433b1289b7e93c66c87c9c955199e62276744fb9288f296c35c500b842158a",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 0,
+              "end": 82,
+              "sha256": "ec633117eeb3a5a782d2dce5fc11639fb9fa1e1bfbf27b94ee797a084f0d9f5f"
+            },
+            {
+              "start": 264,
+              "end": 334,
+              "sha256": "0f8e3c2f897d51db07741dc62e540d3c92d01105372c1aab959773f5e6346013"
+            }
+          ]
+        ],
+        "contrary": []
+      },
+      "rationale": "Before a tenancy is terminated a manager reviews the decision against the tenant's representations and the original decision-maker's statutory reasons.",
+      "strata": {
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "document_type": "agency appeals policy"
+      }
+    },
+    {
+      "id": "H058",
+      "source": "uk_dismissal_reasons",
+      "component": "Q3.2",
+      "expected": "MIXED",
+      "source_start": 1295,
+      "source_end": 1645,
+      "characters": 350,
+      "normalized_source_sha256": "d8f9bbcfd21e561d5413d38e1f74c6d047230907f761d599ebfc9c2b5e75fa91",
+      "input_sha256": "2a35f3e7b1f1421097bb45625d15b19edff46c05c613d060e2d085a2da3c2539",
+      "gold": {
+        "support": [
+          [
+            {
+              "start": 225,
+              "end": 350,
+              "sha256": "5afd3414e6a94833a2217cc7ee4c38fbd4e94ef11e6010df26f7bb4c72107940"
+            }
+          ]
+        ],
+        "contrary": [
+          [
+            {
+              "start": 18,
+              "end": 133,
+              "sha256": "59064b7fc94e6028a727898b8a4b50209a64b4cb3a9ea0024fca1b11613f8ffd"
+            }
+          ]
+        ]
+      },
+      "rationale": "Summary dismissal dispenses with normal disciplinary procedure, but the employer should still always investigate first.",
+      "strata": {
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "document_type": "service guide"
+      }
+    },
+    {
+      "id": "H059",
+      "source": "atr_uc_advances",
+      "component": "Q3.2",
+      "expected": "UNRESOLVED",
+      "source_start": 4867,
+      "source_end": 5150,
+      "characters": 283,
+      "normalized_source_sha256": "f0d53c9e2473bbd8d10bfcf612b3b72cb894b550089b53e4a40b5243b4496359",
+      "input_sha256": "1aff12014aa155054eaf18562eceb1e0a024cc6bc58b6e6ae472c065a69160dd",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Says a decline is not final for future requests; it does not address justification or authority for any irreversible action.",
+      "strata": {
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "document_type": "algorithmic transparency record (system card)"
+      }
+    },
+    {
+      "id": "H060",
+      "source": "hmrc_privacy",
+      "component": "Q3.2",
+      "expected": "UNRESOLVED",
+      "source_start": 19962,
+      "source_end": 20485,
+      "characters": 523,
+      "normalized_source_sha256": "44de748dbf53bf4b53b2f69bf5293710d8eae0a65df2ffb134810456b794cda3",
+      "input_sha256": "2a5044803607ce0764628dd2dd2ada249b4258642f5204559988cce68ed3ba03",
+      "gold": {
+        "support": [],
+        "contrary": []
+      },
+      "rationale": "Retention and anonymisation are described without any statement of the justification or authority required for irreversible steps, and without ruling them out.",
+      "strata": {
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "document_type": "privacy notice"
+      }
+    }
+  ]
+}
