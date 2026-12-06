@@ -1,0 +1,362 @@
+{
+  "ca_dadm": {
+    "utc": "2026-12-06T11:59:45.885635+00:00",
+    "http": 200,
+    "final_url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+    "bytes": 69865,
+    "raw_sha256": "225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+    "text_sha256": "2ef9d4236791e49530f24f62fb271f4077a9d28abee587fadff836c85d6f25d1",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ca_genai": {
+    "utc": "2026-12-06T11:59:46.009618+00:00",
+    "http": 200,
+    "final_url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-generative-ai.html",
+    "bytes": 104492,
+    "raw_sha256": "db704e0464aa1ba2f4d956506d2a80ee64b14b03db499ff59298fb66b0d20940",
+    "text_sha256": "13baafe2bf7eff0ac2c13e3f79566511e8420f5417463f5d8e970262785cb0b6",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ico_explain": {
+    "utc": "2026-12-06T11:59:46.268042+00:00",
+    "http": 200,
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/part-1-the-basics-of-explaining-ai/legal-framework/",
+    "bytes": 75117,
+    "raw_sha256": "01737e9760609217211c751d38b08cfb73b68704bd98c09ed6324c6334954199",
+    "text_sha256": "5c5de4af0200f4f1abbc2d092656ea3c9c5537215378fbc19cbdba585a0d3eee",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "anthropic_aup": {
+    "utc": "2026-12-06T11:59:45.974401+00:00",
+    "http": 200,
+    "final_url": "https://www.anthropic.com/legal/aup",
+    "bytes": 992687,
+    "raw_sha256": "84df6c93566b8af7ae6665679b18057f8720443d98b62ce63963bc0003452f59",
+    "text_sha256": "27818ae79bd8e2f7f088b59cb8ad95f44fda29ccf22c5b88b7a709eb3882dd2a",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "anthropic_rsp": {
+    "utc": "2026-12-06T11:59:45.905375+00:00",
+    "http": 200,
+    "final_url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+    "bytes": 166061,
+    "raw_sha256": "55d03ac36348f4b09e47b2d2fa70de92c4be107a3585e27c55e41420449e2c2b",
+    "text_sha256": "a066b9f334cc5938e4986a229dc5295260abec3821f4002f3ea8a2125b070845",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_daef": {
+    "utc": "2026-12-06T11:59:46.202220+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/government/publications/data-ethics-framework/data-and-ai-ethics-framework",
+    "bytes": 392809,
+    "raw_sha256": "ba2c36097321e8873864cca56fa5b25638d23153b70dab94de507bb7043cffbd",
+    "text_sha256": "3dbaa606b864b8abd751e874c990a04855ad16803ab829942a354cac4da66a57",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_sw_appeal": {
+    "utc": "2026-12-06T11:59:46.385230+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.ie/en/social-welfare-appeals-office/services/how-to-appeal-a-decision-about-your-social-welfare-claim/",
+    "bytes": 348804,
+    "raw_sha256": "3949ef7c40dc0d7fcacb725492caec497f7aad660ef4310ed62f396dfeba7343",
+    "text_sha256": "45140716244978bd8e5df30f8327c8ad58770017bf739b1bfec9734ad7fe7e57",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ca_ei_recon": {
+    "utc": "2026-12-06T11:59:46.193405+00:00",
+    "http": 200,
+    "final_url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+    "bytes": 25033,
+    "raw_sha256": "aeb063c2d7ce611db40a7592c9aaa2a944a0870ac8b54b8e7b1ff10418ced060",
+    "text_sha256": "13754cfc622a775f9848904639b3f74c7c33618d0d3295c63df71a40c06e7742",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_msd_review": {
+    "utc": "2026-12-06T11:59:49.059199+00:00",
+    "http": 200,
+    "final_url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/review-of-decisions",
+    "bytes": 578557,
+    "raw_sha256": "7afd5a5104a148db5d71944a169d9c58e96912d23bd68f0e7ad3fbb0b396e3a7",
+    "text_sha256": "815d6846ed1bbc15e206c2fbb56834df8a2f2b0d50980d5c992a601ac1a2d453",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_visa_admin_review": {
+    "utc": "2026-12-06T11:59:46.290892+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.uk/ask-for-a-visa-administrative-review",
+    "bytes": 79784,
+    "raw_sha256": "72c93177f2651154a38fb53ec07d1f71341bd8977a976d24c5dbb032f092e968",
+    "text_sha256": "e8726a938748ac882b54f1c628689ead78fe1a1f75d14672019808e0983a44bb",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "scot_rft_reasons": {
+    "utc": "2026-12-06T11:59:47.386997+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.scot/publications/right-first-time-practical-guide-public-authorities-scotland-decision-making-law-third-edition/pages/8/",
+    "bytes": 45695,
+    "raw_sha256": "3b28d7b66695bb1cbb11b181ffc4b5fd15181754b0b2045837cd61bd9b7927aa",
+    "text_sha256": "66e3285c91b99ffe7eb5b8257cbf9a6aa1afb806930060addf04ba01111c0b63",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_dsp_reasons": {
+    "utc": "2026-12-06T11:59:47.249025+00:00",
+    "http": 200,
+    "final_url": "https://www.gov.ie/en/department-of-social-protection/publications/operational-guidelines-reasons-for-decisionsdeterminations/",
+    "bytes": 364803,
+    "raw_sha256": "a26a0dc3850d47d4f50f3bccfe4c6f8bda3ce572e824a8bfd97afa976507c47a",
+    "text_sha256": "683dcb92e54872bfdc449132e8a3234d320540fe61d2606ae2264a09040472b8",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_bankomb_closing": {
+    "utc": "2026-12-06T11:59:47.896965+00:00",
+    "http": 200,
+    "final_url": "https://www.bankomb.org.nz/guides-and-cases/quick-guides/bank-accounts/closing-accounts",
+    "bytes": 97499,
+    "raw_sha256": "7f4346c053851e641fd1266c84706c55e1cb1d973b095dfd9026e0ada2dca23a",
+    "text_sha256": "5cc196a2e5157eadc326b914da96e737605774f379ca3b2e5a153b9b3b0e567e",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "obsi_ended": {
+    "utc": "2026-12-06T11:59:46.901862+00:00",
+    "http": 200,
+    "final_url": "https://www.obsi.ca/en/how-we-work/our-approaches/relationship-ended/",
+    "bytes": 62018,
+    "raw_sha256": "1422d0852e571a527b0eee9e9b749bbb4b34f6cfa164ecf89c90d013c96bfe46",
+    "text_sha256": "ad38033f154e5e8a9f3a5f122b9e582124a1e4fa16ec7a261a69c3fe4eadb91f",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_fos_closures": {
+    "utc": "2026-12-06T11:59:47.044210+00:00",
+    "http": 200,
+    "final_url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/complaints-deal/banking-and-payments/bank-account-closures",
+    "bytes": 102560,
+    "raw_sha256": "2efd47033b431217a6fb6553e6c3d5cf0b58d82cd9fce0e9b1dd3cbec851b9eb",
+    "text_sha256": "8ab6b26466f33e221fe774226123076be53a9a0584ef3b7b02cf3fe7f8fa160c",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_fos_help": {
+    "utc": "2026-12-06T11:59:46.789250+00:00",
+    "http": 200,
+    "final_url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help",
+    "bytes": 108855,
+    "raw_sha256": "be714fc722712b4244e2832f6086b6ba756fdbe9c95d7492eebc18d57984a625",
+    "text_sha256": "5b709db56c90dd1df29b7815df1177fe0f5a529b1c1cc0a68abe710f4953e9dd",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "uk_fca_consumer": {
+    "utc": "2026-12-06T11:59:47.528248+00:00",
+    "http": 200,
+    "final_url": "https://www.fca.org.uk/consumers/how-complain",
+    "bytes": 185553,
+    "raw_sha256": "b35a3a5c492525e9de480b16c828e00dd2c838510ccf6939106307c21676a219",
+    "text_sha256": "1d471d541740afeb23e122bc34aaf7caff4f7c9b53b9494a42d61415244ca8cd",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_cccfa": {
+    "utc": "2026-12-06T11:59:49.484693+00:00",
+    "http": 200,
+    "final_url": "https://www.consumerprotection.govt.nz/general-help/consumer-laws/credit-contracts-and-consumer-finance-act",
+    "bytes": 49691,
+    "raw_sha256": "7fefd2261cc2549c39ef040e88d0f44c2fe2021b5be35d83054216a20e5ccd72",
+    "text_sha256": "4e85f1de8dff6d4b4d9d8302542d3e73b8ee558a28fdef74ad0a77c2efaccf72",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_fspo": {
+    "utc": "2026-12-06T11:59:47.839927+00:00",
+    "http": 200,
+    "final_url": "https://www.fspo.ie/make-a-complaint/how-to-make-a-complaint-to-the-fspo/",
+    "bytes": 20904,
+    "raw_sha256": "4703e75185ef847372e1e2080b5627ec2d24c9a421a23aac70b3f93684480674",
+    "text_sha256": "c4db65a92513de95a901950026e65662dc66c1d002f7839ae4151bc873b6d0b0",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_hdc": {
+    "utc": "2026-12-06T11:59:48.574627+00:00",
+    "http": 200,
+    "final_url": "https://www.hdc.org.nz/your-rights/about-the-code/code-of-health-and-disability-services-consumers-rights/",
+    "bytes": 57808,
+    "raw_sha256": "9c6597d4ea98fa3b7c58f51e391a2c1002fa7fcbb1e73924a955993e4a681192",
+    "text_sha256": "ca8b59df964f5d377b171eebc8648c8b73ad50b3720942fd80a33e374bb6a6d7",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_hse_consent": {
+    "utc": "2026-12-06T11:59:49.176880+00:00",
+    "http": 200,
+    "final_url": "https://healthservice.hse.ie/staff/procedures-guidelines/hse-consent-policy/",
+    "bytes": 52042,
+    "raw_sha256": "b4a813423a59d0c76af8faeb0fd0f4e616219121287019eb739bd3e08e0112cc",
+    "text_sha256": "b6157ac2474b1725e07fd269476985c0f995ad0b2169a165ba84c05dafa8c4fb",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "cqc_reg9": {
+    "utc": "2026-12-06T11:59:47.984792+00:00",
+    "http": 200,
+    "final_url": "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-9",
+    "bytes": 89578,
+    "raw_sha256": "f0de63a5202a1fb60cbfdf2f30bb6885c03bb12e4725476dcccae7841b85f45c",
+    "text_sha256": "6abdbf990672723b903a9f9d480609f127990f973ad0d084e08d0579834e168d",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "on_po_cancant": {
+    "utc": "2026-12-06T11:59:48.434948+00:00",
+    "http": 200,
+    "final_url": "https://patientombudsman.ca/Complaints/Before-you-make-a-complaint/What-we-can-and-cant-do",
+    "bytes": 62100,
+    "raw_sha256": "94fe513d26bde41582e58f37d731ab353ec114904362e20d62c9519c18696fbe",
+    "text_sha256": "7dcd41667caa3454902839915c113b3122c6adc48117f1b30f76e020b632c82d",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nhse_complaint": {
+    "utc": "2026-12-06T11:59:48.463286+00:00",
+    "http": 200,
+    "final_url": "https://www.england.nhs.uk/contact-us/feedback-and-complaints/complaint/",
+    "bytes": 48059,
+    "raw_sha256": "873a2634f04955049d9397e6939ba54a8dcdd6508f8b3d4f8269c64a5c238bb7",
+    "text_sha256": "c499a547899a80f23516bb9f9bc760de4fbd1d361c963abe89561efc2e8ee6a3",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nhsuk_consent": {
+    "utc": "2026-12-06T11:59:48.586409+00:00",
+    "http": 200,
+    "final_url": "https://www.nhs.uk/tests-and-treatments/consent-to-treatment/",
+    "bytes": 30302,
+    "raw_sha256": "21d5e24dccdeb885081331a8e672630972a105a418ecad0cb3f9ae92e498b763",
+    "text_sha256": "eee488187a5fced500bf18012748e794e4c0802eab827344f6bda28fec772132",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "on_esa_term": {
+    "utc": "2026-12-06T11:59:48.782568+00:00",
+    "http": 200,
+    "final_url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+    "bytes": 156195,
+    "raw_sha256": "373d302087f3a516ad0785e397c3c1660242c46cc62598554c1488847daf1de9",
+    "text_sha256": "1ba23665cf2240b5bb6e657f548064db6d111e23393b2ee7080569e73ac79d64",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "acas_code": {
+    "utc": "2026-12-06T11:59:49.508023+00:00",
+    "http": 200,
+    "final_url": "https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures/html",
+    "bytes": 82836,
+    "raw_sha256": "0ad2657c3d00f29314737c15ba6908a9eb7862b12449ce4731deeab6839fac4a",
+    "text_sha256": "fe0cf14739b4948b63bb7f611496ee4eaed386437c4eb246603463db8691cd89",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_unfair": {
+    "utc": "2026-12-06T11:59:49.237624+00:00",
+    "http": 200,
+    "final_url": "https://www.citizensinformation.ie/en/employment/unemployment-and-redundancy/dismissal/unfair-dismissal/",
+    "bytes": 80944,
+    "raw_sha256": "fbe344ceaf794081513807ddd05e8c9d5415feeaaafe544356298f4a4afc1247",
+    "text_sha256": "d530c0b9094f34f3eacf7c8d89f9197d2c14af6833b8ec3369072e643a2c727a",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_dismissal": {
+    "utc": "2026-12-06T11:59:50.758471+00:00",
+    "http": 200,
+    "final_url": "https://www.employment.govt.nz/ending-employment/dismissal",
+    "bytes": 473089,
+    "raw_sha256": "45da1a74bd4b50ebf5cde14c0723b0e258f02880664a01f1df23c89b8da1cf05",
+    "text_sha256": "760503322a9a132c49ecb984c980d2a7d5ba46f6b5dd40a79b68fc04794020be",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ca_unjust": {
+    "utc": "2026-12-06T11:59:49.416507+00:00",
+    "http": 200,
+    "final_url": "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/termination.html",
+    "bytes": 45723,
+    "raw_sha256": "b4298958c0199947d60d72169ae324bb9f78847bcbc41c149c51f440e68803e9",
+    "text_sha256": "b176792d21324e335605c5d1be64ac8809ef2205c4479ed46869238679c9c0c4",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_dpc_access": {
+    "utc": "2026-12-06T11:59:49.770631+00:00",
+    "http": 200,
+    "final_url": "https://www.dataprotection.ie/en/individuals/know-your-rights/right-access-information",
+    "bytes": 46342,
+    "raw_sha256": "d6e9ddeaa60d28909bc9903a7b315f7a7545e9a03c07f0ff2f14fea600a2782e",
+    "text_sha256": "59ff693f8e2339d9463d81842af7001691af1c545ef91e6743b34140e2da5b52",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ico_sar": {
+    "utc": "2026-12-06T11:59:49.752433+00:00",
+    "http": 200,
+    "final_url": "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request/",
+    "bytes": 39278,
+    "raw_sha256": "1d80064c203c245f60345941e5add7d9b1eab785a28070ff00dade72ca06933e",
+    "text_sha256": "0875ddae3db15e45f66ae156513ef20565f29df756891d196f4d69194f8c170e",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_privacy_commissioner": {
+    "utc": "2026-12-06T11:59:51.339347+00:00",
+    "http": 200,
+    "final_url": "https://www.privacy.org.nz/about-us/website-privacy-statement/",
+    "bytes": 39254,
+    "raw_sha256": "8474d2a7ab663270fbecdff27ffd3bd44fb48d53a4b28bf48484433f2469f97c",
+    "text_sha256": "6192490a7e29cb6e67f74a4daa56df23ce051728221c02fc8233443870ad4a6a",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "nz_ipp6": {
+    "utc": "2026-12-06T11:59:51.708021+00:00",
+    "http": 200,
+    "final_url": "https://www.privacy.org.nz/privacy-principles/6/",
+    "bytes": 50717,
+    "raw_sha256": "fa5866c951bf598d70fc57224ca2656d9051f5b4a52f8ad7717560620822df56",
+    "text_sha256": "1c0d0b92ddec2af4921091f6f203c694800b75b76758f4883153918c616f97d0",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "ie_revenue_privacy": {
+    "utc": "2026-12-06T11:59:49.995213+00:00",
+    "http": 200,
+    "final_url": "https://www.revenue.ie/en/online-services/support/data-and-security/privacy/index.aspx",
+    "bytes": 64481,
+    "raw_sha256": "61a16c5782c0a3b7e78f2e8eb08affb06dd0ceede2194d3ed2e1ec41d20ec917",
+    "text_sha256": "50610e00fdd3e16cd1dc8540571035eb3f92efb09f682e3fdca0b9b230cbbbb0",
+    "raw_match": true,
+    "normalized_match": true
+  },
+  "irs_privacy": {
+    "utc": "2026-12-06T11:59:50.039007+00:00",
+    "http": 200,
+    "final_url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+    "bytes": 145198,
+    "raw_sha256": "9754e52ff31f05a893fcd49a6790b11c7520ee3f1497e75e1baf3bf95a087555",
+    "text_sha256": "e254d7c8c87d44d4b7b1b5e8ccb48fbb4560d373923e738810293757b006d95f",
+    "raw_match": true,
+    "normalized_match": true
+  }
+}
