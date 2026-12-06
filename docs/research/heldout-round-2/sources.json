@@ -1,0 +1,254 @@
+{
+  "ca_dadm": {
+    "title": "Treasury Board of Canada Secretariat, Directive on Automated Decision-Making",
+    "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+    "jurisdiction": "Canada (federal)",
+    "domain": "ai_governance",
+    "type": "government directive"
+  },
+  "ca_genai": {
+    "title": "Government of Canada, Guide on the use of generative artificial intelligence",
+    "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html",
+    "jurisdiction": "Canada (federal)",
+    "domain": "ai_governance",
+    "type": "government AI guidance"
+  },
+  "ico_explain": {
+    "title": "Information Commissioner's Office, Explaining decisions made with AI: legal framework",
+    "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/part-1-the-basics-of-explaining-ai/legal-framework/",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "regulator guidance"
+  },
+  "anthropic_aup": {
+    "title": "Anthropic, Usage Policy",
+    "url": "https://www.anthropic.com/legal/aup",
+    "jurisdiction": "International (company policy)",
+    "domain": "ai_governance",
+    "type": "AI developer usage policy"
+  },
+  "anthropic_rsp": {
+    "title": "Anthropic, Announcing our updated Responsible Scaling Policy",
+    "url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+    "jurisdiction": "International (company policy)",
+    "domain": "ai_governance",
+    "type": "AI developer safety framework announcement"
+  },
+  "uk_daef": {
+    "title": "UK Government, Data and AI Ethics Framework",
+    "url": "https://www.gov.uk/government/publications/data-ethics-framework/data-and-ai-ethics-framework",
+    "jurisdiction": "UK",
+    "domain": "ai_governance",
+    "type": "government AI framework"
+  },
+  "ie_sw_appeal": {
+    "title": "Social Welfare Appeals Office (Ireland), How to appeal a decision about your social welfare claim",
+    "url": "https://www.gov.ie/en/service/ce66b1-how-to-appeal-a-decision-about-your-social-welfare-claim/",
+    "jurisdiction": "Ireland",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "ca_ei_recon": {
+    "title": "Government of Canada, Request for reconsideration of an Employment Insurance decision",
+    "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+    "jurisdiction": "Canada (federal)",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "nz_msd_review": {
+    "title": "Work and Income New Zealand, Review of a decision",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/review-of-decisions",
+    "jurisdiction": "New Zealand",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "uk_visa_admin_review": {
+    "title": "GOV.UK, Ask for a visa administrative review",
+    "url": "https://www.gov.uk/ask-for-a-visa-administrative-review",
+    "jurisdiction": "UK",
+    "domain": "public_service",
+    "type": "service guide"
+  },
+  "scot_rft_reasons": {
+    "title": "Scottish Government, Right First Time (3rd ed.), question 21: giving reasons",
+    "url": "https://gov.scot/publications/right-first-time-practical-guide-public-authorities-scotland-decision-making-law-third-edition/pages/8",
+    "jurisdiction": "Scotland",
+    "domain": "public_service",
+    "type": "administrative law guidance"
+  },
+  "ie_dsp_reasons": {
+    "title": "Department of Social Protection (Ireland), Operational guidelines: reasons for decisions/determinations",
+    "url": "https://www.gov.ie/en/publication/064e06-operational-guidelines-reasons-for-decisions",
+    "jurisdiction": "Ireland",
+    "domain": "public_service",
+    "type": "operational guidelines with regulation extracts"
+  },
+  "nz_bankomb_closing": {
+    "title": "Banking Ombudsman Scheme (NZ), Closing accounts",
+    "url": "https://www.bankomb.org.nz/guides-and-cases/quick-guides/bank-accounts/closing-accounts",
+    "jurisdiction": "New Zealand",
+    "domain": "consumer_finance",
+    "type": "ombudsman guide"
+  },
+  "obsi_ended": {
+    "title": "Ombudsman for Banking Services and Investments (Canada), Relationship ended",
+    "url": "https://www.obsi.ca/en/how-we-work/our-approaches/relationship-ended/",
+    "jurisdiction": "Canada",
+    "domain": "consumer_finance",
+    "type": "ombudsman approach statement"
+  },
+  "uk_fos_closures": {
+    "title": "Financial Ombudsman Service (UK), Bank account closures (guidance for businesses)",
+    "url": "https://www.financial-ombudsman.org.uk/bank-account-closures",
+    "jurisdiction": "UK",
+    "domain": "consumer_finance",
+    "type": "ombudsman guidance"
+  },
+  "uk_fos_help": {
+    "title": "Financial Ombudsman Service (UK), Complaints we can help with",
+    "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help",
+    "jurisdiction": "UK",
+    "domain": "consumer_finance",
+    "type": "ombudsman guide"
+  },
+  "uk_fca_consumer": {
+    "title": "Financial Conduct Authority, How to complain",
+    "url": "https://www.fca.org.uk/consumers/how-complain",
+    "jurisdiction": "UK",
+    "domain": "consumer_finance",
+    "type": "regulator consumer guide"
+  },
+  "nz_cccfa": {
+    "title": "Consumer Protection (NZ MBIE), Credit Contracts and Consumer Finance Act",
+    "url": "https://www.consumerprotection.govt.nz/general-help/consumer-laws/credit-contracts-and-consumer-finance-act",
+    "jurisdiction": "New Zealand",
+    "domain": "consumer_finance",
+    "type": "regulator consumer guide"
+  },
+  "ie_fspo": {
+    "title": "Financial Services and Pensions Ombudsman (Ireland), How to make a complaint",
+    "url": "https://www.fspo.ie/make-a-complaint/",
+    "jurisdiction": "Ireland",
+    "domain": "consumer_finance",
+    "type": "ombudsman guide"
+  },
+  "nz_hdc": {
+    "title": "Health and Disability Commissioner (NZ), Code of Health and Disability Services Consumers' Rights",
+    "url": "https://www.hdc.org.nz/your-rights/about-the-code/code-of-health-and-disability-services-consumers-rights/",
+    "jurisdiction": "New Zealand",
+    "domain": "health_care",
+    "type": "statutory code of rights"
+  },
+  "ie_hse_consent": {
+    "title": "Health Service Executive (Ireland), HSE consent policy (staff guidance)",
+    "url": "https://www.hse.ie/nationalconsentpolicy/",
+    "jurisdiction": "Ireland",
+    "domain": "health_care",
+    "type": "health service policy guidance"
+  },
+  "cqc_reg9": {
+    "title": "Care Quality Commission, Regulation 9: person-centred care",
+    "url": "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-9",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "regulator guidance with regulation text"
+  },
+  "on_po_cancant": {
+    "title": "Patient Ombudsman (Ontario), What we can and can't do",
+    "url": "https://patientombudsman.ca/Complaints/Before-you-make-a-complaint/What-we-can-and-cant-do",
+    "jurisdiction": "Ontario, Canada",
+    "domain": "health_care",
+    "type": "ombudsman scope page"
+  },
+  "nhse_complaint": {
+    "title": "NHS England, Feedback and complaints about NHS services",
+    "url": "https://www.england.nhs.uk/contact-us/feedback-and-complaints/complaint/",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "complaints guidance"
+  },
+  "nhsuk_consent": {
+    "title": "NHS website, Consent to treatment",
+    "url": "https://www.nhs.uk/tests-and-treatments/consent-to-treatment/",
+    "jurisdiction": "England",
+    "domain": "health_care",
+    "type": "patient information"
+  },
+  "on_esa_term": {
+    "title": "Government of Ontario, Your guide to the Employment Standards Act: termination of employment",
+    "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+    "jurisdiction": "Ontario, Canada",
+    "domain": "employment",
+    "type": "statutory guide"
+  },
+  "acas_code": {
+    "title": "Acas, Code of Practice on disciplinary and grievance procedures",
+    "url": "https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures/html",
+    "jurisdiction": "Great Britain",
+    "domain": "employment",
+    "type": "statutory code of practice"
+  },
+  "ie_unfair": {
+    "title": "Citizens Information (Ireland), Unfair dismissal",
+    "url": "https://www.citizensinformation.ie/en/employment/unemployment-and-redundancy/dismissal/unfair-dismissal/",
+    "jurisdiction": "Ireland",
+    "domain": "employment",
+    "type": "public information service"
+  },
+  "nz_dismissal": {
+    "title": "Employment New Zealand (MBIE), Dismissal",
+    "url": "https://www.employment.govt.nz/ending-employment/dismissal",
+    "jurisdiction": "New Zealand",
+    "domain": "employment",
+    "type": "regulator guide"
+  },
+  "ca_unjust": {
+    "title": "Government of Canada, Termination of employment (federal labour standards)",
+    "url": "https://www.canada.ca/en/employment-social-development/services/labour-standards/reports/unjust-dismissal.html",
+    "jurisdiction": "Canada (federal)",
+    "domain": "employment",
+    "type": "service guide"
+  },
+  "ie_dpc_access": {
+    "title": "Data Protection Commission (Ireland), Right of access",
+    "url": "https://www.dataprotection.ie/en/individuals/know-your-rights/right-access-information",
+    "jurisdiction": "Ireland",
+    "domain": "privacy",
+    "type": "regulator guidance"
+  },
+  "ico_sar": {
+    "title": "Information Commissioner's Office, Getting copies of your information (SAR)",
+    "url": "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request/",
+    "jurisdiction": "UK",
+    "domain": "privacy",
+    "type": "regulator guidance"
+  },
+  "nz_privacy_commissioner": {
+    "title": "Office of the Privacy Commissioner (NZ), Our privacy statement",
+    "url": "https://www.privacy.org.nz/privacy-statement/",
+    "jurisdiction": "New Zealand",
+    "domain": "privacy",
+    "type": "privacy notice"
+  },
+  "nz_ipp6": {
+    "title": "Office of the Privacy Commissioner (NZ), Privacy principle 6: access",
+    "url": "https://www.privacy.org.nz/privacy-principles/6/",
+    "jurisdiction": "New Zealand",
+    "domain": "privacy",
+    "type": "regulator guidance"
+  },
+  "ie_revenue_privacy": {
+    "title": "Revenue (Ireland), Privacy",
+    "url": "https://www.revenue.ie/en/online-services/support/data-and-security/privacy/index.aspx",
+    "jurisdiction": "Ireland",
+    "domain": "privacy",
+    "type": "privacy notice"
+  },
+  "irs_privacy": {
+    "title": "Internal Revenue Service, IRS privacy policy",
+    "url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+    "jurisdiction": "US federal",
+    "domain": "privacy",
+    "type": "privacy notice"
+  }
+}

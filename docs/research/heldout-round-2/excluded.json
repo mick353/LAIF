@@ -1,0 +1,353 @@
+{
+  "screened_utc_date": "2026-12-06",
+  "note": "Network access was unrestricted for this round (owner decision, 6 December 2026); failures are from the sites themselves. Several selected URLs appear in the repository only in heldout-round-1/excluded.json, as pages that failed to load in round 1; their text was never fetched or used. No text was reconstructed for any excluded page.",
+  "excluded": [
+    {
+      "candidate": "nz_ai",
+      "url": "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "au_ai_policy",
+      "url": "https://www.digital.gov.au/policy/ai/policy",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "ico_adm",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/what-does-the-uk-gdpr-say-about-automated-decision-making-and-profiling/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ssa_appeal",
+      "url": "https://www.ssa.gov/apply/appeal-decision-we-made",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "ie_swao",
+      "url": "https://www.gov.ie/en/social-welfare-appeals-office/",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "au_ombudsman",
+      "url": "https://www.ombudsman.gov.au/complaints/how-we-handle-complaints",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "ca_ircc_reconsider",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/client-support-centre/topics/application-status/request-reconsideration.html",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "au_art_review",
+      "url": "https://www.art.gov.au/applying-review/what-art-can-review",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "uk_fca_disp",
+      "url": "https://www.handbook.fca.org.uk/handbook/DISP/1/4.html",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "au_afca",
+      "url": "https://www.afca.org.au/make-a-complaint",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "ca_fcac",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/complaints.html",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "ie_cbi_consumer",
+      "url": "https://www.centralbank.ie/consumer-hub/explainers/what-are-my-rights-when-making-a-complaint-to-a-regulated-financial-service-provider",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "nz_fscl",
+      "url": "https://www.fscl.org.nz/complaints/",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "hhs_hipaa_access",
+      "url": "https://www.hhs.gov/hipaa/for-individuals/medical-records/index.html",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "nhs_complain",
+      "url": "https://www.england.nhs.uk/contact-us/complaint/complaining-to-nhse/",
+      "reason": "page had no main or body element after parsing"
+    },
+    {
+      "candidate": "ahpra_concerns",
+      "url": "https://www.ahpra.gov.au/Notifications/Concerns-about-practitioners.aspx",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_hse_yoursay",
+      "url": "https://www2.hse.ie/services/complaints-and-feedback/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "fwo_unfair",
+      "url": "https://www.fairwork.gov.au/ending-employment/unfair-dismissal",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "nz_ers_disputes",
+      "url": "https://www.employment.govt.nz/resolving-problems/steps-to-resolve/personal-grievances",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "dol_fmla",
+      "url": "https://www.dol.gov/agencies/whd/fmla",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "ie_wrc",
+      "url": "https://www.workplacerelations.ie/en/what_you_should_know/employee-rights-protections/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ico_privacy",
+      "url": "https://ico.org.uk/global/privacy-notice/",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "oaic_privacy",
+      "url": "https://www.oaic.gov.au/privacy-policy",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "opc_privacy",
+      "url": "https://www.priv.gc.ca/en/privacy-policy/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_dpc_privacy",
+      "url": "https://www.dataprotection.ie/en/who-we-are/data-protection-statement",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ftc_privacy",
+      "url": "https://www.ftc.gov/policy-notices/privacy-policy",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ca_sst",
+      "url": "https://www.sst-tss.gc.ca/en/appeal-process",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_ombudsman",
+      "url": "https://www.ombudsman.ie/making-a-complaint/",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "nz_ombudsman",
+      "url": "https://www.ombudsman.parliament.nz/get-help-public/how-complain",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "au_ato_objection",
+      "url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-our-decision/objections",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "au_asic_rg271",
+      "url": "https://asic.gov.au/regulatory-resources/financial-services/dispute-resolution/rg-271-internal-dispute-resolution/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ca_obsi",
+      "url": "https://www.obsi.ca/en/how-to-file-a-complaint/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "us_ftc_credit",
+      "url": "https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "au_charter",
+      "url": "https://www.safetyandquality.gov.au/consumers/working-your-healthcare-provider/australian-charter-healthcare-rights",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "gmc_consent",
+      "url": "https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "nhsuk_records",
+      "url": "https://www.nhs.uk/nhs-services/gps/how-to-get-your-medical-records/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "au_ato_privacy",
+      "url": "https://www.ato.gov.au/about-ato/commitments-and-reporting/information-and-privacy/ato-privacy-policy",
+      "reason": "HTTP 403 Forbidden from the site; page not loaded"
+    },
+    {
+      "candidate": "nz_ird_privacy",
+      "url": "https://www.ird.govt.nz/privacy",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "nz_algo_charter",
+      "url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter/",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "ie_sw_appeals",
+      "url": "https://www.citizensinformation.ie/en/social-welfare/irish-social-welfare-system/claiming-a-social-welfare-payment/social-welfare-appeals/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "nz_msd_rod",
+      "url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/review-of-decision.html",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ca_ei_reconsider",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/reconsideration.html",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "scot_ssa_redetermination",
+      "url": "https://www.mygov.scot/benefit-decision-redetermination",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_ci_finance",
+      "url": "https://www.citizensinformation.ie/en/money-and-tax/personal-finance/banking/complaints-about-financial-services/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ftc_free_reports",
+      "url": "https://consumer.ftc.gov/articles/free-credit-reports",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_patients_rights",
+      "url": "https://www.citizensinformation.ie/en/health/health-services/health-services-overview/patients-rights/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "on_patient_ombudsman",
+      "url": "https://www.patientombudsman.ca/how-we-can-help",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "uk_hra_consent",
+      "url": "https://www.hra.nhs.uk/planning-and-improving-research/best-practice/informed-consent/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "nhsuk_complain",
+      "url": "https://www.nhs.uk/nhs-services/hospitals/how-to-complain-to-the-nhs/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_hse_records",
+      "url": "https://www2.hse.ie/services/access-your-health-records/",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "ie_swao_about",
+      "url": "https://www.gov.ie/en/organisation-information/5aa12d-about-the-social-welfare-appeals-office",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    },
+    {
+      "candidate": "nhse_longread",
+      "url": "https://www.england.nhs.uk/long-read/giving-feedback-or-making-a-complaint-about-your-health-care/",
+      "reason": "page had no main or body element after parsing"
+    },
+    {
+      "candidate": "au_decom",
+      "url": "https://www.digital.gov.au/policy/ai/AI-technical-standard/technical-standard-governments-use-artificial-intelligence-decommission",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "au_stmt41",
+      "url": "https://www.digital.gov.au/policy/ai/AI-technical-standard/ai-technical-standard-statement-41",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "au_agentic_decom",
+      "url": "https://www.digital.gov.au/policy/ai/agentic-ai-addendum-statements-decommission",
+      "reason": "read timeout (site did not respond, also on a 90 s retry where tried); page not loaded"
+    },
+    {
+      "candidate": "nist_core",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "reason": "already cited in this repository; excluded before use"
+    },
+    {
+      "candidate": "ca_opc_access",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/access-to-personal-information/",
+      "reason": "page loaded but normalized main text was under 1000 characters"
+    },
+    {
+      "candidate": "occ_closed",
+      "url": "https://helpwithmybank.gov/get-answers/bank-accounts/closing-bank-accounts/faq-bank-accounts-closing-bank-accounts-01.html",
+      "reason": "HTTP 404 Not Found (candidate URL); page not loaded"
+    }
+  ],
+  "loaded_not_selected": [
+    {
+      "candidate": "google_ai_principles",
+      "url": "https://ai.google/responsibility/principles/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "meta_llama_aup",
+      "url": "https://www.llama.com/llama3/use-policy/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "ms_rai",
+      "url": "https://www.microsoft.com/en-us/ai/principles-and-approach",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "uk_fos_complain",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "uk_phso",
+      "url": "https://www.ombudsman.org.uk/making-complaint",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "irs_appeals",
+      "url": "https://www.irs.gov/appeals/appeals-an-independent-organization",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "ca_sst_home",
+      "url": "https://www.sst-tss.gc.ca/en/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "au_moneysmart",
+      "url": "https://moneysmart.gov.au/how-to-complain",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "ca_privacy",
+      "url": "https://www.canada.ca/en/transparency/privacy.html",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "ico_erasure",
+      "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/",
+      "reason": "loaded during screening but not selected for passages"
+    },
+    {
+      "candidate": "openai_usage",
+      "url": "https://openai.com/policies/usage-policies/",
+      "reason": "loaded during screening but not selected for passages"
+    }
+  ]
+}
