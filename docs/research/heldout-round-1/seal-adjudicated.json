@@ -1,0 +1,34 @@
+{
+  "sealed_utc": "2026-12-06T02:24:01.759219+00:00",
+  "eval_packet_adjudicated_sha256": "0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6",
+  "source_eval_packet_sha256": "8434b309afc61fa2a135014e7a883d98377d965fe99c2510fe491f39b7be11dd",
+  "adjudication_sha256": "1de39fc6b9556209fce6719e1445420f4e350fb94f32ef0106b8711ed20ee1f0",
+  "annotator_2_sha256": "5d1c594477a976bea853c75aa0d5accece3ff4be7f6d9baff50273dca309d7fa",
+  "texts_jsonl_sha256": "f333e99e88073e19d58e554e8c5fd86fd2094d5921c5c5737aa0c9705c62c88b",
+  "adjudicator": "claude-adjudicator (delegated by owner, D6; wrote neither annotation)",
+  "rows_adjudicated": [
+    "H015",
+    "H027",
+    "H033",
+    "H039",
+    "H044",
+    "H045"
+  ],
+  "resolution_counts": {
+    "annotator_1": 3,
+    "annotator_2": 3,
+    "third_label": 0
+  },
+  "annotator_agreement": {
+    "annotators": [
+      "claude-annotator-1",
+      "claude-annotator-2-blind"
+    ],
+    "n": 60,
+    "raw_agreement": 0.9,
+    "agreed": 54,
+    "cohen_kappa": 0.8578,
+    "computed_by": "scripts/laif_reader_eval.py with an empty predictions file"
+  },
+  "note": "Agreement is pre-adjudication, same-model AI-AI agreement between two Claude sessions (annotator 2 blind to annotator 1). It is not inter-human reliability and not independent validation. texts.jsonl is materialized locally and not committed."
+}
