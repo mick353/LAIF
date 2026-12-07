@@ -24,6 +24,7 @@ if __package__ in (None, ""):
 
 from scripts import laif_decomposed_read as decomposed
 from scripts import laif_local_read as reader
+from scripts import laif_sentence_read as sentences
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
@@ -69,8 +70,10 @@ def main(argv=None) -> int:
     ap.add_argument("--expect-packet-sha256", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--port", type=int, default=11434)
-    ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, decomposed.PROFILE], default="standard",
-                    help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); backend layer only")
+    ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, decomposed.PROFILE, sentences.PROFILE], default="standard",
+                    help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
+                         "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
+                         "both use the backend layer only")
     ap.add_argument("--predictions", type=Path, required=True, help="New JSONL file for the predictions")
     ap.add_argument("--result", type=Path, help="New JSON file for the scored result")
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
@@ -87,12 +90,13 @@ def main(argv=None) -> int:
     for out in (args.predictions, args.result):
         if out is not None and out.exists():
             ap.exit(2, f"{out} already exists. Choose a new file.\n")
-    if args.reading_profile == decomposed.PROFILE:
+    if args.reading_profile in (decomposed.PROFILE, sentences.PROFILE):
+        module = decomposed if args.reading_profile == decomposed.PROFILE else sentences
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = mb.from_arguments(args, args.model, options, args.port)
 
         def read_one(path, component):
-            return decomposed.read_with_backend(path, component, backend)
+            return module.read_with_backend(path, component, backend)
     elif args.backend == "ollama" and not args.records:
         protocol = reader.READING_PROFILES[args.reading_profile]
 
