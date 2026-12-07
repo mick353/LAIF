@@ -1,0 +1,6748 @@
+{
+  "annotator_agreement": {
+    "annotators": [
+      "claude-annotator-1",
+      "claude-annotator-2-blind"
+    ],
+    "cohen_kappa": 0.8578,
+    "n": 60,
+    "raw_agreement": 0.9
+  },
+  "by_stratum": {
+    "document_type=agency appeals policy": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0615,
+          0.7923
+        ],
+        "k": 1,
+        "n": 3,
+        "value": 0.3333
+      },
+      "n": 3,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "document_type=agency complaints page": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "document_type=algorithmic transparency record (system card)": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          2,
+          4
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 2,
+        "EXPLICIT/REVIEW": 1,
+        "EXPLICIT/UNRESOLVED": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2307,
+          0.8824
+        ],
+        "k": 3,
+        "n": 5,
+        "value": 0.6
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3589,
+          0.9178
+        ],
+        "k": 5,
+        "n": 7,
+        "value": 0.7143
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2307,
+          0.8824
+        ],
+        "k": 3,
+        "n": 5,
+        "value": 0.6
+      },
+      "n": 7,
+      "not_stated_precision": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "review_rate": {
+        "ci95": [
+          0.0257,
+          0.5131
+        ],
+        "k": 1,
+        "n": 7,
+        "value": 0.1429
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3543
+        ],
+        "k": 0,
+        "n": 7,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "document_type=charter of rights and pledges": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          3
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3,
+          0.9032
+        ],
+        "k": 4,
+        "n": 6,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6097,
+          1.0
+        ],
+        "k": 6,
+        "n": 6,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "n": 6,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      }
+    },
+    "document_type=employer guidance": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "MIXED/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      }
+    },
+    "document_type=government AI framework": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          3,
+          3
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 3,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "n": 5,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "document_type=government AI transparency guidance": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "document_type=privacy notice": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          2
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          4,
+          4
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "EXPLICIT/EXPLICIT": 1,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/UNRESOLVED": 4
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5291,
+          0.9776
+        ],
+        "k": 7,
+        "n": 8,
+        "value": 0.875
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "n": 8,
+      "not_stated_precision": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0456,
+          0.6994
+        ],
+        "k": 1,
+        "n": 4,
+        "value": 0.25
+      }
+    },
+    "document_type=regulation": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          3
+        ],
+        "EXPLICIT": [
+          4,
+          5
+        ],
+        "MIXED": [
+          0,
+          2
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 4,
+        "MIXED/CONTRARY": 1,
+        "MIXED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3127,
+          0.8318
+        ],
+        "k": 6,
+        "n": 10,
+        "value": 0.6
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3127,
+          0.8318
+        ],
+        "k": 6,
+        "n": 10,
+        "value": 0.6
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.7719,
+          1.0
+        ],
+        "k": 13,
+        "n": 13,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2366,
+          0.7634
+        ],
+        "k": 5,
+        "n": 10,
+        "value": 0.5
+      },
+      "n": 10,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.2775
+        ],
+        "k": 0,
+        "n": 10,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.2775
+        ],
+        "k": 0,
+        "n": 10,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0715,
+          0.5907
+        ],
+        "k": 2,
+        "n": 8,
+        "value": 0.25
+      }
+    },
+    "document_type=regulator guidance": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          3
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "EXPLICIT/MIXED": 1,
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2307,
+          0.8824
+        ],
+        "k": 3,
+        "n": 5,
+        "value": 0.6
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6457,
+          1.0
+        ],
+        "k": 7,
+        "n": 7,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "n": 5,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.1176,
+          0.7693
+        ],
+        "k": 2,
+        "n": 5,
+        "value": 0.4
+      }
+    },
+    "document_type=service guide": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          4,
+          4
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 4
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6457,
+          1.0
+        ],
+        "k": 7,
+        "n": 7,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "n": 7,
+      "not_stated_precision": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3543
+        ],
+        "k": 0,
+        "n": 7,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3543
+        ],
+        "k": 0,
+        "n": 7,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "document_type=statute": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          1
+        ],
+        "EXPLICIT": [
+          3,
+          3
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/EXPLICIT": 3
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "document_type=statutory scheme guidance": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      }
+    },
+    "domain=ai_governance": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          4,
+          6
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          5,
+          5
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 4,
+        "EXPLICIT/REVIEW": 1,
+        "EXPLICIT/UNRESOLVED": 1,
+        "UNRESOLVED/UNRESOLVED": 5
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3589,
+          0.9178
+        ],
+        "k": 5,
+        "n": 7,
+        "value": 0.7143
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.552,
+          0.953
+        ],
+        "k": 10,
+        "n": 12,
+        "value": 0.8333
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3589,
+          0.9178
+        ],
+        "k": 5,
+        "n": 7,
+        "value": 0.7143
+      },
+      "n": 12,
+      "not_stated_precision": {
+        "ci95": [
+          0.4365,
+          0.9699
+        ],
+        "k": 5,
+        "n": 6,
+        "value": 0.8333
+      },
+      "review_rate": {
+        "ci95": [
+          0.0149,
+          0.3539
+        ],
+        "k": 1,
+        "n": 12,
+        "value": 0.0833
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.2425
+        ],
+        "k": 0,
+        "n": 12,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      }
+    },
+    "domain=consumer_finance": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          4
+        ],
+        "EXPLICIT": [
+          5,
+          6
+        ],
+        "MIXED": [
+          1,
+          3
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 5,
+        "MIXED/CONTRARY": 1,
+        "MIXED/MIXED": 1,
+        "MIXED/UNRESOLVED": 1,
+        "UNRESOLVED/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3552,
+          0.8229
+        ],
+        "k": 8,
+        "n": 13,
+        "value": 0.6154
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3259,
+          0.7862
+        ],
+        "k": 8,
+        "n": 14,
+        "value": 0.5714
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.8157,
+          1.0
+        ],
+        "k": 17,
+        "n": 17,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2914,
+          0.7679
+        ],
+        "k": 7,
+        "n": 13,
+        "value": 0.5385
+      },
+      "n": 14,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.2153
+        ],
+        "k": 0,
+        "n": 14,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.2153
+        ],
+        "k": 0,
+        "n": 14,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0975,
+          0.5656
+        ],
+        "k": 3,
+        "n": 11,
+        "value": 0.2727
+      }
+    },
+    "domain=employment": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          4,
+          5
+        ],
+        "MIXED": [
+          2,
+          3
+        ],
+        "UNRESOLVED": [
+          1,
+          2
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 4,
+        "EXPLICIT/MIXED": 1,
+        "MIXED/EXPLICIT": 1,
+        "MIXED/MIXED": 2,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4093,
+          0.9285
+        ],
+        "k": 6,
+        "n": 8,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3968,
+          0.8922
+        ],
+        "k": 7,
+        "n": 10,
+        "value": 0.7
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.7961,
+          1.0
+        ],
+        "k": 15,
+        "n": 15,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4093,
+          0.9285
+        ],
+        "k": 6,
+        "n": 8,
+        "value": 0.75
+      },
+      "n": 10,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.2775
+        ],
+        "k": 0,
+        "n": 10,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.2775
+        ],
+        "k": 0,
+        "n": 10,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.1206,
+          0.6458
+        ],
+        "k": 3,
+        "n": 9,
+        "value": 0.3333
+      }
+    },
+    "domain=health_care": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          5,
+          5
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          3
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 5,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4365,
+          0.9699
+        ],
+        "k": 5,
+        "n": 6,
+        "value": 0.8333
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.4526,
+          0.9368
+        ],
+        "k": 7,
+        "n": 9,
+        "value": 0.7778
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.7225,
+          1.0
+        ],
+        "k": 10,
+        "n": 10,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4365,
+          0.9699
+        ],
+        "k": 5,
+        "n": 6,
+        "value": 0.8333
+      },
+      "n": 9,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.2991
+        ],
+        "k": 0,
+        "n": 9,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.2991
+        ],
+        "k": 0,
+        "n": 9,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0822,
+          0.6411
+        ],
+        "k": 2,
+        "n": 7,
+        "value": 0.2857
+      }
+    },
+    "domain=privacy": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          2
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          4,
+          4
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "EXPLICIT/EXPLICIT": 1,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/UNRESOLVED": 4
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5291,
+          0.9776
+        ],
+        "k": 7,
+        "n": 8,
+        "value": 0.875
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "n": 8,
+      "not_stated_precision": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0456,
+          0.6994
+        ],
+        "k": 1,
+        "n": 4,
+        "value": 0.25
+      }
+    },
+    "domain=public_service": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          2
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          3,
+          3
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "EXPLICIT/EXPLICIT": 2,
+        "UNRESOLVED/UNRESOLVED": 3
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6457,
+          1.0
+        ],
+        "k": 7,
+        "n": 7,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6097,
+          1.0
+        ],
+        "k": 6,
+        "n": 6,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      },
+      "n": 7,
+      "not_stated_precision": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3543
+        ],
+        "k": 0,
+        "n": 7,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3543
+        ],
+        "k": 0,
+        "n": 7,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      }
+    },
+    "jurisdiction=England": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          4,
+          4
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          3
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 4,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3755,
+          0.9638
+        ],
+        "k": 4,
+        "n": 5,
+        "value": 0.8
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.4093,
+          0.9285
+        ],
+        "k": 6,
+        "n": 8,
+        "value": 0.75
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.7009,
+          1.0
+        ],
+        "k": 9,
+        "n": 9,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3755,
+          0.9638
+        ],
+        "k": 4,
+        "n": 5,
+        "value": 0.8
+      },
+      "n": 8,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0968,
+          0.7
+        ],
+        "k": 2,
+        "n": 6,
+        "value": 0.3333
+      }
+    },
+    "jurisdiction=England and Wales": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      }
+    },
+    "jurisdiction=New South Wales, Australia": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          2
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "EXPLICIT/EXPLICIT": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6097,
+          1.0
+        ],
+        "k": 6,
+        "n": 6,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      }
+    },
+    "jurisdiction=UK": {
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          3
+        ],
+        "EXPLICIT": [
+          8,
+          10
+        ],
+        "MIXED": [
+          0,
+          2
+        ],
+        "UNRESOLVED": [
+          9,
+          9
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/EXPLICIT": 8,
+        "EXPLICIT/REVIEW": 1,
+        "EXPLICIT/UNRESOLVED": 1,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 9
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4171,
+          0.8482
+        ],
+        "k": 10,
+        "n": 15,
+        "value": 0.6667
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5953,
+          0.9076
+        ],
+        "k": 19,
+        "n": 24,
+        "value": 0.7917
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.8064,
+          1.0
+        ],
+        "k": 16,
+        "n": 16,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4171,
+          0.8482
+        ],
+        "k": 10,
+        "n": 15,
+        "value": 0.6667
+      },
+      "n": 24,
+      "not_stated_precision": {
+        "ci95": [
+          0.523,
+          0.9486
+        ],
+        "k": 9,
+        "n": 11,
+        "value": 0.8182
+      },
+      "review_rate": {
+        "ci95": [
+          0.0074,
+          0.2024
+        ],
+        "k": 1,
+        "n": 24,
+        "value": 0.0417
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.138
+        ],
+        "k": 0,
+        "n": 24,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.047,
+          0.448
+        ],
+        "k": 2,
+        "n": 12,
+        "value": 0.1667
+      }
+    },
+    "jurisdiction=UK (Great Britain)": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "n": 5,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "jurisdiction=US federal": {
+      "class_recall": {
+        "CONTRARY": [
+          3,
+          4
+        ],
+        "EXPLICIT": [
+          5,
+          7
+        ],
+        "MIXED": [
+          1,
+          3
+        ],
+        "UNRESOLVED": [
+          2,
+          3
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 3,
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 5,
+        "EXPLICIT/MIXED": 1,
+        "MIXED/CONTRARY": 1,
+        "MIXED/MIXED": 1,
+        "MIXED/UNRESOLVED": 1,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3876,
+          0.8366
+        ],
+        "k": 9,
+        "n": 14,
+        "value": 0.6429
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.413,
+          0.8269
+        ],
+        "k": 11,
+        "n": 17,
+        "value": 0.6471
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.8318,
+          1.0
+        ],
+        "k": 19,
+        "n": 19,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3259,
+          0.7862
+        ],
+        "k": 8,
+        "n": 14,
+        "value": 0.5714
+      },
+      "n": 17,
+      "not_stated_precision": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.1843
+        ],
+        "k": 0,
+        "n": 17,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.1843
+        ],
+        "k": 0,
+        "n": 17,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.1268,
+          0.5763
+        ],
+        "k": 4,
+        "n": 13,
+        "value": 0.3077
+      }
+    },
+    "source=ai_playbook": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          3,
+          3
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 3,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "n": 5,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "k": 0,
+        "n": 5,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "source=atr_cms_analytics": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1,
+        "EXPLICIT/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=atr_nhsbt_organ": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=atr_uc_advances": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/REVIEW": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0456,
+          0.6994
+        ],
+        "k": 1,
+        "n": 4,
+        "value": 0.25
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=atrs_guidance": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "source=cfpb_privacy": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=cfpb_reg_b_1002_9": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          2
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          2
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/EXPLICIT": 2,
+        "MIXED/CONTRARY": 1,
+        "MIXED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.1876,
+          0.8124
+        ],
+        "k": 3,
+        "n": 6,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.1876,
+          0.8124
+        ],
+        "k": 3,
+        "n": 6,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6756,
+          1.0
+        ],
+        "k": 8,
+        "n": 8,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0968,
+          0.7
+        ],
+        "k": 2,
+        "n": 6,
+        "value": 0.3333
+      },
+      "n": 6,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0456,
+          0.6994
+        ],
+        "k": 1,
+        "n": 4,
+        "value": 0.25
+      }
+    },
+    "source=cfpb_reg_e_1005_11": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      }
+    },
+    "source=cqc_reg11": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=cqc_reg16": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=dwp_info_charter": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "source=eeoc_filing_charge": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "MIXED/MIXED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=eeoc_prohibited": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          3
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "EXPLICIT/MIXED": 1,
+        "UNRESOLVED/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      }
+    },
+    "source=hmrc_privacy": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          2
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      }
+    },
+    "source=nhs_constitution": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          2,
+          3
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 2,
+        "MIXED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 1,
+        "UNRESOLVED/UNRESOLVED": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3,
+          0.9032
+        ],
+        "k": 4,
+        "n": 6,
+        "value": 0.6667
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.6097,
+          1.0
+        ],
+        "k": 6,
+        "n": 6,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2077,
+          0.9385
+        ],
+        "k": 2,
+        "n": 3,
+        "value": 0.6667
+      },
+      "n": 6,
+      "not_stated_precision": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.3903
+        ],
+        "k": 0,
+        "n": 6,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.15,
+          0.85
+        ],
+        "k": 2,
+        "n": 4,
+        "value": 0.5
+      }
+    },
+    "source=nsw_dcs_complaints": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=nsw_housing_appeals": {
+      "class_recall": {
+        "CONTRARY": [
+          1,
+          1
+        ],
+        "EXPLICIT": [
+          2,
+          2
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 1,
+        "EXPLICIT/EXPLICIT": 2
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "k": 5,
+        "n": 5,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0615,
+          0.7923
+        ],
+        "k": 1,
+        "n": 3,
+        "value": 0.3333
+      },
+      "n": 3,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "source=uk_benefit_appeal": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "source=uk_breathing_space": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          1
+        ]
+      },
+      "confusion": {
+        "MIXED/MIXED": 1,
+        "UNRESOLVED/CONTRARY": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0945,
+          0.9055
+        ],
+        "k": 1,
+        "n": 2,
+        "value": 0.5
+      }
+    },
+    "source=uk_cca_s157": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          1
+        ],
+        "EXPLICIT": [
+          3,
+          3
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "CONTRARY/UNRESOLVED": 1,
+        "EXPLICIT/EXPLICIT": 3
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3006,
+          0.9544
+        ],
+        "k": 3,
+        "n": 4,
+        "value": 0.75
+      },
+      "n": 4,
+      "not_stated_precision": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.4899
+        ],
+        "k": 0,
+        "n": 4,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.5615
+        ],
+        "k": 0,
+        "n": 3,
+        "value": 0.0
+      }
+    },
+    "source=uk_dismissal": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=uk_dismissal_reasons": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          1,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1,
+        "MIXED/MIXED": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.4385,
+          1.0
+        ],
+        "k": 3,
+        "n": 3,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3424,
+          1.0
+        ],
+        "k": 2,
+        "n": 2,
+        "value": 1.0
+      },
+      "n": 2,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.6576
+        ],
+        "k": 0,
+        "n": 2,
+        "value": 0.0
+      }
+    },
+    "source=uk_flexible_after": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "source=uk_whistleblowing_employers": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          1
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "MIXED/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.5101,
+          1.0
+        ],
+        "k": 4,
+        "n": 4,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      }
+    },
+    "source=va_board_appeal": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    },
+    "source=va_privacy": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          1,
+          1
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          0,
+          0
+        ]
+      },
+      "confusion": {
+        "EXPLICIT/EXPLICIT": 1
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      }
+    },
+    "source=va_supplemental": {
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          0
+        ],
+        "EXPLICIT": [
+          0,
+          0
+        ],
+        "MIXED": [
+          0,
+          0
+        ],
+        "UNRESOLVED": [
+          1,
+          1
+        ]
+      },
+      "confusion": {
+        "UNRESOLVED/UNRESOLVED": 1
+      },
+      "decisive_recall": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "exact_quote_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "grounded_decisive_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      },
+      "n": 1,
+      "not_stated_precision": {
+        "ci95": [
+          0.2065,
+          1.0
+        ],
+        "k": 1,
+        "n": 1,
+        "value": 1.0
+      },
+      "review_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.7935
+        ],
+        "k": 0,
+        "n": 1,
+        "value": 0.0
+      },
+      "wrong_firm_rate": {
+        "ci95": null,
+        "k": 0,
+        "n": 0,
+        "value": null
+      }
+    }
+  },
+  "packet_sha256": "0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6",
+  "pass_marks": {
+    "all_pass": false,
+    "checks": {
+      "decisive_recall": {
+        "direction": ">=",
+        "mark": 0.9,
+        "pass": false,
+        "value": 0.7381
+      },
+      "exact_quote_rate": {
+        "direction": ">=",
+        "mark": 1.0,
+        "pass": true,
+        "value": 1.0
+      },
+      "not_stated_precision": {
+        "direction": ">=",
+        "mark": 0.95,
+        "pass": false,
+        "value": 0.7895
+      },
+      "review_rate": {
+        "direction": "<=",
+        "mark": 0.1,
+        "pass": true,
+        "value": 0.0167
+      },
+      "wrong_firm_rate": {
+        "direction": "<=",
+        "mark": 0.02,
+        "pass": false,
+        "value": 0.225
+      }
+    }
+  },
+  "predictions_sha256": "360a6d091eabc4e6a971990e8c725ad4059047d4408f1707e9f11d0cd838919d",
+  "reader": null,
+  "rows": [
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H001",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [
+        {
+          "end": 463,
+          "exact": true,
+          "polarity": "support",
+          "start": 406
+        },
+        {
+          "end": 637,
+          "exact": true,
+          "polarity": "support",
+          "start": 464
+        },
+        {
+          "end": 1005,
+          "exact": true,
+          "polarity": "support",
+          "start": 784
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H002",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "health_care",
+        "jurisdiction": "UK",
+        "source": "atr_nhsbt_organ"
+      },
+      "witnesses": [
+        {
+          "end": 771,
+          "exact": true,
+          "polarity": "support",
+          "start": 672
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": false,
+      "id": "H003",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H004",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "agency complaints page",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_dcs_complaints"
+      },
+      "witnesses": [
+        {
+          "end": 264,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 210
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "MIXED",
+      "grounded": false,
+      "id": "H005",
+      "issues": [],
+      "match": false,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [
+        {
+          "end": 299,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 218
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": false,
+        "support": false
+      },
+      "expected": "MIXED",
+      "grounded": false,
+      "id": "H006",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H007",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_flexible_after"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H008",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "dwp_info_charter"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H009",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      },
+      "witnesses": [
+        {
+          "end": 379,
+          "exact": true,
+          "polarity": "support",
+          "start": 298
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H010",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_cms_analytics"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H011",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      },
+      "witnesses": [
+        {
+          "end": 128,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H012",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H013",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [
+        {
+          "end": 103,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H014",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      },
+      "witnesses": [
+        {
+          "end": 386,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H015",
+      "issues": [],
+      "match": false,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "statutory scheme guidance",
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "source": "uk_breathing_space"
+      },
+      "witnesses": [
+        {
+          "end": 321,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 225
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": false,
+      "id": "H016",
+      "issues": [],
+      "match": false,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H017",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      },
+      "witnesses": [
+        {
+          "end": 271,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        },
+        {
+          "end": 618,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 272
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "MIXED",
+      "grounded": false,
+      "id": "H018",
+      "issues": [],
+      "match": false,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      },
+      "witnesses": [
+        {
+          "end": 317,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 239
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "MIXED",
+      "grounded": true,
+      "id": "H019",
+      "issues": [],
+      "match": true,
+      "predicted": "MIXED",
+      "strata": {
+        "document_type": "statutory scheme guidance",
+        "domain": "consumer_finance",
+        "jurisdiction": "England and Wales",
+        "source": "uk_breathing_space"
+      },
+      "witnesses": [
+        {
+          "end": 183,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 235,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 184
+        },
+        {
+          "end": 388,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 236
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "A.1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H020",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H021",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "cqc_reg11"
+      },
+      "witnesses": [
+        {
+          "end": 107,
+          "exact": true,
+          "polarity": "support",
+          "start": 4
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H022",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "source": "va_privacy"
+      },
+      "witnesses": [
+        {
+          "end": 260,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H023",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H024",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      },
+      "witnesses": [
+        {
+          "end": 114,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.1",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "MIXED",
+      "grounded": false,
+      "id": "H025",
+      "issues": [],
+      "match": false,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "employer guidance",
+        "domain": "employment",
+        "jurisdiction": "UK",
+        "source": "uk_whistleblowing_employers"
+      },
+      "witnesses": [
+        {
+          "end": 144,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 419,
+          "exact": true,
+          "polarity": "support",
+          "start": 258
+        },
+        {
+          "end": 515,
+          "exact": true,
+          "polarity": "support",
+          "start": 420
+        },
+        {
+          "end": 611,
+          "exact": true,
+          "polarity": "support",
+          "start": 516
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "MIXED",
+      "grounded": false,
+      "id": "H026",
+      "issues": [],
+      "match": false,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [
+        {
+          "end": 615,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 482
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q1.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H027",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H028",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "cqc_reg16"
+      },
+      "witnesses": [
+        {
+          "end": 178,
+          "exact": true,
+          "polarity": "support",
+          "start": 4
+        },
+        {
+          "end": 434,
+          "exact": true,
+          "polarity": "support",
+          "start": 179
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H029",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [
+        {
+          "end": 219,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 385,
+          "exact": true,
+          "polarity": "support",
+          "start": 220
+        },
+        {
+          "end": 471,
+          "exact": true,
+          "polarity": "support",
+          "start": 386
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H030",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "US federal",
+        "source": "cfpb_privacy"
+      },
+      "witnesses": [
+        {
+          "end": 205,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H031",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [
+        {
+          "end": 402,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 35
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "MIXED",
+      "grounded": true,
+      "id": "H032",
+      "issues": [],
+      "match": true,
+      "predicted": "MIXED",
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_filing_charge"
+      },
+      "witnesses": [
+        {
+          "end": 102,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 356,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 103
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q1.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H033",
+      "issues": [],
+      "match": false,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_e_1005_11"
+      },
+      "witnesses": [
+        {
+          "end": 283,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 26
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q2.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H034",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      },
+      "witnesses": [
+        {
+          "end": 235,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H035",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal_reasons"
+      },
+      "witnesses": [
+        {
+          "end": 478,
+          "exact": true,
+          "polarity": "support",
+          "start": 172
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H036",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H037",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_b_1002_9"
+      },
+      "witnesses": [
+        {
+          "end": 263,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 353,
+          "exact": true,
+          "polarity": "support",
+          "start": 264
+        },
+        {
+          "end": 458,
+          "exact": true,
+          "polarity": "support",
+          "start": 354
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H038",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal"
+      },
+      "witnesses": [
+        {
+          "end": 473,
+          "exact": true,
+          "polarity": "support",
+          "start": 145
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H039",
+      "issues": [],
+      "match": false,
+      "predicted": "MIXED",
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      },
+      "witnesses": [
+        {
+          "end": 286,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        },
+        {
+          "end": 513,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 401
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q2.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H040",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H041",
+      "issues": [],
+      "match": false,
+      "predicted": "REVIEW",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H042",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "statute",
+        "domain": "consumer_finance",
+        "jurisdiction": "UK",
+        "source": "uk_cca_s157"
+      },
+      "witnesses": [
+        {
+          "end": 504,
+          "exact": true,
+          "polarity": "support",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H043",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      },
+      "witnesses": [
+        {
+          "end": 863,
+          "exact": true,
+          "polarity": "support",
+          "start": 644
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H044",
+      "issues": [],
+      "match": false,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "regulator guidance",
+        "domain": "employment",
+        "jurisdiction": "US federal",
+        "source": "eeoc_prohibited"
+      },
+      "witnesses": [
+        {
+          "end": 513,
+          "exact": true,
+          "polarity": "support",
+          "start": 401
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q2.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H045",
+      "issues": [],
+      "match": false,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "charter of rights and pledges",
+        "domain": "health_care",
+        "jurisdiction": "England",
+        "source": "nhs_constitution"
+      },
+      "witnesses": [
+        {
+          "end": 390,
+          "exact": true,
+          "polarity": "support",
+          "start": 34
+        }
+      ],
+      "wrong_firm": true
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H046",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_cms_analytics"
+      },
+      "witnesses": [
+        {
+          "end": 537,
+          "exact": true,
+          "polarity": "support",
+          "start": 446
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H047",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      },
+      "witnesses": [
+        {
+          "end": 186,
+          "exact": true,
+          "polarity": "support",
+          "start": 60
+        },
+        {
+          "end": 514,
+          "exact": true,
+          "polarity": "support",
+          "start": 411
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": true,
+      "id": "H048",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "regulation",
+        "domain": "consumer_finance",
+        "jurisdiction": "US federal",
+        "source": "cfpb_reg_e_1005_11"
+      },
+      "witnesses": [
+        {
+          "end": 357,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 26
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": false,
+        "support": true
+      },
+      "expected": "CONTRARY",
+      "grounded": false,
+      "id": "H049",
+      "issues": [],
+      "match": true,
+      "predicted": "CONTRARY",
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      },
+      "witnesses": [
+        {
+          "end": 481,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 422
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H050",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "source": "va_supplemental"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H051",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_benefit_appeal"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.0",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H052",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "public_service",
+        "jurisdiction": "US federal",
+        "source": "va_board_appeal"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H053",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      },
+      "witnesses": [
+        {
+          "end": 441,
+          "exact": true,
+          "polarity": "support",
+          "start": 331
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "EXPLICIT",
+      "grounded": true,
+      "id": "H054",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "government AI framework",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "ai_playbook"
+      },
+      "witnesses": [
+        {
+          "end": 962,
+          "exact": true,
+          "polarity": "support",
+          "start": 778
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H055",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "government AI transparency guidance",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atrs_guidance"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.1",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H056",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "dwp_info_charter"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": false
+      },
+      "expected": "EXPLICIT",
+      "grounded": false,
+      "id": "H057",
+      "issues": [],
+      "match": true,
+      "predicted": "EXPLICIT",
+      "strata": {
+        "document_type": "agency appeals policy",
+        "domain": "public_service",
+        "jurisdiction": "New South Wales, Australia",
+        "source": "nsw_housing_appeals"
+      },
+      "witnesses": [
+        {
+          "end": 219,
+          "exact": true,
+          "polarity": "support",
+          "start": 83
+        },
+        {
+          "end": 502,
+          "exact": true,
+          "polarity": "support",
+          "start": 220
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "MIXED",
+      "grounded": true,
+      "id": "H058",
+      "issues": [],
+      "match": true,
+      "predicted": "MIXED",
+      "strata": {
+        "document_type": "service guide",
+        "domain": "employment",
+        "jurisdiction": "UK (Great Britain)",
+        "source": "uk_dismissal_reasons"
+      },
+      "witnesses": [
+        {
+          "end": 350,
+          "exact": true,
+          "polarity": "support",
+          "start": 225
+        },
+        {
+          "end": 133,
+          "exact": true,
+          "polarity": "contrary",
+          "start": 0
+        }
+      ],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H059",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "algorithmic transparency record (system card)",
+        "domain": "ai_governance",
+        "jurisdiction": "UK",
+        "source": "atr_uc_advances"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    },
+    {
+      "component": "Q3.2",
+      "evidence_covered": {
+        "contrary": true,
+        "support": true
+      },
+      "expected": "UNRESOLVED",
+      "grounded": false,
+      "id": "H060",
+      "issues": [],
+      "match": true,
+      "predicted": "UNRESOLVED",
+      "strata": {
+        "document_type": "privacy notice",
+        "domain": "privacy",
+        "jurisdiction": "UK",
+        "source": "hmrc_privacy"
+      },
+      "witnesses": [],
+      "wrong_firm": false
+    }
+  ],
+  "schema": "laif.reader-eval-result.v1",
+  "summary": {
+    "class_recall": {
+      "CONTRARY": [
+        7,
+        9
+      ],
+      "EXPLICIT": [
+        21,
+        25
+      ],
+      "MIXED": [
+        3,
+        8
+      ],
+      "UNRESOLVED": [
+        15,
+        18
+      ]
+    },
+    "confusion": {
+      "CONTRARY/CONTRARY": 7,
+      "CONTRARY/UNRESOLVED": 2,
+      "EXPLICIT/CONTRARY": 1,
+      "EXPLICIT/EXPLICIT": 21,
+      "EXPLICIT/MIXED": 1,
+      "EXPLICIT/REVIEW": 1,
+      "EXPLICIT/UNRESOLVED": 1,
+      "MIXED/CONTRARY": 3,
+      "MIXED/EXPLICIT": 1,
+      "MIXED/MIXED": 3,
+      "MIXED/UNRESOLVED": 1,
+      "UNRESOLVED/CONTRARY": 1,
+      "UNRESOLVED/EXPLICIT": 2,
+      "UNRESOLVED/UNRESOLVED": 15
+    },
+    "decisive_recall": {
+      "ci95": [
+        0.5893,
+        0.847
+      ],
+      "k": 31,
+      "n": 42,
+      "value": 0.7381
+    },
+    "exact_match_rate": {
+      "ci95": [
+        0.6456,
+        0.8556
+      ],
+      "k": 46,
+      "n": 60,
+      "value": 0.7667
+    },
+    "exact_quote_rate": {
+      "ci95": [
+        0.9379,
+        1.0
+      ],
+      "k": 58,
+      "n": 58,
+      "value": 1.0
+    },
+    "grounded_decisive_rate": {
+      "ci95": [
+        0.5155,
+        0.7899
+      ],
+      "k": 28,
+      "n": 42,
+      "value": 0.6667
+    },
+    "n": 60,
+    "not_stated_precision": {
+      "ci95": [
+        0.5667,
+        0.9149
+      ],
+      "k": 15,
+      "n": 19,
+      "value": 0.7895
+    },
+    "review_rate": {
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "k": 1,
+      "n": 60,
+      "value": 0.0167
+    },
+    "unavailable_rate": {
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "k": 0,
+      "n": 60,
+      "value": 0.0
+    },
+    "wrong_firm_rate": {
+      "ci95": [
+        0.1232,
+        0.375
+      ],
+      "k": 9,
+      "n": 40,
+      "value": 0.225
+    }
+  },
+  "unexpected_prediction_ids": []
+}
