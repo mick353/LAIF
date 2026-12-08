@@ -137,7 +137,8 @@ class CloudBackendTests(unittest.TestCase):
             live = mb.RecordingBackend(self.backend(server), records)
             texts = {k: v for k, v in TEXTS.items()}
             predictions = bench.run(packet(), texts, lambda path, component: dr.read_with_backend(path, component, live))
-            (d / "live.jsonl").write_text("".join(json.dumps(p, sort_keys=True) + "\n" for p in predictions))
+            # Bytes, as the benchmark writes them: write_text would emit CRLF on Windows.
+            (d / "live.jsonl").write_bytes("".join(json.dumps(p, sort_keys=True) + "\n" for p in predictions).encode("utf-8"))
             server.close()
             args = [str(d / "packet.json"), str(d / "texts.jsonl"), "--expect-packet-sha256", digest,
                     "--model", cloud.DEFAULT_MODEL, "--reading-profile", "decomposed", "--backend", "replay",
