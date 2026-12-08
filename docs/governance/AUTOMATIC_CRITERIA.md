@@ -16,6 +16,26 @@ The result retains the exact clause, character offsets, extracted-text line,
 quote hash and its classification. All matching clauses remain available;
 deleting one cannot silently retain that clause as evidence.
 
+The decision-explanation and decision-revision components check whether the
+governing words apply to explaining or changing the outcome itself. A request
+to reverse a decision and instructions for delivering a decision notice can
+still appear as passages to inspect. For direct readings, the JSON records
+the actor, governing words, action and any recognised opening condition at
+their exact offsets. A stated power to revise can support the revision
+component. A permission to explain leaves an explanation duty open. A passive revision
+clause can establish what must or may happen to a decision while leaving
+the decision-maker unidentified. For required denial notices, the reader
+uses the [source structure](../LOCAL_SETUP.md#trace-a-passage-to-its-heading-and-list-introduction)
+to link the mandatory list introduction to wording that identifies the
+unmet conditions leading to the outcome. The exact passage includes both.
+The method digest covers the automatic reader and its structure reader.
+
+An immediately following reference to “this duty” or “this requirement” can
+supply a separately quoted waiver of a single reasons duty. A reviewer can
+therefore see the main rule and the exception together. Indirect references,
+intervening paragraphs, unrecognised roles and more complex grammar can
+remain unresolved. Source eligibility still governs every conclusion.
+
 | Automatic determination | Meaning |
 |---|---|
 | PROVISIONALLY_SUPPORTED | All three components have explicit documentary-requirement witnesses and no detected contrary wording |
