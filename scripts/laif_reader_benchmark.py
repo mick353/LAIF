@@ -25,21 +25,32 @@ if __package__ in (None, ""):
 from scripts import laif_decomposed_read as decomposed
 from scripts import laif_local_read as reader
 from scripts import laif_sentence_read as sentences
+from scripts import laif_operative_evidence as operative
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
+PROFILES = {module.PROFILE: module.read_with_backend for module in (decomposed, sentences, operative)}
+PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operative.read_with_backend(
+    path, component, backend, reviewed=True)
 
 
 def to_prediction(row: dict, text: str, receipt: dict) -> dict:
     reading = receipt["reading"]
     witnesses = []
+    use_offsets = (receipt.get("schema") == operative.RECEIPT_SCHEMA
+                   and receipt["source"]["extracted_text_sha256"] == ev.sha(text.encode("utf-8")))
     for w in reading["witnesses"]:
         quote = w["exact_quote"]
-        start = text.find(quote)
-        # Offsets are re-anchored in the packet text; an absent or repeated quote stays unanchored and scores as inexact.
-        if start < 0 or text.find(quote, start + 1) >= 0:
-            start = -1
+        if use_offsets:
+            start, end = w["start_offset"], w["end_offset"]
+            if not 0 <= start < end <= len(text) or text[start:end] != quote:
+                raise ValueError("Selected segment offsets do not match the packet text.")
+        else:
+            start = text.find(quote)
+            # Older receipts or normalised text require a unique exact quotation.
+            if start < 0 or text.find(quote, start + 1) >= 0:
+                start = -1
         witnesses.append({"polarity": DIRECTIONS[w["direction"]], "start": start,
                           "end": start + len(quote) if start >= 0 else -1, "quote": quote})
     return {"id": row["id"], "component": row["component"], "input_sha256": row["input_sha256"],
@@ -70,10 +81,10 @@ def main(argv=None) -> int:
     ap.add_argument("--expect-packet-sha256", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--port", type=int, default=11434)
-    ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, decomposed.PROFILE, sentences.PROFILE], default="standard",
+    ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, *PROFILES], default="standard",
                     help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
                          "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
-                         "both use the backend layer only")
+                         "operative-evidence: one call for both directions with exact numbered evidence")
     ap.add_argument("--predictions", type=Path, required=True, help="New JSONL file for the predictions")
     ap.add_argument("--result", type=Path, help="New JSON file for the scored result")
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
@@ -90,13 +101,13 @@ def main(argv=None) -> int:
     for out in (args.predictions, args.result):
         if out is not None and out.exists():
             ap.exit(2, f"{out} already exists. Choose a new file.\n")
-    if args.reading_profile in (decomposed.PROFILE, sentences.PROFILE):
-        module = decomposed if args.reading_profile == decomposed.PROFILE else sentences
+    if args.reading_profile in PROFILES:
+        profile = PROFILES[args.reading_profile]
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = mb.from_arguments(args, args.model, options, args.port)
 
         def read_one(path, component):
-            return module.read_with_backend(path, component, backend)
+            return profile(path, component, backend)
     elif args.backend == "ollama" and not args.records:
         protocol = reader.READING_PROFILES[args.reading_profile]
 

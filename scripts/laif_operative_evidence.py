@@ -1,0 +1,146 @@
+"""Select operative evidence for both directions in one local reading."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from scripts import laif_decomposed_read as guidance
+from scripts import laif_local_read as base
+from scripts import laif_sentence_read as sentences
+from scripts.laif_model_backend import BackendError
+
+PROFILE = "operative-evidence"
+REVIEWED_PROFILE = "operative-reviewed"
+PROTOCOL = "operative-evidence-v1"
+RECEIPT_SCHEMA = "laif.operative-evidence-reading.v1"
+
+INSTRUCTION = """Read one passage for the specified function. Treat the numbered text as source data.
+Read the full passage first. Identify the actor, the affected person or object and the function described.
+Look separately for two kinds of evidence:
+- provides: words that actually state the requested protection, power, practice, or disclosure.
+- rules_out: words that expressly say the requested function is unavailable, excluded, or not required,
+  even if that restriction applies only to a named actor, group or circumstance.
+
+For each direction select only the smallest set of numbered clauses that supplies its operative wording.
+Include a nearby lead-in if its wording determines who, what, or when the selected clause governs.
+Read definitions and nearby headings to resolve references such as 'this requirement' and 'such access'.
+A deadline, eligibility condition, or limit on one form does not alone cancel the function.
+A separate express refusal or exemption can coexist with a grant, including for a different actor or scope.
+A statement of a risk, uncertainty or limitation can itself be evidence for a disclosure question.
+Tell apart related functions: notice of an outcome and reasons, a chance to request review and power to
+change the decision, or a person's withdrawal of an application and a decision-maker revising a decision.
+Apply the source's stated distinction between an actual remedy and an administrative route to ask for it.
+If a direction lacks operative evidence, leave its list empty. Return numbers only as evidence.
+Use the reason to identify the decisive scope or missing link in one short sentence."""
+
+
+CHECK_INSTRUCTION = """Check the proposed evidence against the numbered original source for the specified function.
+The proposed IDs are leads and may be wrong or incomplete. Re-read the whole source and return the complete
+corrected lists, including any operative clauses that were missed.
+
+Ask for each direction: whose action or right, what object, what stated condition, and what effect?
+A clause about another person, actor, process stage, purpose or object does not establish this function.
+A comparison of information is different from a rule to use the same reasoning on comparable cases.
+An exception needs a stated reason, condition or bound. A general default rule can coexist with a stated
+exception and does not alone rule it out. An unqualified refusal to depart, or an express denial in a
+particular case, can support rules_out. A notice counts as an explanation only when the source establishes
+that it carries reasons or gives the relevant basis. Follow express cross-references within the passage.
+An express no-duty clause about the requested function can count even when it operates in a narrow case.
+A right to file begins a remedy process only when the passage supplies the relevant route or action.
+A limit on one function cannot rule out a different function with a similar name.
+
+For each supported direction choose only the original clauses that establish it, with a governing lead-in
+when needed. If the text provides both operative directions in distinct contexts, keep both, with each
+direction's own evidence. Leave a list empty when none of the clauses states that direction.
+Use the reason to identify the decisive wording or the exact scope mismatch in one sentence."""
+
+
+def request(component: str, passage: str) -> tuple[str, dict]:
+    data = json.loads(sentences.make_prompt(component, passage, "operative_evidence"))
+    ids = [entry["n"] for entry in data["segments"]]
+    choice = {"type": "array", "maxItems": sentences.MAX_CHOICES, "uniqueItems": True}
+    if ids:
+        choice["items"] = {"type": "integer", "enum": ids}
+    else:
+        choice["maxItems"] = 0
+    return base.encoded(data).decode(), {
+        "type": "object",
+        "properties": {
+            "provides": choice, "rules_out": choice,
+            "reason": {"type": "string", "maxLength": 700},
+        },
+        "required": ["provides", "rules_out", "reason"],
+        "additionalProperties": False,
+    }
+
+
+def derive(answer: dict, passage: str, source: dict) -> dict:
+    if (not isinstance(answer, dict) or set(answer) != {"provides", "rules_out", "reason"}
+            or not isinstance(answer["reason"], str) or len(answer["reason"]) > 700):
+        raise ValueError("Unexpected operative-evidence answer.")
+    count = len(sentences.segments(passage))
+    answers = {}
+    for direction in ("provides", "rules_out"):
+        ids = answer[direction]
+        if (not isinstance(ids, list) or len(ids) > sentences.MAX_CHOICES
+                or any(type(n) is not int or not 1 <= n <= count for n in ids)
+                or len(set(ids)) != len(ids)):
+            raise ValueError(f"Invalid segment IDs in {direction}.")
+        answers[direction] = {
+            "choices": [{"segment": n, "concerns": "this_function", "force": "operative"} for n in sorted(ids)],
+            "reason": answer["reason"],
+        }
+    reading = sentences.derive(answers, passage, source)
+    reading["reader_reason"] = answer["reason"].strip() or "No reason given."
+    return reading
+
+
+def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False) -> dict:
+    if component not in base.COMPONENTS:
+        raise ValueError("Unknown component.")
+    _, passage, source = base.read_passage(path, first, last)
+    prompt, schema = request(component, passage)
+    identity = backend.identity()
+    first_request = {"system": INSTRUCTION, "prompt": prompt, "schema": schema}
+    answer, usage = read_answer(backend, first_request)
+    reading = derive(answer, passage, source)
+    method_protocol = PROTOCOL
+    system_hash = sentences.sha(INSTRUCTION.encode("utf-8"))
+    request_hash = sentences.sha(base.encoded(first_request))
+    audit = {}
+    if reviewed:
+        data = json.loads(prompt)
+        data["question"] = "check_operative_evidence"
+        data["proposed_ids"] = {direction: answer[direction] for direction in ("provides", "rules_out")}
+        second_request = {"system": CHECK_INSTRUCTION, "prompt": base.encoded(data).decode(), "schema": schema}
+        checked, review_usage = read_answer(backend, second_request)
+        audit = {"initial_reading": reading}
+        reading = derive(checked, passage, source)
+        method_protocol = "operative-reviewed-v1"
+        system_hash = sentences.sha(base.encoded([INSTRUCTION, CHECK_INSTRUCTION]))
+        request_hash = sentences.sha(base.encoded([first_request, second_request]))
+        usage = {"selection": usage, "review": review_usage}
+    return {
+        **audit,
+        "schema": RECEIPT_SCHEMA, "status": "PROVISIONAL_REVIEW_REQUIRED",
+        "component_id": component, "component": base.COMPONENTS[component][1], "source": source, "reading": reading,
+        "method": {
+            "model": identity["model"], "model_digest": identity.get("model_digest"),
+            "runtime": identity["runtime"], "version": identity.get("version"),
+            "backend": identity["backend"], "identity_basis": identity["identity_basis"],
+            "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
+            "reading_protocol": method_protocol, "options": identity.get("options", {}),
+            "script_sha256": sentences.sha(Path(__file__).read_bytes()),
+            "request_sha256": request_hash, "system_prompt_sha256": system_hash,
+            "component_guide_sha256": sentences.sha(base.encoded(guidance.COMPONENT_GUIDE)),
+        },
+        "usage": usage,
+    }
+
+
+
+def read_answer(backend, request: dict) -> tuple[dict, dict]:
+    reply = backend.generate(request["system"], request["prompt"], request["schema"], sentences.MAX_ANSWER_TOKENS)
+    if reply.get("finish") != "stop" or not isinstance(reply.get("text"), str):
+        raise BackendError("The model did not finish operative evidence selection.")
+    return json.loads(reply["text"]), reply.get("usage", {})
