@@ -262,6 +262,41 @@ class RecordingBackend:
         return response
 
 
+class ReuseLocalAnswers:
+    """Answer identical local requests from verified records before contacting the same runtime."""
+    def __init__(self, live, paths):
+        if live.kind not in {"ollama", "local-server"}:
+            raise BackendError("Saved-answer reuse requires a local model.")
+        self.live, self.kind = live, live.kind
+        self.pinned = live.identity()
+        self.answers = {}
+        self.reused = self.generated = 0
+        for path in paths:
+            saved = ReplayBackend(path)
+            identity = saved.identity()
+            identity.pop("replayed_by")
+            if identity != self.pinned:
+                raise BackendError("Saved records use a different model identity or runtime.")
+            for digest, rec in saved.records.items():
+                if digest in self.answers and self.answers[digest] != rec["response"]:
+                    raise BackendError("Saved records disagree on an identical model request.")
+                self.answers[digest] = rec["response"]
+
+    def identity(self):
+        if self.live.identity() != self.pinned:
+            raise BackendError("Local runtime identity changed during answer reuse.")
+        return self.pinned
+
+    def generate(self, system, prompt, schema, max_tokens):
+        key = request_digest(_request(self.identity(), system, prompt, schema, max_tokens))
+        if key in self.answers:
+            self.reused += 1
+            return self.answers[key]
+        answer = self.live.generate(system, prompt, schema, max_tokens)
+        self.generated += 1
+        return answer
+
+
 def add_arguments(parser) -> None:
     """Shared command-line options for choosing a backend."""
     group = parser.add_argument_group("model backend")

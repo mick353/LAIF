@@ -29,12 +29,13 @@ from scripts import laif_operative_evidence as operative
 from scripts import laif_clause_scope as scope
 from scripts import laif_directional_evidence as directional
 from scripts import laif_entailment_read as entailment
+from scripts import laif_resolve_readings as resolution
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
-            (decomposed, sentences, operative, scope, directional, entailment)}
+            (decomposed, sentences, operative, scope, directional, entailment, resolution)}
 PROFILES["operative-grounded"] = operative.read_grounded
 PROFILES["source-relationships"] = operative.read_typed
 PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operative.read_with_backend(
@@ -109,6 +110,8 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=11434)
     ap.add_argument("--local-effort", choices=["low", "medium", "xhigh"],
                     help="Use an advertised local Ollama thinking level for evidence selection")
+    ap.add_argument("--reuse-records", type=Path, action="append",
+                    help="Reuse exact requests from this sealed local run and record a self-contained new run")
     ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, *PROFILES], default="standard",
                     help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
                          "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
@@ -124,6 +127,9 @@ def main(argv=None) -> int:
         ap.error("--local-effort requires a benchmark evidence profile with local Ollama or its replay.")
     if args.no_score and args.result:
         ap.error("--no-score and --result cannot be combined.")
+    if args.reuse_records and (not args.records or args.records.exists() or args.backend not in {"server", "ollama"}
+                               or args.reading_profile not in PROFILES):
+        ap.error("Reuse requires a research profile, a local backend and a new --records file.")
     raw = args.packet.read_bytes()
     if ev.sha(raw) != args.expect_packet_sha256:
         ap.exit(2, "Packet bytes differ from the sealed digest.\n")
@@ -137,6 +143,9 @@ def main(argv=None) -> int:
         profile = PROFILES[args.reading_profile]
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = mb.from_arguments(args, args.model, options, args.port)
+        if args.reuse_records:
+            cached = mb.ReuseLocalAnswers(backend.inner, args.reuse_records)
+            backend = mb.RecordingBackend(cached, args.records)
         if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
             ap.error("The recorded thinking level differs from the requested local effort.")
 
@@ -155,6 +164,8 @@ def main(argv=None) -> int:
         def read_one(path, component):
             return reader.assess_with_backend(path, component, backend, None, None, protocol)
     predictions = run(packet, texts, read_one)
+    if args.reuse_records:
+        print(json.dumps({"new_model_calls": cached.generated, "verified_calls_reused": cached.reused}))
     args.predictions.write_bytes("".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n"
                                          for p in predictions).encode("utf-8"))
     if args.no_score:

@@ -13,6 +13,25 @@ from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_verified_local_reuse_only_generates_new_requests_and_replays_standalone(self):
+        server = StubServer(content="{}")
+        self.addCleanup(server.close)
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = (Path(tmp) / name for name in ("prior.jsonl", "current.jsonl"))
+            live = mb.LocalServerBackend(server.url, "stub-model")
+            original = mb.RecordingBackend(live, old).generate("method", "source A", {}, 300)
+            reused = mb.ReuseLocalAnswers(live, [old])
+            combined = mb.RecordingBackend(reused, new)
+            self.assertEqual(combined.generate("method", "source A", {}, 300), original)
+            fresh = combined.generate("method", "source B", {}, 300)
+            self.assertEqual((reused.reused, reused.generated), (1, 1))
+            replay = mb.ReplayBackend(new)
+            self.assertEqual(replay.generate("method", "source A", {}, 300), original)
+            self.assertEqual(replay.generate("method", "source B", {}, 300), fresh)
+            self.assertEqual(len(server.requests), 2)
+            with self.assertRaisesRegex(ValueError, "different model identity"):
+                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", weights_sha256="a"*64), [old])
+
     def test_a_shared_sentence_requires_nonoverlapping_clauses_for_both_claims(self):
         text = "The court may revise the award but the clerk may not revise it."
         first = {"reason": "Authority differs by actor.", "provides": [1], "rules_out": [1]}
