@@ -21,6 +21,7 @@ def main():
     variants.add_argument("--apply-condition", action="store_true")
     variants.add_argument("--inventory", action="store_true")
     variants.add_argument("--claim-object", action="store_true")
+    variants.add_argument("--checked", action="store_true")
     ap.add_argument("--reuse", type=Path, help="Directory of sealed live controls and proof requests for these cases")
     args = ap.parse_args()
     args.directory.mkdir(exist_ok=False, parents=True)
@@ -33,15 +34,17 @@ def main():
         row = {"id": case["id"], "expected": case["expected"]}
         control = args.directory / (case["id"] + "-base.jsonl")
         comparison = (("inventory", inventory.read_with_backend) if args.inventory else
+                      ("checked", claim_object.read_with_backend) if args.checked else
                       ("object", claim_object.read_with_backend) if args.claim_object else ("proof", proof.read_with_backend))
         for name, method in (("base", operative.read_grounded), comparison):
             records = args.directory / (case["id"] + "-" + name + ".jsonl")
             cache = [] if name == "base" else [control]
             if args.reuse:
-                prior_name = case["id"] + "-proof.jsonl" if name == "object" else records.name
+                prior_name = (case["id"] + "-proof.jsonl" if name == "object" else
+                              case["id"] + "-object.jsonl" if name == "checked" else records.name)
                 cache.append(args.reuse / prior_name)
             backend = mb.ReuseLocalAnswers(model, cache) if cache else model
-            kw = {"apply_condition": args.apply_condition} if name == "proof" else {}
+            kw = {"apply_condition": args.apply_condition} if name == "proof" else {"bind_evidence": True} if name == "checked" else {}
             live = method(path, case["component"], mb.RecordingBackend(backend, records), **kw)
             replay = method(path, case["component"], mb.ReplayBackend(records), **kw)
             if (any(live.get(k) != replay.get(k) for k in ("source", "reading", "scope_proof", "proof_anchors",

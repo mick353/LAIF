@@ -40,6 +40,8 @@ DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
             (decomposed, sentences, operative, scope, directional, entailment, resolution, proof, inventory, claim_object)}
 PROFILES["operative-grounded"] = operative.read_grounded
+PROFILES["checked-evidence"] = lambda path, component, backend: claim_object.read_with_backend(
+    path, component, backend, bind_evidence=True)
 PROFILES["clause-inventory-traced"] = lambda path, component, backend: inventory.read_with_backend(
     path, component, backend, recover_position=True)
 PROFILES["source-scope-application"] = lambda path, component, backend: proof.read_with_backend(

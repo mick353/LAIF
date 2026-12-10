@@ -10,12 +10,15 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts import laif_model_backend as mb
 from scripts import laif_scope_proof as proof
+from scripts import laif_claim_object as object_reader
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("study", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--claim-object", action="store_true")
+    ap.add_argument("--prior-proof", type=Path)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     rows = []
@@ -30,15 +33,19 @@ def main():
             prefix = prior / (name + "-context.jsonl")
             identity = mb.ReplayBackend(prefix).identity()
             model = mb.OllamaBackend(identity["model"], options=identity["options"])
-            backend = mb.ReuseLocalAnswers(model, [prefix])
+            reuse = [prefix] + ([args.prior_proof / (name + ".jsonl")] if args.prior_proof else [])
+            backend = mb.ReuseLocalAnswers(model, reuse)
             records = args.out / (name + ".jsonl")
-            live = proof.read_with_backend(path, case["component"], mb.RecordingBackend(backend, records),
-                                           case["first"], case["last"], apply_condition=True, context=True, recover_citation=True)
+            inputs = (path, case["component"], mb.RecordingBackend(backend, records), case["first"], case["last"])
+            if args.claim_object:
+                live = object_reader.read_with_backend(*inputs, context=True, bind_evidence=True)
+            else:
+                live = proof.read_with_backend(*inputs, apply_condition=True, context=True, recover_citation=True, bind_evidence=True)
             saved = records.with_suffix(".json")
             cmd = [sys.executable, "-B", "-X", "utf8"]
             subprocess.run(cmd + [str(ROOT / "scripts/laif_local_read.py"), str(path), "--component", case["component"],
                            "--start-line", str(case["first"]), "--end-line", str(case["last"]),
-                           "--reading-profile", "source-scope-application", "--model", identity["model"],
+                           "--reading-profile", "checked-evidence" if args.claim_object else "source-scope-application", "--model", identity["model"],
                            "--backend", "replay", "--records", str(records), "--output", str(saved)], check=True)
             replay = json.loads(saved.read_bytes())
             if (replay["reading"] != live["reading"] or replay["method"]["request_sha256"] != live["method"]["request_sha256"]

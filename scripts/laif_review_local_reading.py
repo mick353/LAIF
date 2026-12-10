@@ -13,6 +13,7 @@ if __package__ in (None, ""):
 from scripts import laif_local_read as reader
 from scripts import laif_operative_evidence as operative
 from scripts import laif_scope_proof as proof
+from scripts import laif_claim_object as object_reader
 
 from scripts.laif_governing_context import trace
 from scripts.laif_reading_review_cues import review_cues
@@ -28,11 +29,13 @@ def display(value):
 def verify_operative(record, path):
     """Recreate the request and derive the outcome from the stored answer without a model."""
     method = record["method"]
-    protocol = method["reading_protocol"]
+    bind_evidence = method["reading_protocol"].endswith("-source-bound")
+    protocol = method["reading_protocol"].removesuffix("-source-bound")
     split = protocol.endswith("-split")
     original_protocol = protocol.removesuffix("-split")
     proof_method = protocol.removesuffix("-governing") in {"source-scope-proof-v2", "source-scope-proof-v3"}
-    if not proof_method and original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
+    object_method = protocol.removesuffix("-governing") == "blind-claim-object-v1"
+    if not (proof_method or object_method) and original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
         raise ValueError("This review command supports the PC operative-evidence protocol.")
 
     class SavedAnswer:
@@ -41,22 +44,25 @@ def verify_operative(record, path):
 
         def generate(self, system, prompt, schema, limit):
             fields = schema["properties"]
-            field = ("application" if "criterion" in fields else "scope_proof" if "counterexample" in fields else
+            field = ("object_check" if "kind" in fields else "application" if "criterion" in fields else "scope_proof" if "counterexample" in fields else
                      "clause_answer" if "clauses" in fields else "selection_answer")
             return {"finish": "stop", "text": json.dumps(record[field])}
 
     inputs = (path, record["component_id"], SavedAnswer(), record["source"]["start_line"], record["source"]["end_line"])
-    if proof_method:
+    if object_method:
+        original = object_reader.read_with_backend(*inputs, context=protocol.endswith("-governing"), bind_evidence=bind_evidence)
+    elif proof_method:
         original = proof.read_with_backend(*inputs, apply_condition=True, context=protocol.endswith("-governing"),
-                                           recover_citation=protocol.startswith("source-scope-proof-v3"))
+                                           recover_citation=protocol.startswith("source-scope-proof-v3"), bind_evidence=bind_evidence)
     else:
         original = operative.read_with_backend(*inputs, context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
-    for field in ("request_sha256", "system_prompt_sha256", "component_guide_sha256"):
+    for field in ("reading_protocol", "request_sha256", "system_prompt_sha256", "component_guide_sha256"):
         if original["method"][field] != method[field]:
             raise ValueError(f"The source or recorded method differs at {field}.")
     for field in ("reading", "governing_context", "referenced_context", "unresolved_internal_references",
                   "unverified_reading", "model_scope_reading", "prior_reading", "scope_proof",
-                  "proof_anchors", "application", "application_anchors", "proof_scope_limit", "recovered_application_item"):
+                  "proof_anchors", "application", "application_anchors", "proof_scope_limit", "recovered_application_item",
+                  "object_check", "object_anchor"):
         # Object keys representing source line numbers become strings in a JSON file.
         if json.loads(json.dumps(original.get(field))) != json.loads(json.dumps(record.get(field))):
             raise ValueError(f"The source or saved reading differs at {field}.")
@@ -165,6 +171,10 @@ def review(record, path, dossier=None):
             difference = audit["application"].get("difference")
             if difference and difference != opinion["reader_reason"]:
                 lines.append("How the reader applied the condition: " + str(difference))
+        if "object_anchor" in audit:
+            anchor = audit["object_anchor"]
+            a, b = anchor["start_offset"], anchor["end_offset"]
+            lines.append(f"  Wording used to identify what the rule governs (line {text.count(chr(10), 0, a) + 1})  {text[a:b]}")
     for field, title in (("governing_context", "Governing words from the document"),
                          ("referenced_context", "Referenced provisions from the document")):
         if audit.get(field):

@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import laif_local_read as base
 from scripts import laif_operative_evidence as operative
 from scripts import laif_sentence_read as numbered
+from scripts.laif_model_backend import BackendError
 
 PROFILE = "source-scope-proof"
 PARTS = {
@@ -131,10 +132,41 @@ def original_anchors(anchors, boundaries):
     return mapped
 
 
+def bind_support(result):
+    """Attach a confirmed positive only to its original, source-verified supporting witnesses."""
+    original = result["reading"]
+    anchors = result.get("proof_anchors", []) + result.get("application_anchors", [])
+    if not anchors or original["label"] not in ("EXPLICIT", "MIXED"):
+        return
+    references = {r["start"]: r for field in ("governing_context", "referenced_context")
+                  for r in result.get(field, [])}
+    supported = []
+    attached = set()
+    for w in original["witnesses"]:
+        if w["direction"] != "EXPLICIT":
+            supported.append(w)
+            continue
+        direct = {i for i, p in enumerate(anchors) if w["start_offset"] <= p["start_offset"] < p["end_offset"] <= w["end_offset"]}
+        if not direct:
+            continue
+        supported.append(w)
+        attached.update(direct)
+        for key in (*w.get("governed_by_offsets", []), *w.get("references_offsets", [])):
+            r = references[key]
+            attached.update(i for i, p in enumerate(anchors) if r["start"] <= p["start_offset"] < p["end_offset"] <= r["end"])
+    if len(attached) != len(anchors):
+        result["reading"] = {**original, "label": "REVIEW", "witnesses": [],
+                             "review_cause": "The verified source facts do not belong to the proposed positive quotation and its governing text."}
+    else:
+        result["reading"] = {**original, "witnesses": supported}
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False,
-                      recover_citation=False):
+                      recover_citation=False, bind_evidence=False):
     identity = backend.identity()
     result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context)
+    if backend.identity() != identity:
+        raise BackendError("Model identity changed during the initial selection.")
     original = result["reading"]
     check = component in PARTS and original["label"] in ("EXPLICIT", "MIXED")
     method = result["method"].copy()
@@ -145,6 +177,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
                                                                           + ([APPLICATION] if apply_condition else [])))}
     if context:
         result["method"]["reading_protocol"] += "-governing"
+    if bind_evidence:
+        result["method"]["reading_protocol"] += "-source-bound"
     if not check:
         return result
     text, passage, source = base.read_passage(path, first, last)
@@ -159,6 +193,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
     query = request(component, passage)
     result["method"]["request_sha256"] = numbered.sha(base.encoded([method["request_sha256"], query]))
     proof, usage = operative.read_answer(backend, query)
+    if backend.identity() != identity:
+        raise BackendError("Model identity changed during the scope proof.")
     result.update(prior_reading=original, scope_proof=proof, usage={"selection": result["usage"], "proof": usage})
     try:
         sufficient, anchors = assess(proof, passage, {"start_offset": 0})
@@ -166,6 +202,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
         if sufficient and apply_condition and component == "Q2.2":
             application = application_request(passage)
             applied, usage = operative.read_answer(backend, application)
+            if backend.identity() != identity:
+                raise BackendError("Model identity changed during the application check.")
             result.update(application=applied)
             result["usage"]["application"] = usage
             result["method"]["request_sha256"] = numbered.sha(base.encoded([result["method"]["request_sha256"], application]))
@@ -190,6 +228,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
             result["application_anchors"] = original_anchors(anchors, boundaries)
             if not sufficient:
                 proof = {**proof, "reason": applied["difference"]}
+    except BackendError:
+        raise
     except ValueError as exc:
         result["reading"] = {**original, "label": "REVIEW", "witnesses": [], "review_cause": str(exc)}
         return result
@@ -197,4 +237,6 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
         contrary = [w for w in original["witnesses"] if w["direction"] == "CONTRARY"]
         result["reading"] = {**original, "label": "CONTRARY" if contrary else "UNRESOLVED",
                              "witnesses": contrary, "checks": [], "reader_reason": proof["reason"]}
+    elif bind_evidence:
+        bind_support(result)
     return result

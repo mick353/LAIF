@@ -331,15 +331,17 @@ def write_new(path, report):
 def main():
     from scripts import laif_operative_evidence as operative
     from scripts import laif_scope_proof as proof
+    from scripts import laif_claim_object as object_reader
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
-    evidence_profiles = (operative.PROFILE, "source-scope-application")
+    evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence")
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
                         help="operative-evidence traces clauses. source-scope-application also checks the source "
-                             "for equal treatment and the stated grounds for exceptions (research use).")
+                             "for equal treatment and the stated grounds for exceptions. checked-evidence "
+                             "also checks what the quoted provision actually regulates (research use).")
     context_mode = parser.add_mutually_exclusive_group()
     context_mode.add_argument("--governing-context", dest="context", action="store_true",
                               help="Include the selected lines' governing text (default for operative-evidence)")
@@ -368,9 +370,12 @@ def main():
             if args.gpu_layers is not None:
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            if args.reading_profile == "source-scope-application":
+            if args.reading_profile == "checked-evidence":
+                result = object_reader.read_with_backend(args.source, args.component, backend,
+                                                         args.start_line, args.end_line, context=args.context is not False, bind_evidence=True)
+            elif args.reading_profile == "source-scope-application":
                 result = proof.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                                 context=args.context is not False, apply_condition=True, recover_citation=True)
+                                                 context=args.context is not False, apply_condition=True, recover_citation=True, bind_evidence=True)
             elif args.reading_profile in evidence_profiles:
                 result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                                      context=args.context is not False, resolve_mixed=True)
