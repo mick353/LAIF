@@ -22,8 +22,8 @@ def display(value):
                    else ascii(c)[1:-1] for c in str(value))
 
 
-def outside_passage(text, first, last):
-    parents, _, references, _, gaps = trace(text, first, last)
+def outside_passage(text, first, last, span=None):
+    parents, _, references, _, gaps = trace(text, first, last, span=span)
     lines = []
     for title, rows in (("Headings and introductions", parents), ("Referenced provisions", references)):
         if not rows:
@@ -103,7 +103,7 @@ def review(record, path, dossier=None):
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
         lines.extend(review_cues(cid, item, source_lines))
-    lines.extend(outside_passage(text, saved["start_line"], saved["end_line"]))
+    lines.extend(outside_passage(text, saved["start_line"], saved["end_line"], span))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])
