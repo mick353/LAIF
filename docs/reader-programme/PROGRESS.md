@@ -53,8 +53,9 @@ The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
 This closes a coverage failure independently of the semantic research in #215.
 
-PC source review can show the original lines outside a saved passage to
-the reviewer. The saved opinion keeps its original request and conclusion.
+PC source review can show the original lines outside a saved passage and
+identify a clearly bounded section incorporated by reference. The saved
+opinion keeps its original request and conclusion.
 Reader accuracy and D1 qualification remain with draft #215.
 
 ## Historical phase snapshot
@@ -71,7 +72,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | Phase | State | Evidence |
 |---|---|---|
 | P0 | Done | Held-out replay (#176); this plan |
-| P1 Structure | Partly done on main | #177: heading and list-introduction chain for TXT/MD/DOCX/PDF quotations, as a review navigation tool. Unmarked clause captions, Word auto-numbering and visual PDF hierarchy are open. Not yet feeding the reader as L0. |
+| P1 Structure | Partly implemented | The PC structure trace locates headings, printed items and Word paragraphs with a directly declared, verified list instance and level. The Word trace recovered both governing paragraphs around an unchanged quotation and original offset. Style-inherited numbering, rendered labels, unmarked captions and visual PDF hierarchy remain open. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
 | P3 backend interface | Done for the single-passage reader (#185); opt-in cloud adapter added for reader v2 (D2) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
@@ -101,6 +102,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
+- [x] Show enclosing section references and unresolved relative references in offline passage review.
 
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
@@ -156,7 +158,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. Wording approved for records (D5); report use gated on held-out precision.
 - [x] P2: 24-component roll-up across scans (`laif_coverage_summary.py`). Unscanned components are shown as NOT_SCANNED.
 - [ ] P2: coverage record for consult sessions (#182 outputs). Mapping consult statuses to outcomes is a semantic decision. Proposal: PROVISIONAL readings map to STATED/WITHHELD/QUALIFIED by label; READERS_DISAGREE, EVIDENCE_NOT_UPHELD and EVIDENCE_NEEDS_REVIEW map to QUALIFIED_NEEDS_REVIEW; anything incomplete maps to INCOMPLETE. NOT_STATED is used only when every block was examined and no passage was selected.
-- [ ] P1: Word automatic list numbering and unmarked clause captions in the structure trace (`laif_reading_structure.py`). PDF visual hierarchy follows.
+- [ ] P1: Resolve style-inherited Word list definitions, displayed labels and unmarked clause captions in the structure trace (`laif_reading_structure.py`). Native list ancestry currently covers explicit paragraph-level declarations. Local navigation identified 43 such items in the DTAC Word form and 67 in the NIST Word original. Seven NIST paragraphs expressly cancel numbering. Existing reading-text digests and archived paragraph locations verified. PDF visual hierarchy remains open.
 - [ ] P4: adopt the PLAN section 3 status set (established, excluded, qualified, not stated, needs review) for consult and scan outputs. This needs semantic review.
 - [ ] P2–P8: see PLAN.md section 6.
 
@@ -189,6 +191,12 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 actor and resolve unique incorporated subsections. Distinct exact clauses
 can support opposite effects in one sentence. D passed with the two-step
 reader. Its 43/60 on round one ruled it out for release. Source-proof checks and targeted governing-context experiments are in #215.
+
+10 December 2026, Codex. Offline PC review traced “this section” in the NHS
+DTAC source at extracted line 152 to lines 150–169. On the EU AI Act extract
+at line 3009 and Australia's responsible-use policy extract at line 342, the
+outline left the section boundary unresolved. These checks concern source
+navigation. Reader predictions and D1 qualification remain with draft #215.
 
 10 December 2026, Codex. The whole-document PC command now retries eligible
 quotation failures at up to two successively smaller scopes. Repeating a partial recovery
