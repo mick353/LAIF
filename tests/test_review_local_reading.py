@@ -46,6 +46,18 @@ class ReviewLocalReadingTests(unittest.TestCase):
             self.assertNotIn("giving reasons", result)
             self.assertNotIn("EXPLICIT", result)
 
+    def test_backend_reading_reopens_only_with_its_own_request_hash(self):
+        _, passage, _ = reader.read_passage(self.source)
+        method = self.record["method"]
+        method["backend"] = "local-server"
+        with self.assertRaisesRegex(ValueError, "recorded request"):
+            review(self.record, self.source)
+        method["request_sha256"] = reader.backend_request_sha256("A.1.0", passage, reader.PROTOCOL)
+        self.assertIn("Provisional local reading — EXPLICIT", review(self.record, self.source))
+        method["request_sha256"] = reader.backend_request_sha256("A.1.0", passage + ".", reader.PROTOCOL)
+        with self.assertRaisesRegex(ValueError, "recorded request"):
+            review(self.record, self.source)
+
     def test_mismatched_source_and_moved_quotation_are_rejected(self):
         dossier = copy.deepcopy(self.dossier)
         dossier["source"]["source_sha256"] = "0" * 64
@@ -166,3 +178,39 @@ class ReviewLocalReadingTests(unittest.TestCase):
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))
         self.assertNotIn("\u202e", display("a\u202eb"))
+
+    def test_printed_citation_reopens_only_as_a_heading_location(self):
+        text = ("# Charter\nÉvaluer §\u200912.8(a)(1) of the external code.\n"
+                "§ 12.8 — Local checks\n" + "unused " * reader.MAX_SOURCE_BYTES + "\n")
+        citation = "§\u200912.8(a)(1)"
+        start = text.index(citation)
+        end = start + len(citation)
+        output = "\n".join(outside_passage(text, 2, 2, (start, end)))
+        self.assertIn(f"Line 2, characters [{start}, {end}): {citation}.", output)
+        self.assertIn("section number is on line 3", output)
+        self.assertIn("Check the instrument, edition and any cited subsection", output)
+        self.assertNotIn("unused", output)
+        self.assertNotIn("characters [", "\n".join(outside_passage(text, 2, 2, (start, end - 1))))
+
+    def test_printed_citation_handles_ambiguous_and_missing_headings(self):
+        text = ("Read §8.12, §81 and §8, not the mere repetition of §81.\n"
+                "# Section 8.12\n# Second instrument\n§ 8.12\n"
+                "Section 8 — Board\n```\n§ 81\n```")
+        output = "\n".join(outside_passage(text, 1, 1))
+        self.assertIn("2 headings share that number (lines 2, 4)", output)
+        self.assertEqual(output.count("No matching section heading identified"), 2)
+        self.assertIn("section number is on line 5", output)
+        self.assertNotIn("line 7", output)
+        self.assertNotIn("characters [", "\n".join(outside_passage(text, 7, 7)))
+
+    def test_printed_citation_does_not_treat_ranges_or_headings_as_single_targets(self):
+        for text in ("Consult §§ 8–12.", "See § 5–8.", "See § 5 – 8.", "See § 5(a)–(c).",
+                     "Read § 12.8 through 12.10.", "§ 5 — Conditions", "# § 12.4"):
+            with self.subTest(text=text):
+                self.assertFalse(outside_passage(text, 1, 1))
+
+    def test_flattened_page_reports_missing_outline_before_earlier_unrelated_quote(self):
+        text = 'A sample says "ice". A later provision states: comply with this section.'
+        start = text.index("comply")
+        use, = relative_reference_uses(text, 1, 1, span=(start, len(text)))
+        self.assertIn("does not establish a single enclosing section", use["reason"])

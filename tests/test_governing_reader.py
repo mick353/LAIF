@@ -51,7 +51,9 @@ class GoverningReaderTests(unittest.TestCase):
             self.assertEqual(replay.generate("method", "source B", {}, 300), fresh)
             self.assertEqual(len(server.requests), 2)
             with self.assertRaisesRegex(ValueError, "different model identity"):
-                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", weights_sha256="a"*64), [old])
+                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", options={"seed": 99}), [old])
+            with self.assertRaisesRegex(mb.BackendError, "build and per-slot context"):
+                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", weights_sha256="a" * 64), [old])
 
     def test_a_shared_sentence_requires_nonoverlapping_clauses_for_both_claims(self):
         text = "The court may revise the award but the clerk may not revise it."

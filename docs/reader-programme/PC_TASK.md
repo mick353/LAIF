@@ -6,6 +6,12 @@ The workstation's model server is llama.cpp. Check the health endpoint and the e
 
 For acceptance, use the same installed Qwen 27B text weights as the original workstation. With the former service stopped and port 11434 closed, run the full local gate, make a real local reading with sealed records, then replay it offline. Compare a small set of exact historical requests at the same seed and temperature. Record the runtime build, file hash, context, settings, labels, quotations, and whether raw answers match. A changed opinion or quotation belongs in the comparison even when the JSON validates. Use the [development benchmark runbook](PC_RUNBOOK.md) for a separate accuracy study.
 
+From the checkout, run the comparison with a fresh output directory. Omit `--live` to verify the original four file hashes and replay the eleven archived predictions offline. The live run checks port 11434 before and after generation and writes a source-free `summary.json` alongside the private records.
+
+```powershell
+py -3.11 -B -X utf8 docs/reader-programme/check_runtime_migration.py 'Z:\LAIF\.local-evidence\bench\e' 'Z:\LAIF\.local-evidence\llama-migration-e-live' --live
+```
+
 ## How the migration affects the frozen studies
 
 Round 1 already ran once on 6 December 2026. The recorded checkout and runtime passed the freeze check at the time, all three readers missed the acceptance marks, and both model prediction files replayed byte for byte. The original [result](../research/heldout-round-1-results/README.md) and [freeze](../research/heldout-round-1-freeze/FREEZE.md) remain the record. The original [PC instructions at main revision 819009b](https://github.com/mick353/LAIF/blob/819009ba1d08aa57b32ded0009d4bbbadc8b9a3f/docs/reader-programme/PC_TASK.md) preserve the historical procedure.
