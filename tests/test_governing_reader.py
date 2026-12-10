@@ -57,12 +57,12 @@ class GoverningReaderTests(unittest.TestCase):
 
         def respond(body):
             data = json.loads(body["messages"][1]["content"])
-            linked = data["segments"][0]["governed_by_offsets"]
-            parents = [row for row in data["governing_lines"] if row["start"] in linked]
-            self.assertEqual([row["text"] for row in parents], ["# Admissions", "The panel lacks authority to:"])
-            self.assertEqual(data["segments"][0]["text"], "(b) reverse the vote.")
+            provision, = data["source_provisions"]
+            self.assertEqual(provision["introduction"], ["# Admissions", "The panel lacks authority to:"])
+            self.assertEqual(provision["numbered_items"][0]["text"], "(b) reverse the vote.")
             self.assertNotIn("postpone", body["messages"][1]["content"])
-            return json.dumps({"provides": [], "rules_out": [1], "reason": "Panel lacks authority."})
+            return json.dumps({"binding": "The panel lacks authority to reverse the vote.",
+                               "provides": [], "rules_out": [1], "reason": "Panel lacks authority."})
 
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "policy.md"

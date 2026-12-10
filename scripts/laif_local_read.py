@@ -326,13 +326,15 @@ def main():
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
-    evidence_profiles = (operative.PROFILE, operative.FUNCTION_PROFILE)
+    evidence_profiles = (operative.PROFILE,)
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
                         help="Select a reading method. operative-evidence traces the clauses for both directions.")
-    parser.add_argument("--local-effort", choices=["low", "medium", "xhigh"],
-                        help="Use the installed model's local reasoning before selecting operative evidence")
-    parser.add_argument("--governing-context", action="store_true",
-                        help="Read selected lines with their original enclosing headings and list introductions")
+    context_mode = parser.add_mutually_exclusive_group()
+    context_mode.add_argument("--governing-context", dest="context", action="store_true",
+                              help="Include the selected lines' governing text (default for operative-evidence)")
+    context_mode.add_argument("--selection-only", dest="context", action="store_false",
+                              help="Read the selected lines alone for a controlled comparison")
+    parser.set_defaults(context=None)
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
@@ -343,10 +345,10 @@ def main():
     try:
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
-        if args.local_effort and (args.reading_profile not in evidence_profiles or args.backend not in ("ollama", "replay")):
-            raise ValueError("--local-effort requires an evidence profile and local Ollama or its replay.")
-        if args.governing_context and (args.reading_profile not in evidence_profiles or args.backend == "cloud"):
-            raise ValueError("--governing-context requires an evidence profile and a local backend or replay.")
+        if args.context is not None and args.reading_profile not in evidence_profiles:
+            raise ValueError("Context selection requires the operative-evidence profile.")
+        if args.reading_profile in evidence_profiles and args.backend == "cloud":
+            raise ValueError("Operative evidence reads the document locally. Choose a local backend or replay.")
         if args.backend == "ollama" and not args.records and args.reading_profile not in evidence_profiles:
             result = assess(args.source, args.component, args.model, args.port,
                             args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
@@ -355,12 +357,9 @@ def main():
             if args.gpu_layers is not None:
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
-                raise ValueError("Recorded thinking level differs from the requested level.")
             if args.reading_profile in evidence_profiles:
                 result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                                     context=args.governing_context,
-                                                     functional=args.reading_profile == operative.FUNCTION_PROFILE)
+                                                     context=args.context is not False)
             else:
                 result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                              READING_PROFILES[args.reading_profile])

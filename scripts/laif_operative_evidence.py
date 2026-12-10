@@ -142,42 +142,74 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
             raise ValueError("The secondary review profile does not consume governing context.")
         context_rows, governed_lines, references, linked_lines, gaps = trace(text, source["start_line"], source["end_line"])
         if context_rows or references or gaps:
+            remaining = base.MAX_SOURCE_BYTES - len(passage.encode())
+            for rows, links, kind in ((context_rows, governed_lines, "governing text"),
+                                      (references, linked_lines, "referenced provision")):
+                size = sum(len(row["text"].encode()) for row in rows.values())
+                if size > remaining:
+                    for line in links:
+                        gaps.setdefault(line, []).append({"context": kind, "reason": "exceeds reading budget"})
+                    rows.clear()
+                    links.clear()
+                else:
+                    remaining -= size
             data = json.loads(prompt)
-            data["governing_lines"] = list(sorted(context_rows.values(), key=lambda row: row["start"]))
-            data["referenced_lines"] = list(sorted(references.values(), key=lambda row: row["start"]))
-            for segment, (start, _) in zip(data["segments"], sentences.segments(passage), strict=True):
+            provisions = []
+            previous = None
+            for segment, (start, _) in zip(data.pop("segments"), sentences.segments(passage), strict=True):
                 line = source["start_line"] + passage.count("\n", 0, start)
-                segment["governed_by_offsets"] = governed_lines.get(line, [])
-                segment["references_offsets"] = linked_lines.get(line, [])
-                segment["unresolved_internal_references"] = gaps.get(line, [])
-            if sum(len(row["text"].encode()) for row in (*context_rows.values(), *references.values())) + len(passage.encode()) > base.MAX_SOURCE_BYTES:
-                raise ValueError("Verified governing context and selection exceed the passage limit.")
+                parents, targets, missing = governed_lines.get(line, []), linked_lines.get(line, []), gaps.get(line, [])
+                key = parents, targets, missing
+                if key != previous:
+                    group = {"introduction": [context_rows[n]["text"] for n in parents], "numbered_items": []}
+                    if targets:
+                        group["incorporated_provision"] = [references[n]["text"] for n in targets]
+                    if missing:
+                        group["unavailable_context"] = missing
+                    provisions.append(group)
+                    previous = key
+                provisions[-1]["numbered_items"].append(segment)
+            data["source_provisions"] = provisions
             prompt = base.encoded(data).decode()
-            instruction += ("\nRead each selected segment together with its linked governing lines from the same "
-                            "document. Inherit the subject, object, polarity and conditions of the introduction "
-                            "when it governs an item. Follow an identified reference only to the extent the "
-                            "selected wording incorporates it. Only numbered selected segments can support an answer.")
+            instruction = ("For each numbered item read its introduction and the item as ONE grammatical "
+                           "provision. The introduction supplies its actor, action, object and recipient. "
+                           "The owner of a record or subject of a decision can be different from the person "
+                           "receiving it. Read an exclusive entitlement literally, including whom it excludes. "
+                           "If the procedure concerns a different object, keep that distinction even if "
+                           "the item alone uses the target's wording. Use incorporated provisions only "
+                           "within the scope of the reference. In your binding statement first explain what "
+                           "the complete provision actually says, naming its actual participants and object.\n"
+                           + instruction)
+            schema = {**schema, "properties": {"binding": {"type": "string", "maxLength": 700}, **schema["properties"]},
+                      "required": ["binding", *schema["required"]]}
     identity = backend.identity()
     first_request = {"system": instruction, "prompt": prompt, "schema": schema}
     answer, usage = read_answer(backend, first_request)
+    binding = None
+    if "binding" in schema["properties"]:
+        binding = answer.pop("binding", None) if isinstance(answer, dict) else None
+        if not isinstance(binding, str) or not binding.strip() or len(binding) > 700:
+            raise ValueError("The complete provision lacks a scope reading.")
     reading = derive(answer, passage, source)
     method_protocol = "functional-evidence-v1" if functional else PROTOCOL
     if context:
-        method_protocol += "-governing-context"
+        method_protocol += "-governing-context-v2"
     system_hash = sentences.sha(instruction.encode("utf-8"))
     request_hash = sentences.sha(base.encoded(first_request))
     audit = {}
     if context:
         audit["governing_context"] = sorted(context_rows.values(), key=lambda row: row["start"])
+        if binding is not None:
+            audit["model_scope_reading"] = binding
         audit["referenced_context"] = sorted(references.values(), key=lambda row: row["start"])
         audit["unresolved_internal_references"] = gaps
         for witness in reading["witnesses"]:
             witness["governed_by_offsets"] = governed_lines.get(witness["extracted_line"], [])
             witness["references_offsets"] = linked_lines.get(witness["extracted_line"], [])
-        if any(gaps.get(w["extracted_line"]) for w in reading["witnesses"]):
+        if (reading["label"] == "UNRESOLVED" and gaps) or any(gaps.get(w["extracted_line"]) for w in reading["witnesses"]):
             audit["unverified_reading"] = reading
             reading = {**reading, "label": "REVIEW", "witnesses": [],
-                       "review_cause": "A cited line refers to a missing or ambiguous section of this document."}
+                       "review_cause": "The reading depends on missing, ambiguous or oversized source context."}
     if reviewed:
         data = json.loads(prompt)
         data["question"] = "check_operative_evidence"
