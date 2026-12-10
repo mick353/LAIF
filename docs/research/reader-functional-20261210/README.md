@@ -123,6 +123,75 @@ testing, source clustering and developer-authored examples limit statistical
 generalisation. These findings apply to the research branch and optional PC
 reader. They establish no new website accuracy or release qualification.
 
+## What changed for someone reading a document on the PC
+
+The optional `checked-evidence` passage command checks whether equal treatment
+governs the actual decision and whether an exception has stated grounds. It
+reads the governing introduction and incorporated provisions when their position
+in the supplied source is verifiable. For a claimed exception it attempts to
+apply the stated ground to two cases. A further local call identifies what the
+proposed evidence actually regulates without seeing the earlier verdict. A
+reviewer can reopen the original file, see the initial and checked verdict,
+and inspect the exact words and line numbers. A positive finding requires the
+proof to attach to its supporting quotation or its verified governing text.
+The complete original model responses are retained locally.
+
+| Development source | Original operative reader | Checked reader | Incorrect firm calls from the checked reader |
+|---|---:|---:|---:|
+| 60 published round-one passages | 51/60 | 53/60 | 5/42 |
+| D, 18 passages | 16/18 | 16/18 | 1/11 |
+| E, 11 passages | 11/11 | 11/11 | 0/7 |
+| 24 authored passages in contrasting pairs | 20/24 | 22/24 | 2/19 |
+| 16 further passages spanning all four verdicts | 12/16 | 15/16 | 0/12; one further case held for review |
+| 10 further passages in five paired scenarios | 6/10 | 8/10 | 2/7 |
+
+On the separate complete-document tests the checked command read 10/10 initial
+cases and 11/11 transfer cases correctly. The selected line alone gave 4/10
+and 4/11. For instance, a requirement about presentation across multiple sites
+was previously reported as substantive parity. In the corrected reading the
+governing words identify the material that must look alike. The authored cases
+test this distinction directly. The three published development packets are
+the appropriate check on broader performance. All measurements are in English.
+
+The 60-passage result still misses seven reference outcomes. The method
+recovered 37/42 decisive outcomes, and 16/18 of its unresolved judgments
+were correct. The decisive recall and unresolved precision missed their
+respective 90% and 95% marks. Five firm errors in 42 exceed the 2% maximum.
+Two previously incorrect positive findings became correctly unresolved. No
+previously correct label became incorrect on this round. The number of
+decisive cases with the required reference evidence stayed at 35/42. These
+figures distinguish withdrawing unsupported assertions from recovering
+previously missed provisions.
+The [reference audit](REFERENCE_AUDIT.md) compares all seven misses with
+28 correctly read passages from the same components. The
+[original-source trial](CONTEXT_TRIAL.md) separately tests whether showing
+the surrounding publication improves a passage judgment.
+
+Four published passages also reopened through the normal PC command against
+the full original source files. H040 and H044 correctly became unresolved,
+H043 correctly remained positive, and H045 incorrectly remained positive.
+Offline review rejected altered source bytes and shifted character ranges
+for all four. This test demonstrates which passage the reader used, including
+when it interpreted that passage incorrectly.
+
+We separately tested a procedure that examines every item and a procedure
+that looks for the affected party in a proposed denial. The item inventory
+recovered all 12 authored labels after reattaching duplicate, verifiable
+citations. On round one it still gave 18 incorrect firm readings in 41 firm
+answers. Looking again at previously identified denials gave 42/60 correct
+and seven review holds. Re-examining all passages for a possible denial
+gave 25/60 correct and 24 holds. We retained the measured failures in the
+research comparison. Neither procedure is part of the checked PC command.
+
+For a PC check from this research branch, run the two commands below. Use
+the installed model tag and a new local evidence directory. The second command
+rechecks the saved opinion and its quotations without consulting a model.
+
+```powershell
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.md --component Q2.2 --model YOUR_INSTALLED_TAG --reading-profile checked-evidence --start-line 12 --end-line 12 --records .local-evidence/calls.jsonl --output .local-evidence/reading.json
+py -3.11 -B -X utf8 scripts/laif_review_local_reading.py .local-evidence/reading.json policy.md
+```
+
 ## Reproduction
 
 The authored sources, selected ranges and expectations are in the JSONL

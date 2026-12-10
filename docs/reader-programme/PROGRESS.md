@@ -41,7 +41,9 @@ the completed December 6 assignment as historical.
 Codex owns the reader correction in draft #215. The PC passage reader follows
 governing lines and internal references. On 21 authored document checks the
 selected line alone gave 8 correct readings; supplying verified governing
-text gave 19. On the 60 published development passages, checking whether
+text gave 19. Checking what the provision regulates raised this to 21/21;
+the same check scored 15/16 and 8/10 on two further authored sets. On the
+60 published development passages, checking whether
 the claimed function has the required source facts corrected two more wrong
 firm answers, from 7/44 to 5/42 (53/60 exact). On D the same method scored
 16/18 and on E 11/11. The separate two-step reader scored 18/18 on D but
@@ -97,7 +99,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 ## Next actions
 
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
-- [ ] Investigate how to retain governing context around a precise citation and verify which object the provision actually affects. Require cross-document transfer before advancing to the sealed round.
+- [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
+- [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
@@ -254,3 +257,5 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-08 | Claude (PC session; round 2 not opened) | Development analysis of step 4 (`docs/research/reader-v2-dev/ANALYSIS.md`, generated). Round 1 label sensitivity: 5 of `sentences`' 9 wrong firm answers are on the 6 contested rows; on the 54 agreed rows it gives 4 wrong firm in 35 firm answers (D1 allows none at that size). Model-free re-derivation from sealed records under six tag-counting rules: none moves any packet near the marks, so the limit is segment choice, not counting. Codex checked: no activity since 2026-12-06 03:43 | Next design iteration should change what the model is asked or how a choice is checked; owner may wish to review whether the 2% wrong firm mark is attainable with same-model AI labels (D1 is the owner's decision) | `claude/reader-v2-dev-pc` |
 | 2026-12-08 | Codex (PC session; round 2 unopened) | Reviewed and integrated the Windows fixture fix (#214) and Claude's step 4 evidence (#213). Tested `operative-evidence` and `operative-reviewed` on disclosed round 1, D and E with the existing local Qwen model. One-call wrong firm 7/44 on round 1, 1/11 on D and 0/7 on E. The second call did not reduce those counts. Source offsets and all six offline prediction replays verified. | Development profiles only. Scope and referent errors remain. The D1 prerequisite for the round 2 freeze is unmet. | `codex/reader-evidence-selection-20261208` |
 | 2026-12-10 | Codex, PC | Draft #215 compared clause-level citations and the prior reader on 113 inputs each. All eight offline replays matched. Both solved eight of twelve complete synthetic pairs. Round 1 favoured the prior reader, 51/60 versus 48/60. | Context and object errors remain. No freeze or deployment. | codex/reader-evidence-selection-20261208 |
+
+| 2026-12-10 | Codex, Windows | Bound claims to exact original evidence and exercised the checked PC workflow. On published R1 53/60 matched, with 5/42 wrong firm, on D 16/18 and on E 11/11. The set of 21 complete authored documents reached 21/21. Four original-source excerpt reads reproduced; one remains wrong. | Optional passage review and document integration have separate owners. No default deployment or round-2 score. | codex/reader-evidence-selection-20261208 |
