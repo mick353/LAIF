@@ -964,11 +964,28 @@ class TestQualityTests(unittest.TestCase):
     REPO = Path(__file__).resolve().parents[1]
 
     def _test_sources(self):
-        for path in sorted(self.REPO.rglob("test_*.py")):
-            rel = path.relative_to(self.REPO).as_posix()
-            if rel.startswith("laif_inputs/"):
-                continue
-            yield rel, path.read_text(encoding="utf-8")
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--",
+             "test_*.py", ":(glob)**/test_*.py"], cwd=self.REPO)
+        for raw in paths.split(b"\0"):
+            if raw:
+                rel = os.fsdecode(raw)
+                path = self.REPO / rel
+                if not rel.startswith("laif_inputs/") and path.is_file():
+                    yield rel, path.read_text(encoding="utf-8")
+
+    def test_quality_inventory_includes_new_tests_and_excludes_disposable_checkouts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.REPO = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
+            (self.REPO / ".gitignore").write_text("scratch/\n", encoding="utf-8")
+            for name in ("test_root.py", "tests/test_new.py", "scratch/test_external.py", "scratch/test_owned.py"):
+                path = self.REPO / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("# temporary fixture\n", encoding="utf-8")
+            subprocess.run(["git", "add", "-f", "scratch/test_owned.py"], cwd=tmp, check=True)
+            self.assertEqual({name for name, _ in self._test_sources()},
+                             {"test_root.py", "tests/test_new.py", "scratch/test_owned.py"})
 
     def test_every_test_function_asserts_something(self) -> None:
         import ast
