@@ -100,6 +100,8 @@ def main(argv=None) -> int:
     ap.add_argument("--expect-packet-sha256", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--port", type=int, default=11434)
+    ap.add_argument("--local-effort", choices=["low", "medium", "xhigh"],
+                    help="Use an advertised local Ollama thinking level for evidence selection")
     ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, *PROFILES], default="standard",
                     help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
                          "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
@@ -111,6 +113,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
     mb.add_arguments(ap)
     args = ap.parse_args(argv)
+    if args.local_effort and (args.backend not in ("ollama", "replay") or args.reading_profile not in PROFILES):
+        ap.error("--local-effort requires a benchmark evidence profile with local Ollama or its replay.")
     if args.no_score and args.result:
         ap.error("--no-score and --result cannot be combined.")
     raw = args.packet.read_bytes()
@@ -126,6 +130,8 @@ def main(argv=None) -> int:
         profile = PROFILES[args.reading_profile]
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = mb.from_arguments(args, args.model, options, args.port)
+        if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
+            ap.error("The recorded thinking level differs from the requested local effort.")
 
         def read_one(path, component):
             return profile(path, component, backend)

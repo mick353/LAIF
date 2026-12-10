@@ -87,12 +87,13 @@ def _http_json(host, port, method, path, body=None, timeout=600):
 class OllamaBackend:
     kind = "ollama"
 
-    def __init__(self, model: str, port: int = 11434, options: dict | None = None):
+    def __init__(self, model: str, port: int = 11434, options: dict | None = None, *, effort=None):
         if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
             raise ValueError("Use a local TCP port between 1 and 65535.")
         if not model or model.lower().endswith(("-cloud", ":cloud")):
             raise ValueError("A local model is required.")
         self.model, self.port, self.options = model, port, dict(options or {})
+        self.effort = effort
         self._identity = None
 
     def _api(self, endpoint, data=None):
@@ -115,14 +116,22 @@ class OllamaBackend:
             self._identity = {"backend": self.kind, "runtime": "Ollama", "version": version, "model": self.model,
                               "model_digest": self._digest(), "identity_basis": "runtime-verified digest",
                               "location": "local", "options": self.options}
+            if self.effort:
+                if self.effort not in (details.get("thinking") or {}).get("values", []):
+                    self._identity = None
+                    raise BackendError("The installed model does not advertise this thinking level.")
+                self._identity["options"] = {**self.options, "local_thinking": self.effort,
+                                             "minimum_generation_budget": 4096}
         return self._identity
 
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         ident = self.identity()
-        options = {**self.options, "num_predict": max_tokens}
+        options = {**self.options, "num_predict": max(4096, max_tokens) if self.effort else max_tokens}
         payload = {"model": self.model, "system": system, "prompt": prompt, "format": schema,
-                   "stream": False, "think": False, "keep_alive": "15m", "options": options}
+                   "stream": False, "think": self.effort or False, "keep_alive": "15m", "options": options}
         response = self._api("generate", payload)
+        if self.effort and not response.pop("thinking", None):
+            raise BackendError("Local runtime returned no indication of requested reasoning.")
         if response.get("model") != self.model or response.get("done") is not True or response.get("done_reason") != "stop":
             raise BackendError("The local model did not finish the requested generation normally.")
         if not isinstance(response.get("response"), str):
@@ -284,5 +293,5 @@ def from_arguments(args, model: str, options: dict, port: int = 11434):
             raise ValueError("--backend server needs --base-url.")
         live = LocalServerBackend(args.base_url, model, options=options, weights_sha256=args.weights_sha256)
     else:
-        live = OllamaBackend(model, port, options)
+        live = OllamaBackend(model, port, options, effort=getattr(args, "local_effort", None))
     return RecordingBackend(live, args.records) if args.records else live
