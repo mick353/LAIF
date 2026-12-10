@@ -12,6 +12,7 @@ if __package__ in (None, ""):
 
 from scripts import laif_local_read as reader
 from scripts import laif_operative_evidence as operative
+from scripts import laif_scope_proof as proof
 
 from scripts.laif_governing_context import trace
 from scripts.laif_reading_review_cues import review_cues
@@ -30,7 +31,8 @@ def verify_operative(record, path):
     protocol = method["reading_protocol"]
     split = protocol.endswith("-split")
     original_protocol = protocol.removesuffix("-split")
-    if original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
+    proof_method = protocol in {"source-scope-proof-v2", "source-scope-proof-v2-governing"}
+    if not proof_method and original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
         raise ValueError("This review command supports the PC operative-evidence protocol.")
 
     class SavedAnswer:
@@ -38,17 +40,22 @@ def verify_operative(record, path):
             return method
 
         def generate(self, system, prompt, schema, limit):
-            field = "clause_answer" if "clauses" in schema["properties"] else "selection_answer"
+            fields = schema["properties"]
+            field = ("application" if "criterion" in fields else "scope_proof" if "counterexample" in fields else
+                     "clause_answer" if "clauses" in fields else "selection_answer")
             return {"finish": "stop", "text": json.dumps(record[field])}
 
-    original = operative.read_with_backend(path, record["component_id"], SavedAnswer(),
-                                           record["source"]["start_line"], record["source"]["end_line"],
-                                           context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
+    inputs = (path, record["component_id"], SavedAnswer(), record["source"]["start_line"], record["source"]["end_line"])
+    if proof_method:
+        original = proof.read_with_backend(*inputs, apply_condition=True, context=protocol.endswith("-governing"))
+    else:
+        original = operative.read_with_backend(*inputs, context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
     for field in ("request_sha256", "system_prompt_sha256", "component_guide_sha256"):
         if original["method"][field] != method[field]:
             raise ValueError(f"The source or recorded method differs at {field}.")
     for field in ("reading", "governing_context", "referenced_context", "unresolved_internal_references",
-                  "unverified_reading", "model_scope_reading"):
+                  "unverified_reading", "model_scope_reading", "prior_reading", "scope_proof",
+                  "proof_anchors", "application", "application_anchors", "proof_scope_limit"):
         # Object keys representing source line numbers become strings in a JSON file.
         if json.loads(json.dumps(original.get(field))) != json.loads(json.dumps(record.get(field))):
             raise ValueError(f"The source or saved reading differs at {field}.")
@@ -141,6 +148,22 @@ def review(record, path, dossier=None):
         if scope and scope.strip() != opinion["reader_reason"].strip():
             lines.append("Model's account of the parties and action: " + scope)
     locations = {}
+    if "scope_proof" in audit:
+        lines.extend(["", "Source check for this finding",
+                      f"Initial reading {audit['prior_reading']['label']} | after checking {opinion['label']}"])
+        parts = ({"first": "Comparable cases", "second": "Rule governing their treatment"} if cid == "Q2.1"
+                 else {"first": "Proposed departure", "second": "Proposed grounds for the departure"})
+        for row in audit.get("proof_anchors", []):
+            a, b = row["start_offset"], row["end_offset"]
+            lines.append(f"  {parts[row['part']]} (line {text.count(chr(10), 0, a) + 1})  {text[a:b]}")
+        if isinstance(audit["scope_proof"], dict):
+            reason = audit["scope_proof"].get("reason")
+            if reason and reason != opinion["reader_reason"]:
+                lines.append("Source check: " + str(reason))
+        if isinstance(audit.get("application"), dict):
+            difference = audit["application"].get("difference")
+            if difference and difference != opinion["reader_reason"]:
+                lines.append("How the reader applied the condition: " + str(difference))
     for field, title in (("governing_context", "Governing words from the document"),
                          ("referenced_context", "Referenced provisions from the document")):
         if audit.get(field):

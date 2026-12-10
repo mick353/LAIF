@@ -92,9 +92,48 @@ def assess(proof, passage, source):
     return proof["counterexample"] == "EXCLUDED", anchors
 
 
-def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False):
+def proof_view(text, passage, result):
+    """Rebuild one governing scope from exact original slices, with a reversible offset map."""
+    source = result["source"]
+    parts = [(source["start_offset"], source["start_offset"] + len(passage))]
+    scopes = {tuple(sorted(set(w.get("governed_by_offsets", [])) | set(w.get("references_offsets", []))))
+              for w in result["reading"]["witnesses"] if w["direction"] == "EXPLICIT"}
+    if len(scopes) > 1:
+        return None, []
+    context_rows = {r["start"]: r for field in ("governing_context", "referenced_context")
+                    for r in result.get(field, [])}
+    for start in next(iter(scopes), ()):
+        row = context_rows[start]
+        if text[start:row["end"]] != row["text"]:
+            raise ValueError("Governing text no longer matches the original document.")
+        parts.append((start, row["end"]))
+    if len(parts) == 1:
+        return passage, [(0, len(passage), source["start_offset"])]
+    pieces, boundaries = [], []
+    cursor = 0
+    for start, end in sorted(set(parts)):
+        fragment = text[start:end]
+        pieces.append(fragment)
+        boundaries.append((cursor, cursor + len(fragment), start))
+        cursor += len(fragment) + 1
+    return "\n".join(pieces), boundaries
+
+
+def original_anchors(anchors, boundaries):
+    mapped = []
+    for row in anchors:
+        start, end = row["start_offset"], row["end_offset"]
+        part = next(((a, source) for a, b, source in boundaries if a <= start < end <= b), None)
+        if part is None:
+            raise ValueError("Proof crosses disjoint source ranges.")
+        a, source = part
+        mapped.append({**row, "start_offset": source + start - a, "end_offset": source + end - a})
+    return mapped
+
+
+def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False):
     identity = backend.identity()
-    result = operative.read_grounded(path, component, backend, first, last)
+    result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context)
     original = result["reading"]
     check = component in PARTS and original["label"] in ("EXPLICIT", "MIXED")
     method = result["method"].copy()
@@ -102,17 +141,26 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
                         "script_sha256": numbered.sha(Path(__file__).read_bytes()),
                         "system_prompt_sha256": numbered.sha(base.encoded([method["system_prompt_sha256"], SYSTEM, PARTS]
                                                                           + ([APPLICATION] if apply_condition else [])))}
+    if context:
+        result["method"]["reading_protocol"] += "-governing"
     if not check:
         return result
-    _, passage, source = base.read_passage(path, first, last)
+    text, passage, source = base.read_passage(path, first, last)
     if source != result["source"] or identity != backend.identity():
         raise ValueError("Source or model changed during proof verification.")
+    passage, boundaries = proof_view(text, passage, result)
+    if passage is None:
+        result["proof_scope_limit"] = "The positive quotations have different governing provisions."
+        result["prior_reading"] = original
+        result["reading"] = {**original, "label": "REVIEW", "witnesses": [], "review_cause": result["proof_scope_limit"]}
+        return result
     query = request(component, passage)
     result["method"]["request_sha256"] = numbered.sha(base.encoded([method["request_sha256"], query]))
     proof, usage = operative.read_answer(backend, query)
     result.update(prior_reading=original, scope_proof=proof, usage={"selection": result["usage"], "proof": usage})
     try:
-        sufficient, result["proof_anchors"] = assess(proof, passage, source)
+        sufficient, anchors = assess(proof, passage, {"start_offset": 0})
+        result["proof_anchors"] = original_anchors(anchors, boundaries)
         if sufficient and apply_condition and component == "Q2.2":
             application = application_request(passage)
             applied, usage = operative.read_answer(backend, application)
@@ -128,7 +176,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
                 raise ValueError("An unspecified criterion cannot have identifying evidence.")
             sufficiency = {"first": proof["first"], "second": {"item": applied["item"], "quote": applied["quote"]},
                            "counterexample": "EXCLUDED" if identified else "POSSIBLE", "reason": applied["difference"]}
-            sufficient, result["application_anchors"] = assess(sufficiency, passage, source)
+            sufficient, anchors = assess(sufficiency, passage, {"start_offset": 0})
+            result["application_anchors"] = original_anchors(anchors, boundaries)
             if not sufficient:
                 proof = {**proof, "reason": applied["difference"]}
     except ValueError as exc:

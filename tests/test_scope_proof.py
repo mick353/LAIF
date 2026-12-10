@@ -44,3 +44,28 @@ class ScopeProofTests(unittest.TestCase):
                     {"item": 1, "quote": "Fee"}, {"item": True, "quote": "fees"}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 proof.assess({**reply, "first": bad}, passage, source)
+
+    def test_checked_governing_words_reopen_at_the_original_offsets(self):
+        from scripts import laif_review_local_reading as review
+        def answer(body):
+            data = json.loads(body["messages"][1]["content"])
+            if data.get("question") == proof.PROFILE:
+                items = data["segments"]
+                n = next(i["n"] for i in items if "residents" in i["text"])
+                m = next(i["n"] for i in items if "equal fees" in i["text"])
+                return json.dumps({"first": {"item": n, "quote": "residents"}, "second": {"item": m, "quote": "equal fees"},
+                                   "counterexample": "EXCLUDED", "reason": "Both groups pay the same charge."})
+            return json.dumps({"provides": [1], "rules_out": [], "reason": "The fees are set at parity.",
+                               "binding": "Applies to the residents."})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fees.md"
+            path.write_bytes(b"# Charges\nOrdinary residents of both towns:\n- must pay equal fees.")
+            server = StubServer(content=answer)
+            self.addCleanup(server.close)
+            result = proof.read_with_backend(path, "Q2.1", mb.LocalServerBackend(server.url, "stub-model"),
+                                             3, 3, context=True, apply_condition=True)
+            self.assertEqual(result["reading"]["label"], "EXPLICIT")
+            self.assertIn("Comparable cases (line 2)  residents", review.review(result, path))
+            result["proof_anchors"][0]["start_offset"] += 1
+            with self.assertRaisesRegex(ValueError, "proof_anchors"):
+                review.review(result, path)

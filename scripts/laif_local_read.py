@@ -330,14 +330,16 @@ def write_new(path, report):
 
 def main():
     from scripts import laif_operative_evidence as operative
+    from scripts import laif_scope_proof as proof
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
-    evidence_profiles = (operative.PROFILE,)
+    evidence_profiles = (operative.PROFILE, "source-scope-application")
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
-                        help="Select a reading method. operative-evidence traces the clauses for both directions.")
+                        help="operative-evidence traces clauses. source-scope-application also checks the source "
+                             "for equal treatment and the stated grounds for exceptions (research use).")
     context_mode = parser.add_mutually_exclusive_group()
     context_mode.add_argument("--governing-context", dest="context", action="store_true",
                               help="Include the selected lines' governing text (default for operative-evidence)")
@@ -355,7 +357,7 @@ def main():
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         if args.context is not None and args.reading_profile not in evidence_profiles:
-            raise ValueError("Context selection requires the operative-evidence profile.")
+            raise ValueError("Context selection requires a source-evidence reading method.")
         if args.reading_profile in evidence_profiles and args.backend == "cloud":
             raise ValueError("Operative evidence reads the document locally. Choose a local backend or replay.")
         if args.backend == "ollama" and not args.records and args.reading_profile not in evidence_profiles:
@@ -366,7 +368,10 @@ def main():
             if args.gpu_layers is not None:
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            if args.reading_profile in evidence_profiles:
+            if args.reading_profile == "source-scope-application":
+                result = proof.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                                 context=args.context is not False, apply_condition=True)
+            elif args.reading_profile in evidence_profiles:
                 result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                                      context=args.context is not False, resolve_mixed=True)
             else:
