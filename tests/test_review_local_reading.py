@@ -83,6 +83,25 @@ class ReviewLocalReadingTests(unittest.TestCase):
         self.assertIn("Provisional local reading — CONTRARY", result)
         self.assertIn(passage, result)
 
+    def test_saved_selection_displays_actual_introduction_and_referenced_subsection(self):
+        self.source.write_bytes(("# Claim\nThe clerk shall give the affected resident:\n"
+                                "(a) the grounds described in section 4(2) of this act.\n"
+                                "# Section 4\n(1) Write the postal code.\n(2) Explain why the claim was refused.\n"
+                                "# Section 5\nDo not disclose the archive.").replace("\n", "\r\n").encode())
+        _, passage, source = reader.read_passage(self.source, 3, 3)
+        self.record["source"] = source
+        self.record["reading"] = reader.ground({"label": "EXPLICIT", "reason": "Gives grounds.",
+            "evidence": [{"direction": "EXPLICIT", "quote": passage.strip()}]}, passage, source)
+        method = self.record["method"]
+        method["request_sha256"] = reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, method["model"],
+                                               method["options"], method["reading_protocol"])))
+        result = review(self.record, self.source)
+        self.assertIn("Line 2  The clerk shall give the affected resident:", result)
+        self.assertIn("Line 6  (2) Explain why the claim was refused.", result)
+        self.assertNotIn("postal code", result)
+        self.assertNotIn("archive", result)
+        self.assertIn("EXPLICIT", result)
+
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))
         self.assertNotIn("\u202e", display("a\u202eb"))

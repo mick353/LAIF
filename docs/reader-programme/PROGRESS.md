@@ -42,6 +42,10 @@ The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
 This closes a coverage failure independently of the semantic research in #215.
 
+PC source review can show the original lines outside a saved passage to
+the reviewer. The saved opinion keeps its original request and conclusion.
+Reader accuracy and D1 qualification remain with draft #215.
+
 ## Historical phase snapshot
 
 As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#210 are merged; reader v2 steps 1–3 are #208–#210.
@@ -80,6 +84,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 ## Next actions
 
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
+
+- [x] Show the original introductions and referenced subsections in offline PC review.
 
 - [x] P0: Held-out replay of baseline, #151 and candidate
   ([report](../research/operative-proficiency-20261129/provision-reader/heldout/REPORT.md)).
@@ -161,6 +167,9 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 10 December 2026, Codex. Source-bound windowing covers flattened documents
 and preserves original offsets in partial scans, resumed scans and offline
 review. Semantic qualification remains with draft #215.
+
+10 December 2026, Codex. PC review displays verified surrounding source for
+saved opinions. The research branch continues to address wrong firm readings.
 
 | Date | Agent | Change | Half-done | Branch @ commit |
 |---|---|---|---|---|

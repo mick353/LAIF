@@ -93,6 +93,13 @@ An express protection, an express denial, both directions, and unresolved wordin
 
 The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
 
+When a selected list item depends on an earlier introduction, the offline
+review shows the original introduction and its line number. It also shows
+uniquely identifiable references such as “section 4(2) of this act” and flags
+missing or ambiguous internal targets. These lines help you check the actor,
+power and exceptions. The opinion comes from the passage originally submitted.
+External instruments and unmarked structure require a separate source check.
+
 #### Other local model servers, saved readings and replay
 
 Ollama is the default. `--backend server --base-url http://127.0.0.1:8080/v1`
