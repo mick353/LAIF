@@ -535,11 +535,24 @@ def _output_paths(output_dir: Path, stem: str, markdown_enabled: bool, json_enab
     }
 
 
+def _output_io_directory(directory: Path) -> Path:
+    """Use the extended-length Windows namespace for I/O below the selected directory."""
+    if os.name != "nt":
+        return directory
+    absolute = str(directory.resolve())
+    if absolute.startswith(("\\\\?\\", "\\\\.\\")):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
 @contextmanager
 def _reserve_output_stem(output_dir: Path, preferred: str, source_hash: str, *, no_write: bool):
     if no_write:
         yield preferred
         return
+    output_dir = _output_io_directory(output_dir)
     reservations = output_dir / ".laif-reservations"
     analyst_root = output_dir / "analyst"
     if any(path.resolve() != output_dir.resolve() / path.name for path in (reservations, analyst_root)):
@@ -570,8 +583,8 @@ def _reserve_output_stem(output_dir: Path, preferred: str, source_hash: str, *, 
 
 def verify_assessment_receipt(path: Path, source: Path | None = None) -> dict:
     """Check a complete run against its recorded source and artifact bytes."""
-    receipt = json.loads(path.read_text(encoding="utf-8"))
-    root = path.parent.resolve()
+    root = _output_io_directory(path.parent).resolve()
+    receipt = json.loads((root / path.name).read_text(encoding="utf-8"))
 
     def safe_artifact(relative: str) -> Path:
         artifact = root / relative
@@ -3583,9 +3596,9 @@ def _publish_assessment_outputs(
     markdown_report: str,
     record: dict,
 ) -> Path:
-    output_dir = args.output_dir
+    output_dir = _output_io_directory(args.output_dir)
     stem = processing["safe_output_stem"]
-    receipt_path = output_dir / f"{stem}{RUN_RECEIPT_SUFFIX}"
+    receipt_path = args.output_dir / f"{stem}{RUN_RECEIPT_SUFFIX}"
     with TemporaryDirectory(prefix=".laif-stage-", dir=output_dir) as temporary:
         stage = Path(temporary)
         analyst_outputs = write_institutional_outputs(stage, processing, extraction, assessment, extracted_text, materials)
