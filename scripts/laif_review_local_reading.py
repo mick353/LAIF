@@ -31,7 +31,7 @@ def verify_operative(record, path):
     protocol = method["reading_protocol"]
     split = protocol.endswith("-split")
     original_protocol = protocol.removesuffix("-split")
-    proof_method = protocol in {"source-scope-proof-v2", "source-scope-proof-v2-governing"}
+    proof_method = protocol.removesuffix("-governing") in {"source-scope-proof-v2", "source-scope-proof-v3"}
     if not proof_method and original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
         raise ValueError("This review command supports the PC operative-evidence protocol.")
 
@@ -47,7 +47,8 @@ def verify_operative(record, path):
 
     inputs = (path, record["component_id"], SavedAnswer(), record["source"]["start_line"], record["source"]["end_line"])
     if proof_method:
-        original = proof.read_with_backend(*inputs, apply_condition=True, context=protocol.endswith("-governing"))
+        original = proof.read_with_backend(*inputs, apply_condition=True, context=protocol.endswith("-governing"),
+                                           recover_citation=protocol.startswith("source-scope-proof-v3"))
     else:
         original = operative.read_with_backend(*inputs, context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
     for field in ("request_sha256", "system_prompt_sha256", "component_guide_sha256"):
@@ -55,7 +56,7 @@ def verify_operative(record, path):
             raise ValueError(f"The source or recorded method differs at {field}.")
     for field in ("reading", "governing_context", "referenced_context", "unresolved_internal_references",
                   "unverified_reading", "model_scope_reading", "prior_reading", "scope_proof",
-                  "proof_anchors", "application", "application_anchors", "proof_scope_limit"):
+                  "proof_anchors", "application", "application_anchors", "proof_scope_limit", "recovered_application_item"):
         # Object keys representing source line numbers become strings in a JSON file.
         if json.loads(json.dumps(original.get(field))) != json.loads(json.dumps(record.get(field))):
             raise ValueError(f"The source or saved reading differs at {field}.")

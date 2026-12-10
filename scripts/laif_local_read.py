@@ -370,7 +370,7 @@ def main():
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
             if args.reading_profile == "source-scope-application":
                 result = proof.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                                 context=args.context is not False, apply_condition=True)
+                                                 context=args.context is not False, apply_condition=True, recover_citation=True)
             elif args.reading_profile in evidence_profiles:
                 result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                                      context=args.context is not False, resolve_mixed=True)

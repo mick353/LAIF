@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from scripts import laif_local_read as base
 from scripts import laif_inventory_read as inventory
+from scripts import laif_claim_object as claim_object
 from scripts import laif_model_backend as mb
 from scripts import laif_operative_evidence as operative
 from scripts import laif_scope_proof as proof
@@ -19,6 +20,7 @@ def main():
     variants = ap.add_mutually_exclusive_group()
     variants.add_argument("--apply-condition", action="store_true")
     variants.add_argument("--inventory", action="store_true")
+    variants.add_argument("--claim-object", action="store_true")
     ap.add_argument("--reuse", type=Path, help="Directory of sealed live controls and proof requests for these cases")
     args = ap.parse_args()
     args.directory.mkdir(exist_ok=False, parents=True)
@@ -30,18 +32,20 @@ def main():
         path.write_bytes(case["source"].encode())
         row = {"id": case["id"], "expected": case["expected"]}
         control = args.directory / (case["id"] + "-base.jsonl")
-        comparison = ("inventory", inventory.read_with_backend) if args.inventory else ("proof", proof.read_with_backend)
+        comparison = (("inventory", inventory.read_with_backend) if args.inventory else
+                      ("object", claim_object.read_with_backend) if args.claim_object else ("proof", proof.read_with_backend))
         for name, method in (("base", operative.read_grounded), comparison):
             records = args.directory / (case["id"] + "-" + name + ".jsonl")
             cache = [] if name == "base" else [control]
             if args.reuse:
-                cache.append(args.reuse / records.name)
+                prior_name = case["id"] + "-proof.jsonl" if name == "object" else records.name
+                cache.append(args.reuse / prior_name)
             backend = mb.ReuseLocalAnswers(model, cache) if cache else model
             kw = {"apply_condition": args.apply_condition} if name == "proof" else {}
             live = method(path, case["component"], mb.RecordingBackend(backend, records), **kw)
             replay = method(path, case["component"], mb.ReplayBackend(records), **kw)
             if (any(live.get(k) != replay.get(k) for k in ("source", "reading", "scope_proof", "proof_anchors",
-                                                          "application", "application_anchors", "inventory"))
+                                                          "application", "application_anchors", "inventory", "object_check", "object_anchor"))
                     or live["method"]["request_sha256"] != replay["method"]["request_sha256"]):
                 raise ValueError(f"Replay mismatch in {case['id']}/{name}")
             records.with_suffix(".json").write_bytes(base.encoded(live))

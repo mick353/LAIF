@@ -32,17 +32,20 @@ from scripts import laif_entailment_read as entailment
 from scripts import laif_resolve_readings as resolution
 from scripts import laif_scope_proof as proof
 from scripts import laif_inventory_read as inventory
+from scripts import laif_claim_object as claim_object
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
-            (decomposed, sentences, operative, scope, directional, entailment, resolution, proof, inventory)}
+            (decomposed, sentences, operative, scope, directional, entailment, resolution, proof, inventory, claim_object)}
 PROFILES["operative-grounded"] = operative.read_grounded
 PROFILES["clause-inventory-traced"] = lambda path, component, backend: inventory.read_with_backend(
     path, component, backend, recover_position=True)
 PROFILES["source-scope-application"] = lambda path, component, backend: proof.read_with_backend(
     path, component, backend, apply_condition=True)
+PROFILES["source-scope-application-traced"] = lambda path, component, backend: proof.read_with_backend(
+    path, component, backend, apply_condition=True, recover_citation=True)
 PROFILES["operative-visible-schema"] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, show_selection_schema=True, resolve_mixed=True)
 PROFILES["source-relationships"] = operative.read_typed

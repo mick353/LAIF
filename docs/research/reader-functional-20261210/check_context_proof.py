@@ -33,7 +33,7 @@ def main():
             backend = mb.ReuseLocalAnswers(model, [prefix])
             records = args.out / (name + ".jsonl")
             live = proof.read_with_backend(path, case["component"], mb.RecordingBackend(backend, records),
-                                           case["first"], case["last"], apply_condition=True, context=True)
+                                           case["first"], case["last"], apply_condition=True, context=True, recover_citation=True)
             saved = records.with_suffix(".json")
             cmd = [sys.executable, "-B", "-X", "utf8"]
             subprocess.run(cmd + [str(ROOT / "scripts/laif_local_read.py"), str(path), "--component", case["component"],

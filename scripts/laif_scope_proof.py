@@ -131,13 +131,15 @@ def original_anchors(anchors, boundaries):
     return mapped
 
 
-def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False):
+def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False,
+                      recover_citation=False):
     identity = backend.identity()
     result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context)
     original = result["reading"]
     check = component in PARTS and original["label"] in ("EXPLICIT", "MIXED")
     method = result["method"].copy()
-    result["method"] = {**method, "reading_protocol": "source-scope-proof-v2" if apply_condition else "source-scope-proof-v1",
+    protocol = "source-scope-proof-v3" if recover_citation else "source-scope-proof-v2" if apply_condition else "source-scope-proof-v1"
+    result["method"] = {**method, "reading_protocol": protocol,
                         "script_sha256": numbered.sha(Path(__file__).read_bytes()),
                         "system_prompt_sha256": numbered.sha(base.encoded([method["system_prompt_sha256"], SYSTEM, PARTS]
                                                                           + ([APPLICATION] if apply_condition else [])))}
@@ -174,7 +176,15 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
             identified = applied["criterion"] == "IDENTIFIED"
             if not identified and (applied["item"] != 0 or applied["quote"] != ""):
                 raise ValueError("An unspecified criterion cannot have identifying evidence.")
-            sufficiency = {"first": proof["first"], "second": {"item": applied["item"], "quote": applied["quote"]},
+            cited = {"item": applied["item"], "quote": applied["quote"]}
+            if (recover_citation and identified and type(cited["item"]) is int and cited["item"] == 0
+                    and isinstance(cited["quote"], str) and cited["quote"].strip()
+                    and cited["quote"] in proof["second"]["quote"] and passage.count(cited["quote"]) == 1):
+                # A missing item number can be reconstructed without a new interpretation only when
+                # the exact words lie within the earlier, verified ground for this same departure.
+                cited["item"] = proof["second"]["item"]
+                result["recovered_application_item"] = cited["item"]
+            sufficiency = {"first": proof["first"], "second": cited,
                            "counterexample": "EXCLUDED" if identified else "POSSIBLE", "reason": applied["difference"]}
             sufficient, anchors = assess(sufficiency, passage, {"start_offset": 0})
             result["application_anchors"] = original_anchors(anchors, boundaries)
