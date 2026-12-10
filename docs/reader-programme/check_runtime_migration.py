@@ -5,7 +5,7 @@ import hashlib
 import http.client
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import socket
 import subprocess
 import sys
@@ -56,15 +56,42 @@ def closed_port():
     return checked
 
 
-def router_health():
+def router_get(path):
     connection = http.client.HTTPConnection("127.0.0.1", 8080, timeout=10)
     try:
-        connection.request("GET", "/health")
+        connection.request("GET", path)
         reply = connection.getresponse()
-        require(reply.status == 200 and json.loads(reply.read(8192)).get("status") == "ok",
-                "The local llama.cpp router did not report healthy.")
+        require(reply.status == 200, f"The local router returned HTTP {reply.status} for {path}.")
+        data = reply.read(2_000_001)
+        require(len(data) <= 2_000_000, "Router metadata exceeded its size limit.")
+        return json.loads(data)
     finally:
         connection.close()
+
+
+def preset_evidence(listing, model):
+    entries = [entry for entry in listing["data"] if entry.get("id") == model]
+    require(len(entries) == 1, "Expected one matching router preset.")
+    args = entries[0]["status"]["args"]
+    require(isinstance(args, list) and all(isinstance(x, str) for x in args),
+            "The router must expose the model worker arguments.")
+    keys = ("cache-type-k", "cache-type-v", "spec-type", "ctx-size", "parallel", "flash-attn",
+            "n-gpu-layers", "spec-draft-n-max", "mmproj", "model", "alias")
+    settings = {}
+    for name in keys:
+        flag = "--" + name
+        if flag not in args and name in ("spec-draft-n-max", "mmproj"):
+            settings[name] = None
+            continue
+        require(args.count(flag) == 1, f"Missing or repeated router flag {flag}.")
+        i = args.index(flag) + 1
+        require(i < len(args) and args[i] and not args[i].startswith("--"), f"No value for {flag}.")
+        value = args[i]
+        settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
+    require(settings["alias"] == model, "The model worker alias differs from the requested preset.")
+    settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
+    encoded = json.dumps(settings, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return {"worker_flags": settings, "worker_flags_sha256": hashlib.sha256(encoded).hexdigest()}
 
 
 def benchmark(archive, records, predictions, scratch, *, live=False, model=MODEL):
@@ -145,9 +172,14 @@ def main():
         summary["original_predictions_replayed_byte_identically"] = 11
         if args.live:
             summary["port_11434_closed_before"] = closed_port()
-            router_health()
+            require(router_get("/health").get("status") == "ok", "The local router is not healthy.")
+            before = preset_evidence(router_get("/v1/models"), args.model)
+            summary["preset_before"] = before
             predictions, records = output / "server-pred.jsonl", output / "server-records.jsonl"
             summary["server_predictions_sha256"] = benchmark(archive, records, predictions, scratch, live=True, model=args.model)
+            after = preset_evidence(router_get("/v1/models"), args.model)
+            summary["preset_after"] = after
+            require(before == after, "The effective router preset changed during the live readings.")
             summary["port_11434_closed_after"] = closed_port()
             replay = output / "server-replay.jsonl"
             benchmark(archive, records, replay, scratch, model=args.model)
