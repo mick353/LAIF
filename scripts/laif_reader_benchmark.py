@@ -68,8 +68,6 @@ def main(argv=None) -> int:
     ap.add_argument("packet", type=Path)
     ap.add_argument("texts", type=Path)
     ap.add_argument("--expect-packet-sha256", required=True)
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--port", type=int, default=11434)
     ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, decomposed.PROFILE, sentences.PROFILE], default="standard",
                     help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
                          "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
@@ -79,6 +77,10 @@ def main(argv=None) -> int:
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
     mb.add_arguments(ap)
     args = ap.parse_args(argv)
+    try:
+        args.port = mb.legacy_port(args)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.no_score and args.result:
         ap.error("--no-score and --result cannot be combined.")
     raw = args.packet.read_bytes()

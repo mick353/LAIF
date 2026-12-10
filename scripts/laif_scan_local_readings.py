@@ -1,4 +1,4 @@
-"""Read one LAIF component across an entire UTF-8 document with a local Ollama model."""
+"""Read one LAIF component across an entire UTF-8 document with a model on this machine."""
 from __future__ import annotations
 
 import argparse
@@ -168,7 +168,7 @@ def _backend_method(backend):
     ident = backend.identity()
     return {"runtime": ident["runtime"], "model": ident["model"], "backend": ident["backend"],
             "identity_basis": ident["identity_basis"], "location": ident["location"],
-            "options": ident.get("options", {})}
+            "options": ident.get("options", {}), **reader.runtime_settings(ident)}
 
 
 def _pinned(backend):
@@ -185,6 +185,8 @@ def verify_receipt(receipt, row, text, source, method):
     for key in ("runtime", "version", "model", "model_digest", "options", "script_sha256", "system_prompt_sha256"):
         if receipt["method"][key] != method[key]:
             raise IdentityError(f"Window method differs from the planned {key}.")
+    if reader.runtime_settings(receipt["method"]) != reader.runtime_settings(method):
+        raise IdentityError("Window context or chat template differs from the planned reading.")
     expected = {key: row[key] for key in ("start_line", "end_line", "start_offset", "passage_sha256")}
     expected.update({key: source[key] for key in ("source_sha256", "extracted_text_sha256", "source_file")})
     if row.get("selection") == "character-range":
@@ -260,14 +262,14 @@ def previous_readings(path, original, source, method):
     for key, expected in method.items():
         if key in {"max_windows", "scanner_sha256"}:
             continue
-        actual = (old_method.get(key, reader.ORIGINAL_PROTOCOL) if key == "reading_protocol" else old_method[key])
+        actual = (old_method.get(key, reader.ORIGINAL_PROTOCOL) if key == "reading_protocol" else old_method.get(key))
         if actual != expected:
             raise ValueError(f"Previous scan has a different {key}. Use the same reading settings.")
     return ({w["window_id"]: w["receipt"] for w in previous["windows"] if w["status"] == "read"},
             reader.sha(raw))
 
 
-def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
+def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
          checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None):
     path = Path(path).expanduser().resolve()
@@ -277,11 +279,17 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
+    if backend is None and port is None:
+        from scripts.laif_model_backend import DEFAULT_BASE_URL, LocalServerBackend
+        if gpu_layers is not None:
+            raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
+        options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
+        backend = LocalServerBackend(DEFAULT_BASE_URL, model, options=options)
     if backend is not None:
         model = backend.identity()["model"]
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
-    if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
+    if (port is not None and not 1 <= port <= 65535) or gpu_layers is not None and not 0 <= gpu_layers <= 999:
         raise ValueError("Port must be 1–65535 and GPU layers must be 0–999.")
     if not 1 <= window_bytes <= reader.MAX_SOURCE_BYTES or max_windows is not None and max_windows < 1:
         raise ValueError(f"Use 1–{reader.MAX_SOURCE_BYTES} window bytes and a positive optional window count.")
@@ -351,7 +359,8 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     if pinned is not None:
         if refine_from is not None:
             for field in ("model", "model_digest", "version", "runtime", "options", "reading_protocol",
-                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256"):
+                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256",
+                          "context_length", "chat_template_sha256"):
                 if parent["method"].get(field) != method.get(field):
                     raise IdentityError(f"Refinement differs from the original {field}.")
             kept = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}
@@ -447,7 +456,6 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Original UTF-8 .txt, .md or .markdown file")
     parser.add_argument("--component", choices=sorted(reader.COMPONENTS), required=True)
-    parser.add_argument("--model", required=True, help="Exact installed Ollama tag, or the model id a local server lists")
     parser.add_argument("--output", type=Path, required=True, help="New JSON file in an existing directory")
     parser.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES,
                         help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
@@ -463,7 +471,6 @@ def main(argv=None):
     parser.add_argument("--resume-from", type=Path,
                         help="Reuse verified completed windows from an earlier JSON scan of this source")
     parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
-    parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
@@ -471,6 +478,7 @@ def main(argv=None):
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
+        args.port = laif_model_backend.legacy_port(args)
         if os.path.lexists(args.output):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
@@ -492,9 +500,7 @@ def main(argv=None):
         progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
         backend = None
         if args.backend != "ollama" or args.records:
-            options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
-            if args.gpu_layers is not None:
-                options["num_gpu"] = args.gpu_layers
+            options = laif_model_backend.generation_options(reader.OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
             split = args.split_long_lines

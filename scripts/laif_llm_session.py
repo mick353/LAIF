@@ -1,8 +1,7 @@
 """Bind local model calls to a source and replay accepted responses offline.
 
-Ollama is the default. A ``backend`` from ``laif_model_backend`` (a local
-chat-completions server) can be supplied instead. Its answers are saved in the
-same call records, so offline replay is identical for both.
+Live sessions use the local llama-server by default. Historical sessions
+can replay their sealed requests and responses without contacting a model.
 """
 from __future__ import annotations
 
@@ -159,6 +158,12 @@ class Session:
         self.folder = Path(folder)
         self.offline = offline
         self.port = port
+        if not offline and backend is None and port is None:
+            from scripts.laif_model_backend import DEFAULT_BASE_URL, DEFAULT_MODEL, LocalServerBackend
+            if gpu_layers is not None:
+                raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
+            backend = LocalServerBackend(DEFAULT_BASE_URL, model or DEFAULT_MODEL,
+                                         options={k: v for k, v in OPTIONS.items() if k != "num_predict"})
         self.backend = backend
         pointer = self.folder / "session-plan.sha256"
         saved = self._load(pointer) if pointer.exists() else None
@@ -183,12 +188,16 @@ class Session:
             else:
                 identity = _backend_identity(backend)
                 model = identity["model"]
+                options.update(identity.get("options", {}))
+                if options.get("local_thinking", "off") != "off":
+                    options["num_predict"] = max(4096, options["num_predict"])
             self.plan = {"schema": PLAN_SCHEMA, "manifest_sha256": source_id, "model": model,
                          "model_digest": identity["model_digest"], "runtime_version": identity["version"],
                          "options": options, "components": list(components), "passage_bytes": passage_bytes}
             if backend is not None:
                 # Recorded only for backend sessions, so existing Ollama plans keep their exact digest.
                 self.plan["backend"] = {k: identity[k] for k in ("backend", "runtime", "identity_basis", "location")}
+                self.plan["backend"].update(reader.runtime_settings(identity))
             if method is not None:
                 self.plan["method"] = method
             # Older plans and their linked evidence keep the exact original digest.
@@ -298,9 +307,10 @@ class Session:
                 if self.backend is None:
                     context = _checked_context(self.port, self.plan)
                 else:
-                    # A chat-completions server does not report its loaded context; the configured window is declared.
-                    context = self.options["num_ctx"]
-                    record["context_length_basis"] = "declared num_ctx (server does not report it)"
+                    reported = _backend_identity(self.backend).get("context_length")
+                    context = self.options["num_ctx"] if reported is None else reported
+                    record["context_length_basis"] = ("declared num_ctx (server does not report it)" if reported is None
+                                                      else "server-reported per-slot context length")
                 record["context_length"] = context
                 self._check_identity()
                 try:

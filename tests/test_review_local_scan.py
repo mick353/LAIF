@@ -21,6 +21,7 @@ class ReviewLocalScanTests(unittest.TestCase):
         self.source.write_bytes("\r\n".join([INTRO, GRANT, DENIAL, TAIL]).encode())
 
     def scan(self, transport=None, **kwargs):
+        kwargs.setdefault("port", 11434)
         with patch.object(reader, "request", side_effect=transport or LocalTransport()):
             return scanner.scan(self.source, "A.1.0", MODEL, **kwargs)
 

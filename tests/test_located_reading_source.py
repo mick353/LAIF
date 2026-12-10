@@ -114,7 +114,7 @@ class LocatedSources(unittest.TestCase):
         packet.prepare(self.word, self.folder)
         text = self.folder / "source.txt"
         with patch.object(reader, "request", side_effect=LocalTransport()):
-            result = scanner.scan(text, "A.1.0", MODEL)
+            result = scanner.scan(text, "A.1.0", MODEL, 11434)
         scan = self.root / "scan.json"
         scan.write_text(json.dumps(result))
         out = io.StringIO()

@@ -281,6 +281,11 @@ def expected_request_sha256(method, component, passage, protocol):
     return sha(encoded(make_payload(component, passage, method["model"], method["options"], protocol)))
 
 
+def runtime_settings(identity):
+    """Additional measured worker settings bound to receipts and resume plans."""
+    return {key: identity[key] for key in ("chat_template_sha256", "context_length") if key in identity}
+
+
 def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL, *, span=None):
     """Same reading through any backend in laif_model_backend (local chat-completions server, replay or recorded Ollama)."""
     from scripts.laif_model_backend import BackendError
@@ -298,6 +303,7 @@ def assess_with_backend(path, component, backend, first=None, last=None, protoco
             "method": {"model": identity["model"], "model_digest": identity.get("model_digest"),
                        "runtime": identity["runtime"], "version": identity.get("version"),
                        "backend": identity["backend"], "identity_basis": identity["identity_basis"],
+                       **runtime_settings(identity),
                        "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
                        "reading_protocol": protocol, "options": identity.get("options", {}),
                        "script_sha256": sha(Path(__file__).read_bytes()),
@@ -332,8 +338,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
-    parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
-    parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
                         help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
@@ -344,15 +348,14 @@ def main():
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args()
     try:
+        args.port = laif_model_backend.legacy_port(args)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         if args.backend == "ollama" and not args.records:
             result = assess(args.source, args.component, args.model, args.port,
                             args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
         else:
-            options = {k: v for k, v in OPTIONS.items() if k != "num_predict"}
-            if args.gpu_layers is not None:
-                options["num_gpu"] = args.gpu_layers
+            options = laif_model_backend.generation_options(OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
             result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                          READING_PROFILES[args.reading_profile])
