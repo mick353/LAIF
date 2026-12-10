@@ -38,6 +38,10 @@ other D1 requirements apply. A reader still needs to pass on all three
 development packets before the round 2 freeze. The PC runbook identifies
 the completed December 6 assignment as historical.
 
+The whole-document PC path can now plan and read long single-line extracts
+in source-bound pieces. Existing saved plans retain their original layout.
+This closes a coverage failure independently of the semantic research in #215.
+
 PC source review can show the original lines outside a saved passage to
 the reviewer. The saved opinion keeps its original request and conclusion.
 Reader accuracy and D1 qualification remain with draft #215.
@@ -78,6 +82,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
 - [x] Show the original introductions and referenced subsections in offline PC review.
 
@@ -157,6 +163,10 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. Source-bound windowing covers flattened documents
+and preserves original offsets in partial scans, resumed scans and offline
+review. Semantic qualification remains with draft #215.
 
 10 December 2026, Codex. PC review displays verified surrounding source for
 saved opinions. The research branch continues to address wrong firm readings.
