@@ -327,7 +327,7 @@ def main(argv=None):
             from scripts import laif_llm_review as llm
             export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
-                args.port = mb.legacy_port(args)
+                mb.resolve_backend_arguments(args)
                 if args.backend == "server":
                     from scripts.laif_llm_session import OPTIONS
                     options = mb.generation_options(OPTIONS, args.gpu_layers)
@@ -350,7 +350,7 @@ def main(argv=None):
                 saved_plan = args.folder / "plan.json"
                 split = (not saved_plan.exists() or
                          json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
-                args.port = mb.legacy_port(args)
+                mb.resolve_backend_arguments(args)
                 backend = None
                 if args.backend == "server":
                     options = mb.generation_options(reader.OPTIONS, args.gpu_layers)

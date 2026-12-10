@@ -14,10 +14,10 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts.laif_model_backend import router_worker_settings
+from scripts.laif_model_backend import DEFAULT_MODEL, router_worker_settings
 
 BENCH = ROOT / "scripts" / "laif_reader_benchmark.py"
-MODEL = "qwen3.8-27b-q8_0"
+MODEL = DEFAULT_MODEL
 WEIGHTS = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
 ARCHIVE = {
     "eval-packet.json": "abb6ebee646076beee5f818724d7f44a6ff63155eb79d8b306545d27bb1464a2",
@@ -82,8 +82,10 @@ def preset_evidence(listing, model):
 def benchmark(archive, records, predictions, scratch, *, live=False, model=MODEL):
     command = [sys.executable, "-B", "-X", "utf8", str(BENCH), str(archive / "eval-packet.json"),
                str(archive / "inputs.jsonl"), "--expect-packet-sha256", ARCHIVE["eval-packet.json"],
-               "--backend", "server" if live else "replay", "--model", model, "--reading-profile", "standard",
+               "--backend", "server" if live else "replay", "--reading-profile", "standard",
                "--records", str(records), "--predictions", str(predictions), "--no-score"]
+    if model != DEFAULT_MODEL:
+        command.extend(["--model", model])
     if live:
         command.extend(["--base-url", "http://127.0.0.1:8080/v1", "--weights-sha256", WEIGHTS, "--local-effort", "off"])
     env = dict(os.environ, TEMP=str(scratch), TMP=str(scratch), TMPDIR=str(scratch))
