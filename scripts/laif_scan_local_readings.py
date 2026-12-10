@@ -14,11 +14,18 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts import laif_claim_object as checked
+from scripts import laif_model_backend as mb
 from scripts.laif_llm_passages import blocks
 from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
+CHECKED = "blind-claim-object-v1-governing-source-bound"
+SCAN_PROFILES = {**reader.READING_PROFILES, "checked-evidence": CHECKED}
+# Previous Windows/Unix checkouts of the same standard/directed scan wrapper.
+PRE_CHECKED_WRAPPERS = ("9d578d6c5709cd7e4d0224387ba25b1a441eeeed1e5c75d39477de218540502d",
+                        "12e53f668b12028c4e106d16a3c9d7fa49146712530fa23ee0481e57357c90c7")
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
 LIMITS = [
@@ -176,21 +183,42 @@ def _pinned(backend):
     return {"model_digest": ident.get("model_digest"), "version": ident.get("version")}
 
 
-def verify_receipt(receipt, row, text, source, method):
-    if (receipt["schema"] != "laif.local-documentary-reading.v1"
+def checked_pipeline():
+    """Bind checkpoints to the code which constructs, grounds and checks each request."""
+    from scripts import laif_clause_scope, laif_decomposed_read, laif_governing_context, laif_reading_structure
+    modules = (reader, checked, checked.proof, checked.operative, checked.numbered,
+               laif_clause_scope, laif_decomposed_read, laif_governing_context, laif_reading_structure)
+    return {m.__name__: sha256_file(Path(m.__file__)) for m in modules}
+
+
+def verify_receipt(receipt, row, text, source, method, *, path=None):
+    is_checked = method.get("reading_protocol") == CHECKED
+    expected_schema = checked.operative.RECEIPT_SCHEMA if is_checked else "laif.local-documentary-reading.v1"
+    if (receipt["schema"] != expected_schema
             or receipt["status"] != "PROVISIONAL_REVIEW_REQUIRED"
             or receipt["component_id"] != method["component_id"]
             or receipt["component"] != method["component"]):
         raise IdentityError("Window reader or component differs from the planned reading.")
-    for key in ("runtime", "version", "model", "model_digest", "options", "script_sha256", "system_prompt_sha256"):
+    identity = ("runtime", "version", "model", "model_digest", "options", "script_sha256")
+    for key in identity + (("backend", "identity_basis", "location", "reading_protocol") if is_checked else ("system_prompt_sha256",)):
         if receipt["method"][key] != method[key]:
             raise IdentityError(f"Window method differs from the planned {key}.")
     expected = {key: row[key] for key in ("start_line", "end_line", "start_offset", "passage_sha256")}
     expected.update({key: source[key] for key in ("source_sha256", "extracted_text_sha256", "source_file")})
     if row.get("selection") == "character-range":
         expected.update(selection=row["selection"], end_offset=row["end_offset"])
+    if receipt["source"].get("selection") != row.get("selection"):
+        raise IdentityError("Window source selection differs from the plan.")
     if any(receipt["source"][key] != value for key, value in expected.items()):
         raise IdentityError("Window does not match the planned source, extraction or passage.")
+    if is_checked:
+        from scripts.laif_review_local_reading import verify_operative
+        expected["offset_unit"] = "Unicode code points in the LF-normalised extraction"
+        if receipt["source"] != expected:
+            raise IdentityError("Checked receipt has different source coordinates or identity.")
+        span = (row["start_offset"], row["end_offset"]) if row.get("selection") else None
+        verify_operative(receipt, path, span=span)
+        return
     opinion = receipt["reading"]
     answer = {"label": opinion["label"], "reason": opinion["reader_reason"], "evidence": [
         {"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
@@ -233,8 +261,10 @@ def unread_ranges(windows, offsets):
              "start_offset": start, "end_offset": end} for start, end in result]
 
 
-def verify_request(receipt, row, text, source, method):
-    verify_receipt(receipt, row, text, source, method)
+def verify_request(receipt, row, text, source, method, *, path=None):
+    verify_receipt(receipt, row, text, source, method, path=path)
+    if method["reading_protocol"] == CHECKED:
+        return
     protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
     if protocol != method["reading_protocol"]:
         raise IdentityError("Window reading profile differs from this scan.")
@@ -273,7 +303,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
-    if protocol not in reader.READING_PROFILES.values():
+    if protocol not in SCAN_PROFILES.values():
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
@@ -289,6 +319,13 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     options = dict(reader.OPTIONS)
     if gpu_layers is not None:
         options["num_gpu"] = gpu_layers
+    checked_local = protocol == CHECKED and backend is None
+    if protocol == CHECKED:
+        options.pop("num_predict")
+        if backend is None:
+            backend = mb.OllamaBackend(model, port, options=options)
+        if backend.identity().get("location") != "local":
+            raise ValueError("Checked evidence requires a local model or its sealed local records.")
     method = {"runtime": "Ollama", "model": model, "model_digest": None, "version": None,
               "component_id": component, "component": reader.COMPONENTS[component][1], "options": options,
               "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
@@ -299,6 +336,10 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
               "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
     if backend is not None:
         method.update(_backend_method(backend))
+    if protocol == CHECKED:
+        for field in ("system_prompt_sha256", "answer_schema_sha256"):
+            del method[field]  # Each request has a component- and source-dependent prompt and schema.
+        method.update(script_sha256=sha256_file(Path(checked.__file__)), checked_pipeline=checked_pipeline())
     if split_long_lines:
         method["long_line_policy"] = "character-ranges-v1"
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
@@ -361,7 +402,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         if resume_from is not None:
             previous, recovery["previous_scan_sha256"] = previous_readings(Path(resume_from), path, source, method)
         if checkpoint is not None:
-            checkpoint.bind(source, method)
+            checkpoint.bind(source, method, compatible_wrappers=() if protocol == CHECKED else PRE_CHECKED_WRAPPERS)
     recovering = checkpoint is not None or resume_from is not None or refine_from is not None
     for row in windows:
         if row["status"] == "withheld":
@@ -375,7 +416,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         attempted += 1
         number = row["window_id"]
         def check(candidate):
-            verify_request(candidate, row, text, source, method)
+            verify_request(candidate, row, text, source, method, path=path)
 
         receipt = checkpoint.get(number, check) if checkpoint is not None else None
         if receipt is not None:
@@ -397,11 +438,14 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             progress(row, len(windows), "reading")
         try:
             extra = {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
-            if backend is not None:
+            if protocol == CHECKED:
+                receipt = checked.read_with_backend(path, component, backend, row["start_line"], row["end_line"],
+                                                    context=True, bind_evidence=True, **extra)
+            elif backend is not None:
                 receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol, **extra)
             else:
                 receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol, **extra)
-            verify_request(receipt, row, text, source, method)
+            verify_request(receipt, row, text, source, method, path=path)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
             blocked = str(exc)
@@ -420,9 +464,12 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     try:
         if sha256_file(path) != source_hash:
             raise IdentityError("Original source bytes changed during the scan.")
-        if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
+        implementation = checked if protocol == CHECKED else reader
+        if (sha256_file(Path(implementation.__file__)) != method["script_sha256"] or
+                sha256_file(Path(__file__)) != method["scanner_sha256"] or
+                protocol == CHECKED and checked_pipeline() != method["checked_pipeline"]):
             raise IdentityError("Reader or scanner code changed during the scan.")
-        if pinned is not None and (_pinned(backend) if backend is not None else runtime_identity(port, model)) != pinned:
+        if pinned is not None and (_pinned(backend) if backend is not None and not checked_local else runtime_identity(port, model)) != pinned:
             raise IdentityError("Installed model digest or runtime version changed during the scan.")
     except READ_ERRORS as exc:
         report["integrity_errors"].append(str(exc))
@@ -464,7 +511,7 @@ def main(argv=None):
                         help="Reuse verified completed windows from an earlier JSON scan of this source")
     parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
     parser.add_argument("--port", type=int, default=11434)
-    parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
+    parser.add_argument("--reading-profile", choices=SCAN_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
     from scripts import laif_model_backend
@@ -490,6 +537,8 @@ def main(argv=None):
                   file=sys.stderr, flush=True)
 
         progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
+        if args.reading_profile == "checked-evidence" and args.backend == "cloud":
+            raise ValueError("Checked evidence requires a local model or its sealed local records.")
         backend = None
         if args.backend != "ollama" or args.records:
             options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
@@ -504,7 +553,7 @@ def main(argv=None):
             if split is None and checkpoint:
                 split = checkpoint.saved_long_line_policy()
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
-                          args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                          args.max_windows, args.gpu_layers, SCAN_PROFILES[args.reading_profile],
                           checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend,
                           split_long_lines=split is not False)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")

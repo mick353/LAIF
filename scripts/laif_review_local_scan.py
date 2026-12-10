@@ -15,7 +15,7 @@ from scripts import laif_scan_local_readings as scanner
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_review_local_reading import display
 
-LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording",
+LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording", "REVIEW": "source review required",
           "MIXED": "both directions", "UNRESOLVED": "unresolved"}
 ATTEMPTED = {"read", "identity_mismatch", "failed"}
 
@@ -25,7 +25,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify_windows(record, text, planned):
+def verify_windows(record, text, planned, path):
     rows, method = record["windows"], record["method"]
     require(len(rows) == len(planned), "Saved window count differs from the source plan.")
     attempted = 0
@@ -59,7 +59,9 @@ def verify_windows(record, text, planned):
                     f"Window {wid} has an inconsistent unread record.")
             continue
         receipt = row["receipt"]
-        scanner.verify_receipt(receipt, row, text, record["source"], method)
+        scanner.verify_receipt(receipt, row, text, record["source"], method, path=path)
+        if method.get("reading_protocol") == scanner.CHECKED:
+            continue
         passage = text[row["start_offset"]:row["end_offset"]]
         protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
         protocols.add(protocol)
@@ -81,9 +83,15 @@ def verify(record, path):
             "Scan component differs from its recorded method or rubric.")
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
     protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
-    require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
-            method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)) and method["max_overlap_lines"] == 1,
-            "Unsupported prompt, answer schema or window method.")
+    require(method["max_overlap_lines"] == 1, "Unsupported window overlap.")
+    if protocol == scanner.CHECKED:
+        require(method["checked_pipeline"] == scanner.checked_pipeline() and method["location"] == "local" and
+                method["script_sha256"] == method["checked_pipeline"][scanner.checked.__name__],
+                "Checked reading implementation or model location differs from the recorded method.")
+    else:
+        require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
+                method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)),
+                "Unsupported prompt or answer schema.")
     require(source["source_sha256"] == scanner.sha256_file(path) and source["source_bytes"] == path.stat().st_size
             and source["extractor"] == "builtin", "Original source bytes or extraction method differ.")
     require(isinstance(record["integrity_errors"], list) and
@@ -106,7 +114,7 @@ def verify(record, path):
         planned = scanner.refine_windows(text, offsets, planned, ids)
     require(source["extracted_lines"] == len(offsets) - 1 and source["extracted_code_points"] == len(text),
             "Source dimensions differ.")
-    attempted = verify_windows(record, text, planned)
+    attempted = verify_windows(record, text, planned, path)
     states = Counter(row["status"] for row in rows)
     labels = Counter(row["receipt"]["reading"]["label"] for row in rows if row["status"] == "read")
     complete = bool(rows) and states["read"] == len(rows) and not record["integrity_errors"]
@@ -154,7 +162,10 @@ def review(record, path, window=None):
         elif not errors:
             opinion = row["receipt"]["reading"]
             lines.append("Provisional reading: " + LABELS[opinion["label"]])
-            lines.append("Model explanation: " + opinion["reader_reason"])
+            if opinion["label"] == "REVIEW":
+                lines.append("Source check needed: " + opinion["review_cause"])
+            else:
+                lines.append("Model explanation: " + opinion["reader_reason"])
             for witness in opinion["witnesses"]:
                 lines.append(f"{LABELS[witness['direction']]} | line {witness['extracted_line']}")
                 lines.extend("  " + line for line in witness["exact_quote"].split("\n"))

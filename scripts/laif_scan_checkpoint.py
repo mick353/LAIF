@@ -21,9 +21,10 @@ class Checkpoint:
             return None
         return json.loads(prior[0])["method"].get("long_line_policy") == "character-ranges-v1"
 
-    def bind(self, source, method):
+    def bind(self, source, method, *, compatible_wrappers=()):
         # The attempt cap affects the selected work, never the actual model request.
-        identity = encoded({"source": source, "method": {k: v for k, v in method.items() if k != "max_windows"}})
+        saved_method = {k: v for k, v in method.items() if k != "max_windows"}
+        identity = encoded({"source": source, "method": saved_method})
         previous = self.db.execute("SELECT identity FROM scan WHERE id = 1").fetchone()
         if previous is None:
             if self.db.execute("SELECT 1 FROM receipts LIMIT 1").fetchone():
@@ -31,6 +32,11 @@ class Checkpoint:
             self.db.execute("INSERT INTO scan VALUES (1, ?)", (identity,))
             self.db.commit()
         elif previous[0] != identity:
+            # A known wrapper-only upgrade preserves every source and reader setting.
+            # Keep the checkpoint's original identity; get() still independently verifies each receipt.
+            if any(previous[0] == encoded({"source": source, "method": {**saved_method, "scanner_sha256": prior}})
+                   for prior in compatible_wrappers):
+                return
             raise ValueError("Checkpoint source, model, runtime, or scan settings differ. "
                              "Use the original settings or choose a new checkpoint file.")
 

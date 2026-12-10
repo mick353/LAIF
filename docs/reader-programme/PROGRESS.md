@@ -55,6 +55,8 @@ The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
 This closes a coverage failure independently of the semantic research in #215.
 
+The stacked checked-document candidate exposes the optional checked passage method in whole-document planning, reading and offline replay. A complete published UK dismissal snapshot gave one provisional equal-treatment quotation at characters 290–618 under both one-window and four-window plans. Both runs replayed exactly. These runs test coverage and source binding. The step 4 interpretation marks remain open.
+
 PC source review can show the original lines outside a saved passage and
 identify a clearly bounded section incorporated by reference. The saved
 opinion keeps its original request and conclusion.
@@ -77,6 +79,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | P1 Structure | Partly implemented | The PC structure trace locates headings, printed items and Word paragraphs with a directly declared, verified list instance and level. The Word trace recovered both governing paragraphs around an unchanged quotation and original offset. Style-inherited numbering, rendered labels, unmarked captions and visual PDF hierarchy remain open. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
+| P3 checked document reading | In review | Local window raw answers, input ranges and findings verified on offline document replay. |
 | P3 backend interface | Done for the single-passage reader (#185); opt-in cloud adapter added for reader v2 (D2) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
@@ -97,6 +100,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+Review the stacked optional whole-document integration separately from the reader's measured accuracy. The evidence default and the D1 freeze still follow the programme below.
 
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
@@ -259,3 +264,4 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-10 | Codex, PC | Draft #215 compared clause-level citations and the prior reader on 113 inputs each. All eight offline replays matched. Both solved eight of twelve complete synthetic pairs. Round 1 favoured the prior reader, 51/60 versus 48/60. | Context and object errors remain. No freeze or deployment. | codex/reader-evidence-selection-20261208 |
 
 | 2026-12-10 | Codex, Windows | Bound claims to exact original evidence and exercised the checked PC workflow. On published R1 53/60 matched, with 5/42 wrong firm, on D 16/18 and on E 11/11. The set of 21 complete authored documents reached 21/21. Four original-source excerpt reads reproduced; one remains wrong. | Optional passage review and document integration have separate owners. No default deployment or round-2 score. | codex/reader-evidence-selection-20261208 |
+| 2026-12-10 | Codex, PC integration | Whole-document checked reading reproduced the same single quotation through one and four source-bound windows on one complete public source. Interrupted stub scans reused verified windows and retained analytic review reasons. | Review the optional PC integration. D1 remains unmet. | codex/checked-document-20261210 |

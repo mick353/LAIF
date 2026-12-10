@@ -23,10 +23,10 @@ SCHEMA = "laif.document-reading-plan.v1"
 ARCHIVE_NAME = re.compile(r"attempt-[0-9]{6}\.json")
 
 
-def discover(original, components, window_bytes, *, split_long_lines=False):
+def discover(original, components, window_bytes, *, split_long_lines=False, protocol=None):
     text, manifest = source(original)
     windows, _ = scanner.plan_windows(text, window_bytes, split_long_lines=split_long_lines)
-    return text, manifest, {
+    inventory = {
         "original_sha256": manifest["source_sha256"],
         "extracted_text_sha256": manifest["extracted_text_sha256"],
         "extractor": manifest["backend"],
@@ -37,6 +37,10 @@ def discover(original, components, window_bytes, *, split_long_lines=False):
         "original_units_without_text": [u["location"] for u in manifest["units"] if u["start"] is None],
         "extraction_limitations": manifest["limitations"],
     }
+    if protocol == scanner.CHECKED:
+        inventory["initial_readings_if_all_readable_windows_attempted"] = inventory.pop("model_calls_if_all_readable_windows_attempted")
+        inventory["additional_calls"] = "Mixed clauses and positive equal-treatment or exception claims can require additional local readings."
+    return text, manifest, inventory
 
 
 def select(ids):
@@ -45,7 +49,8 @@ def select(ids):
 
 def bind(original, folder, components, window_bytes, config=None):
     text, manifest, inventory = discover(original, components, window_bytes,
-                                          split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1")
+                                          split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1",
+                                          protocol=(config or {}).get("protocol"))
     # For native and plain-text inputs the scanner receives the same
     # frozen UTF-8 representation against which locations were mapped.
     located_text = folder / "source.txt"
@@ -85,6 +90,8 @@ def read_verified(raw, path, plan, component, previous_file=None):
         raise ValueError("The receipt belongs to a different long-line plan.")
     expected = {"model": config["model"], "reading_protocol": config["protocol"],
                 "window_bytes": plan["window_bytes"], "options": config["options"], "max_windows": None}
+    if config["protocol"] == scanner.CHECKED:
+        expected["checked_pipeline"] = config["checked_pipeline"]
     if receipt["component_id"] != component or any(method[key] != value for key, value in expected.items()):
         raise ValueError("The receipt belongs to a different component, plan or reader configuration.")
     # A pre-runtime refusal has no model identity and cannot contribute evidence.
@@ -143,9 +150,13 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
         raise ValueError("Port must be 1–65535 and GPU layers must be 0–999.")
     options = dict(reader.OPTIONS)
+    if protocol == scanner.CHECKED:
+        options.pop("num_predict")
     if gpu_layers is not None:
         options["num_gpu"] = gpu_layers
     config = {"model": model, "runtime": scanner.runtime_identity(port, model), "options": options, "protocol": protocol}
+    if protocol == scanner.CHECKED:
+        config["checked_pipeline"] = scanner.checked_pipeline()
     if split_long_lines:
         config["long_line_policy"] = "character-ranges-v1"
     plan, path = bind(original, folder, components, window_bytes, config)
@@ -240,6 +251,12 @@ def replay(original, folder):
         row.update(status=record["status"], witness_count=len(quotes), window_opinion_counts=outcomes,
                    windows=record["coverage"], receipt=record_path.relative_to(folder).as_posix(),
                    receipt_sha256=reader.sha(raw))
+        if plan["config"]["protocol"] == scanner.CHECKED:
+            row["windows_requiring_source_review"] = [
+                {"window_id": w["window_id"], "start_offset": w["start_offset"], "end_offset": w["end_offset"],
+                 "reason": w["receipt"]["reading"]["review_cause"]}
+                for w in record["windows"] if w["status"] == "read" and w["receipt"]["reading"]["label"] == "REVIEW"
+            ]
         if "refined_windows" in record["method"]:
             history = record["processing_history"]
             row["evidence_recovery"] = {"original_receipt": parent_file.relative_to(folder).as_posix(),
@@ -275,6 +292,8 @@ def main(argv=None):
         if name != "replay":
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS,
                              help="Read selected components; omit to read all")
+            sub.add_argument("--reading-profile", choices=scanner.SCAN_PROFILES, default="standard",
+                             help="checked-evidence checks what each positive equality or exception provision actually establishes")
             sub.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES)
         if name != "plan":
             sub.add_argument("folder", type=Path, help="New or matching local reading folder")
@@ -282,7 +301,6 @@ def main(argv=None):
             sub.add_argument("--model", required=True, help="Installed local Ollama model tag")
             sub.add_argument("--port", type=int, default=11434)
             sub.add_argument("--gpu-layers", type=int)
-            sub.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
     for action in ("consult", "consult-replay"):
         sub = actions.add_parser(action, help="Read and challenge a document-level interpretation")
         sub.add_argument("original", type=Path)
@@ -335,13 +353,14 @@ def main(argv=None):
         else:
             selected = select(args.component)
             if args.action == "plan":
-                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True)
+                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True,
+                                        protocol=scanner.SCAN_PROFILES[args.reading_profile])
             else:
                 saved_plan = args.folder / "plan.json"
                 split = (not saved_plan.exists() or
                          json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
                 result = run(args.original, args.folder, selected, args.model, args.port,
-                             args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                             args.window_bytes, args.gpu_layers, scanner.SCAN_PROFILES[args.reading_profile],
                              split_long_lines=split, recover_invalid=True)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")

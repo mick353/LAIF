@@ -384,6 +384,16 @@ py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/poli
 py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
 ```
 
+For a whole-document research reading with the optional source checks, select a component and use a fresh evidence folder:
+
+```powershell
+py -3 -X utf8 scripts/laif_read_document.py plan policy.docx --component Q2.2 --reading-profile checked-evidence
+py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/policy-checked --component Q2.2 --reading-profile checked-evidence --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-checked
+```
+
+The plan counts initial readings. Testing both sides of mixed wording or checking a positive equality or exception claim can require additional requests to the installed local model. The result lists the window opinions, the original locations of their evidence, unread ranges and completed windows that need a source review. An explicit finding in one window and a contrary finding elsewhere are separate claims to inspect. Successful coverage records which passages the reader processed. The measured reader still makes interpretation errors.
+
 The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
 If a model answer has untraceable quotations or claims both directions while
