@@ -156,6 +156,8 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
                     remaining -= size
             data = json.loads(prompt)
             provisions = []
+            group_sources = []
+            inline_bytes = 0
             previous = None
             for segment, (start, _) in zip(data.pop("segments"), sentences.segments(passage), strict=True):
                 line = source["start_line"] + passage.count("\n", 0, start)
@@ -168,8 +170,20 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
                     if missing:
                         group["unavailable_context"] = missing
                     provisions.append(group)
+                    group_sources.append((parents, targets))
+                    inline_bytes += sum(len(t.encode()) for key in ("introduction", "incorporated_provision")
+                                        for t in group.get(key, ()))
                     previous = key
                 provisions[-1]["numbered_items"].append(segment)
+            if inline_bytes + len(passage.encode()) > base.MAX_SOURCE_BYTES:
+                # Preserve the original order and display a repeatedly cited source line once.
+                rows = {**context_rows, **references}
+                data["context_by_line"] = {str(row["line"]): row["text"] for row in rows.values()}
+                for group, (parents, targets) in zip(provisions, group_sources, strict=True):
+                    group.pop("introduction")
+                    group.pop("incorporated_provision", None)
+                    group["introduction_line_numbers"] = [rows[n]["line"] for n in parents]
+                    group["incorporated_line_numbers"] = [rows[n]["line"] for n in targets]
             data["source_provisions"] = provisions
             prompt = base.encoded(data).decode()
             instruction = ("For each numbered item read its introduction and the item as ONE grammatical "
@@ -181,6 +195,8 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
                            "within the scope of the reference. In your binding statement first explain what "
                            "the complete provision actually says, naming its actual participants and object.\n"
                            + instruction)
+            if "context_by_line" in data:
+                instruction += "\nResolve introduction and incorporated line numbers against context_by_line before reading the item."
             schema = {**schema, "properties": {"binding": {"type": "string", "maxLength": 700}, **schema["properties"]},
                       "required": ["binding", *schema["required"]]}
     if typed:

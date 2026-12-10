@@ -13,6 +13,27 @@ from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_large_repeated_reference_is_presented_once_without_losing_the_link(self):
+        wording = "The minister may reverse a decision. " * 12
+        text = ("# Section 1\nApply section 2 of this act.\nThe file is retained.\n"
+                "Apply section 2 of this act.\n# Section 2\n" + wording.strip())
+        def respond(body):
+            prompt = json.loads(body["messages"][1]["content"])
+            self.assertEqual(prompt["context_by_line"]["6"], wording.strip())
+            self.assertEqual(body["messages"][1]["content"].count(wording.strip()), 1)
+            self.assertEqual([g["incorporated_line_numbers"] for g in prompt["source_provisions"]],
+                             [[5, 6], [], [5, 6]])
+            return json.dumps({"binding": "The minister may reverse a decision.", "provides": [1],
+                               "rules_out": [], "reason": "The incorporated provision grants the power."})
+        server = StubServer(content=respond)
+        self.addCleanup(server.close)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(operative.base, "MAX_SOURCE_BYTES", 650):
+            path = Path(tmp) / "policy.md"
+            path.write_text(text, encoding="utf-8")
+            result = operative.read_with_backend(path, "Q3.0", mb.LocalServerBackend(server.url, "stub-model"),
+                                                 2, 4, context=True)
+            self.assertEqual(result["reading"]["label"], "EXPLICIT")
+
     def test_verified_local_reuse_only_generates_new_requests_and_replays_standalone(self):
         server = StubServer(content="{}")
         self.addCleanup(server.close)

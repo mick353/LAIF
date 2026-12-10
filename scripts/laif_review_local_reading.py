@@ -128,15 +128,21 @@ def review(record, path, dossier=None):
             raise ValueError("The dossier has a different set of components for this criterion.")
         lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
     lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]]])
+    audit = record if record["schema"] == operative.RECEIPT_SCHEMA else {}
     if opinion["label"] == "REVIEW":
         lines.append(opinion["review_cause"])
     else:
         lines.append("Model explanation: " + opinion["reader_reason"])
+        scope = audit.get("model_scope_reading")
+        if scope and scope.strip() != opinion["reader_reason"].strip():
+            lines.append("Model's account of the parties and action: " + scope)
+    locations = {}
     for field, title in (("governing_context", "Governing words from the document"),
                          ("referenced_context", "Referenced provisions from the document")):
-        if record.get(field):
-            lines.extend(["", title, *(f"  Line {row['line']}  {row['text']}" for row in record[field])])
-    for number, gaps in record.get("unresolved_internal_references", {}).items():
+        if audit.get(field):
+            lines.extend(["", title, *(f"  Line {row['line']}  {row['text']}" for row in audit[field])])
+            locations.update((row["start"], row["line"]) for row in audit[field])
+    for number, gaps in audit.get("unresolved_internal_references", {}).items():
         for gap in gaps:
             detail = gap["reason"] if "reason" in gap else f"{gap['matches']} matching provisions"
             lines.append(f"  Check line {number} — {gap.get('label', gap.get('context', 'reference'))} ({detail})")
@@ -144,6 +150,10 @@ def review(record, path, dossier=None):
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
+        linked = sorted({locations[n] for key in ("governed_by_offsets", "references_offsets")
+                         for n in item.get(key, [])})
+        if linked:
+            lines.append("  Read this quotation with source lines " + ", ".join(map(str, linked)) + ".")
         lines.extend(review_cues(cid, item, source_lines))
     if record["schema"] != operative.RECEIPT_SCHEMA:
         lines.extend(outside_passage(text, saved["start_line"], saved["end_line"]))
