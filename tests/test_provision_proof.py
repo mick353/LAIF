@@ -79,7 +79,9 @@ class PerProvisionEvidenceTests(unittest.TestCase):
         backend = ProofReplies([{"value": 7}])
         unique = bench.DistinctRequests(backend)
         args = ("test", "same source", {}, 10)
-        self.assertEqual(unique.generate(*args), unique.generate(*args))
+        first = unique.generate(*args)
+        self.assertEqual(first['text'], '{"value": 7}')
+        self.assertEqual(unique.generate(*args), first)
         backend.identity = lambda: {"model_digest": "changed"}
         with self.assertRaisesRegex(BackendError, "identity changed"):
             unique.generate(*args)
