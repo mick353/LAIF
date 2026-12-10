@@ -11,7 +11,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
-from scripts.laif_governing_context import trace
+from scripts.laif_governing_context import relative_reference_uses, trace
+from scripts.laif_reading_structure import structure
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
 
@@ -23,7 +24,8 @@ def display(value):
 
 
 def outside_passage(text, first, last, span=None):
-    parents, _, references, _, gaps = trace(text, first, last, span=span)
+    nodes = structure(text, [])
+    parents, _, references, _, gaps = trace(text, first, last, span=span, nodes=nodes)
     lines = []
     for title, rows in (("Headings and introductions", parents), ("Referenced provisions", references)):
         if not rows:
@@ -39,6 +41,28 @@ def outside_passage(text, first, last, span=None):
         for problem in problems:
             lines.append(f"  Check the reference to {problem['label']} on line {number} "
                          f"({problem['matches']} matching provisions).")
+    displayed = set()
+    for use in relative_reference_uses(text, first, last, span=span, nodes=nodes):
+        label = f"  Line {use['line']} refers to “{use['text']}”."
+        if "reason" in use:
+            lines.append(f"{label} {use['reason']} Open the original to check the reference.")
+            continue
+        section = use["section"]
+        begin, end = section["first_line"], section["last_line"]
+        lines.append(f"{label} In the source outline, {section['heading']} covers extracted lines {begin}–{end}.")
+        if section["start"] in displayed:
+            continue
+        displayed.add(section["start"])
+        if len(text[section["start"]:section["end"]].encode()) > reader.MAX_SOURCE_BYTES:
+            lines.append(f"  Open lines {begin}–{end} in the original to read the full section.")
+        else:
+            selected_start, selected_end = span or (0, len(text))
+            for row in nodes:
+                if not begin <= row["line"] <= end or row["start"] in parents or row["start"] in references:
+                    continue
+                if first <= row["line"] <= last and selected_start <= row["start"] and row["end"] <= selected_end:
+                    continue
+                lines.append(f"  Line {row['line']}  {row['text']}")
     if lines:
         return ["", "Source context for your review", "The saved model reading used the selected passage.", *lines]
     return []

@@ -42,8 +42,9 @@ The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
 This closes a coverage failure independently of the semantic research in #215.
 
-PC source review can show the original lines outside a saved passage to
-the reviewer. The saved opinion keeps its original request and conclusion.
+PC source review can show the original lines outside a saved passage and
+identify a clearly bounded section incorporated by reference. The saved
+opinion keeps its original request and conclusion.
 Reader accuracy and D1 qualification remain with draft #215.
 
 ## Historical phase snapshot
@@ -84,6 +85,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 ## Next actions
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
+- [x] Show enclosing section references and unresolved relative references in offline passage review.
 
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
@@ -165,6 +167,12 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. Offline PC review traced “this section” in the NHS
+DTAC source at extracted line 152 to lines 150–169. On the EU AI Act extract
+at line 3009 and Australia's responsible-use policy extract at line 342, the
+outline left the section boundary unresolved. These checks concern source
+navigation. Reader predictions and D1 qualification remain with draft #215.
 
 10 December 2026, Codex. The whole-document PC command now retries eligible
 quotation failures at up to two successively smaller scopes. Repeating a partial recovery
