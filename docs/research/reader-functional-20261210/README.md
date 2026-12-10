@@ -162,6 +162,20 @@ previously correct label became incorrect on this round. The number of
 decisive cases with the required reference evidence stayed at 35/42. These
 figures distinguish withdrawing unsupported assertions from recovering
 previously missed provisions.
+
+The three published packets exercise 12 of the PC reader's 24 component
+questions. For the power to revise a decision (Q3.0), 20 of 21 labels matched
+and none of 12 firm answers was wrong. For justified exceptions (Q2.2), six
+of eight labels matched and two of seven firm answers were wrong. The
+numerical receipt gives the per-packet counts for every component, including
+those with zero observations. Sparse counts cannot establish proficiency.
+We registered four new authored cases for each of the other twelve components,
+including operating limits, escalation, calibration and accountability of
+governance bodies. Both readers returned all 48 expected labels with no holds
+and no wrong firm answers in 36 firm judgments. The cases use direct
+wording and test coverage of the rubric. They establish neither performance
+on published material for these components nor an improvement over the earlier
+reader. [Registered component families](additional-components.jsonl)
 The [reference audit](REFERENCE_AUDIT.md) compares all seven misses with
 28 correctly read passages from the same components. The
 [original-source trial](CONTEXT_TRIAL.md) separately tests whether showing
@@ -173,6 +187,14 @@ H043 correctly remained positive, and H045 incorrectly remained positive.
 Offline review rejected altered source bytes and shifted character ranges
 for all four. This test demonstrates which passage the reader used, including
 when it interpreted that passage incorrectly.
+
+On three further published development packets, the checked reader got 58/85
+right against 61/85 for the earlier reader. Three earlier correct readings
+regressed and none of its mistakes was corrected. Wrong firm answers fell
+from 21/67 to 18/61. None of the 57 passages was identical to a round-one,
+D or E input. The additional packets use older reference labels and some
+source families overlap. They provide direct evidence against claiming a
+general improvement in publication accuracy. [Transfer audit](ABC_TRANSFER.md)
 
 We separately tested a procedure that examines every item and a procedure
 that looks for the affected party in a proposed denial. The item inventory

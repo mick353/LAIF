@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from scripts.laif_model_backend import ReplayBackend
+from scripts.laif_local_read import COMPONENTS
 
 
 def read(path):
@@ -48,7 +49,7 @@ def main():
     ap.add_argument("previous", type=Path)
     ap.add_argument("--output", type=Path, help="Write a UTF-8, LF-terminated numerical receipt")
     args = ap.parse_args()
-    result = {"packets": {}, "document_checks": {}}
+    result = {"packets": {}, "document_checks": {}, "checked_by_component": {}}
     rates = ("exact_match_rate", "wrong_firm_rate", "decisive_recall", "grounded_decisive_rate",
              "not_stated_precision", "review_rate", "unavailable_rate", "exact_quote_rate")
     for group in ("r1", "d", "e", "pairs"):
@@ -114,6 +115,15 @@ def main():
                 runs[name]["options"] = identity["options"]
             if name in ("mixed_recovery", "entailment", "relations"):
                 proposals[name] = rows
+            if name == "checked" and group in ("r1", "d", "e"):
+                for component in sorted(COMPONENTS):
+                    selected = [r for r in rows if r["component"] == component]
+                    firm = [r for r in selected if r["predicted"] in ("EXPLICIT", "CONTRARY", "MIXED")]
+                    result["checked_by_component"].setdefault(component, {})[group] = {
+                        "exact": [sum(r["match"] for r in selected), len(selected)],
+                        "wrong_firm": [sum(r["wrong_firm"] for r in firm), len(firm)],
+                        "grounded_decisive": [sum(r["grounded"] for r in selected),
+                                             sum(r["expected"] != "UNRESOLVED" for r in selected)]}
             if group == "pairs":
                 by_pair = defaultdict(list)
                 for row in rows:
@@ -216,6 +226,26 @@ def main():
                 raise ValueError(f"Full document scope check changed in {folder}.")
         result["document_checks"][folder] = {group: [sum(r["expected"] == r["proof"] for r in rows if r["group"] == group),
                                                     sum(r["group"] == group for r in rows)] for group in ("document", "transfer")}
+    families = [json.loads(line)["component"] for line in (here / "additional-components.jsonl").read_bytes().splitlines()]
+    untested = {key for key, groups in result["checked_by_component"].items()
+                if all(counts["exact"][1] == 0 for counts in groups.values())}
+    if set(families) != untested or len(families) != len(untested):
+        raise ValueError("The authored component check differs from the unmeasured components.")
+    packet = (args.run / "component-families/packet.json").read_bytes()
+    family_runs = {}
+    for name in ("original", "checked"):
+        prefix = "other-components-" + name
+        scores = read(args.run / (prefix + "-ollama.json"))
+        replay = (args.run / (prefix + "-replay.jsonl")).read_bytes()
+        if (scores != read(args.run / (prefix + "-replay.json")) or scores["packet_sha256"] != sha(packet)
+                or replay != (args.run / (prefix + "-ollama.jsonl")).read_bytes()
+                or sha(replay) != scores["predictions_sha256"]):
+            raise ValueError("The authored component predictions do not reproduce.")
+        backend = ReplayBackend(args.run / (prefix + "-records.jsonl"))
+        family_runs[name] = {"rates": {metric: scores["summary"][metric] for metric in rates},
+                             "prediction_sha256": sha(replay), "model_digest": backend.identity()["model_digest"]}
+    result["additional_component_checks"] = {"packet_sha256": sha(packet), "components": families,
+                                             "scope": "Four authored verdict cases per component", "runs": family_runs}
     output = json.dumps(result, indent=2) + "\n"
     if args.output:
         args.output.write_bytes(output.encode("utf-8"))
