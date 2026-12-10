@@ -4,7 +4,8 @@ import re
 from scripts.laif_reading_structure import structure
 
 
-INTERNAL = re.compile(r"^\s+of\s+this\s+(?:policy|procedure|document|agreement|charter|code|instrument)\b", re.I)
+INTERNAL = re.compile(r"^\s+of\s+this\s+(?:policy|procedure|document|agreement|charter|code|instrument|act|"
+                      r"regulation|order|directive|standard|manual|protocol|constitution|handbook)\b", re.I)
 SUBPART = re.compile(r"\(([a-z0-9]+)\)", re.I)
 
 

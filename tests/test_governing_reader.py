@@ -6,12 +6,46 @@ from unittest.mock import patch
 
 from scripts import laif_model_backend as mb
 from scripts import laif_operative_evidence as operative
+from scripts import laif_relation_types as roles
 from scripts.laif_governing_context import trace
 from scripts.laif_review_local_reading import review
 from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_a_shared_sentence_requires_nonoverlapping_clauses_for_both_claims(self):
+        text = "The court may revise the award but the clerk may not revise it."
+        first = {"reason": "Authority differs by actor.", "provides": [1], "rules_out": [1]}
+        def clause(effect, quote):
+            return {"effect": effect, "segment": 1, "quote": quote, "actor": "named actor",
+                    "action_object": "revise the award", "scope": "that actor"}
+        good = [clause("provides", "The court may revise the award"),
+                clause("excludes", "the clerk may not revise it")]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "power.txt"
+            path.write_text(text, encoding="utf-8")
+            for atoms, expected in ((good, "MIXED"), (good[:1], "REVIEW"),
+                                    ([good[0], clause("excludes", text)], "REVIEW")):
+                server = StubServer(content=lambda body: json.dumps({"clauses": atoms}
+                    if "clauses" in body["response_format"]["json_schema"]["schema"]["properties"] else first))
+                self.addCleanup(server.close)
+                receipt = operative.read_grounded(path, "Q3.0", mb.LocalServerBackend(server.url, "stub-model"))
+                self.assertEqual(receipt["reading"]["label"], expected)
+                self.assertIn(expected, review(receipt, path))
+
+    def test_the_subject_and_object_must_belong_to_the_same_claim(self):
+        for component, (subject, obj) in roles.FRAMES.items():
+            fact = {"subject": subject[1], "object": obj[1], "effect": roles.EFFECTS[0],
+                    "basis": "a documented act", "items": [1]}
+            others = [{**fact, "subject": subject[2]}, {**fact, "object": obj[2]}]
+            def read(facts):
+                return roles.selection(component, {"summary": "recorded", "facts": facts}, 1)
+            self.assertEqual(read(others)["provides"], [])
+            self.assertEqual(read([fact])["provides"], [1])
+            self.assertEqual(read([{**fact, "effect": roles.EFFECTS[1]}])["rules_out"], [1])
+            with self.assertRaises(ValueError):
+                read([{**fact, "items": [True]}])
+
     def test_numbered_subparts_retain_governing_terms_and_exclude_siblings(self):
         text = ("# Section 1\nApply section 2(1)(b) of this charter.\n# Section 2\n"
                 "(1) The registrar may:\n    (a) archive the ticket;\n    (b) cancel the ticket.\n"

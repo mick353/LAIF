@@ -38,6 +38,14 @@ other D1 requirements apply. A reader still needs to pass on all three
 development packets before the round 2 freeze. The PC runbook identifies
 the completed December 6 assignment as historical.
 
+Codex owns the PC reading corrections in #215. The ordinary passage reader
+now has an experimental source-aware path with offline review. It correctly
+read 9/10 diagnostic documents and 10/11 new transfer documents, compared
+with 4/10 and 4/11 for the selected line alone. One repeated error misreads
+a common production standard as equal treatment of people. A two-step
+source interpretation passed every D1 mark on D (18/18 exact). Qualification
+requires the other registered packets. Round 2 stays sealed.
+
 ## Historical phase snapshot
 
 As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#210 are merged; reader v2 steps 1–3 are #208–#210.
@@ -78,6 +86,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [ ] Investigate how to retain governing context around a precise citation and verify which object the provision actually affects. Require cross-document transfer before advancing to the sealed round.
+- [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
+- [ ] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
 - [x] P0: Held-out replay of baseline, #151 and candidate
   ([report](../research/operative-proficiency-20261129/provision-reader/heldout/REPORT.md)).
@@ -157,6 +167,11 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex, #215. The PC can trace a selected list item to its
+actor and resolve unique incorporated subsections. Distinct exact clauses
+can support opposite effects in one sentence. D passed with the two-step
+reader. Wider accuracy checks are in progress on the existing local model.
 
 | Date | Agent | Change | Half-done | Branch @ commit |
 |---|---|---|---|---|

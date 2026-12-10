@@ -1,0 +1,80 @@
+"""Build a text-free numerical receipt from finished, disclosed development runs."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("run", type=Path)
+    ap.add_argument("previous", type=Path)
+    args = ap.parse_args()
+    result = {"packets": {}, "document_checks": {}}
+    rates = ("exact_match_rate", "wrong_firm_rate", "decisive_recall", "grounded_decisive_rate",
+             "not_stated_precision", "review_rate", "unavailable_rate", "exact_quote_rate")
+    for group in ("r1", "d", "e", "pairs"):
+        runs = {}
+        specs = [("original", args.previous, "operative-evidence"), ("clause", args.previous, "clause-scope"),
+                 ("functional", args.run, ""), ("directional", args.run, "directional"),
+                 ("mixed_recovery", args.run, "grounded"), ("entailment", args.run, "entailment"),
+                 ("relations", args.run, "relations")]
+        gold = None
+        for name, parent, stem in specs:
+            prefix = group + "-" + (stem + "-" if stem else "")
+            replay = (parent / (prefix + "replay.jsonl")).read_bytes()
+            mode = "replay" if name == "mixed_recovery" else "ollama"
+            scores = read(parent / (prefix + mode + ".json"))
+            if sha(replay) != scores["predictions_sha256"]:
+                raise ValueError(f"Prediction digest mismatch on {prefix}")
+            if mode == "ollama" and replay != (parent / (prefix + mode + ".jsonl")).read_bytes():
+                raise ValueError(f"Live and replay differ on {prefix}")
+            rows = scores["rows"]
+            identities = [(r["id"], r["component"], r["expected"]) for r in rows]
+            if gold is None:
+                gold = identities
+                original = {r["id"]: r for r in rows}
+                packet = scores["packet_sha256"]
+            if identities != gold or scores["packet_sha256"] != packet:
+                raise ValueError(f"Packet or reference labels differ for {prefix}")
+            def count(key):
+                rate = scores["summary"][key]
+                return [rate["k"], rate["n"]]
+            runs[name] = {key: count(key) for key in rates}
+            runs[name].update(criteria_met=scores["pass_marks"]["all_pass"], prediction_sha256=sha(replay),
+                              corrected=[r["id"] for r in rows if r["match"] and not original[r["id"]]["match"]],
+                              regressed=[r["id"] for r in rows if not r["match"] and original[r["id"]]["match"]])
+        result["packets"][group] = {"packet_sha256": packet, "runs": runs}
+    here = Path(__file__).resolve().parent
+    for name, fixture in (("document", "governing-cases"), ("transfer", "transfer-cases")):
+        cases = read(args.run / (name + "-results-v2.json"))
+        signed = [json.loads(s) for s in (here / (fixture + ".jsonl")).read_bytes().splitlines()]
+        if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
+            raise ValueError("Document cases differ from the preregistered expectations.")
+        result["document_checks"][fixture] = {
+            "n": len(cases), "selection_correct": sum(r["selection"] == r["expected"] for r in cases),
+            "context_correct": sum(r["context"] == r["expected"] for r in cases),
+            "context_errors": [r["id"] for r in cases if r["context"] != r["expected"]]}
+    role_rows = read(args.run / "role-tests.json")
+    for group in ("role-cases", "transfer-cases", "governing-cases"):
+        cases = [r for r in role_rows if r["set"] == group]
+        signed = [json.loads(s) for s in (here / (group + ".jsonl")).read_bytes().splitlines()]
+        if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
+            raise ValueError("Source relationship cases differ from the registered expectations.")
+        result["document_checks"].setdefault(group, {}).update(n=len(cases),
+            operative_correct=sum(r["operative"] == r["expected"] for r in cases),
+            relations_correct=sum(r["relations"] == r["expected"] for r in cases),
+            relations_errors=[r["id"] for r in cases if r["relations"] != r["expected"]])
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

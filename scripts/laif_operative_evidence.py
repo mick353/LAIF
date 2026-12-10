@@ -118,7 +118,7 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
 
 
 def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False, context=False,
-                      functional=False, resolve_mixed=False) -> dict:
+                      functional=False, resolve_mixed=False, typed=False) -> dict:
     if component not in base.COMPONENTS:
         raise ValueError("Unknown component.")
     text, passage, source = base.read_passage(path, first, last)
@@ -182,17 +182,31 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
                            + instruction)
             schema = {**schema, "properties": {"binding": {"type": "string", "maxLength": 700}, **schema["properties"]},
                       "required": ["binding", *schema["required"]]}
+    if typed:
+        from scripts import laif_relation_types as relations
+        if reviewed or functional:
+            raise ValueError("Relationship reading requires the operative evidence protocol.")
+        typed = component in relations.FRAMES
+        if typed:
+            data, schema = relations.build(component, json.loads(prompt), schema["properties"]["provides"])
+            prompt = base.encoded(data).decode()
+            instruction = relations.INSTRUCTION
     identity = backend.identity()
     first_request = {"system": instruction, "prompt": prompt, "schema": schema}
     answer, usage = read_answer(backend, first_request)
     supplied_answer = answer.copy() if isinstance(answer, dict) else answer
     binding = None
+    if typed:
+        answer = relations.selection(component, answer, len(sentences.segments(passage)))
+        binding = answer["reason"]
     if "binding" in schema["properties"]:
         binding = answer.pop("binding", None) if isinstance(answer, dict) else None
         if not isinstance(binding, str) or not binding.strip() or len(binding) > 700:
             raise ValueError("The complete provision lacks a scope reading.")
     reading = derive(answer, passage, source)
     method_protocol = "functional-evidence-v1" if functional else PROTOCOL
+    if typed:
+        method_protocol = "source-relationships-v1"
     if context:
         method_protocol += "-governing-context-v2"
     system_hash = sentences.sha(instruction.encode("utf-8"))
@@ -266,6 +280,10 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
 
 def read_grounded(path, component, backend, first=None, last=None):
     return read_with_backend(path, component, backend, first, last, resolve_mixed=True)
+
+
+def read_typed(path, component, backend, first=None, last=None):
+    return read_with_backend(path, component, backend, first, last, typed=True, resolve_mixed=True)
 
 
 
