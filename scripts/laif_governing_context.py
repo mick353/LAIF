@@ -42,7 +42,7 @@ def resolve_subpart(section, parts, text):
     return [row for row in section if row["start"] in keep or target in ancestors[row["start"]]], 1
 
 
-def trace(text, first_line, last_line):
+def trace(text, first_line, last_line, *, span=None):
     nodes = structure(text, [])
     by_offset = {node["start"]: node for node in nodes}
     contexts = {}
@@ -73,7 +73,12 @@ def trace(text, first_line, last_line):
                 continue
             seen.add(owner["start"])
             for ref in owner.get("references", []):
-                if not INTERNAL.match(text[ref["end"]:owner["end"]]):
+                limit = owner["end"]
+                if span is not None and owner is node:
+                    if ref["start"] < span[0] or ref["end"] > span[1]:
+                        continue
+                    limit = min(limit, span[1])
+                if not INTERNAL.match(text[ref["end"]:limit]):
                     continue
                 hits = ref["matching_headings"]
                 if len(hits) != 1:

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from scripts import laif_local_read as reader
-from scripts.laif_review_local_reading import DOSSIER_SCHEMA, display, review
+from scripts.laif_review_local_reading import DOSSIER_SCHEMA, display, outside_passage, review
 
 
 class ReviewLocalReadingTests(unittest.TestCase):
@@ -101,6 +101,11 @@ class ReviewLocalReadingTests(unittest.TestCase):
         self.assertNotIn("postal code", result)
         self.assertNotIn("archive", result)
         self.assertIn("EXPLICIT", result)
+
+    def test_partial_line_cannot_incorporate_a_reference_outside_the_selected_characters(self):
+        text = "The decision stands. Apply section 2 of this act.\n# Section 2\nThe board can overturn a verdict."
+        self.assertEqual(outside_passage(text, 1, 1, (0, 19)), [])
+        self.assertIn("  Line 3  The board can overturn a verdict.", outside_passage(text, 1, 1, (21, 49)))
 
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))

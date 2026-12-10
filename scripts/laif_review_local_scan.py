@@ -36,6 +36,7 @@ def verify_windows(record, text, planned):
     protocols = set()
     for expected, row in zip(planned, rows):
         wid, state = row["window_id"], row["status"]
+        require(row.get("selection") == expected.get("selection"), f"Window {wid} has a different selection method.")
         for key, value in expected.items():
             if key != "status":
                 require(reader.encoded(row[key]) == reader.encoded(value), f"Window {wid} differs from the source plan ({key}).")
@@ -98,7 +99,9 @@ def verify(record, path):
         return None
     require(source["source_sha256"] == identity and source["extracted_text_sha256"] == reader.sha(text.encode()),
             "Extracted source identity differs.")
-    planned, offsets = scanner.plan_windows(text, method["window_bytes"])
+    policy = method.get("long_line_policy")
+    require(policy in (None, "character-ranges-v1"), "Unknown long-line scanning method.")
+    planned, offsets = scanner.plan_windows(text, method["window_bytes"], split_long_lines=policy is not None)
     require(source["extracted_lines"] == len(offsets) - 1 and source["extracted_code_points"] == len(text),
             "Source dimensions differ.")
     attempted = verify_windows(record, text, planned)
@@ -131,7 +134,8 @@ def review(record, path, window=None):
     read_count = record["coverage"]["window_status_counts"].get("read", 0)
     lines.append(f"Coverage: {read_count} of {len(rows)} windows returned readings.")
     for gap in record["coverage"]["ranges_without_completed_reading"]:
-        lines.append(f"Unread extracted lines: {gap['start_line']}–{gap['end_line']}.")
+        lines.append(f"Unread extracted lines: {gap['start_line']}–{gap['end_line']}. "
+                     f"Characters {gap['start_offset']}–{gap['end_offset']} (end exclusive).")
     show = [rows[window - 1]] if window is not None else rows
     errors = record["integrity_errors"]
     if errors:
@@ -140,6 +144,9 @@ def review(record, path, window=None):
     for row in show:
         wid = row["window_id"]
         lines.extend(["", f"Window {wid} | extracted lines {row['start_line']}–{row['end_line']}"])
+        if row.get("selection") == "character-range":
+            lines.append(f"Characters {row['start_offset']}–{row['end_offset']} in the extraction (end exclusive). "
+                         "Check adjacent pieces for qualifications or exceptions.")
         if row["status"] != "read":
             lines.append(f"{row['status']}: {row['reason']}")
         elif not errors:
@@ -152,8 +159,10 @@ def review(record, path, window=None):
                 lines.extend(review_cues(record["component_id"], witness, source_lines))
         if window is not None:
             lines.append("Complete source context")
-            for idx in range(row["start_line"] - 1, row["end_line"]):
-                lines.append(f"{idx + 1:>5}  {source_lines[idx].rstrip(chr(10))}")
+            shown = text[row["start_offset"]:row["end_offset"]]
+            for number, content in enumerate(reader.source_lines(shown), row["start_line"]):
+                if content:
+                    lines.append(f"{number:>5}  {content.rstrip(chr(10))}")
     if window is None:
         lines.extend(["", "Use --window NUMBER to read the complete source context for any window."])
     lines.append("Each reading applies to the indicated passage. Unread or unresolved passages leave the question open.")

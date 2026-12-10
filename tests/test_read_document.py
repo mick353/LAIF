@@ -59,6 +59,18 @@ class WholeDocumentReading(unittest.TestCase):
         self.assertEqual(second["requested_components_completed"], 1)
         self.assertEqual(len(list((self.folder / "A.1.0").glob("attempt-*.json"))), 2)
 
+    def test_document_plan_run_and_offline_replay_accept_a_long_native_paragraph(self):
+        text = ("Background information. " * 7) + GRANT
+        docx(self.original, paragraph(text))
+        _, _, plan = document.discover(self.original, ["A.1.0"], 80, split_long_lines=True)
+        self.assertGreater(plan["readable_windows"], 1)
+        data = document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 80, 0,
+                            reader.ORIGINAL_PROTOCOL, split_long_lines=True)
+        self.assertEqual(data["status"], "REQUESTED_SCOPE_READ")
+        self.assertEqual(document.replay(self.original, self.folder), data)
+        self.assertEqual(data["components"][0]["windows"]["window_status_counts"]["read"], plan["readable_windows"])
+        self.assertIn(GRANT, str(data["components"][0]))
+
     def test_withheld_line_is_not_counted_as_read(self):
         self.original = self.root / "long.txt"
         self.original.write_text(GRANT + "\n" + "x" * 150 + "\n" + DENIAL, encoding="utf-8")

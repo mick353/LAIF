@@ -7,6 +7,7 @@ import re
 _LINE_END = re.compile(r"\r\n|[\r\n\v\f\x85\u2028\u2029]")
 _SENTENCE_END = re.compile(r"""[.!?。！？](?:["'”’)\]]*)(?:\s+|$)""")
 _SPACE = re.compile(r"\s+")
+_UNSPACED_END = re.compile(r"[。！？]")
 
 
 def _check_budget(max_bytes):
@@ -18,8 +19,8 @@ def _continuation(data, at):
     return at < len(data) and data[at] & 0xC0 == 0x80
 
 
-def blocks(text: str, max_bytes: int) -> list[tuple[int, int]]:
-    """Partition the whole source. Prefer lines, then sentences and whitespace."""
+def blocks(text: str, max_bytes: int, *, whole_tokens: bool = False) -> list[tuple[int, int]]:
+    """Partition the whole source. In whole-token mode callers flag oversized indivisible spans."""
     _check_budget(max_bytes)
     data = text.encode("utf-8")
     result = []
@@ -29,7 +30,9 @@ def blocks(text: str, max_bytes: int) -> list[tuple[int, int]]:
         while _continuation(data, end):
             end -= 1
         if end == byte_start:
-            raise ValueError("A source character exceeds the UTF-8 block budget.")
+            if not whole_tokens:
+                raise ValueError("A source character exceeds the UTF-8 block budget.")
+            end = byte_start + len(text[char_start].encode("utf-8"))
         if end == len(data):
             result.append((char_start, len(text)))
             break
@@ -37,14 +40,22 @@ def blocks(text: str, max_bytes: int) -> list[tuple[int, int]]:
             end -= 1
         chunk = data[byte_start:end].decode("utf-8")
         width = len(chunk)
-        for boundary in (_LINE_END, _SENTENCE_END, _SPACE):
+        boundaries = (_LINE_END, _SENTENCE_END, _UNSPACED_END, _SPACE) if whole_tokens else (_LINE_END, _SENTENCE_END, _SPACE)
+        for boundary in boundaries:
             last = max((m.end() for m in boundary.finditer(chunk)), default=0)
             if last:
                 width = last
                 break
+        else:
+            if whole_tokens and not chunk[-1].isspace():
+                # Leave an oversized uninterrupted token intact for the scanner to flag.
+                while char_start + width < len(text) and not text[char_start + width].isspace():
+                    width += 1
+                    if text[char_start + width - 1] in "。！？":
+                        break
         result.append((char_start, char_start + width))
+        byte_start += len(text[char_start:char_start + width].encode("utf-8"))
         char_start += width
-        byte_start += len(chunk[:width].encode("utf-8"))
     return result
 
 

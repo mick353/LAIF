@@ -53,8 +53,9 @@ def verify_operative(record, path):
         if json.loads(json.dumps(original.get(field))) != json.loads(json.dumps(record.get(field))):
             raise ValueError(f"The source or saved reading differs at {field}.")
 
-def outside_passage(text, first, last):
-    parents, _, references, _, gaps = trace(text, first, last)
+
+def outside_passage(text, first, last, span=None):
+    parents, _, references, _, gaps = trace(text, first, last, span=span)
     lines = []
     for title, rows in (("Headings and introductions", parents), ("Referenced provisions", references)):
         if not rows:
@@ -62,7 +63,7 @@ def outside_passage(text, first, last):
         lines.append(title)
         ordered = sorted(rows.values(), key=lambda r: r["start"])
         if sum(len(r["text"].encode()) for r in ordered) > reader.MAX_SOURCE_BYTES:
-            lines.append(f"  Open the original at lines {ordered[0]['line']}–{ordered[-1]['line']} "
+            lines.append(f"  Open the original at lines {ordered[0]['line']}â€“{ordered[-1]['line']} "
                          "to inspect the full source context.")
         else:
             lines.extend(f"  Line {r['line']}  {r['text']}" for r in ordered)
@@ -85,7 +86,8 @@ def review(record, path, dossier=None):
     if record["component"] != label:
         raise ValueError("The recorded component does not match the rubric.")
     saved = record["source"]
-    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
+    span = (saved["start_offset"], saved["end_offset"]) if saved.get("selection") == "character-range" else None
+    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"], span=span)
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
@@ -108,8 +110,10 @@ def review(record, path, dossier=None):
                     "MIXED": "The reader found wording in both directions. Check where each applies.",
                     "UNRESOLVED": "The reader could not settle this question from the selected passage.",
                     "REVIEW": "The evidence needs a source check before a conclusion can be drawn."}
-    lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}–{saved['end_line']}",
+    lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}â€“{saved['end_line']}",
              f"Original source SHA-256 {current['source_sha256']}"]
+    if span:
+        lines.append(f"Selected characters {span[0]}â€“{span[1]} (end exclusive)")
     if dossier is not None:
         if dossier.get("schema") != DOSSIER_SCHEMA or any(dossier["source"].get(key) != current[key]
                 for key in ("source_sha256", "extracted_text_sha256")):
@@ -127,7 +131,7 @@ def review(record, path, dossier=None):
         if [entry["component"] for entry in row["components"]] != [item[0] for item in reader.RULES[criterion]]:
             raise ValueError("The dossier has a different set of components for this criterion.")
         lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
-    lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]]])
+    lines.extend(["", f"Provisional local reading â€” {opinion['label']}", descriptions[opinion["label"]]])
     audit = record if record["schema"] == operative.RECEIPT_SCHEMA else {}
     if opinion["label"] == "REVIEW":
         lines.append(opinion["review_cause"])
@@ -145,7 +149,7 @@ def review(record, path, dossier=None):
     for number, gaps in audit.get("unresolved_internal_references", {}).items():
         for gap in gaps:
             detail = gap["reason"] if "reason" in gap else f"{gap['matches']} matching provisions"
-            lines.append(f"  Check line {number} — {gap.get('label', gap.get('context', 'reference'))} ({detail})")
+            lines.append(f"  Check line {number} â€” {gap.get('label', gap.get('context', 'reference'))} ({detail})")
     source_lines = reader.source_lines(text)
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
@@ -156,7 +160,7 @@ def review(record, path, dossier=None):
             lines.append("  Read this quotation with source lines " + ", ".join(map(str, linked)) + ".")
         lines.extend(review_cues(cid, item, source_lines))
     if record["schema"] != operative.RECEIPT_SCHEMA:
-        lines.extend(outside_passage(text, saved["start_line"], saved["end_line"]))
+        lines.extend(outside_passage(text, saved["start_line"], saved["end_line"], span))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])

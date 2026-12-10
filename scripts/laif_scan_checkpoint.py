@@ -15,6 +15,12 @@ class Checkpoint:
         self.db = db
         self.repairs = []
 
+    def saved_long_line_policy(self):
+        prior = self.db.execute("SELECT identity FROM scan WHERE id = 1").fetchone()
+        if prior is None:
+            return None
+        return json.loads(prior[0])["method"].get("long_line_policy") == "character-ranges-v1"
+
     def bind(self, source, method):
         # The attempt cap affects the selected work, never the actual model request.
         identity = encoded({"source": source, "method": {k: v for k, v in method.items() if k != "max_windows"}})
