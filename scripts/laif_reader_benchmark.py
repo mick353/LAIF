@@ -36,20 +36,38 @@ PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operativ
     path, component, backend, reviewed=True)
 
 
+def source_coordinates(text: str, digest: str):
+    """Map LF-normalised, trimmed extraction boundaries back into the original packet."""
+    if ev.sha(text.encode("utf-8")) == digest:
+        return text, range(len(text) + 1)
+    normalized = reader.normalize_text(text)
+    if ev.sha(normalized.encode("utf-8")) != digest:
+        raise ValueError("Receipt extraction does not match the packet text.")
+    pos = len(text) - len(text.lstrip())
+    boundaries = [pos]
+    for char in normalized:
+        pos += 2 if char == "\n" and text.startswith("\r\n", pos) else 1
+        boundaries.append(pos)
+    return normalized, boundaries
+
+
 def to_prediction(row: dict, text: str, receipt: dict) -> dict:
     reading = receipt["reading"]
     witnesses = []
-    use_offsets = (receipt.get("schema") in (operative.RECEIPT_SCHEMA, scope.RECEIPT_SCHEMA)
-                   and receipt["source"]["extracted_text_sha256"] == ev.sha(text.encode("utf-8")))
+    use_offsets = receipt.get("schema") in (operative.RECEIPT_SCHEMA, scope.RECEIPT_SCHEMA)
+    if use_offsets:
+        extracted, boundaries = source_coordinates(text, receipt["source"]["extracted_text_sha256"])
     for w in reading["witnesses"]:
         quote = w["exact_quote"]
         if use_offsets:
             start, end = w["start_offset"], w["end_offset"]
-            if not 0 <= start < end <= len(text) or text[start:end] != quote:
+            if not 0 <= start < end <= len(extracted) or extracted[start:end] != quote:
                 raise ValueError("Selected segment offsets do not match the packet text.")
+            start, end = boundaries[start], boundaries[end]
+            quote = text[start:end]
         else:
             start = text.find(quote)
-            # Older receipts or normalised text require a unique exact quotation.
+            # Legacy readers use unique-quote anchoring in the packet.
             if start < 0 or text.find(quote, start + 1) >= 0:
                 start = -1
         witnesses.append({"polarity": DIRECTIONS[w["direction"]], "start": start,
@@ -85,7 +103,9 @@ def main(argv=None) -> int:
     ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, *PROFILES], default="standard",
                     help="decomposed: reader v2 (separate grant and denial quotes, label derived in code); "
                          "sentences: reader v2 for small local models (two narrow questions answered with segment numbers); "
-                         "operative-evidence: one call for both directions with exact numbered evidence")
+                         "operative-evidence: one call for both directions with numbered evidence; "
+                         "operative-reviewed: second check of the chosen segments; "
+                         "clause-scope: original clause quotations with actor, object and scope")
     ap.add_argument("--predictions", type=Path, required=True, help="New JSONL file for the predictions")
     ap.add_argument("--result", type=Path, help="New JSON file for the scored result")
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
