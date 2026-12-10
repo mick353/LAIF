@@ -67,12 +67,13 @@ class LlamaServerTests(unittest.TestCase):
                          ("b123-abc", 8192, self.digest))
         self.assertIn("verified", ident["identity_basis"])
 
-    def test_known_model_has_one_pin(self):
-        model, digest = next(iter(mb.PINNED_WEIGHTS.items()))
-        backend = mb.LocalServerBackend("http://localhost:8080/v1", model)
-        self.assertEqual(backend.weights_sha256, digest)
-        with self.assertRaisesRegex(ValueError, "conflicts"):
-            mb.LocalServerBackend("http://localhost:8080/v1", model, weights_sha256="f" * 64)
+    def test_workstation_presets_require_the_same_weights(self):
+        for model in ("qwen3.8-27b-q8_0", "qwen3.8-27b-q8_0-plain"):
+            with self.subTest(model=model):
+                backend = mb.LocalServerBackend("http://localhost:8080/v1", model)
+                self.assertEqual(backend.weights_sha256, mb.WORKSTATION_GGUF_SHA256)
+                with self.assertRaisesRegex(ValueError, "conflicts"):
+                    mb.LocalServerBackend("http://localhost:8080/v1", model, weights_sha256="f" * 64)
 
     def test_unavailable_or_wrong_weights_never_send_passage(self):
         for raw in (None, "reader.gguf", "//network/share/model.gguf",
