@@ -1,5 +1,6 @@
 """Build a text-free numerical receipt from finished, disclosed development runs."""
 import argparse
+from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -26,7 +27,8 @@ def main():
         specs = [("original", args.previous, "operative-evidence"), ("clause", args.previous, "clause-scope"),
                  ("functional", args.run, ""), ("directional", args.run, "directional"),
                  ("mixed_recovery", args.run, "grounded"), ("entailment", args.run, "entailment"),
-                 ("relations", args.run, "relations")]
+                 ("relations", args.run, "relations"), ("resolution", args.run, "resolve"),
+                 ("visible_schema", args.run, "visible")]
         gold = None
         for name, parent, stem in specs:
             prefix = group + "-" + (stem + "-" if stem else "")
@@ -49,7 +51,10 @@ def main():
                 rate = scores["summary"][key]
                 return [rate["k"], rate["n"]]
             runs[name] = {key: count(key) for key in rates}
+            protocols = Counter(json.loads(line).get("method", {}).get("reading_protocol", "unavailable")
+                                for line in replay.splitlines())
             runs[name].update(criteria_met=scores["pass_marks"]["all_pass"], prediction_sha256=sha(replay),
+                              protocols=dict(protocols),
                               corrected=[r["id"] for r in rows if r["match"] and not original[r["id"]]["match"]],
                               regressed=[r["id"] for r in rows if not r["match"] and original[r["id"]]["match"]])
         result["packets"][group] = {"packet_sha256": packet, "runs": runs}
@@ -59,20 +64,30 @@ def main():
         signed = [json.loads(s) for s in (here / (fixture + ".jsonl")).read_bytes().splitlines()]
         if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
             raise ValueError("Document cases differ from the preregistered expectations.")
+        same_input = defaultdict(Counter)
+        for row in signed:
+            selected = "".join(row["source"].splitlines(keepends=True)[row["first"]-1:row["last"]])
+            same_input[row["component"], selected][row["expected"]] += 1
         result["document_checks"][fixture] = {
             "n": len(cases), "selection_correct": sum(r["selection"] == r["expected"] for r in cases),
             "context_correct": sum(r["context"] == r["expected"] for r in cases),
+            "maximum_correct_from_identical_selections_alone": sum(max(counts.values()) for counts in same_input.values()),
+            "corrected_by_context": [r["id"] for r in cases if r["selection"] != r["expected"] == r["context"]],
+            "regressed_with_context": [r["id"] for r in cases if r["selection"] == r["expected"] != r["context"]],
             "context_errors": [r["id"] for r in cases if r["context"] != r["expected"]]}
-    role_rows = read(args.run / "role-tests.json")
-    for group in ("role-cases", "transfer-cases", "governing-cases"):
-        cases = [r for r in role_rows if r["set"] == group]
-        signed = [json.loads(s) for s in (here / (group + ".jsonl")).read_bytes().splitlines()]
-        if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
-            raise ValueError("Source relationship cases differ from the registered expectations.")
-        result["document_checks"].setdefault(group, {}).update(n=len(cases),
-            operative_correct=sum(r["operative"] == r["expected"] for r in cases),
-            relations_correct=sum(r["relations"] == r["expected"] for r in cases),
-            relations_errors=[r["id"] for r in cases if r["relations"] != r["expected"]])
+    for file, version, groups in (("role-tests", "v1", ("role-cases", "transfer-cases", "governing-cases")),
+                                  ("visible-contract-diagnostic", "v2", ("role-cases", "transfer-cases", "governing-cases")),
+                                  ("visible-contract-transfer", "v2", ("contract-transfer",))):
+        role_rows = read(args.run / (file + ".json"))
+        for group in groups:
+            cases = [r for r in role_rows if r["set"] == group]
+            signed = [json.loads(s) for s in (here / (group + ".jsonl")).read_bytes().splitlines()]
+            if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
+                raise ValueError("Source relationship cases differ from the registered expectations.")
+            entry = result["document_checks"].setdefault(group, {})
+            entry.update(n=len(cases), operative_correct=sum(r["operative"] == r["expected"] for r in cases))
+            entry["relations_" + version] = {"correct": sum(r["relations"] == r["expected"] for r in cases),
+                "errors": [r["id"] for r in cases if r["relations"] != r["expected"]]}
     print(json.dumps(result, indent=2))
 
 

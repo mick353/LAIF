@@ -48,7 +48,7 @@ Select the smallest numbered source items needed. Different operative acts may u
 Neither relationship may be supplied by guessing. State the actual parties and object in your summary."""
 
 
-def build(component, data, choices):
+def build(component, data, choices, *, show_contract=False):
     first, second = FRAMES[component]
     def options(frame):
         return {"type": "string", "enum": [*frame[1:], UNKNOWN]}
@@ -61,6 +61,14 @@ def build(component, data, choices):
                              "summary": {"type": "string", "maxLength": 650}}}
     source_key = "source_provisions" if "source_provisions" in data else "segments"
     prompt = {"subject_question": first[0], "object_question": second[0], source_key: data[source_key]}
+    if show_contract:
+        prompt["target_function"] = data["component_guide"]["function"]
+        prompt["answer_format"] = schema
+        prompt["task"] = ("For each candidate act first describe its real subject, operative verb and object in basis. "
+                          "Use the subject and object options that correspond to that description. Classify effect "
+                          "relative to the target function. An adverse outcome can occur while a procedural right "
+                          "is granted. A positive outcome can occur while a procedural right is expressly refused. "
+                          "Check that your choices and final summary say the same thing.")
     return prompt, schema
 
 

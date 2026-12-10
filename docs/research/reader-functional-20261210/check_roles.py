@@ -14,6 +14,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("output", type=Path)
     ap.add_argument("cases", nargs="+", type=Path)
+    ap.add_argument("--show-contract", action="store_true")
+    ap.add_argument("--prior-operative", type=Path,
+                    help="Reuse the exact sealed comparison readings in this directory")
     args = ap.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     model = mb.OllamaBackend("qwen3.8:27b-q8_0", options={k: v for k, v in base.OPTIONS.items() if k != "num_predict"})
@@ -27,10 +30,15 @@ def main():
             for method in ("operative", "relations"):
                 prefix = args.output / (case["id"] + "-" + method)
                 records = prefix.with_suffix(".jsonl")
-                options = {"context": True, "typed": method == "relations", "resolve_mixed": True}
+                options = {"context": True, "typed": method == "relations", "resolve_mixed": True,
+                           "show_contract": args.show_contract}
                 def run(backend):
                     return reader.read_with_backend(source, case["component"], backend, case["first"], case["last"], **options)
-                live = run(mb.RecordingBackend(model, records))
+                from_prior = method == "operative" and args.prior_operative is not None
+                selected = (mb.ReuseLocalAnswers(model, [args.prior_operative / records.name]) if from_prior else model)
+                live = run(mb.RecordingBackend(selected, records))
+                if from_prior and selected.generated:
+                    raise ValueError(f"The prior comparison requests did not match {prefix.name}")
                 replay = run(mb.ReplayBackend(records))
                 for key in ("reading", "source"):
                     if live[key] != replay[key]:

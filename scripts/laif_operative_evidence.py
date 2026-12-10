@@ -118,7 +118,8 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
 
 
 def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False, context=False,
-                      functional=False, resolve_mixed=False, typed=False) -> dict:
+                      functional=False, resolve_mixed=False, typed=False, show_contract=False,
+                      show_selection_schema=False) -> dict:
     if component not in base.COMPONENTS:
         raise ValueError("Unknown component.")
     text, passage, source = base.read_passage(path, first, last)
@@ -188,9 +189,14 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
             raise ValueError("Relationship reading requires the operative evidence protocol.")
         typed = component in relations.FRAMES
         if typed:
-            data, schema = relations.build(component, json.loads(prompt), schema["properties"]["provides"])
+            data, schema = relations.build(component, json.loads(prompt), schema["properties"]["provides"],
+                                           show_contract=show_contract)
             prompt = base.encoded(data).decode()
             instruction = relations.INSTRUCTION
+    if show_selection_schema:
+        data = json.loads(prompt)
+        data["response_schema"] = schema
+        prompt = base.encoded(data).decode()
     identity = backend.identity()
     first_request = {"system": instruction, "prompt": prompt, "schema": schema}
     answer, usage = read_answer(backend, first_request)
@@ -206,7 +212,9 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
     reading = derive(answer, passage, source)
     method_protocol = "functional-evidence-v1" if functional else PROTOCOL
     if typed:
-        method_protocol = "source-relationships-v1"
+        method_protocol = "source-relationships-v2" if show_contract else "source-relationships-v1"
+    if show_selection_schema:
+        method_protocol += "-visible-schema"
     if context:
         method_protocol += "-governing-context-v2"
     system_hash = sentences.sha(instruction.encode("utf-8"))
@@ -283,7 +291,7 @@ def read_grounded(path, component, backend, first=None, last=None):
 
 
 def read_typed(path, component, backend, first=None, last=None):
-    return read_with_backend(path, component, backend, first, last, typed=True, resolve_mixed=True)
+    return read_with_backend(path, component, backend, first, last, typed=True, resolve_mixed=True, show_contract=True)
 
 
 

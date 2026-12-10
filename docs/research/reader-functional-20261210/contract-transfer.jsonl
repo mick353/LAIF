@@ -1,0 +1,10 @@
+{"id":"rail-1","component":"A.1.0","source":"After a fare concession is refused, the carrier shall tell the passenger why the application failed.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"rail-2","component":"A.1.0","source":"After a fare concession is refused, the carrier shall tell its compliance committee why the application failed.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"bakesale-1","component":"Q2.1","source":"At each fair the panel shall judge comparable stall applications by the same considerations.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"bakesale-2","component":"Q2.1","source":"At each fair the panel shall label folders for comparable stall applications in the same colour.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"expedition-1","component":"Q2.2","source":"Expedition claims filed after closing are admissible if a rescue operation delayed the claimant.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"expedition-2","component":"Q2.2","source":"Expedition claims filed after closing are admissible in appropriate cases.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"medal-1","component":"Q3.0","source":"After publication the jury may replace the winning entry with the runner-up if the winner was ineligible.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"medal-2","component":"Q3.0","source":"After publication the printer may replace the photograph of the winning entry if the image was blurred.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"tuition-1","component":"A.1.2","source":"The student may inspect the attendance entries used to set that student's tuition rebate.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"tuition-2","component":"A.1.2","source":"The finance reviewer may inspect the attendance entries used to set that student's tuition rebate.","first":1,"last":1,"expected":"UNRESOLVED"}
