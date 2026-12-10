@@ -34,6 +34,8 @@ DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in (decomposed, sentences, operative, scope)}
 PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, reviewed=True)
+PROFILES[operative.FUNCTION_PROFILE] = lambda path, component, backend: operative.read_with_backend(
+    path, component, backend, functional=True)
 
 
 def source_coordinates(text: str, digest: str):

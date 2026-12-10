@@ -320,13 +320,19 @@ def write_new(path, report):
 
 
 def main():
+    from scripts import laif_operative_evidence as operative
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
-    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
-                        help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
+    evidence_profiles = (operative.PROFILE, operative.FUNCTION_PROFILE)
+    parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
+                        help="Select a reading method. operative-evidence traces the clauses for both directions.")
+    parser.add_argument("--local-effort", choices=["low", "medium", "xhigh"],
+                        help="Use the installed model's local reasoning before selecting operative evidence")
+    parser.add_argument("--governing-context", action="store_true",
+                        help="Read selected lines with their original enclosing headings and list introductions")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
@@ -337,7 +343,11 @@ def main():
     try:
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
-        if args.backend == "ollama" and not args.records:
+        if args.local_effort and (args.reading_profile not in evidence_profiles or args.backend not in ("ollama", "replay")):
+            raise ValueError("--local-effort requires an evidence profile and local Ollama or its replay.")
+        if args.governing_context and (args.reading_profile not in evidence_profiles or args.backend == "cloud"):
+            raise ValueError("--governing-context requires an evidence profile and a local backend or replay.")
+        if args.backend == "ollama" and not args.records and args.reading_profile not in evidence_profiles:
             result = assess(args.source, args.component, args.model, args.port,
                             args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
         else:
@@ -345,8 +355,15 @@ def main():
             if args.gpu_layers is not None:
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                         READING_PROFILES[args.reading_profile])
+            if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
+                raise ValueError("Recorded thinking level differs from the requested level.")
+            if args.reading_profile in evidence_profiles:
+                result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                                     context=args.governing_context,
+                                                     functional=args.reading_profile == operative.FUNCTION_PROFILE)
+            else:
+                result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                             READING_PROFILES[args.reading_profile])
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             write_new(args.output, report)
