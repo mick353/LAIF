@@ -11,6 +11,8 @@ RELATIVE_USE = re.compile(r"\b(?:in|under|by|with|follow|apply|satisfy|observe|"
                           r"(?:requirements?|conditions?|provisions?|rules?|terms) of)\s+"
                           r"(?P<ref>this section|the preceding subsection|that paragraph)\b", re.I)
 NUMBERED_MARKDOWN_SECTION = re.compile(r"^##\s+(?:[A-Z]|\d+)[.)]\s+\S", re.I)
+POSSIBLE_SECTION = re.compile(r"^(?:#{1,6}\s+)?(?:section\s+|sec\.\s*|§\s*)"
+                              r"(?:\d+[a-z]?|[a-z]|[ivxlcdm]+)\b", re.I)
 
 
 def section_content(nodes, at):
@@ -102,8 +104,9 @@ def relative_reference_uses(text, first_line, last_line, *, span=None, nodes=Non
                 use["reason"] = "The source outline does not establish a single enclosing section."
                 continue
             section = section_content(nodes, positions[candidates[0]["start"]])
-            if any(printed_section(n) for n in section[1:]):
-                use["reason"] = "The outline contains nested section headings with uncertain boundaries."
+            if any(printed_section(n) or (n["kind"] != "literal" and POSSIBLE_SECTION.match(n["text"]))
+                   for n in section[1:]):
+                use["reason"] = "An intervening section marker makes the extent of the section uncertain."
                 continue
             use["section"] = {"first_line": section[0]["line"], "last_line": section[-1]["line"],
                               "start": section[0]["start"], "end": section[-1]["end"], "heading": section[0]["text"]}

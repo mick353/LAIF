@@ -138,6 +138,7 @@ class ReviewLocalReadingTests(unittest.TestCase):
             ("# Building code\nComply with this section.", 2),
             ("Section 2\nArticle 8\nDuties defined in this section apply.", 3),
             ("# Section 2\n## Section 3\nFees under this section are due.", 3),
+            ("Section 2 — Licences\nCheck the applicant.\nSection 3 Complaints\nPay the fee under this section.", 4),
             ("Section 2\nThe duty under this section of the other charter applies.", 2),
             ("Section 2\nThe notice quotes “comply with this section”.", 2),
             ("Section 2\nApply the preceding subsection.", 2),
