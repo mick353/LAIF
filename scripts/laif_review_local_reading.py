@@ -15,6 +15,7 @@ from scripts.laif_governing_context import relative_reference_uses, trace
 from scripts.laif_reading_structure import structure
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
+from scripts.laif_section_citations import section_sign_locations
 
 
 def display(value):
@@ -42,6 +43,18 @@ def outside_passage(text, first, last, span=None):
             lines.append(f"  Check the reference to {problem['label']} on line {number} "
                          f"({problem['matches']} matching provisions).")
     displayed = set()
+    for citation, line, start, end, matches in section_sign_locations(nodes, first, last, span):
+        location = f"  Line {line}, characters [{start}, {end}): {citation}."
+        if not matches:
+            lines.append(f"{location} No matching section heading identified in this file. "
+                         "Check the cited instrument and edition for the target text.")
+        elif len(matches) > 1:
+            sample = ", ".join(str(n) for n in matches[:5])
+            lines.append(f"{location} {len(matches)} headings share that number (lines {sample}"
+                         f"{', …' if len(matches) > 5 else ''}). Check which instrument and provision are cited.")
+        else:
+            lines.append(f"{location} A heading with that section number is on line {matches[0]}. "
+                         "Check the instrument, edition and any cited subsection there.")
     for use in relative_reference_uses(text, first, last, span=span, nodes=nodes):
         label = f"  Line {use['line']} refers to “{use['text']}”."
         if "reason" in use:
@@ -84,11 +97,9 @@ def review(record, path, dossier=None):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
     method = record["method"]
-    payload = reader.make_payload(cid, passage, method["model"], method["options"],
-                                  protocol=method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
     protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
     if (method.get("system_prompt_sha256") != reader.sha(reader.instruction_for(protocol).encode()) or
-            method.get("request_sha256") != reader.sha(reader.encoded(payload))):
+            method.get("request_sha256") != reader.expected_request_sha256(method, cid, passage, protocol)):
         raise ValueError("The recorded request does not match this source, component, model and prompt.")
     opinion = record["reading"]
     answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
