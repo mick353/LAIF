@@ -84,7 +84,7 @@ def review_component(path, assessment_path, component_id):
     if automatic["schema"] not in {"laif.automatic-criteria.v1", "laif.automatic-criteria.v2"}:
         raise ValueError("Unrecognised automatic criteria schema in the saved assessment.")
     row, part = component_row(automatic, component_id)
-    text, manifest = source(path)
+    text, manifest = source(path, include_word_lists=True)
     for record in (data["processing_metadata"], data["extraction_metadata"], assessment):
         if record["source_sha256"] != manifest["source_sha256"]:
             raise ValueError("The original file bytes do not match the saved assessment.")
