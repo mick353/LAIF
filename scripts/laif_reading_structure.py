@@ -70,7 +70,8 @@ def source_lines(text, units):
         location = unit["location"] if unit else f"Line {number}"
         expanded = raw.expandtabs(4)
         level = unit.get("outline_level") if unit and offset == unit["start"] else None
-        yield number, start, content, len(expanded) - len(expanded.lstrip()), location, level
+        native_list = unit.get("word_numbering") if unit else None
+        yield number, start, content, len(expanded) - len(expanded.lstrip()), location, level, native_list
         offset += len(raw) + 1
 
 
@@ -117,9 +118,11 @@ def attach_item(node, item, indent, items, previous):
 
 def structure(text, units):
     nodes, headings, items = [], [], []
+    word_items = []
+    unit_order = {unit["location"]: index for index, unit in enumerate(units)}
     labels, references = {}, []
     previous = previous_boundary = fence = None
-    for number, start, line, indent, location, level_hint in source_lines(text, units):
+    for number, start, line, indent, location, level_hint, native_list in source_lines(text, units):
         if not line:
             continue
         group = boundary(location)
@@ -129,6 +132,12 @@ def structure(text, units):
             # Table cell headings cannot govern another cell or the document body.
             headings[:] = [entry for entry in headings if not entry[2].startswith("Table ")]
         previous_boundary = group
+        if native_list and previous and unit_order[location] - unit_order[previous["location"]] > 1:
+            # An intervening empty or hidden paragraph may have its own numbering.
+            previous = None
+        if not native_list or not previous or (word_items and
+                word_items[-1]["word_numbering"]["instance_id"] != native_list["instance_id"]):
+            word_items.clear()
         parent = headings[-1][1] if headings else None
         node = dict(start=start, end=start + len(line), text=line, line=number,
                     location=location, kind="paragraph", parent=parent, lead_in=None)
@@ -143,13 +152,17 @@ def structure(text, units):
                 fence = marker[1]
             previous = None
             items.clear()
+            word_items.clear()
             continue
 
         title = heading(line.lstrip("\ufeff") if start == 0 else line)
         if level_hint is not None:
             title = level_hint, title[1] if title else None
         item = ITEM.match(line)
-        if title:
+        if word_items and word_items[-1]["location"] == location:
+            # A hard line break in a Word paragraph does not create another list item.
+            node["parent"] = word_items[-1]["start"]
+        elif title:
             level, label = title
             # A heading inside a table cell is local even when it has a higher rank.
             while headings and headings[-1][0] >= level and (not group.startswith("Table ") or headings[-1][2] == group):
@@ -160,6 +173,22 @@ def structure(text, units):
             if label:
                 labels.setdefault(label, []).append(start)
             items.clear()
+            word_items.clear()
+        elif native_list:
+            items.clear()
+            node.update(kind="word-list-item", word_numbering=native_list)
+            sibling = None
+            while word_items and word_items[-1]["word_numbering"]["level"] >= native_list["level"]:
+                sibling = word_items.pop()
+            if sibling and sibling["word_numbering"]["level"] == native_list["level"]:
+                node.update(parent=sibling["parent"], lead_in=sibling["lead_in"])
+            elif word_items and word_items[-1]["word_numbering"]["level"] == native_list["level"] - 1:
+                enclosing = word_items[-1]
+                node.update(parent=enclosing["start"],
+                            lead_in=enclosing["start"] if INTRO.search(enclosing["text"]) else None)
+            elif native_list["level"] == 0 and previous and previous["kind"] == "paragraph" and INTRO.search(previous["text"]):
+                node.update(parent=previous["start"], lead_in=previous["start"])
+            word_items.append(node)
         elif item:
             # Keep compound, printed labels such as "(b) (1)" at their own
             # offsets without inventing two independent passages.
@@ -201,8 +230,9 @@ def inspect(path):
                 extracted_text_sha256=manifest["extracted_text_sha256"], backend=manifest["backend"],
                 offsets="Unicode code points in normalized reading text, start inclusive and end exclusive",
                 source_units=manifest["units"], limitations=manifest["limitations"] + [
-                    "Structure follows visible line markers and documented Word outline levels. "
-                    "Unmarked captions, wrapped lines, automatic list numbering and visual PDF hierarchy may be missed.",
+                    "Structure follows visible line markers, Word outline levels and explicit Word list definitions. "
+                    "Automatic list labels have no reading-text offsets. Style-only lists, unmarked captions, "
+                    "wrapped lines and visual PDF hierarchy may be missed.",
                     "Matching headings share a printed reference label. Check the instrument, subsection and scope. "
                     "Qualification cues locate wording for review; their scope requires reading the passage.",
                 ], nodes=nodes)
