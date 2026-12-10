@@ -29,6 +29,12 @@ Token economy:
 
 ## Current handoff, 10 December 2026
 
+| Current phase | Owner | Acceptance evidence and next action |
+|---|---|---|
+| P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
+| P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
+| P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
+
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
 [#213](https://github.com/mick353/LAIF/pull/213). Reader development continues
@@ -77,12 +83,13 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | P1 Structure | Partly implemented | The PC structure trace locates headings, printed items and Word paragraphs with a directly declared, verified list instance and level. The Word trace recovered both governing paragraphs around an unchanged quotation and original offset. Style-inherited numbering, rendered labels, unmarked captions and visual PDF hierarchy remain open. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
-| P3 backend interface | Done for the single-passage reader (#185); opt-in cloud adapter added for reader v2 (D2) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
+| P3 backend interface | Local runtime migration in [#228](https://github.com/mick353/LAIF/pull/228) | The original shared backend shipped in #185. The migration candidate routes the passage, scan, whole-document and benchmark commands through local llama-server. Existing readers and saved records can be replayed offline. Live workstation acceptance is tracked above. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P4/P6 clause-level development | Evaluated in draft #215 on 10 December | Exact short quotations can separate opposing provisions within one sentence. On disclosed round 1 the new reader grounded 28/42 stated answers versus 35/42 for the earlier one-call reader. Scope qualification remains open. |
 | P6 Held-out round | Round 1 scored once on 2026-12-06: **all three readers fail D1** ([results](../research/heldout-round-1-results/README.md)) | Round 1 packet adjudicated and sealed (#198–#200). Reader configuration frozen on 2026-12-06 ([FREEZE](../research/heldout-round-1-freeze/FREEZE.md)). Primary `directed`: exact match 32/60 (0.53), stated-provision recall 17/42 (0.40), wrong firm 6/23 (0.26), not-stated precision 15/37 (0.41), exact quotes 27/27. `standard`: 30/60, recall 19/42, wrong firm 9/28. Rules baseline: 19/60, recall 1/42. MIXED recall for `directed` is 0/8. The packet is now development material. Earlier: Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
 | P6 tooling | Done (#184) | `scripts/laif_reader_eval.py` scores any reader against a sealed packet with pass marks, intervals, strata and annotator agreement ([guide](EVALUATION.md)). Reproduces the published D/E held-out counts exactly. |
+| P1 offline source navigation | Printed section citations | The review identifies exact citation positions and candidate headings. Four standard-reader records reopened offline against their original documents, retaining all four saved opinions. |
 | P7 Ship | Not started | — |
 
 - **Main gaps against the goal:**
@@ -98,6 +105,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
+
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
 - [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
@@ -106,6 +115,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
 - [x] Show enclosing section references and unresolved relative references in offline passage review.
+- [x] Reopen saved backend readings and locate printed section-sign citations, including ambiguous or missing headings, in the original source.
 
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
@@ -120,7 +130,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
-- [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
+- [ ] PC: on the installed llama.cpp build, verify default live reads, strict schema, model identity and compatibility with existing sealed records; report any differences in the paired comparison.
 - [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
@@ -155,7 +165,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   - New profile `sentences` (`scripts/laif_sentence_read.py`, protocol `sentence-choice-v5`) for small local models: the passage is split into numbered segments in code; the model answers two narrow questions (which segments provide the function, which rule it out) with segment numbers and relevance/force tags; witnesses are the exact segment text, so quotes cannot be mis-copied; the label is derived in code. On the development packets 55 of 57 round 1 gold spans and all D/E gold spans fall inside one segment. Not yet run on a real model.
 - [x] **Reader evidence selection experiment (2026-12-08):** tested one-call clause selection and a second same-model source check on disclosed round 1, D and E. One call improved round 1 to 51/60 and passed E (11/11). D stayed at 16/18. The second check reduced round 1 to 49/60. Both still fail D1 on round 1 and D. All six output files replay byte for byte. See the [results and limits](../research/reader-selection-20261208/README.md).
 - [ ] **Reader development:** verify that the reader distinguishes the authority, affected object and conditional scope of a grant or exclusion across sources. Assess evidence coverage and wrong firm answers as well as label agreement. Do this before proposing another default reader or a held-out run.
-- [ ] **Reader v2 step 5:** freeze for held-out round 2, only after a configuration meets every D1 mark on development material (round 1 and D/E separately). Not reached. Round 2 still needs its blind annotator 2 (done, #207) and a separate adjudication before any scoring.
+- [ ] **Reader v2 step 5:** freeze for held-out round 2, only after a configuration meets every D1 mark on development material (round 1 and D/E separately). Not reached. Round 2 is ready to score: blind annotator 2 (#207) and separate adjudication (#225) are merged; adjudicated digest `d2c25119…1c32` in `docs/research/heldout-round-2/seal-adjudicated.json`. Score once, only after a freeze.
 - [ ] **PC round 2** (deferred until after the held-out run): packets D and E with `directed`. If recall improves without new wrong firm answers, the next step is a sealed held-out round. Packets D and E informed this change, so their scores are now development fit only.
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
 - [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. Wording approved for records (D5); report use gated on held-out precision.
@@ -189,6 +199,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10–11 December 2026, Codex. [Runtime migration measurements](LLAMA_CPP_ACCEPTANCE.md) document the physical Windows run, comparison against the original sealed predictions and the limits of the packet. The second evaluation round remains sealed.
 
 10 December 2026, Codex, #215. The PC can trace a selected list item to its
 actor and resolve unique incorporated subsections. Distinct exact clauses
@@ -259,3 +271,8 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-10 | Codex, PC | Draft #215 compared clause-level citations and the prior reader on 113 inputs each. All eight offline replays matched. Both solved eight of twelve complete synthetic pairs. Round 1 favoured the prior reader, 51/60 versus 48/60. | Context and object errors remain. No freeze or deployment. | codex/reader-evidence-selection-20261208 |
 
 | 2026-12-10 | Codex, Windows | Bound claims to exact original evidence and exercised the checked PC workflow. On published R1 53/60 matched, with 5/42 wrong firm, on D 16/18 and on E 11/11. The set of 21 complete authored documents reached 21/21. Four original-source excerpt reads reproduced; one remains wrong. | Optional passage review and document integration have separate owners. No default deployment or round-2 score. | codex/reader-evidence-selection-20261208 |
+
+| 2026-12-06 | Claude (adjudicator; wrote neither annotation, does not build the reader) | Adjudicated held-out round 2 under D6: 53/60 agreed (kappa 0.832, same-model AI-AI); 7 rows resolved 6 to annotator 1, 1 to annotator 2, 0 third labels; adjudicated packet `d2c25119…` sealed in `seal-adjudicated.json`; scorer accepts it. Texts re-materialized with source drift allowed; digest equals `seal.json` | Annotation session verifies and merges; then freeze reader v2 and score once | `claude/heldout-round-2-adjudication` |
+| 2026-12-10 | Codex | Prepared the llama.cpp workstation migration and checked the historical freeze on `819009b`. The original round-1 packet and model manifest matched, three reader files had changed, and the installed legacy runtime version differed. | Verify the live server and paired readings before retiring the old service. Preserve both round-1 results and the round-2 blind. | `codex/llama-server-default` |
+| 2026-12-10 | Codex | Replayed four archived standard-model requests and reopened the results against the original files. The CFPB § 1005.11 source review identified the § 1005.6 citation at characters [5603, 5611) and reported the missing heading. The flattened § 1002.9 file still lacks an enclosing outline. | Consult the cited edition before using any externally incorporated provision. This change supplies navigation only. | `codex/reader-incorporated-text-20261210` |
+| 2026-12-10 | Codex | Stacked local runtime compatibility on #215. The 113 checked and 18 medium-thinking predictions matched their historical files exactly. The normal passage reader and offline review reproduced 51 original-source cases and the archived review verified four standard opinions. | Engineering compatibility only. No new quality score, model, release or freeze. | `codex/llama-research-compat` |

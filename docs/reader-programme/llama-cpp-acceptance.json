@@ -1,0 +1,440 @@
+{
+  "development_packet": "E, standard profile",
+  "rows_per_run": 11,
+  "archive_sha256": {
+    "eval-packet.json": "abb6ebee646076beee5f818724d7f44a6ff63155eb79d8b306545d27bb1464a2",
+    "inputs.jsonl": "dbcb0d79edbb80eefecf14f5e7cabe1352ffe7de4bd89749c5a16d56671bcac7",
+    "pred-standard.jsonl": "be5092e234e0ba257affb8c80eb9b981bcdbd9dc275f3518f51298bc6be69d14",
+    "records-standard.jsonl": "b261fdeb21c17b63c957fb0a767aea0ef36b6c3969e8b82feb4d80e5c13bfabb"
+  },
+  "runtime_build": "b12977-1579b0254",
+  "weights_sha256": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "runs": {
+    "fast-live": {
+      "worker_flags": {
+        "cache-type-k": "q8_0",
+        "cache-type-v": "q8_0",
+        "spec-type": "draft-mtp",
+        "ctx-size": "16384",
+        "parallel": "1",
+        "flash-attn": "on",
+        "n-gpu-layers": "999",
+        "spec-draft-n-max": "2",
+        "mmproj": "mmproj-qwen3.8-27b.gguf",
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "alias": "qwen3.8-27b-q8_0",
+        "mmproj-auto-disabled": true
+      },
+      "worker_flags_sha256": "68547f607a3c80f360def9883395a0fe2af8e64d551eacf2bfa35f2d3d8c1b22",
+      "matched_before_after": false,
+      "server_predictions_sha256": "d47b87874b7b7f795b934ce63d252e52b14216274fc1759224923fd4b32e21c5",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E07",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "quotations": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E07",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        }
+      },
+      "changed_decisions": []
+    },
+    "plain-q8": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0-plain-q8",
+        "cache-type-k": "q8_0",
+        "cache-type-v": "q8_0",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": "mmproj-qwen3.8-27b.gguf",
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "none"
+      },
+      "worker_flags_sha256": "b6a16d1edcaf95bbd0e30f04f15e911503c9e4460ef0bc3a97db46d8b32f19f3",
+      "matched_before_after": true,
+      "server_predictions_sha256": "ae09d2e032d5ed155c42c9c6b0fb4a202630cee11c27417cac0b569f4c2d27ac",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E04",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "quotations": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E04",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        }
+      },
+      "changed_decisions": []
+    },
+    "mtp-f16": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0-mtp-f16",
+        "cache-type-k": "f16",
+        "cache-type-v": "f16",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": "mmproj-qwen3.8-27b.gguf",
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "draft-mtp"
+      },
+      "worker_flags_sha256": "582bd0de9e042466456ea7bcc388d8abf82224529fe46c1cb5ad1519492ac073",
+      "matched_before_after": true,
+      "server_predictions_sha256": "708c8e446e35ec9389347d762bcd5a9f367ff1dc9322ba66b2698a9e380f7b26",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E07",
+            "E11"
+          ],
+          "matching_rows": 8
+        },
+        "polarities": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "quotations": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E07",
+            "E11"
+          ],
+          "matching_rows": 8
+        },
+        "spans": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        }
+      },
+      "changed_decisions": []
+    },
+    "plain-f16-control": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0-plain-f16-control",
+        "cache-type-k": "f16",
+        "cache-type-v": "f16",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": "mmproj-qwen3.8-27b.gguf",
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "none"
+      },
+      "worker_flags_sha256": "11fe7ff4c4a5f24c7b0f378a1ba6f88b081b78d33489040adf92cde46ea1bf66",
+      "matched_before_after": true,
+      "server_predictions_sha256": "ac99c2240bcfda1b3b9a726aaf167b03f90d4be5a37aff637cba5edc52cec908",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "quotations": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        }
+      },
+      "changed_decisions": []
+    },
+    "plain": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0-plain",
+        "cache-type-k": "f16",
+        "cache-type-v": "f16",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": null,
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "none"
+      },
+      "worker_flags_sha256": "8f30f757ad7c8b2044971b3ba4f0967f25e348f2d627e5cd52f6634e604d8e4a",
+      "matched_before_after": true,
+      "server_predictions_sha256": "d7db047849dba846ec2c4a15123606c130d69c295ffae376ac63ffb0173bafbe",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "quotations": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        }
+      },
+      "changed_decisions": []
+    },
+    "fast-repeat": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0",
+        "cache-type-k": "q8_0",
+        "cache-type-v": "q8_0",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": "mmproj-qwen3.8-27b.gguf",
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "draft-mtp"
+      },
+      "worker_flags_sha256": "68547f607a3c80f360def9883395a0fe2af8e64d551eacf2bfa35f2d3d8c1b22",
+      "matched_before_after": true,
+      "server_predictions_sha256": "d47b87874b7b7f795b934ce63d252e52b14216274fc1759224923fd4b32e21c5",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E07",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "quotations": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E07",
+            "E08"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [
+            "E07"
+          ],
+          "matching_rows": 10
+        }
+      },
+      "changed_decisions": []
+    },
+    "plain-released": {
+      "worker_flags": {
+        "alias": "qwen3.8-27b-q8_0-plain",
+        "cache-type-k": "f16",
+        "cache-type-v": "f16",
+        "ctx-size": "16384",
+        "flash-attn": "on",
+        "mmproj": null,
+        "mmproj-auto-disabled": true,
+        "model": "qwen3.8-27b-q8_0.gguf",
+        "n-gpu-layers": "999",
+        "parallel": "1",
+        "spec-draft-n-max": "2",
+        "spec-type": "none"
+      },
+      "worker_flags_sha256": "8f30f757ad7c8b2044971b3ba4f0967f25e348f2d627e5cd52f6634e604d8e4a",
+      "matched_before_after": true,
+      "server_predictions_sha256": "d7db047849dba846ec2c4a15123606c130d69c295ffae376ac63ffb0173bafbe",
+      "saved_prediction_replay_exact": true,
+      "agreement_with_archive": {
+        "all_witnesses": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "label": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "parsed_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "polarities": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "quotations": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        },
+        "raw_answer": {
+          "changed_row_ids": [
+            "E02",
+            "E11"
+          ],
+          "matching_rows": 9
+        },
+        "spans": {
+          "changed_row_ids": [],
+          "matching_rows": 11
+        }
+      },
+      "changed_decisions": []
+    }
+  }
+}

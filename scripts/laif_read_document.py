@@ -12,6 +12,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts import laif_model_backend as mb
 from scripts.laif_llm_session import ReadingFailure
 from scripts import laif_scan_local_readings as scanner
 from scripts.laif_prepare_reading_source import render, locations
@@ -89,7 +90,10 @@ def read_verified(raw, path, plan, component, previous_file=None):
         raise ValueError("The receipt belongs to a different component, plan or reader configuration.")
     # A pre-runtime refusal has no model identity and cannot contribute evidence.
     identity = {key: method[key] for key in config["runtime"]}
-    if identity != config["runtime"] and (receipt["witness_index"] or any(value is not None for value in identity.values())):
+    unread = all(row["status"] in ("withheld", "blocked") for row in receipt["windows"])
+    preflight_only = unread and not receipt["witness_index"] and all(
+        value is None or value == config["runtime"][key] for key, value in identity.items())
+    if identity != config["runtime"] and not preflight_only:
         raise ValueError("The receipt uses another model digest or runtime version.")
     if receipt["source"]["source_sha256"] != plan["inventory"]["extracted_text_sha256"]:
         raise ValueError("The receipt belongs to different reading text.")
@@ -137,15 +141,28 @@ def archived_parent(path, raw):
 
 
 def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *,
-        split_long_lines=False, recover_invalid=False):
+        split_long_lines=False, recover_invalid=False, backend=None):
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("Choose an installed local model tag.")
-    if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
+    if (port is not None and not 1 <= port <= 65535) or gpu_layers is not None and not 0 <= gpu_layers <= 999:
         raise ValueError("Port must be 1–65535 and GPU layers must be 0–999.")
     options = dict(reader.OPTIONS)
     if gpu_layers is not None:
         options["num_gpu"] = gpu_layers
-    config = {"model": model, "runtime": scanner.runtime_identity(port, model), "options": options, "protocol": protocol}
+    if backend is None and port is None:
+        if gpu_layers is not None:
+            raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
+        backend = mb.LocalServerBackend(mb.DEFAULT_BASE_URL, model,
+                                        options={k: v for k, v in options.items() if k != "num_predict"})
+    if backend is None:
+        runtime = scanner.runtime_identity(port, model)
+    else:
+        identity = backend.identity()
+        model = identity["model"]
+        runtime = {k: identity.get(k) for k in ("model_digest", "version", "backend", "runtime", "identity_basis", "location")}
+        runtime.update(reader.runtime_settings(identity))
+        options = identity["options"]
+    config = {"model": model, "runtime": runtime, "options": options, "protocol": protocol}
     if split_long_lines:
         config["long_line_policy"] = "character-ranges-v1"
     plan, path = bind(original, folder, components, window_bytes, config)
@@ -167,7 +184,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
             with open_checkpoint(next_file.parent / checkpoint_name) as checkpoint:
                 receipt = scanner.scan(path, component, model, port, window_bytes,
                                        gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint,
-                                       split_long_lines=split_long_lines, refine_from=parent_file)
+                                       split_long_lines=split_long_lines, refine_from=parent_file, backend=backend)
             raw = render(receipt)
             read_verified(raw, path, plan, component, parent_file)
             reader.write_new(next_file, raw.decode())
@@ -178,7 +195,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
             print(f"{component}: {receipt['status']}. See the receipt for unread passages.", file=sys.stderr, flush=True)
         if receipt["integrity_errors"]:
             raise ValueError("The reader detected an identity error. See the saved attempt.")
-        if receipt["method"]["model_digest"] is None and plan["inventory"]["readable_windows"]:
+        if backend is None and receipt["method"]["model_digest"] is None and plan["inventory"]["readable_windows"]:
             raise ValueError("The local reader could not be reached. Rerun with the same model when available.")
     result = replay(original, folder)
     raw = render(result)
@@ -279,8 +296,7 @@ def main(argv=None):
         if name != "plan":
             sub.add_argument("folder", type=Path, help="New or matching local reading folder")
         if name == "run":
-            sub.add_argument("--model", required=True, help="Installed local Ollama model tag")
-            sub.add_argument("--port", type=int, default=11434)
+            mb.add_arguments(sub, local_only=True)
             sub.add_argument("--gpu-layers", type=int)
             sub.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
     for action in ("consult", "consult-replay"):
@@ -291,8 +307,7 @@ def main(argv=None):
         sub.add_argument("--report-dir", type=Path,
                          help="Save the reading and exact extracted text in a new directory")
         if action == "consult":
-            sub.add_argument("--model", required=True, help="Exact installed local model tag")
-            sub.add_argument("--port", type=int, default=11434)
+            mb.add_arguments(sub, local_only=True)
             sub.add_argument("--gpu-layers", type=int)
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS)
             sub.add_argument("--method", choices=("evidence-audit", "evidence-audit-v2", "evidence-audit-v3",
@@ -306,22 +321,17 @@ def main(argv=None):
                              help="Use two blind readings and check the evidence supporting a proposed finding")
             sub.add_argument("--passage-bytes", type=int, default=10500,
                              help="Source byte budget for a model request (default 10500)")
-            sub.add_argument("--backend", choices=("ollama", "server"), default="ollama",
-                             help="ollama (default) or a local chat-completions server (llama.cpp, LM Studio, vLLM)")
-            sub.add_argument("--base-url", help="Local server base URL, for example http://127.0.0.1:8080/v1")
-            sub.add_argument("--weights-sha256", help="Declared SHA-256 of the model weights file")
     args = parser.parse_args(argv)
     try:
         if args.action in ("consult", "consult-replay"):
             from scripts import laif_llm_review as llm
             export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
-                if args.backend == "server":
-                    from scripts.laif_model_backend import LocalServerBackend
-                    if not args.base_url:
-                        raise ValueError("--backend server needs --base-url.")
-                    export["backend"] = LocalServerBackend(args.base_url, args.model, weights_sha256=args.weights_sha256,
-                                                           options={"temperature": 0, "seed": 42})
+                args.port = mb.legacy_port(args)
+                if args.backend == "server" or args.local_effort:
+                    from scripts.laif_llm_session import OPTIONS
+                    options = mb.generation_options(OPTIONS, args.gpu_layers)
+                    export["backend"] = mb.from_arguments(args, args.model, options, args.port)
                 result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
                                     select(args.component), passage_bytes=args.passage_bytes, method=args.method,
                                     **export)
@@ -340,9 +350,14 @@ def main(argv=None):
                 saved_plan = args.folder / "plan.json"
                 split = (not saved_plan.exists() or
                          json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
+                args.port = mb.legacy_port(args)
+                backend = None
+                if args.backend == "server" or args.local_effort:
+                    options = mb.generation_options(reader.OPTIONS, args.gpu_layers)
+                    backend = mb.from_arguments(args, args.model, options, args.port)
                 result = run(args.original, args.folder, selected, args.model, args.port,
                              args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
-                             split_long_lines=split, recover_invalid=True)
+                             split_long_lines=split, recover_invalid=True, backend=backend)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")
     sys.stdout.buffer.write(render(result))

@@ -60,6 +60,7 @@ class DocumentScanTests(unittest.TestCase):
         self.addCleanup(patched.stop)
 
     def scan(self, **kwargs):
+        kwargs.setdefault("port", 11434)
         return scanner.scan(self.path, "Q3.0", MODEL, **kwargs)
 
     def test_default_and_selected_protocol_bind_to_each_window(self):
@@ -234,7 +235,7 @@ class DocumentScanTests(unittest.TestCase):
 
     def test_cli_writes_new_artifact_and_never_overwrites(self):
         output = self.path.with_name("scan.json")
-        args = [str(self.path), "--component", "Q3.0", "--model", MODEL, "--output", str(output)]
+        args = [str(self.path), "--component", "Q3.0", "--backend", "ollama", "--model", MODEL, "--output", str(output)]
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(scanner.main(args), 0)
         initial = output.read_bytes()

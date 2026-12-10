@@ -79,11 +79,18 @@ without rerunning the guide into its nonempty output folder.
 
 Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
 
-Use a local Ollama server with a model already present on the machine. Supply its exact installed tag. The command connects directly to 127.0.0.1, rejects cloud model metadata and makes no download request. It accepts UTF-8 text and Markdown, up to 4,600 UTF-8 bytes per selected passage. Line numbers start at one. Select enough surrounding text to include the people involved, governing rule and exceptions.
+The local reader uses llama.cpp's `llama-server` on this PC. Check that the server is ready and lists the intended model before opening your document.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8080/health
+(Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
+```
+
+The default workstation model ID is `qwen3.8-27b-q8_0`. Use `--model qwen3.8-27b-q8_0-plain` for the installed preset that reproduced all eleven archived decisions and evidence locations in the [workstation comparison](reader-programme/LLAMA_CPP_ACCEPTANCE.md). To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
-py -3 -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --model YOUR_INSTALLED_TAG --output reading.json
+py -3 -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --output reading.json
 py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
 ```
 
@@ -115,9 +122,15 @@ section boundary, or the wording depends on “the preceding subsection” or
 “that paragraph”, the review identifies the reference for you to check in the
 original. This context accompanies the saved opinion for your review.
 
+For a printed citation such as `§ 12.8(a)(1)`, the review gives its exact
+character range and lists matching section-heading lines in the current file.
+Check the instrument, edition and subsection at that location. Multiple
+matches are flagged. A missing heading can mean the extract lost its outline
+or that the provision belongs to a separate publication.
+
 An express protection, an express denial, both directions, and unresolved wording are distinct outcomes. A missing, changed or ambiguous quotation rejects the proposed reading. Even an exact quotation can support the wrong interpretation. Read the surrounding clauses and compare the named actor, recipient, action and exceptions before using the opinion. The model explanation is provisional. Scores, authored reviews and Site records are separate. The packet tests reported for this feature cover selected subjects only.
 
-The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
+The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. Use `--base-url` for a different loopback endpoint. The server operator sets the context capacity and hardware offload when starting llama-server. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
 
 When a selected list item depends on an earlier introduction, the offline
 review shows the original introduction and its line number. It also shows
@@ -128,15 +141,19 @@ External instruments and unmarked structure require a separate source check.
 
 #### Other local model servers, saved readings and replay
 
-Ollama is the default. `--backend server --base-url http://127.0.0.1:8080/v1`
-reads through another chat-completions server on this machine, such as
-llama.cpp server, LM Studio or vLLM. `--model` takes the id that server lists.
+The default endpoint is `http://127.0.0.1:8080/v1`. The workstation model has a pinned SHA-256 for its text weights:
+`2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf`.
+LAIF obtains the selected model's GGUF path from the server, hashes the local
+file and compares it with the pin. A missing path, mismatched hash or
+insufficient context stops a pinned run. The historical Ollama manifest
+digest identifies a different object. Use the GGUF hash with
+`--weights-sha256` for another pinned model. An unpinned model name alone
+gives weaker evidence of identity. The saved reading identifies its basis.
 
-- **Local only.** Only loopback addresses are accepted, so the passage never
-  leaves the computer.
-- **Pinning weights.** That kind of server cannot prove which weights it
-  loaded. Pass `--weights-sha256` with the SHA-256 of the model file to record
-  it, labelled as *declared*.
+The workstation reader runs with thinking off by default. Use `--local-effort on`
+to request Qwen's thinking mode. A named level (`low`, `medium` or `high`)
+requires explicit support from the loaded model's template. Recheck any
+comparison that changes this setting or the available context.
 
 Add `--records readings.jsonl` to save every model answer as a sealed record.
 `--backend replay --records readings.jsonl` rebuilds the same reading from those
@@ -160,7 +177,7 @@ older layout.
 
 The local scanner starts at the first extracted line and works through the document in order. Choose a component from the list above. Each reading names its line range and retrieves evidence quoted directly from that window. Where space permits, neighbouring windows share one line of context. A long-range exception or an authority defined elsewhere may fall outside an individual window.
 
-    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --output scan.json
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --output scan.json
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md
     py -3 -X utf8 scripts/laif_review_local_scan.py scan.json policy.md --window 2
 
@@ -206,13 +223,13 @@ never as answered.
 
 For a long run, add a checkpoint when you start. Each grounded window is committed to local storage as soon as it completes.
 
-    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --checkpoint policy-progress.sqlite --output scan.json
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --checkpoint policy-progress.sqlite --output scan.json
 
 After the process stops unexpectedly, rerun the same command. If it already published a partial result, choose a new output filename to preserve the earlier report. The scanner verifies source bytes, extraction, window plan, reader code, prompt, model digest, runtime version and generation settings before it reuses work. A call interrupted before its receipt was committed runs again. Only one process can use the same checkpoint at a time. The operating system releases that lock when the process exits.
 
 A saved partial JSON report also works as a starting point. This command continues a previous two-window trial.
 
-    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --resume-from trial.json --checkpoint policy-progress.sqlite --output completed.json
+    py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --resume-from trial.json --checkpoint policy-progress.sqlite --output completed.json
 
 Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Saved whole-line plans continue to identify long lines they withheld. New scans identify the exact character ranges that remain unread.
 
@@ -380,11 +397,11 @@ The experimental whole-document reader accepts TXT, Markdown, native Word DOCX a
 
 ```powershell
 py -3 -X utf8 scripts/laif_read_document.py plan policy.docx
-py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/policy-reading --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/policy-reading
 py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
 ```
 
-The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
+The `plan` and `replay` commands work offline. For `run`, the PC's llama-server must be serving the requested model. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
 If a model answer has untraceable quotations or claims both directions while
 quoting only one, the document command preserves the rejected attempt. It
@@ -407,19 +424,19 @@ The reading folder contains exact per-component records and a summary identified
 
 ### Ask the model to interpret the document and challenge its answer
 
-Use **consult** for a documentary opinion that brings different sections together. It uses the installed local Ollama model. The first reading explains the component in the source's own terms. A second call to the same model tries to disprove the answer using the source. Both explanations and their verified quotations appear together. Run all 24 questions, or select a smaller scope with repeated `--component` options.
+Use **consult** for a documentary opinion that brings different sections together. It uses the model served by llama-server on this PC. The first reading explains the component in the source's own terms. A second call to the same model tries to disprove the answer using the source. Both explanations and their verified quotations appear together. Run all 24 questions, or select a smaller scope with repeated `--component` options.
 
 ```powershell
-py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-consult --model YOUR_INSTALLED_TAG
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-consult
 py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-consult
 ```
 
 Add `--json` for structured output. Repeating the original command reuses accepted calls and retries unfinished work. Offline replay needs the original file and the saved local folder. The folder contains the document passages sent to the model and its responses. Keep it with the private source.
 
-**consult** can also run through another chat-completions server on this machine instead of Ollama: add `--backend server --base-url http://127.0.0.1:8080/v1`, and give `--model` the id that server lists.
-- **Weights.** Add `--weights-sha256 FILE_HASH` to record the weights hash, labelled as declared.
-- **Context window.** These servers do not report the context window they loaded, so the session records the configured `num_ctx` (16384) as declared. Load the model with at least that much context.
-- **Replay.** `consult-replay` replays these sessions offline exactly like Ollama sessions.
+The consultation needs capacity for its configured context (16,384 tokens).
+Use a new evidence folder after switching runtimes. The saved requests, model
+identity and outputs belong to the original run. `consult-replay` can reopen
+historical sessions offline using the original document and records.
 
 Add `--report-dir <new-folder>` to either consultation command to save the readable report, the structured reading and the exact extracted text. The completed export includes `export.json`, which lists the hashes and reading status. A report can preserve unresolved or incomplete results. The original file and the saved model records are still needed to replay the reading.
 
@@ -430,7 +447,7 @@ The model receives the whole extracted text when it fits. For a longer document 
 Add `--method evidence-audit` to **consult** for two readings that do not see each other's answers. Both use the installed local model. Each cites numbered source units separately for a rule that supplies the control and a provision that expressly withholds it. The program derives the label from those directions. A different answer between readings is visible in the report. When both readers reach the same firm label, the model checks the proposal against its cited text and surrounding source. A material gap in that check withholds the provisional finding.
 
 ```powershell
-py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-audit --model YOUR_INSTALLED_TAG --method evidence-audit
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-audit --method evidence-audit
 py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-audit
 ```
 
@@ -443,7 +460,7 @@ Use a new evidence folder for each method. Replay uses the method recorded in th
 ### Check whether a provision applies to the control
 
 ```powershell
-py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-claims --model YOUR_INSTALLED_TAG --method claim-scope
+py -3 -X utf8 scripts/laif_read_document.py consult policy.docx .local-evidence/policy-claims --method claim-scope
 py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.docx .local-evidence/policy-claims
 ```
 
@@ -456,7 +473,7 @@ Use `--method claim-source-only` to give the checker the source groups without t
 ### Read a document in its original language
 
 ```powershell
-py -3 -X utf8 scripts/laif_read_document.py consult policy.txt .local-evidence/policy-mechanisms --model YOUR_INSTALLED_TAG --method mechanism-check
+py -3 -X utf8 scripts/laif_read_document.py consult policy.txt .local-evidence/policy-mechanisms --method mechanism-check
 py -3 -X utf8 scripts/laif_read_document.py consult-replay policy.txt .local-evidence/policy-mechanisms
 ```
 

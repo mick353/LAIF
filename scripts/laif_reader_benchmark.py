@@ -125,10 +125,6 @@ def main(argv=None) -> int:
     ap.add_argument("packet", type=Path)
     ap.add_argument("texts", type=Path)
     ap.add_argument("--expect-packet-sha256", required=True)
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--port", type=int, default=11434)
-    ap.add_argument("--local-effort", choices=["low", "medium", "xhigh"],
-                    help="Use an advertised local Ollama thinking level for evidence selection")
     ap.add_argument("--reuse-records", type=Path, action="append",
                     help="Reuse exact requests from this sealed local run and record a self-contained new run")
     ap.add_argument("--reading-profile", choices=[*reader.READING_PROFILES, *PROFILES], default="standard",
@@ -142,8 +138,10 @@ def main(argv=None) -> int:
     ap.add_argument("--no-score", action="store_true", help="Write predictions only; score later with laif_reader_eval.py")
     mb.add_arguments(ap)
     args = ap.parse_args(argv)
-    if args.local_effort and (args.backend not in ("ollama", "replay") or args.reading_profile not in PROFILES):
-        ap.error("--local-effort requires a benchmark evidence profile with local Ollama or its replay.")
+    try:
+        args.port = mb.legacy_port(args)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.no_score and args.result:
         ap.error("--no-score and --result cannot be combined.")
     if args.reuse_records and (not args.records or args.records.exists() or args.backend not in {"server", "ollama"}
@@ -165,12 +163,10 @@ def main(argv=None) -> int:
         if args.reuse_records:
             cached = mb.ReuseLocalAnswers(backend.inner, args.reuse_records)
             backend = mb.RecordingBackend(cached, args.records)
-        if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
-            ap.error("The recorded thinking level differs from the requested local effort.")
 
         def read_one(path, component):
             return profile(path, component, backend)
-    elif args.backend == "ollama" and not args.records:
+    elif args.backend == "ollama" and not args.records and not args.local_effort:
         protocol = reader.READING_PROFILES[args.reading_profile]
 
         def read_one(path, component):

@@ -32,7 +32,7 @@ class ScanRecoveryTests(unittest.TestCase):
 
     def scan(self, **kwargs):
         with open_checkpoint(self.checkpoint) as journal, patch.object(reader, "request", side_effect=self.model):
-            return scanner.scan(self.source, "Q3.0", MODEL, window_bytes=36, checkpoint=journal, **kwargs)
+            return scanner.scan(self.source, "Q3.0", MODEL, 11434, window_bytes=36, checkpoint=journal, **kwargs)
 
     def test_failed_and_deferred_windows_retry_without_repeating_valid_work(self):
         def malformed(passage):
@@ -59,7 +59,7 @@ class ScanRecoveryTests(unittest.TestCase):
 
     def test_valid_previous_report_can_seed_without_changing_the_old_file(self):
         with patch.object(reader, "request", side_effect=self.model):
-            previous = scanner.scan(self.source, "Q3.0", MODEL, window_bytes=36, max_windows=1)
+            previous = scanner.scan(self.source, "Q3.0", MODEL, 11434, window_bytes=36, max_windows=1)
         previous["method"]["scanner_sha256"] = "8b27ca8e3f05f9ba46794d34dd75955a5f240c7c052333d04d03b22260dad4f2"
         previous["method_id"] = reader.sha(reader.encoded(previous["method"]))
         old = self.dir / "first.json"
@@ -142,7 +142,7 @@ class ScanRecoveryTests(unittest.TestCase):
     def test_missing_model_returns_blocked_then_recovers_prior_windows_when_service_returns(self):
         self.scan(max_windows=1)
         with open_checkpoint(self.checkpoint) as journal, patch.object(reader, "request", side_effect=ConnectionError("offline")):
-            offline = scanner.scan(self.source, "Q3.0", MODEL, window_bytes=36, checkpoint=journal)
+            offline = scanner.scan(self.source, "Q3.0", MODEL, 11434, window_bytes=36, checkpoint=journal)
         self.assertTrue(all(w["status"] == "blocked" for w in offline["windows"]))
         self.assertEqual(offline["witness_index"], [])
         self.assertEqual(self.scan()["processing_history"]["checkpoint_windows"], [1])
@@ -184,7 +184,7 @@ class ScanRecoveryTests(unittest.TestCase):
             thread.start()
             output = self.dir / "final.json"
             args = [sys.executable, "-X", "utf8", scanner.__file__, str(self.source), "--component", "Q3.0",
-                    "--model", MODEL, "--port", str(server.server_port), "--window-bytes", "36",
+                    "--backend", "ollama", "--model", MODEL, "--port", str(server.server_port), "--window-bytes", "36",
                     "--checkpoint", str(self.checkpoint), "--output", str(output)]
             proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:

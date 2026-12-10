@@ -51,7 +51,9 @@ class GoverningReaderTests(unittest.TestCase):
             self.assertEqual(replay.generate("method", "source B", {}, 300), fresh)
             self.assertEqual(len(server.requests), 2)
             with self.assertRaisesRegex(ValueError, "different model identity"):
-                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", weights_sha256="a"*64), [old])
+                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", options={"seed": 99}), [old])
+            with self.assertRaisesRegex(mb.BackendError, "build and per-slot context"):
+                mb.ReuseLocalAnswers(mb.LocalServerBackend(server.url, "stub-model", weights_sha256="a" * 64), [old])
 
     def test_a_shared_sentence_requires_nonoverlapping_clauses_for_both_claims(self):
         text = "The court may revise the award but the clerk may not revise it."
@@ -156,6 +158,19 @@ class GoverningReaderTests(unittest.TestCase):
             replay = mb.ReplayBackend(path)
             self.assertEqual(replay.identity()["options"]["local_thinking"], "medium")
             self.assertEqual(replay.generate("system", "input", {}, 1200), result)
+            import argparse
+            parser = argparse.ArgumentParser()
+            mb.add_arguments(parser)
+            cli = parser.parse_args(["--backend", "ollama", "--local-effort", "xhigh"])
+            candidate = mb.from_arguments(cli, "test", {}, mb.legacy_port(cli))
+            self.assertEqual(candidate.effort, "xhigh")
+            for level in ("medium", "xhigh"):
+                cli = parser.parse_args(["--backend", "replay", "--records", str(path), "--local-effort", level])
+                if level == "medium":
+                    self.assertEqual(mb.from_arguments(cli, "test", {}).generate("system", "input", {}, 1200), result)
+                else:
+                    with self.assertRaisesRegex(ValueError, "recorded thinking level differs"):
+                        mb.from_arguments(cli, "test", {})
             bad = mb.OllamaBackend("test", effort="xhigh")
             with patch.object(bad, "_api", side_effect=api), self.assertRaisesRegex(ValueError, "advertise"):
                 bad.identity()

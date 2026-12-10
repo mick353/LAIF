@@ -57,7 +57,7 @@ replayed, so reports stay byte-identical.
 |---|---|---|---|
 | L0 Structure | Text, Word or PDF becomes a section tree with headings, numbered items and their lead-ins, definitions, cross-references and stable character offsets. | Yes | `laif_engine/document_units.py`, `source_spans.py`, provision-reader list/scope logic |
 | L1 Candidates | For each component, find every provision that could bear on it. Tuned for recall, never decides. Records the full searched coverage. | Yes | provision-reader cues (demoted to a retriever), `laif_scan_local_readings.py` windows |
-| L2 Reader | A language model reads each candidate with its lead-in and cross-referenced context. It returns strict JSON: direction, exact quote offsets, actor, operator, conditions, exceptions and a short reason. | No (sealed) | `laif_local_read.py`, `laif_scan_local_readings.py` (Ollama) |
+| L2 Reader | A language model reads each candidate with its lead-in and cross-referenced context. It returns strict JSON: direction, exact quote offsets, actor, operator, conditions, exceptions and a short reason. | No (sealed) | `laif_local_read.py`, `laif_scan_local_readings.py` (local model server) |
 | L3 Verifier | Rejects any claim whose quote is not byte-exact at its offsets. Checks the actor, operator and negation scope against the provision reader. Flags disagreement and nearby exceptions for review. | Yes | `provision_reader.py`, witness hashing in `laif_auto_criteria.py` |
 | L4 Result | Gives each component one status: established, excluded, qualified/mixed, not stated (with its coverage record) or needs review. Each status links to its witnesses. The criterion and Integrity Layer logic is unchanged unless semantic review approves a change. | Yes | `scripts/laif_auto_criteria.py` output shape |
 
@@ -70,11 +70,11 @@ failure. A reader failure is reported as a failure and the run is incomplete.
 
 - **Core** (L0, L1, L3, L4 and replay): standard-library Python, as now.
   Installed by cloning the repository, with no model required.
-- **Reader backends** sit behind one interface, chosen in a config file:
-  1. **Local**, the default: an OpenAI-compatible HTTP endpoint (Ollama,
-     llama.cpp server, LM Studio or vLLM). Documents never leave the machine.
-     The model is pinned by name and digest. Hardware profiles (laptop and
-     workstation) are chosen by benchmark.
+- **Reader backends** share one interface and can be selected with `--backend`:
+  1. **Local** is the default. The workstation uses llama.cpp's chat-completions
+     API at `http://127.0.0.1:8080/v1`. Passages stay on the PC. A pinned
+     run identifies the model by its listed ID and verified GGUF hash.
+     Hardware profiles (laptop and workstation) are chosen by benchmark.
   2. **Bring your own cloud AI**: later and opt-in (owner decision D2,
      5 December 2026). It is added after the core reader works:
      - the user supplies their own key in an environment variable;
