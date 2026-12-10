@@ -150,7 +150,7 @@ class CloudBackendTests(unittest.TestCase):
     def test_off_by_default_and_outside_the_gate(self):
         parser = __import__("argparse").ArgumentParser()
         mb.add_arguments(parser)
-        self.assertEqual(parser.parse_args([]).backend, "ollama")
+        self.assertEqual(parser.parse_args([]).backend, "server")
         with self.assertRaises(ValueError):  # chosen but not confirmed
             mb.from_arguments(parser.parse_args(["--backend", "cloud"]), cloud.DEFAULT_MODEL, {})
         for gate_file in ("scripts/laif_verify.py", "test_real_world.py"):

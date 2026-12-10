@@ -29,6 +29,12 @@ Token economy:
 
 ## Current handoff, 10 December 2026
 
+| Current phase | Owner | Acceptance evidence and next action |
+|---|---|---|
+| P3 local runtime migration | Codex (reader), Claude (PC server) | The workstation reader targets llama.cpp at `127.0.0.1:8080`. The first health check refused the connection. Verify the pinned GGUF identity, run a real reading and the Windows suite with the former service stopped, and compare sealed answers. See the [PC task](PC_TASK.md). |
+| P3 research compatibility | Codex | Stacked on the research branch, the local-server change retained every #215 profile and reproduced 113 checked predictions and 18 historical medium-thinking predictions byte for byte. Normal CLI and offline review verified 51 source selections. Live cross-runtime comparisons remain the responsibility of the canonical migration. |
+| P6 next freeze | Reader builder and owner | Round 1 was scored once. Its historical runtime and reader differ from today's PC. Keep the published result and seek a new prospective freeze after the development criteria pass. Round 2 has been adjudicated; preserve the blind. |
+
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
 [#213](https://github.com/mick353/LAIF/pull/213). Reader development continues
@@ -98,6 +104,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
+
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
 - [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
@@ -120,7 +128,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
-- [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
+- [ ] PC: on the installed llama.cpp build, verify default live reads, strict schema, model identity and compatibility with existing sealed records; report any differences in the paired comparison.
 - [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
@@ -155,7 +163,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   - New profile `sentences` (`scripts/laif_sentence_read.py`, protocol `sentence-choice-v5`) for small local models: the passage is split into numbered segments in code; the model answers two narrow questions (which segments provide the function, which rule it out) with segment numbers and relevance/force tags; witnesses are the exact segment text, so quotes cannot be mis-copied; the label is derived in code. On the development packets 55 of 57 round 1 gold spans and all D/E gold spans fall inside one segment. Not yet run on a real model.
 - [x] **Reader evidence selection experiment (2026-12-08):** tested one-call clause selection and a second same-model source check on disclosed round 1, D and E. One call improved round 1 to 51/60 and passed E (11/11). D stayed at 16/18. The second check reduced round 1 to 49/60. Both still fail D1 on round 1 and D. All six output files replay byte for byte. See the [results and limits](../research/reader-selection-20261208/README.md).
 - [ ] **Reader development:** verify that the reader distinguishes the authority, affected object and conditional scope of a grant or exclusion across sources. Assess evidence coverage and wrong firm answers as well as label agreement. Do this before proposing another default reader or a held-out run.
-- [ ] **Reader v2 step 5:** freeze for held-out round 2, only after a configuration meets every D1 mark on development material (round 1 and D/E separately). Not reached. Round 2 still needs its blind annotator 2 (done, #207) and a separate adjudication before any scoring.
+- [ ] **Reader v2 step 5:** freeze for held-out round 2, only after a configuration meets every D1 mark on development material (round 1 and D/E separately). Not reached. Round 2 is ready to score: blind annotator 2 (#207) and separate adjudication (#225) are merged; adjudicated digest `d2c25119…1c32` in `docs/research/heldout-round-2/seal-adjudicated.json`. Score once, only after a freeze.
 - [ ] **PC round 2** (deferred until after the held-out run): packets D and E with `directed`. If recall improves without new wrong firm answers, the next step is a sealed held-out round. Packets D and E informed this change, so their scores are now development fit only.
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
 - [x] P2: coverage record from verified scans (`laif_coverage_record.py`), with outcomes STATED / EXPRESSLY_WITHHELD / QUALIFIED_NEEDS_REVIEW / NOT_STATED_IN_DOCUMENT / INCOMPLETE. It is opt-in and not used by scoring. Wording approved for records (D5); report use gated on held-out precision.
@@ -259,3 +267,8 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-10 | Codex, PC | Draft #215 compared clause-level citations and the prior reader on 113 inputs each. All eight offline replays matched. Both solved eight of twelve complete synthetic pairs. Round 1 favoured the prior reader, 51/60 versus 48/60. | Context and object errors remain. No freeze or deployment. | codex/reader-evidence-selection-20261208 |
 
 | 2026-12-10 | Codex, Windows | Bound claims to exact original evidence and exercised the checked PC workflow. On published R1 53/60 matched, with 5/42 wrong firm, on D 16/18 and on E 11/11. The set of 21 complete authored documents reached 21/21. Four original-source excerpt reads reproduced; one remains wrong. | Optional passage review and document integration have separate owners. No default deployment or round-2 score. | codex/reader-evidence-selection-20261208 |
+
+| 2026-12-06 | Claude (adjudicator; wrote neither annotation, does not build the reader) | Adjudicated held-out round 2 under D6: 53/60 agreed (kappa 0.832, same-model AI-AI); 7 rows resolved 6 to annotator 1, 1 to annotator 2, 0 third labels; adjudicated packet `d2c25119…` sealed in `seal-adjudicated.json`; scorer accepts it. Texts re-materialized with source drift allowed; digest equals `seal.json` | Annotation session verifies and merges; then freeze reader v2 and score once | `claude/heldout-round-2-adjudication` |
+| 2026-12-10 | Codex | Prepared the llama.cpp workstation migration and checked the historical freeze on `819009b`. The original round-1 packet and model manifest matched, three reader files had changed, and the installed legacy runtime version differed. | Verify the live server and paired readings before retiring the old service. Preserve both round-1 results and the round-2 blind. | `codex/llama-server-default` |
+
+| 2026-12-10 | Codex | Stacked local runtime compatibility on #215. The 113 checked and 18 medium-thinking predictions matched their historical files exactly. The normal passage reader and offline review reproduced 51 original-source cases and the archived review verified four standard opinions. | Engineering compatibility only. No new quality score, model, release or freeze. | `codex/llama-research-compat` |

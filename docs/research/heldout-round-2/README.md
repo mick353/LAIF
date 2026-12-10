@@ -1,7 +1,9 @@
 # Held-out round 2: sealed evaluation packet (annotator 1)
 
-Status: annotator-1 labels sealed on 6 December 2026. Not yet scored.
-Annotator 2 has not yet labelled it.
+Status: annotator-1 labels sealed on 6 December 2026; blind annotator 2
+labelled all 60 rows; the 7 disagreements were adjudicated and the adjudicated
+packet sealed on 6 December 2026 ([seal-adjudicated.json](seal-adjudicated.json)).
+Not yet scored.
 
 ## Purpose
 
@@ -26,16 +28,28 @@ this folder until the round has been scored.** That covers `packet-source.json`,
 materialized texts. Reader builders may read this README and `seal.json`. Do not
 tune prompts, rules or models on these passages, before or after scoring.
 
-Packet digest for `--expect-packet-sha256`: `eval_packet_sha256` in
-[seal.json](seal.json) (annotator 1 only). The adjudicated packet will be sealed
-separately.
+Packet digest for scoring with `--expect-packet-sha256`:
+`eval_packet_adjudicated_sha256` in [seal-adjudicated.json](seal-adjudicated.json)
+(`d2c251192d4b1dcca1fd8d174f7eb2a212d82464a87773b5c141e915599a1c32`). The
+annotator-1 packet and its digest in [seal.json](seal.json) are unchanged. The
+`README.md` hash in `seal.json` is of this file before the adjudication update.
 
 ## Annotation status
 
 - **Annotator 1:** Claude (`claude-annotator-1`), the annotation session, which
   does not build the reader. No reader or model was run on these passages.
-- **Annotator 2:** a fresh Claude session labelling blind (decision D6). Still to come.
-- **Adjudication:** a separate session that wrote neither annotation (as for round 1).
+- **Annotator 2:** a fresh Claude session (`claude-annotator-2-blind`) labelling
+  blind to annotator 1 (decision D6); `annotator-2.jsonl` holds offsets and
+  hashes only.
+- **Adjudication:** a separate Claude session, delegated by the owner under D6,
+  that wrote neither annotation and does not build the reader. No reader or model
+  was run on the passages. Pre-adjudication agreement was 53/60 (raw 0.883,
+  Cohen's kappa 0.832, from `scripts/laif_reader_eval.py` with an empty
+  predictions file). Of the 7 disagreements, 6 were resolved to annotator 1's
+  label and 1 to annotator 2's, with no third labels (`adjudication.json`). After
+  adjudication the class counts are EXPLICIT 26, CONTRARY 10, MIXED 9,
+  UNRESOLVED 15 (H018 moved from MIXED to EXPLICIT; the label count tables below
+  are annotator 1's).
 
 These are AI annotations, not independent human annotations. Agreement between
 two Claude sessions is same-model agreement, weaker evidence than a cross-model
@@ -64,11 +78,16 @@ known weaknesses. The same shared reading guidelines as round 1 apply
 | `eval-packet.json` | **Labels.** The scorer packet with sealed pass marks and strata |
 | `add_strata.py` | Adds domain, jurisdiction and document-type strata to `eval-packet.json` |
 | `seal.json` | SHA-256 of every file above, of the materialized inputs, and the UTC seal time |
+| `annotator-2.jsonl` | **Labels.** Blind annotator 2, offsets and hashes only |
+| `adjudication.json` | **Labels.** Adjudicated label and reason for each of the 7 disagreements |
+| `eval-packet-adjudicated.json` | **Labels.** The adjudicated scorer packet, to be used for scoring |
+| `seal-adjudicated.json` | Digests, adjudicated rows, resolution counts, AI–AI agreement and seal time |
 
 Annotator 2 and adjudication use
 [`../heldout-round-1/combine_labels.py`](../heldout-round-1/combine_labels.py)
 with this folder's paths. No publisher text or snapshot is committed;
-snapshots and texts stay under `.local-evidence/heldout-round-2/`.
+snapshots and texts stay under `.local-evidence/heldout-round-2/` (the
+adjudication session kept them outside the repository, in `$HOME/r2-evidence/`).
 
 ## How the packet was built
 

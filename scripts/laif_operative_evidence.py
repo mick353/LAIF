@@ -292,6 +292,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
             "model": identity["model"], "model_digest": identity.get("model_digest"),
             "runtime": identity["runtime"], "version": identity.get("version"),
             "backend": identity["backend"], "identity_basis": identity["identity_basis"],
+            **base.runtime_settings(identity),
             "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
             "reading_protocol": method_protocol, "options": identity.get("options", {}),
             "script_sha256": sentences.sha(Path(__file__).read_bytes()),
