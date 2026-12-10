@@ -31,10 +31,10 @@ of an action. Copy the shortest exact span from that sentence that explains your
 UNCLEAR if the evidence does not let you answer. Answer the question as written in the supplied JSON."""
 
 
-def read_with_backend(path, component, backend, first=None, last=None, *, context=False, bind_evidence=False):
+def read_with_backend(path, component, backend, first=None, last=None, *, context=False, bind_evidence=False, span=None):
     identity = backend.identity()
     result = proof.read_with_backend(path, component, backend, first, last, apply_condition=True,
-                                     recover_citation=True, context=context, bind_evidence=bind_evidence)
+                                    recover_citation=True, context=context, bind_evidence=bind_evidence, span=span)
     if backend.identity() != identity:
         raise BackendError("Model identity changed before the claim-object check.")
     method = result["method"]
@@ -45,7 +45,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, contex
         result["method"]["reading_protocol"] += "-source-bound"
     if component not in TASKS or result["reading"]["label"] not in ("EXPLICIT", "MIXED"):
         return result
-    text, passage, source = base.read_passage(path, first, last)
+    text, passage, source = base.read_passage(path, first, last, span=span)
     if source != result["source"]:
         raise ValueError("The source changed during the claim-object check.")
     passage, boundaries = proof.proof_view(text, passage, result)

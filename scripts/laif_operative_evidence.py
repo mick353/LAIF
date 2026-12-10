@@ -119,10 +119,10 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
 
 def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False, context=False,
                       functional=False, resolve_mixed=False, typed=False, show_contract=False,
-                      show_selection_schema=False) -> dict:
+                      show_selection_schema=False, span=None) -> dict:
     if component not in base.COMPONENTS:
         raise ValueError("Unknown component.")
-    text, passage, source = base.read_passage(path, first, last)
+    text, passage, source = base.read_passage(path, first, last, span=span)
     prompt, schema = request(component, passage)
     context_rows = {}
     governed_lines = {}
@@ -141,7 +141,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         from scripts.laif_governing_context import trace
         if reviewed:
             raise ValueError("The secondary review profile does not consume governing context.")
-        context_rows, governed_lines, references, linked_lines, gaps = trace(text, source["start_line"], source["end_line"])
+        context_rows, governed_lines, references, linked_lines, gaps = trace(text, source["start_line"], source["end_line"], span=span)
         if context_rows or references or gaps:
             remaining = base.MAX_SOURCE_BYTES - len(passage.encode())
             for rows, links, kind in ((context_rows, governed_lines, "governing text"),

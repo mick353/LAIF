@@ -27,7 +27,7 @@ def display(value):
                    else ascii(c)[1:-1] for c in str(value))
 
 
-def verify_operative(record, path):
+def verify_operative(record, path, *, span=None):
     """Recreate the request and derive the outcome from the stored answer without a model."""
     method = record["method"]
     bind_evidence = method["reading_protocol"].endswith("-source-bound")
@@ -51,12 +51,12 @@ def verify_operative(record, path):
 
     inputs = (path, record["component_id"], SavedAnswer(), record["source"]["start_line"], record["source"]["end_line"])
     if object_method:
-        original = object_reader.read_with_backend(*inputs, context=protocol.endswith("-governing"), bind_evidence=bind_evidence)
+        original = object_reader.read_with_backend(*inputs, context=protocol.endswith("-governing"), bind_evidence=bind_evidence, span=span)
     elif proof_method:
         original = proof.read_with_backend(*inputs, apply_condition=True, context=protocol.endswith("-governing"),
-                                           recover_citation=protocol.startswith("source-scope-proof-v3"), bind_evidence=bind_evidence)
+                                           recover_citation=protocol.startswith("source-scope-proof-v3"), bind_evidence=bind_evidence, span=span)
     else:
-        original = operative.read_with_backend(*inputs, context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
+        original = operative.read_with_backend(*inputs, context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split, span=span)
     for field in ("reading_protocol", "request_sha256", "system_prompt_sha256", "component_guide_sha256"):
         if original["method"][field] != method[field]:
             raise ValueError(f"The source or recorded method differs at {field}.")
@@ -124,20 +124,25 @@ def review(record, path, dossier=None):
     if record["component"] != label:
         raise ValueError("The recorded component does not match the rubric.")
     saved = record["source"]
+    if ("selection" in saved or "end_offset" in saved) and (
+            saved.get("selection") != "character-range" or "end_offset" not in saved):
+        raise ValueError("Incomplete or unknown source selection.")
     span = (saved["start_offset"], saved["end_offset"]) if saved.get("selection") == "character-range" else None
     text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"], span=span)
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
     method = record["method"]
+    if "source_selection_sha256" in method and (span is None or
+            method["source_selection_sha256"] != reader.selection_digest(current)):
+        raise ValueError("The saved character selection does not match this source and range.")
     opinion = record["reading"]
     if record["schema"] == operative.RECEIPT_SCHEMA:
-        verify_operative(record, path)
+        verify_operative(record, path, span=span)
     else:
         protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
-        payload = reader.make_payload(cid, passage, method["model"], method["options"], protocol=protocol)
         if (method.get("system_prompt_sha256") != reader.sha(reader.instruction_for(protocol).encode()) or
-                method.get("request_sha256") != reader.sha(reader.encoded(payload))):
+                method.get("request_sha256") != reader.expected_request_sha256(method, cid, passage, protocol)):
             raise ValueError("The recorded request does not match this source, component, model and prompt.")
         answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
                   "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}

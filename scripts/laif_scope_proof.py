@@ -162,9 +162,9 @@ def bind_support(result):
 
 
 def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False,
-                      recover_citation=False, bind_evidence=False):
+                      recover_citation=False, bind_evidence=False, span=None):
     identity = backend.identity()
-    result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context)
+    result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context, span=span)
     if backend.identity() != identity:
         raise BackendError("Model identity changed during the initial selection.")
     original = result["reading"]
@@ -181,7 +181,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, apply_
         result["method"]["reading_protocol"] += "-source-bound"
     if not check:
         return result
-    text, passage, source = base.read_passage(path, first, last)
+    text, passage, source = base.read_passage(path, first, last, span=span)
     if source != result["source"] or identity != backend.identity():
         raise ValueError("Source or model changed during proof verification.")
     passage, boundaries = proof_view(text, passage, result)
