@@ -1,6 +1,16 @@
 # PC task: measure the real local model
 
-## Current request (update this section for each PC round)
+## Current PC handoff, 10 December 2026
+
+The December 6 assignment below is complete. Its measurements are on main
+through [#213](https://github.com/mick353/LAIF/pull/213), and the Windows
+test correction merged through [#214](https://github.com/mick353/LAIF/pull/214).
+The ongoing reader experiment is [draft #215](https://github.com/mick353/LAIF/pull/215).
+Use its latest head and the [programme tracker](PROGRESS.md) to find the last
+completed experiment. Reuse its sealed local model records for replay.
+The published development criteria still govern a round 2 freeze.
+
+## Completed PC assignment, 6 December 2026
 
 **Reader v2 development evaluation (requested 2026-12-06).** Held-out round 1
 is finished; its procedure below is kept as the record of that run. This

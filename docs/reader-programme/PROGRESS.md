@@ -27,7 +27,18 @@ Token economy:
 - Run focused tests while working and the full gate once per PR.
 - Link to large outputs instead of pasting them.
 
-## Current state
+## Current handoff, 10 December 2026
+
+The Windows fixture fix and step 4 results are on main through
+[#214](https://github.com/mick353/LAIF/pull/214) and
+[#213](https://github.com/mick353/LAIF/pull/213). Reader development continues
+in [draft #215](https://github.com/mick353/LAIF/pull/215). The draft owns
+the latest experiment and its evidence. The 2% wrong-firm ceiling and the
+other D1 requirements apply. A reader still needs to pass on all three
+development packets before the round 2 freeze. The PC runbook identifies
+the completed December 6 assignment as historical.
+
+## Historical phase snapshot
 
 As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#210 are merged; reader v2 steps 1–3 are #208–#210.
 
