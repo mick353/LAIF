@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts import laif_model_backend as mb
 from scripts import laif_reader_benchmark as bench
 from scripts import laif_sentence_read as sr
 from tests.test_model_backend import StubServer
@@ -57,6 +58,33 @@ def stub(body):
 
 
 class SentenceBenchmarkTests(unittest.TestCase):
+    def test_bound_and_historical_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "input.txt"
+            source.write_text(PASSAGE, encoding="utf-8")
+            archive = Path(tmp) / "records.jsonl"
+            server = StubServer(content=stub)
+            self.addCleanup(server.close)
+            backend = mb.RecordingBackend(mb.LocalServerBackend(server.url, "stub-model"), archive)
+            component = "A.1.0"
+            for question in sr.QUESTIONS:
+                backend.generate(sr.QUESTIONS[question], sr.make_prompt(component, PASSAGE, question),
+                                 sr.LEGACY_SCHEMA, sr.MAX_ANSWER_TOKENS)
+            older = sr.read_with_backend(source, component, mb.ReplayBackend(archive))
+            self.assertEqual(older["method"]["reading_protocol"], "sentence-choice-v5")
+            self.assertEqual(older["method"]["request_sha256"], sr.request_sha256(component, PASSAGE, sr.LEGACY_SCHEMA))
+            current = sr.read_with_backend(source, component, backend)
+            self.assertEqual(current["method"]["reading_protocol"], "sentence-choice-v6")
+            self.assertNotEqual(current["method"]["request_sha256"], older["method"]["request_sha256"])
+            self.assertEqual(current["reading"], older["reading"])
+            for _, body, _ in server.requests[-2:]:
+                schema = body["response_format"]["json_schema"]["schema"]
+                self.assertEqual(schema["properties"]["choices"]["maxItems"], sr.MAX_CHOICES)
+            with self.assertRaisesRegex(mb.BackendError, "two complete"):
+                sr.read_with_backend(source, component, mb.ReplayBackend(archive))
+            with self.assertRaises(ValueError):
+                sr.derive({"provides": pick(*range(1, 10)), "rules_out": pick()}, PASSAGE, SOURCE)
+
     def test_two_calls_per_row_scored_and_replayed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)

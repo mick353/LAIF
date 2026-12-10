@@ -32,6 +32,7 @@ Token economy:
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
+| P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
 
 The Windows fixture fix and step 4 results are on main through
@@ -89,6 +90,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [x] Make the optional sentence reader specify its existing evidence-choice limit in the request and verify replay of the earlier format.
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
 - [x] Show enclosing section references and unresolved relative references in offline passage review.
@@ -174,6 +177,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The optional sentence reader now requests at most eight choices in each direction. Historical v5 records for 11 questions on each of the two models replayed byte for byte, including the two recorded 35B failures.
 
 11 December 2026, Codex. The default PC reader and acceptance command now select the pinned plain preset. With no model override, all eleven predictions reproduced the prior plain run byte for byte. The two wording differences from the Ollama archive remain E02 and E11.
 

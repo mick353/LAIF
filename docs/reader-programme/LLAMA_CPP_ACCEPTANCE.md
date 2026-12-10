@@ -42,6 +42,20 @@ The installed text-only preset is `qwen3.8-27b-q8_0-plain`. The normal fast 27B 
 
 With no model argument, the PC benchmark selected the pinned plain preset. The router reported f16 K/V, no speculation, no projector, flash attention on, one slot and 16,384 tokens. Requests used 8,192 tokens of context, seed 42, temperature zero and thinking off. Port 11434 refused IPv4 and IPv6 connections before and after the run. All eleven decisions and ordered quotations with their directions and offsets matched the archived Ollama run. Only the E02 and E11 explanations differed, as described above. The eleven predictions replayed offline and also matched the previous plain run byte for byte (SHA-256 `d7db047849dba846ec2c4a15123606c130d69c295ffae376ac63ffb0173bafbe`).
 
+## Additional model and prompt comparison, 11 December 2026
+
+The workstation ran 11 new component questions on six excerpts from two sections of the 2024 US Code. One internal annotator recorded the passage-level reference answers before inference. None of the six excerpts exactly matched an input from round 1, D or E after whitespace normalization. The reference packet SHA-256 was `1d87aef5e9224f8ffbf61d711d9e791a4511123c7835c4410b22a0758d928a97`. The sources were the [open meetings section](https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec552b.htm) and the [scope of judicial review section](https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap7-sec706.htm).
+
+| Reader | 27B correct | 35B correct | 27B unavailable | 35B unavailable |
+|---|---:|---:|---:|---:|
+| Standard | 8/11 | 6/11 | 0 | 1 |
+| Numbered sentence selection v5 | 7/11 | 7/11 | 0 | 2 |
+| Numbered sentence selection v6 | 7/11 | 8/11 | 0 | 0 |
+
+On the 35B, v5 accepted up to eight choices during validation but allowed more during generation. After v6 applied the existing bound to the generation schema, F01 moved from unavailable to review and F02 moved from unavailable to the correct unresolved answer. The other nine decisions were identical. Every 27B decision was identical between v5 and v6. All 66 predictions replayed byte for byte.
+
+These are results for the installed 27B plain and 35B shared presets with the respective reading methods. The same temperature, seed and thinking settings were requested. The weights, quantization, KV cache and speculation settings differed between models. The small single-annotator study supports retaining the standard 27B workstation default and continuing to evaluate the 35B with numbered selection. It supplies no independent or global accuracy estimate.
+
 ## Evaluation record
 
 Round 1 was already scored once. Its result and sealed inputs remain the historical record. Mick approved recording the runtime comparison as development evidence and freezing a qualifying llama.cpp reader prospectively before round 2 is opened.
