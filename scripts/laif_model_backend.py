@@ -375,6 +375,10 @@ class ReplayBackend:
     def identity(self) -> dict:
         return {**self._identity, "replayed_by": self.kind}
 
+    def has_request(self, system: str, prompt: str, schema: dict, max_tokens: int) -> bool:
+        """Whether this archive contains the exact sealed request under its recorded identity."""
+        return request_digest(_request(self._identity, system, prompt, schema, max_tokens)) in self.records
+
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         key = request_digest(_request(self._identity, system, prompt, schema, max_tokens))
         rec = self.records.get(key)
