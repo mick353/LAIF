@@ -111,6 +111,36 @@ class WholeDocumentReading(unittest.TestCase):
         self.assertEqual(row["windows"]["window_status_counts"], {"read": 2, "withheld": 1})
         self.assertEqual(row["windows"]["ranges_without_completed_reading"][0]["start_line"], 2)
 
+    def test_interrupted_refinement_retries_only_the_missing_child(self):
+        self.original = self.root / "source.txt"
+        self.original.write_text("First section. " + GRANT + " Next clause. " * 14 + DENIAL, encoding="utf-8")
+        ordinary = self.transport.answer
+        self.transport.answer = lambda passage: (
+            {"label": "EXPLICIT", "reason": "Invalid evidence.", "evidence": [
+                {"direction": "EXPLICIT", "quote": "An invented phrase."}]}
+            if "First section." in passage else ordinary(passage))
+        def run():
+            return document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 100, 0,
+                                reader.ORIGINAL_PROTOCOL, split_long_lines=True, recover_invalid=True)
+        incomplete = run()["components"][0]
+        self.assertEqual(incomplete["windows"]["window_status_counts"]["failed"], 1)
+        initial_calls = len(self.transport.passages)
+        self.transport.answer = ordinary
+        complete = run()
+        self.assertEqual(complete["status"], "REQUESTED_SCOPE_READ")
+        self.assertEqual(len(self.transport.passages), initial_calls + 1)
+        row = complete["components"][0]
+        self.assertEqual(row["evidence_recovery"]["initial_receipt"], "A.1.0/attempt-000001.json")
+        self.assertEqual(row["evidence_recovery"]["original_receipt"], "A.1.0/attempt-000002.json")
+        self.assertEqual(row["receipt"], "A.1.0/attempt-000004.json")
+        self.assertEqual(document.replay(self.original, self.folder), complete)
+        saved = self.folder / row["receipt"]
+        raw = json.loads(saved.read_bytes())
+        raw["processing_history"]["new_model_windows"].clear()
+        saved.write_bytes(document.render(raw))
+        with self.assertRaisesRegex(ValueError, "recovery history"):
+            document.replay(self.original, self.folder)
+
     def test_changed_input_receipt_and_model_cannot_be_reused(self):
         report = self.run_reading(["A.1.0", "Q3.0"])
         with self.assertRaisesRegex(ValueError, "settings"):

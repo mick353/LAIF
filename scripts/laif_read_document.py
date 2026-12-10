@@ -99,20 +99,41 @@ def read_verified(raw, path, plan, component, previous_file=None):
         original = previous_file.read_bytes()
         if reader.sha(original) != method["refinement_parent_sha256"]:
             raise ValueError("The archived original attempt changed.")
-        parent = read_verified(original, path, plan, component)
-        if scanner.refinement_ids(parent) != method["refined_windows"]:
+        parent = read_verified(original, path, plan, component, archived_parent(previous_file, original))
+        if (scanner.refinement_ids(parent) != method["refined_windows"] or
+                method.get("earlier_refinements", []) != scanner.refinement_steps(parent["method"])):
             raise ValueError("The refined windows differ from the original evidence failures.")
         accepted = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}
+        history = receipt["processing_history"]
+        from_parent = history["previous_scan_windows"]
+        cached = history["checkpoint_windows"]
+        requested = history["new_model_windows"]
+        recorded = from_parent + cached + requested
+        attempted = [r["window_id"] for r in receipt["windows"] if r["status"] in ("read", "failed", "identity_mismatch")]
+        if any(type(n) is not int for n in recorded) or sorted(recorded) != attempted:
+            raise ValueError("The recovery history differs from the attempted source ranges.")
+        prior_ids = set(from_parent)
+        reused_ids = prior_ids | set(cached)
         for row in receipt["windows"]:
             prior = accepted.get((row["start_offset"], row["end_offset"]))
             if prior is not None and row.get("receipt") != prior:
                 raise ValueError("A previously verified reading was replaced during recovery.")
+            if ((row["window_id"] in prior_ids and prior is None)
+                    or (row["window_id"] in reused_ids and row["status"] != "read")):
+                raise ValueError("The recovery history records an unverified reading as reused.")
     return receipt
 
 
-def former_attempt(path):
-    number = int(path.stem.split("-")[1])
-    return path.with_name(f"attempt-{number - 1:06d}.json") if number > 1 else None
+def archived_parent(path, raw):
+    digest = json.loads(raw)["method"].get("refinement_parent_sha256")
+    if digest is None:
+        return None
+    # A later retry can still use the original, even after partial refined attempts.
+    for number in range(int(path.stem.split("-")[1]) - 1, 0, -1):
+        candidate = path.with_name(f"attempt-{number:06d}.json")
+        if reader.sha(candidate.read_bytes()) == digest:
+            return candidate
+    raise ValueError("The archived original attempt changed.")
 
 
 def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *,
@@ -130,13 +151,17 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     plan, path = bind(original, folder, components, window_bytes, config)
     for index, component in enumerate(components, 1):
         previous_file, next_file = latest(folder, component)
-        previous = read_verified(previous_file.read_bytes(), path, plan, component,
-                                 former_attempt(previous_file)) if previous_file else None
+        previous = parent_file = None
+        if previous_file:
+            raw = previous_file.read_bytes()
+            parent_file = archived_parent(previous_file, raw)
+            previous = read_verified(raw, path, plan, component, parent_file)
         if previous and previous["coverage"]["all_windows_read"]:
             continue
         print(f"Reading {component} ({index}/{len(components)})", file=sys.stderr, flush=True)
         next_file.parent.mkdir(exist_ok=True)
-        parent_file = previous_file if recover_invalid and previous and scanner.refinement_ids(previous) else None
+        if recover_invalid and previous and scanner.refinement_ids(previous):
+            parent_file = previous_file
         while True:
             checkpoint_name = f"refined-{parent_file.stem}.sqlite" if parent_file else "progress.sqlite"
             with open_checkpoint(next_file.parent / checkpoint_name) as checkpoint:
@@ -146,7 +171,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
             raw = render(receipt)
             read_verified(raw, path, plan, component, parent_file)
             reader.write_new(next_file, raw.decode())
-            if parent_file or not recover_invalid or not scanner.refinement_ids(receipt):
+            if not recover_invalid or not scanner.refinement_ids(receipt):
                 break
             parent_file, next_file = latest(folder, component)
         if not receipt["coverage"]["all_windows_read"]:
@@ -208,17 +233,23 @@ def replay(original, folder):
             row.update(status="NOT_RUN")
             continue
         raw = record_path.read_bytes()
-        record = read_verified(raw, path, plan, component, former_attempt(record_path))
+        parent_file = archived_parent(record_path, raw)
+        record = read_verified(raw, path, plan, component, parent_file)
         quotes = record["witness_index"]
         outcomes = record["coverage"].get("accepted_window_opinion_counts", {})
         row.update(status=record["status"], witness_count=len(quotes), window_opinion_counts=outcomes,
                    windows=record["coverage"], receipt=record_path.relative_to(folder).as_posix(),
                    receipt_sha256=reader.sha(raw))
         if "refined_windows" in record["method"]:
-            row["evidence_recovery"] = {"original_receipt": former_attempt(record_path).relative_to(folder).as_posix(),
+            history = record["processing_history"]
+            row["evidence_recovery"] = {"original_receipt": parent_file.relative_to(folder).as_posix(),
                                         "original_sha256": record["method"]["refinement_parent_sha256"],
                                         "refined_windows": record["method"]["refined_windows"],
-                                        "reused_windows": record["processing_history"]["previous_scan_windows"]}
+                                        "reused_windows": sorted(history["previous_scan_windows"] + history["checkpoint_windows"])}
+            if record["method"].get("earlier_refinements"):
+                first = archived_parent(parent_file, parent_file.read_bytes())
+                row["evidence_recovery"]["initial_receipt"] = first.relative_to(folder).as_posix()
+                row["evidence_recovery"]["initial_sha256"] = reader.sha(first.read_bytes())
         row["passages"] = [
             {**quote, "original_locations": locations(plan["source_map"], quote["start_offset"], quote["end_offset"]),
              "enclosing_source": enclosing(quote["start_offset"])}

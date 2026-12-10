@@ -362,9 +362,13 @@ The `plan` and `replay` commands work offline. The `run` command requires an alr
 
 If a model answer has untraceable quotations or claims both directions while
 quoting only one, the document command preserves the rejected attempt. It
-tries the affected range once as smaller passages, using the same model and
-evidence checks. Verified passages elsewhere keep their original readings.
-The result links to both attempts and reports any ranges still unread. A
+tries smaller passages only within the affected range. If a smaller passage
+also fails the evidence check, it can be subdivided once more. Both retries
+use the same model and evidence checks. Verified passages elsewhere keep
+their original readings. The result links to the archived attempts and
+reports any ranges still unread.
+Running the same command again retries missing smaller passages and reuses
+both the original accepted readings and the completed smaller passages. A
 completed recovery establishes which text was read and which quotes were
 verified. The conclusions still need a substantive check.
 

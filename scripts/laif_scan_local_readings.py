@@ -113,8 +113,19 @@ EVIDENCE_FAILURES = {
 }
 
 
+def refinement_steps(method):
+    if "refined_windows" not in method:
+        if "earlier_refinements" in method:
+            raise ValueError("Incomplete source refinement history.")
+        return []
+    earlier = method.get("earlier_refinements", [])
+    if not isinstance(earlier, list) or len(earlier) > 1:
+        raise ValueError("Source refinement is limited to two levels.")
+    return [*earlier, method["refined_windows"]]
+
+
 def refinement_ids(record):
-    if record.get("integrity_errors") or record["method"].get("refined_windows"):
+    if record.get("integrity_errors") or len(refinement_steps(record["method"])) >= 2:
         return []
     return [r["window_id"] for r in record["windows"] if r["status"] == "failed"
             and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
@@ -320,7 +331,11 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
             raise ValueError("No matching evidence failures can be refined from the supplied scan.")
         method["refined_windows"] = ids
         method["refinement_parent_sha256"] = reader.sha(parent_bytes)
-        windows = refine_windows(text, offsets, windows, ids)
+        earlier = refinement_steps(parent["method"])
+        if earlier:
+            method["earlier_refinements"] = earlier
+        for step in [*earlier, ids]:
+            windows = refine_windows(text, offsets, windows, step)
     report["windows"] = windows
     attempted = 0
     blocked = None
@@ -341,7 +356,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
                     raise IdentityError(f"Refinement differs from the original {field}.")
             kept = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}
             previous = {r["window_id"]: kept[(r["start_offset"], r["end_offset"])] for r in windows
-                        if (r["start_offset"], r["end_offset"]) in kept and "original_window" not in r}
+                        if (r["start_offset"], r["end_offset"]) in kept}
             recovery["previous_scan_sha256"] = method["refinement_parent_sha256"]
         if resume_from is not None:
             previous, recovery["previous_scan_sha256"] = previous_readings(Path(resume_from), path, source, method)

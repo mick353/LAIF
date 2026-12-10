@@ -167,7 +167,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 ## Handoff log
 
 10 December 2026, Codex. The whole-document PC command now retries eligible
-quotation failures once at a smaller scope. Offline replay verifies the source,
+quotation failures at up to two successively smaller scopes. Repeating a partial recovery
+resumes the missing smaller ranges. Offline replay verifies the source,
 the original failed attempt and the earlier accepted receipts. The independent
 question of interpretation accuracy remains with draft #215.
 
