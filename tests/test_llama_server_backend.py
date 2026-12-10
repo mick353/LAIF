@@ -25,6 +25,7 @@ class LlamaServerTests(unittest.TestCase):
                        "choices": [{"finish_reason": "stop", "message": {"content": '{"ok":true}'}}]}
         self.calls = []
         self.after_generation = None
+        self.worker_metadata = {}
         self.rem = patch.object(mb, "_http_json", side_effect=self.serve)
         self.rem.start()
         self.addCleanup(self.rem.stop)
@@ -33,7 +34,7 @@ class LlamaServerTests(unittest.TestCase):
         self.assertEqual((host, port), ("127.0.0.1", 8080))
         self.calls.append((method, path, body))
         if path == "/v1/models":
-            return {"data": [{"id": self.model, "owned_by": "llamacpp"}]}
+            return {"data": [{"id": self.model, "owned_by": "llamacpp", **self.worker_metadata}]}
         if path == "/props?model=folder%2Freader%3AQ8":
             return self.props
         self.assertEqual((method, path), ("POST", "/v1/chat/completions"))
@@ -47,6 +48,20 @@ class LlamaServerTests(unittest.TestCase):
 
     def generate(self, backend):
         return backend.generate("instruction", "passage", {"type": "object"}, 256)
+
+    def test_routed_preset_changes_invalidate_resumable_requests_and_inflight_answers(self):
+        args = ["--alias", self.model, "--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--port", "43000"]
+        self.worker_metadata = {"status": {"args": args}}
+        live = self.backend()
+        before = live.identity()
+        args[-1] = "43001"
+        self.assertEqual(before, live.identity())
+        self.after_generation = lambda: args.__setitem__(3, "none")
+        with self.assertRaisesRegex(mb.BackendError, "changed"):
+            self.generate(live)
+        after = self.backend().identity()
+        self.assertNotEqual(before["worker_flags_sha256"], after["worker_flags_sha256"])
+        self.assertNotEqual(mb._request(before, "s", "p", {}, 100), mb._request(after, "s", "p", {}, 100))
 
     def test_weight_pin_and_model_routed_properties_surround_chat(self):
         backend = self.backend()

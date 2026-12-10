@@ -34,7 +34,7 @@ import os
 import re
 import stat
 import urllib.parse
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 RECORD_SCHEMA = "laif.reading-record.v1"
 MAX_RESPONSE_BYTES = 2_000_000
@@ -167,6 +167,31 @@ def _file_stamp(info):
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+def router_worker_settings(args, model, *, require_explicit=False):
+    """Fingerprint effective worker controls independently of ephemeral ports and private paths."""
+    if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
+        raise BackendError("The router must expose a list of model worker arguments.")
+    keys = ("cache-type-k", "cache-type-v", "spec-type", "ctx-size", "parallel", "flash-attn",
+            "n-gpu-layers", "spec-draft-n-max", "mmproj", "model", "alias")
+    settings = {}
+    for name in keys:
+        flag = "--" + name
+        if flag not in args and (not require_explicit or name in ("spec-draft-n-max", "mmproj")):
+            settings[name] = None  # The recorded server build supplies its default.
+            continue
+        if args.count(flag) != 1:
+            raise BackendError(f"Missing or repeated router flag {flag}.")
+        i = args.index(flag) + 1
+        if i >= len(args) or not args[i] or args[i].startswith("--"):
+            raise BackendError(f"No value for {flag}.")
+        value = args[i]
+        settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
+    if settings["alias"] is not None and settings["alias"] != model:
+        raise BackendError("The model worker alias differs from the requested preset.")
+    settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
+    return {"worker_flags": settings, "worker_flags_sha256": sha(canonical(settings))}
+
+
 class LocalServerBackend:
     """Local chat completions, with model-routed llama.cpp properties for pinned reads."""
     kind = "local-server"
@@ -247,6 +272,9 @@ class LocalServerBackend:
                  "model_digest": self.weights_sha256, "location": "local", "options": dict(self.options),
                  "identity_basis": "server-reported model name only (weights not pinned)"}
         if llama:
+            status = entries[0].get("status")
+            if isinstance(status, dict) and "args" in status:
+                ident.update(router_worker_settings(status["args"], self.model))
             props = self._props()
             version = props.get("build_info")
             context = (props.get("default_generation_settings") or {}).get("n_ctx")
@@ -357,7 +385,8 @@ class ReplayBackend:
 
 def _request(identity, system, prompt, schema, max_tokens):
     # The request a record is keyed by: everything that can change the answer.
-    return {"backend": identity["backend"], "model": identity["model"], "model_digest": identity.get("model_digest"),
+    routing = ({"worker_flags_sha256": identity["worker_flags_sha256"]} if "worker_flags_sha256" in identity else {})
+    return {**routing, "backend": identity["backend"], "model": identity["model"], "model_digest": identity.get("model_digest"),
             "options": identity.get("options", {}), "system": system, "prompt": prompt, "schema": schema,
             "max_tokens": max_tokens}
 

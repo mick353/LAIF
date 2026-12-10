@@ -263,7 +263,7 @@ class BackendSessionTests(unittest.TestCase):
         ident = {"backend": "local-server", "runtime": "llama.cpp", "version": "test-build",
                  "model": "test", "model_digest": "5" * 64, "location": "local", "identity_basis": "test",
                  "options": {"temperature": 0, "seed": 42, "num_ctx": 16384, "local_thinking": "on"},
-                 "chat_template_sha256": "6" * 64, "context_length": 19000}
+                 "chat_template_sha256": "6" * 64, "context_length": 19000, "worker_flags_sha256": "8" * 64}
         def resume(identity):
             backend = Mock()
             backend.identity.return_value = identity
@@ -276,7 +276,10 @@ class BackendSessionTests(unittest.TestCase):
         record = session._load(self.folder / "session-calls" / "q1.sha256")
         self.assertEqual((record["context_length"], record["context_length_basis"]),
                          (19000, "server-reported per-slot context length"))
-        for change in ({"context_length": 21000}, {"chat_template_sha256": "7" * 64},
+        session.backend.identity.return_value = {**ident, "worker_flags_sha256": "9" * 64}
+        with self.assertRaisesRegex(ValueError, "worker settings changed"):
+            session.ask("q1", self.payload(session), lambda v: v)
+        for change in ({"worker_flags_sha256": "9" * 64}, {"context_length": 21000}, {"chat_template_sha256": "7" * 64},
                        {"options": {**ident["options"], "local_thinking": "off"}}):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "differs from the saved session"):
                 resume({**ident, **change})
