@@ -39,13 +39,20 @@ def closed_port():
     addresses = ["127.0.0.1", "::1"] if socket.has_ipv6 else ["127.0.0.1"]
     for address in addresses:
         family = socket.AF_INET6 if address == "::1" else socket.AF_INET
-        with socket.socket(family) as probe:
-            probe.settimeout(2)
-            status = probe.connect_ex((address, 11434))
-        if family == socket.AF_INET6 and status in (errno.EADDRNOTAVAIL, errno.EAFNOSUPPORT):
-            continue
-        require(status == errno.ECONNREFUSED, f"Port 11434 at {address} is open or could not be verified closed ({status}).")
-        checked.append(address)
+        try:
+            with socket.socket(family) as probe:
+                # On Windows a timed connect_ex can return WSAEWOULDBLOCK
+                # before the loopback stack reports the actual refusal.
+                probe.setblocking(True)
+                probe.connect((address, 11434))
+        except ConnectionRefusedError:
+            checked.append(address)
+        except OSError as exc:
+            if family == socket.AF_INET6 and exc.errno in (errno.EADDRNOTAVAIL, errno.EAFNOSUPPORT):
+                continue
+            raise ValueError(f"Cannot verify port 11434 at {address}: {exc}") from exc
+        else:
+            raise ValueError(f"Port 11434 at {address} is open.")
     return checked
 
 
