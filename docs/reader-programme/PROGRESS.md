@@ -29,6 +29,11 @@ Token economy:
 
 ## Current handoff, 10 December 2026
 
+| Current phase | Owner | Acceptance evidence and next action |
+|---|---|---|
+| P3 local runtime migration | Codex (reader), Claude (PC server) | The workstation reader targets llama.cpp at `127.0.0.1:8080`. The first health check refused the connection. Verify the pinned GGUF identity, run a real reading and the Windows suite with the former service stopped, and compare sealed answers. See the [PC task](PC_TASK.md). |
+| P6 next freeze | Reader builder and owner | Round 1 was scored once. Its historical runtime and reader differ from today's PC. Keep the published result and seek a new prospective freeze after the development criteria pass. Round 2 has been adjudicated; preserve the blind. |
+
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
 [#213](https://github.com/mick353/LAIF/pull/213). Reader development continues
@@ -100,7 +105,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
-- [ ] PC: run one real reading through `--backend server` (llama.cpp or LM Studio) and record the result here.
+- [ ] PC: on the installed llama.cpp build, verify default live reads, strict schema, model identity and compatibility with existing sealed records; report any differences in the paired comparison.
 - [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
@@ -229,3 +234,4 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-07 | Claude (PC session; round 2 not opened) | Reader v2 step 4 finished on the PC. `sentences` on r1, D and E with `qwen3.8:27b-q8_0`: r1 46/60, wrong firm 9/40; D 16/18; E 10/11. All fail D1, but it is ahead of `decomposed` everywhere. Merged main (#212) into this branch, moved both runs to `docs/research/reader-v2-dev/<run>/<packet>-result.json` with one README and a row-level comparison. All replays byte-identical, including `decomposed` on post-#212 code. Full gate 950 tests, 1 Windows-only failure (#210 test CRLF), not fixed (no code changes) | Next design iteration on the rows both profiles miss; fix the #210 test line endings; step 5 not reached | `claude/reader-v2-dev-pc` |
 | 2026-12-08 | Claude (PC session; round 2 not opened) | Development analysis of step 4 (`docs/research/reader-v2-dev/ANALYSIS.md`, generated). Round 1 label sensitivity: 5 of `sentences`' 9 wrong firm answers are on the 6 contested rows; on the 54 agreed rows it gives 4 wrong firm in 35 firm answers (D1 allows none at that size). Model-free re-derivation from sealed records under six tag-counting rules: none moves any packet near the marks, so the limit is segment choice, not counting. Codex checked: no activity since 2026-12-06 03:43 | Next design iteration should change what the model is asked or how a choice is checked; owner may wish to review whether the 2% wrong firm mark is attainable with same-model AI labels (D1 is the owner's decision) | `claude/reader-v2-dev-pc` |
 | 2026-12-06 | Claude (adjudicator; wrote neither annotation, does not build the reader) | Adjudicated held-out round 2 under D6: 53/60 agreed (kappa 0.832, same-model AI-AI); 7 rows resolved 6 to annotator 1, 1 to annotator 2, 0 third labels; adjudicated packet `d2c25119…` sealed in `seal-adjudicated.json`; scorer accepts it. Texts re-materialized with source drift allowed; digest equals `seal.json` | Annotation session verifies and merges; then freeze reader v2 and score once | `claude/heldout-round-2-adjudication` |
+| 2026-12-10 | Codex | Prepared the llama.cpp workstation migration and checked the historical freeze on `819009b`. The original round-1 packet and model manifest matched, three reader files had changed, and the installed legacy runtime version differed. | Verify the live server and paired readings before retiring the old service. Preserve both round-1 results and the round-2 blind. | `codex/llama-server-default` |
