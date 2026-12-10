@@ -33,25 +33,25 @@ def _word_xml(package, name, *, optional=False):
     return ET.fromstring(package.read(entries[0]), parser=ET.XMLParser(target=_WordTree()))
 
 
-def _word_related(package, kind):
+def _word_styles(package):
     relationships = _word_xml(package, "word/_rels/document.xml.rels", optional=True)
     if relationships is None:
         return None
     rel_tag = "{http://schemas.openxmlformats.org/package/2006/relationships}Relationship"
-    types = {f"http://schemas.openxmlformats.org/officeDocument/2006/relationships/{kind}",
-             f"http://purl.oclc.org/ooxml/officeDocument/relationships/{kind}"}
+    types = {"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles",
+             "http://purl.oclc.org/ooxml/officeDocument/relationships/styles"}
     matches = [rel for rel in relationships.findall(rel_tag) if rel.get("Type") in types]
     if not matches:
         return None
     if len(matches) != 1 or matches[0].get("TargetMode", "Internal") != "Internal":
-        raise SourceFormatError(f"Expected one internal Word {kind} relationship.")
+        raise SourceFormatError("Expected one internal Word paragraph styles relationship.")
     target = urlsplit(matches[0].get("Target", ""))
     path = unquote(target.path)
     if not path or target.scheme or target.netloc or target.query or target.fragment or chr(92) in path:
-        raise SourceFormatError(f"Invalid Word {kind} relationship target.")
+        raise SourceFormatError("Invalid Word styles relationship target.")
     name = posixpath.normpath(path[1:] if path.startswith("/") else posixpath.join("word", path))
     if name == ".." or name.startswith("../"):
-        raise SourceFormatError(f"Word {kind} relationship target is outside the package.")
+        raise SourceFormatError("Word styles relationship target is outside the package.")
     return _word_xml(package, name)
 
 
@@ -99,64 +99,13 @@ def _word_outline_lookup(styles, prefix):
     return lookup
 
 
-def _word_list_levels(numbering, prefix):
-    """Accept only unambiguous direct references to a defined list level."""
-    if numbering is None or numbering.tag != prefix + "numbering":
-        return {}
-
-    def unique_elements(root, tag, attribute):
-        entries = {}
-        for element in root.findall(prefix + tag):
-            key = element.get(prefix + attribute)
-            entries[key] = None if key in entries else element
-        return entries
-
-    abstracts = unique_elements(numbering, "abstractNum", "abstractNumId")
-    levels = {}
-    for instance_id, instance in unique_elements(numbering, "num", "numId").items():
-        if (instance is None or not instance_id or not instance_id.isascii()
-                or not instance_id.isdigit() or not instance_id.strip("0")):
-            continue
-        links = instance.findall(prefix + "abstractNumId")
-        if len(links) != 1:
-            continue
-        abstract_id = links[0].get(prefix + "val")
-        if not abstract_id or not abstract_id.isascii() or not abstract_id.isdigit():
-            continue
-        definition = abstracts.get(abstract_id)
-        if definition is None or definition.find(prefix + "numStyleLink") is not None:
-            continue
-        defined = unique_elements(definition, "lvl", "ilvl")
-        overrides = unique_elements(instance, "lvlOverride", "ilvl")
-        for index in map(str, range(9)):
-            if index in overrides:
-                override = overrides[index]
-                if override is None:
-                    continue
-                replaced = override.findall(prefix + "lvl")
-                if replaced:
-                    if len(replaced) != 1 or replaced[0].get(prefix + "ilvl") != index:
-                        continue
-                    defined[index] = replaced[0]
-            if defined.get(index) is not None:
-                levels[instance_id, index] = dict(instance_id=instance_id, abstract_id=abstract_id, level=int(index))
-    return levels
-
-
-def word_units(path: Path, *, outline=None, numbering=None):
+def word_units(path: Path, *, outline=None):
     if path.suffix.lower() != ".docx":
         raise SourceFormatError("The Word body reader requires a .docx file.")
-    numbering_warning = None
     try:
         with ZipFile(path) as package:
             root = _word_xml(package, "word/document.xml")
-            styles = _word_related(package, "styles") if outline is not None else None
-            numbering_part = None
-            if numbering is not None and root.find(".//{*}numPr") is not None:
-                try:
-                    numbering_part = _word_related(package, "numbering")
-                except (SourceFormatError, ET.ParseError, BadZipFile, RuntimeError):
-                    numbering_warning = "The Word numbering part could not be verified. Native list ancestry was withheld."
+            styles = _word_styles(package) if outline is not None else None
     except (BadZipFile, ET.ParseError, RuntimeError) as exc:
         raise SourceFormatError(f"Cannot read the Word document body: {exc}") from exc
     namespace, _, local = root.tag.partition("}")
@@ -169,15 +118,11 @@ def word_units(path: Path, *, outline=None, numbering=None):
     units = []
     limits = ["Body paragraphs and table cells in stored order. Paragraph and cell numbers count stored blocks. Page layout, style inheritance, automatic numbering, headers, footers, notes, drawings and embedded objects are outside this extraction."]
     outline_level = _word_outline_lookup(styles, prefix) if outline is not None else None
-    list_levels = _word_list_levels(numbering_part, prefix)
     if outline is not None:
         limits[0] = ("Body paragraphs and table cells in stored order. Outline levels use direct paragraph settings "
-                     "and linked paragraph styles. Direct list membership follows explicit numbering instances and levels. "
-                     "Rendered list labels, style-inherited numbering, page layout, headers, footers, notes, "
+                     "and linked paragraph styles. Page layout, automatic numbering, headers, footers, notes, "
                      "drawings and embedded objects are outside this extraction.")
     warnings = set()
-    if numbering_warning:
-        warnings.add(numbering_warning)
 
     def kind(node):
         return node.tag[len(prefix):] if node.tag.startswith(prefix) else ""
@@ -229,14 +174,6 @@ def word_units(path: Path, *, outline=None, numbering=None):
                     level = outline_level(child)
                     if level is not None:
                         outline[label] = level
-                if numbering is not None:
-                    props = child.find(prefix + "pPr/" + prefix + "numPr")
-                    if props is not None:
-                        ids, levels = props.findall(prefix + "numId"), props.findall(prefix + "ilvl")
-                        if len(ids) == len(levels) == 1:
-                            key = (ids[0].get(prefix + "val"), levels[0].get(prefix + "val"))
-                            if key in list_levels:
-                                numbering[label] = list_levels[key]
             elif tag == "tbl":
                 tables += 1
                 rows = (r for r in children(child) if kind(r) == "tr")
@@ -279,10 +216,9 @@ def pdf_units(path: Path):
 def project(path: Path, *, include_outline=False):
     """Map Unicode half-open offsets to original units; separators have no source location."""
     suffix = path.suffix.lower()
-    outline, numbering = {}, {}
+    outline = {}
     if suffix == ".docx":
-        units, backend, limits = word_units(path, outline=outline if include_outline else None,
-                                           numbering=numbering if include_outline else None)
+        units, backend, limits = word_units(path, outline=outline if include_outline else None)
     elif suffix == ".pdf":
         units, backend, limits = pdf_units(path)
     else:
@@ -301,8 +237,6 @@ def project(path: Path, *, include_outline=False):
             location = {"location": label, "start": start, "end": cursor}
             if label in outline:
                 location["outline_level"] = outline[label]
-            if label in numbering:
-                location["word_numbering"] = numbering[label]
             locations.append(location)
         else:
             locations.append({"location": label, "start": None, "end": None})

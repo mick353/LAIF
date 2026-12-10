@@ -112,6 +112,9 @@ class ReadingStructureTests(unittest.TestCase):
         text, manifest = packet.material(word)
         result = reader.inspect(word)
         nodes = result["nodes"]
+        # The document scanner seals the entire outline-bearing manifest in its plan.
+        frozen_text, frozen_map = reader.source(word)
+        self.assertEqual((frozen_text, frozen_map), packet.material(word, include_outline=True))
         self.assertEqual(result["extracted_text_sha256"], manifest["extracted_text_sha256"])
         self.assertTrue(all("word_numbering" not in unit for unit in manifest["units"]))
         self.assertEqual([text[n["start"]:n["end"]] for n in nodes], [n["text"] for n in nodes])
@@ -142,7 +145,7 @@ class ReadingStructureTests(unittest.TestCase):
 
     def test_malformed_and_ambiguous_word_level_targets_are_never_inferred(self):
         from xml.etree import ElementTree
-        from laif_engine.document_units import _word_list_levels
+        from scripts.laif_word_list_structure import _word_list_levels
         definitions = ('<w:abstractNum><w:lvl w:ilvl="0"/></w:abstractNum>'
                        '<w:num w:numId="3"><w:abstractNumId/></w:num>'
                        '<w:abstractNum w:abstractNumId="2"><w:lvl w:ilvl="0"/><w:lvl w:ilvl="0"/></w:abstractNum>'

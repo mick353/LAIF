@@ -45,7 +45,7 @@ def heading(line):
     return None
 
 
-def source(path):
+def source(path, *, include_word_lists=False):
     if path.suffix.lower() in BUILTIN_EXTENSIONS:
         raw = path.read_bytes()
         text = normalize_text(raw.decode("utf-8"))
@@ -54,7 +54,11 @@ def source(path):
         return text, {"backend": "builtin", "source_sha256": hashlib.sha256(raw).hexdigest(),
                       "extracted_text_sha256": hashlib.sha256(text.encode()).hexdigest(),
                       "limitations": [], "units": []}
-    return material(path, include_outline=True)
+    text, manifest = material(path, include_outline=True)
+    if include_word_lists and path.suffix.lower() == ".docx":
+        from scripts.laif_word_list_structure import add_list_coordinates
+        add_list_coordinates(path, manifest)
+    return text, manifest
 
 
 def source_lines(text, units):
@@ -224,7 +228,7 @@ def structure(text, units):
 
 
 def inspect(path):
-    text, manifest = source(path)
+    text, manifest = source(path, include_word_lists=True)
     nodes = structure(text, manifest["units"])
     return dict(schema="laif.reading-structure.v1", source_sha256=manifest["source_sha256"],
                 extracted_text_sha256=manifest["extracted_text_sha256"], backend=manifest["backend"],
