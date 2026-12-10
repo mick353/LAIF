@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from bisect import bisect_left, bisect_right
 import http.client
 import json
 import os
@@ -30,7 +31,40 @@ class IdentityError(ValueError):
     """A window or endpoint did not match the source and method fixed for this scan."""
 
 
-def plan_windows(text, budget):
+def line_pieces(line, budget):
+    """Yield contiguous original spans, favouring completed sentences, then whole words."""
+    start = 0
+    while start < len(line):
+        end = start
+        size = 0
+        sentence = word = None
+        while end < len(line):
+            size += len(line[end].encode("utf-8"))
+            if size > budget:
+                break
+            if line[end].isspace():
+                word = end + 1
+                if end > start and line[end - 1] in ".!?。！？":
+                    sentence = word
+            elif line[end] in "。！？":
+                sentence = end + 1
+            end += 1
+        if end < len(line):
+            if sentence or word:
+                end = sentence or word
+            elif not line[end].isspace():
+                # A single uninterrupted token cannot support a reading if it is cut in two.
+                while end < len(line) and not line[end].isspace():
+                    end += 1
+                    if line[end - 1] in "。！？":
+                        break
+            elif end == start:
+                end += 1
+        yield start, end
+        start = end
+
+
+def plan_windows(text, budget, *, split_long_lines=False):
     """Greedily fit full lines, overlapping one line only when a new line also fits."""
     if not 1 <= budget <= reader.MAX_SOURCE_BYTES:
         raise ValueError(f"Window size must be 1 to {reader.MAX_SOURCE_BYTES} UTF-8 bytes.")
@@ -42,10 +76,10 @@ def plan_windows(text, budget):
         size = len(line.encode("utf-8"))
         sizes.append(size)
         reason = None
-        if size > budget:
-            reason = "Line exceeds the window byte limit and was left intact."
-        elif "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
+        if "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
             reason = "Line contains a replacement or non-text control character."
+        if size > budget and (not split_long_lines or reason is None):
+            reason = "Line exceeds the window byte limit and was left intact."
         withheld.append(reason)
 
     windows = []
@@ -54,6 +88,22 @@ def plan_windows(text, budget):
     while next_line < len(lines):
         first = next_line
         reason = withheld[first]
+        if split_long_lines and reason == "Line exceeds the window byte limit and was left intact.":
+            for lo, hi in line_pieces(lines[first], budget):
+                piece = lines[first][lo:hi]
+                raw = piece.encode("utf-8")
+                issue = ("An uninterrupted source span exceeds the window byte budget." if len(raw) > budget else
+                         "Window contains whitespace only." if not piece.strip() else None)
+                row = {"window_id": len(windows) + 1, "start_line": first + 1, "end_line": first + 1,
+                       "start_offset": offsets[first] + lo, "end_offset": offsets[first] + hi,
+                       "utf8_bytes": len(raw), "passage_sha256": reader.sha(raw), "overlap_lines": 0,
+                       "selection": "character-range", "status": "withheld" if issue else "pending"}
+                if issue:
+                    row["reason"] = issue
+                windows.append(row)
+            next_line += 1
+            overlap_line = None
+            continue
         if reason:
             end = first + 1
         else:
@@ -111,6 +161,8 @@ def verify_receipt(receipt, row, text, source, method):
             raise IdentityError(f"Window method differs from the planned {key}.")
     expected = {key: row[key] for key in ("start_line", "end_line", "start_offset", "passage_sha256")}
     expected.update({key: source[key] for key in ("source_sha256", "extracted_text_sha256", "source_file")})
+    if row.get("selection") == "character-range":
+        expected.update(selection=row["selection"], end_offset=row["end_offset"])
     if any(receipt["source"][key] != value for key, value in expected.items()):
         raise IdentityError("Window does not match the planned source, extraction or passage.")
     opinion = receipt["reading"]
@@ -142,17 +194,17 @@ def witness_index(windows):
 def unread_ranges(windows, offsets):
     """Unique extracted ranges outside every completed reading, accounting for overlap."""
     result = []
-    last_read = 0
+    end_read = 0
     for row in windows:
         if row["status"] != "read":
             continue
-        if row["start_line"] > last_read + 1:
-            result.append((last_read, row["start_line"] - 1))
-        last_read = row["end_line"]
-    if last_read < len(offsets) - 1:
-        result.append((last_read, len(offsets) - 1))
-    return [{"start_line": start + 1, "end_line": end, "start_offset": offsets[start],
-             "end_offset": offsets[end]} for start, end in result]
+        if row["start_offset"] > end_read:
+            result.append((end_read, row["start_offset"]))
+        end_read = max(end_read, row["end_offset"])
+    if end_read < offsets[-1]:
+        result.append((end_read, offsets[-1]))
+    return [{"start_line": bisect_right(offsets, start), "end_line": bisect_left(offsets, end),
+             "start_offset": start, "end_offset": end} for start, end in result]
 
 
 def verify_request(receipt, row, text, source, method):
@@ -175,6 +227,8 @@ def previous_readings(path, original, source, method):
     if previous["integrity_errors"] or previous["source"] != source:
         raise ValueError("The previous scan has an unverified or different source.")
     old_method = previous["method"]
+    if method.get("long_line_policy") != old_method.get("long_line_policy"):
+        raise ValueError("Previous scan used a different long-line method. Use the same reading settings.")
     # A previous scanner wrapper may differ. Its actual windows and individual
     # model requests must still match this reader, its pinned weights and rubric.
     for key, expected in method.items():
@@ -189,7 +243,7 @@ def previous_readings(path, original, source, method):
 
 def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
-         checkpoint=None, resume_from=None, progress=None, backend=None):
+         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
@@ -219,6 +273,8 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
               "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
     if backend is not None:
         method.update(_backend_method(backend))
+    if split_long_lines:
+        method["long_line_policy"] = "character-ranges-v1"
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
               "extracted_text_sha256": None, "extractor": "builtin",
               "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
@@ -235,7 +291,7 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         return report
     if source_hash != source["source_sha256"]:
         raise IdentityError("Source bytes changed before window planning. Retry with a stable file.")
-    windows, offsets = plan_windows(text, window_bytes)
+    windows, offsets = plan_windows(text, window_bytes, split_long_lines=split_long_lines)
     source.update(extracted_text_sha256=reader.sha(text.encode()), extracted_lines=len(offsets) - 1,
                   extracted_code_points=len(text))
     report["windows"] = windows
@@ -289,10 +345,11 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
         if progress:
             progress(row, len(windows), "reading")
         try:
+            extra = {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
             if backend is not None:
-                receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol)
+                receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol, **extra)
             else:
-                receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol)
+                receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol, **extra)
             verify_request(receipt, row, text, source, method)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
@@ -344,6 +401,12 @@ def main(argv=None):
     parser.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES,
                         help=f"Maximum UTF-8 bytes per window, default {reader.MAX_SOURCE_BYTES}")
     parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--split-long-lines", dest="split_long_lines", action="store_true",
+                      help="Read long original lines in bounded pieces (default for a new scan)")
+    mode.add_argument("--whole-lines", dest="split_long_lines", action="store_false",
+                      help="Use the original complete-line window plan")
+    parser.set_defaults(split_long_lines=None)
     parser.add_argument("--checkpoint", type=Path,
                         help="Save and reuse completed windows in this local SQLite file")
     parser.add_argument("--resume-from", type=Path,
@@ -383,9 +446,16 @@ def main(argv=None):
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
+            split = args.split_long_lines
+            if split is None and args.resume_from:
+                old = json.loads(args.resume_from.read_bytes())
+                split = old["method"].get("long_line_policy") == "character-ranges-v1"
+            if split is None and checkpoint:
+                split = checkpoint.saved_long_line_policy()
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
                           args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
-                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend)
+                          checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend,
+                          split_long_lines=split is not False)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
         if "processing_history" in report:

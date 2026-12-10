@@ -122,14 +122,23 @@ def source_lines(text):
     return [value + "\n" for value in values[:-1]] + values[-1:]
 
 
-def read_passage(path, first=None, last=None):
+def read_passage(path, first=None, last=None, *, span=None):
     text, source_sha = read_source(path)
     lines = source_lines(text)
     first = 1 if first is None else first
     last = len(lines) if last is None else last
     if not 1 <= first <= last <= len(lines):
         raise ValueError("Select an existing nonempty range of source lines.")
+    start = sum(map(len, lines[:first - 1]))
     passage = "".join(lines[first - 1:last])
+    extra = {}
+    if span is not None:
+        lo, hi = span
+        if (type(lo) is not int or type(hi) is not int or not start <= lo < hi <= start + len(passage)
+                or text.count("\n", 0, lo) + 1 != first or text.count("\n", 0, hi - 1) + 1 != last):
+            raise ValueError("Window offsets do not match the requested original lines.")
+        start, passage = lo, text[lo:hi]
+        extra = {"end_offset": hi, "selection": "character-range"}
     if any(ord(c) < 32 and c not in "\t\n" for c in passage) or "\ufffd" in passage:
         raise ValueError("The passage contains damaged or non-text characters.")
     if not passage.strip() or len(passage.encode("utf-8")) > MAX_SOURCE_BYTES:
@@ -137,7 +146,7 @@ def read_passage(path, first=None, last=None):
     return text, passage, {
         "source_file": Path(path).name, "source_sha256": source_sha,
         "extracted_text_sha256": sha(text.encode()), "passage_sha256": sha(passage.encode()),
-        "start_line": first, "end_line": last, "start_offset": len("".join(lines[:first - 1])),
+        **extra, "start_line": first, "end_line": last, "start_offset": start,
         "offset_unit": "Unicode code points in the LF-normalised extraction"}
 
 
@@ -224,10 +233,10 @@ def make_payload(component, passage, model, options, protocol):
                "stream": False, "think": False, "keep_alive": "15m", "options": options}
 
 
-def assess(path, component, model, port, first=None, last=None, gpu_layers=None, protocol=ORIGINAL_PROTOCOL):
+def assess(path, component, model, port, first=None, last=None, gpu_layers=None, protocol=ORIGINAL_PROTOCOL, *, span=None):
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
-    _, passage, source = read_passage(path, first, last)
+    _, passage, source = read_passage(path, first, last, span=span)
     if model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("A local model is required.")
     digest = installed_digest(port, model)
@@ -272,12 +281,12 @@ def expected_request_sha256(method, component, passage, protocol):
     return sha(encoded(make_payload(component, passage, method["model"], method["options"], protocol)))
 
 
-def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL):
+def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL, *, span=None):
     """Same reading through any backend in laif_model_backend (local chat-completions server, replay or recorded Ollama)."""
     from scripts.laif_model_backend import BackendError
     if component not in COMPONENTS:
         raise ValueError("Unknown component.")
-    _, passage, source = read_passage(path, first, last)
+    _, passage, source = read_passage(path, first, last, span=span)
     prompt = make_prompt(component, passage, protocol)
     identity = backend.identity()
     answer = backend.generate(instruction_for(protocol), prompt, SCHEMA, OPTIONS["num_predict"])

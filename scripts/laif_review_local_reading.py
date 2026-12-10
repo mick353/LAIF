@@ -31,7 +31,8 @@ def review(record, path, dossier=None):
     if record["component"] != label:
         raise ValueError("The recorded component does not match the rubric.")
     saved = record["source"]
-    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
+    span = (saved["start_offset"], saved["end_offset"]) if saved.get("selection") == "character-range" else None
+    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"], span=span)
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
@@ -53,6 +54,8 @@ def review(record, path, dossier=None):
                     "UNRESOLVED": "The reader could not settle this question from the selected passage."}
     lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}–{saved['end_line']}",
              f"Original source SHA-256 {current['source_sha256']}"]
+    if span:
+        lines.append(f"Selected characters {span[0]}–{span[1]} (end exclusive)")
     if dossier is not None:
         if dossier.get("schema") != DOSSIER_SCHEMA or any(dossier["source"].get(key) != current[key]
                 for key in ("source_sha256", "extracted_text_sha256")):

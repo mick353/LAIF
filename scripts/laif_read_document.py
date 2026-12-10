@@ -23,9 +23,9 @@ SCHEMA = "laif.document-reading-plan.v1"
 ARCHIVE_NAME = re.compile(r"attempt-[0-9]{6}\.json")
 
 
-def discover(original, components, window_bytes):
+def discover(original, components, window_bytes, *, split_long_lines=False):
     text, manifest = source(original)
-    windows, _ = scanner.plan_windows(text, window_bytes)
+    windows, _ = scanner.plan_windows(text, window_bytes, split_long_lines=split_long_lines)
     return text, manifest, {
         "original_sha256": manifest["source_sha256"],
         "extracted_text_sha256": manifest["extracted_text_sha256"],
@@ -44,7 +44,8 @@ def select(ids):
 
 
 def bind(original, folder, components, window_bytes, config=None):
-    text, manifest, inventory = discover(original, components, window_bytes)
+    text, manifest, inventory = discover(original, components, window_bytes,
+                                          split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1")
     # For native and plain-text inputs the scanner receives the same
     # frozen UTF-8 representation against which locations were mapped.
     located_text = folder / "source.txt"
@@ -80,6 +81,8 @@ def read_verified(raw, path, plan, component):
     verify(receipt, path)
     method = receipt["method"]
     config = plan["config"]
+    if method.get("long_line_policy") != config.get("long_line_policy"):
+        raise ValueError("The receipt belongs to a different long-line plan.")
     expected = {"model": config["model"], "reading_protocol": config["protocol"],
                 "window_bytes": plan["window_bytes"], "options": config["options"], "max_windows": None}
     if receipt["component_id"] != component or any(method[key] != value for key, value in expected.items()):
@@ -93,7 +96,7 @@ def read_verified(raw, path, plan, component):
     return receipt
 
 
-def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol):
+def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *, split_long_lines=False):
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("Choose an installed local model tag.")
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -102,6 +105,8 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     if gpu_layers is not None:
         options["num_gpu"] = gpu_layers
     config = {"model": model, "runtime": scanner.runtime_identity(port, model), "options": options, "protocol": protocol}
+    if split_long_lines:
+        config["long_line_policy"] = "character-ranges-v1"
     plan, path = bind(original, folder, components, window_bytes, config)
     for index, component in enumerate(components, 1):
         previous_file, next_file = latest(folder, component)
@@ -112,7 +117,8 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
         next_file.parent.mkdir(exist_ok=True)
         with open_checkpoint(next_file.parent / "progress.sqlite") as checkpoint:
             receipt = scanner.scan(path, component, model, port, window_bytes,
-                                   gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint)
+                                   gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint,
+                                   split_long_lines=split_long_lines)
         raw = render(receipt)
         read_verified(raw, path, plan, component)
         reader.write_new(next_file, raw.decode())
@@ -266,10 +272,14 @@ def main(argv=None):
         else:
             selected = select(args.component)
             if args.action == "plan":
-                _, _, result = discover(args.original, selected, args.window_bytes)
+                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True)
             else:
+                saved_plan = args.folder / "plan.json"
+                split = (not saved_plan.exists() or
+                         json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
                 result = run(args.original, args.folder, selected, args.model, args.port,
-                             args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile])
+                             args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                             split_long_lines=split)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")
     sys.stdout.buffer.write(render(result))

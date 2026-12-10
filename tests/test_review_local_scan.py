@@ -36,6 +36,28 @@ class ReviewLocalScanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "existing window"):
             viewer.review(record, self.source, 2)
 
+    def test_partial_single_line_scans_keep_exact_unicode_ranges_and_resume(self):
+        text = f"Résumé 🪶. {GRANT} {DENIAL} {TAIL}"
+        self.source.write_bytes(("\r\n" + text + "\r\n").encode())
+        partial = self.scan(window_bytes=37, split_long_lines=True, max_windows=1)
+        first = partial["windows"][0]
+        end = first["end_offset"]
+        self.assertEqual(partial["coverage"]["ranges_without_completed_reading"], [
+            {"start_line": 1, "end_line": 1, "start_offset": end, "end_offset": len(text)}])
+        self.assertNotIn(TAIL, viewer.review(partial, self.source, 1))
+        saved = self.source.with_suffix(".json")
+        saved.write_text(json.dumps(partial), encoding="utf-8")
+        complete = self.scan(window_bytes=37, split_long_lines=True, resume_from=saved)
+        self.assertTrue(complete["coverage"]["all_windows_read"])
+        self.assertEqual(viewer.verify(complete, self.source), text)
+        self.assertEqual([w["exact_quote"] for w in complete["witness_index"]], [GRANT, DENIAL])
+        for w in complete["witness_index"]:
+            self.assertEqual(text[w["start_offset"]:w["end_offset"]], w["exact_quote"])
+        changed = copy.deepcopy(complete)
+        changed["windows"][1]["receipt"]["source"]["end_offset"] += 1
+        with self.assertRaises(ValueError):
+            viewer.verify(changed, self.source)
+
     def test_verify_historical_protocol(self):
         record = self.scan()
         receipt = record["windows"][0]["receipt"]

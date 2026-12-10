@@ -115,6 +115,16 @@ The standard reader is the default. An opt-in `--reading-profile directed` appli
 
 ### Scan a whole document for one question
 
+New scans can read a document stored as one long paragraph or one flattened
+line. The scanner divides long lines at sentence endings or spaces within
+the model's input budget. It retains the original character positions for
+every piece. It flags damaged text and uninterrupted tokens too large for
+one window. The offline review lists the exact unread ranges and can show
+each piece alongside its original line number. Check adjacent pieces when
+an exception or condition could qualify a finding. A saved plan retains its
+original windowing rules. Use `--whole-lines` for a new scan that needs the
+older layout.
+
 The local scanner starts at the first extracted line and works through the document in order. Choose a component from the list above. Each reading names its line range and retrieves evidence quoted directly from that window. Where space permits, neighbouring windows share one line of context. A long-range exception or an authority defined elsewhere may fall outside an individual window.
 
     py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --output scan.json
@@ -171,7 +181,7 @@ A saved partial JSON report also works as a starting point. This command continu
 
     py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --resume-from trial.json --checkpoint policy-progress.sqlite --output completed.json
 
-Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Lines exceeding the window limit remain explicitly withheld.
+Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Saved whole-line plans continue to identify long lines they withheld. New scans identify the exact character ranges that remain unread.
 
 The terminal shows window and line progress, including reused readings. Pass `--progress` to show progress for an ordinary scan in a non-interactive terminal. Recovery reports include the IDs reused from each source and those requested in this run. If an individual stored receipt is damaged, its original bytes stay in the checkpoint and LAIF requests that window again. A different source or method requires its own checkpoint. Keep checkpoints with the private source evidence because they contain the model's quoted passages and explanations. The final JSON works independently of the checkpoint.
 
@@ -343,7 +353,7 @@ py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/p
 
 The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
-The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. A long single line may exceed the window limit. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
+The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. New runs divide long lines at source boundaries. An uninterrupted span larger than the model budget remains visible as unread. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
 
 ### Ask the model to interpret the document and challenge its answer
 
