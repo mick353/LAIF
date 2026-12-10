@@ -31,8 +31,8 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
-| P3 local runtime migration | Codex (reader), Claude (PC server) | [Candidate #228](https://github.com/mick353/LAIF/pull/228). The existing 29,047,084,384-byte GGUF matched the workstation pin. The new CLI reproduced all 189 archived predictions across seven files and a complete 24-component Word report byte for byte. The PC service on port 8080 was unavailable. Live same-input comparison and a gate with the former service physically stopped are outstanding. See the [acceptance command](PC_TASK.md). |
-| P6 next freeze | Reader builder and owner | Round 1 was scored once. Its historical runtime and reader differ from today's PC. Keep the published result and seek a new prospective freeze after the development criteria pass. Round 2 has been adjudicated; preserve the blind. |
+| P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
+| P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
 
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
@@ -174,6 +174,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10–11 December 2026, Codex. [Runtime migration measurements](LLAMA_CPP_ACCEPTANCE.md) document the physical Windows run, comparison against the original sealed predictions and the limits of the packet. The second evaluation round remains sealed.
 
 10 December 2026, Codex. Offline PC review traced “this section” in the NHS
 DTAC source at extracted line 152 to lines 150–169. On the EU AI Act extract

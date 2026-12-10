@@ -86,7 +86,7 @@ Invoke-RestMethod http://127.0.0.1:8080/health
 (Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
 ```
 
-The default workstation model ID is `qwen3.8-27b-q8_0`. To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
+The default workstation model ID is `qwen3.8-27b-q8_0`. Use `--model qwen3.8-27b-q8_0-plain` for the installed preset that reproduced all eleven archived decisions and evidence locations in the [workstation comparison](reader-programme/LLAMA_CPP_ACCEPTANCE.md). To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
