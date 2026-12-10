@@ -125,6 +125,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
     prompt, schema = request(component, passage)
     context_rows = {}
     governed_lines = {}
+    references, linked_lines, gaps = {}, {}, {}
     instruction = INSTRUCTION
     if functional:
         if reviewed:
@@ -139,19 +140,23 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         from scripts.laif_governing_context import trace
         if reviewed:
             raise ValueError("The secondary review profile does not consume governing context.")
-        context_rows, governed_lines = trace(text, source["start_line"], source["end_line"])
-        if context_rows:
+        context_rows, governed_lines, references, linked_lines, gaps = trace(text, source["start_line"], source["end_line"])
+        if context_rows or references or gaps:
             data = json.loads(prompt)
             data["governing_lines"] = list(sorted(context_rows.values(), key=lambda row: row["start"]))
+            data["referenced_lines"] = list(sorted(references.values(), key=lambda row: row["start"]))
             for segment, (start, _) in zip(data["segments"], sentences.segments(passage), strict=True):
                 line = source["start_line"] + passage.count("\n", 0, start)
                 segment["governed_by_offsets"] = governed_lines.get(line, [])
-            if len(base.encoded(data["governing_lines"])) + len(passage.encode()) > base.MAX_SOURCE_BYTES:
+                segment["references_offsets"] = linked_lines.get(line, [])
+                segment["unresolved_internal_references"] = gaps.get(line, [])
+            if sum(len(row["text"].encode()) for row in (*context_rows.values(), *references.values())) + len(passage.encode()) > base.MAX_SOURCE_BYTES:
                 raise ValueError("Verified governing context and selection exceed the passage limit.")
             prompt = base.encoded(data).decode()
             instruction += ("\nRead each selected segment together with its linked governing lines from the same "
                             "document. Inherit the subject, object, polarity and conditions of the introduction "
-                            "when it governs an item. Only numbered selected segments can support an answer.")
+                            "when it governs an item. Follow an identified reference only to the extent the "
+                            "selected wording incorporates it. Only numbered selected segments can support an answer.")
     identity = backend.identity()
     first_request = {"system": instruction, "prompt": prompt, "schema": schema}
     answer, usage = read_answer(backend, first_request)
@@ -164,8 +169,15 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
     audit = {}
     if context:
         audit["governing_context"] = sorted(context_rows.values(), key=lambda row: row["start"])
+        audit["referenced_context"] = sorted(references.values(), key=lambda row: row["start"])
+        audit["unresolved_internal_references"] = gaps
         for witness in reading["witnesses"]:
             witness["governed_by_offsets"] = governed_lines.get(witness["extracted_line"], [])
+            witness["references_offsets"] = linked_lines.get(witness["extracted_line"], [])
+        if any(gaps.get(w["extracted_line"]) for w in reading["witnesses"]):
+            audit["unverified_reading"] = reading
+            reading = {**reading, "label": "REVIEW", "witnesses": [],
+                       "review_cause": "A cited line refers to a missing or ambiguous section of this document."}
     if reviewed:
         data = json.loads(prompt)
         data["question"] = "check_operative_evidence"

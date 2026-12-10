@@ -6,10 +6,22 @@ from unittest.mock import patch
 
 from scripts import laif_model_backend as mb
 from scripts import laif_operative_evidence as operative
+from scripts.laif_governing_context import trace
 from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_internal_reference_uses_one_complete_section_and_stops_at_next_heading(self):
+        text = ("# Section 1\nApply section 2 of this policy.\n# Section 2\nThe council may revise a decision.\n"
+                "# Section 3\nThe auditor cannot act.")
+        _, _, refs, links, gaps = trace(text, 2, 2)
+        self.assertEqual([refs[start]["line"] for start in links[2]], [3, 4])
+        self.assertEqual(gaps, {})
+        self.assertFalse(trace(text.replace("this policy", "the other policy"), 2, 2)[2])
+        ambiguous = trace(text + "\n# Section 2\nUnrelated copy.", 2, 2)
+        self.assertFalse(ambiguous[2])
+        self.assertEqual(ambiguous[4][2], [{"label": "section 2", "matches": 2}])
+
     def test_local_reasoning_identity_and_record_exclude_private_trace(self):
         payloads = []
 
