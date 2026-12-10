@@ -13,15 +13,16 @@ from scripts import laif_reader_eval as ev
 from scripts import laif_sentence_read as numbered
 
 HERE = Path(__file__).resolve().parent
-METHODS = ("operative-evidence", "checked-evidence", "per-provision-evidence")
+METHODS = ("operative-evidence", "checked-evidence", "per-provision-evidence", "per-provision-choices")
 
 
 def load_group(key, evidence):
     dev = evidence / "reader-dev"
     prev = evidence / "reader-functional-20261210"
     older = evidence / "reader-clause-scope-20261210"
-    if key == "fresh":
-        inputs = [json.loads(line) for line in (HERE / "provision-transfer.jsonl").read_bytes().splitlines()]
+    if key in ("fresh", "prospective"):
+        cases = "provision-transfer.jsonl" if key == "fresh" else "provision-choice-transfer.jsonl"
+        inputs = [json.loads(line) for line in (HERE / cases).read_bytes().splitlines()]
         rows = [{"id": r["id"], "component": r["component"], "input_sha256": ev.sha(r["source"].encode()),
                  "labels": [{"label": r["expected"]}], "supporting_sentences": r["supporting_sentences"]}
                 for r in inputs]
@@ -61,6 +62,8 @@ def execute(mode, folder, profile, rows, texts, prior):
         backend = mb.RecordingBackend(reuse, records)
     else:
         backend = mb.ReplayBackend(records)
+    if profile in METHODS[2:]:
+        backend = bench.DistinctRequests(backend)
     identity = backend.identity()
     if (identity["model_digest"], identity["version"]) != (abc.WEIGHTS, "0.40.21"):
         raise ValueError("Original model or runtime identity differs")
@@ -79,6 +82,20 @@ def execute(mode, folder, profile, rows, texts, prior):
     return predictions, ev.sha(data)
 
 
+def verify_control(key, profile, predictions, evidence):
+    if key in ("fresh", "prospective") or profile in METHODS[2:]:
+        return
+    if key in ("a", "b", "c"):
+        source = evidence / "reader-abc-transfer-20261210" / key / (profile + ".predictions.json")
+        earlier = abc.read(source)
+    else:
+        source = (evidence / "reader-clause-scope-20261210" / f"{key}-operative-evidence-replay.jsonl"
+                  if profile == METHODS[0] else evidence / "reader-functional-20261210" / f"{key}-checked-replay.jsonl")
+        earlier = [json.loads(line) for line in source.read_bytes().splitlines()]
+    if predictions != earlier:
+        raise ValueError(f"The {key} comparison differs from the original {profile} predictions")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "replay"))
@@ -88,7 +105,7 @@ def main():
     args.output.mkdir(exist_ok=True, parents=True)
     tempfile.tempdir = str(args.output.resolve())
     report = {}
-    for key in ("fresh", "r1", "d", "e", "pairs", "a", "b", "c"):
+    for key in ("fresh", "r1", "d", "e", "pairs", "a", "b", "c", "prospective"):
         rows, texts, previous = load_group(key, args.evidence)
         folder = args.output / key
         folder.mkdir(exist_ok=True)
@@ -96,11 +113,12 @@ def main():
         report[key] = group
         for method in METHODS:
             predictions, digest = execute(args.action, folder, method, rows, texts, previous)
+            verify_control(key, method, predictions, args.evidence)
             scores = abc.classified([{**r, "anchors": r.get("anchors", [])} for r in rows], texts, predictions)
             summary = abc.performance(scores)
             summary["prediction_sha256"] = digest
             summary["confusion"] = dict(Counter(r["expected"] + "/" + r["predicted"] for r in scores))
-            if key == "fresh":
+            if key in ("fresh", "prospective"):
                 per_item = []
                 for row, pred in zip(rows, predictions):
                     expected = set(row["supporting_sentences"])
@@ -116,7 +134,7 @@ def main():
             else:
                 for row in group["judgments"]:
                     row.append(labels[row[0]])
-        print(f"{key}: verified {len(rows)} judgments for three profiles", file=sys.stderr, flush=True)
+        print(f"{key}: verified {len(rows)} judgments for {len(METHODS)} profiles", file=sys.stderr, flush=True)
     print(json.dumps(report, indent=2))
 
 

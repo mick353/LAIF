@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from scripts import laif_provision_proof as reader
+from scripts import laif_provision_choices as choices
 from scripts.laif_model_backend import BackendError
 from tests.test_reader_proof_integrity import ProofReplies
 
@@ -59,3 +60,16 @@ class PerProvisionEvidenceTests(unittest.TestCase):
                                fact("board applies", "common rent scale")])
             with self.assertRaisesRegex(BackendError, "identity changed"):
                 reader.read_with_backend(p, "Q2.1", backend)
+
+    def test_closed_choices_bind_only_to_focus_or_governing_source_and_keep_offsets(self):
+        pieces = [{"start": 20, "text": "Étudier le dossier, appliquer la règle."},
+                  {"start": 0, "text": "En cas de panne:"}]
+        units = choices.units(pieces)
+        answer = {"operation": "The provision applies the rule on failure.", "status": "YES", "focus": 2, "basis": 3}
+        status, anchors = choices.verify(answer, units)
+        self.assertEqual(status, "SUPPORTS")
+        self.assertEqual(anchors["focus"]["start_offset"], 20 + pieces[0]["text"].index("appliquer"))
+        self.assertEqual(anchors["basis"]["end_offset"], len(pieces[1]["text"]))
+        for bad in ({"focus": 3}, {"basis": 0}, {"basis": True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                choices.verify(answer | bad, units)

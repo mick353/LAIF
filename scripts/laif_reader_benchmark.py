@@ -45,6 +45,8 @@ PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)
 PROFILES["operative-grounded"] = operative.read_grounded
+PROFILES[provision.choices.PROFILE] = lambda path, component, backend: provision.read_with_backend(
+    path, component, backend, source_choices=True)
 PROFILES["checked-evidence"] = lambda path, component, backend: claim_object.read_with_backend(
     path, component, backend, bind_evidence=True)
 PROFILES["clause-inventory-traced"] = lambda path, component, backend: inventory.read_with_backend(
@@ -62,6 +64,26 @@ PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operativ
     path, component, backend, reviewed=True)
 PROFILES[operative.FUNCTION_PROFILE] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, functional=True)
+
+
+class DistinctRequests:
+    """Record identical focused requests once, including when a clause recurs in another passage."""
+    def __init__(self, backend):
+        self.backend = backend
+        self.identity_at_start = backend.identity()
+        self.replies = {}
+
+    def identity(self):
+        if self.backend.identity() != self.identity_at_start:
+            raise mb.BackendError("Model identity changed while reusing a provision reading.")
+        return self.identity_at_start
+
+    def generate(self, system, prompt, schema, max_tokens):
+        self.identity()
+        key = ev.sha(reader.encoded([system, prompt, schema, max_tokens]))
+        if key not in self.replies:
+            self.replies[key] = self.backend.generate(system, prompt, schema, max_tokens)
+        return self.replies[key]
 
 
 def source_coordinates(text: str, digest: str):
@@ -168,6 +190,8 @@ def main(argv=None) -> int:
             backend = mb.RecordingBackend(cached, args.records)
         if args.local_effort and backend.identity()["options"].get("local_thinking") != args.local_effort:
             ap.error("The recorded thinking level differs from the requested local effort.")
+        if args.reading_profile in (provision.PROFILE, provision.choices.PROFILE):
+            backend = DistinctRequests(backend)
 
         def read_one(path, component):
             return profile(path, component, backend)

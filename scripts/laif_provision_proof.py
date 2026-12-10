@@ -4,6 +4,7 @@ from pathlib import Path
 
 from scripts import laif_local_read as base
 from scripts import laif_operative_evidence as operative
+from scripts import laif_provision_choices as choices
 from scripts import laif_sentence_read as numbered
 from scripts.laif_model_backend import BackendError
 
@@ -68,7 +69,7 @@ def verify(answer, pieces):
     return status, facts
 
 
-def read_with_backend(path, component, backend, first=None, last=None, *, context=False, span=None):
+def read_with_backend(path, component, backend, first=None, last=None, *, context=False, span=None, source_choices=False):
     identity = backend.identity()
     result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True,
                                          context=context, span=span)
@@ -77,15 +78,20 @@ def read_with_backend(path, component, backend, first=None, last=None, *, contex
     initial = result["reading"]
     method = result["method"]
     requests = [method["request_sha256"]]
-    result["method"] = {**method, "reading_protocol": PROFILE + ("-governing" if context else "") + "-v1",
+    profile = choices.PROFILE if source_choices else PROFILE
+    system = choices.SYSTEM if source_choices else SYSTEM
+    result["method"] = {**method, "reading_protocol": profile + ("-governing" if context else "") + "-v1",
                         "script_sha256": numbered.sha(Path(__file__).read_bytes()),
-                        "system_prompt_sha256": numbered.sha(base.encoded([method["system_prompt_sha256"], SYSTEM, TASKS]))}
+                        "system_prompt_sha256": numbered.sha(base.encoded([method["system_prompt_sha256"], system, TASKS]))}
+    if source_choices:
+        result["method"]["choice_script_sha256"] = numbered.sha(Path(choices.__file__).read_bytes())
     if component not in TASKS or initial["label"] not in ("EXPLICIT", "MIXED"):
         return result
-    text, _, source = base.read_passage(path, first, last, span=span)
+    text, passage, source = base.read_passage(path, first, last, span=span)
     if source != result["source"]:
         raise ValueError("The source changed before provision verification.")
     governing = {p["start"]: p for k in ("governing_context", "referenced_context") for p in result.get(k, [])}
+    segments = numbered.segments(passage) if source_choices else []
     retained, checks, usages = [], [], []
     for witness in initial["witnesses"]:
         if witness["direction"] != "EXPLICIT":
@@ -96,7 +102,13 @@ def read_with_backend(path, component, backend, first=None, last=None, *, contex
         pieces.extend(governing[i] for i in ids)
         if any(text[p["start"]:p["end"]] != p["text"] for p in pieces):
             raise ValueError("A proposed witness or its governing text differs from the original.")
-        prompt = query(component, pieces)
+        if source_choices:
+            index = witness["segment"] - 1
+            background = [passage[a:b] for pos, (a, b) in enumerate(segments) if abs(pos - index) == 1]
+            items = choices.units(pieces)
+            prompt = choices.request(TASKS[component], items, background)
+        else:
+            prompt = query(component, pieces)
         answer, usage = operative.read_answer(backend, prompt)
         if backend.identity() != identity:
             raise BackendError("Model identity changed during provision verification.")
@@ -104,7 +116,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, contex
         entry = {"witness_start": witness["start_offset"], "witness_end": witness["end_offset"],
                  "source_items": [[p["start"], p["end"]] for p in pieces], "answer": answer}
         try:
-            status, entry["proof"] = verify(answer, pieces)
+            status, entry["proof"] = choices.verify(answer, items) if source_choices else verify(answer, pieces)
         except ValueError as exc:
             entry["error"] = str(exc)
             status = "UNCLEAR"
