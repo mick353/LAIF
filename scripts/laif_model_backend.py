@@ -130,7 +130,8 @@ class OllamaBackend:
         payload = {"model": self.model, "system": system, "prompt": prompt, "format": schema,
                    "stream": False, "think": self.effort or False, "keep_alive": "15m", "options": options}
         response = self._api("generate", payload)
-        if self.effort and not response.pop("thinking", None):
+        reasoning = response.pop("thinking", None)
+        if self.effort and not (isinstance(reasoning, str) and reasoning.strip()):
             raise BackendError("Local runtime returned no indication of requested reasoning.")
         if response.get("model") != self.model or response.get("done") is not True or response.get("done_reason") != "stop":
             raise BackendError("The local model did not finish the requested generation normally.")

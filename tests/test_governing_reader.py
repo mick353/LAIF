@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts import laif_model_backend as mb
 from scripts import laif_operative_evidence as operative
@@ -9,6 +10,35 @@ from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_local_reasoning_identity_and_record_exclude_private_trace(self):
+        payloads = []
+
+        def api(endpoint, data=None):
+            if endpoint == "show":
+                return {"details": {"parameter_size": "27B"}, "thinking": {"values": [False, "medium"]}}
+            if endpoint == "tags":
+                return {"models": [{"name": "test", "digest": "a" * 64}]}
+            if endpoint == "version":
+                return {"version": "local-test"}
+            payloads.append(data)
+            return {"model": "test", "done": True, "done_reason": "stop", "thinking": "private-test-marker",
+                    "response": "{}", "eval_count": 12}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "record.jsonl"
+            model = mb.OllamaBackend("test", effort="medium")
+            with patch.object(model, "_api", side_effect=api):
+                result = mb.RecordingBackend(model, path).generate("system", "input", {}, 1200)
+            self.assertEqual(payloads[0]["think"], "medium")
+            self.assertEqual(payloads[0]["options"]["num_predict"], 4096)
+            self.assertNotIn("private-test-marker", path.read_text(encoding="utf-8"))
+            replay = mb.ReplayBackend(path)
+            self.assertEqual(replay.identity()["options"]["local_thinking"], "medium")
+            self.assertEqual(replay.generate("system", "input", {}, 1200), result)
+            bad = mb.OllamaBackend("test", effort="xhigh")
+            with patch.object(bad, "_api", side_effect=api), self.assertRaisesRegex(ValueError, "advertise"):
+                bad.identity()
+
     def test_only_governing_text_enters_the_selected_item_and_replays(self):
         text = ("# Admissions\nThe panel lacks authority to:\n(a) postpone a vote;\n"
                 "(b) reverse the vote.\n# Budget\nThe treasurer can reverse a payment.")
