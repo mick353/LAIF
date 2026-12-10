@@ -173,7 +173,10 @@ We registered four new authored cases for each of the other twelve components,
 including operating limits, escalation, calibration and accountability of
 governance bodies. Both readers returned all 48 expected labels with no holds
 and no wrong firm answers in 36 firm judgments. The cases use direct
-wording and test coverage of the rubric. They establish neither performance
+wording and test coverage of the rubric. Thirty-five of the 36 decisive
+readings covered the registered evidence. One cited the prohibition on
+testing “them for concealment” but omitted the preceding sentence that
+identified what the auditor would test. They establish neither performance
 on published material for these components nor an improvement over the earlier
 reader. [Registered component families](additional-components.jsonl)
 The [reference audit](REFERENCE_AUDIT.md) compares all seven misses with
