@@ -97,6 +97,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [ ] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
+- [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
+
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
 - [x] Show the original introductions and referenced subsections in offline PC review.
@@ -184,6 +186,16 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 actor and resolve unique incorporated subsections. Distinct exact clauses
 can support opposite effects in one sentence. D passed with the two-step
 reader. Wider accuracy checks are in progress on the existing local model.
+
+10 December 2026, Codex. The whole-document PC command now retries eligible
+quotation failures at up to two successively smaller scopes. Repeating a partial recovery
+resumes the missing smaller ranges. Offline replay verifies the source,
+the original failed attempt and the earlier accepted receipts. On the exam
+review source, the original run left 4,574 of 7,280 extracted bytes unread.
+Two rounds of subdivision reduced that to 2,004 bytes. Two ranges still
+failed the quotation check. A separate 2,200-byte plan covered the same
+source in four verified passages. Both results replayed exactly. Interpretation
+accuracy remains with draft #215.
 
 10 December 2026, Codex. Source-bound windowing covers flattened documents
 and preserves original offsets in partial scans, resumed scans and offline

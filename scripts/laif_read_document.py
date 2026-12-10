@@ -76,7 +76,7 @@ def latest(folder, component):
     return files[-1], archive / f"attempt-{count + 1:06d}.json"
 
 
-def read_verified(raw, path, plan, component):
+def read_verified(raw, path, plan, component, previous_file=None):
     receipt = json.loads(raw)
     verify(receipt, path)
     method = receipt["method"]
@@ -93,10 +93,51 @@ def read_verified(raw, path, plan, component):
         raise ValueError("The receipt uses another model digest or runtime version.")
     if receipt["source"]["source_sha256"] != plan["inventory"]["extracted_text_sha256"]:
         raise ValueError("The receipt belongs to different reading text.")
+    if "refined_windows" in method:
+        if previous_file is None:
+            raise ValueError("The refined reading requires the archived original attempt.")
+        original = previous_file.read_bytes()
+        if reader.sha(original) != method["refinement_parent_sha256"]:
+            raise ValueError("The archived original attempt changed.")
+        parent = read_verified(original, path, plan, component, archived_parent(previous_file, original))
+        if (scanner.refinement_ids(parent) != method["refined_windows"] or
+                method.get("earlier_refinements", []) != scanner.refinement_steps(parent["method"])):
+            raise ValueError("The refined windows differ from the original evidence failures.")
+        accepted = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}
+        history = receipt["processing_history"]
+        from_parent = history["previous_scan_windows"]
+        cached = history["checkpoint_windows"]
+        requested = history["new_model_windows"]
+        recorded = from_parent + cached + requested
+        attempted = [r["window_id"] for r in receipt["windows"] if r["status"] in ("read", "failed", "identity_mismatch")]
+        if any(type(n) is not int for n in recorded) or sorted(recorded) != attempted:
+            raise ValueError("The recovery history differs from the attempted source ranges.")
+        prior_ids = set(from_parent)
+        reused_ids = prior_ids | set(cached)
+        for row in receipt["windows"]:
+            prior = accepted.get((row["start_offset"], row["end_offset"]))
+            if prior is not None and row.get("receipt") != prior:
+                raise ValueError("A previously verified reading was replaced during recovery.")
+            if ((row["window_id"] in prior_ids and prior is None)
+                    or (row["window_id"] in reused_ids and row["status"] != "read")):
+                raise ValueError("The recovery history records an unverified reading as reused.")
     return receipt
 
 
-def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *, split_long_lines=False):
+def archived_parent(path, raw):
+    digest = json.loads(raw)["method"].get("refinement_parent_sha256")
+    if digest is None:
+        return None
+    # A later retry can still use the original, even after partial refined attempts.
+    for number in range(int(path.stem.split("-")[1]) - 1, 0, -1):
+        candidate = path.with_name(f"attempt-{number:06d}.json")
+        if reader.sha(candidate.read_bytes()) == digest:
+            return candidate
+    raise ValueError("The archived original attempt changed.")
+
+
+def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *,
+        split_long_lines=False, recover_invalid=False):
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("Choose an installed local model tag.")
     if not 1 <= port <= 65535 or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -110,18 +151,29 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     plan, path = bind(original, folder, components, window_bytes, config)
     for index, component in enumerate(components, 1):
         previous_file, next_file = latest(folder, component)
-        previous = read_verified(previous_file.read_bytes(), path, plan, component) if previous_file else None
+        previous = parent_file = None
+        if previous_file:
+            raw = previous_file.read_bytes()
+            parent_file = archived_parent(previous_file, raw)
+            previous = read_verified(raw, path, plan, component, parent_file)
         if previous and previous["coverage"]["all_windows_read"]:
             continue
         print(f"Reading {component} ({index}/{len(components)})", file=sys.stderr, flush=True)
         next_file.parent.mkdir(exist_ok=True)
-        with open_checkpoint(next_file.parent / "progress.sqlite") as checkpoint:
-            receipt = scanner.scan(path, component, model, port, window_bytes,
-                                   gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint,
-                                   split_long_lines=split_long_lines)
-        raw = render(receipt)
-        read_verified(raw, path, plan, component)
-        reader.write_new(next_file, raw.decode())
+        if recover_invalid and previous and scanner.refinement_ids(previous):
+            parent_file = previous_file
+        while True:
+            checkpoint_name = f"refined-{parent_file.stem}.sqlite" if parent_file else "progress.sqlite"
+            with open_checkpoint(next_file.parent / checkpoint_name) as checkpoint:
+                receipt = scanner.scan(path, component, model, port, window_bytes,
+                                       gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint,
+                                       split_long_lines=split_long_lines, refine_from=parent_file)
+            raw = render(receipt)
+            read_verified(raw, path, plan, component, parent_file)
+            reader.write_new(next_file, raw.decode())
+            if not recover_invalid or not scanner.refinement_ids(receipt):
+                break
+            parent_file, next_file = latest(folder, component)
         if not receipt["coverage"]["all_windows_read"]:
             print(f"{component}: {receipt['status']}. See the receipt for unread passages.", file=sys.stderr, flush=True)
         if receipt["integrity_errors"]:
@@ -181,12 +233,23 @@ def replay(original, folder):
             row.update(status="NOT_RUN")
             continue
         raw = record_path.read_bytes()
-        record = read_verified(raw, path, plan, component)
+        parent_file = archived_parent(record_path, raw)
+        record = read_verified(raw, path, plan, component, parent_file)
         quotes = record["witness_index"]
         outcomes = record["coverage"].get("accepted_window_opinion_counts", {})
         row.update(status=record["status"], witness_count=len(quotes), window_opinion_counts=outcomes,
                    windows=record["coverage"], receipt=record_path.relative_to(folder).as_posix(),
                    receipt_sha256=reader.sha(raw))
+        if "refined_windows" in record["method"]:
+            history = record["processing_history"]
+            row["evidence_recovery"] = {"original_receipt": parent_file.relative_to(folder).as_posix(),
+                                        "original_sha256": record["method"]["refinement_parent_sha256"],
+                                        "refined_windows": record["method"]["refined_windows"],
+                                        "reused_windows": sorted(history["previous_scan_windows"] + history["checkpoint_windows"])}
+            if record["method"].get("earlier_refinements"):
+                first = archived_parent(parent_file, parent_file.read_bytes())
+                row["evidence_recovery"]["initial_receipt"] = first.relative_to(folder).as_posix()
+                row["evidence_recovery"]["initial_sha256"] = reader.sha(first.read_bytes())
         row["passages"] = [
             {**quote, "original_locations": locations(plan["source_map"], quote["start_offset"], quote["end_offset"]),
              "enclosing_source": enclosing(quote["start_offset"])}
@@ -279,7 +342,7 @@ def main(argv=None):
                          json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
                 result = run(args.original, args.folder, selected, args.model, args.port,
                              args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
-                             split_long_lines=split)
+                             split_long_lines=split, recover_invalid=True)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")
     sys.stdout.buffer.write(render(result))
