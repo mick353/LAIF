@@ -38,6 +38,10 @@ After the temporary crossover presets were removed, the logon task restarted the
 
 The installed text-only preset is `qwen3.8-27b-q8_0-plain`. The normal fast 27B alias and both Qwen 4 aliases remain available. LAIF sends text to the loopback router and loads the verified GGUF at its independent model path. The existing Ollama installation and its model store were left for the owner to remove.
 
+## Verification of the default command, 11 December 2026
+
+With no model argument, the PC benchmark selected the pinned plain preset. The router reported f16 K/V, no speculation, no projector, flash attention on, one slot and 16,384 tokens. Requests used 8,192 tokens of context, seed 42, temperature zero and thinking off. Port 11434 refused IPv4 and IPv6 connections before and after the run. All eleven decisions and ordered quotations with their directions and offsets matched the archived Ollama run. Only the E02 and E11 explanations differed, as described above. The eleven predictions replayed offline and also matched the previous plain run byte for byte (SHA-256 `d7db047849dba846ec2c4a15123606c130d69c295ffae376ac63ffb0173bafbe`).
+
 ## Evaluation record
 
 Round 1 was already scored once. Its result and sealed inputs remain the historical record. Mick approved recording the runtime comparison as development evidence and freezing a qualifying llama.cpp reader prospectively before round 2 is opened.

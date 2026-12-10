@@ -348,7 +348,7 @@ def main():
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args()
     try:
-        args.port = laif_model_backend.legacy_port(args)
+        laif_model_backend.resolve_backend_arguments(args)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         if args.backend == "ollama" and not args.records:

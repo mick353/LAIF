@@ -27,11 +27,11 @@ Token economy:
 - Run focused tests while working and the full gate once per PR.
 - Link to large outputs instead of pasting them.
 
-## Current handoff, 10 December 2026
+## Current handoff, 11 December 2026
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
-| P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
+| P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
 
 The Windows fixture fix and step 4 results are on main through
@@ -69,7 +69,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | P1 Structure | Partly implemented | The PC structure trace locates headings, printed items and Word paragraphs with a directly declared, verified list instance and level. The Word trace recovered both governing paragraphs around an unchanged quotation and original offset. Style-inherited numbering, rendered labels, unmarked captions and visual PDF hierarchy remain open. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
-| P3 backend interface | Local runtime migration in [#228](https://github.com/mick353/LAIF/pull/228) | The original shared backend shipped in #185. The migration candidate routes the passage, scan, whole-document and benchmark commands through local llama-server. Existing readers and saved records can be replayed offline. Live workstation acceptance is tracked above. |
+| P3 backend interface | Local runtime migration in [#228](https://github.com/mick353/LAIF/pull/228) | The original shared backend shipped in #185. The merged migration routes the passage, scan, whole-document and benchmark commands through local llama-server. Existing readers and saved records can be replayed offline. Live workstation acceptance is tracked above. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P6 Held-out round | Round 1 scored once on 2026-12-06: **all three readers fail D1** ([results](../research/heldout-round-1-results/README.md)) | Round 1 packet adjudicated and sealed (#198–#200). Reader configuration frozen on 2026-12-06 ([FREEZE](../research/heldout-round-1-freeze/FREEZE.md)). Primary `directed`: exact match 32/60 (0.53), stated-provision recall 17/42 (0.40), wrong firm 6/23 (0.26), not-stated precision 15/37 (0.41), exact quotes 27/27. `standard`: 30/60, recall 19/42, wrong firm 9/28. Rules baseline: 19/60, recall 1/42. MIXED recall for `directed` is 0/8. The packet is now development material. Earlier: Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
@@ -107,7 +107,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
-- [ ] PC: on the installed llama.cpp build, verify default live reads, strict schema, model identity and compatibility with existing sealed records; report any differences in the paired comparison.
+- [x] PC: verified default live reads and sealed replay on the installed router. Strict schema and model identity checks are recorded in the [acceptance report](LLAMA_CPP_ACCEPTANCE.md).
 - [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
@@ -174,6 +174,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The default PC reader and acceptance command now select the pinned plain preset. With no model override, all eleven predictions reproduced the prior plain run byte for byte. The two wording differences from the Ollama archive remain E02 and E11.
 
 10–11 December 2026, Codex. [Runtime migration measurements](LLAMA_CPP_ACCEPTANCE.md) document the physical Windows run, comparison against the original sealed predictions and the limits of the packet. The second evaluation round remains sealed.
 

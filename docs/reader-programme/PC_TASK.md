@@ -2,12 +2,12 @@
 
 ## Runtime migration
 
-The workstation runs the Qwen 27B reader through the local llama.cpp router. The plain preset reproduced all eleven archived decisions, evidence lists and source locations in the paired acceptance comparison. Its installed model ID is `qwen3.8-27b-q8_0-plain`. Both workstation aliases use the verified text weights. The default model ID still selects the faster shared preset. See the [measured results and limitations](LLAMA_CPP_ACCEPTANCE.md).
+The workstation runs the Qwen 27B reader through the local llama.cpp router. The plain preset reproduced all eleven archived decisions, evidence lists and source locations in the paired acceptance comparison. Its installed model ID is `qwen3.8-27b-q8_0-plain`. Both workstation aliases use the verified text weights. The default selects the verified plain preset. To request the faster shared preset explicitly, use `--model qwen3.8-27b-q8_0`. See the [measured results and limitations](LLAMA_CPP_ACCEPTANCE.md).
 
 From the checkout, run the comparison with a fresh output directory. Omit `--live` to verify the original four file hashes and replay the eleven archived predictions offline. The live run checks port 11434 before and after generation and writes a source-free `summary.json` alongside the private records.
 
 ```powershell
-py -3.11 -B -X utf8 docs/reader-programme/check_runtime_migration.py 'Z:\LAIF\.local-evidence\bench\e' 'Z:\LAIF\.local-evidence\llama-migration-e-live' --live --model qwen3.8-27b-q8_0-plain
+py -3.11 -B -X utf8 docs/reader-programme/check_runtime_migration.py 'Z:\LAIF\.local-evidence\bench\e' 'Z:\LAIF\.local-evidence\llama-migration-e-live' --live
 ```
 
 ## How the migration affects the frozen studies

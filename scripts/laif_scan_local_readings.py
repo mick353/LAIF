@@ -478,7 +478,7 @@ def main(argv=None):
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
-        args.port = laif_model_backend.legacy_port(args)
+        laif_model_backend.resolve_backend_arguments(args)
         if os.path.lexists(args.output):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
