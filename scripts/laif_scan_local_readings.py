@@ -173,7 +173,7 @@ def _backend_method(backend):
 
 def _pinned(backend):
     ident = backend.identity()
-    return {"model_digest": ident.get("model_digest"), "version": ident.get("version")}
+    return {"model_digest": ident.get("model_digest"), "version": ident.get("version"), **reader.runtime_settings(ident)}
 
 
 def verify_receipt(receipt, row, text, source, method):
@@ -186,7 +186,7 @@ def verify_receipt(receipt, row, text, source, method):
         if receipt["method"][key] != method[key]:
             raise IdentityError(f"Window method differs from the planned {key}.")
     if reader.runtime_settings(receipt["method"]) != reader.runtime_settings(method):
-        raise IdentityError("Window context or chat template differs from the planned reading.")
+        raise IdentityError("Window runtime settings differ from the planned reading.")
     expected = {key: row[key] for key in ("start_line", "end_line", "start_offset", "passage_sha256")}
     expected.update({key: source[key] for key in ("source_sha256", "extracted_text_sha256", "source_file")})
     if row.get("selection") == "character-range":
@@ -360,7 +360,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
         if refine_from is not None:
             for field in ("model", "model_digest", "version", "runtime", "options", "reading_protocol",
                           "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256",
-                          "context_length", "chat_template_sha256"):
+                          "context_length", "chat_template_sha256", "worker_flags_sha256"):
                 if parent["method"].get(field) != method.get(field):
                     raise IdentityError(f"Refinement differs from the original {field}.")
             kept = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}

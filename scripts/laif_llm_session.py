@@ -286,6 +286,8 @@ class Session:
         pointer = self.folder / "session-calls" / (key + ".sha256")
         request_digest = _digest(payload)
         if pointer.exists():
+            if not self.offline and "worker_flags_sha256" in self.plan.get("backend", {}):
+                self._check_identity()
             saved = self._load(pointer)
         else:
             attempts = self._rejections(key, request_digest)
@@ -349,7 +351,8 @@ class Session:
         return result
 
     def _check_identity(self):
-        identity = (_identity(self.port, self.model) if self.backend is None
-                    else {k: v for k, v in _backend_identity(self.backend).items() if k in ("model_digest", "version")})
-        if identity != {"model_digest": self.plan["model_digest"], "version": self.plan["runtime_version"]}:
+        identity = _identity(self.port, self.model) if self.backend is None else _backend_identity(self.backend)
+        if reader.runtime_settings(identity) != reader.runtime_settings(self.plan.get("backend", {})):
+            raise ValueError("The worker settings changed during the session.")
+        if identity.get("model_digest") != self.plan["model_digest"] or identity.get("version") != self.plan["runtime_version"]:
             raise ValueError("Model digest or runtime version changed during the session.")

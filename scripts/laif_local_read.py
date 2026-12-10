@@ -295,7 +295,7 @@ def expected_request_sha256(method, component, passage, protocol):
 
 def runtime_settings(identity):
     """Additional measured worker settings bound to receipts and resume plans."""
-    return {key: identity[key] for key in ("chat_template_sha256", "context_length") if key in identity}
+    return {key: identity[key] for key in ("chat_template_sha256", "context_length", "worker_flags_sha256") if key in identity}
 
 
 def assess_with_backend(path, component, backend, first=None, last=None, protocol=ORIGINAL_PROTOCOL, *, span=None):

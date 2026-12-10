@@ -5,13 +5,17 @@ import hashlib
 import http.client
 import json
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 import socket
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.laif_model_backend import router_worker_settings
+
 BENCH = ROOT / "scripts" / "laif_reader_benchmark.py"
 MODEL = "qwen3.8-27b-q8_0"
 WEIGHTS = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
@@ -72,26 +76,7 @@ def router_get(path):
 def preset_evidence(listing, model):
     entries = [entry for entry in listing["data"] if entry.get("id") == model]
     require(len(entries) == 1, "Expected one matching router preset.")
-    args = entries[0]["status"]["args"]
-    require(isinstance(args, list) and all(isinstance(x, str) for x in args),
-            "The router must expose the model worker arguments.")
-    keys = ("cache-type-k", "cache-type-v", "spec-type", "ctx-size", "parallel", "flash-attn",
-            "n-gpu-layers", "spec-draft-n-max", "mmproj", "model", "alias")
-    settings = {}
-    for name in keys:
-        flag = "--" + name
-        if flag not in args and name in ("spec-draft-n-max", "mmproj"):
-            settings[name] = None
-            continue
-        require(args.count(flag) == 1, f"Missing or repeated router flag {flag}.")
-        i = args.index(flag) + 1
-        require(i < len(args) and args[i] and not args[i].startswith("--"), f"No value for {flag}.")
-        value = args[i]
-        settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
-    require(settings["alias"] == model, "The model worker alias differs from the requested preset.")
-    settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
-    encoded = json.dumps(settings, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return {"worker_flags": settings, "worker_flags_sha256": hashlib.sha256(encoded).hexdigest()}
+    return router_worker_settings(entries[0]["status"]["args"], model, require_explicit=True)
 
 
 def benchmark(archive, records, predictions, scratch, *, live=False, model=MODEL):
