@@ -122,27 +122,39 @@ def source_lines(text):
     return [value + "\n" for value in values[:-1]] + values[-1:]
 
 
+def selection_digest(source):
+    """Bind a public character selection to source identity without changing model requests."""
+    keys = ("source_sha256", "extracted_text_sha256", "passage_sha256", "selection", "offset_unit",
+            "start_line", "end_line", "start_offset", "end_offset")
+    return sha(encoded({key: source[key] for key in keys}))
+
+
 def read_passage(path, first=None, last=None, *, span=None):
     text, source_sha = read_source(path)
-    lines = source_lines(text)
-    first = 1 if first is None else first
-    last = len(lines) if last is None else last
-    if not 1 <= first <= last <= len(lines):
-        raise ValueError("Select an existing nonempty range of source lines.")
-    start = sum(map(len, lines[:first - 1]))
-    passage = "".join(lines[first - 1:last])
     extra = {}
     if span is not None:
         lo, hi = span
-        if (type(lo) is not int or type(hi) is not int or not start <= lo < hi <= start + len(passage)
-                or text.count("\n", 0, lo) + 1 != first or text.count("\n", 0, hi - 1) + 1 != last):
+        if type(lo) is not int or type(hi) is not int or not 0 <= lo < hi <= len(text):
+            raise ValueError("Select nonempty character offsets within the LF-normalised extraction.")
+        start_line = 1 + text.count("\n", 0, lo)
+        end_line = 1 + text.count("\n", 0, hi - 1)
+        if (first is not None and first != start_line) or (last is not None and last != end_line):
             raise ValueError("Window offsets do not match the requested original lines.")
+        first, last = start_line, end_line
         start, passage = lo, text[lo:hi]
         extra = {"end_offset": hi, "selection": "character-range"}
+    else:
+        lines = source_lines(text)
+        first = 1 if first is None else first
+        last = len(lines) if last is None else last
+        if not 1 <= first <= last <= len(lines):
+            raise ValueError("Select an existing nonempty range of source lines.")
+        start = sum(map(len, lines[:first - 1]))
+        passage = "".join(lines[first - 1:last])
     if any(ord(c) < 32 and c not in "\t\n" for c in passage) or "\ufffd" in passage:
         raise ValueError("The passage contains damaged or non-text characters.")
     if not passage.strip() or len(passage.encode("utf-8")) > MAX_SOURCE_BYTES:
-        raise ValueError(f"Select a nonempty passage of at most {MAX_SOURCE_BYTES} UTF-8 bytes using the line options.")
+        raise ValueError(f"Select a nonempty passage of at most {MAX_SOURCE_BYTES} UTF-8 bytes using lines or character offsets.")
     return text, passage, {
         "source_file": Path(path).name, "source_sha256": source_sha,
         "extracted_text_sha256": sha(text.encode()), "passage_sha256": sha(passage.encode()),
@@ -334,28 +346,44 @@ def main():
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     parser.add_argument("--model", required=True, help="Exact model tag (Ollama) or model id (local chat-completions server)")
     parser.add_argument("--port", type=int, default=11434)
-    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
-                        help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
+    parser.add_argument("--reading-profile", choices=[*READING_PROFILES, "checked-evidence"], default="standard",
+                        help="The optional checked-evidence reading uses governing text and verifies positive claims about equal treatment and exceptions.")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
+    parser.add_argument("--start-offset", type=int, help="Inclusive, zero-based Unicode character offset in the LF-normalised extraction")
+    parser.add_argument("--end-offset", type=int, help="Exclusive Unicode character offset; supply both offsets to select a passage")
     parser.add_argument("--output", type=Path, help="Create a new JSON evidence file (default: standard output)")
     from scripts import laif_model_backend
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args()
     try:
+        if (args.start_offset is None) != (args.end_offset is None):
+            raise ValueError("Supply both --start-offset and --end-offset.")
+        span = None if args.start_offset is None else (args.start_offset, args.end_offset)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
-        if args.backend == "ollama" and not args.records:
+        checked = args.reading_profile == "checked-evidence"
+        if checked and args.backend == "cloud":
+            raise ValueError("The checked-evidence method requires a local backend or offline replay.")
+        if args.backend == "ollama" and not args.records and not checked:
             result = assess(args.source, args.component, args.model, args.port,
-                            args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
+                            args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile], span=span)
         else:
             options = {k: v for k, v in OPTIONS.items() if k != "num_predict"}
             if args.gpu_layers is not None:
                 options["num_gpu"] = args.gpu_layers
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                         READING_PROFILES[args.reading_profile])
+            if checked:
+                from scripts.laif_claim_object import read_with_backend
+                if args.backend == "replay" and backend.identity()["model"] != args.model:
+                    raise ValueError("The selected model differs from the sealed reading records.")
+                result = read_with_backend(args.source, args.component, backend, args.start_line, args.end_line, span=span)
+            else:
+                result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                             READING_PROFILES[args.reading_profile], span=span)
+        if span is not None:
+            result["method"]["source_selection_sha256"] = selection_digest(result["source"])
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             write_new(args.output, report)
