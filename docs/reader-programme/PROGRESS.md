@@ -98,6 +98,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [ ] Reduce false firm decisions on unresolved text while retaining recovered provisions. The provision-selection trial reached 62/85 on exposed A/B/C and 53/60 on round one. Only E passed the acceptance marks.
+
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
 - [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
@@ -189,6 +191,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. [Per-provision research and replay counts](../research/reader-functional-20261210/provision-results.json) cover nine development groups and four profiles. Use the separately registered next evaluation only after a qualifying configuration is frozen.
 
 10 December 2026, Codex, #215. The PC can trace a selected list item to its
 actor and resolve unique incorporated subsections. Distinct exact clauses

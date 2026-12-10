@@ -4,6 +4,7 @@ from pathlib import Path
 
 from scripts import laif_provision_proof as reader
 from scripts import laif_provision_choices as choices
+from scripts import laif_reader_benchmark as bench
 from scripts.laif_model_backend import BackendError
 from tests.test_reader_proof_integrity import ProofReplies
 
@@ -73,3 +74,12 @@ class PerProvisionEvidenceTests(unittest.TestCase):
         for bad in ({"focus": 3}, {"basis": 0}, {"basis": True}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 choices.verify(answer | bad, units)
+
+    def test_identical_provision_requests_are_recorded_once_and_still_check_identity(self):
+        backend = ProofReplies([{"value": 7}])
+        unique = bench.DistinctRequests(backend)
+        args = ("test", "same source", {}, 10)
+        self.assertEqual(unique.generate(*args), unique.generate(*args))
+        backend.identity = lambda: {"model_digest": "changed"}
+        with self.assertRaisesRegex(BackendError, "identity changed"):
+            unique.generate(*args)

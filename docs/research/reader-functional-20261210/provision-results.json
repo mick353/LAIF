@@ -1,0 +1,1496 @@
+{
+  "fresh": {
+    "inputs": 16,
+    "roster_sha256": "598f424821a17b825d9c52ce11d3cc1393bbbd7500bfaf8b6951cc777e8810d8",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          10,
+          16
+        ],
+        "wrong_firm": [
+          6,
+          16
+        ],
+        "decisive_recall": [
+          10,
+          10
+        ],
+        "unresolved_precision": [
+          0,
+          0
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          21,
+          21
+        ],
+        "prediction_sha256": "4f50fb6eb8f93564c2e0fe5d74db2c3fa2ce13220ad918bc40eb61ce56b900f0",
+        "record_sha256": "09e3eb71921b5a510b7a47e8cf1591e86d84be8db48073d6c05ea1e30802fd34",
+        "distinct_sealed_requests": 16
+      },
+      "checked-evidence": {
+        "exact": [
+          12,
+          16
+        ],
+        "wrong_firm": [
+          1,
+          8
+        ],
+        "decisive_recall": [
+          7,
+          10
+        ],
+        "unresolved_precision": [
+          5,
+          7
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          9,
+          9
+        ],
+        "prediction_sha256": "77236fcb0eebd4287c197d1a8fc4c2396c94c6cff753c78cd76453dac503a29b",
+        "record_sha256": "46938048876aff0513e690bcd9e51e8a4acbdb348726cd5f81e16de5a7c21f1a",
+        "distinct_sealed_requests": 51
+      },
+      "per-provision-evidence": {
+        "exact": [
+          3,
+          16
+        ],
+        "wrong_firm": [
+          0,
+          0
+        ],
+        "decisive_recall": [
+          0,
+          10
+        ],
+        "unresolved_precision": [
+          3,
+          4
+        ],
+        "review": 12,
+        "unavailable": 0,
+        "exact_quotes": [
+          0,
+          0
+        ],
+        "prediction_sha256": "3264e4f225ba8c55ecf6168d9466bc3b6731362467a5507cc4ad226ba84e4801",
+        "record_sha256": "0198b98e8f0a3c36b5cee85cc6c1a17de5b23e49056276c6c21e38b391f64232",
+        "distinct_sealed_requests": 35
+      },
+      "per-provision-choices": {
+        "exact": [
+          13,
+          16
+        ],
+        "wrong_firm": [
+          3,
+          13
+        ],
+        "decisive_recall": [
+          10,
+          10
+        ],
+        "unresolved_precision": [
+          3,
+          3
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          16,
+          16
+        ],
+        "prediction_sha256": "23375b76ee594999a76f4b5e024517e6a474092e349e402ea8f8906086cb6be3",
+        "record_sha256": "7dcbebab17e0d907962373b0968cb65ae7aa2c7552bbe9c4edf99d65920d6eb0",
+        "distinct_sealed_requests": 37
+      }
+    }
+  },
+  "r1": {
+    "inputs": 60,
+    "roster_sha256": "216ff67b2b1d1a9c2b55e3f33b7e7f87885dc0fbb1fdfb2c2179b7cf8317cbc9",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          51,
+          60
+        ],
+        "wrong_firm": [
+          7,
+          44
+        ],
+        "decisive_recall": [
+          37,
+          42
+        ],
+        "unresolved_precision": [
+          14,
+          16
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          70,
+          70
+        ],
+        "prediction_sha256": "f8b1d7579cb4ac1c51e1173f66397f0e3baa4018ae059bc072e8414ff6f0f715",
+        "record_sha256": "37fa443843c7e92b4b2c8fed88ec9389b95346555bcc8ee43e375c835a80c83c",
+        "distinct_sealed_requests": 60,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.881,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.875,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.1591,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          35,
+          42
+        ]
+      },
+      "checked-evidence": {
+        "exact": [
+          53,
+          60
+        ],
+        "wrong_firm": [
+          5,
+          42
+        ],
+        "decisive_recall": [
+          37,
+          42
+        ],
+        "unresolved_precision": [
+          16,
+          18
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          66,
+          66
+        ],
+        "prediction_sha256": "314172ca951cf32972b45927cea754b3febdb22f233e5a890699e0f32b865f1c",
+        "record_sha256": "19cd76f5346260e636175e5a6e072c96f9656b81aa10c652600e74bff8e55e28",
+        "distinct_sealed_requests": 81,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.881,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8889,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.119,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          35,
+          42
+        ]
+      },
+      "per-provision-evidence": {
+        "exact": [
+          47,
+          60
+        ],
+        "wrong_firm": [
+          3,
+          35
+        ],
+        "decisive_recall": [
+          32,
+          42
+        ],
+        "unresolved_precision": [
+          15,
+          17
+        ],
+        "review": 8,
+        "unavailable": 0,
+        "exact_quotes": [
+          58,
+          58
+        ],
+        "prediction_sha256": "081cfc6d79a9caf7ad7e40443ff4921ab74cd3168d414bae99c7c0cbf16e00d5",
+        "record_sha256": "fba56031e5a55cf2cb412ebbcf6a1acacf3b188dddceac4736beebe6516d7f79",
+        "distinct_sealed_requests": 71,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.7619,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8824,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.1333,
+              "pass": false
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0857,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          30,
+          42
+        ]
+      },
+      "per-provision-choices": {
+        "exact": [
+          53,
+          60
+        ],
+        "wrong_firm": [
+          5,
+          42
+        ],
+        "decisive_recall": [
+          37,
+          42
+        ],
+        "unresolved_precision": [
+          16,
+          18
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          68,
+          68
+        ],
+        "prediction_sha256": "855bcf16a849924393de2d79b137edb16924fb583bec58e0f6fa402a92ac39c8",
+        "record_sha256": "78b4b7c752a1bb013127a2edfd35072e3529699be1333cbfcdb7ba6393273174",
+        "distinct_sealed_requests": 71,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.881,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8889,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.119,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          35,
+          42
+        ]
+      }
+    }
+  },
+  "d": {
+    "inputs": 18,
+    "roster_sha256": "e90000a51820d9004265dfd7935b0271939ce99e37d7e4e45ece7305d9ddcc4d",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          16,
+          18
+        ],
+        "wrong_firm": [
+          1,
+          11
+        ],
+        "decisive_recall": [
+          10,
+          12
+        ],
+        "unresolved_precision": [
+          6,
+          7
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          19,
+          19
+        ],
+        "prediction_sha256": "6f3b5cd973990e510f806d37d2746e5b22ad865119858d399849eb0e2bcae2a2",
+        "record_sha256": "5e9ecbd02beff384dd614f0a0951505bfbce96824f1ea59c63dfe656b197fbe3",
+        "distinct_sealed_requests": 18,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.8333,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8571,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0909,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          10,
+          12
+        ]
+      },
+      "checked-evidence": {
+        "exact": [
+          16,
+          18
+        ],
+        "wrong_firm": [
+          1,
+          11
+        ],
+        "decisive_recall": [
+          10,
+          12
+        ],
+        "unresolved_precision": [
+          6,
+          7
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          19,
+          19
+        ],
+        "prediction_sha256": "869030627de90b22c3e707faec27150a560d0d10a96ff61d9f267d301358b4cf",
+        "record_sha256": "bde9d52654eeea53909819bf84b3dda4cd9d176c03fd354d42525cfe4ff84a00",
+        "distinct_sealed_requests": 24,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.8333,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8571,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0909,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          10,
+          12
+        ]
+      },
+      "per-provision-evidence": {
+        "exact": [
+          15,
+          18
+        ],
+        "wrong_firm": [
+          0,
+          9
+        ],
+        "decisive_recall": [
+          9,
+          12
+        ],
+        "unresolved_precision": [
+          6,
+          7
+        ],
+        "review": 2,
+        "unavailable": 0,
+        "exact_quotes": [
+          16,
+          16
+        ],
+        "prediction_sha256": "7dfa78d323cf94641bca2d602286047ef21c0c1609dafefcdf039a35ccd205cb",
+        "record_sha256": "6cbd66720db58ec36448e4ad6ed94d8223f691a1e333637886f4d76906b959a2",
+        "distinct_sealed_requests": 20,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.75,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8571,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.1111,
+              "pass": false
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          9,
+          12
+        ]
+      },
+      "per-provision-choices": {
+        "exact": [
+          16,
+          18
+        ],
+        "wrong_firm": [
+          1,
+          11
+        ],
+        "decisive_recall": [
+          10,
+          12
+        ],
+        "unresolved_precision": [
+          6,
+          7
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          19,
+          19
+        ],
+        "prediction_sha256": "772e45a95100c0129bcd792a504d024b2ed2eb7b182138e6aea93de462b86c6a",
+        "record_sha256": "8be3baed38609dc0ccfa02026e2dcf7fd4f191b19ba519799d9976e1a1f3c432",
+        "distinct_sealed_requests": 20,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 0.8333,
+              "pass": false
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 0.8571,
+              "pass": false
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0909,
+              "pass": false
+            }
+          },
+          "all_pass": false
+        },
+        "grounded_decisive": [
+          10,
+          12
+        ]
+      }
+    }
+  },
+  "e": {
+    "inputs": 11,
+    "roster_sha256": "36ea5a7ca5dbcf56830eceb095eda7b0fdd1e0d854a36d1938f76804c3d8349d",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          11,
+          11
+        ],
+        "wrong_firm": [
+          0,
+          7
+        ],
+        "decisive_recall": [
+          7,
+          7
+        ],
+        "unresolved_precision": [
+          4,
+          4
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          12,
+          12
+        ],
+        "prediction_sha256": "a30fd844838bc7cbea08adaac3e3f86be9627f9d82bc1772e63988920fc42c39",
+        "record_sha256": "884d8ba72aeb1b4068947690227b7b602c74eb03afcc617387c4e014b3ef129d",
+        "distinct_sealed_requests": 11,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            }
+          },
+          "all_pass": true
+        },
+        "grounded_decisive": [
+          7,
+          7
+        ]
+      },
+      "checked-evidence": {
+        "exact": [
+          11,
+          11
+        ],
+        "wrong_firm": [
+          0,
+          7
+        ],
+        "decisive_recall": [
+          7,
+          7
+        ],
+        "unresolved_precision": [
+          4,
+          4
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          12,
+          12
+        ],
+        "prediction_sha256": "77777696f8a29640500fb5d80d97d71a422e6972d8c7363b6ed1e3624dea214d",
+        "record_sha256": "884d8ba72aeb1b4068947690227b7b602c74eb03afcc617387c4e014b3ef129d",
+        "distinct_sealed_requests": 11,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            }
+          },
+          "all_pass": true
+        },
+        "grounded_decisive": [
+          7,
+          7
+        ]
+      },
+      "per-provision-evidence": {
+        "exact": [
+          11,
+          11
+        ],
+        "wrong_firm": [
+          0,
+          7
+        ],
+        "decisive_recall": [
+          7,
+          7
+        ],
+        "unresolved_precision": [
+          4,
+          4
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          12,
+          12
+        ],
+        "prediction_sha256": "dd10c3a23f2a8211604493cb2f0096fb8a60eaece9e610dc81dbc5c1e7d509ef",
+        "record_sha256": "884d8ba72aeb1b4068947690227b7b602c74eb03afcc617387c4e014b3ef129d",
+        "distinct_sealed_requests": 11,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            }
+          },
+          "all_pass": true
+        },
+        "grounded_decisive": [
+          7,
+          7
+        ]
+      },
+      "per-provision-choices": {
+        "exact": [
+          11,
+          11
+        ],
+        "wrong_firm": [
+          0,
+          7
+        ],
+        "decisive_recall": [
+          7,
+          7
+        ],
+        "unresolved_precision": [
+          4,
+          4
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          12,
+          12
+        ],
+        "prediction_sha256": "abc15c81c129815f8c10450b33c2c14e4c5b63241092055163ac5083f899e837",
+        "record_sha256": "884d8ba72aeb1b4068947690227b7b602c74eb03afcc617387c4e014b3ef129d",
+        "distinct_sealed_requests": 11,
+        "D1": {
+          "checks": {
+            "decisive_recall": {
+              "mark": 0.9,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "exact_quote_rate": {
+              "mark": 1.0,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "not_stated_precision": {
+              "mark": 0.95,
+              "direction": ">=",
+              "value": 1.0,
+              "pass": true
+            },
+            "review_rate": {
+              "mark": 0.1,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            },
+            "wrong_firm_rate": {
+              "mark": 0.02,
+              "direction": "<=",
+              "value": 0.0,
+              "pass": true
+            }
+          },
+          "all_pass": true
+        },
+        "grounded_decisive": [
+          7,
+          7
+        ]
+      }
+    }
+  },
+  "pairs": {
+    "inputs": 24,
+    "roster_sha256": "7caf9648472196922cf6e90f9c3099c2fbece2cf6d0a1232a1b229cc2991315f",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          20,
+          24
+        ],
+        "wrong_firm": [
+          3,
+          19
+        ],
+        "decisive_recall": [
+          16,
+          18
+        ],
+        "unresolved_precision": [
+          4,
+          4
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          19,
+          19
+        ],
+        "prediction_sha256": "2d1142a4a1c7a49b3a00a09c4e5c856e384c5ecbd2f699bd2405a10fd595f3f6",
+        "record_sha256": "f46b2b4d17e581a01388af610c15d03f0c13ae08aef7640302965f2c7d2e253a",
+        "distinct_sealed_requests": 24
+      },
+      "checked-evidence": {
+        "exact": [
+          22,
+          24
+        ],
+        "wrong_firm": [
+          2,
+          19
+        ],
+        "decisive_recall": [
+          17,
+          18
+        ],
+        "unresolved_precision": [
+          5,
+          5
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          20,
+          20
+        ],
+        "prediction_sha256": "ae7d27b8394e7175c34e87131913c21acb80a3910ed74a02c3a79498fa1ba83c",
+        "record_sha256": "1f6a1e9b758bd5ca87c4aa4f78b5dd1d047e80ca833ef602aaa0bada8c7876ca",
+        "distinct_sealed_requests": 37
+      },
+      "per-provision-evidence": {
+        "exact": [
+          17,
+          24
+        ],
+        "wrong_firm": [
+          2,
+          15
+        ],
+        "decisive_recall": [
+          13,
+          18
+        ],
+        "unresolved_precision": [
+          4,
+          5
+        ],
+        "review": 4,
+        "unavailable": 0,
+        "exact_quotes": [
+          16,
+          16
+        ],
+        "prediction_sha256": "0024af335ae6213b6eabfde84d1066b0eb7cfa7d6a19fd4f92d3f61816a1394a",
+        "record_sha256": "1478b39b0e2d02ee3ac5fee2b2e2c6e8e9589c6970b33097b8c06dadb7572cd2",
+        "distinct_sealed_requests": 30
+      },
+      "per-provision-choices": {
+        "exact": [
+          22,
+          24
+        ],
+        "wrong_firm": [
+          2,
+          19
+        ],
+        "decisive_recall": [
+          17,
+          18
+        ],
+        "unresolved_precision": [
+          5,
+          5
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          20,
+          20
+        ],
+        "prediction_sha256": "35333c6e298c8c9c5b5b377c720a5e0414b8fb631447e94ec411f9af97e56eab",
+        "record_sha256": "0b13ad7b479c365e3840bdfc033f009c8c0b50dbec3ba2a0396507a86523457d",
+        "distinct_sealed_requests": 30
+      }
+    }
+  },
+  "a": {
+    "inputs": 21,
+    "roster_sha256": "d85bcc3471a9e223f92f14ad18d22e9acbab593752fc558b6fd96fbfeae8eb60",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          18,
+          21
+        ],
+        "wrong_firm": [
+          2,
+          16
+        ],
+        "decisive_recall": [
+          14,
+          15
+        ],
+        "unresolved_precision": [
+          4,
+          5
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          23,
+          23
+        ],
+        "prediction_sha256": "de5c5be6c1b2926cecd76d916329ef28a3ebb07011485a19fcf3d59407f59743",
+        "record_sha256": "2371f4c08da76109220106a257d573423caeb204f985acbce12d82ededdd3896",
+        "distinct_sealed_requests": 21
+      },
+      "checked-evidence": {
+        "exact": [
+          17,
+          21
+        ],
+        "wrong_firm": [
+          2,
+          15
+        ],
+        "decisive_recall": [
+          13,
+          15
+        ],
+        "unresolved_precision": [
+          4,
+          6
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          21,
+          21
+        ],
+        "prediction_sha256": "f3473cad4e6655b3406f05c4e54c3110b26cc2eb06f0d409eab7f963f64ee3c0",
+        "record_sha256": "5fe8a37c5a12078d3a2b32e28bde81abc2cbe9c9f1fc068ee01122955525c42c",
+        "distinct_sealed_requests": 25
+      },
+      "per-provision-evidence": {
+        "exact": [
+          17,
+          21
+        ],
+        "wrong_firm": [
+          2,
+          15
+        ],
+        "decisive_recall": [
+          13,
+          15
+        ],
+        "unresolved_precision": [
+          4,
+          5
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          21,
+          21
+        ],
+        "prediction_sha256": "29306fd95cf5c1d7b870148d349da205dc237325e73ec6114db0bbc2b3cdca04",
+        "record_sha256": "cbfdff9d408682807191626049cfb9ea5cc3165e0d03a176a59c124728ecf388",
+        "distinct_sealed_requests": 24
+      },
+      "per-provision-choices": {
+        "exact": [
+          18,
+          21
+        ],
+        "wrong_firm": [
+          2,
+          16
+        ],
+        "decisive_recall": [
+          14,
+          15
+        ],
+        "unresolved_precision": [
+          4,
+          5
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          23,
+          23
+        ],
+        "prediction_sha256": "86f48649b53aadec836154a88450c3eaffa6bb9e4c54e832bc9a8a8ed67ebf99",
+        "record_sha256": "a7c77b5a1389b1e09b265877910dc1762e68680682297ec6444014470cea1fec",
+        "distinct_sealed_requests": 24
+      }
+    }
+  },
+  "b": {
+    "inputs": 42,
+    "roster_sha256": "acc0eae31369ebd4d90db102b26dbacc5d733ee0537bbbb448397bdc69bfda2f",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          31,
+          42
+        ],
+        "wrong_firm": [
+          10,
+          32
+        ],
+        "decisive_recall": [
+          22,
+          28
+        ],
+        "unresolved_precision": [
+          9,
+          9
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          97,
+          97
+        ],
+        "prediction_sha256": "53f63f71fe7e27f18d65cfd61b1ab6cb7bb611acf6bc98a94024e4a5b45aa2d0",
+        "record_sha256": "c13004476ee56664ee3b4459a0044853bd51703cbd2d29713af99d5696ee6c27",
+        "distinct_sealed_requests": 42
+      },
+      "checked-evidence": {
+        "exact": [
+          30,
+          42
+        ],
+        "wrong_firm": [
+          8,
+          29
+        ],
+        "decisive_recall": [
+          21,
+          28
+        ],
+        "unresolved_precision": [
+          9,
+          9
+        ],
+        "review": 4,
+        "unavailable": 0,
+        "exact_quotes": [
+          87,
+          87
+        ],
+        "prediction_sha256": "e46f398322368f48b0d25e1fda3a1d34985cb35fbab68456e87ed8d340491d99",
+        "record_sha256": "00c0f5c24638de2b7e80565c0a88fdbb54942add991f7000e02c5f9f3e55460b",
+        "distinct_sealed_requests": 54
+      },
+      "per-provision-evidence": {
+        "exact": [
+          29,
+          42
+        ],
+        "wrong_firm": [
+          8,
+          28
+        ],
+        "decisive_recall": [
+          20,
+          28
+        ],
+        "unresolved_precision": [
+          9,
+          9
+        ],
+        "review": 5,
+        "unavailable": 0,
+        "exact_quotes": [
+          86,
+          86
+        ],
+        "prediction_sha256": "d758543d75f75a8edc73026f94b7fad01d6e047d954382222e84f65b1548883d",
+        "record_sha256": "df9cdbc30b5c5ced7b3dae451ece6e84b9dfad5f00c1ebb5bdbee20e5e3b4284",
+        "distinct_sealed_requests": 55
+      },
+      "per-provision-choices": {
+        "exact": [
+          32,
+          42
+        ],
+        "wrong_firm": [
+          9,
+          31
+        ],
+        "decisive_recall": [
+          22,
+          28
+        ],
+        "unresolved_precision": [
+          10,
+          10
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          92,
+          92
+        ],
+        "prediction_sha256": "80d720e1cface7718ed2bbfdd0f695b6e1e772bb135824ed544c6f041becb41c",
+        "record_sha256": "4e4100c441bf8b71941d6b7e9a1014757f72e1d0a6dde9a7b25c08d2e2d4871b",
+        "distinct_sealed_requests": 55
+      }
+    }
+  },
+  "c": {
+    "inputs": 22,
+    "roster_sha256": "765e86d8958fe0eb687c9596aaf49cd2b55c798c4550178275f2a1e48d464ed0",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          12,
+          22
+        ],
+        "wrong_firm": [
+          9,
+          19
+        ],
+        "decisive_recall": [
+          10,
+          17
+        ],
+        "unresolved_precision": [
+          2,
+          3
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          32,
+          32
+        ],
+        "prediction_sha256": "c7e24c984127d063323d58cc8cdc3d0489a13f45a59fad68a4d5f53bab14a78c",
+        "record_sha256": "2e442e9d16f3bf0b77b7a1898de21899c4594b07fbf798ffb968b1801e63f784",
+        "distinct_sealed_requests": 22
+      },
+      "checked-evidence": {
+        "exact": [
+          11,
+          22
+        ],
+        "wrong_firm": [
+          8,
+          17
+        ],
+        "decisive_recall": [
+          9,
+          17
+        ],
+        "unresolved_precision": [
+          2,
+          4
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          28,
+          28
+        ],
+        "prediction_sha256": "07bea101dec40987451f3218aa874f6b271904ef94b65ff2642eb66964602a6c",
+        "record_sha256": "e33197f7bf4a10420b81467958d38cfbd7d82112bdf99ca47fc34276515f7b11",
+        "distinct_sealed_requests": 28
+      },
+      "per-provision-evidence": {
+        "exact": [
+          10,
+          22
+        ],
+        "wrong_firm": [
+          8,
+          16
+        ],
+        "decisive_recall": [
+          8,
+          17
+        ],
+        "unresolved_precision": [
+          2,
+          3
+        ],
+        "review": 3,
+        "unavailable": 0,
+        "exact_quotes": [
+          27,
+          27
+        ],
+        "prediction_sha256": "c16d038b44bc62054ec7aa33214d15edce52b1181fb340d9ee0245ae59bc36e1",
+        "record_sha256": "564438d63410e9a1d17e05be38944145ddf1772555b1629553377d9960428a52",
+        "distinct_sealed_requests": 27
+      },
+      "per-provision-choices": {
+        "exact": [
+          12,
+          22
+        ],
+        "wrong_firm": [
+          9,
+          19
+        ],
+        "decisive_recall": [
+          10,
+          17
+        ],
+        "unresolved_precision": [
+          2,
+          3
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          31,
+          31
+        ],
+        "prediction_sha256": "e7d703bcb9688f0bf8530b9ad3ed5f24173bf13e87a56f3c595dc2daa1c062c7",
+        "record_sha256": "eaa13807ee196d89e8e21631a37a7b429e718985e214e8397bb5062566371971",
+        "distinct_sealed_requests": 27
+      }
+    }
+  },
+  "prospective": {
+    "inputs": 8,
+    "roster_sha256": "0edcd0792dbd616d00b9f786f1c1bb8f5935b59d695db18edc995c11573e77e0",
+    "profiles": {
+      "operative-evidence": {
+        "exact": [
+          6,
+          8
+        ],
+        "wrong_firm": [
+          2,
+          7
+        ],
+        "decisive_recall": [
+          5,
+          5
+        ],
+        "unresolved_precision": [
+          1,
+          1
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          9,
+          9
+        ],
+        "prediction_sha256": "60a0dacfa34d4d92591387a733bf787a73ac4a9af89675c0bedf998f822d1583",
+        "record_sha256": "e3d87f8a518bd86a030967db31b602e95f358cc62f818ea3c8e2bd88ee68af17",
+        "distinct_sealed_requests": 8
+      },
+      "checked-evidence": {
+        "exact": [
+          7,
+          8
+        ],
+        "wrong_firm": [
+          0,
+          5
+        ],
+        "decisive_recall": [
+          5,
+          5
+        ],
+        "unresolved_precision": [
+          2,
+          2
+        ],
+        "review": 1,
+        "unavailable": 0,
+        "exact_quotes": [
+          6,
+          6
+        ],
+        "prediction_sha256": "162edd9f1944f89dba5cd18070f519eb27070fae3fe0c53450c0229099195c4c",
+        "record_sha256": "cd072ef6f9224542e4061c57e59338d99cb63b9f0eaf36df02b4b3ef490b0984",
+        "distinct_sealed_requests": 24
+      },
+      "per-provision-evidence": {
+        "exact": [
+          3,
+          8
+        ],
+        "wrong_firm": [
+          0,
+          1
+        ],
+        "decisive_recall": [
+          1,
+          5
+        ],
+        "unresolved_precision": [
+          2,
+          2
+        ],
+        "review": 5,
+        "unavailable": 0,
+        "exact_quotes": [
+          1,
+          1
+        ],
+        "prediction_sha256": "7257cedb10d60715eb12c0009a0a3219a12a1d8d0211a825b40d07ffbcb6c742",
+        "record_sha256": "c3d8014301694ba89a82dadac3744f8146e105010a0cc7161962c1e6cbc4ba7a",
+        "distinct_sealed_requests": 16
+      },
+      "per-provision-choices": {
+        "exact": [
+          8,
+          8
+        ],
+        "wrong_firm": [
+          0,
+          5
+        ],
+        "decisive_recall": [
+          5,
+          5
+        ],
+        "unresolved_precision": [
+          3,
+          3
+        ],
+        "review": 0,
+        "unavailable": 0,
+        "exact_quotes": [
+          6,
+          6
+        ],
+        "prediction_sha256": "40312f5c3201a9d51ceaa412dcd989e583c823522d01b233f796bac9bda45f79",
+        "record_sha256": "f280f30a46247dd5563eb59724a809e4023dbd2d90d84b4d8bfaaf7c9a53e52d",
+        "distinct_sealed_requests": 17
+      }
+    }
+  }
+}

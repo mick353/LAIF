@@ -1,8 +1,9 @@
-"""Run or replay per-provision selection on eight disclosed datasets. Output contains no source passages."""
+"""Run or replay per-provision selection on nine disclosed datasets. Output contains no source passages."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 
@@ -102,6 +103,10 @@ def main():
     parser.add_argument("evidence", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    subprocess.run(["git", "diff", "--quiet", "017f96dfb4fb5edadd504b12ec11c2ede4e882b0", "--",
+                    "scripts", "laif_spec.py", "docs/research/reader-functional-20261210/provision-transfer.jsonl",
+                    "docs/research/reader-functional-20261210/provision-choice-transfer.jsonl"],
+                   cwd=abc.ROOT, check=True)
     args.output.mkdir(exist_ok=True, parents=True)
     tempfile.tempdir = str(args.output.resolve())
     report = {}
@@ -109,7 +114,8 @@ def main():
         rows, texts, previous = load_group(key, args.evidence)
         folder = args.output / key
         folder.mkdir(exist_ok=True)
-        group = {"n": len(rows), "profiles": {}}
+        roster = [[r["id"], r["component"], r["input_sha256"], ev.gold_label(r)] for r in rows]
+        group = {"n": len(rows), "enrollment_sha256": ev.sha(bench.reader.encoded(roster)), "profiles": {}}
         report[key] = group
         for method in METHODS:
             predictions, digest = execute(args.action, folder, method, rows, texts, previous)
@@ -117,7 +123,16 @@ def main():
             scores = abc.classified([{**r, "anchors": r.get("anchors", [])} for r in rows], texts, predictions)
             summary = abc.performance(scores)
             summary["prediction_sha256"] = digest
+            records = previous[method].read_bytes()
+            summary["record_sha256"] = ev.sha(records)
+            summary["distinct_sealed_requests"] = len(records.splitlines())
             summary["confusion"] = dict(Counter(r["expected"] + "/" + r["predicted"] for r in scores))
+            if key in ("r1", "d", "e"):
+                official = ev.summarize([ev.score_row(r, texts[r["id"]], p) for r, p in zip(rows, predictions)])
+                marks = abc.read(abc.ROOT / "docs/reader-programme/pass-marks.json")
+                summary["D1"] = ev.apply_pass_marks(official, marks)
+                grounded = official["grounded_decisive_rate"]
+                summary["grounded_decisive"] = [grounded["k"], grounded["n"]]
             if key in ("fresh", "prospective"):
                 per_item = []
                 for row, pred in zip(rows, predictions):

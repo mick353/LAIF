@@ -5,6 +5,27 @@ wording without learning document names, matching known passages or relaxing
 its acceptance criteria. All model calls used the installed local Qwen
 `qwen3.8:27b-q8_0` on Ollama 0.40.21. The round 2 material stayed sealed.
 
+## Checking each proposed provision against its own source
+
+The model selected a clause from the original passage for each individual provision.
+The method recovered all three earlier correct decisions lost by the checked reader
+on A/B/C and one additional correct decision. Across these 85 previously used
+judgments it reached 62 correct, with 20 incorrect firm decisions out of 66.
+The earlier operative reader reached 61 correct (21/67 wrong firm); the checked
+reader reached 58 correct (18/61 wrong firm). Restoring two correct positive
+decisions and a third previously withheld decision came with renewed overconfidence
+on two unresolved cases. One more previously withheld case was correctly resolved
+as lacking the provision.
+
+On the 60 round-one judgments it still reached 53 correct with 5/42 wrong firm.
+It reached 16/18 on D and 11/11 on E; only E met all acceptance marks.
+It reached 8/8 on the eight newly registered examples (versus 7/8 for the
+checked reader), while on the preceding 16 authored cases it reached 13/16
+with three wrong firm calls. These are development results. The new profile
+stays experimental. For each group the [measurement record](provision-results.json)
+contains counts and hashes from offline replay of all four profiles.
+The two prospective groups use internally authored references.
+
 ## Reading the source around the selected words
 
 We gave the ordinary PC passage command a complete UTF-8 document and selected
