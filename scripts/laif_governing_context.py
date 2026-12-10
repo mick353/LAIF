@@ -82,9 +82,6 @@ def relative_reference_uses(text, first_line, last_line, *, span=None, nodes=Non
                     not INTERNAL.match(owner["text"][match.end():])):
                 use["reason"] = "The reference names another or unspecified document."
                 continue
-            if owner["text"].startswith(">") or re.search(r"""["“”‘]|(?:^|\s)'""", owner["text"][:match.start()]):
-                use["reason"] = "The reference may belong to quoted material."
-                continue
             ancestors = []
             parent = owner["parent"]
             while parent is not None:
@@ -102,6 +99,9 @@ def relative_reference_uses(text, first_line, last_line, *, span=None, nodes=Non
                     candidates.append(nearest)
             if len(candidates) != 1:
                 use["reason"] = "The source outline does not establish a single enclosing section."
+                continue
+            if owner["text"].startswith(">") or re.search(r"""["“”‘]|(?:^|\s)'""", owner["text"][:match.start()]):
+                use["reason"] = "The reference may belong to quoted material."
                 continue
             section = section_content(nodes, positions[candidates[0]["start"]])
             if any(printed_section(n) or (n["kind"] != "literal" and POSSIBLE_SECTION.match(n["text"]))

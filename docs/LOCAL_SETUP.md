@@ -103,6 +103,12 @@ section boundary, or the wording depends on “the preceding subsection” or
 “that paragraph”, the review identifies the reference for you to check in the
 original. This context accompanies the saved opinion for your review.
 
+For a printed citation such as `§ 12.8(a)(1)`, the review gives its exact
+character range and lists matching section-heading lines in the current file.
+Check the instrument, edition and subsection at that location. Multiple
+matches are flagged. A missing heading can mean the extract lost its outline
+or that the provision belongs to a separate publication.
+
 An express protection, an express denial, both directions, and unresolved wording are distinct outcomes. A missing, changed or ambiguous quotation rejects the proposed reading. Even an exact quotation can support the wrong interpretation. Read the surrounding clauses and compare the named actor, recipient, action and exceptions before using the opinion. The model explanation is provisional. Scores, authored reviews and Site records are separate. The packet tests reported for this feature cover selected subjects only.
 
 The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. Use `--base-url` for a different loopback endpoint. The server operator sets the context capacity and hardware offload when starting llama-server. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
