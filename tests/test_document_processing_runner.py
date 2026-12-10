@@ -1171,6 +1171,27 @@ If you are having difficulties with accessing this document, please email: suppo
             (True, "display quote contains unresolved PDF split-word extraction damage"),
         )
 
+    @unittest.skipUnless(sys.platform == "win32", "Windows extended-length paths")
+    def test_long_windows_output_directory_and_receipt(self) -> None:
+        temp_root = Path(tempfile.gettempdir())
+        # Let cleanup reach the deepest files even on Windows with MAX_PATH enabled.
+        with tempfile.TemporaryDirectory(dir=runner._output_io_directory(temp_root)) as td:
+            root = temp_root / Path(td).name
+            source = root / "policy.md"
+            source.write_text(STRONG_EXTERNAL_TEXT, encoding="utf-8")
+            output = root
+            while len(str(output)) < 264:
+                output = output / "long-output-directory"
+
+            self.run_cli([str(source), "--output-dir", str(output)])
+            receipt_path = output / ("policy" + runner.RUN_RECEIPT_SUFFIX)
+            receipt = runner.verify_assessment_receipt(receipt_path, source)
+            self.assertIn("analyst/policy/verification_required_evidence.md", receipt["artifacts"])
+            io_output = runner._output_io_directory(output)
+            index = json.loads((io_output / runner.INDEX_FILE_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(index["completion_receipt_path"], str(receipt_path))
+            self.assertEqual(index["markdown_output_path"], str(output / "policy.laif.md"))
+
     def test_phase_3z1_real_artifact_profile_smoke(self) -> None:
         cases = {
             "2023-24283.pdf": ("Executive Order on Safe, Secure, and Trustworthy Artificial Intelligence. Federal agencies shall develop guidance, manage risks, protect privacy, report implementation, and assign responsibilities to Secretaries and agency heads.", "executive_policy_directive", {"government_service_delivery", "general_ai_governance"}),
