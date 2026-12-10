@@ -1,5 +1,40 @@
 # Current verified state
 
+## PC reader and source verification, 10 December 2026
+
+At main revision `e4ce4b3`, a PC reviewer can reopen the original source
+around a saved quotation, including a verified enclosing section and the
+governing levels of directly numbered Word paragraphs. On the original NIST
+Word file, two of 15 saved quotations gained missing governing text. All 15
+kept their original wording and location. The same-section trace located the
+NHS assessment form's section D and reported ambiguity where two other
+outlines could not establish the boundary.
+[Saved-source review](https://github.com/mick353/LAIF/pull/217)
+· [Word numbering](https://github.com/mick353/LAIF/pull/221)
+· [Section references](https://github.com/mick353/LAIF/pull/220)
+
+The whole-document PC reader can split long extracted lines and retry
+rejected windows while preserving the original attempt and accepted ranges.
+All 42 local R1/D/E extracted source files could be planned into 209 readable
+pieces. In an actual exam-policy run, bounded retries increased verified
+coverage from 2,706 to 5,276 of 7,280 bytes. Two ranges remained unverified.
+A separate 2,200-byte plan covered the full source in four windows. Both plans
+replayed against merged main. Coverage establishes which source was processed.
+[Long-line support](https://github.com/mick353/LAIF/pull/218)
+· [Bounded recovery](https://github.com/mick353/LAIF/pull/219)
+
+The experimental checked reader matched 53/60 published round-one reference
+labels, 16/18 on D and 11/11 on E. Five of 42 firm round-one conclusions
+were wrong. On 85 further public-passage judgments it agreed with 58
+references, compared with 61 for earlier operative selection. All 136 checked
+quotations on those inputs matched the original text. The unchanged release
+criteria still apply. The separate optional-PC proposal and the research
+branch have their own review status. The website received no reader deployment
+from these changes.
+[Fixed research checkpoint](https://github.com/mick353/LAIF/tree/433e68c3a039/docs/research/reader-functional-20261210)
+· [Research work](https://github.com/mick353/LAIF/pull/215)
+· [Optional PC proposal](https://github.com/mick353/LAIF/pull/222)
+
 ## Checking a saved finding and testing how LAIF reads a claim, 4 December 2026
 
 The [PC evidence lookup](../LOCAL_SETUP.md#open-the-quotations-behind-a-saved-component) shipped through [PR #178](https://github.com/mick353/LAIF/pull/178). On merged Windows revision `8a36a33`, it reopened 576 component records across 24 assessments, including all 336 withheld readings. Checks on originals traced seven explanation quotations in the LAIF Word document and a saved quotation to physical page 10 of the FCA complaints PDF. Local replay of the private v40 Workspace rendering code preserved the same 576 component flags and produced 144 reading and export outputs. The Site has its own pinned runtime. These were local rendering checks.
