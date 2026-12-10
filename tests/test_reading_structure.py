@@ -140,6 +140,16 @@ class ReadingStructureTests(unittest.TestCase):
         self.assertIsNone(result["nodes"][1]["parent"])
         self.assertTrue(any("could not be verified" in msg for msg in result["limitations"]))
 
+    def test_malformed_and_ambiguous_word_level_targets_are_never_inferred(self):
+        from xml.etree import ElementTree
+        from laif_engine.document_units import _word_list_levels
+        definitions = ('<w:abstractNum><w:lvl w:ilvl="0"/></w:abstractNum>'
+                       '<w:num w:numId="3"><w:abstractNumId/></w:num>'
+                       '<w:abstractNum w:abstractNumId="2"><w:lvl w:ilvl="0"/><w:lvl w:ilvl="0"/></w:abstractNum>'
+                       '<w:num w:numId="4"><w:abstractNumId w:val="2"/></w:num>')
+        root = ElementTree.fromstring(f'<w:numbering xmlns:w="{NS}">{definitions}</w:numbering>')
+        self.assertEqual(_word_list_levels(root, "{" + NS + "}"), {})
+
     def test_cli_text_digest_context_and_bad_offsets(self):
         path = self.folder / "policy.md"
         raw = " # Review 🪶\r\nThe office must:\r\n(a) record the grounds.\r\n".encode()

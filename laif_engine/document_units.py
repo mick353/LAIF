@@ -121,6 +121,8 @@ def _word_list_levels(numbering, prefix):
         if len(links) != 1:
             continue
         abstract_id = links[0].get(prefix + "val")
+        if not abstract_id or not abstract_id.isascii() or not abstract_id.isdigit():
+            continue
         definition = abstracts.get(abstract_id)
         if definition is None or definition.find(prefix + "numStyleLink") is not None:
             continue
