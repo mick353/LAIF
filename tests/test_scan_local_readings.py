@@ -112,7 +112,7 @@ class DocumentScanTests(unittest.TestCase):
     def test_split_pieces_partition_multibyte_source_without_skipping_damage_checks(self):
         for sample in ("ab😀 cd. 漢字。\n", "noSpacesAtAll", "a \t   b c", "😀", "\u2003x"):
             for budget in (1, 4, 6, 10):
-                spans = list(scanner.line_pieces(sample, budget))
+                spans = scanner.blocks(sample, budget, whole_tokens=True)
                 self.assertEqual("".join(sample[a:b] for a, b in spans), sample)
                 self.assertTrue(all(a < b and (b == a + 1 or len(sample[a:b].encode()) <= budget or
                                     not any(c.isspace() for c in sample[a:b])) for a, b in spans))

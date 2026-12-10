@@ -14,6 +14,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_llm_passages import blocks
 from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
@@ -29,39 +30,6 @@ LIMITS = [
 
 class IdentityError(ValueError):
     """A window or endpoint did not match the source and method fixed for this scan."""
-
-
-def line_pieces(line, budget):
-    """Yield contiguous original spans, favouring completed sentences, then whole words."""
-    start = 0
-    while start < len(line):
-        end = start
-        size = 0
-        sentence = word = None
-        while end < len(line):
-            size += len(line[end].encode("utf-8"))
-            if size > budget:
-                break
-            if line[end].isspace():
-                word = end + 1
-                if end > start and line[end - 1] in ".!?。！？":
-                    sentence = word
-            elif line[end] in "。！？":
-                sentence = end + 1
-            end += 1
-        if end < len(line):
-            if sentence or word:
-                end = sentence or word
-            elif not line[end].isspace():
-                # A single uninterrupted token cannot support a reading if it is cut in two.
-                while end < len(line) and not line[end].isspace():
-                    end += 1
-                    if line[end - 1] in "。！？":
-                        break
-            elif end == start:
-                end += 1
-        yield start, end
-        start = end
 
 
 def plan_windows(text, budget, *, split_long_lines=False):
@@ -89,7 +57,7 @@ def plan_windows(text, budget, *, split_long_lines=False):
         first = next_line
         reason = withheld[first]
         if split_long_lines and reason == "Line exceeds the window byte limit and was left intact.":
-            for lo, hi in line_pieces(lines[first], budget):
+            for lo, hi in blocks(lines[first], budget, whole_tokens=True):
                 piece = lines[first][lo:hi]
                 raw = piece.encode("utf-8")
                 issue = ("An uninterrupted source span exceeds the window byte budget." if len(raw) > budget else
