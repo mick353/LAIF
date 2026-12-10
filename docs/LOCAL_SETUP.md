@@ -89,6 +89,25 @@ py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
 
 To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
 
+If the selected text is a list item or incorporates another provision, the
+experimental PC option `--reading-profile operative-evidence` reads the item
+with its governing introduction and verified references in the same document.
+Give it the original file and the line range you want to investigate. A file
+containing only the copied excerpt can leave the reader without that context.
+
+```powershell
+py -3 -X utf8 scripts/laif_local_read.py policy.md --start-line 12 --end-line 12 --component Q3.0 --model YOUR_INSTALLED_TAG --reading-profile operative-evidence --records calls.jsonl --output passage.json
+py -3 -X utf8 scripts/laif_review_local_reading.py passage.json policy.md
+```
+
+The review shows the original governing words, the incorporated provisions
+and their line numbers. Check that the actor, recipient and object in those
+lines match the finding. A missing, ambiguous or oversized reference can
+produce `REVIEW` and identify the source that needs checking. External
+documents require separate inspection. Use `--selection-only` to compare
+the reading of the excerpt alone. This option is under development and its
+firm answers still require checking.
+
 When a passage incorporates wording from “this section”, the offline review
 can show the enclosing section, its extracted line range and related text.
 A long section opens by line range. If the source outline gives no clear

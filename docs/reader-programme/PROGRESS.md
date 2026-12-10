@@ -38,6 +38,19 @@ other D1 requirements apply. A reader still needs to pass on all three
 development packets before the round 2 freeze. The PC runbook identifies
 the completed December 6 assignment as historical.
 
+Codex owns the reader correction in draft #215. The PC passage reader follows
+governing lines and internal references. On 21 authored document checks the
+selected line alone gave 8 correct readings; supplying verified governing
+text gave 19. Checking what the provision regulates raised this to 21/21;
+the same check scored 15/16 and 8/10 on two further authored sets. On the
+60 published development passages, checking whether
+the claimed function has the required source facts corrected two more wrong
+firm answers, from 7/44 to 5/42 (53/60 exact). On D the same method scored
+16/18 and on E 11/11. The separate two-step reader scored 18/18 on D but
+43/60 on round one. Round 2 stays sealed. The [study](../research/reader-functional-20261210/README.md)
+contains denominators and regressions. The [reference audit](../research/reader-functional-20261210/REFERENCE_AUDIT.md)
+examines all seven remaining misses and 28 correctly read controls.
+
 The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
 This closes a coverage failure independently of the semantic research in #215.
@@ -67,6 +80,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | P3 backend interface | Done for the single-passage reader (#185); opt-in cloud adapter added for reader v2 (D2) | `scripts/laif_model_backend.py`: Ollama (unchanged default path), any chat-completions server on this machine (llama.cpp, LM Studio, vLLM; loopback only), sealed reading records and replay. `laif_local_read.py --backend/--records`. Scan tool added on 2026-12-05. Tested against a stub server only; no real non-Ollama model has been run. #182 still calls Ollama directly. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
+| P4/P6 clause-level development | Evaluated in draft #215 on 10 December | Exact short quotations can separate opposing provisions within one sentence. On disclosed round 1 the new reader grounded 28/42 stated answers versus 35/42 for the earlier one-call reader. Scope qualification remains open. |
 | P6 Held-out round | Round 1 scored once on 2026-12-06: **all three readers fail D1** ([results](../research/heldout-round-1-results/README.md)) | Round 1 packet adjudicated and sealed (#198–#200). Reader configuration frozen on 2026-12-06 ([FREEZE](../research/heldout-round-1-freeze/FREEZE.md)). Primary `directed`: exact match 32/60 (0.53), stated-provision recall 17/42 (0.40), wrong firm 6/23 (0.26), not-stated precision 15/37 (0.41), exact quotes 27/27. `standard`: 30/60, recall 19/42, wrong firm 9/28. Rules baseline: 19/60, recall 1/42. MIXED recall for `directed` is 0/8. The packet is now development material. Earlier: Codex studies are small and internally adjudicated. #180: 20 fictional policies; released local reader 17/20 against rules 6/20, 2 wrong firm answers. #182: 11 internal cases, 5 matched, 6 held for review, 0 wrong firm. No dual annotation and no pass marks sealed in advance. |
 | P6 tooling | Done (#184) | `scripts/laif_reader_eval.py` scores any reader against a sealed packet with pass marks, intervals, strata and annotator agreement ([guide](EVALUATION.md)). Reproduces the published D/E held-out counts exactly. |
 | P7 Ship | Not started | — |
@@ -83,6 +97,12 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
+- [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
+- [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
+- [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
+- [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
 - [x] Show enclosing section references and unresolved relative references in offline passage review.
@@ -133,6 +153,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   - Hosted: **not pursued.** A scheduled note from the owner's orchestration session on 2026-12-06 said the owner declines separate API charges: no API key and no paid hosted backend; all model runs go through the PC. The opt-in adapter merged in #210 stays off by default, needs a key that will not be provided, and is not used by any run or the gate. Whether to remove it is left to the owner.
   - Local: requested in [PC_TASK.md](PC_TASK.md) (current request): profiles `sentences` and `decomposed` on `qwen3.8:27b-q8_0`, round 1, D and E separately.
   - New profile `sentences` (`scripts/laif_sentence_read.py`, protocol `sentence-choice-v5`) for small local models: the passage is split into numbered segments in code; the model answers two narrow questions (which segments provide the function, which rule it out) with segment numbers and relevance/force tags; witnesses are the exact segment text, so quotes cannot be mis-copied; the label is derived in code. On the development packets 55 of 57 round 1 gold spans and all D/E gold spans fall inside one segment. Not yet run on a real model.
+- [x] **Reader evidence selection experiment (2026-12-08):** tested one-call clause selection and a second same-model source check on disclosed round 1, D and E. One call improved round 1 to 51/60 and passed E (11/11). D stayed at 16/18. The second check reduced round 1 to 49/60. Both still fail D1 on round 1 and D. All six output files replay byte for byte. See the [results and limits](../research/reader-selection-20261208/README.md).
+- [ ] **Reader development:** verify that the reader distinguishes the authority, affected object and conditional scope of a grant or exclusion across sources. Assess evidence coverage and wrong firm answers as well as label agreement. Do this before proposing another default reader or a held-out run.
 - [ ] **Reader v2 step 5:** freeze for held-out round 2, only after a configuration meets every D1 mark on development material (round 1 and D/E separately). Not reached. Round 2 still needs its blind annotator 2 (done, #207) and a separate adjudication before any scoring.
 - [ ] **PC round 2** (deferred until after the held-out run): packets D and E with `directed`. If recall improves without new wrong firm answers, the next step is a sealed held-out round. Packets D and E informed this change, so their scores are now development fit only.
 - [x] Owner approval of #182 (given in chat 2026-12-05; merged).
@@ -167,6 +189,11 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex, #215. The PC can trace a selected list item to its
+actor and resolve unique incorporated subsections. Distinct exact clauses
+can support opposite effects in one sentence. D passed with the two-step
+reader. Its 43/60 on round one ruled it out for release. Source-proof checks and targeted governing-context experiments are in #215.
 
 10 December 2026, Codex. Offline PC review traced “this section” in the NHS
 DTAC source at extracted line 152 to lines 150–169. On the EU AI Act extract
@@ -228,3 +255,7 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-06 | Claude (PC session; round 2 not opened) | Reader v2 step 4 run on the PC: `decomposed` on r1, D and E with `qwen3.8:27b-q8_0` (digest `8f5fb6b7`, Ollama 0.40.19, started with `ollama serve`). r1 42/60 exact, wrong firm 15/48; D 14/18, wrong firm 4/15; E 9/11, wrong firm 2/7. All fail D1. Replay byte-identical. Result JSON is in `docs/research/reader-v2-dev/decomposed-qwen27b/` | Reduce wrong firm answers on dev material before step 5 freeze. **The full gate fails on Windows: 1 of 946 tests.** `test_cloud_backend` writes `live.jsonl` with `write_text` (CRLF) while replay writes LF. This test-only bug arrived with #210 and is not fixed here, because the task forbids code changes. | `claude/reader-v2-dev-pc` |
 | 2026-12-07 | Claude (PC session; round 2 not opened) | Reader v2 step 4 finished on the PC. `sentences` on r1, D and E with `qwen3.8:27b-q8_0`: r1 46/60, wrong firm 9/40; D 16/18; E 10/11. All fail D1, but it is ahead of `decomposed` everywhere. Merged main (#212) into this branch, moved both runs to `docs/research/reader-v2-dev/<run>/<packet>-result.json` with one README and a row-level comparison. All replays byte-identical, including `decomposed` on post-#212 code. Full gate 950 tests, 1 Windows-only failure (#210 test CRLF), not fixed (no code changes) | Next design iteration on the rows both profiles miss; fix the #210 test line endings; step 5 not reached | `claude/reader-v2-dev-pc` |
 | 2026-12-08 | Claude (PC session; round 2 not opened) | Development analysis of step 4 (`docs/research/reader-v2-dev/ANALYSIS.md`, generated). Round 1 label sensitivity: 5 of `sentences`' 9 wrong firm answers are on the 6 contested rows; on the 54 agreed rows it gives 4 wrong firm in 35 firm answers (D1 allows none at that size). Model-free re-derivation from sealed records under six tag-counting rules: none moves any packet near the marks, so the limit is segment choice, not counting. Codex checked: no activity since 2026-12-06 03:43 | Next design iteration should change what the model is asked or how a choice is checked; owner may wish to review whether the 2% wrong firm mark is attainable with same-model AI labels (D1 is the owner's decision) | `claude/reader-v2-dev-pc` |
+| 2026-12-08 | Codex (PC session; round 2 unopened) | Reviewed and integrated the Windows fixture fix (#214) and Claude's step 4 evidence (#213). Tested `operative-evidence` and `operative-reviewed` on disclosed round 1, D and E with the existing local Qwen model. One-call wrong firm 7/44 on round 1, 1/11 on D and 0/7 on E. The second call did not reduce those counts. Source offsets and all six offline prediction replays verified. | Development profiles only. Scope and referent errors remain. The D1 prerequisite for the round 2 freeze is unmet. | `codex/reader-evidence-selection-20261208` |
+| 2026-12-10 | Codex, PC | Draft #215 compared clause-level citations and the prior reader on 113 inputs each. All eight offline replays matched. Both solved eight of twelve complete synthetic pairs. Round 1 favoured the prior reader, 51/60 versus 48/60. | Context and object errors remain. No freeze or deployment. | codex/reader-evidence-selection-20261208 |
+
+| 2026-12-10 | Codex, Windows | Bound claims to exact original evidence and exercised the checked PC workflow. On published R1 53/60 matched, with 5/42 wrong firm, on D 16/18 and on E 11/11. The set of 21 complete authored documents reached 21/21. Four original-source excerpt reads reproduced; one remains wrong. | Optional passage review and document integration have separate owners. No default deployment or round-2 score. | codex/reader-evidence-selection-20261208 |
