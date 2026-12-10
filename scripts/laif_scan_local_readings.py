@@ -105,6 +105,53 @@ def runtime_identity(port, model):
     return {"model_digest": digest, "version": version}
 
 
+EVIDENCE_FAILURES = {
+    "ValueError: The judgement lacks the required direction of quoted evidence.",
+    "ValueError: An evidence quotation is missing or ambiguous in the selected passage.",
+    "ValueError: Opposite directions need distinct, non-overlapping evidence.",
+    "ValueError: A quotation was reused as another witness.",
+}
+
+
+def refinement_ids(record):
+    if record.get("integrity_errors") or record["method"].get("refined_windows"):
+        return []
+    return [r["window_id"] for r in record["windows"] if r["status"] == "failed"
+            and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
+
+
+def refine_windows(text, offsets, windows, ids):
+    if not isinstance(ids, list) or any(type(i) is not int or not 1 <= i <= len(windows) for i in ids) or ids != sorted(set(ids)):
+        raise ValueError("Invalid original windows requested for source refinement.")
+    selected = set(ids)
+    result = []
+    for row in windows:
+        if row["window_id"] not in selected:
+            result.append(dict(row))
+            continue
+        if row["status"] != "pending":
+            raise ValueError("Source refinement requires an eligible original window.")
+        lo, hi = row["start_offset"], row["end_offset"]
+        budget = max(1, row["utf8_bytes"] // 2)
+        for first, last in blocks(text[lo:hi], budget, whole_tokens=True):
+            start, end = lo + first, lo + last
+            piece = text[start:end]
+            size = len(piece.encode())
+            reason = ("Source cannot be subdivided without splitting an oversized token." if size > budget else
+                      "Window contains whitespace only." if not piece.strip() else None)
+            item = {"start_line": bisect_right(offsets, start), "end_line": bisect_left(offsets, end),
+                    "start_offset": start, "end_offset": end, "utf8_bytes": size,
+                    "passage_sha256": reader.sha(piece.encode()), "overlap_lines": 0,
+                    "selection": "character-range", "original_window": row["window_id"],
+                    "status": "withheld" if reason else "pending"}
+            if reason:
+                item["reason"] = reason
+            result.append(item)
+    for number, row in enumerate(result, 1):
+        row["window_id"] = number
+    return result
+
+
 def _backend_method(backend):
     """Scan method fields for a reading through laif_model_backend (local server, recorded Ollama or replay)."""
     ident = backend.identity()
@@ -163,7 +210,7 @@ def unread_ranges(windows, offsets):
     """Unique extracted ranges outside every completed reading, accounting for overlap."""
     result = []
     end_read = 0
-    for row in windows:
+    for row in sorted(windows, key=lambda r: r["start_offset"]):
         if row["status"] != "read":
             continue
         if row["start_offset"] > end_read:
@@ -211,7 +258,7 @@ def previous_readings(path, original, source, method):
 
 def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
-         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False):
+         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
@@ -262,6 +309,18 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     windows, offsets = plan_windows(text, window_bytes, split_long_lines=split_long_lines)
     source.update(extracted_text_sha256=reader.sha(text.encode()), extracted_lines=len(offsets) - 1,
                   extracted_code_points=len(text))
+    if refine_from is not None:
+        from scripts.laif_review_local_scan import verify
+        parent_bytes = Path(refine_from).read_bytes()
+        parent = json.loads(parent_bytes)
+        verify(parent, path)
+        ids = refinement_ids(parent)
+        if (not ids or parent["source"] != source or parent["method"]["window_bytes"] != window_bytes
+                or parent["method"].get("long_line_policy") != method.get("long_line_policy")):
+            raise ValueError("No matching evidence failures can be refined from the supplied scan.")
+        method["refined_windows"] = ids
+        method["refinement_parent_sha256"] = reader.sha(parent_bytes)
+        windows = refine_windows(text, offsets, windows, ids)
     report["windows"] = windows
     attempted = 0
     blocked = None
@@ -275,11 +334,20 @@ def scan(path, component, model, port=11434, window_bytes=reader.MAX_SOURCE_BYTE
     previous = {}
     recovery = {"checkpoint_windows": [], "previous_scan_windows": [], "new_model_windows": []}
     if pinned is not None:
+        if refine_from is not None:
+            for field in ("model", "model_digest", "version", "runtime", "options", "reading_protocol",
+                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256"):
+                if parent["method"].get(field) != method.get(field):
+                    raise IdentityError(f"Refinement differs from the original {field}.")
+            kept = {(r["start_offset"], r["end_offset"]): r["receipt"] for r in parent["windows"] if r["status"] == "read"}
+            previous = {r["window_id"]: kept[(r["start_offset"], r["end_offset"])] for r in windows
+                        if (r["start_offset"], r["end_offset"]) in kept and "original_window" not in r}
+            recovery["previous_scan_sha256"] = method["refinement_parent_sha256"]
         if resume_from is not None:
             previous, recovery["previous_scan_sha256"] = previous_readings(Path(resume_from), path, source, method)
         if checkpoint is not None:
             checkpoint.bind(source, method)
-    recovering = checkpoint is not None or resume_from is not None
+    recovering = checkpoint is not None or resume_from is not None or refine_from is not None
     for row in windows:
         if row["status"] == "withheld":
             continue

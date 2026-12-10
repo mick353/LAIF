@@ -102,6 +102,8 @@ def verify(record, path):
     policy = method.get("long_line_policy")
     require(policy in (None, "character-ranges-v1"), "Unknown long-line scanning method.")
     planned, offsets = scanner.plan_windows(text, method["window_bytes"], split_long_lines=policy is not None)
+    if "refined_windows" in method:
+        planned = scanner.refine_windows(text, offsets, planned, method["refined_windows"])
     require(source["extracted_lines"] == len(offsets) - 1 and source["extracted_code_points"] == len(text),
             "Source dimensions differ.")
     attempted = verify_windows(record, text, planned)

@@ -83,6 +83,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
+
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
 - [x] Show the original introductions and referenced subsections in offline PC review.
@@ -163,6 +165,11 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. The whole-document PC command now retries eligible
+quotation failures once at a smaller scope. Offline replay verifies the source,
+the original failed attempt and the earlier accepted receipts. The independent
+question of interpretation accuracy remains with draft #215.
 
 10 December 2026, Codex. Source-bound windowing covers flattened documents
 and preserves original offsets in partial scans, resumed scans and offline
