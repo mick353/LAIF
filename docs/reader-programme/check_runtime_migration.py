@@ -60,10 +60,10 @@ def router_health():
         connection.close()
 
 
-def benchmark(archive, records, predictions, scratch, *, live=False):
+def benchmark(archive, records, predictions, scratch, *, live=False, model=MODEL):
     command = [sys.executable, "-B", "-X", "utf8", str(BENCH), str(archive / "eval-packet.json"),
                str(archive / "inputs.jsonl"), "--expect-packet-sha256", ARCHIVE["eval-packet.json"],
-               "--backend", "server" if live else "replay", "--model", MODEL, "--reading-profile", "standard",
+               "--backend", "server" if live else "replay", "--model", model, "--reading-profile", "standard",
                "--records", str(records), "--predictions", str(predictions), "--no-score"]
     if live:
         command.extend(["--base-url", "http://127.0.0.1:8080/v1", "--weights-sha256", WEIGHTS, "--local-effort", "off"])
@@ -71,12 +71,15 @@ def benchmark(archive, records, predictions, scratch, *, live=False):
     result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
     require(result.returncode == 0, f"Benchmark exited with code {result.returncode}: {result.stderr.strip()}")
     status = json.loads(result.stdout)
-    require(status["rows"] == 11 and status["errors"] == 0,
-            f"Benchmark produced {status['errors']} errors in {status['rows']} rows. See {predictions.name}.")
+    require(status["rows"] == 11, f"Benchmark returned {status['rows']} of eleven expected judgments.")
+    if status["errors"]:
+        failed = [row["id"] for row in rows(predictions) if "error" in row]
+        raise ValueError(f"Benchmark rejected {status['errors']} judgments ({', '.join(failed)}). "
+                         f"See {predictions.name} for local diagnostics.")
     return status["predictions_sha256"]
 
 
-def compare(archive, output):
+def compare(archive, output, model=MODEL):
     old_pred, new_pred = rows(archive / "pred-standard.jsonl"), rows(output / "server-pred.jsonl")
     old_rec, new_rec = rows(archive / "records-standard.jsonl"), rows(output / "server-records.jsonl")
     matches = {k: [] for k in ("raw_answer", "parsed_answer", "label", "quotations", "polarities", "spans", "all_witnesses")}
@@ -94,7 +97,7 @@ def compare(archive, output):
             require(all(request[k] == identity[k] for k in ("backend", "model", "model_digest", "options")),
                     f"Recorded request and model identity disagree at {row_id}.")
         require(old_id["backend"] == "ollama" and new_id["backend"] == "local-server" and new_id["runtime"] == "llama.cpp"
-                and new_id["model"] == MODEL and new_id["model_digest"] == WEIGHTS
+                and new_id["model"] == model and new_id["model_digest"] == WEIGHTS
                 and new_id["context_length"] >= 8192, f"Unexpected runtime identity at {row_id}.")
         a, b = old["witnesses"], new["witnesses"]
         old_text, new_text = original["response"]["text"], current["response"]["text"]
@@ -115,6 +118,7 @@ def main():
     parser.add_argument("archive", type=Path, help="Original packet E benchmark directory")
     parser.add_argument("output", type=Path, help="A new directory under the checkout's .local-evidence folder")
     parser.add_argument("--live", action="store_true", help="Also collect and replay eleven new llama.cpp readings")
+    parser.add_argument("--model", default=MODEL, help="Exact llama.cpp preset ID; all presets must load the pinned 27B GGUF")
     args = parser.parse_args()
     archive, output = args.archive.resolve(strict=True), args.output.resolve()
     common = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute",
@@ -136,12 +140,12 @@ def main():
             summary["port_11434_closed_before"] = closed_port()
             router_health()
             predictions, records = output / "server-pred.jsonl", output / "server-records.jsonl"
-            summary["server_predictions_sha256"] = benchmark(archive, records, predictions, scratch, live=True)
+            summary["server_predictions_sha256"] = benchmark(archive, records, predictions, scratch, live=True, model=args.model)
             summary["port_11434_closed_after"] = closed_port()
             replay = output / "server-replay.jsonl"
-            benchmark(archive, records, replay, scratch)
+            benchmark(archive, records, replay, scratch, model=args.model)
             require(predictions.read_bytes() == replay.read_bytes(), "New server predictions did not replay exactly.")
-            summary.update(compare(archive, output), live="completed", server_predictions_replayed_byte_identically=11)
+            summary.update(compare(archive, output, args.model), live="completed", server_predictions_replayed_byte_identically=11)
     report = json.dumps(summary, indent=2, sort_keys=True)
     (output / "summary.json").write_text(report + "\n", encoding="utf-8")
     print(report)
