@@ -27,7 +27,7 @@ def read_with_backend(path, component, backend, first=None, last=None):
     spans = numbered.segments(passage)
     effects = {}
     requests, usage = [], []
-    witness_rows = []
+    witness_rows, unverified = [], []
     item_schema = {"type": "object", "additionalProperties": False,
                    "required": ["operation", "supplies", "withholds"],
                    "properties": {key: {"type": "string", "maxLength": limit} for key, limit in
@@ -59,7 +59,8 @@ def read_with_backend(path, component, backend, first=None, last=None):
                     continue
                 start = passage.find(quote, a, b)
                 if not quote.strip() or start < 0 or passage.find(quote, start + 1, b) >= 0:
-                    raise ValueError("The proposed item quotation cannot be verified.")
+                    unverified.append({"item": n, "direction": direction})
+                    continue
                 witness_rows.append({"direction": direction, "segment": n, "exact_quote": quote,
                                      "start_offset": source["start_offset"] + start,
                                      "end_offset": source["start_offset"] + start + len(quote),
@@ -71,12 +72,15 @@ def read_with_backend(path, component, backend, first=None, last=None):
                    max(a["start_offset"], b["start_offset"]) < min(a["end_offset"], b["end_offset"])
                    for i, a in enumerate(witness_rows) for b in witness_rows[i+1:])
     label = "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED")
-    reading = {"label": "REVIEW" if conflict else label, "witnesses": [] if conflict else witness_rows,
+    cause = ("A proposed item quotation could not be located uniquely." if unverified else
+             "The same source words were used for opposing effects." if conflict else None)
+    reading = {"label": "REVIEW" if cause else label, "witnesses": [] if cause else witness_rows,
                "segments": len(spans), "checks": [], "reader_reason": "See the operation recorded for each source item.",
-               "review_cause": "The same source words were used for opposing effects." if conflict else None}
+               "review_cause": cause}
     return {"schema": operative.RECEIPT_SCHEMA, "status": "PROVISIONAL_REVIEW_REQUIRED", "component_id": component,
             "component": base.COMPONENTS[component][1], "source": source, "reading": reading,
-            "inventory": effects, "usage": usage, "method": {**identity, "reading_protocol": "clause-inventory-v1",
+            "inventory": effects, "unverified_items": unverified, "usage": usage,
+            "method": {**identity, "reading_protocol": "clause-inventory-v1",
             "request_sha256": numbered.sha(base.encoded(requests)), "system_prompt_sha256": numbered.sha(SYSTEM.encode()),
             "script_sha256": numbered.sha(Path(__file__).read_bytes()),
             "component_guide_sha256": numbered.sha(base.encoded(data["component_guide"]))}}
