@@ -1,0 +1,8 @@
+{"id":"parcel-1","component":"Q2.1","source":"Parcels with identical declared value shall attract identical inspection charges whichever port handles them.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"parcel-2","component":"Q2.1","source":"The ports shall publish comparable statistics about the inspection charges paid on parcels of identical declared value.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"swimming-1","component":"Q2.1","source":"A qualifying time earned at any pool counts on the same basis for every swimmer.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"swimming-2","component":"Q2.1","source":"The association must publish qualifying times from every pool on the same scale.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"shelter-1","component":"Q2.2","source":"Residents ordinarily check in before dusk. A resident returning from hospital may check in later.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"shelter-2","component":"Q2.2","source":"Residents ordinarily check in before dusk. Later check-in is available in certain circumstances.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"kiln-1","component":"Q2.2","source":"No firing after sunset. An overnight firing is permitted when quenching the load would fracture a vessel.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"kiln-2","component":"Q2.2","source":"No firing after sunset. Overnight firings can be authorised where appropriate.","first":1,"last":1,"expected":"UNRESOLVED"}
