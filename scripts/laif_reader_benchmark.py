@@ -38,6 +38,8 @@ DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
             (decomposed, sentences, operative, scope, directional, entailment, resolution, proof)}
 PROFILES["operative-grounded"] = operative.read_grounded
+PROFILES["source-scope-application"] = lambda path, component, backend: proof.read_with_backend(
+    path, component, backend, apply_condition=True)
 PROFILES["operative-visible-schema"] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, show_selection_schema=True, resolve_mixed=True)
 PROFILES["source-relationships"] = operative.read_typed
