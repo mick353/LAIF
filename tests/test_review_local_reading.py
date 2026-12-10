@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from scripts import laif_local_read as reader
-from scripts.laif_review_local_reading import DOSSIER_SCHEMA, display, review
+from scripts.laif_governing_context import relative_reference_uses
+from scripts.laif_review_local_reading import DOSSIER_SCHEMA, display, outside_passage, review
 
 
 class ReviewLocalReadingTests(unittest.TestCase):
@@ -82,6 +83,85 @@ class ReviewLocalReadingTests(unittest.TestCase):
         self.assertIn("Check what the exception limits", result)
         self.assertIn("Provisional local reading — CONTRARY", result)
         self.assertIn(passage, result)
+
+    def test_saved_selection_displays_actual_introduction_and_referenced_subsection(self):
+        self.source.write_bytes(("# Claim\nThe clerk shall give the affected resident:\n"
+                                "(a) the grounds described in section 4(2) of this act.\n"
+                                "# Section 4\n(1) Write the postal code.\n(2) Explain why the claim was refused.\n"
+                                "# Section 5\nDo not disclose the archive.").replace("\n", "\r\n").encode())
+        _, passage, source = reader.read_passage(self.source, 3, 3)
+        self.record["source"] = source
+        self.record["reading"] = reader.ground({"label": "EXPLICIT", "reason": "Gives grounds.",
+            "evidence": [{"direction": "EXPLICIT", "quote": passage.strip()}]}, passage, source)
+        method = self.record["method"]
+        method["request_sha256"] = reader.sha(reader.encoded(reader.make_payload("A.1.0", passage, method["model"],
+                                               method["options"], method["reading_protocol"])))
+        result = review(self.record, self.source)
+        self.assertIn("Line 2  The clerk shall give the affected resident:", result)
+        self.assertIn("Line 6  (2) Explain why the claim was refused.", result)
+        self.assertNotIn("postal code", result)
+        self.assertNotIn("archive", result)
+        self.assertIn("EXPLICIT", result)
+
+    def test_partial_line_cannot_incorporate_a_reference_outside_the_selected_characters(self):
+        text = "The decision stands. Apply section 2 of this act.\n# Section 2\nThe board can overturn a verdict."
+        self.assertEqual(outside_passage(text, 1, 1, (0, 19)), [])
+        self.assertIn("  Line 3  The board can overturn a verdict.", outside_passage(text, 1, 1, (21, 49)))
+
+    def test_current_section_shows_verified_source_after_a_saved_reading(self):
+        text = ("# Bursary rules\n## Section 2 — Grounds\nEligibility is tested annually.\n"
+                "Officers must comply with this section.\nProvide the applicant with the grounds.\n"
+                "See section 3 of this policy.\n## Section 3 — Review\nA tribunal can overturn the decision.")
+        self.source.write_bytes(text.replace("\n", "\r\n").encode())
+        original, passage, source = reader.read_passage(self.source, 4, 4)
+        use, = relative_reference_uses(original, 4, 4)
+        self.assertEqual(original[use["start"]:use["end"]], "this section")
+        section = use["section"]
+        self.assertEqual((section["first_line"], section["last_line"]), (2, 6))
+        self.assertEqual(original[section["start"]:section["end"]], "\n".join(text.splitlines()[1:6]))
+        self.record["source"] = source
+        self.record["reading"] = reader.ground({"label": "UNRESOLVED", "reason": "Only a reference.", "evidence": []},
+                                               passage, source)
+        method = self.record["method"]
+        method["request_sha256"] = reader.sha(reader.encoded(reader.make_payload(
+            "A.1.0", passage, method["model"], method["options"], method["reading_protocol"])))
+        result = review(self.record, self.source)
+        self.assertIn("Provisional local reading — UNRESOLVED", result)
+        self.assertIn("covers extracted lines 2–6", result)
+        self.assertIn("Line 5  Provide the applicant", result)
+        self.assertNotIn("A tribunal can overturn", result)
+        self.assertEqual(result.count("Line 5  "), 1)
+        self.assertEqual(relative_reference_uses(original, 4, 4, span=(source["start_offset"], use["start"])), [])
+
+    def test_relative_reference_requires_a_clear_enclosing_section(self):
+        examples = [
+            ("# Building code\nComply with this section.", 2),
+            ("Section 2\nArticle 8\nDuties defined in this section apply.", 3),
+            ("# Section 2\n## Section 3\nFees under this section are due.", 3),
+            ("Section 2 — Licences\nCheck the applicant.\nSection 3 Complaints\nPay the fee under this section.", 4),
+            ("Section 2\nThe duty under this section of the other charter applies.", 2),
+            ("Section 2\nThe notice quotes “comply with this section”.", 2),
+            ("Section 2\nApply the preceding subsection.", 2),
+            ("Section 2\nThe rules in that paragraph govern.", 2),
+        ]
+        for text, line in examples:
+            with self.subTest(text=text):
+                use, = relative_reference_uses(text, line, line)
+                self.assertIn("reason", use)
+                self.assertNotIn("section", use)
+                self.assertIn("Open the original to check", "\n".join(outside_passage(text, line, line)))
+        self.assertFalse(relative_reference_uses("Section 2\nThis section introduces astronomy.", 2, 2))
+        self.assertFalse(relative_reference_uses("Section 2\n~~~\nComply with this section.\n~~~", 3, 3))
+
+    def test_large_numbered_markdown_section_reopens_by_range_and_keeps_neighbours_out(self):
+        text = ("# Swim rules\n## A. Admission\nFees apply.\n## B. Appeals\nA decision under this section "
+                "can be reviewed.\n" + "Résumé. " * reader.MAX_SOURCE_BYTES + "\n## C. Parking\nPermit rules.")
+        result = "\n".join(outside_passage(text, 5, 5))
+        self.assertIn("covers extracted lines 4–6", result)
+        self.assertIn("Open lines 4–6", result)
+        self.assertNotIn("Résumé", result)
+        self.assertNotIn("Fees apply", result)
+        self.assertNotIn("Permit rules", result)
 
     def test_terminal_control_characters_are_escaped(self):
         self.assertNotIn("\x1b", display("source\x1b[31mred"))

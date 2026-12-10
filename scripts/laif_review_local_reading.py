@@ -11,6 +11,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_governing_context import relative_reference_uses, trace
+from scripts.laif_reading_structure import structure
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
 
@@ -19,6 +21,51 @@ def display(value):
     # Untrusted source and model text must not send control sequences to the terminal.
     return "".join(c if c in "\n\t" or unicodedata.category(c) not in {"Cc", "Cf", "Zl", "Zp"}
                    else ascii(c)[1:-1] for c in str(value))
+
+
+def outside_passage(text, first, last, span=None):
+    nodes = structure(text, [])
+    parents, _, references, _, gaps = trace(text, first, last, span=span, nodes=nodes)
+    lines = []
+    for title, rows in (("Headings and introductions", parents), ("Referenced provisions", references)):
+        if not rows:
+            continue
+        lines.append(title)
+        ordered = sorted(rows.values(), key=lambda r: r["start"])
+        if sum(len(r["text"].encode()) for r in ordered) > reader.MAX_SOURCE_BYTES:
+            lines.append(f"  Open the original at lines {ordered[0]['line']}–{ordered[-1]['line']} "
+                         "to inspect the full source context.")
+        else:
+            lines.extend(f"  Line {r['line']}  {r['text']}" for r in ordered)
+    for number, problems in sorted(gaps.items()):
+        for problem in problems:
+            lines.append(f"  Check the reference to {problem['label']} on line {number} "
+                         f"({problem['matches']} matching provisions).")
+    displayed = set()
+    for use in relative_reference_uses(text, first, last, span=span, nodes=nodes):
+        label = f"  Line {use['line']} refers to “{use['text']}”."
+        if "reason" in use:
+            lines.append(f"{label} {use['reason']} Open the original to check the reference.")
+            continue
+        section = use["section"]
+        begin, end = section["first_line"], section["last_line"]
+        lines.append(f"{label} In the source outline, {section['heading']} covers extracted lines {begin}–{end}.")
+        if section["start"] in displayed:
+            continue
+        displayed.add(section["start"])
+        if len(text[section["start"]:section["end"]].encode()) > reader.MAX_SOURCE_BYTES:
+            lines.append(f"  Open lines {begin}–{end} in the original to read the full section.")
+        else:
+            selected_start, selected_end = span or (0, len(text))
+            for row in nodes:
+                if not begin <= row["line"] <= end or row["start"] in parents or row["start"] in references:
+                    continue
+                if first <= row["line"] <= last and selected_start <= row["start"] and row["end"] <= selected_end:
+                    continue
+                lines.append(f"  Line {row['line']}  {row['text']}")
+    if lines:
+        return ["", "Source context for your review", "The saved model reading used the selected passage.", *lines]
+    return []
 
 
 def review(record, path, dossier=None):
@@ -31,7 +78,8 @@ def review(record, path, dossier=None):
     if record["component"] != label:
         raise ValueError("The recorded component does not match the rubric.")
     saved = record["source"]
-    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"])
+    span = (saved["start_offset"], saved["end_offset"]) if saved.get("selection") == "character-range" else None
+    text, passage, current = reader.read_passage(path, saved["start_line"], saved["end_line"], span=span)
     for key in ("source_sha256", "extracted_text_sha256", "passage_sha256", "start_offset", "offset_unit"):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
@@ -53,6 +101,8 @@ def review(record, path, dossier=None):
                     "UNRESOLVED": "The reader could not settle this question from the selected passage."}
     lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}–{saved['end_line']}",
              f"Original source SHA-256 {current['source_sha256']}"]
+    if span:
+        lines.append(f"Selected characters {span[0]}–{span[1]} (end exclusive)")
     if dossier is not None:
         if dossier.get("schema") != DOSSIER_SCHEMA or any(dossier["source"].get(key) != current[key]
                 for key in ("source_sha256", "extracted_text_sha256")):
@@ -77,6 +127,7 @@ def review(record, path, dossier=None):
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
         lines.extend(review_cues(cid, item, source_lines))
+    lines.extend(outside_passage(text, saved["start_line"], saved["end_line"], span))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])

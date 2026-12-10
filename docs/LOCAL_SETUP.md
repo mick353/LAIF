@@ -89,9 +89,23 @@ py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
 
 To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
 
+When a passage incorporates wording from “this section”, the offline review
+can show the enclosing section, its extracted line range and related text.
+A long section opens by line range. If the source outline gives no clear
+section boundary, or the wording depends on “the preceding subsection” or
+“that paragraph”, the review identifies the reference for you to check in the
+original. This context accompanies the saved opinion for your review.
+
 An express protection, an express denial, both directions, and unresolved wording are distinct outcomes. A missing, changed or ambiguous quotation rejects the proposed reading. Even an exact quotation can support the wrong interpretation. Read the surrounding clauses and compare the named actor, recipient, action and exceptions before using the opinion. The model explanation is provisional. Scores, authored reviews and Site records are separate. The packet tests reported for this feature cover selected subjects only.
 
 The JSON records the original and extracted source hashes, passage and quotation offsets, model digest, prompt and request hashes, runtime and generation options. New output needs a new filename. For a local server on a different port, pass `--port` with its numeric port. `--gpu-layers` can cap hardware offload on machines with limited free GPU memory. The method sends the selected passage to the local runtime, so local disk and server logging settings apply.
+
+When a selected list item depends on an earlier introduction, the offline
+review shows the original introduction and its line number. It also shows
+uniquely identifiable references such as “section 4(2) of this act” and flags
+missing or ambiguous internal targets. These lines help you check the actor,
+power and exceptions. The opinion comes from the passage originally submitted.
+External instruments and unmarked structure require a separate source check.
 
 #### Other local model servers, saved readings and replay
 
@@ -114,6 +128,16 @@ and how the model identity was established.
 The standard reader is the default. An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
 
 ### Scan a whole document for one question
+
+New scans can read a document stored as one long paragraph or one flattened
+line. The scanner divides long lines at sentence endings or spaces within
+the model's input budget. It retains the original character positions for
+every piece. It flags damaged text and uninterrupted tokens too large for
+one window. The offline review lists the exact unread ranges and can show
+each piece alongside its original line number. Check adjacent pieces when
+an exception or condition could qualify a finding. A saved plan retains its
+original windowing rules. Use `--whole-lines` for a new scan that needs the
+older layout.
 
 The local scanner starts at the first extracted line and works through the document in order. Choose a component from the list above. Each reading names its line range and retrieves evidence quoted directly from that window. Where space permits, neighbouring windows share one line of context. A long-range exception or an authority defined elsewhere may fall outside an individual window.
 
@@ -171,7 +195,7 @@ A saved partial JSON report also works as a starting point. This command continu
 
     py -3 -X utf8 scripts/laif_scan_local_readings.py policy.md --component Q3.0 --model YOUR_INSTALLED_TAG --resume-from trial.json --checkpoint policy-progress.sqlite --output completed.json
 
-Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Lines exceeding the window limit remain explicitly withheld.
+Use the same source, component, window size, model, reading profile and GPU settings. Omit the earlier `--max-windows` cap, or raise it. The cap counts eligible windows in the whole scan, including reused ones. A previous wrapper version can supply a receipt when its source, plan, reader, settings and reconstructed model request all verify. The previous report stays intact. Failed windows are attempted again. Saved whole-line plans continue to identify long lines they withheld. New scans identify the exact character ranges that remain unread.
 
 The terminal shows window and line progress, including reused readings. Pass `--progress` to show progress for an ordinary scan in a non-interactive terminal. Recovery reports include the IDs reused from each source and those requested in this run. If an individual stored receipt is damaged, its original bytes stay in the checkpoint and LAIF requests that window again. A different source or method requires its own checkpoint. Keep checkpoints with the private source evidence because they contain the model's quoted passages and explanations. The final JSON works independently of the checkpoint.
 
@@ -343,7 +367,24 @@ py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/p
 
 The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
-The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. A long single line may exceed the window limit. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
+If a model answer has untraceable quotations or claims both directions while
+quoting only one, the document command preserves the rejected attempt. It
+tries smaller passages only within the affected range. If a smaller passage
+also fails the evidence check, it can be subdivided once more. Both retries
+use the same model and evidence checks. Verified passages elsewhere keep
+their original readings. The result links to the archived attempts and
+reports any ranges still unread.
+Running the same command again retries missing smaller passages and reuses
+both the original accepted readings and the completed smaller passages. A
+completed recovery establishes which text was read and which quotes were
+verified. The conclusions still need a substantive check.
+
+If quotation failures persist, you can repeat the run in a **new folder** with
+a different `--window-bytes` budget. Replay each folder against the original
+document to compare coverage and inspect its readings. Each folder records a
+separate run with its own passage boundaries.
+
+The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. New runs divide long lines at source boundaries. An uninterrupted span larger than the model budget remains visible as unread. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
 
 ### Ask the model to interpret the document and challenge its answer
 

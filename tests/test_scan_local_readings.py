@@ -109,6 +109,18 @@ class DocumentScanTests(unittest.TestCase):
         self.assertEqual([w["extracted_line"] for w in result["witness_index"]], [1, 2, 3])
         self.assertEqual(len({w["start_offset"] for w in result["witness_index"]}), 3)
 
+    def test_split_pieces_partition_multibyte_source_without_skipping_damage_checks(self):
+        for sample in ("ab😀 cd. 漢字。\n", "noSpacesAtAll", "a \t   b c", "😀", "\u2003x"):
+            for budget in (1, 4, 6, 10):
+                spans = scanner.blocks(sample, budget, whole_tokens=True)
+                self.assertEqual("".join(sample[a:b] for a, b in spans), sample)
+                self.assertTrue(all(a < b and (b == a + 1 or len(sample[a:b].encode()) <= budget or
+                                    not any(c.isspace() for c in sample[a:b])) for a, b in spans))
+        self.path.write_bytes(("A" * 200 + "\x00" + "B" * 200).encode())
+        record = self.scan(window_bytes=40, split_long_lines=True)
+        self.assertEqual(len(record["windows"]), 1)
+        self.assertEqual(record["windows"][0]["status"], "withheld")
+
     def test_oversize_control_and_blank_lines_withheld_then_scan_resumes(self):
         lines = [GRANT, "🪶" * 1300, "\t", "damaged\x00source", DENIAL]
         self.path.write_bytes("\n".join(lines).encode())
