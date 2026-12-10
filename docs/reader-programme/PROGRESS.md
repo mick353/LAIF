@@ -38,13 +38,16 @@ other D1 requirements apply. A reader still needs to pass on all three
 development packets before the round 2 freeze. The PC runbook identifies
 the completed December 6 assignment as historical.
 
-Codex owns the PC reading corrections in #215. The ordinary passage reader
-now has an experimental source-aware path with offline review. It correctly
-read 9/10 diagnostic documents and 10/11 new transfer documents, compared
-with 4/10 and 4/11 for the selected line alone. One repeated error misreads
-a common production standard as equal treatment of people. A two-step
-source interpretation passed every D1 mark on D (18/18 exact). Qualification
-requires the other registered packets. Round 2 stays sealed.
+Codex owns the reader correction in draft #215. The PC passage reader follows
+governing lines and internal references. On 21 authored document checks the
+selected line alone gave 8 correct readings; supplying verified governing
+text gave 19. On the 60 published development passages, checking whether
+the claimed function has the required source facts corrected two more wrong
+firm answers, from 7/44 to 5/42 (53/60 exact). On D the same method scored
+16/18 and on E 11/11. The separate two-step reader scored 18/18 on D but
+43/60 on round one. Round 2 stays sealed. The [study](../research/reader-functional-20261210/README.md)
+contains denominators and regressions. The [reference audit](../research/reader-functional-20261210/REFERENCE_AUDIT.md)
+examines all seven remaining misses and 28 correctly read controls.
 
 The whole-document PC path can now plan and read long single-line extracts
 in source-bound pieces. Existing saved plans retain their original layout.
@@ -95,7 +98,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [ ] Investigate how to retain governing context around a precise citation and verify which object the provision actually affects. Require cross-document transfer before advancing to the sealed round.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
-- [ ] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
+- [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
 
@@ -185,7 +188,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 10 December 2026, Codex, #215. The PC can trace a selected list item to its
 actor and resolve unique incorporated subsections. Distinct exact clauses
 can support opposite effects in one sentence. D passed with the two-step
-reader. Wider accuracy checks are in progress on the existing local model.
+reader. Its 43/60 on round one ruled it out for release. Source-proof checks and targeted governing-context experiments are in #215.
 
 10 December 2026, Codex. The whole-document PC command now retries eligible
 quotation failures at up to two successively smaller scopes. Repeating a partial recovery
