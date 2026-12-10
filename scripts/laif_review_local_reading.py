@@ -11,6 +11,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts.laif_governing_context import trace
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
 
@@ -19,6 +20,28 @@ def display(value):
     # Untrusted source and model text must not send control sequences to the terminal.
     return "".join(c if c in "\n\t" or unicodedata.category(c) not in {"Cc", "Cf", "Zl", "Zp"}
                    else ascii(c)[1:-1] for c in str(value))
+
+
+def outside_passage(text, first, last):
+    parents, _, references, _, gaps = trace(text, first, last)
+    lines = []
+    for title, rows in (("Headings and introductions", parents), ("Referenced provisions", references)):
+        if not rows:
+            continue
+        lines.append(title)
+        ordered = sorted(rows.values(), key=lambda r: r["start"])
+        if sum(len(r["text"].encode()) for r in ordered) > reader.MAX_SOURCE_BYTES:
+            lines.append(f"  Open the original at lines {ordered[0]['line']}–{ordered[-1]['line']} "
+                         "to inspect the full source context.")
+        else:
+            lines.extend(f"  Line {r['line']}  {r['text']}" for r in ordered)
+    for number, problems in sorted(gaps.items()):
+        for problem in problems:
+            lines.append(f"  Check the reference to {problem['label']} on line {number} "
+                         f"({problem['matches']} matching provisions).")
+    if lines:
+        return ["", "Source context for your review", "The saved model reading used the selected passage.", *lines]
+    return []
 
 
 def review(record, path, dossier=None):
@@ -77,6 +100,7 @@ def review(record, path, dossier=None):
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",
                       *["  " + s for s in item["exact_quote"].splitlines()]])
         lines.extend(review_cues(cid, item, source_lines))
+    lines.extend(outside_passage(text, saved["start_line"], saved["end_line"]))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],
                   "", "Check who must act, who benefits and which exceptions apply in the surrounding text.",
                   f"Recorded local model: {record['method']['model']} ({record['method']['model_digest']})"])

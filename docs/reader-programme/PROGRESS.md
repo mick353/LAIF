@@ -38,6 +38,10 @@ other D1 requirements apply. A reader still needs to pass on all three
 development packets before the round 2 freeze. The PC runbook identifies
 the completed December 6 assignment as historical.
 
+PC source review can show the original lines outside a saved passage to
+the reviewer. The saved opinion keeps its original request and conclusion.
+Reader accuracy and D1 qualification remain with draft #215.
+
 ## Historical phase snapshot
 
 As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#210 are merged; reader v2 steps 1–3 are #208–#210.
@@ -74,6 +78,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [x] Show the original introductions and referenced subsections in offline PC review.
 
 - [x] P0: Held-out replay of baseline, #151 and candidate
   ([report](../research/operative-proficiency-20261129/provision-reader/heldout/REPORT.md)).
@@ -151,6 +157,9 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. PC review displays verified surrounding source for
+saved opinions. The research branch continues to address wrong firm readings.
 
 | Date | Agent | Change | Half-done | Branch @ commit |
 |---|---|---|---|---|
