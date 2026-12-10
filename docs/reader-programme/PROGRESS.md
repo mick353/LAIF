@@ -46,6 +46,10 @@ a common production standard as equal treatment of people. A two-step
 source interpretation passed every D1 mark on D (18/18 exact). Qualification
 requires the other registered packets. Round 2 stays sealed.
 
+PC source review can show the original lines outside a saved passage to
+the reviewer. The saved opinion keeps its original request and conclusion.
+Reader accuracy and D1 qualification remain with draft #215.
+
 ## Historical phase snapshot
 
 As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#210 are merged; reader v2 steps 1–3 are #208–#210.
@@ -88,6 +92,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [ ] Investigate how to retain governing context around a precise citation and verify which object the provision actually affects. Require cross-document transfer before advancing to the sealed round.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [ ] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
+
+- [x] Show the original introductions and referenced subsections in offline PC review.
 
 - [x] P0: Held-out replay of baseline, #151 and candidate
   ([report](../research/operative-proficiency-20261129/provision-reader/heldout/REPORT.md)).
@@ -172,6 +178,9 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 actor and resolve unique incorporated subsections. Distinct exact clauses
 can support opposite effects in one sentence. D passed with the two-step
 reader. Wider accuracy checks are in progress on the existing local model.
+
+10 December 2026, Codex. PC review displays verified surrounding source for
+saved opinions. The research branch continues to address wrong firm readings.
 
 | Date | Agent | Change | Half-done | Branch @ commit |
 |---|---|---|---|---|
