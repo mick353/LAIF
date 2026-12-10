@@ -31,7 +31,7 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
-| P3 local runtime migration | Codex (reader), Claude (PC server) | The workstation reader targets llama.cpp at `127.0.0.1:8080`. The first health check refused the connection. Verify the pinned GGUF identity, run a real reading and the Windows suite with the former service stopped, and compare sealed answers. See the [PC task](PC_TASK.md). |
+| P3 local runtime migration | Codex (reader), Claude (PC server) | [Candidate #228](https://github.com/mick353/LAIF/pull/228). The existing 29,047,084,384-byte GGUF matched the workstation pin. The new CLI reproduced all 189 archived predictions across seven files and a complete 24-component Word report byte for byte. The PC service on port 8080 was unavailable. Live same-input comparison and a gate with the former service physically stopped are outstanding. See the [acceptance command](PC_TASK.md). |
 | P6 next freeze | Reader builder and owner | Round 1 was scored once. Its historical runtime and reader differ from today's PC. Keep the published result and seek a new prospective freeze after the development criteria pass. Round 2 has been adjudicated; preserve the blind. |
 
 The Windows fixture fix and step 4 results are on main through
