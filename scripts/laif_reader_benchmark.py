@@ -28,11 +28,14 @@ from scripts import laif_sentence_read as sentences
 from scripts import laif_operative_evidence as operative
 from scripts import laif_clause_scope as scope
 from scripts import laif_directional_evidence as directional
+from scripts import laif_entailment_read as entailment
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
-PROFILES = {module.PROFILE: module.read_with_backend for module in (decomposed, sentences, operative, scope, directional)}
+PROFILES = {module.PROFILE: module.read_with_backend for module in
+            (decomposed, sentences, operative, scope, directional, entailment)}
+PROFILES["operative-grounded"] = operative.read_grounded
 PROFILES[operative.REVIEWED_PROFILE] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, reviewed=True)
 PROFILES[operative.FUNCTION_PROFILE] = lambda path, component, backend: operative.read_with_backend(

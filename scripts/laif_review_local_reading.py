@@ -11,6 +11,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts import laif_operative_evidence as operative
 from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_research_report import SCHEMA as DOSSIER_SCHEMA
 
@@ -21,8 +22,38 @@ def display(value):
                    else ascii(c)[1:-1] for c in str(value))
 
 
+def verify_operative(record, path):
+    """Recreate the request and derive the outcome from the stored answer without a model."""
+    method = record["method"]
+    protocol = method["reading_protocol"]
+    split = protocol.endswith("-split")
+    original_protocol = protocol.removesuffix("-split")
+    if original_protocol not in {operative.PROTOCOL, operative.PROTOCOL + "-governing-context-v2"}:
+        raise ValueError("This review command supports the PC operative-evidence protocol.")
+
+    class SavedAnswer:
+        def identity(self):
+            return method
+
+        def generate(self, system, prompt, schema, limit):
+            field = "clause_answer" if "clauses" in schema["properties"] else "selection_answer"
+            return {"finish": "stop", "text": json.dumps(record[field])}
+
+    original = operative.read_with_backend(path, record["component_id"], SavedAnswer(),
+                                           record["source"]["start_line"], record["source"]["end_line"],
+                                           context=original_protocol.endswith("-governing-context-v2"), resolve_mixed=split)
+    for field in ("request_sha256", "system_prompt_sha256", "component_guide_sha256"):
+        if original["method"][field] != method[field]:
+            raise ValueError(f"The source or recorded method differs at {field}.")
+    for field in ("reading", "governing_context", "referenced_context", "unresolved_internal_references",
+                  "unverified_reading", "model_scope_reading"):
+        # Object keys representing source line numbers become strings in a JSON file.
+        if json.loads(json.dumps(original.get(field))) != json.loads(json.dumps(record.get(field))):
+            raise ValueError(f"The source or saved reading differs at {field}.")
+
+
 def review(record, path, dossier=None):
-    if record.get("schema") != "laif.local-documentary-reading.v1":
+    if record.get("schema") not in {"laif.local-documentary-reading.v1", operative.RECEIPT_SCHEMA}:
         raise ValueError("Unknown reading format.")
     if record.get("status") != "PROVISIONAL_REVIEW_REQUIRED":
         raise ValueError("Only a provisional local reading can be opened.")
@@ -36,21 +67,24 @@ def review(record, path, dossier=None):
         if current[key] != saved[key]:
             raise ValueError(f"The source no longer matches the saved {key}.")
     method = record["method"]
-    payload = reader.make_payload(cid, passage, method["model"], method["options"],
-                                  protocol=method.get("reading_protocol", reader.ORIGINAL_PROTOCOL))
-    protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
-    if (method.get("system_prompt_sha256") != reader.sha(reader.instruction_for(protocol).encode()) or
-            method.get("request_sha256") != reader.sha(reader.encoded(payload))):
-        raise ValueError("The recorded request does not match this source, component, model and prompt.")
     opinion = record["reading"]
-    answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
-              "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
-    if reader.ground(answer, passage, current) != opinion:
-        raise ValueError("The saved quotation, line, offsets or hash no longer match the source.")
+    if record["schema"] == operative.RECEIPT_SCHEMA:
+        verify_operative(record, path)
+    else:
+        protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
+        payload = reader.make_payload(cid, passage, method["model"], method["options"], protocol=protocol)
+        if (method.get("system_prompt_sha256") != reader.sha(reader.instruction_for(protocol).encode()) or
+                method.get("request_sha256") != reader.sha(reader.encoded(payload))):
+            raise ValueError("The recorded request does not match this source, component, model and prompt.")
+        answer = {"label": opinion["label"], "reason": opinion["reader_reason"],
+                  "evidence": [{"quote": w["exact_quote"], "direction": w["direction"]} for w in opinion["witnesses"]]}
+        if reader.ground(answer, passage, current) != opinion:
+            raise ValueError("The saved quotation, line, offsets or hash no longer match the source.")
     descriptions = {"EXPLICIT": "The reader found wording that supplies this protection or power.",
                     "CONTRARY": "The reader found wording that expressly withholds this protection or power.",
                     "MIXED": "The reader found wording in both directions. Check where each applies.",
-                    "UNRESOLVED": "The reader could not settle this question from the selected passage."}
+                    "UNRESOLVED": "The reader could not settle this question from the selected passage.",
+                    "REVIEW": "The evidence needs a source check before a conclusion can be drawn."}
     lines = [f"{cid} | {label}", f"{path.name}, extracted lines {saved['start_line']}–{saved['end_line']}",
              f"Original source SHA-256 {current['source_sha256']}"]
     if dossier is not None:
@@ -70,8 +104,19 @@ def review(record, path, dossier=None):
         if [entry["component"] for entry in row["components"]] != [item[0] for item in reader.RULES[criterion]]:
             raise ValueError("The dossier has a different set of components for this criterion.")
         lines.append(f"Dossier result for the entire {criterion} criterion: {row['determination']}")
-    lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]],
-                  "Model explanation: " + opinion["reader_reason"]])
+    lines.extend(["", f"Provisional local reading — {opinion['label']}", descriptions[opinion["label"]]])
+    if opinion["label"] == "REVIEW":
+        lines.append(opinion["review_cause"])
+    else:
+        lines.append("Model explanation: " + opinion["reader_reason"])
+    for field, title in (("governing_context", "Governing words from the document"),
+                         ("referenced_context", "Referenced provisions from the document")):
+        if record.get(field):
+            lines.extend(["", title, *(f"  Line {row['line']}  {row['text']}" for row in record[field])])
+    for number, gaps in record.get("unresolved_internal_references", {}).items():
+        for gap in gaps:
+            detail = gap["reason"] if "reason" in gap else f"{gap['matches']} matching provisions"
+            lines.append(f"  Check line {number} — {gap.get('label', gap.get('context', 'reference'))} ({detail})")
     source_lines = reader.source_lines(text)
     for item in opinion["witnesses"]:
         lines.extend(["", f"{item['direction']} | extracted line {item['extracted_line']}",

@@ -7,10 +7,45 @@ from unittest.mock import patch
 from scripts import laif_model_backend as mb
 from scripts import laif_operative_evidence as operative
 from scripts.laif_governing_context import trace
+from scripts.laif_review_local_reading import review
 from tests.test_model_backend import StubServer
 
 
 class GoverningReaderTests(unittest.TestCase):
+    def test_numbered_subparts_retain_governing_terms_and_exclude_siblings(self):
+        text = ("# Section 1\nApply section 2(1)(b) of this charter.\n# Section 2\n"
+                "(1) The registrar may:\n    (a) archive the ticket;\n    (b) cancel the ticket.\n"
+                "(2) The committee may issue a ticket.")
+        _, _, rows, links, gaps = trace(text, 2, 2)
+        self.assertEqual([rows[i]["line"] for i in links[2]], [3, 4, 6])
+        self.assertEqual(gaps, {})
+        self.assertEqual(trace(text.replace("2(1)(b)", "2(1)(c)"), 2, 2)[4][2][0]["matches"], 0)
+
+    def test_transitive_and_circular_references_terminate_with_each_source_line_once(self):
+        text = ("# Section 1\nApply section 2 of this policy.\n# Section 2\n"
+                "Apply section 3 of this policy.\n# Section 3\nThe council may amend the award.\n"
+                "See section 2 of this policy.")
+        _, _, rows, links, gaps = trace(text, 2, 2)
+        self.assertEqual([rows[i]["line"] for i in links[2]], [3, 4, 5, 6, 7])
+        self.assertEqual(gaps, {})
+
+    def test_missing_or_oversized_reference_cannot_support_a_firm_reading(self):
+        original = "# Section 1\nApply section 2 of this charter."
+        server = StubServer(content=lambda _: json.dumps({"binding": "Refers to another section.",
+                            "provides": [1], "rules_out": [], "reason": "Assumed the power."}))
+        self.addCleanup(server.close)
+        backend = mb.LocalServerBackend(server.url, "stub-model")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(operative.base, "MAX_SOURCE_BYTES", 90):
+            path = Path(tmp) / "ref.md"
+            for tail in ("", "\n# Section 2\n" + "lengthy " * 30):
+                path.write_text(original + tail, encoding="utf-8")
+                receipt = operative.read_with_backend(path, "Q3.0", backend, 2, 2, context=True)
+                self.assertEqual(receipt["reading"]["label"], "REVIEW")
+                self.assertEqual(receipt["reading"]["witnesses"], [])
+                self.assertEqual(receipt["unverified_reading"]["label"], "EXPLICIT")
+                self.assertTrue(receipt["unresolved_internal_references"][2])
+                self.assertIn("Check line 2", review(json.loads(json.dumps(receipt)), path))
+
     def test_internal_reference_uses_one_complete_section_and_stops_at_next_heading(self):
         text = ("# Section 1\nApply section 2 of this policy.\n# Section 2\nThe council may revise a decision.\n"
                 "# Section 3\nThe auditor cannot act.")
@@ -80,5 +115,11 @@ class GoverningReaderTests(unittest.TestCase):
                 self.assertIn(row["start"], witness["governed_by_offsets"])
             replay = operative.read_with_backend(path, "Q3.0", mb.ReplayBackend(records), 4, 4, context=True)
             self.assertEqual(receipt["reading"], replay["reading"])
+            rendered = review(receipt, path)
+            self.assertIn("Line 2  The panel lacks authority to:", rendered)
+            self.assertIn("CONTRARY", rendered)
+            receipt["governing_context"][1]["text"] = "The panel has authority to:"
+            with self.assertRaisesRegex(ValueError, "governing_context"):
+                review(receipt, path)
             with self.assertRaisesRegex(ValueError, "No sealed"):
                 operative.read_with_backend(path, "Q3.0", mb.ReplayBackend(records), 4, 4)

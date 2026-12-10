@@ -118,7 +118,7 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
 
 
 def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False, context=False,
-                      functional=False) -> dict:
+                      functional=False, resolve_mixed=False) -> dict:
     if component not in base.COMPONENTS:
         raise ValueError("Unknown component.")
     text, passage, source = base.read_passage(path, first, last)
@@ -185,6 +185,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
     identity = backend.identity()
     first_request = {"system": instruction, "prompt": prompt, "schema": schema}
     answer, usage = read_answer(backend, first_request)
+    supplied_answer = answer.copy() if isinstance(answer, dict) else answer
     binding = None
     if "binding" in schema["properties"]:
         binding = answer.pop("binding", None) if isinstance(answer, dict) else None
@@ -206,7 +207,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         for witness in reading["witnesses"]:
             witness["governed_by_offsets"] = governed_lines.get(witness["extracted_line"], [])
             witness["references_offsets"] = linked_lines.get(witness["extracted_line"], [])
-        if (reading["label"] == "UNRESOLVED" and gaps) or any(gaps.get(w["extracted_line"]) for w in reading["witnesses"]):
+        if gaps:
             audit["unverified_reading"] = reading
             reading = {**reading, "label": "REVIEW", "witnesses": [],
                        "review_cause": "The reading depends on missing, ambiguous or oversized source context."}
@@ -222,8 +223,31 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         system_hash = sentences.sha(base.encoded([INSTRUCTION, CHECK_INSTRUCTION]))
         request_hash = sentences.sha(base.encoded([first_request, second_request]))
         usage = {"selection": usage, "review": review_usage}
+    if resolve_mixed:
+        if reviewed or functional:
+            raise ValueError("Mixed-clause resolution requires operative evidence selection.")
+        method_protocol += "-split"
+        shared = set(answer["provides"]) & set(answer["rules_out"])
+        if shared and not (context_rows or references or gaps):
+            from scripts import laif_clause_scope as scope
+            second_request = {"system": scope.INSTRUCTION, "prompt": sentences.make_prompt(component, passage, scope.PROFILE),
+                              "schema": scope.SCHEMA}
+            clauses, clause_usage = read_answer(backend, second_request)
+            checked = scope.derive(clauses, passage, source)
+            audit["clause_answer"] = clauses
+            supporting = {"EXPLICIT": set(answer["provides"]), "CONTRARY": set(answer["rules_out"])}
+            # Each original claim must have a non-overlapping, exact quotation in its own segment.
+            for witness in checked["witnesses"]:
+                supporting[witness["direction"]].discard(witness["segment"])
+            if (checked["label"] == "MIXED" and not any(supporting.values())
+                    and all(w["segment"] in answer["provides" if w["direction"] == "EXPLICIT" else "rules_out"]
+                            for w in checked["witnesses"])):
+                reading = {**reading, "label": "MIXED", "witnesses": checked["witnesses"], "review_cause": None}
+            system_hash = sentences.sha(base.encoded([instruction, scope.INSTRUCTION]))
+            request_hash = sentences.sha(base.encoded([first_request, second_request]))
+            usage = {"selection": usage, "clauses": clause_usage}
     return {
-        **audit,
+        **audit, "selection_answer": supplied_answer,
         "schema": RECEIPT_SCHEMA, "status": "PROVISIONAL_REVIEW_REQUIRED",
         "component_id": component, "component": base.COMPONENTS[component][1], "source": source, "reading": reading,
         "method": {
@@ -238,6 +262,10 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         },
         "usage": usage,
     }
+
+
+def read_grounded(path, component, backend, first=None, last=None):
+    return read_with_backend(path, component, backend, first, last, resolve_mixed=True)
 
 
 

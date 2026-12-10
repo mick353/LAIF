@@ -359,7 +359,7 @@ def main():
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
             if args.reading_profile in evidence_profiles:
                 result = operative.read_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                                     context=args.context is not False)
+                                                     context=args.context is not False, resolve_mixed=True)
             else:
                 result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
                                              READING_PROFILES[args.reading_profile])
