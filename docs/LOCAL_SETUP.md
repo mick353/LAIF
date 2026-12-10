@@ -89,6 +89,33 @@ py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
 
 To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
 
+### Check what a passage actually provides
+
+The optional `checked-evidence` PC reader follows the selected words back to
+their governing introduction and identifiable internal references. When it
+proposes that comparable people receive equal treatment, the review shows
+which people are compared and what substantive standard applies. For a
+proposed exception, it shows the rule, the departure and the stated grounds.
+Use those quotations to decide whether the finding is justified.
+
+```powershell
+py -3 -X utf8 scripts/laif_local_read.py policy.txt --component Q2.2 --start-line 8 --end-line 14 --model YOUR_INSTALLED_TAG --reading-profile checked-evidence --records calls.jsonl --output finding.json
+py -3 -X utf8 scripts/laif_review_local_reading.py finding.json policy.txt --records calls.jsonl
+```
+
+Use new filenames for each run. Keep both files locally. The call record
+contains source text and model responses. The second command reopens the
+finding without a model, checks the recorded model identity and reconstructs
+the model requests against the supplied original. For a long single-line
+document, select a range using `--start-offset` and `--end-offset` in place of
+line numbers. Positions count Unicode characters from zero in the reader's
+trimmed, LF-normalised text. The end position is excluded.
+
+Five of this reader's 42 firm answers on the 60-passage development round
+were wrong. Use it as a second opinion and read the surrounding source before
+relying on a conclusion. Automatic assessments and the hosted Workspace
+continue to use their existing readers.
+
 When a passage incorporates wording from “this section”, the offline review
 can show the enclosing section, its extracted line range and related text.
 A long section opens by line range. If the source outline gives no clear
