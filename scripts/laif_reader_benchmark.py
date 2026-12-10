@@ -30,12 +30,13 @@ from scripts import laif_clause_scope as scope
 from scripts import laif_directional_evidence as directional
 from scripts import laif_entailment_read as entailment
 from scripts import laif_resolve_readings as resolution
+from scripts import laif_scope_proof as proof
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
-            (decomposed, sentences, operative, scope, directional, entailment, resolution)}
+            (decomposed, sentences, operative, scope, directional, entailment, resolution, proof)}
 PROFILES["operative-grounded"] = operative.read_grounded
 PROFILES["operative-visible-schema"] = lambda path, component, backend: operative.read_with_backend(
     path, component, backend, show_selection_schema=True, resolve_mixed=True)

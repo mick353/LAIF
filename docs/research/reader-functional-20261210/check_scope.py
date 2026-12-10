@@ -1,0 +1,42 @@
+"""Compare the registered source-proof cases using one model and independently replay each method."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from scripts import laif_local_read as base
+from scripts import laif_model_backend as mb
+from scripts import laif_operative_evidence as operative
+from scripts import laif_scope_proof as proof
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("directory", type=Path)
+    args = ap.parse_args()
+    args.directory.mkdir(exist_ok=False, parents=True)
+    model = mb.OllamaBackend("qwen3.8:27b-q8_0", options={k: v for k, v in base.OPTIONS.items() if k != "num_predict"})
+    rows = []
+    for line in Path(__file__).with_name("scope-proof-transfer.jsonl").read_bytes().splitlines():
+        case = json.loads(line)
+        path = args.directory / (case["id"] + ".txt")
+        path.write_bytes(case["source"].encode())
+        row = {"id": case["id"], "expected": case["expected"]}
+        control = args.directory / (case["id"] + "-base.jsonl")
+        for name, method in (("base", operative.read_grounded), ("proof", proof.read_with_backend)):
+            records = args.directory / (case["id"] + "-" + name + ".jsonl")
+            backend = model if name == "base" else mb.ReuseLocalAnswers(model, [control])
+            live = method(path, case["component"], mb.RecordingBackend(backend, records))
+            replay = method(path, case["component"], mb.ReplayBackend(records))
+            if (any(live.get(k) != replay.get(k) for k in ("source", "reading", "scope_proof", "proof_anchors"))
+                    or live["method"]["request_sha256"] != replay["method"]["request_sha256"]):
+                raise ValueError(f"Replay mismatch in {case['id']}/{name}")
+            records.with_suffix(".json").write_bytes(base.encoded(live))
+            row[name] = live["reading"]["label"]
+        rows.append(row)
+    print(json.dumps(rows, indent=2))
+
+
+if __name__ == "__main__":
+    main()
