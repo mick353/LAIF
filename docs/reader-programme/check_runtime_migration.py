@@ -90,7 +90,10 @@ def compare(archive, output):
                 and second["options"] == {**first["options"], "local_thinking": "off"},
                 f"The requested decoding settings are incompatible at {row_id}.")
         old_id, new_id = original["identity"], current["identity"]
-        require(old_id["backend"] == "ollama" and new_id["runtime"] == "llama.cpp"
+        for request, identity in ((first, old_id), (second, new_id)):
+            require(all(request[k] == identity[k] for k in ("backend", "model", "model_digest", "options")),
+                    f"Recorded request and model identity disagree at {row_id}.")
+        require(old_id["backend"] == "ollama" and new_id["backend"] == "local-server" and new_id["runtime"] == "llama.cpp"
                 and new_id["model"] == MODEL and new_id["model_digest"] == WEIGHTS
                 and new_id["context_length"] >= 8192, f"Unexpected runtime identity at {row_id}.")
         a, b = old["witnesses"], new["witnesses"]
@@ -102,7 +105,7 @@ def compare(archive, output):
         for key, same in equal.items():
             if not same:
                 matches[key].append(row_id)
-    return {"rows": 11, "same_prompt_schema_budget_seed_temperature_context": 11, "old_identity": old_rec[0]["identity"],
+    return {"rows": 11, "same_prompt_schema_budget_and_requested_decoding_settings": 11, "old_identity": old_rec[0]["identity"],
             "new_identity": new_rec[0]["identity"], "comparisons": {
                 key: {"matching_rows": 11 - len(changed), "changed_row_ids": changed} for key, changed in matches.items()}}
 
