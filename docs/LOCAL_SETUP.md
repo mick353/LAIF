@@ -372,6 +372,11 @@ both the original accepted readings and the completed smaller passages. A
 completed recovery establishes which text was read and which quotes were
 verified. The conclusions still need a substantive check.
 
+If quotation failures persist, you can repeat the run in a **new folder** with
+a different `--window-bytes` budget. Replay each folder against the original
+document to compare coverage and inspect its readings. Each folder records a
+separate run with its own passage boundaries.
+
 The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. New runs divide long lines at source boundaries. An uninterrupted span larger than the model budget remains visible as unread. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
 
 ### Ask the model to interpret the document and challenge its answer
