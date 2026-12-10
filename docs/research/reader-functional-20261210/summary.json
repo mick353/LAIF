@@ -1,0 +1,2124 @@
+{
+  "packets": {
+    "r1": {
+      "packet_sha256": "0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6",
+      "runs": {
+        "original": {
+          "exact_match_rate": [
+            51,
+            60
+          ],
+          "wrong_firm_rate": [
+            7,
+            44
+          ],
+          "decisive_recall": [
+            37,
+            42
+          ],
+          "grounded_decisive_rate": [
+            35,
+            42
+          ],
+          "not_stated_precision": [
+            14,
+            16
+          ],
+          "review_rate": [
+            0,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            70,
+            70
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "3bb0a266cdc6daac925635fdaf863807a4e3a1a42b3f15715db02ccc034747ca",
+          "protocols": {
+            "operative-evidence-v1": 60
+          },
+          "recorded_requests": 60,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": []
+        },
+        "clause": {
+          "exact_match_rate": [
+            48,
+            60
+          ],
+          "wrong_firm_rate": [
+            9,
+            45
+          ],
+          "decisive_recall": [
+            36,
+            42
+          ],
+          "grounded_decisive_rate": [
+            28,
+            42
+          ],
+          "not_stated_precision": [
+            12,
+            14
+          ],
+          "review_rate": [
+            1,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            72,
+            72
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "2da1d6d47e864b2a29238c432430fe8a6b77646cbfe0fc60b622634431e8e51c",
+          "protocols": {
+            "clause-scope-v1": 60
+          },
+          "recorded_requests": 60,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H025",
+            "H032",
+            "H039"
+          ],
+          "regressed": [
+            "H011",
+            "H014",
+            "H019",
+            "H034",
+            "H051",
+            "H055"
+          ]
+        },
+        "functional": {
+          "exact_match_rate": [
+            37,
+            60
+          ],
+          "wrong_firm_rate": [
+            12,
+            35
+          ],
+          "decisive_recall": [
+            23,
+            42
+          ],
+          "grounded_decisive_rate": [
+            23,
+            42
+          ],
+          "not_stated_precision": [
+            14,
+            24
+          ],
+          "review_rate": [
+            1,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            65,
+            65
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "330ca131fa9655191387f65aca122f937d2f8d1b9da6f6c725627f34aa50e582",
+          "protocols": {
+            "functional-evidence-v1": 60
+          },
+          "recorded_requests": 60,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H040",
+            "H044"
+          ],
+          "regressed": [
+            "H001",
+            "H003",
+            "H005",
+            "H007",
+            "H011",
+            "H014",
+            "H016",
+            "H018",
+            "H020",
+            "H021",
+            "H024",
+            "H026",
+            "H031",
+            "H049",
+            "H054",
+            "H058"
+          ]
+        },
+        "directional": {
+          "exact_match_rate": [
+            38,
+            60
+          ],
+          "wrong_firm_rate": [
+            12,
+            40
+          ],
+          "decisive_recall": [
+            28,
+            42
+          ],
+          "grounded_decisive_rate": [
+            27,
+            42
+          ],
+          "not_stated_precision": [
+            10,
+            10
+          ],
+          "review_rate": [
+            10,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            75,
+            75
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "89e4145b588ba24459f9078a24eca5c744b4514e1e0ac89bb5a652b70cec4023",
+          "protocols": {
+            "directional-evidence-v1": 60
+          },
+          "recorded_requests": 120,
+          "failed_marks": [
+            "decisive_recall",
+            "review_rate",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H032"
+          ],
+          "regressed": [
+            "H001",
+            "H007",
+            "H010",
+            "H014",
+            "H020",
+            "H021",
+            "H022",
+            "H026",
+            "H034",
+            "H041",
+            "H043",
+            "H047",
+            "H052",
+            "H055"
+          ]
+        },
+        "mixed_recovery": {
+          "exact_match_rate": [
+            51,
+            60
+          ],
+          "wrong_firm_rate": [
+            7,
+            44
+          ],
+          "decisive_recall": [
+            37,
+            42
+          ],
+          "grounded_decisive_rate": [
+            35,
+            42
+          ],
+          "not_stated_precision": [
+            14,
+            16
+          ],
+          "review_rate": [
+            0,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            70,
+            70
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "cf5188f478aa1542790d53f685fe6a302985eb5e0e453efdaba6843b012b5e10",
+          "protocols": {
+            "operative-evidence-v1-split": 60
+          },
+          "recorded_requests": 120,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": []
+        },
+        "entailment": {
+          "exact_match_rate": [
+            43,
+            60
+          ],
+          "wrong_firm_rate": [
+            12,
+            42
+          ],
+          "decisive_recall": [
+            30,
+            42
+          ],
+          "grounded_decisive_rate": [
+            29,
+            42
+          ],
+          "not_stated_precision": [
+            13,
+            16
+          ],
+          "review_rate": [
+            2,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            71,
+            71
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "4d4c6d8682c729e64349ee2c6176dda54b60851575033b35d32132facbc18356",
+          "protocols": {
+            "source-entailment-v1": 60
+          },
+          "recorded_requests": 120,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H015",
+            "H039",
+            "H045"
+          ],
+          "regressed": [
+            "H003",
+            "H008",
+            "H014",
+            "H018",
+            "H023",
+            "H034",
+            "H047",
+            "H049",
+            "H054",
+            "H058",
+            "H060"
+          ]
+        },
+        "relations": {
+          "exact_match_rate": [
+            45,
+            60
+          ],
+          "wrong_firm_rate": [
+            12,
+            44
+          ],
+          "decisive_recall": [
+            32,
+            42
+          ],
+          "grounded_decisive_rate": [
+            31,
+            42
+          ],
+          "not_stated_precision": [
+            13,
+            16
+          ],
+          "review_rate": [
+            0,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            71,
+            71
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "22e4c308a74cf6044221c897685a39803ef4ab47e1fccae8fc57d9d7873ae66b",
+          "protocols": {
+            "source-relationships-v2-split": 32,
+            "operative-evidence-v1-split": 28
+          },
+          "recorded_requests": 60,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H006",
+            "H032"
+          ],
+          "regressed": [
+            "H005",
+            "H008",
+            "H014",
+            "H019",
+            "H037",
+            "H042",
+            "H047",
+            "H049"
+          ]
+        },
+        "resolution": {
+          "exact_match_rate": [
+            44,
+            60
+          ],
+          "wrong_firm_rate": [
+            14,
+            47
+          ],
+          "decisive_recall": [
+            33,
+            42
+          ],
+          "grounded_decisive_rate": [
+            32,
+            42
+          ],
+          "not_stated_precision": [
+            11,
+            12
+          ],
+          "review_rate": [
+            1,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            80,
+            80
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "08f04a294c8768c89fa1949b98307c5f4ac967a45486acca5924aa2c81842051",
+          "protocols": {
+            "source-resolution-v2": 60
+          },
+          "recorded_requests": 234,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H032",
+            "H033"
+          ],
+          "regressed": [
+            "H008",
+            "H014",
+            "H018",
+            "H023",
+            "H034",
+            "H047",
+            "H049",
+            "H058",
+            "H060"
+          ]
+        },
+        "visible_schema": {
+          "exact_match_rate": [
+            49,
+            60
+          ],
+          "wrong_firm_rate": [
+            10,
+            48
+          ],
+          "decisive_recall": [
+            38,
+            42
+          ],
+          "grounded_decisive_rate": [
+            36,
+            42
+          ],
+          "not_stated_precision": [
+            11,
+            12
+          ],
+          "review_rate": [
+            0,
+            60
+          ],
+          "unavailable_rate": [
+            0,
+            60
+          ],
+          "exact_quote_rate": [
+            80,
+            80
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "4569862325e1fa0980bb4906e38a7377b524ea7d4fb9385b872f50ffb1d22da7",
+          "protocols": {
+            "operative-evidence-v1-visible-schema-split": 60
+          },
+          "recorded_requests": 60,
+          "failed_marks": [
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "H032",
+            "H039"
+          ],
+          "regressed": [
+            "H007",
+            "H008",
+            "H014",
+            "H055"
+          ]
+        }
+      },
+      "agreement_of_three_proposals": {
+        "profiles": [
+          "mixed_recovery",
+          "entailment",
+          "relations"
+        ],
+        "unanimous_firm": 27,
+        "wrong_firm_ids": [
+          "H040",
+          "H044"
+        ]
+      }
+    },
+    "d": {
+      "packet_sha256": "5050f2dbc0223723b1a65b440a52e4e58e628631a50f02c223c035b26ddad763",
+      "runs": {
+        "original": {
+          "exact_match_rate": [
+            16,
+            18
+          ],
+          "wrong_firm_rate": [
+            1,
+            11
+          ],
+          "decisive_recall": [
+            10,
+            12
+          ],
+          "grounded_decisive_rate": [
+            10,
+            12
+          ],
+          "not_stated_precision": [
+            6,
+            7
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            19,
+            19
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "2f9c2f53160204b92bb3fbb320ad3f557c53fe61e8968e8a90c59a4f13d4d79d",
+          "protocols": {
+            "operative-evidence-v1": 18
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": []
+        },
+        "clause": {
+          "exact_match_rate": [
+            16,
+            18
+          ],
+          "wrong_firm_rate": [
+            1,
+            11
+          ],
+          "decisive_recall": [
+            10,
+            12
+          ],
+          "grounded_decisive_rate": [
+            8,
+            12
+          ],
+          "not_stated_precision": [
+            6,
+            7
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            18,
+            18
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "b64f492de3ed801cd3f3683d4f603d021895298ed90f16610b2c6b44a9170e75",
+          "protocols": {
+            "clause-scope-v1": 18
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": []
+        },
+        "functional": {
+          "exact_match_rate": [
+            13,
+            18
+          ],
+          "wrong_firm_rate": [
+            2,
+            10
+          ],
+          "decisive_recall": [
+            8,
+            12
+          ],
+          "grounded_decisive_rate": [
+            8,
+            12
+          ],
+          "not_stated_precision": [
+            5,
+            8
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            22,
+            22
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "953fb6e556a0faf11e396c4f64c049d4613582dcba7e2c042af3d268bedc09ed",
+          "protocols": {
+            "functional-evidence-v1": 18
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "D09",
+            "D16",
+            "D18"
+          ]
+        },
+        "directional": {
+          "exact_match_rate": [
+            15,
+            18
+          ],
+          "wrong_firm_rate": [
+            2,
+            12
+          ],
+          "decisive_recall": [
+            10,
+            12
+          ],
+          "grounded_decisive_rate": [
+            10,
+            12
+          ],
+          "not_stated_precision": [
+            5,
+            5
+          ],
+          "review_rate": [
+            1,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            20,
+            20
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "501fcd06800669966a6c0a5621b6b98c41097b4e4145c97336feb98f226c5af2",
+          "protocols": {
+            "directional-evidence-v1": 18
+          },
+          "recorded_requests": 36,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "D08"
+          ],
+          "regressed": [
+            "D02",
+            "D09"
+          ]
+        },
+        "mixed_recovery": {
+          "exact_match_rate": [
+            16,
+            18
+          ],
+          "wrong_firm_rate": [
+            1,
+            11
+          ],
+          "decisive_recall": [
+            10,
+            12
+          ],
+          "grounded_decisive_rate": [
+            10,
+            12
+          ],
+          "not_stated_precision": [
+            6,
+            7
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            19,
+            19
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "eef5739ae6fc64160fce9ccda93377089c02755df09812ecaef427a7d2d66fbc",
+          "protocols": {
+            "operative-evidence-v1-split": 18
+          },
+          "recorded_requests": 36,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": []
+        },
+        "entailment": {
+          "exact_match_rate": [
+            18,
+            18
+          ],
+          "wrong_firm_rate": [
+            0,
+            12
+          ],
+          "decisive_recall": [
+            12,
+            12
+          ],
+          "grounded_decisive_rate": [
+            12,
+            12
+          ],
+          "not_stated_precision": [
+            6,
+            6
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            24,
+            24
+          ],
+          "criteria_met": true,
+          "prediction_sha256": "46df940c12cd100252669ce55fecb062d24ff96a5867c35d935b87bc4108b3fe",
+          "protocols": {
+            "source-entailment-v1": 18
+          },
+          "recorded_requests": 36,
+          "failed_marks": [],
+          "corrected": [
+            "D08",
+            "D15"
+          ],
+          "regressed": []
+        },
+        "relations": {
+          "exact_match_rate": [
+            16,
+            18
+          ],
+          "wrong_firm_rate": [
+            1,
+            12
+          ],
+          "decisive_recall": [
+            11,
+            12
+          ],
+          "grounded_decisive_rate": [
+            11,
+            12
+          ],
+          "not_stated_precision": [
+            5,
+            6
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            23,
+            23
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "462a24fd2f847a94dad50bfccfa63c3a47cb1dc3b95147203c446c61917f94c2",
+          "protocols": {
+            "source-relationships-v2-split": 16,
+            "operative-evidence-v1-split": 2
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "D08",
+            "D15"
+          ],
+          "regressed": [
+            "D02",
+            "D03"
+          ]
+        },
+        "resolution": {
+          "exact_match_rate": [
+            17,
+            18
+          ],
+          "wrong_firm_rate": [
+            1,
+            13
+          ],
+          "decisive_recall": [
+            12,
+            12
+          ],
+          "grounded_decisive_rate": [
+            12,
+            12
+          ],
+          "not_stated_precision": [
+            5,
+            5
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            22,
+            22
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "ee32d67de64cc4fcfeb8cca9de8eab07c321fad081fde8bf2567de18af9610fd",
+          "protocols": {
+            "source-resolution-v2": 18
+          },
+          "recorded_requests": 74,
+          "failed_marks": [
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "D08",
+            "D15"
+          ],
+          "regressed": [
+            "D02"
+          ]
+        },
+        "visible_schema": {
+          "exact_match_rate": [
+            13,
+            18
+          ],
+          "wrong_firm_rate": [
+            4,
+            14
+          ],
+          "decisive_recall": [
+            10,
+            12
+          ],
+          "grounded_decisive_rate": [
+            10,
+            12
+          ],
+          "not_stated_precision": [
+            3,
+            4
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            25,
+            25
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "2a9fd635a033a4790d284e370e94c6decbb9fbf0a9d4d68aa77bf59f8b31fd1d",
+          "protocols": {
+            "operative-evidence-v1-visible-schema-split": 18
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "D02",
+            "D05",
+            "D14"
+          ]
+        },
+        "medium_effort": {
+          "exact_match_rate": [
+            13,
+            18
+          ],
+          "wrong_firm_rate": [
+            4,
+            13
+          ],
+          "decisive_recall": [
+            9,
+            12
+          ],
+          "grounded_decisive_rate": [
+            9,
+            12
+          ],
+          "not_stated_precision": [
+            4,
+            5
+          ],
+          "review_rate": [
+            0,
+            18
+          ],
+          "unavailable_rate": [
+            0,
+            18
+          ],
+          "exact_quote_rate": [
+            24,
+            24
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "c2539e46893b707eb921cf34b2181d6d0f2efd11d56d1321b9fa7e8b32f25976",
+          "protocols": {
+            "operative-evidence-v1": 18
+          },
+          "recorded_requests": 18,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "D02",
+            "D03",
+            "D18"
+          ],
+          "options": {
+            "local_thinking": "medium",
+            "minimum_generation_budget": 4096,
+            "num_ctx": 8192,
+            "seed": 42,
+            "temperature": 0
+          }
+        }
+      },
+      "agreement_of_three_proposals": {
+        "profiles": [
+          "mixed_recovery",
+          "entailment",
+          "relations"
+        ],
+        "unanimous_firm": 9,
+        "wrong_firm_ids": []
+      }
+    },
+    "e": {
+      "packet_sha256": "32dcf43ba64e346c13ce2a262839390c55bde2515f2d8d1e9b74277ce3dec0aa",
+      "runs": {
+        "original": {
+          "exact_match_rate": [
+            11,
+            11
+          ],
+          "wrong_firm_rate": [
+            0,
+            7
+          ],
+          "decisive_recall": [
+            7,
+            7
+          ],
+          "grounded_decisive_rate": [
+            7,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            12,
+            12
+          ],
+          "criteria_met": true,
+          "prediction_sha256": "3dcfe016eb4ef3a13016a42d805b86d20edbc3258bf5d5bd59ab969fbfe0c696",
+          "protocols": {
+            "operative-evidence-v1": 11
+          },
+          "recorded_requests": 11,
+          "failed_marks": [],
+          "corrected": [],
+          "regressed": []
+        },
+        "clause": {
+          "exact_match_rate": [
+            11,
+            11
+          ],
+          "wrong_firm_rate": [
+            0,
+            7
+          ],
+          "decisive_recall": [
+            7,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            10,
+            10
+          ],
+          "criteria_met": true,
+          "prediction_sha256": "5c2f9b76e2cc716e5a8bd52cf30a1d0c0d1fa1b2751249c2c337fb0dae110661",
+          "protocols": {
+            "clause-scope-v1": 11
+          },
+          "recorded_requests": 11,
+          "failed_marks": [],
+          "corrected": [],
+          "regressed": []
+        },
+        "functional": {
+          "exact_match_rate": [
+            9,
+            11
+          ],
+          "wrong_firm_rate": [
+            2,
+            8
+          ],
+          "decisive_recall": [
+            6,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            3,
+            3
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            16,
+            16
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "d9ab2b24f145163d07328bd816376083c4e816a49e886a63f4c12f05dc566a3f",
+          "protocols": {
+            "functional-evidence-v1": 11
+          },
+          "recorded_requests": 11,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E05",
+            "E09"
+          ]
+        },
+        "directional": {
+          "exact_match_rate": [
+            8,
+            11
+          ],
+          "wrong_firm_rate": [
+            2,
+            7
+          ],
+          "decisive_recall": [
+            5,
+            7
+          ],
+          "grounded_decisive_rate": [
+            5,
+            7
+          ],
+          "not_stated_precision": [
+            3,
+            3
+          ],
+          "review_rate": [
+            1,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            14,
+            14
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "b9b37393482b45a56ef724e7236c0a4e8a323fad9ef210cdd2ebdbd7f354f363",
+          "protocols": {
+            "directional-evidence-v1": 11
+          },
+          "recorded_requests": 22,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E02",
+            "E06",
+            "E09"
+          ]
+        },
+        "mixed_recovery": {
+          "exact_match_rate": [
+            11,
+            11
+          ],
+          "wrong_firm_rate": [
+            0,
+            7
+          ],
+          "decisive_recall": [
+            7,
+            7
+          ],
+          "grounded_decisive_rate": [
+            7,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            12,
+            12
+          ],
+          "criteria_met": true,
+          "prediction_sha256": "ce20452f7a2d87371541819de9d956be5d2062fd32028dfd44bff0d2f8a15f3c",
+          "protocols": {
+            "operative-evidence-v1-split": 11
+          },
+          "recorded_requests": 22,
+          "failed_marks": [],
+          "corrected": [],
+          "regressed": []
+        },
+        "entailment": {
+          "exact_match_rate": [
+            10,
+            11
+          ],
+          "wrong_firm_rate": [
+            1,
+            7
+          ],
+          "decisive_recall": [
+            6,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            13,
+            13
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "0250131666065bb5fbbc2ce94381eb9f838b083f6b18c3eedc57460faa1ce248",
+          "protocols": {
+            "source-entailment-v1": 11
+          },
+          "recorded_requests": 22,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E09"
+          ]
+        },
+        "relations": {
+          "exact_match_rate": [
+            10,
+            11
+          ],
+          "wrong_firm_rate": [
+            0,
+            6
+          ],
+          "decisive_recall": [
+            6,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            1,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            7,
+            7
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "4d7a8071909ce15e4a26e2275f10ea5b55a29eb3817b3d20a1819c8650b51a31",
+          "protocols": {
+            "source-relationships-v2-split": 11
+          },
+          "recorded_requests": 12,
+          "failed_marks": [
+            "decisive_recall"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E02"
+          ]
+        },
+        "resolution": {
+          "exact_match_rate": [
+            10,
+            11
+          ],
+          "wrong_firm_rate": [
+            1,
+            7
+          ],
+          "decisive_recall": [
+            6,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            13,
+            13
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "d8a197a369f5b3d058d5e62fa428f07083e52e6146ed11c9ecc8a6b364f502f9",
+          "protocols": {
+            "source-resolution-v2": 11
+          },
+          "recorded_requests": 47,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E09"
+          ]
+        },
+        "visible_schema": {
+          "exact_match_rate": [
+            10,
+            11
+          ],
+          "wrong_firm_rate": [
+            1,
+            7
+          ],
+          "decisive_recall": [
+            6,
+            7
+          ],
+          "grounded_decisive_rate": [
+            6,
+            7
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            11
+          ],
+          "unavailable_rate": [
+            0,
+            11
+          ],
+          "exact_quote_rate": [
+            15,
+            15
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "4f5d6aeda61b38f10a9d207b19fcb721b0a98541b2470e2429b04207f5637fe1",
+          "protocols": {
+            "operative-evidence-v1-visible-schema-split": 11
+          },
+          "recorded_requests": 11,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "E09"
+          ]
+        }
+      },
+      "agreement_of_three_proposals": {
+        "profiles": [
+          "mixed_recovery",
+          "entailment",
+          "relations"
+        ],
+        "unanimous_firm": 5,
+        "wrong_firm_ids": []
+      }
+    },
+    "pairs": {
+      "packet_sha256": "0647683606c9ac4dad8853630605f7040d8fa20614eb8e37f07f032becc6bb5c",
+      "runs": {
+        "original": {
+          "exact_match_rate": [
+            20,
+            24
+          ],
+          "wrong_firm_rate": [
+            3,
+            19
+          ],
+          "decisive_recall": [
+            16,
+            18
+          ],
+          "grounded_decisive_rate": [
+            16,
+            18
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            1,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            19,
+            19
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "741fa9f7797cccde1757774430e4fbeca4bc8ebbf0f1e21ff7b7f343e768c854",
+          "protocols": {
+            "operative-evidence-v1": 24
+          },
+          "recorded_requests": 24,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [],
+          "complete_pairs": [
+            8,
+            12
+          ]
+        },
+        "clause": {
+          "exact_match_rate": [
+            20,
+            24
+          ],
+          "wrong_firm_rate": [
+            3,
+            20
+          ],
+          "decisive_recall": [
+            17,
+            18
+          ],
+          "grounded_decisive_rate": [
+            17,
+            18
+          ],
+          "not_stated_precision": [
+            3,
+            4
+          ],
+          "review_rate": [
+            0,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            22,
+            22
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "ba5c664933f4308ac113b6db710886c9bf8936f0c9a3081592b7685e0edf3d4d",
+          "protocols": {
+            "clause-scope-v1": 24
+          },
+          "recorded_requests": 24,
+          "failed_marks": [
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "P05b",
+            "P06b"
+          ],
+          "regressed": [
+            "P02b",
+            "P10b"
+          ],
+          "complete_pairs": [
+            8,
+            12
+          ]
+        },
+        "functional": {
+          "exact_match_rate": [
+            18,
+            24
+          ],
+          "wrong_firm_rate": [
+            2,
+            16
+          ],
+          "decisive_recall": [
+            14,
+            18
+          ],
+          "grounded_decisive_rate": [
+            14,
+            18
+          ],
+          "not_stated_precision": [
+            4,
+            7
+          ],
+          "review_rate": [
+            1,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            16,
+            16
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "e5c72fb509d6469af4fad80ef9299d4bdc0f7dfd8209d5642ee911a3105366b3",
+          "protocols": {
+            "functional-evidence-v1": 24
+          },
+          "recorded_requests": 24,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "P07b"
+          ],
+          "regressed": [
+            "P01b",
+            "P03a",
+            "P06a"
+          ],
+          "complete_pairs": [
+            8,
+            12
+          ]
+        },
+        "directional": {
+          "exact_match_rate": [
+            19,
+            24
+          ],
+          "wrong_firm_rate": [
+            3,
+            19
+          ],
+          "decisive_recall": [
+            16,
+            18
+          ],
+          "grounded_decisive_rate": [
+            16,
+            18
+          ],
+          "not_stated_precision": [
+            3,
+            3
+          ],
+          "review_rate": [
+            2,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            20,
+            20
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "2872d59609bd4c781d532bebf6208ecd68632c743fb66b59fac397ff3641a35e",
+          "protocols": {
+            "directional-evidence-v1": 24
+          },
+          "recorded_requests": 48,
+          "failed_marks": [
+            "decisive_recall",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "P01b"
+          ],
+          "complete_pairs": [
+            7,
+            12
+          ]
+        },
+        "mixed_recovery": {
+          "exact_match_rate": [
+            21,
+            24
+          ],
+          "wrong_firm_rate": [
+            3,
+            20
+          ],
+          "decisive_recall": [
+            17,
+            18
+          ],
+          "grounded_decisive_rate": [
+            17,
+            18
+          ],
+          "not_stated_precision": [
+            4,
+            4
+          ],
+          "review_rate": [
+            0,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            21,
+            21
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "c977a64caabcfc2b12a789af5ef7ec72c524af19742526ca0771af4abf108d5e",
+          "protocols": {
+            "operative-evidence-v1-split": 24
+          },
+          "recorded_requests": 48,
+          "failed_marks": [
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "P05b"
+          ],
+          "regressed": [],
+          "complete_pairs": [
+            9,
+            12
+          ]
+        },
+        "entailment": {
+          "exact_match_rate": [
+            15,
+            24
+          ],
+          "wrong_firm_rate": [
+            6,
+            21
+          ],
+          "decisive_recall": [
+            15,
+            18
+          ],
+          "grounded_decisive_rate": [
+            15,
+            18
+          ],
+          "not_stated_precision": [
+            0,
+            0
+          ],
+          "review_rate": [
+            3,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            21,
+            21
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "c36aa5819ff7b844a571161f8971e3e3bd88064203f1cdf42e007cf66a41cb6b",
+          "protocols": {
+            "source-entailment-v1": 24
+          },
+          "recorded_requests": 48,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "review_rate",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "P01b",
+            "P02b",
+            "P08b",
+            "P11b",
+            "P12b"
+          ],
+          "complete_pairs": [
+            3,
+            12
+          ]
+        },
+        "relations": {
+          "exact_match_rate": [
+            19,
+            24
+          ],
+          "wrong_firm_rate": [
+            3,
+            19
+          ],
+          "decisive_recall": [
+            16,
+            18
+          ],
+          "grounded_decisive_rate": [
+            16,
+            18
+          ],
+          "not_stated_precision": [
+            3,
+            4
+          ],
+          "review_rate": [
+            1,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            21,
+            21
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "320759d7404de0cc18b5f1ccc67b01731491c61edbddafc8fc329a255582bbf9",
+          "protocols": {
+            "source-relationships-v2-split": 20,
+            "operative-evidence-v1-split": 4
+          },
+          "recorded_requests": 27,
+          "failed_marks": [
+            "decisive_recall",
+            "not_stated_precision",
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "P03b",
+            "P05b",
+            "P06b"
+          ],
+          "regressed": [
+            "P01b",
+            "P02b",
+            "P06a",
+            "P10b"
+          ],
+          "complete_pairs": [
+            7,
+            12
+          ]
+        },
+        "resolution": {
+          "exact_match_rate": [
+            16,
+            24
+          ],
+          "wrong_firm_rate": [
+            5,
+            20
+          ],
+          "decisive_recall": [
+            15,
+            18
+          ],
+          "grounded_decisive_rate": [
+            15,
+            18
+          ],
+          "not_stated_precision": [
+            1,
+            1
+          ],
+          "review_rate": [
+            3,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            20,
+            20
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "f3003a5cef28d6b0c8e36868f3082a490273e9c987ac2ad90145ce0f25ed42f8",
+          "protocols": {
+            "source-resolution-v2": 24
+          },
+          "recorded_requests": 105,
+          "failed_marks": [
+            "decisive_recall",
+            "review_rate",
+            "wrong_firm_rate"
+          ],
+          "corrected": [],
+          "regressed": [
+            "P02b",
+            "P08b",
+            "P11b",
+            "P12b"
+          ],
+          "complete_pairs": [
+            4,
+            12
+          ]
+        },
+        "visible_schema": {
+          "exact_match_rate": [
+            19,
+            24
+          ],
+          "wrong_firm_rate": [
+            5,
+            23
+          ],
+          "decisive_recall": [
+            18,
+            18
+          ],
+          "grounded_decisive_rate": [
+            18,
+            18
+          ],
+          "not_stated_precision": [
+            1,
+            1
+          ],
+          "review_rate": [
+            0,
+            24
+          ],
+          "unavailable_rate": [
+            0,
+            24
+          ],
+          "exact_quote_rate": [
+            25,
+            25
+          ],
+          "criteria_met": false,
+          "prediction_sha256": "9b6935de48a8ddc9b2e8caf26d587d1b595b71ff573f1a067e5665db0cbc199e",
+          "protocols": {
+            "operative-evidence-v1-visible-schema-split": 24
+          },
+          "recorded_requests": 26,
+          "failed_marks": [
+            "wrong_firm_rate"
+          ],
+          "corrected": [
+            "P05b",
+            "P06b"
+          ],
+          "regressed": [
+            "P01b",
+            "P02b",
+            "P08b"
+          ],
+          "complete_pairs": [
+            7,
+            12
+          ]
+        }
+      },
+      "agreement_of_three_proposals": {
+        "profiles": [
+          "mixed_recovery",
+          "entailment",
+          "relations"
+        ],
+        "unanimous_firm": 14,
+        "wrong_firm_ids": [
+          "P07b"
+        ]
+      }
+    }
+  },
+  "document_checks": {
+    "governing-cases": {
+      "n": 10,
+      "selection_correct": 4,
+      "context_correct": 9,
+      "maximum_correct_from_identical_selections_alone": 5,
+      "corrected_by_context": [
+        "internal-reference-1",
+        "appeal-stage-2",
+        "reasons-recipient-2",
+        "access-recipient-1",
+        "access-recipient-2"
+      ],
+      "regressed_with_context": [],
+      "context_errors": [
+        "decision-standard-2"
+      ],
+      "operative_correct": 9,
+      "relations_v1": {
+        "correct": 2,
+        "errors": [
+          "internal-reference-1",
+          "appeal-stage-1",
+          "appeal-stage-2",
+          "reasons-recipient-1",
+          "reasons-recipient-2",
+          "decision-standard-1",
+          "access-recipient-1",
+          "access-recipient-2"
+        ]
+      },
+      "relations_v2": {
+        "correct": 10,
+        "errors": []
+      }
+    },
+    "transfer-cases": {
+      "n": 11,
+      "selection_correct": 4,
+      "context_correct": 10,
+      "maximum_correct_from_identical_selections_alone": 5,
+      "corrected_by_context": [
+        "heritage-2",
+        "irrigation-2",
+        "survey-1",
+        "survey-2",
+        "gallery-reinstatement",
+        "gallery-unavailable"
+      ],
+      "regressed_with_context": [],
+      "context_errors": [
+        "music-2"
+      ],
+      "operative_correct": 10,
+      "relations_v1": {
+        "correct": 3,
+        "errors": [
+          "heritage-1",
+          "heritage-2",
+          "irrigation-1",
+          "irrigation-2",
+          "music-1",
+          "survey-1",
+          "survey-2",
+          "gallery-reinstatement"
+        ]
+      },
+      "relations_v2": {
+        "correct": 10,
+        "errors": [
+          "heritage-2"
+        ]
+      }
+    },
+    "role-cases": {
+      "n": 12,
+      "operative_correct": 10,
+      "relations_v1": {
+        "correct": 4,
+        "errors": [
+          "reservoir-1",
+          "charge-1",
+          "copy-1",
+          "copy-2",
+          "contested-1",
+          "excused-1",
+          "custody-1",
+          "custody-2"
+        ]
+      },
+      "relations_v2": {
+        "correct": 11,
+        "errors": [
+          "excused-2"
+        ]
+      }
+    },
+    "contract-transfer": {
+      "n": 10,
+      "operative_correct": 7,
+      "relations_v2": {
+        "correct": 9,
+        "errors": [
+          "expedition-2"
+        ]
+      }
+    }
+  },
+  "model": {
+    "backend": "ollama",
+    "identity_basis": "runtime-verified digest",
+    "location": "local",
+    "model": "qwen3.8:27b-q8_0",
+    "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+    "options": {
+      "num_ctx": 8192,
+      "seed": 42,
+      "temperature": 0
+    },
+    "runtime": "Ollama",
+    "version": "0.40.21"
+  }
+}

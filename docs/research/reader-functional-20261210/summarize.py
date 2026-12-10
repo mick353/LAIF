@@ -4,6 +4,10 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from scripts.laif_model_backend import ReplayBackend
 
 
 def read(path):
@@ -14,21 +18,48 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def check_document(directory, case, variant, label, *, saved_replay):
+    """Tie each counted label to the actual source and sealed model answers."""
+    prefix = directory / (case["id"] + "-" + variant)
+    live = read(Path(str(prefix) + ("-ollama.json" if saved_replay else ".json")))
+    records = ReplayBackend(prefix.with_suffix(".jsonl"))
+    if live["method"]["model_digest"] != records.identity()["model_digest"]:
+        raise ValueError(f"Model digest differs for {prefix}")
+    raw = (directory / (case["id"] + ".md")).read_bytes()
+    if (raw.decode().replace("\r\n", "\n") != case["source"] or
+            sha(raw) != live["source"]["source_sha256"] or live["reading"]["label"] != label or
+            live["component_id"] != case["component"] or
+            (live["source"]["start_line"], live["source"]["end_line"]) != (case["first"], case["last"])):
+        raise ValueError(f"Document judgement differs from the counted case in {prefix}")
+    for witness in live["reading"]["witnesses"]:
+        if case["source"][witness["start_offset"]:witness["end_offset"]] != witness["exact_quote"]:
+            raise ValueError(f"Quotation differs for {prefix}")
+    if saved_replay:
+        replay = read(Path(str(prefix) + "-replay.json"))
+        if (any(live[k] != replay[k] for k in ("source", "reading")) or
+                live["method"]["request_sha256"] != replay["method"]["request_sha256"]):
+            raise ValueError(f"Document replay differs for {prefix}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("run", type=Path)
     ap.add_argument("previous", type=Path)
+    ap.add_argument("--output", type=Path, help="Write a UTF-8, LF-terminated numerical receipt")
     args = ap.parse_args()
     result = {"packets": {}, "document_checks": {}}
     rates = ("exact_match_rate", "wrong_firm_rate", "decisive_recall", "grounded_decisive_rate",
              "not_stated_precision", "review_rate", "unavailable_rate", "exact_quote_rate")
     for group in ("r1", "d", "e", "pairs"):
         runs = {}
+        proposals = {}
         specs = [("original", args.previous, "operative-evidence"), ("clause", args.previous, "clause-scope"),
                  ("functional", args.run, ""), ("directional", args.run, "directional"),
                  ("mixed_recovery", args.run, "grounded"), ("entailment", args.run, "entailment"),
                  ("relations", args.run, "relations"), ("resolution", args.run, "resolve"),
                  ("visible_schema", args.run, "visible")]
+        if group == "d":
+            specs.append(("medium_effort", args.previous, "reasoned-medium"))
         gold = None
         for name, parent, stem in specs:
             prefix = group + "-" + (stem + "-" if stem else "")
@@ -39,6 +70,18 @@ def main():
                 raise ValueError(f"Prediction digest mismatch on {prefix}")
             if mode == "ollama" and replay != (parent / (prefix + mode + ".jsonl")).read_bytes():
                 raise ValueError(f"Live and replay differ on {prefix}")
+            if scores != read(parent / (prefix + "replay.json")):
+                raise ValueError(f"Live and replay score sheets differ on {prefix}")
+            records = ReplayBackend(parent / (prefix + "records.jsonl"))
+            identity = records.identity()
+            identity.pop("replayed_by")
+            if "model" not in result:
+                result["model"] = identity
+            baseline = result["model"]
+            if any(identity[key] != baseline[key] for key in ("model", "model_digest", "version", "runtime")):
+                raise ValueError(f"Local model identity changed in {prefix}")
+            if name != "medium_effort" and identity != baseline:
+                raise ValueError(f"Generation options changed in {prefix}")
             rows = scores["rows"]
             identities = [(r["id"], r["component"], r["expected"]) for r in rows]
             if gold is None:
@@ -54,10 +97,32 @@ def main():
             protocols = Counter(json.loads(line).get("method", {}).get("reading_protocol", "unavailable")
                                 for line in replay.splitlines())
             runs[name].update(criteria_met=scores["pass_marks"]["all_pass"], prediction_sha256=sha(replay),
-                              protocols=dict(protocols),
+                              protocols=dict(protocols), recorded_requests=len(records.records),
+                              failed_marks=[k for k, v in scores["pass_marks"]["checks"].items() if not v["pass"]],
                               corrected=[r["id"] for r in rows if r["match"] and not original[r["id"]]["match"]],
                               regressed=[r["id"] for r in rows if not r["match"] and original[r["id"]]["match"]])
+            if name == "medium_effort":
+                runs[name]["options"] = identity["options"]
+            if name in ("mixed_recovery", "entailment", "relations"):
+                proposals[name] = rows
+            if group == "pairs":
+                by_pair = defaultdict(list)
+                for row in rows:
+                    by_pair[row["strata"]["pair"]].append(row["match"])
+                if any(len(pair) != 2 for pair in by_pair.values()):
+                    raise ValueError("Incomplete authored pair")
+                runs[name]["complete_pairs"] = [sum(all(pair) for pair in by_pair.values()), len(by_pair)]
         result["packets"][group] = {"packet_sha256": packet, "runs": runs}
+        same_firm, wrong = 0, []
+        for rows in zip(*proposals.values(), strict=True):
+            first = rows[0]
+            if first["predicted"] in {"EXPLICIT", "CONTRARY", "MIXED"} and all(
+                    r["predicted"] == first["predicted"] for r in rows):
+                same_firm += 1
+                if first["wrong_firm"]:
+                    wrong.append(first["id"])
+        result["packets"][group]["agreement_of_three_proposals"] = {
+            "profiles": list(proposals), "unanimous_firm": same_firm, "wrong_firm_ids": wrong}
     here = Path(__file__).resolve().parent
     for name, fixture in (("document", "governing-cases"), ("transfer", "transfer-cases")):
         cases = read(args.run / (name + "-results-v2.json"))
@@ -68,6 +133,9 @@ def main():
         for row in signed:
             selected = "".join(row["source"].splitlines(keepends=True)[row["first"]-1:row["last"]])
             same_input[row["component"], selected][row["expected"]] += 1
+        for row, case in zip(cases, signed, strict=True):
+            for variant in ("selection", "context"):
+                check_document(args.run / (name + "-cases-v2"), case, variant, row[variant], saved_replay=True)
         result["document_checks"][fixture] = {
             "n": len(cases), "selection_correct": sum(r["selection"] == r["expected"] for r in cases),
             "context_correct": sum(r["context"] == r["expected"] for r in cases),
@@ -85,10 +153,17 @@ def main():
             if [(r["id"], r["expected"]) for r in cases] != [(r["id"], r["expected"]) for r in signed]:
                 raise ValueError("Source relationship cases differ from the registered expectations.")
             entry = result["document_checks"].setdefault(group, {})
+            for row, case in zip(cases, signed, strict=True):
+                for variant in ("operative", "relations"):
+                    check_document(args.run / file, case, variant, row[variant], saved_replay=False)
             entry.update(n=len(cases), operative_correct=sum(r["operative"] == r["expected"] for r in cases))
             entry["relations_" + version] = {"correct": sum(r["relations"] == r["expected"] for r in cases),
                 "errors": [r["id"] for r in cases if r["relations"] != r["expected"]]}
-    print(json.dumps(result, indent=2))
+    output = json.dumps(result, indent=2) + "\n"
+    if args.output:
+        args.output.write_bytes(output.encode("utf-8"))
+    else:
+        print(output, end="")
 
 
 if __name__ == "__main__":
