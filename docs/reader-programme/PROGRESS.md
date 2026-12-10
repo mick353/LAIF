@@ -83,6 +83,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
+
 - [x] Recover readable text previously withheld solely because a source line exceeded the model window.
 
 - [x] Show the original introductions and referenced subsections in offline PC review.
@@ -163,6 +165,16 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+10 December 2026, Codex. The whole-document PC command now retries eligible
+quotation failures at up to two successively smaller scopes. Repeating a partial recovery
+resumes the missing smaller ranges. Offline replay verifies the source,
+the original failed attempt and the earlier accepted receipts. On the exam
+review source, the original run left 4,574 of 7,280 extracted bytes unread.
+Two rounds of subdivision reduced that to 2,004 bytes. Two ranges still
+failed the quotation check. A separate 2,200-byte plan covered the same
+source in four verified passages. Both results replayed exactly. Interpretation
+accuracy remains with draft #215.
 
 10 December 2026, Codex. Source-bound windowing covers flattened documents
 and preserves original offsets in partial scans, resumed scans and offline

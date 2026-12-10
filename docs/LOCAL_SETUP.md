@@ -360,6 +360,23 @@ py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/p
 
 The `plan` and `replay` commands work offline. The `run` command requires an already installed Ollama model on the local PC. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
+If a model answer has untraceable quotations or claims both directions while
+quoting only one, the document command preserves the rejected attempt. It
+tries smaller passages only within the affected range. If a smaller passage
+also fails the evidence check, it can be subdivided once more. Both retries
+use the same model and evidence checks. Verified passages elsewhere keep
+their original readings. The result links to the archived attempts and
+reports any ranges still unread.
+Running the same command again retries missing smaller passages and reuses
+both the original accepted readings and the completed smaller passages. A
+completed recovery establishes which text was read and which quotes were
+verified. The conclusions still need a substantive check.
+
+If quotation failures persist, you can repeat the run in a **new folder** with
+a different `--window-bytes` budget. Replay each folder against the original
+document to compare coverage and inspect its readings. Each folder records a
+separate run with its own passage boundaries.
+
 The reading folder contains exact per-component records and a summary identified by its SHA-256. The output distinguishes unread windows, questions outside the selected scope and completed passage readings. Quotations reopen at their extracted offsets and link to original Word paragraphs or physical PDF pages and enclosing headings or list introductions when available. Original units without extractable text are listed. New runs divide long lines at source boundaries. An uninterrupted span larger than the model budget remains visible as unread. A provision may be qualified by a distant exception or definition beyond its window. The tool reports what it read and leaves interpretation of that wider context to review. Use the separate assessment workflow for the established scoring method.
 
 ### Ask the model to interpret the document and challenge its answer
