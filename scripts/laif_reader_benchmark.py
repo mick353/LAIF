@@ -33,12 +33,16 @@ from scripts import laif_resolve_readings as resolution
 from scripts import laif_scope_proof as proof
 from scripts import laif_inventory_read as inventory
 from scripts import laif_claim_object as claim_object
+from scripts import laif_denial_check as denial
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_eval as ev
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
-            (decomposed, sentences, operative, scope, directional, entailment, resolution, proof, inventory, claim_object)}
+            (decomposed, sentences, operative, scope, directional, entailment, resolution, proof, inventory, claim_object, denial)}
+PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
+PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
+    path, component, backend, discover=True, resolve_overlap=True)
 PROFILES["operative-grounded"] = operative.read_grounded
 PROFILES["checked-evidence"] = lambda path, component, backend: claim_object.read_with_backend(
     path, component, backend, bind_evidence=True)
