@@ -135,8 +135,10 @@ class OllamaBackend:
                 "usage": {"prompt_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}}
 
 
+WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
 PINNED_WEIGHTS = {
-    "qwen3.8-27b-q8_0": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+    "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
+    "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
 }
 
 
