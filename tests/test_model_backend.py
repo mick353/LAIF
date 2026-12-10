@@ -65,6 +65,22 @@ class ModelBackendTests(unittest.TestCase):
         self.addCleanup(server.close)
         return server
 
+    def test_default_cli_model_address_pin_and_legacy_port_are_explicit(self):
+        import argparse
+        parser = argparse.ArgumentParser()
+        mb.add_arguments(parser)
+        args = parser.parse_args([])
+        self.assertEqual((args.backend, args.base_url, args.model, mb.legacy_port(args)),
+                         ("server", "http://127.0.0.1:8080/v1", "qwen3.8-27b-q8_0", None))
+        backend = mb.from_arguments(args, args.model, {})
+        self.assertEqual(backend.weights_sha256, mb.PINNED_WEIGHTS[args.model])
+        with self.assertRaisesRegex(ValueError, "--base-url"):
+            mb.legacy_port(parser.parse_args(["--port", "11434"]))
+        self.assertEqual(mb.legacy_port(parser.parse_args(["--backend", "ollama"])), 11434)
+        with self.assertRaisesRegex(ValueError, "cloud model id"):
+            args = parser.parse_args(["--backend", "cloud", "--allow-external-ai"])
+            mb.from_arguments(args, args.model, {})
+
     def test_local_server_reading_is_grounded(self):
         server = self.server()
         backend = mb.LocalServerBackend(server.url, "stub-model", options={"seed": 42, "temperature": 0})
@@ -181,6 +197,26 @@ class BackendScanTests(unittest.TestCase):
                          [w["receipt"]["reading"] for w in first["windows"] if w["status"] == "read"])
         review.verify(replay_a, self.path)
 
+    def test_whole_document_run_defaults_to_server_and_replays_with_server_stopped(self):
+        import subprocess
+        import sys
+        root = Path(__file__).resolve().parents[1]
+        folder = self.dir / "document"
+        command = [sys.executable, "-B", "-X", "utf8", str(root / "scripts/laif_read_document.py")]
+        live = subprocess.run([*command, "run", str(self.path), str(folder), "--component", "A.1.2",
+                               "--model", "stub-model", "--base-url", self.server.url, "--window-bytes", "26"],
+                              capture_output=True, check=False)
+        self.assertEqual(live.returncode, 0, live.stderr.decode())
+        report = json.loads(live.stdout)
+        self.assertEqual(report["status"], "REQUESTED_SCOPE_READ")
+        self.assertEqual(report["reader"]["runtime"]["backend"], "local-server")
+        self.assertEqual(report["reader"]["options"], {"temperature": 0, "seed": 42, "num_ctx": 8192})
+        self.assertEqual(len(self.server.requests), 3)
+        self.server.close()
+        replay = subprocess.run([*command, "replay", str(self.path), str(folder)], capture_output=True, check=False)
+        self.assertEqual(replay.returncode, 0, replay.stderr.decode())
+        self.assertEqual(replay.stdout, live.stdout)
+
     def test_edited_backend_receipt_fails_offline_review(self):
         from scripts import laif_review_local_scan as review
         report = self.scan(mb.LocalServerBackend(self.server.url, "stub-model"))
@@ -221,6 +257,32 @@ class BackendSessionTests(unittest.TestCase):
         self.assertEqual(offline.ask("q1", self.payload(offline), lambda v: v), {"answer": "yes"})
         with self.assertRaises(self.session.ReadingFailure):
             offline.ask("q2", self.payload(offline), lambda v: v)
+
+    def test_session_binds_worker_context_template_and_thinking_across_restarts(self):
+        from unittest.mock import Mock
+        ident = {"backend": "local-server", "runtime": "llama.cpp", "version": "test-build",
+                 "model": "test", "model_digest": "5" * 64, "location": "local", "identity_basis": "test",
+                 "options": {"temperature": 0, "seed": 42, "num_ctx": 16384, "local_thinking": "on"},
+                 "chat_template_sha256": "6" * 64, "context_length": 19000, "worker_flags_sha256": "8" * 64}
+        def resume(identity):
+            backend = Mock()
+            backend.identity.return_value = identity
+            backend.generate.return_value = {"text": '{"answer": "yes"}', "finish": "stop",
+                                              "usage": {"prompt_tokens": 50, "output_tokens": 1500}}
+            return self.session.Session(self.folder, self.manifest, "test", None, None, ["Q3.0"], backend=backend)
+        session = resume(ident)
+        self.assertEqual(session.options["num_predict"], 4096)
+        self.assertEqual(session.ask("q1", self.payload(session), lambda v: v), {"answer": "yes"})
+        record = session._load(self.folder / "session-calls" / "q1.sha256")
+        self.assertEqual((record["context_length"], record["context_length_basis"]),
+                         (19000, "server-reported per-slot context length"))
+        session.backend.identity.return_value = {**ident, "worker_flags_sha256": "9" * 64}
+        with self.assertRaisesRegex(ValueError, "worker settings changed"):
+            session.ask("q1", self.payload(session), lambda v: v)
+        for change in ({"worker_flags_sha256": "9" * 64}, {"context_length": 21000}, {"chat_template_sha256": "7" * 64},
+                       {"options": {**ident["options"], "local_thinking": "off"}}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "differs from the saved session"):
+                resume({**ident, **change})
 
     def test_unfinished_server_answer_is_rejected_and_recorded(self):
         self.server.close()

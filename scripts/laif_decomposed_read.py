@@ -299,6 +299,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None) -> d
             "method": {"model": identity["model"], "model_digest": identity.get("model_digest"),
                        "runtime": identity["runtime"], "version": identity.get("version"),
                        "backend": identity["backend"], "identity_basis": identity["identity_basis"],
+                       **base.runtime_settings(identity),
                        "location": identity["location"], "replayed": identity.get("replayed_by") == "replay",
                        "reading_protocol": PROTOCOL, "options": identity.get("options", {}),
                        "script_sha256": sha(Path(__file__).read_bytes()),
@@ -313,14 +314,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(base.COMPONENTS))
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--output", type=Path, help="Create a new JSON evidence file (default: standard output)")
     mb.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
+        args.port = mb.legacy_port(args)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         options = {k: v for k, v in base.OPTIONS.items() if k != "num_predict"}

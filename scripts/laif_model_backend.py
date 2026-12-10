@@ -12,9 +12,8 @@ Backends:
   released local reader).
 * ``LocalServerBackend``: a chat-completions server on this machine (llama.cpp
   server, LM Studio, vLLM). Only loopback addresses are accepted: passages never
-  leave the machine, and the repository forbids external AI service calls. The
-  runtime cannot prove which weights it loaded, so a declared weights hash is
-  recorded as declared, not verified.
+  leave the machine. For pinned models LAIF checks the SHA-256 of the GGUF
+  identified by the running llama.cpp model worker and records its build.
 * ``ReplayBackend``: answers only from sealed reading records. It is used for
   tests, the release gate, report regeneration and checking published results.
 * ``--backend cloud`` (opt-in, decision D2): the bring-your-own cloud AI
@@ -31,8 +30,11 @@ import hashlib
 import http.client
 import ipaddress
 import json
+import os
+import re
+import stat
 import urllib.parse
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 RECORD_SCHEMA = "laif.reading-record.v1"
 MAX_RESPONSE_BYTES = 2_000_000
@@ -133,54 +135,212 @@ class OllamaBackend:
                 "usage": {"prompt_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}}
 
 
+WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
+PINNED_WEIGHTS = {
+    "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
+    "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
+}
+
+
+def _local_gguf(raw_path):
+    if not isinstance(raw_path, str) or not raw_path or raw_path.startswith(("//", "\\\\")):
+        raise BackendError("The model worker must report an absolute local GGUF path.")
+    path = Path(raw_path)
+    if not path.is_absolute() or path.suffix.lower() != ".gguf":
+        raise BackendError("The model worker must report an absolute local GGUF path.")
+    if os.name == "nt":
+        # Checking the drive before resolving it also avoids opening a mapped network path.
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(path.anchor) not in (2, 3, 6):
+            raise BackendError("The model file must be on a local drive.")
+    path = path.resolve(strict=True)
+    if str(path).startswith(("//", "\\\\")) or path.suffix.lower() != ".gguf":
+        raise BackendError("The model file resolves outside a local GGUF path.")
+    if os.name == "nt" and ctypes.windll.kernel32.GetDriveTypeW(path.anchor) not in (2, 3, 6):
+        raise BackendError("The model file must resolve to a local drive.")
+    if re.search(r"-[0-9]{5}-of-[0-9]{5}\.gguf$", path.name, re.IGNORECASE):
+        raise BackendError("A single SHA-256 cannot identify a sharded weights set.")
+    return path
+
+
+def _file_stamp(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def router_worker_settings(args, model, *, require_explicit=False):
+    """Fingerprint effective worker controls independently of ephemeral ports and private paths."""
+    if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
+        raise BackendError("The router must expose a list of model worker arguments.")
+    keys = ("cache-type-k", "cache-type-v", "spec-type", "ctx-size", "parallel", "flash-attn",
+            "n-gpu-layers", "spec-draft-n-max", "mmproj", "model", "alias")
+    settings = {}
+    for name in keys:
+        flag = "--" + name
+        if flag not in args and (not require_explicit or name in ("spec-draft-n-max", "mmproj")):
+            settings[name] = None  # The recorded server build supplies its default.
+            continue
+        if args.count(flag) != 1:
+            raise BackendError(f"Missing or repeated router flag {flag}.")
+        i = args.index(flag) + 1
+        if i >= len(args) or not args[i] or args[i].startswith("--"):
+            raise BackendError(f"No value for {flag}.")
+        value = args[i]
+        settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
+    if settings["alias"] is not None and settings["alias"] != model:
+        raise BackendError("The model worker alias differs from the requested preset.")
+    settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
+    return {"worker_flags": settings, "worker_flags_sha256": sha(canonical(settings))}
+
+
 class LocalServerBackend:
-    """A chat-completions server on this machine (llama.cpp server, LM Studio, vLLM)."""
+    """Local chat completions, with model-routed llama.cpp properties for pinned reads."""
     kind = "local-server"
 
-    def __init__(self, base_url: str, model: str, *, options: dict | None = None, weights_sha256: str | None = None):
+    def __init__(self, base_url: str, model: str, *, options: dict | None = None,
+                 weights_sha256: str | None = None, effort=None):
         parts = urllib.parse.urlsplit(base_url)
-        if parts.scheme != "http" or not parts.hostname:
+        if (parts.scheme != "http" or not parts.hostname or parts.username is not None
+                or parts.password is not None or parts.query or parts.fragment):
             raise ValueError("Use a local http base URL such as http://127.0.0.1:8080/v1.")
         if not _is_loopback(parts.hostname):
             raise ValueError("Only a model server on this machine is supported; the passage must not leave it.")
-        if weights_sha256 is not None and (len(weights_sha256) != 64 or any(c not in "0123456789abcdef" for c in weights_sha256)):
+        if not isinstance(model, str) or not model.strip():
+            raise ValueError("A local server model id is required.")
+        if weights_sha256 is not None and not re.fullmatch("[0-9a-f]{64}", weights_sha256):
             raise ValueError("weights_sha256 must be a lowercase SHA-256 hex digest.")
+        known_hash = PINNED_WEIGHTS.get(model)
+        if known_hash and weights_sha256 and known_hash != weights_sha256:
+            raise ValueError("The requested weights hash conflicts with LAIF's pin for this model id.")
+        if effort not in (None, "off", "none", "on", "low", "medium", "high"):
+            raise ValueError("Choose a supported local thinking setting.")
+        self.effort = "off" if effort in (None, "none") else effort
         self.host, self.port = parts.hostname, parts.port or 80
         self.prefix = parts.path.rstrip("/")
-        self.model, self.options, self.weights_sha256 = model, dict(options or {}), weights_sha256
+        self.model, self.options = model, dict(options or {})
+        context = self.options.get("num_ctx")
+        if context is not None and (type(context) is not int or context < 1):
+            raise ValueError("The requested model context must be a positive token count.")
+        self.weights_sha256 = known_hash or weights_sha256
         self._identity = None
+        self._verified_file = None
 
     def _call(self, method, path, body=None):
         return _http_json(self.host, self.port, method, self.prefix + path, body)
 
+    def _props(self):
+        root = self.prefix.removesuffix("/v1")
+        query = urllib.parse.urlencode({"model": self.model})
+        return _http_json(self.host, self.port, "GET", f"{root}/props?{query}")
+
+    def _verify_file(self, reported_path):
+        try:
+            path = _local_gguf(reported_path)
+            info = path.stat()
+            if not stat.S_ISREG(info.st_mode):
+                raise BackendError("The model worker must identify a regular GGUF file.")
+            stamp = (path, _file_stamp(info))
+            if stamp == self._verified_file:
+                return
+            with path.open("rb") as stream:
+                if _file_stamp(os.fstat(stream.fileno())) != stamp[1]:
+                    raise BackendError("The GGUF changed before verification.")
+                if stream.read(4) != b"GGUF":
+                    raise BackendError("The reported model file has no GGUF header.")
+                stream.seek(0)
+                digest = hashlib.sha256()
+                for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+                    digest.update(block)
+                if (_file_stamp(os.fstat(stream.fileno())) != stamp[1]
+                        or _file_stamp(path.stat()) != stamp[1]):
+                    raise BackendError("The GGUF changed during verification.")
+            if digest.hexdigest() != self.weights_sha256:
+                raise BackendError("The model worker's GGUF does not match the pinned SHA-256.")
+            self._verified_file = stamp
+        except OSError as exc:
+            raise BackendError(f"Could not read the model worker's local GGUF: {exc}") from exc
+
     def identity(self) -> dict:
-        if self._identity is None:
-            listed = {m.get("id") for m in self._call("GET", "/models").get("data", []) if isinstance(m, dict)}
-            if self.model not in listed:
-                raise BackendError("The server does not list the requested model.")
-            basis = ("declared weights hash (not verified by the runtime)" if self.weights_sha256
-                     else "server-reported model name only (weights not pinned)")
-            self._identity = {"backend": self.kind, "runtime": "local chat-completions server",
-                              "server": f"http://{self.host}:{self.port}{self.prefix}",
-                              "model": self.model, "model_digest": self.weights_sha256, "identity_basis": basis,
-                              "location": "local", "options": self.options}
-        return self._identity
+        listed = self._call("GET", "/models").get("data", [])
+        entries = [item for item in listed if isinstance(item, dict) and item.get("id") == self.model]
+        if len(entries) != 1:
+            raise BackendError("The server does not list the requested model exactly once.")
+        llama = (self.weights_sha256 is not None or self.effort != "off"
+                 or entries[0].get("owned_by") in ("llamacpp", "llama.cpp"))
+        authority = f"[{self.host}]" if ":" in self.host else self.host
+        ident = {"backend": self.kind, "runtime": "local chat-completions server",
+                 "server": f"http://{authority}:{self.port}{self.prefix}", "model": self.model,
+                 "model_digest": self.weights_sha256, "location": "local", "options": dict(self.options),
+                 "identity_basis": "server-reported model name only (weights not pinned)"}
+        if llama:
+            status = entries[0].get("status")
+            if isinstance(status, dict) and "args" in status:
+                ident.update(router_worker_settings(status["args"], self.model))
+            props = self._props()
+            version = props.get("build_info")
+            context = (props.get("default_generation_settings") or {}).get("n_ctx")
+            if not isinstance(version, str) or not version.strip() or type(context) is not int or context < 1:
+                raise BackendError("The llama.cpp model worker must report its build and per-slot context.")
+            if context < self.options.get("num_ctx", 0):
+                raise BackendError(f"The worker context ({context}) is smaller than requested "
+                                   f"({self.options['num_ctx']}); configure the server's per-slot context.")
+            if self.weights_sha256:
+                self._verify_file(props.get("model_path"))
+                ident["identity_basis"] = "SHA-256 verified against the local GGUF reported by the model worker"
+            levels = (props.get("chat_template_caps") or {}).get("reasoning_effort_levels", [])
+            if self.effort not in ("on", "off") and self.effort not in levels:
+                raise BackendError(f"The loaded chat template does not advertise distinct '{self.effort}' reasoning.")
+            ident.update(runtime="llama.cpp", version=version, context_length=context)
+            ident["options"]["local_thinking"] = self.effort
+            if self.effort != "off":
+                ident["options"]["minimum_generation_budget"] = 4096
+            template = props.get("chat_template")
+            if isinstance(template, str):
+                ident["chat_template_sha256"] = sha(template.encode("utf-8"))
+        if self._identity is not None and ident != self._identity:
+            raise BackendError("The local model server identity or settings changed.")
+        self._identity = ident
+        return ident
 
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
-        self.identity()
+        ident = self.identity()
+        thinking = self.effort != "off"
+        budget = max(max_tokens, 4096) if thinking else max_tokens
         body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                "temperature": self.options.get("temperature", 0), "max_tokens": max_tokens,
+                "temperature": self.options.get("temperature", 0), "max_tokens": budget,
                 "response_format": {"type": "json_schema", "json_schema": {"name": "laif_reading", "strict": True, "schema": schema}}}
+        if ident["runtime"] == "llama.cpp":
+            usable_context = min(ident["context_length"], self.options.get("num_ctx", ident["context_length"]))
+            if budget >= usable_context:
+                raise BackendError("The reserved answer budget leaves no room for the input in the requested context.")
+            body["chat_template_kwargs"] = {"enable_thinking": thinking}
+            if self.effort != "on":
+                body["reasoning_effort"] = self.effort if thinking else "none"
         if "seed" in self.options:
             body["seed"] = self.options["seed"]
         response = self._call("POST", "/chat/completions", body)
+        if ((ident["runtime"] == "llama.cpp" or "model" in response)
+                and response.get("model") != self.model):
+            raise BackendError("The model id that answered differs from the requested model.")
         choices = response.get("choices")
         if not isinstance(choices, list) or len(choices) != 1:
             raise BackendError("Expected exactly one answer from the model server.")
         choice = choices[0]
-        content = (choice.get("message") or {}).get("content")
+        message = choice.get("message") or {}
+        content = message.get("content")
         if choice.get("finish_reason") != "stop" or not isinstance(content, str):
             raise BackendError("The model did not finish the requested generation normally.")
+        reasoning = message.get("reasoning_content")
+        if thinking and not (isinstance(reasoning, str) and reasoning.strip()):
+            raise BackendError("The model returned no indication of the requested reasoning.")
+        if ident["runtime"] == "llama.cpp":
+            if not thinking and isinstance(reasoning, str) and reasoning.strip():
+                raise BackendError("The model returned reasoning despite the request to disable it.")
+            usage = response.get("usage") or {}
+            prompt_tokens, output_tokens = usage.get("prompt_tokens"), usage.get("completion_tokens")
+            if (type(prompt_tokens) is not int or prompt_tokens < 1 or type(output_tokens) is not int
+                    or not 1 <= output_tokens <= budget or prompt_tokens + budget > usable_context):
+                raise BackendError("The token counts do not fit the requested input and reserved answer context.")
+            self.identity()  # Recheck routed file, build and effective context after the answer.
         usage = response.get("usage") or {}
         return {"text": content, "finish": "stop",
                 "usage": {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}}
@@ -225,7 +385,8 @@ class ReplayBackend:
 
 def _request(identity, system, prompt, schema, max_tokens):
     # The request a record is keyed by: everything that can change the answer.
-    return {"backend": identity["backend"], "model": identity["model"], "model_digest": identity.get("model_digest"),
+    routing = ({"worker_flags_sha256": identity["worker_flags_sha256"]} if "worker_flags_sha256" in identity else {})
+    return {**routing, "backend": identity["backend"], "model": identity["model"], "model_digest": identity.get("model_digest"),
             "options": identity.get("options", {}), "system": system, "prompt": prompt, "schema": schema,
             "max_tokens": max_tokens}
 
@@ -252,14 +413,32 @@ class RecordingBackend:
         return response
 
 
-def add_arguments(parser) -> None:
+DEFAULT_BASE_URL = "http://127.0.0.1:8080/v1"
+DEFAULT_MODEL = "qwen3.8-27b-q8_0"
+LEGACY_PORT = 11434
+
+
+def generation_options(settings, gpu_layers=None):
+    options = {k: v for k, v in settings.items() if k != "num_predict"}
+    if gpu_layers is not None:
+        options["num_gpu"] = gpu_layers
+    return options
+
+
+def add_arguments(parser, *, local_only=False) -> None:
     """Shared command-line options for choosing a backend."""
     group = parser.add_argument_group("model backend")
-    group.add_argument("--backend", choices=("ollama", "server", "replay", "cloud"), default="ollama",
-                       help="ollama (default), server for a local chat-completions server, replay of sealed records, "
-                            "or cloud (opt-in: your own key; passage text leaves this machine)")
-    group.add_argument("--base-url", help="Local server base URL, for example http://127.0.0.1:8080/v1")
-    group.add_argument("--weights-sha256", help="Declared SHA-256 of the model weights file (recorded as declared)")
+    choices = ("server", "ollama") if local_only else ("server", "ollama", "replay", "cloud")
+    group.add_argument("--backend", choices=choices, default="server",
+                       help="Use llama-server on this machine by default. Select ollama only for legacy runs.")
+    group.add_argument("--model", default=DEFAULT_MODEL, help=f"Exact model id (default {DEFAULT_MODEL})")
+    group.add_argument("--base-url", default=DEFAULT_BASE_URL, help=f"Local server address (default {DEFAULT_BASE_URL})")
+    group.add_argument("--weights-sha256", help="Expected SHA-256 of the GGUF file loaded by llama-server")
+    group.add_argument("--port", type=int, help="Local Ollama port, only with --backend ollama")
+    group.add_argument("--local-effort", choices=("off", "on", "low", "medium", "high"),
+                       help="Qwen thinking request for llama-server (default off)")
+    if local_only:
+        return
     group.add_argument("--records", type=Path, help="Append sealed reading records here (live) or read them (replay)")
     group.add_argument("--allow-external-ai", action="store_true",
                        help="Required with --backend cloud: confirm that passage text may be sent off this machine")
@@ -268,21 +447,36 @@ def add_arguments(parser) -> None:
                        help="Cloud backend output budget, including the model's thinking (default 16000)")
 
 
-def from_arguments(args, model: str, options: dict, port: int = 11434):
+def legacy_port(args):
+    if args.backend != "ollama":
+        if args.port is not None:
+            raise ValueError("--port requires --backend ollama. Use --base-url for llama-server.")
+        return None
+    if args.local_effort is not None:
+        raise ValueError("--local-effort requires the llama-server backend.")
+    return LEGACY_PORT if args.port is None else args.port
+
+
+def from_arguments(args, model: str, options: dict, port: int | None = None):
+    if args.backend != "server" and getattr(args, "local_effort", None) is not None:
+        raise ValueError("--local-effort applies only to llama-server.")
     if args.backend == "replay":
         if not args.records:
             raise ValueError("--backend replay needs --records.")
         return ReplayBackend(args.records)
     if args.backend == "cloud":
         from scripts import laif_cloud_backend  # imported only on explicit opt-in
+        if model == DEFAULT_MODEL:
+            raise ValueError("--backend cloud requires an explicit cloud model id.")
         live = laif_cloud_backend.CloudBackend(model, effort=args.cloud_effort,
                                                max_output_tokens=args.cloud_max_output_tokens,
                                                acknowledged=args.allow_external_ai)
-        return RecordingBackend(live, args.records) if args.records else live
+        return RecordingBackend(live, args.records) if getattr(args, "records", None) else live
     if args.backend == "server":
-        if not args.base_url:
-            raise ValueError("--backend server needs --base-url.")
-        live = LocalServerBackend(args.base_url, model, options=options, weights_sha256=args.weights_sha256)
+        if "num_gpu" in options:
+            raise ValueError("Configure GPU layers on llama-server. --gpu-layers only applies to legacy Ollama.")
+        live = LocalServerBackend(args.base_url, model, options=options, weights_sha256=args.weights_sha256,
+                                  effort=args.local_effort)
     else:
-        live = OllamaBackend(model, port, options)
-    return RecordingBackend(live, args.records) if args.records else live
+        live = OllamaBackend(model, LEGACY_PORT if port is None else port, options)
+    return RecordingBackend(live, args.records) if getattr(args, "records", None) else live
