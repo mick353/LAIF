@@ -14,16 +14,25 @@ from scripts import laif_sentence_read as segments
 
 PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
-PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL}
+PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
+            facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL}
 READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
-           facts.CASE_PROTOCOL: facts.read_cases}
-# The preceding study's v1 windows can still be reconstructed exactly.
-ORIGINAL_SCOPE_FINGERPRINT = "f9935205f1753e80d619e039aedbd92d58b05d1962eb8301a73f42d146ec7ed9"
+           facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases}
+# Older windows remain verifiable against their original reader requests.
+ORIGINAL_FACT_FINGERPRINT = "fd731560b2f1fc89f226b61bce2061e16762bc5fd43b937547dbba0a2a8fe70a"
+ORIGINAL_FINGERPRINTS = {
+    PROTOCOL: {
+        "f9935205f1753e80d619e039aedbd92d58b05d1962eb8301a73f42d146ec7ed9",
+        "54475214e0001c95b9bed4b1c65adbd0667426c4292eb2a83c6c9c1175ed91b9",
+    },
+    facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT},
+    facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT},
+}
 
 
 def fingerprint(protocol=PROTOCOL):
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
-    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL):
+    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL):
         modules += (facts,)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
@@ -32,7 +41,7 @@ def fingerprint(protocol=PROTOCOL):
 def verify_fingerprint(protocol, digest):
     if digest == fingerprint(protocol):
         return
-    if protocol != PROTOCOL or digest != ORIGINAL_SCOPE_FINGERPRINT:
+    if digest not in ORIGINAL_FINGERPRINTS.get(protocol, ()):
         raise ValueError("Unsupported source-checked reader fingerprint.")
 
 
