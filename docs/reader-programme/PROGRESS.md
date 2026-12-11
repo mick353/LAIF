@@ -229,6 +229,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Handoff log
 
+12 December 2026, Codex. The owner selected the isolated Qwen4 35B as the workstation base and requested retirement of the 27B weights. The live CLI defaults now select the pinned 35B preset with low thinking. Historical offline records retain their original model identities. The earlier blind qualification remains a failed accuracy result. Workstation route acceptance and model retirement are tracked separately.
+
 12 December 2026, Codex. Round 9 rejected 35B replacement. The final linked reading scored 43/60 versus the 27B's 48/60 despite recovering 8/10 mixed readings. The next research revision rechecks changed readings against their actual source operations, keeps an anchor from each discovered direction and distinguishes a condition on delivery from an express release from an accommodation. It reached 54/60 on disclosed round 9, including 47/50 decisive and 8/10 mixed, with seven wrong firm judgments. The 60 disclosed predictions replayed. A fresh independent diagnostic is pending. The 27B remains the PC default.
 
 12 December 2026, Codex. Assembled a local integration of the frozen optional reader and current main. The 27B plain preset and standard route remain the PC defaults. This preserves the ordinary numbered reader and its earlier exact replay path, the Windows report path fix and the recorded assessments. The archived experimental linked Word control replayed byte for byte from revision `adb1847`. Reuse that revision for the archived fingerprint. Promotion still depends on the independent paired qualification and live checks of the final package.

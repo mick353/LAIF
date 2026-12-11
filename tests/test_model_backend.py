@@ -72,13 +72,16 @@ class ModelBackendTests(unittest.TestCase):
         args = parser.parse_args([])
         mb.resolve_backend_arguments(args)
         self.assertEqual((args.backend, args.base_url, args.model, args.port),
-                         ("server", "http://127.0.0.1:8080/v1", "qwen3.8-27b-q8_0-plain", None))
+                         ("server", "http://127.0.0.1:8080/v1", "qwen4-35b-a3b-laif-isolated", None))
         backend = mb.from_arguments(args, args.model, {})
         self.assertEqual(backend.weights_sha256, mb.PINNED_WEIGHTS[args.model])
+        self.assertEqual(backend.effort, "low")
+        self.assertEqual(mb.LocalServerBackend(args.base_url, args.model, effort="off").effort, "off")
         with self.assertRaisesRegex(ValueError, "--base-url"):
             mb.legacy_port(parser.parse_args(["--port", "11434"]))
+        with self.assertRaisesRegex(ValueError, "explicit installed --model"):
+            mb.resolve_backend_arguments(parser.parse_args(["--backend", "ollama"]))
         for flags, expected_model in (
-                (["--backend", "ollama"], "qwen3.8-27b-q8_0"),
                 (["--model", "my-tag", "--backend", "ollama"], "my-tag"),
                 (["--backend", "server", "--model", "qwen3.8-27b-q8_0"], "qwen3.8-27b-q8_0")):
             selected = parser.parse_args(flags)
