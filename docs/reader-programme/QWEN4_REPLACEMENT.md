@@ -77,6 +77,27 @@ The proof check asks what the named party can obtain or what the relevant actor 
 
 The [frozen pair runner](../../scripts/laif_frozen_pair.py) takes a file of source passages and a separate labels-free row manifest. It binds both readers to one code revision and pins each model file, server version, decoding settings, and input digest before inference. It verifies each prediction against saved calls without inference. For sources exceeding the ordinary passage limit it uses the same complete, bounded window plan for both readers and retains exact source offsets. The adjudicator scores the sealed paired outputs separately.
 
+### Independent paired round 3
+
+The builder froze `a265aa2` before either reader ran on the new inputs. Two AI annotators labeled 60 judgments on 19 distinct passages from 13 primary documents without seeing each other's labels. They agreed on 57/60 with Cohen's κ of 0.9201. The adjudicator sealed the reference before opening either prediction file. The purposive sample includes repeat passages and the same document can contribute several judgments.
+
+| Measure | 35B checked provision cases | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 50/60 | 47/60 | Reported |
+| Decisive recall | 34/42 | 32/42 | ≥90% |
+| Wrong firm findings | 5/39 | 6/38 | ≤2% |
+| Correct not-stated findings | 16/19 | 15/20 | ≥95% |
+| Review | 2/60 | 2/60 | ≤10% |
+| Exact quotations | 151/151 | 147/147 | 100% |
+| Grounded decisive readings | 25/42 | 22/42 | Reported |
+| Mixed recall | 6/10 | 5/10 | Reported |
+
+The candidate alone was correct on six judgments, the baseline alone on three, and both on 44. Across documents the candidate won five, lost two and tied six. The document-cluster resampling interval for the 5.0 percentage-point paired difference was −6.9 to +16.1 points. Both readers failed D1. The candidate made five wrong firm findings: two unresolved answers called mixed, two mixed answers reduced to explicit, and one explicit answer expanded to mixed. Three stated provisions were called unresolved. Nine correct decisive labels lacked complete reference evidence despite exact source quotations.
+
+All 120 live predictions replayed from sealed calls. The blind intake freeze digest is `705a9ad66fb51ea4d394670b2a27f239080b0404b112e9b5b8f9429b29c43ce2`. The reader freeze digest is `faa905ce32c4dc182462da58d74614e19cd0333ea8ca2b13cba2dbcef7f6c028`. An additive scoring envelope `aee456725832534bdfb7dc94f6e61ce0daf4fb399d29655fa4f5c1225d7f527a` bound the two freezes to the original prediction seal. The adjudicated score digest is `d65bb9cf25a4e3818196bcfbd582d7bd9c1d9ff7ac4ea43336b57ef3d924b2fb`.
+
+The real native Word command and staged consultation selected both directions of the same mixed example the previous consultation had read as one-sided. Both quotations were traced to the original paragraph, and the saved result replayed exactly. The staged default read this document using the isolated 35B. The independent failure keeps the promotion outside main.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
