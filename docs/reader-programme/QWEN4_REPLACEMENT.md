@@ -163,6 +163,28 @@ Staged workstation revision `471524f` ran 1,088 tests with 1,086 passes and two 
 
 Paired prediction seal SHA-256 `cc0cb084ae2d1309f834adb5f3bae4e6917152138541d82424869354821306c8`, score receipt `69b27dd09c5ffec51309e1972d622753b0e69885f477664fbb4669c8f365b035`, and attribution receipt `f8de369a426c6640aac24d0793f22a89330ec5ba75a953652049d4e634ea93a4`.
 
+### Exception scope and waiver follow-up
+
+The marketing reading found the exception lead-in but lost the listed conditions. The road-test reading treated a cross-reference as an evidence gap even though the supplied sentence identified the waived test and the qualifying class. The new check links the exact clause and its enumerated alternatives and requires the verifying reader to cite the anchor and an applicable alternative. It treats an external reference as missing evidence when an essential actor, operation, condition, or effect is unavailable.
+
+On the disclosed controls the marketing reading changed from explicit to mixed, and the road-test passage changed from review to contrary. Both revised readings replayed exactly. This establishes recovery of the two reported misses on those sources.
+
+Revision `bfbcde1` was frozen for a new short packet from seven separate official source texts. Two independent AI annotations agreed on six of seven judgments. The reference was adjudicated before predictions were opened. All 14 live predictions replayed.
+
+| Measure | 35B | Checked 27B |
+|---|---:|---:|
+| Correct judgments | 6/7 | 4/7 |
+| Mixed judgments correct | 1/1 | 1/1 |
+| Wrong firm judgments | 0/5 | 0/3 |
+| Exact quotations | 13/13 | 5/5 |
+| Grounded decisive judgments | 3/6 | 3/6 |
+
+The 35B alone found the proving-flight requirement and the performance-test waiver. Both readers missed the operative requirement for a live-path broadcast alert test when it replaced separate scheduled events. The new exception check ran once and changed neither the final label nor the evidence. The fresh sample exercises transfer and provides no isolated fresh accuracy gain attributable to the new check.
+
+The full Windows gate ran 1,080 tests with 1,078 passes and two Windows symlink skips. Generated reports reproduced exactly. The workstation default and stored model files were unchanged. The short packet carries no release pass marks, and no larger qualification result supersedes the earlier failure.
+
+Reader freeze SHA-256 `fc92b051bf12c5976e4e95850358ded3a0f7321a3c58298d08a07312f82bdba2`, paired prediction seal `8df8b2f73c1c18e231dd89e3946146de6c33b1dab19728d6f54ecc534a0e0fd2`, and score receipt `6fc717114490abba58f9bf59386fcc8bdc1d8eab9e95d7266d8caf2f8d0bbfb4`.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
