@@ -135,10 +135,13 @@ class OllamaBackend:
                 "usage": {"prompt_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}}
 
 
+DEFAULT_MODEL = "qwen4-35b-a3b-laif-isolated"
+DEFAULT_MODEL_EFFORT = "low"
 WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
 PINNED_WEIGHTS = {
     "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
     "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
+    DEFAULT_MODEL: "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
 }
 
 
@@ -213,6 +216,8 @@ class LocalServerBackend:
             raise ValueError("The requested weights hash conflicts with LAIF's pin for this model id.")
         if effort not in (None, "off", "none", "on", "low", "medium", "high"):
             raise ValueError("Choose a supported local thinking setting.")
+        if effort is None and model == DEFAULT_MODEL:
+            effort = DEFAULT_MODEL_EFFORT
         self.effort = "off" if effort in (None, "none") else effort
         self.host, self.port = parts.hostname, parts.port or 80
         self.prefix = parts.path.rstrip("/")
@@ -293,6 +298,8 @@ class LocalServerBackend:
             ident["options"]["local_thinking"] = self.effort
             if self.effort != "off":
                 ident["options"]["minimum_generation_budget"] = 4096
+                if self.model == DEFAULT_MODEL and self.effort == DEFAULT_MODEL_EFFORT:
+                    ident["options"]["direct_answer_allowed"] = True
             template = props.get("chat_template")
             if isinstance(template, str):
                 ident["chat_template_sha256"] = sha(template.encode("utf-8"))
@@ -330,7 +337,9 @@ class LocalServerBackend:
         if choice.get("finish_reason") != "stop" or not isinstance(content, str):
             raise BackendError("The model did not finish the requested generation normally.")
         reasoning = message.get("reasoning_content")
-        if thinking and not (isinstance(reasoning, str) and reasoning.strip()):
+        reasoning_observed = isinstance(reasoning, str) and bool(reasoning.strip())
+        direct_answer_allowed = ident["options"].get("direct_answer_allowed", False)
+        if thinking and not reasoning_observed and not direct_answer_allowed:
             raise BackendError("The model returned no indication of the requested reasoning.")
         if ident["runtime"] == "llama.cpp":
             if not thinking and isinstance(reasoning, str) and reasoning.strip():
@@ -342,8 +351,10 @@ class LocalServerBackend:
                 raise BackendError("The token counts do not fit the requested input and reserved answer context.")
             self.identity()  # Recheck routed file, build and effective context after the answer.
         usage = response.get("usage") or {}
-        return {"text": content, "finish": "stop",
-                "usage": {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}}
+        token_counts = {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
+        if direct_answer_allowed:
+            token_counts["reasoning_observed"] = reasoning_observed
+        return {"text": content, "finish": "stop", "usage": token_counts}
 
 
 class ReplayBackend:
@@ -418,8 +429,6 @@ class RecordingBackend:
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080/v1"
-DEFAULT_MODEL = "qwen3.8-27b-q8_0-plain"
-LEGACY_MODEL = "qwen3.8-27b-q8_0"
 LEGACY_PORT = 11434
 
 
@@ -441,7 +450,7 @@ def add_arguments(parser, *, local_only=False) -> None:
     group.add_argument("--weights-sha256", help="Expected SHA-256 of the GGUF file loaded by llama-server")
     group.add_argument("--port", type=int, help="Local Ollama port, only with --backend ollama")
     group.add_argument("--local-effort", choices=("off", "on", "low", "medium", "high"),
-                       help="Qwen thinking request for llama-server (default off)")
+                       help=f"Thinking level ({DEFAULT_MODEL_EFFORT} for the default model, off for other presets)")
     if local_only:
         return
     group.add_argument("--records", type=Path, help="Append sealed reading records here (live) or read them (replay)")
@@ -455,7 +464,10 @@ def add_arguments(parser, *, local_only=False) -> None:
 def resolve_backend_arguments(args):
     """Resolve defaults for the selected backend after all options have been parsed."""
     if args.model is None:
-        args.model = LEGACY_MODEL if args.backend == "ollama" else DEFAULT_MODEL
+        if args.backend == "server":
+            args.model = DEFAULT_MODEL
+        elif args.backend == "ollama":
+            raise ValueError("--backend ollama requires an explicit installed --model.")
     args.port = legacy_port(args)
 
 
