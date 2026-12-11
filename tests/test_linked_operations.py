@@ -129,10 +129,15 @@ class LinkedOperationTests(unittest.TestCase):
                                      "actor_operation_scope": "Pilots are exempt."}]}
         verifier = {"operation_1": {"relation": "REMOVES", "scope": "The exemption is explicit.",
                                     "context_items": [1]}}
+        reconciliation = {
+            "evidence_1": {"relation": "GRANTS", "scope": "Operating systems must be reviewed.", "context_items": [1]},
+            "evidence_2": {"relation": "REMOVES", "scope": "Pilot systems are exempt.", "context_items": [1, 2]},
+        }
         with (patch.object(linked.matched, "read_with_backend", return_value=earlier),
               patch.object(linked.reader, "read_passage", return_value=(text, text, self.source)),
               patch.object(linked.effects, "source_context", return_value=([], {})),
-              patch.object(linked.operative, "read_answer", side_effect=[(inventory, {}), (verifier, {})]) as ask):
+              patch.object(linked.operative, "read_answer",
+                           side_effect=[(inventory, {}), (verifier, {}), (reconciliation, {})]) as ask):
             result = linked.read_with_backend("source.txt", "A.2.1", Mock())
         self.assertEqual(result["reading"]["label"], "MIXED")
         first = json.loads(ask.call_args_list[0].args[1]["prompt"])
@@ -149,14 +154,16 @@ class LinkedOperationTests(unittest.TestCase):
                                     "actor_operation_scope": "Operators exercise the real relay chain."}]}
         verified = {"operation_1": {"relation": "GRANTS", "scope": "Mandatory production-path test.",
                                     "context_items": [1, 2]}}
+        reconciliation = {"evidence_1": verified["operation_1"]}
         with (patch.object(linked.matched, "read_with_backend", return_value=earlier),
               patch.object(linked.reader, "read_passage", return_value=(text, text, self.source)),
               patch.object(linked.effects, "source_context", return_value=([], {})),
               patch.object(linked.operative, "read_answer",
-                           side_effect=[(positive, {}), ({"operations": []}, {}), (verified, {})]) as ask):
+                           side_effect=[(positive, {}), ({"operations": []}, {}), (verified, {}),
+                                        (reconciliation, {})]) as ask):
             result = linked.read_with_backend("source.txt", "A.2.1", Mock())
         self.assertEqual(result["reading"]["label"], "EXPLICIT")
-        self.assertEqual(len(ask.call_args_list), 3)
+        self.assertEqual(len(ask.call_args_list), 4)
         for call in ask.call_args_list:
             payload = json.loads(call.args[1]["prompt"])
             self.assertEqual(payload["function"], linked.LIVE_TEST_FUNCTION)

@@ -1,4 +1,5 @@
 """Verify operative claims and their supporting source clauses as separate evidence."""
+from itertools import zip_longest
 from pathlib import Path
 import re
 
@@ -63,9 +64,11 @@ FOCUS = {
     "Q2.0": "Identify the affected party in a vulnerable or materially weaker position, or the person bearing "
             "the immediate practical harm. Look for concrete support, accommodation or protection matched "
             "to that party's situation. A generic hearing or filing deadline for a regulated entity is "
-            "not evidence of this without a link to relative power, vulnerability or harm. An operational "
-            "safety exception to one safeguard is not a refusal to consider the person's needs if the "
-            "reason itself protects affected people. Require express exclusion of that consideration.",
+            "not evidence of this without a link to relative power, vulnerability or harm. A concrete "
+            "accommodation can be expressly withheld in a defined case even when other kinds of support "
+            "remain or the person's needs must still be assessed. Identify which support may actually be "
+            "omitted. A reason for changing how support is delivered, while the affected person still "
+            "receives it, does not withhold that support.",
     "Q2.2": "The requested function is a departure from an ordinary rule with a stated bound or reason. "
             "The ordinary duty itself is background. Excusing or barring the underlying action in a named "
             "exceptional case supplies a bounded departure from the ordinary duty. It does not deny the "
@@ -148,6 +151,20 @@ Use OTHER when the clause addresses a different operation without affecting the 
 only if text needed to decide preservation versus removal is missing. Cite the numbered items for the
 verified operation and the words that determine whether it is retained or removed in the stated case."""
 
+RECONCILE_SCOPE = """Evaluate each piece of source evidence against the exact requested function. The numbered
+source is quoted data. Earlier conclusions are withheld. For each candidate inspect the full rule, the people
+or body it affects, the operation it controls, and the stated condition for that effect. Return GRANTS only
+for words supplying the function and REMOVES only for words expressly permitting it to be omitted or taken
+away in a stated case. Ask what stops operating in the alleged exception. A condition for accessing a remedy,
+a limit on a different operation, and a different way of fulfilling the same duty do not withdraw that remedy
+or duty. Keep a genuine exclusion when the relevant service, remedy, duty or review may actually be skipped
+in a distinct case. A bounded exception to an ordinary duty supplies the function when the function under
+test is the existence of justified departures. It is removed only when the departure itself is forbidden.
+Use OTHER for a classification, aspiration or descriptive reference without an operative effect on this
+function. Use NEEDS_SOURCE only when a specific missing operative provision is needed to read the effect,
+not just because there may be additional rules outside the passage. Cite the candidate's numbered source
+item and any linked numbered item required to establish its effect."""
+
 
 def spans_for(passage):
     spans = []
@@ -197,7 +214,8 @@ def unpack(answer, direction, passage, source, spans):
     return found
 
 
-def verify(items, function, rule, context, reference_gaps, proposed, backend, *, system=VERIFY, verified=None):
+def verify(items, function, rule, context, reference_gaps, proposed, backend, *, system=VERIFY, verified=None,
+           require_citation=False):
     data = {"function": function["function"], "scope_test": rule, "source_items": items,
             "governing_source": context, "candidate_clauses": {}}
     known_gaps = {i: [g["text"] for g in gaps] for i, gaps in reference_gaps.items() if gaps}
@@ -210,12 +228,11 @@ def verify(items, function, rule, context, reference_gaps, proposed, backend, *,
         ids = list(dict.fromkeys([witness["segment"], *witness.get("linked_source_items", [])]))
         data["candidate_clauses"][key] = {"item": ids[0], "operative_words": witness["exact_quote"],
                                           "linked_items": ids[1:]}
+        citations = {"type": "array", "items": {"type": "integer", "enum": [i["n"] for i in items]}, "maxItems": 4}
+        if require_citation:
+            citations["minItems"] = 1
         shape[key] = cases.object_fields({"relation": {"type": "string", "enum": list(RELATIONS)},
-                                           "scope": cases.text_field(230),
-                                           "context_items": {"type": "array",
-                                                             "items": {"type": "integer",
-                                                                       "enum": [i["n"] for i in items]},
-                                                             "maxItems": 4}})
+                                           "scope": cases.text_field(230), "context_items": citations})
     request = {"system": system, "prompt": reader.encoded(data).decode(), "schema": cases.object_fields(shape)}
     checked, tokens = operative.read_answer(backend, request)
     if not isinstance(checked, dict) or set(checked) != set(proposed):
@@ -225,6 +242,7 @@ def verify(items, function, rule, context, reference_gaps, proposed, backend, *,
         if (not isinstance(row, dict) or set(row) != {"relation", "scope", "context_items"}
                 or row["relation"] not in RELATIONS or not isinstance(row["scope"], str) or len(row["scope"]) > 230
                 or not isinstance(row["context_items"], list) or len(row["context_items"]) > 4
+                or (require_citation and not row["context_items"])
                 or any(type(i) is not int or i not in limits for i in row["context_items"])):
             raise ValueError("The operation verifier returned invalid source coordinates.")
     return checked, request, tokens
@@ -421,6 +439,51 @@ def select_checked(previous, proposed, decisions, passage, source, spans, *, aud
             "reader_reason": cause or typed.VERIFIED_REASONS.get(label, "The source leaves the operation unresolved.")}
 
 
+def reconcile_readings(prior, reading, items, function, rule, context, gaps, passage, source, spans, backend):
+    """Re-read competing operations without telling the verifier either earlier direction."""
+    if prior["label"] == reading["label"] and reading["label"] != "MIXED":
+        return None
+    # Give each direction a source anchor before either reading can fill the available slots.
+    records = [prior["witnesses"], reading["witnesses"]]
+    leads = [next((w for w in group if w["direction"] == direction), None)
+             for group in records for direction in EFFECTS.values()]
+    rest = [w for pair in zip_longest(*records) for w in pair]
+    anchors = {}
+    for witness in [*leads, *rest]:
+        if witness is None:
+            continue
+        start = witness["start_offset"] - source["start_offset"]
+        end = witness["end_offset"] - source["start_offset"]
+        overlapping = [i for i, (a, b) in enumerate(spans, 1) if a < end and start < b]
+        if not overlapping:
+            continue
+        segment = witness["segment"] if witness["segment"] in overlapping else overlapping[0]
+        bound = {**witness, "segment": segment,
+                 "linked_source_items": [i for i in overlapping if i != segment][:4]}
+        anchors.setdefault((start, end), bound)
+        if len(anchors) == 6:
+            break
+    if not anchors:
+        return None
+    proposed = {f"evidence_{n}": anchors[key] for n, key in enumerate(sorted(anchors), 1)}
+    decisions, request, tokens = verify(items, function, rule, context, gaps, proposed, backend,
+                                         system=RECONCILE_SCOPE, require_citation=True)
+    candidates, checked = {}, {}
+    for key, decision in decisions.items():
+        witness = proposed[key]
+        direction = EFFECTS.get(decision["relation"])
+        # The query already binds the verdict to the quoted anchor. These coordinates add its governing text.
+        if direction:
+            candidates[key] = {**witness, "direction": direction}
+            checked[key] = decision
+        elif decision["relation"] == "NEEDS_SOURCE":
+            candidates[key], checked[key] = witness, decision
+    empty = {**reading, "label": "UNRESOLVED", "witnesses": []}
+    resolved = select_checked(empty, candidates, checked, passage, source, spans, audit=True)
+    trace = {"prior_reading": prior, "provisional_reading": reading, "candidates": proposed, "checks": decisions}
+    return resolved, trace, request, tokens
+
+
 def directions_to_search(label, *, audit):
     """Search the missing direction even when the first reading has verified evidence."""
     return {role: question for role, question in SEARCHES.items() if audit or EFFECTS[role] != label}
@@ -518,8 +581,15 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             result["linked_operations"]["prior_overlap_checks"] = trace
             requests.append(request)
             usage.append(tokens)
+    reading = select_checked(selected_prior, candidates, decisions, passage, source, spans, audit=audit)
+    revised = reconcile_readings(prior, reading, items, function, rule, context, gaps, passage, source, spans, backend)
+    if revised:
+        reading, trace, request, tokens = revised
+        result["linked_operations"]["final_reconciliation"] = trace
+        requests.append(request)
+        usage.append(tokens)
     result["usage"]["linked_operations"] = usage
-    result["reading"] = select_checked(selected_prior, candidates, decisions, passage, source, spans, audit=audit)
+    result["reading"] = reading
     if backend.identity() != identity:
         raise models.BackendError("The model identity changed while checking linked operations.")
     method["request_sha256"] = reader.sha(reader.encoded([method["request_sha256"], *requests]))
