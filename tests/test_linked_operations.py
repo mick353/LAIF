@@ -162,3 +162,28 @@ class LinkedOperationTests(unittest.TestCase):
             self.assertEqual(payload["function"], linked.LIVE_TEST_FUNCTION)
             self.assertEqual(payload["scope_test"], linked.LIVE_TEST_SCOPE)
         self.assertIn(operation, result["reading"]["witnesses"][0]["exact_quote"])
+
+    def test_overlapping_prior_is_removed_only_when_recheck_cites_verified_direction(self):
+        text = ("An operator may start service only after a field check, "
+                "unless the same check was performed during the preceding quarter.")
+        spans = linked.spans_for(text)
+        items = [{"n": i, "text": text[a:b]} for i, (a, b) in enumerate(spans, 1)]
+        positive = cases.source_witness(1, text[slice(*spans[0])], "EXPLICIT", text, self.source, spans)
+        prior = {**positive, "direction": "CONTRARY", "start_offset": self.source["start_offset"],
+                 "end_offset": self.source["start_offset"] + len(text), "exact_quote": text}
+        previous = {"label": "CONTRARY", "witnesses": [prior]}
+        candidates = {"operation_1": positive}
+        decisions = {"operation_1": {"relation": "GRANTS", "scope": "A test is essential.", "context_items": [1, 2]}}
+        for relation, citations, discarded in (
+            ("GRANTS", [1, 2], True), ("GRANTS", [2], False), ("NEEDS_SOURCE", [1, 2], False),
+        ):
+            reply = {"prior_1": {"relation": relation, "scope": "Different timing.", "context_items": citations}}
+            with patch.object(linked.operative, "read_answer", return_value=(reply, {})) as ask:
+                updated, trace, _, _ = linked.resolve_prior_overlap(
+                    items, {"function": "Field testing"}, "", [], {}, previous,
+                    candidates, decisions, self.source, spans, Mock())
+            payload = json.loads(ask.call_args.args[1]["prompt"])
+            self.assertEqual(payload["verified_alternatives"]["prior_1"][0]["operative_words"], positive["exact_quote"])
+            self.assertEqual(trace["discarded"], [prior] if discarded else [])
+            reading = linked.select_checked(updated, candidates, decisions, text, self.source, spans, audit=False)
+            self.assertEqual(reading["label"], "EXPLICIT" if discarded else "REVIEW")
