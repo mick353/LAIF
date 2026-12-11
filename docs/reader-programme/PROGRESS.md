@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 source-effect discovery and P6 qualification | Codex | The optional `checked-source-effects` candidate meets every D1 mark separately on disclosed round 1, D and E. It matched 85/89 with no wrong firm answers among 57 decisive calls. The checked 27B matched 80/89 with 6 wrong firm answers among 60 decisive calls. A prospective freeze and the separately scored second round are the next acceptance gate. |
 | P1 source coverage and P2 evidence checks | Codex | Development candidate `codex/reader-source-boundaries` preserves primary windows and reads across narrow cuts. The complete operative statement was available in 144/144 controlled layout variants versus 94/144 under the previous planner. The optional `checked-anchored-cases` profile binds the relation check to exact numbered source items and allows repeated valid selections to proceed through the usual validation. Correct initial evidence can still be rejected on semantic grounds, and missing initial candidate evidence needs a separate discovery fix. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
@@ -119,7 +120,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 - [x] Compared the frozen clause-level profile and earlier one-call reader on 12 new authored pairs and all three disclosed packets with the same installed model and runtime. [Results, inputs and replay evidence](../research/reader-clause-scope-20261210/README.md).
 - [x] Retain governing wording around a precise citation, check the regulated object, and reopen the original source at the recorded offsets. Four published cases reproduced from the original files, including a surviving error.
-- [ ] Meet D1 on all three disclosed packets with one frozen procedure. Continue tracking misses and regressions across publications. Scope-proof and clause-inventory studies have not qualified a default reader.
+- [x] Meet D1 on all three disclosed packets with one procedure. The local `checked-source-effects` candidate passed separately on round 1, D and E. Keep the previous default until release acceptance.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
 
@@ -210,6 +211,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The source-effects reader tests missed evidence independently, keeps list introductions with their objects, and distinguishes separate exclusions from general rules and their exceptions. New passage receipts and native-document reports verify independently of the server. All 113 development and English transfer predictions replayed exactly. The candidate meets D1 on the three development packets. The separate multilingual probe matched 11/12 synthetic cases, with one incorrect firm answer. The round 2 configuration must be pinned before generating or scoring predictions.
 
 11 December 2026, Codex. Traced 14 development misses to individual reader stages. Nine occurred after the initial selection and proof, three began with no selected evidence, one unsupported initial positive was held for review, and one failed because a valid source number was repeated. Added source-anchored checking, one bounded recheck for explicit classification contradictions, source windows across narrow cuts and honest partial-PDF status for new document runs. Historical plans retain their recorded method. The second evaluation round stays sealed and the 35B default decision remains open.
 

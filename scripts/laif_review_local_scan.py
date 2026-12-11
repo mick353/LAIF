@@ -160,6 +160,8 @@ def review(record, path, window=None):
             opinion = row["receipt"]["reading"]
             lines.append("Provisional reading: " + LABELS[opinion["label"]])
             lines.append("Model explanation: " + opinion["reader_reason"])
+            for gap in row["receipt"].get("effect_discovery", {}).get("unresolved_references", []):
+                lines.append(f"  Check “{gap['text']}” on extracted line {gap['line']}. {gap['reason']}")
             for witness in opinion["witnesses"]:
                 lines.append(f"{LABELS[witness['direction']]} | line {witness['extracted_line']}")
                 lines.extend("  " + line for line in witness["exact_quote"].split("\n"))

@@ -1,5 +1,22 @@
 # Qwen4 PC reader replacement
 
+## Source-effect candidate qualification
+
+The optional `checked-source-effects` reader verifies new proposals against the original words. It joins a list introduction and its object before deciding whether a provision is operative, checks the exact governing text where it can be located, and flags a material reference when the text needed to follow it is missing. It checks whether a proposed exclusion is a distinct restriction or the ordinary rule that accompanies an allowed exception.
+
+| Disclosed packet | 35B source-effects correct | 27B checked correct | 35B decisive recall | 35B wrong firm |
+|---|---:|---:|---:|---:|
+| Published round 1 | 56/60 | 53/60 | 38/42 | 0/38 |
+| D | 18/18 | 16/18 | 12/12 | 0/12 |
+| E | 11/11 | 11/11 | 7/7 | 0/7 |
+| English transfer across six jurisdictions | 24/24 | 21/24 | 15/15 | 0/15 |
+
+The 35B passes every D1 mark separately on the first three packets. All 113 predictions replayed byte for byte. Exact offsets verified for all 98 quotations on the three D1 packets and all 27 on the English transfer packet. On disclosed round 1, 36 of 42 decisive reference answers had both the correct label and coverage of the reference evidence. Four readings were held for review.
+
+Separately authored synthetic controls in Spanish, French, Portuguese, Arabic and Chinese matched 11/12 expected labels. The one incorrect firm answer and the limited sample preclude a claim of worldwide accuracy. The prospective round 2 evaluation must use the pinned configuration before any default change or retirement decision.
+
+## Previous development stages
+
 The installed Qwen4 35B with low thinking and the checked scope profile beat
 the checked 27B on both comparison sets. GitHub main currently selects the 27B
 plain preset. The new profile is available as a research PC passage command.

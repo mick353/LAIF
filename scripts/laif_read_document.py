@@ -293,6 +293,15 @@ def replay(original, folder):
              "enclosing_source": enclosing(quote["start_offset"])}
             for quote in quotes
         ]
+        dependencies = {}
+        for window in record["windows"]:
+            if window["status"] != "read":
+                continue
+            for gap in window["receipt"].get("effect_discovery", {}).get("unresolved_references", []):
+                start, end = gap["start"], gap["end"]
+                dependencies[start, end] = {**gap, "original_locations": locations(plan["source_map"], start, end)}
+        if dependencies:
+            row["unresolved_source_references"] = [dependencies[key] for key in sorted(dependencies)]
     # “Read” measures coverage only. Silence and unresolved interpretations
     # remain distinct from an express exclusion supported by a quotation.
     completed = sum(row["status"] == "PROVISIONAL_REVIEW_REQUIRED" for row in rows)
