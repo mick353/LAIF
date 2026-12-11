@@ -39,6 +39,7 @@ from scripts import laif_reader_eval as ev
 
 from scripts import laif_independent_scope as audit
 from scripts import laif_denial_audit as denial_audit
+from scripts import laif_fact_scope as fact_scope
 
 DIRECTIONS = {"EXPLICIT": "support", "CONTRARY": "contrary"}
 PROFILES = {module.PROFILE: module.read_with_backend for module in
@@ -46,6 +47,8 @@ PROFILES = {module.PROFILE: module.read_with_backend for module in
 PROFILES[audit.PROFILE] = audit.read_with_backend
 PROFILES[denial_audit.PROFILE] = denial_audit.read_with_backend
 PROFILES[denial_audit.COMBINED_PROFILE] = denial_audit.read_combined
+PROFILES[fact_scope.PROFILE] = fact_scope.read_with_backend
+PROFILES[fact_scope.CASE_PROFILE] = fact_scope.read_cases
 PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)

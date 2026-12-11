@@ -82,6 +82,32 @@ class LlamaServerTests(unittest.TestCase):
                          ("b123-abc", 8192, self.digest))
         self.assertIn("verified", ident["identity_basis"])
 
+    def test_verified_qwen4_low_effort_can_answer_directly(self):
+        model = "qwen4-35b-a3b-laif-isolated"
+        self.model = self.answer["model"] = model
+        with (patch.dict(mb.PINNED_WEIGHTS, {model: self.digest}),
+              patch.object(mb.LocalServerBackend, "_props", return_value=self.props)):
+            backend = self.backend(effort="low")
+            self.assertTrue(backend.identity()["options"]["direct_answer_allowed"])
+            direct = self.generate(backend)
+            self.assertFalse(direct["usage"]["reasoning_observed"])
+            self.answer["choices"][0]["message"]["reasoning_content"] = "A separate reasoning block"
+            reasoned = self.generate(backend)
+            self.assertTrue(reasoned["usage"]["reasoning_observed"])
+            self.assertNotIn("reasoning_content", reasoned)
+
+    def test_record_explicit_cache_controls_without_changing_older_identities(self):
+        args = ["--alias", self.model]
+        before = mb.router_worker_settings(args, self.model)
+        updated = mb.router_worker_settings(
+            args + ["--no-cache-prompt", "--cache-ram", "0", "--swa-checkpoints", "0"], self.model,
+        )
+        self.assertNotIn("cache-prompt", before["worker_flags"])
+        self.assertFalse(updated["worker_flags"]["cache-prompt"])
+        self.assertEqual(updated["worker_flags"]["cache-ram"], "0")
+        self.assertEqual(updated["worker_flags"]["swa-checkpoints"], "0")
+        self.assertNotEqual(before["worker_flags_sha256"], updated["worker_flags_sha256"])
+
     def test_workstation_presets_require_the_same_weights(self):
         for model in ("qwen3.8-27b-q8_0", "qwen3.8-27b-q8_0-plain"):
             with self.subTest(model=model):

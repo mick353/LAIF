@@ -38,7 +38,7 @@ def discover(original, components, window_bytes, *, split_long_lines=False, prot
         "original_units_without_text": [u["location"] for u in manifest["units"] if u["start"] is None],
         "extraction_limitations": manifest["limitations"],
     }
-    if protocol == scanner.scope.PROTOCOL:
+    if protocol in scanner.scope.READERS:
         inventory["planned_window_readings"] = inventory.pop("model_calls_if_all_readable_windows_attempted")
         inventory["calls_per_window_may_vary"] = True
     return text, manifest, inventory
@@ -169,13 +169,13 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
         runtime = {k: identity.get(k) for k in ("model_digest", "version", "backend", "runtime", "identity_basis", "location")}
         runtime.update(reader.runtime_settings(identity))
         options = identity["options"]
-    if protocol == scanner.scope.PROTOCOL:
+    if protocol in scanner.scope.READERS:
         if backend is None or backend.kind != "local-server":
             raise ValueError("Checked scope requires a local llama-server backend.")
         scanner.scope.validate_identity(identity)
     config = {"model": model, "runtime": runtime, "options": options, "protocol": protocol}
-    if protocol == scanner.scope.PROTOCOL:
-        config["scope_profile_sha256"] = scanner.scope.fingerprint()
+    if protocol in scanner.scope.READERS:
+        config["scope_profile_sha256"] = scanner.scope.fingerprint(protocol)
     if split_long_lines:
         config["long_line_policy"] = "character-ranges-v1"
     plan, path = bind(original, folder, components, window_bytes, config)

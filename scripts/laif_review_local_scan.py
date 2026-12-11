@@ -78,8 +78,8 @@ def verify(record, path):
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
     protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
     require(method["max_overlap_lines"] == 1, "Unsupported window method.")
-    if protocol == scanner.scope.PROTOCOL:
-        require(method["scope_profile_sha256"] == scanner.scope.fingerprint(), "Unsupported checked-scope reader.")
+    if protocol in scanner.scope.READERS:
+        scanner.scope.verify_fingerprint(protocol, method["scope_profile_sha256"])
         scanner.scope.validate_identity(method)
     else:
         require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
