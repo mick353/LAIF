@@ -4,7 +4,6 @@ from pathlib import Path
 
 from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
-from scripts import laif_matched_provisions as matched
 from scripts import laif_model_backend as models
 from scripts import laif_operative_evidence as operative
 from scripts import laif_provision_cases as cases
@@ -13,7 +12,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "reconciled-provisions"
-PROTOCOL = "reconciled-provisions-v1"
+PROTOCOL = "reconciled-provisions-v2"
 MAX_CASES = 8
 MAX_CITATIONS = 12
 MAX_OUTPUT_TOKENS = 2300
@@ -28,9 +27,11 @@ adjacent conduct, a stated aim or silence is not a removal. Do not create a case
 GRANTS means the source makes the requested function operative in the case. REMOVES means the source explicitly
 excludes it for that actor, action and object. Return both if distinct operative words establish both effects.
 NEEDS_SOURCE is for an expressly referenced missing rule that decides this case. Otherwise omit uncertain cases.
-Select the strongest exact operative words within one numbered item for each case, with distinct anchors when
-possible. Include every numbered item required to establish the complete operative claim, including its governing
-stem and applicable scope, even if the words are discontinuous. State the case in one concrete sentence."""
+Select the numbered item containing the operative verb and object for each case. Use the supplied item numbers,
+without copying or combining the text. If the actor and action are on separate lines, anchor at the action and
+include the actor and governing stem as citations. Include all numbered items required to establish the case,
+even if they are discontinuous. In the claim, state who does what to whom and under which conditions. Do not use
+a category name in place of this sentence. Include independent duties and alternatives as separate cases."""
 
 CHECK = """Test each submitted case independently against the original source and requested function. The submitted
 case and its suggested citations are hypotheses, not evidence of an effect. First reconstruct the rule as it
@@ -69,15 +70,15 @@ def discover(answer, passage, source, spans):
         raise ValueError("Case discovery exceeded the case limit.")
     found = {}
     for proposal in proposals:
-        if (not isinstance(proposal, dict) or set(proposal) != {"item", "words", "effect", "claim", "citations"}
+        if (not isinstance(proposal, dict) or set(proposal) != {"item", "effect", "claim", "citations"}
                 or not source_items([proposal["item"]], len(spans))
                 or not source_items(proposal["citations"], len(spans))
                 or proposal["effect"] not in (*linked.EFFECTS, "NEEDS_SOURCE")
-                or not isinstance(proposal["words"], str) or not 0 < len(proposal["words"]) <= 330
                 or not isinstance(proposal["claim"], str) or not 0 < len(proposal["claim"].strip()) <= 330):
             raise ValueError("Case discovery returned an invalid operative claim.")
-        witness = matched.bind_words(proposal["item"], proposal["words"],
-                                     linked.EFFECTS.get(proposal["effect"], "EXPLICIT"), passage, source, spans)
+        lo, hi = spans[proposal["item"] - 1]
+        witness = cases.source_witness(proposal["item"], passage[lo:hi],
+                                       linked.EFFECTS.get(proposal["effect"], "EXPLICIT"), passage, source, spans)
         if witness:
             found[f"case_{len(found) + 1}"] = {"proposal": proposal, "witness": witness}
     return found
@@ -128,8 +129,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     index = {"type": "integer", "enum": [item["n"] for item in items]}
     citations = {"type": "array", "items": index, "maxItems": MAX_CITATIONS}
     effect = {"type": "string", "enum": [*linked.EFFECTS, "NEEDS_SOURCE"]}
-    proposal_fields = cases.object_fields({"item": index, "words": cases.text_field(330),
-                                           "claim": cases.text_field(330), "effect": effect, "citations": citations})
+    proposal_fields = cases.object_fields({"item": index, "claim": cases.text_field(330),
+                                           "effect": effect, "citations": citations})
     discovery = {"system": DISCOVER, "prompt": reader.encoded({**data, "search_leads":
                  search_leads(inputs, passage, source, spans)}).decode(), "schema": cases.object_fields({
                      "cases": {"type": "array", "items": proposal_fields, "maxItems": MAX_CASES}})}
