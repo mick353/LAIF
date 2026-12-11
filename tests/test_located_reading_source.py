@@ -31,7 +31,7 @@ def docx(path, body, namespace=NS, declaration=""):
                                                + body + '</w:body></w:document>').encode())
 
 
-def pdf(path):
+def pdf(path, *, unread_second_page=False):
     stream = b"BT /F1 12 Tf 50 700 Td (The reviewer must explain the decision to the applicant.) Tj ET"
     objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
                b"<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>",
@@ -39,6 +39,10 @@ def pdf(path):
                b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << >> >>",
                b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
                b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"]
+    if unread_second_page:
+        objects[3] = objects[3][:-2] + b"/Contents 7 0 R >>"
+        drawing = b"50 50 200 75 re f"
+        objects.append(b"<< /Length %d >>\nstream\n" % len(drawing) + drawing + b"\nendstream")
     data = bytearray(b"%PDF-1.4\n")
     positions = []
     for index, obj in enumerate(objects, 1):

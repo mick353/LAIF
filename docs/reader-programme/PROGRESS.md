@@ -31,8 +31,10 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P1 PDF consult coverage | Codex | New PDF consult plans identify textless pages with possible visible content. Incomplete reports retain exact findings from extracted pages for review. Blank pages and pre-existing consult archives replay under their respective plans. OCR and mixed image/text page coverage remain open. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
+| P1 Word table reading | Codex | New local consult sessions carry exact cell locations and associate text with its neighbouring row and column labels in regular tables. With the live 35B, moving a permission from licence reversal to an unrelated action changed the finding from an explicit review power to unresolved. Both sessions replayed exactly. Merged layouts only supply stored coordinates. |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
 
 The Windows fixture fix and step 4 results are on main through
@@ -178,6 +180,10 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. PDF consult coverage now distinguishes a blank page from a page with a visible drawing and no extractable text. A model response citing page 1 retains its exact quotation and location in both cases. The report marks scope incomplete and withholds the document-level finding for the drawing case. Offline replay reproduced both new reports and an earlier-format report. No OCR was run.
+
+11 December 2026, Codex. A live 35B test showed that cell positions alone did not establish the reading of a regular Word matrix. Supplying the row–column relationships and their source items let the reader distinguish two tables with identical flattened text. It found the permission when it was under licence reversal and left it unresolved under a different action. The reports replayed byte for byte. Rendered interpretation of merged cells remains open.
 
 11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
 

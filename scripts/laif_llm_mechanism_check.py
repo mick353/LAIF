@@ -7,6 +7,7 @@ from bisect import bisect_left
 from scripts.laif_llm_citation_ids import resolve, units
 from scripts.laif_llm_claim_scope import fields, items, short, source_ids
 from scripts.laif_llm_evidence_audit import schema
+from scripts.laif_llm_word_tables import attach as attach_table_locations, attach_grid
 
 
 METHOD = "mechanism-check"
@@ -102,10 +103,14 @@ def numbered_request(session, component, text, spans, instruction, shape, scope,
     for passage, (start, end) in enumerate(spans, 1):
         first = bisect_left(source_units, (start,))
         stop = bisect_left(source_units, (end,))
-        entries = [{"source_id": i + 1, "text": text[a:b]}
+        entries = [attach_table_locations(session, {"source_id": i + 1, "text": text[a:b]}, a, b)
                    for i, (a, b) in enumerate(source_units[first:stop], first)]
         passages.append({"passage": passage, "units": entries})
     data["source_passages"] = passages
+    if "word_table_grid" in data:
+        del data["word_table_grid"]
+        del data["word_table_grid_guidance"]
+    attach_grid(session, data, (entry for passage in passages for entry in passage["units"]))
     return payload, data
 
 

@@ -7,6 +7,7 @@ from scripts import laif_llm_mechanism_check as mechanism
 from scripts.laif_llm_citation_ids import resolve, units
 from scripts.laif_llm_claim_scope import fields, short, source_ids
 from scripts.laif_llm_evidence_audit import schema
+from scripts.laif_llm_word_tables import attach as attach_table_locations
 
 
 METHOD = mechanism.LINKED_METHOD
@@ -504,7 +505,7 @@ Cite original IDs on each side. Use DISTINCT or UNCLEAR when necessary."""
         clauses = []
         for number in ids:
             start, end = numbered[number - 1]
-            clauses.append({"source_id": number, "text": text[start:end]})
+            clauses.append(attach_table_locations(session, {"source_id": number, "text": text[start:end]}, start, end))
         return clauses
 
     data["source_passages"] = {"positive": original(positive_ids), "negative": original(negative_ids)}
