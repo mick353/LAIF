@@ -185,6 +185,26 @@ The full Windows gate ran 1,080 tests with 1,078 passes and two Windows symlink 
 
 Reader freeze SHA-256 `fc92b051bf12c5976e4e95850358ded3a0f7321a3c58298d08a07312f82bdba2`, paired prediction seal `8df8b2f73c1c18e231dd89e3946146de6c33b1dab19728d6f54ecc534a0e0fd2`, and score receipt `6fc717114490abba58f9bf59386fcc8bdc1d8eab9e95d7266d8caf2f8d0bbfb4`.
 
+### Operational-path test follow-up
+
+Both readers initially left the mandatory broadcast relay test unresolved. The baseline explanation looked for an express comparison of test and deployment results. The candidate likewise produced no proposed evidence. The linked reader now distinguishes a test that exercises the deployment path from a mention of testing in general. Test signals and safe windows can coexist with a qualifying live test. A replacement test preserves testing when it still exercises the qualifying path. The wording establishes the requirement and does not establish that the test took place or passed.
+
+On the disclosed controls, the 35B now cites the required participation, signal delivery and normal-path relay together. The earlier express road-test waiver still reads as contrary. Both candidate results replayed exactly.
+
+The separately frozen short A.2.1 comparison used seven new official sections and reader revision `19bb031`. Two independent AI annotations agreed on five of seven judgments. The reference was adjudicated before predictions were opened. All fourteen predictions replayed.
+
+| Measure | 35B | Checked 27B |
+|---|---:|---:|
+| Correct judgments | 6/7 | 3/7 |
+| Correct decisive judgments | 4/5 | 1/5 |
+| Wrong firm judgments | 0/4 | 0/1 |
+| Exact quotations | 11/11 | 1/1 |
+| Grounded decisive judgments | 3/5 | 0/5 |
+
+The 35B correctly read the installed-load test, the full-scale representative exercise and a scoped post-emergency exemption where the 27B gave unresolved. These were already correctly labelled in the 35B's immediate prior reading, so the fresh comparison does not isolate the effect of the new guidance. The 35B's sole miss was a required steering drill with different permitted timings. Linked verification found the test duty, and the earlier contrary claim sharing the same words caused a review hold. The short packet provides no replacement qualification.
+
+The local Windows gate ran 1,081 tests with 1,079 passes and two Windows symlink skips. Generated reports reproduced exactly. The 27B remains the workstation default. Reader freeze SHA-256 `5d8b2e44dcf452250291e6c748bab919e5b3e9ade4be7225a7d56ec57bc67510`, paired prediction seal `04348bd1df2e739784106815420357b11fbc159b21541e951829442b9a7b3305` and score receipt `953814096e0fb9dfa5cda744cc1f423852b87c0a44f39866f78d754a246a6c9d`.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
