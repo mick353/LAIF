@@ -143,7 +143,7 @@ def to_prediction(row: dict, text: str, receipt: dict, *, include_governing_cont
             "method": {k: receipt["method"].get(k) for k in ("runtime", "model", "model_digest", "backend", "reading_protocol")}}
 
 
-def run(packet: dict, texts: dict, read_one) -> list:
+def run(packet: dict, texts: dict, read_one, *, include_governing_context=False) -> list:
     predictions = []
     with tempfile.TemporaryDirectory(prefix="laif-bench-") as tmp:
         for row in packet["rows"]:
@@ -152,7 +152,7 @@ def run(packet: dict, texts: dict, read_one) -> list:
             path.write_bytes(text.encode("utf-8"))
             try:
                 receipt = read_one(path, row["component"])
-                predictions.append(to_prediction(row, text, receipt))
+                predictions.append(to_prediction(row, text, receipt, include_governing_context=include_governing_context))
             except (OSError, ValueError, KeyError, TypeError, reader.ExtractionError) as exc:
                 predictions.append({"id": row["id"], "component": row["component"],
                                     "input_sha256": row["input_sha256"], "error": f"{type(exc).__name__}: {exc}"})
@@ -217,7 +217,7 @@ def main(argv=None) -> int:
 
         def read_one(path, component):
             return reader.assess_with_backend(path, component, backend, None, None, protocol)
-    predictions = run(packet, texts, read_one)
+    predictions = run(packet, texts, read_one, include_governing_context=args.reading_profile == reconciled_provisions.PROFILE)
     if args.reuse_records:
         print(json.dumps({"new_model_calls": cached.generated, "verified_calls_reused": cached.reused}))
     args.predictions.write_bytes("".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n"

@@ -7,12 +7,13 @@ from scripts import laif_local_read as reader
 from scripts import laif_model_backend as models
 from scripts import laif_operative_evidence as operative
 from scripts import laif_provision_cases as cases
+from scripts import laif_provision_references as references
 from scripts import laif_source_effects as effects
 from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "reconciled-provisions"
-PROTOCOL = "reconciled-provisions-v3"
+PROTOCOL = "reconciled-provisions-v4"
 MAX_CASES = 8
 MAX_CITATIONS = 12
 MAX_OUTPUT_TOKENS = 2300
@@ -150,10 +151,12 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         requests.append(check)
         usage.append(check_tokens)
     reading = select(proposals, checks, items, passage, source, spans)
+    reading["supporting_context"].extend(references.governing_references(passage, source, reading))
     if backend.identity() != identity:
         raise models.BackendError("The model identity changed during the case verification.")
     method = {**inputs[-1]["method"], "reading_protocol": PROTOCOL,
               "script_sha256": reader.sha(Path(__file__).read_bytes()),
+              "source_reference_script_sha256": reader.sha(Path(references.__file__).read_bytes()),
               "request_sha256": reader.sha(reader.encoded(requests)),
               "system_prompt_sha256": reader.sha(reader.encoded([request["system"] for request in requests])),
               "lead_requests": [receipt["method"]["request_sha256"] for receipt in inputs]}
