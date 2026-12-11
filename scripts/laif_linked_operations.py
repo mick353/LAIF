@@ -17,6 +17,7 @@ PROFILE = "checked-linked-operations"
 PROTOCOL = "checked-linked-operations-v1"
 INLINE_PROVISION = re.compile(r"[.!?](?:\[\d{1,4}/\d{4}\])?(?=\(\d{1,3}[A-Z]?\)(?:\s|—))")
 LINKED_CLAUSE = re.compile(r",\s+(?=(?:but|except|unless|whereas|which|while)\b)", re.IGNORECASE)
+LIST_ITEM = re.compile(r"^\(([a-zA-Z]+|[0-9]+)\)\s")
 EFFECTS = {"GRANTS": "EXPLICIT", "REMOVES": "CONTRARY"}
 RELATIONS = (*EFFECTS, "OTHER", "NEEDS_SOURCE")
 SEARCHES = {"GRANTS": "Explicit operation that supplies the function in a stated case.",
@@ -85,6 +86,18 @@ effect. A preceding clause can supply the action or object for a referential cla
 Choose GRANTS, REMOVES, OTHER or NEEDS_SOURCE. Treat the provided scope test as the boundary of the function.
 Choose the smallest set of source items that, read together, establishes the stated effect. Do not assign an effect
 to a general aspiration, a heading or an unstated legal consequence."""
+
+SCOPED_EXCEPTION = """Check the candidate and its linked items together against the requested function.
+Identify the underlying requirement or safeguard first, then what the candidate does to that same operation for
+the named class. Start with the effect on the function, not the benefit conferred by being excused. An express
+waiver of a concrete real-world test REMOVES testing for the class even though it GRANTS permission to operate.
+An express exception to a protective requirement REMOVES that protection for the class even if the exception
+describes a permitted use, recipient, or form. A waiver of reporting, credentialing, or a different obligation
+does not by itself waive the requested function. A citation can identify the already named requirement without
+being needed to establish an express waiver that states the actor, operation, and qualifying condition here.
+Return NEEDS_SOURCE if the missing provision supplies any of those elements. If the lead-in ends with a colon,
+use the listed subparagraphs to establish the named class. Return the anchor item and the other exact numbered
+items necessary for the finding in context_items. Do not treat a bare exception heading or outside knowledge as proof."""
 
 
 def spans_for(passage):
@@ -164,6 +177,84 @@ def verify(items, function, rule, context, reference_gaps, proposed, backend, *,
                 or any(type(i) is not int or i not in limits for i in row["context_items"])):
             raise ValueError("The operation verifier returned invalid source coordinates.")
     return checked, request, tokens
+
+
+def list_children(items, segment):
+    """Link an introductory clause to its immediate enumerated alternatives."""
+    if not items[segment - 1]["text"].rstrip().endswith(":") or segment == len(items):
+        return []
+    first = LIST_ITEM.match(items[segment]["text"])
+    if first is None:
+        return []
+    sequence = {"1": ("1", "2", "3", "4"), "a": ("a", "b", "c", "d"), "A": ("A", "B", "C", "D"),
+                "i": ("i", "ii", "iii", "iv"), "I": ("I", "II", "III", "IV")}.get(first[1], ())
+    children = []
+    following = iter(items[segment:])
+    for expected in sequence:
+        item = next(following, None)
+        if item and children and item["text"].strip().casefold() in {"and", "or"}:
+            item = next(following, None)
+        if item is None:
+            break
+        marker = LIST_ITEM.match(item["text"])
+        if marker is None or marker[1] != expected:
+            break
+        children.append(item["n"])
+    return children
+
+
+def exception_candidates(items, candidates, decisions, prior, *, audit):
+    """Broaden only disputed candidates when an exclusion remains unverified."""
+    if not audit and any(witness["direction"] == "CONTRARY" for witness in prior["witnesses"]):
+        return []
+    if any(decision["relation"] == "REMOVES" and candidates[key]["direction"] == "CONTRARY"
+           and decision["scope"].strip() for key, decision in decisions.items()):
+        return []
+    related = {}
+    for key, candidate in candidates.items():
+        relation = decisions[key]["relation"]
+        direction = candidate["direction"]
+        inferred = EFFECTS.get(relation)
+        if not ((direction == "CONTRARY" and relation in ("NEEDS_SOURCE", "GRANTS"))
+                or (direction == "EXPLICIT" and inferred == "CONTRARY")):
+            continue
+        n = candidate["segment"]
+        if n in related:
+            continue
+        children = list_children(items, n)
+        # A split dependent clause may inherit its obligation from the preceding unit.
+        parent = [n - 1] if n > 1 and children else []
+        linked = list(dict.fromkeys([*parent, *children, *candidate.get("linked_source_items", [])]))
+        related[n] = linked, children
+    return sorted(related.items(), key=lambda item: (not item[1][1], item[0]))[:3]
+
+
+def recheck_exceptions(items, function, rule, context, gaps, candidates, decisions, prior,
+                       passage, source, spans, backend, *, audit):
+    proposed, required_children = {}, {}
+    for n, (linked, children) in exception_candidates(items, candidates, decisions, prior, audit=audit):
+        a, b = spans[n - 1]
+        if b - a > 650:
+            continue
+        witness = cases.source_witness(n, passage[a:b], "CONTRARY", passage, source, spans)
+        if witness:
+            key = f"scoped_{len(proposed) + 1}"
+            proposed[key] = {**witness, "linked_source_items": linked[:5]}
+            required_children[key] = set(children)
+    if not proposed:
+        return None
+    checked, request, tokens = verify(items, function, rule, context, gaps, proposed, backend,
+                                      system=SCOPED_EXCEPTION)
+    accepted = {}
+    for key, decision in checked.items():
+        n = proposed[key]["segment"]
+        cited = set(decision["context_items"])
+        if (EFFECTS.get(decision["relation"]) == proposed[key]["direction"] and decision["scope"].strip()
+                and n in cited and (not required_children[key] or required_children[key] & cited)):
+            accepted[key] = decision
+    candidates.update({key: proposed[key] for key in accepted})
+    decisions.update(accepted)
+    return {"candidates": proposed, "checks": checked}, request, tokens
 
 
 def with_context(witness, linked_items, passage, source, spans, opposing):
@@ -311,6 +402,13 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             if decision["relation"] == decisions[key]["relation"] and decision["scope"].strip():
                 candidates[key] = {**candidates[key], "direction": EFFECTS[decision["relation"]]}
                 decisions[key] = decision
+    scoped = recheck_exceptions(items, function, rule, context, gaps, candidates, decisions, prior,
+                                passage, source, spans, backend, audit=audit)
+    if scoped:
+        trace, request, tokens = scoped
+        result["linked_operations"]["scoped_exception_rechecks"] = trace
+        requests.append(request)
+        usage.append(tokens)
     result["usage"]["linked_operations"] = usage
     result["reading"] = select_checked(prior, candidates, decisions, passage, source, spans, audit=audit)
     if backend.identity() != identity:

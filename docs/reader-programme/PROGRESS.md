@@ -126,6 +126,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Correct the scope of excluded remedies and disclosures, preserve governing wording, and then run both frozen configurations on the 71-judgment reserve.
 - [x] Run the expanded missing-direction search on a short blind diagnostic packet. The 35B got 6/8 against the 27B's 2/8, including 3/4 versus 0/4 mixed findings. Two recoveries trace directly to the new search.
 - [ ] Resolve the remaining exclusion errors and verify a separate qualification packet before changing the workstation default. The short diagnostic still had one wrong firm finding.
+- [ ] Check the follow-up on exception lists and self-contained waivers against both reproduced misses and a separate short blind packet.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 

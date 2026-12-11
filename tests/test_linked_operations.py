@@ -28,6 +28,42 @@ class LinkedOperationTests(unittest.TestCase):
             self.assertEqual(set(linked.directions_to_search(label, audit=False)), {"GRANTS", "REMOVES"})
         self.assertEqual(set(linked.directions_to_search("EXPLICIT", audit=True)), {"GRANTS", "REMOVES"})
 
+    def test_scoped_exception_requires_a_cited_condition_from_its_own_list(self):
+        text = ("A provider must obtain approval, except for:\n"
+                "(A) emergency repairs; or\n(B) reversible adjustments.\n"
+                "(3) The provider must file an annual return.")
+        spans = linked.spans_for(text)
+        items = [{"n": i, "text": text[a:b]} for i, (a, b) in enumerate(spans, 1)]
+        self.assertEqual(linked.list_children(items, 2), [3, 5])
+        candidate = cases.source_witness(2, "except for:", "EXPLICIT", text, self.source, spans)
+        for context_items, expected in (([1, 2], False), ([1, 2, 3], True), ([1, 2, 6], False)):
+            proposals = {"clause": candidate}
+            decisions = {"clause": {"relation": "REMOVES", "scope": "Scope uncertain.", "context_items": [2]}}
+            reply = {"scoped_1": {"relation": "REMOVES", "scope": "Approval waived.", "context_items": context_items}}
+            with patch.object(linked.operative, "read_answer", return_value=(reply, {})) as ask:
+                linked.recheck_exceptions(items, {"function": "Prior approval"}, "", [], {}, proposals, decisions,
+                                          self.prior, text, self.source, spans, Mock(), audit=False)
+            payload = json.loads(ask.call_args.args[1]["prompt"])
+            self.assertEqual(payload["candidate_clauses"]["scoped_1"]["linked_items"], [1, 3, 5])
+            self.assertEqual("scoped_1" in decisions, expected)
+
+    def test_reference_waiver_recheck_uses_full_clause_and_does_not_accept_a_neighbor(self):
+        text = "Class B operators need not complete the field demonstration under section 8 if certified."
+        spans = linked.spans_for(text)
+        items = [{"n": 1, "text": text}]
+        candidate = cases.source_witness(1, "need not complete the field demonstration", "CONTRARY",
+                                         text, self.source, spans)
+        for relation, expected in (("REMOVES", True), ("OTHER", False), ("NEEDS_SOURCE", False)):
+            proposals = {"clause": candidate}
+            decisions = {"clause": {"relation": "NEEDS_SOURCE", "scope": "", "context_items": []}}
+            reply = {"scoped_1": {"relation": relation, "scope": "Conditional field waiver.", "context_items": [1]}}
+            with patch.object(linked.operative, "read_answer", return_value=(reply, {})) as ask:
+                linked.recheck_exceptions(items, {"function": "Field evaluation"}, "", [], {}, proposals, decisions,
+                                          self.prior, text, self.source, spans, Mock(), audit=True)
+            payload = json.loads(ask.call_args.args[1]["prompt"])
+            self.assertEqual(payload["candidate_clauses"]["scoped_1"]["operative_words"], text)
+            self.assertEqual("scoped_1" in decisions, expected)
+
     def setUp(self):
         self.text = ("On receiving a permitted application, the central panel shall:\n"
                      "correct the controlling record. The inspector cannot correct the controlling record.")
