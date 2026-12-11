@@ -87,7 +87,8 @@ def anchored_relation_items(row, candidate_items, all_items):
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None, case_scope=False,
                       anchored=False):
     """Keep initial witnesses and evaluate the operative relation of each candidate."""
-    result = checked.read_with_backend(path, component, backend, first, last, bind_evidence=True, span=span)
+    result = checked.read_with_backend(path, component, backend, first, last, bind_evidence=True, span=span,
+                                       allow_repeated_ids=anchored)
     if result["reading"]["label"] == "REVIEW":
         result = independent.audit_reading(result, path, component, backend, first, last, span=span)
 

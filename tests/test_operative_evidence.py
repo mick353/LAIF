@@ -36,6 +36,17 @@ class OperativeEvidenceTests(unittest.TestCase):
         self.assertEqual(reading["label"], "REVIEW")
         self.assertEqual(reading["witnesses"], [])
 
+    def test_repeat_tolerance_validates_the_raw_lists_before_deduplicating(self):
+        passage = "The board must publish the decision."
+        source = {"start_offset": 0, "start_line": 1}
+        for ids in ([1, 2, 1], [1, False, 1], [1] * (sentences.MAX_CHOICES + 1)):
+            with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, "Invalid segment IDs"):
+                operative.derive({"provides": [], "rules_out": ids, "reason": ""}, passage, source,
+                                 allow_repeated_ids=True)
+        reading = operative.derive({"provides": [1, 1], "rules_out": [1, 1], "reason": ""}, passage, source,
+                                   allow_repeated_ids=True)
+        self.assertEqual(reading["label"], "REVIEW")
+
     def test_recheck_can_withdraw_one_direction_and_recover_the_other(self):
         def stub(body):
             prompt = json.loads(body["messages"][1]["content"])

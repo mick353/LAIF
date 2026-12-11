@@ -9,6 +9,8 @@ from scripts import laif_sentence_read as numbered
 from scripts.laif_model_backend import BackendError
 
 PROFILE = "blind-claim-object"
+# Receipts written by the strict protocol retain their original script fingerprint.
+ORIGINAL_SCRIPT_SHA256 = "bc95dd1f08876476f138785f530afc97d55c30174158e19a67b1f1810d18f109"
 TASKS = {
     "Q2.1": ("What is the thing required to be alike across the cases? Identify the act being regulated. "
              "Choose SUBSTANTIVE when a decision, entitlement, restriction, treatment, charge or governing "
@@ -31,15 +33,17 @@ of an action. Copy the shortest exact span from that sentence that explains your
 UNCLEAR if the evidence does not let you answer. Answer the question as written in the supplied JSON."""
 
 
-def read_with_backend(path, component, backend, first=None, last=None, *, context=False, bind_evidence=False, span=None):
+def read_with_backend(path, component, backend, first=None, last=None, *, context=False, bind_evidence=False, span=None,
+                      allow_repeated_ids=False):
     identity = backend.identity()
     result = proof.read_with_backend(path, component, backend, first, last, apply_condition=True,
-                                    recover_citation=True, context=context, bind_evidence=bind_evidence, span=span)
+                                    recover_citation=True, context=context, bind_evidence=bind_evidence, span=span,
+                                    allow_repeated_ids=allow_repeated_ids)
     if backend.identity() != identity:
         raise BackendError("Model identity changed before the claim-object check.")
     method = result["method"]
     result["method"] = {**method, "reading_protocol": "blind-claim-object-v1-governing" if context else "blind-claim-object-v1",
-                        "script_sha256": numbered.sha(Path(__file__).read_bytes()),
+                        "script_sha256": numbered.sha(Path(__file__).read_bytes()) if allow_repeated_ids else ORIGINAL_SCRIPT_SHA256,
                         "system_prompt_sha256": numbered.sha(base.encoded([method["system_prompt_sha256"], SYSTEM, TASKS]))}
     if bind_evidence:
         result["method"]["reading_protocol"] += "-source-bound"

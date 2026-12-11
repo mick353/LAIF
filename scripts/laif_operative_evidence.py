@@ -96,7 +96,7 @@ def request(component: str, passage: str) -> tuple[str, dict]:
     }
 
 
-def derive(answer: dict, passage: str, source: dict) -> dict:
+def derive(answer: dict, passage: str, source: dict, *, allow_repeated_ids=False) -> dict:
     if (not isinstance(answer, dict) or set(answer) != {"provides", "rules_out", "reason"}
             or not isinstance(answer["reason"], str) or len(answer["reason"]) > 700):
         raise ValueError("Unexpected operative-evidence answer.")
@@ -106,10 +106,10 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
         ids = answer[direction]
         if (not isinstance(ids, list) or len(ids) > sentences.MAX_CHOICES
                 or any(type(n) is not int or not 1 <= n <= count for n in ids)
-                or len(set(ids)) != len(ids)):
+                or (not allow_repeated_ids and len(set(ids)) != len(ids))):
             raise ValueError(f"Invalid segment IDs in {direction}.")
         answers[direction] = {
-            "choices": [{"segment": n, "concerns": "this_function", "force": "operative"} for n in sorted(ids)],
+            "choices": [{"segment": n, "concerns": "this_function", "force": "operative"} for n in sorted(set(ids))],
             "reason": answer["reason"],
         }
     reading = sentences.derive(answers, passage, source)
@@ -119,7 +119,7 @@ def derive(answer: dict, passage: str, source: dict) -> dict:
 
 def read_with_backend(path, component: str, backend, first=None, last=None, *, reviewed=False, context=False,
                       functional=False, resolve_mixed=False, typed=False, show_contract=False,
-                      show_selection_schema=False, span=None) -> dict:
+                      show_selection_schema=False, span=None, allow_repeated_ids=False) -> dict:
     if component not in base.COMPONENTS:
         raise ValueError("Unknown component.")
     text, passage, source = base.read_passage(path, first, last, span=span)
@@ -225,7 +225,7 @@ def read_with_backend(path, component: str, backend, first=None, last=None, *, r
         binding = answer.pop("binding", None) if isinstance(answer, dict) else None
         if not isinstance(binding, str) or not binding.strip() or len(binding) > 700:
             raise ValueError("The complete provision lacks a scope reading.")
-    reading = derive(answer, passage, source)
+    reading = derive(answer, passage, source, allow_repeated_ids=allow_repeated_ids)
     method_protocol = "functional-evidence-v1" if functional else PROTOCOL
     if typed:
         method_protocol = "source-relationships-v2" if show_contract else "source-relationships-v1"

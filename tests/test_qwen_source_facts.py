@@ -110,6 +110,29 @@ class SourceFactTests(unittest.TestCase):
         fields = model.call_args.args[1]["schema"]["properties"]["claim_1"]["properties"]
         self.assertEqual(fields["operative_item"]["enum"], [2])
 
+    def test_duplicate_source_ids_still_pass_through_scope_checks(self):
+        self.path.write_text("The board can amend a grade. The clerk cannot reschedule a hearing.", encoding="utf-8")
+        self.backend.identity.return_value = {
+            "model": "test", "model_digest": "a" * 64, "runtime": "llama.cpp", "version": "test",
+            "backend": "local-server", "identity_basis": "test pin", "location": "local",
+        }
+        raw = {"provides": [1, 1], "rules_out": [2, 2], "reason": "Proposed grant and denial."}
+        checks = {
+            "claim_1": {"operative_item": 2, "context_items": [], "reason": "Scheduling is a different function.",
+                        "relation": "OTHER_FUNCTION"},
+        }
+        with patch.object(facts.operative, "read_answer", side_effect=[(raw, {}), (checks, {})]) as model:
+            result = facts.read_anchored_cases(self.path, "Q3.0", self.backend)
+        self.assertEqual(model.call_count, 2)
+        self.assertEqual(result["selection_answer"], raw)
+        self.assertEqual(raw["rules_out"], [2, 2])
+        self.assertEqual(result["source_fact_checks"]["initial_reading"]["label"], "MIXED")
+        self.assertEqual(len(result["source_fact_checks"]["initial_reading"]["witnesses"]), 2)
+        self.assertEqual(result["reading"]["label"], "EXPLICIT")
+        with (patch.object(facts.operative, "read_answer", return_value=(raw, {})),
+              self.assertRaisesRegex(ValueError, "Invalid segment IDs")):
+            facts.read_cases(self.path, "Q3.0", self.backend)
+
     def test_failed_generation_replays_and_a_new_live_run_can_retry(self):
         identity = {"backend": "local-server", "model": "example", "model_digest": "a" * 64, "options": {}}
         live = Mock(kind="local-server")
