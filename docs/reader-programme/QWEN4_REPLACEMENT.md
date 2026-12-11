@@ -50,6 +50,28 @@ documentary reading for source review.
 py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --component Q3.0 --reading-profile checked-scope-review --selection-only --model qwen4-35b-a3b --local-effort low --weights-sha256 daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5
 ```
 
+## Scan and whole-document acceptance
+
+The opt-in profile also runs through the normal PC scan and document
+commands. Supply the verified model name and weights digest. A scan receipt
+includes sealed model answers for each completed window. Offline review and
+document replay reconstruct the reading from those answers and the original
+source at the planned coordinates. SQLite checkpoints preserve completed
+windows and retry failed ones. A new attempt uses a new archive for each
+unread window. Keep the evidence folders local because the sealed model
+requests include the document text.
+
+The example uses the currently measured 35B preset. When testing a different
+preset with the same weights, change its alias in the model arguments.
+
+```powershell
+$modelArgs = @('--reading-profile', 'checked-scope-review', '--model', 'qwen4-35b-a3b', '--local-effort', 'low', '--weights-sha256', 'daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5')
+py -3.11 -B -X utf8 scripts/laif_scan_local_readings.py policy.txt --component Q3.0 --output Z:\LAIF\.local-evidence\scope-scan.json @modelArgs
+py -3.11 -B -X utf8 scripts/laif_review_local_scan.py Z:\LAIF\.local-evidence\scope-scan.json policy.txt
+py -3.11 -B -X utf8 scripts/laif_read_document.py run policy.docx Z:\LAIF\.local-evidence\scope-doc --component Q3.0 @modelArgs
+py -3.11 -B -X utf8 scripts/laif_read_document.py replay policy.docx Z:\LAIF\.local-evidence\scope-doc
+```
+
 ## Fresh passage check
 
 The normal PC command ran locally on the mediator example and reproduced
@@ -63,20 +85,54 @@ Cache reuse alone did not explain the discrepancy. The fast shared 35B
 preset uses speculative decoding. A separate stable preset and a fresh
 complete run are needed to test whether that setting contributes.
 
+## Dedicated preset and workstation trial
+
+The workstation exposes `qwen4-35b-a3b-laif` with the existing pinned
+35B Q4_K_M file, a 16,384-token slot, f16 K/V cache, flash attention,
+no vision projector and speculative decoding off. LAIF requested low
+thinking, seed 42 and temperature zero. The router loaded the new preset
+without changing the existing model aliases.
+
+The matched diagnosis kept the model file, 131,072-token context, q8_0
+cache and projector fixed while changing speculation. Three runs after
+the standalone primer, three after the batch predecessor and three with
+prompt-cache reuse off all called the mediator wording a direct denial.
+The result was 9/9 in each of the two matched configurations and 9/9 on
+the dedicated preset. Speculation changed the generated wording. Turning
+it off did not fix the interpretation.
+
+| Reader and preset | Published round 1 | D | E | Total correct | Wrong among firm answers | Six-jurisdiction transfer |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B checked, plain | 53/60 | 16/18 | 11/11 | 80/89 | 6/60 | 21/24 |
+| 35B checked scope, shared | 53/60 | 17/18 | 11/11 | 81/89 | 4/58 | 23/24 |
+| 35B checked scope, dedicated | 51/60 | 15/18 | 10/11 | 76/89 | 5/56 | 24/24 |
+
+The dedicated preset produced zero wrong firm calls on the 24 new
+questions and one unavailable result on the 89 development questions.
+All 113 predictions replayed byte for byte. On the same mediator request,
+two standalone PC readings reached the correct unresolved answer while
+the batch gave a wrong firm denial. Both used the same sealed request and
+worker settings. Replaying a receipt reproduces the model response that
+was captured for that run. A separate trial that classified the restricted
+operation corrected the mediator inference but discarded two correct
+development readings, so that extra check remains outside this profile.
+
+The checked-scope option is available through the same PC scan and
+whole-document commands. Each completed scan window includes its sealed
+model calls. On replay, LAIF rebuilds the receipt against the source,
+uses every sealed call and checks that the selected text and model settings
+match. Checkpoint recovery reuses verified windows. The live Lantern Shoal
+Word run completed both selected components and replayed byte for byte.
+The separate Q3.0 consultation also completed and replayed exactly. These
+runs establish operation through those commands. The interpretation error
+and the weaker aggregate score leave the dedicated preset unqualified
+for a PC default change.
+
 ## 27B retirement
 
-The 35B led the two paired comparisons and failed the fresh passage check.
-Its four wrong firm calls across
-58 firm answers on the development sets still exceed the reader programme's
-2% criterion. The registered second evaluation round remains sealed.
+The earlier shared 35B runs led the paired comparisons. The dedicated preset had five wrong firm calls in 56, above the programme’s 2% criterion. It remains an opt-in research preset. The second evaluation round remains sealed.
 
-Resolve the repeatability and classification fault first. Before retiring
-the model across the application, carry the profile through scan, whole-document
-run and consultation, including their source and checkpoint replay. The
-consultation path reserves a different generation budget and must be tested
-separately. The [whole-document research PR](https://github.com/mick353/LAIF/pull/223)
-contains the related scanner and checkpoint design and needs integration
-with the current llama.cpp branch.
+The live tests cover the optional paths in the research branch. Before moving the application default, resolve the interpretation and repeatability gap, qualify a revised profile on the development and transfer sets, and verify it on the integrated release. The [whole-document research PR](https://github.com/mick353/LAIF/pull/223) records the earlier scanner and checkpoint design.
 
 Both 27B aliases share one weights file and the router discovers models under
 the configured models directory. A reversible unplug should place that model

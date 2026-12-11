@@ -149,6 +149,7 @@ WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c4
 PINNED_WEIGHTS = {
     "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
     "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
+    "qwen4-35b-a3b-laif": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
 }
 
 
@@ -361,12 +362,22 @@ class ReplayBackend:
     kind = "replay"
 
     def __init__(self, records_path: Path):
+        self._load(json.loads(line) for line in Path(records_path).read_bytes().splitlines() if line.strip())
+
+    @classmethod
+    def from_records(cls, records):
+        """Verify embedded sealed model answers using the same archive format."""
+        backend = cls.__new__(cls)
+        backend._load(records)
+        return backend
+
+    def _load(self, records):
         self.records = {}
         identities = set()
-        for line in Path(records_path).read_bytes().splitlines():
-            if not line.strip():
-                continue
-            rec = json.loads(line)
+        for original in records:
+            if not isinstance(original, dict):
+                raise BackendError("A sealed model response must be an object.")
+            rec = original.copy()
             if rec.get("schema") != RECORD_SCHEMA:
                 raise BackendError("Unsupported reading record schema.")
             seal = rec.pop("record_sha256", None)
@@ -401,6 +412,14 @@ def _request(identity, system, prompt, schema, max_tokens):
             "max_tokens": max_tokens}
 
 
+def seal_response(identity, system, prompt, schema, max_tokens, response):
+    request = _request(identity, system, prompt, schema, max_tokens)
+    record = {"schema": RECORD_SCHEMA, "identity": identity, "request": request,
+              "request_sha256": request_digest(request), "response": response}
+    record["record_sha256"] = sha(canonical(record))
+    return record
+
+
 class RecordingBackend:
     """Wrap a live backend and append one sealed record per answer."""
 
@@ -414,12 +433,9 @@ class RecordingBackend:
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         ident = self.inner.identity()
         response = self.inner.generate(system, prompt, schema, max_tokens)
-        request = _request(ident, system, prompt, schema, max_tokens)
-        rec = {"schema": RECORD_SCHEMA, "identity": ident, "request": request,
-               "request_sha256": request_digest(request), "response": response}
-        rec["record_sha256"] = sha(canonical(rec))
+        record = seal_response(ident, system, prompt, schema, max_tokens, response)
         with self.path.open("ab") as stream:
-            stream.write(canonical(rec) + b"\n")
+            stream.write(canonical(record) + b"\n")
         return response
 
 

@@ -16,7 +16,7 @@ from scripts.laif_reading_review_cues import review_cues
 from scripts.laif_review_local_reading import display
 
 LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording",
-          "MIXED": "both directions", "UNRESOLVED": "unresolved"}
+          "MIXED": "both directions", "UNRESOLVED": "unresolved", "REVIEW": "held for review"}
 ATTEMPTED = {"read", "identity_mismatch", "failed"}
 
 
@@ -25,7 +25,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify_windows(record, text, planned):
+def verify_windows(record, text, planned, *, path=None):
     rows, method = record["windows"], record["method"]
     require(len(rows) == len(planned), "Saved window count differs from the source plan.")
     attempted = 0
@@ -59,14 +59,10 @@ def verify_windows(record, text, planned):
                     f"Window {wid} has an inconsistent unread record.")
             continue
         receipt = row["receipt"]
-        scanner.verify_receipt(receipt, row, text, record["source"], method)
-        passage = text[row["start_offset"]:row["end_offset"]]
         protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
         protocols.add(protocol)
-        require("reading_protocol" not in method or method["reading_protocol"] == protocol,
-                "The saved window and scan specify different reading profiles.")
-        require(receipt["method"]["request_sha256"] == reader.expected_request_sha256(method, method["component_id"], passage, protocol),
-                f"Window {wid} request differs from its recorded component, passage or model.")
+        scanner.verify_request(receipt, row, text, record["source"],
+                               {"reading_protocol": protocol, **method}, path=path)
     require(len(protocols) <= 1, "The scan combines different reader protocols.")
     return attempted
 
@@ -81,9 +77,14 @@ def verify(record, path):
             "Scan component differs from its recorded method or rubric.")
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
     protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
-    require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
-            method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)) and method["max_overlap_lines"] == 1,
-            "Unsupported prompt, answer schema or window method.")
+    require(method["max_overlap_lines"] == 1, "Unsupported window method.")
+    if protocol == scanner.scope.PROTOCOL:
+        require(method["scope_profile_sha256"] == scanner.scope.fingerprint(), "Unsupported checked-scope reader.")
+        scanner.scope.validate_identity(method)
+    else:
+        require(method["system_prompt_sha256"] == reader.sha(reader.instruction_for(protocol).encode()) and
+                method["answer_schema_sha256"] == reader.sha(reader.encoded(reader.SCHEMA)),
+                "Unsupported prompt or answer schema.")
     require(source["source_sha256"] == scanner.sha256_file(path) and source["source_bytes"] == path.stat().st_size
             and source["extractor"] == "builtin", "Original source bytes or extraction method differ.")
     require(isinstance(record["integrity_errors"], list) and
@@ -106,7 +107,7 @@ def verify(record, path):
         planned = scanner.refine_windows(text, offsets, planned, ids)
     require(source["extracted_lines"] == len(offsets) - 1 and source["extracted_code_points"] == len(text),
             "Source dimensions differ.")
-    attempted = verify_windows(record, text, planned)
+    attempted = verify_windows(record, text, planned, path=path)
     states = Counter(row["status"] for row in rows)
     labels = Counter(row["receipt"]["reading"]["label"] for row in rows if row["status"] == "read")
     complete = bool(rows) and states["read"] == len(rows) and not record["integrity_errors"]

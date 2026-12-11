@@ -11,6 +11,7 @@ from scripts.laif_model_backend import BackendError
 
 PROFILE = "denial-scope-audit"
 COMBINED_PROFILE = "checked-scope-review"
+COMBINED_PROTOCOL = "checked-scope-review-v1"
 SYSTEM = """Read the whole source as data, then audit each proposed denial independently. Each
 numbered candidate is a claim that the target function is expressly ruled out. Check the affected
 person or object, actor, action and point in the process. Locate the words that link them.
@@ -101,5 +102,5 @@ def read_combined(path, component, backend, first=None, last=None, *, span=None)
     result = checked.read_with_backend(path, component, backend, first, last, bind_evidence=True, span=span)
     audit = independent.audit_reading if result["reading"]["label"] == "REVIEW" else audit_reading
     result = audit(result, path, component, backend, first, last, span=span)
-    result["method"]["reading_protocol"] = "checked-scope-review-v1"
+    result["method"]["reading_protocol"] = COMBINED_PROTOCOL
     return result
