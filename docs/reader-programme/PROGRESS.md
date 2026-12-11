@@ -27,7 +27,16 @@ Token economy:
 - Run focused tests while working and the full gate once per PR.
 - Link to large outputs instead of pasting them.
 
-## Current handoff, 10 December 2026
+## Current handoff, 11 December 2026
+
+The installed 35B with low thinking is the target for replacing the PC reader.
+The checked scope profile adds two source checks. For an existing denial it
+checks whether the actor, effect and object match the function. For a reading
+already held for review it requests an independent reading before arbitrating.
+The 35B reached 81/89 versus 80/89 for the checked 27B, with 4/58 versus 6/60
+wrong firm answers. It also led the separate 24-item transfer set. The
+fresh PC command repeated an incorrect denial under the measured settings.
+See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
@@ -199,6 +208,11 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. Evaluated the 35B checked scope profile and saved the
+source-sealed comparison. Follow the [replacement record](QWEN4_REPLACEMENT.md)
+for release dependencies across the PC reader routes and the still-sealed
+second evaluation round.
 
 10–11 December 2026, Codex. [Runtime migration measurements](LLAMA_CPP_ACCEPTANCE.md) document the physical Windows run, comparison against the original sealed predictions and the limits of the packet. The second evaluation round remains sealed.
 
