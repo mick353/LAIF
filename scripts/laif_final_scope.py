@@ -42,10 +42,16 @@ exclusions can exist, but describe the actual provided or denied mechanism rathe
 
 DIRECTIONS = {"EXPLICIT": "GRANTS", "CONTRARY": "EXCLUDES"}
 OUTCOMES = (*DIRECTIONS.values(), "OTHER", "MISSING")
+EFFECT_LENGTH = 185
+VERIFIED_REASONS = {
+    "EXPLICIT": "The verified wording provides the requested operation in the stated circumstances.",
+    "CONTRARY": "The verified wording expressly excludes the requested operation in the stated circumstances.",
+    "MIXED": "The verified quotations show where the operation is provided and where it is expressly excluded.",
+}
 FINDING = {
     "type": "object", "additionalProperties": False, "required": ["observable_effect", "classification"],
     "properties": {
-        "observable_effect": {"type": "string", "maxLength": 185},
+        "observable_effect": {"type": "string", "maxLength": EFFECT_LENGTH},
         "classification": {"type": "string", "enum": list(OUTCOMES)},
     },
 }
@@ -84,25 +90,33 @@ def verify_final(result, path, component, backend, first=None, last=None, *, spa
         raise BackendError("The local model changed during the operation check.")
     if not isinstance(checked, dict) or checked.keys() != witnesses.keys():
         raise ValueError("The operation check did not return every provisional finding.")
-    retained, accounts = [], []
+    retained, accepted_accounts = [], []
     for key, row in witnesses.items():
         answer = checked[key]
         if (not isinstance(answer, dict) or answer.keys() != FINDING["properties"].keys()
                 or answer["classification"] not in OUTCOMES
-                or not isinstance(answer["observable_effect"], str) or len(answer["observable_effect"]) > 185):
+                or not isinstance(answer["observable_effect"], str)
+                or len(answer["observable_effect"]) > EFFECT_LENGTH):
             raise ValueError("An operation check has malformed source fields.")
         if answer["classification"] == DIRECTIONS[row["direction"]]:
             retained.append(row)
-        if answer["observable_effect"].strip():
-            accounts.append(answer["observable_effect"].strip())
+            explanation = answer["observable_effect"]
+            if explanation.strip() and len(explanation) < EFFECT_LENGTH:
+                accepted_accounts.append(explanation.strip())
     directions = {row["direction"] for row in retained}
     missing = not directions and any(a["classification"] == "MISSING" for a in checked.values())
     label = "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED")
+    review_cause = "The quoted source leaves a controlling operation unspecified." if missing else None
+    if directions:
+        reason = " | ".join(accepted_accounts)
+        if len(accepted_accounts) != len(retained) or len(reason) > 900:
+            reason = VERIFIED_REASONS[label]
+    else:
+        reason = review_cause or "The checked wording leaves the requested operation unresolved."
     result["final_scope"] = {"initial_reading": reading, "checks": checked}
     result["usage"]["final_scope"] = usage
     result["reading"] = {**reading, "label": "REVIEW" if missing else label, "witnesses": retained,
-                         "review_cause": "The quoted source leaves a controlling operation unspecified." if missing else None,
-                         "reader_reason": (" | ".join(accounts) or reading["reader_reason"])[:900]}
+                         "review_cause": review_cause, "reader_reason": reason}
     method["request_sha256"] = numbered.sha(reader.encoded([method["request_sha256"], request]))
     method["system_prompt_sha256"] = numbered.sha(reader.encoded([method["system_prompt_sha256"], SYSTEM]))
     return result

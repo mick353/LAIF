@@ -40,7 +40,10 @@ class FinalScopeTests(unittest.TestCase):
         })
         self.assertEqual(result["reading"]["label"], "EXPLICIT")
         self.assertEqual([x["segment"] for x in result["reading"]["witnesses"]], [2])
+        self.assertEqual(result["reading"]["reader_reason"], "The panel must return erroneous charges.")
         self.assertEqual(result["final_scope"]["initial_reading"]["label"], "MIXED")
+        self.assertEqual(result["final_scope"]["checks"]["clause_2"]["observable_effect"],
+                         "The clerk forwards complaints.")
 
     def test_material_words_must_come_from_the_exact_candidate(self):
         with self.assertRaisesRegex(ValueError, "differs from its quoted source"):
@@ -52,9 +55,28 @@ class FinalScopeTests(unittest.TestCase):
         })
         self.assertEqual(result["reading"]["label"], "UNRESOLVED")
         self.assertFalse(result["reading"]["witnesses"])
+        self.assertIn("unresolved", result["reading"]["reader_reason"])
+
+    def test_blank_verification_does_not_reinstate_provisional_reason(self):
+        result = self.exercise([1], [], {
+            "clause_1": {"classification": "OTHER", "observable_effect": " "},
+        })
+        self.assertNotIn("Initial claim", result["reading"]["reader_reason"])
+
+    def test_explanation_that_hits_model_limit_uses_a_complete_summary(self):
+        clipped = ("The panel must return erroneous charges " * 6)[:final.EFFECT_LENGTH]
+        result = self.exercise([2], [1], {
+            "clause_1": {"classification": "GRANTS", "observable_effect": "The panel refunds erroneous charges."},
+            "clause_2": {"classification": "EXCLUDES", "observable_effect": clipped},
+        })
+        self.assertEqual(result["reading"]["label"], "MIXED")
+        self.assertEqual(len(result["reading"]["witnesses"]), 2)
+        self.assertEqual(result["reading"]["reader_reason"], final.VERIFIED_REASONS["MIXED"])
+        self.assertEqual(result["final_scope"]["checks"]["clause_2"]["observable_effect"], clipped)
 
     def test_missing_operation_stays_visible_as_a_review(self):
         result = self.exercise([1], [], {
             "clause_1": {"classification": "MISSING", "observable_effect": "The outcome is defined elsewhere."},
         })
         self.assertEqual(result["reading"]["label"], "REVIEW")
+        self.assertEqual(result["reading"]["reader_reason"], result["reading"]["review_cause"])
