@@ -179,6 +179,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Handoff log
 
+11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
+
 11 December 2026, Codex. The 35B numbered passage reader scored 59/89 on the three previously exposed English development sets. The research checked reader scored 80/89 on the 27B and 65/89 on the 35B in matched llama.cpp runs. Both checked readers scored 10/11 on the separate US Code questions. Every new prediction file replayed exactly. [Per-packet results, evidence requirements and unresolved errors](LLAMA_CPP_ACCEPTANCE.md#installed-35b-as-an-optional-passage-reader).
 
 11 December 2026, Codex. The one-passage command accepts the optional numbered profile and preserves source lines, offsets and historical replay.
