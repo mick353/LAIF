@@ -1,4 +1,5 @@
 """Validate evidence identity and shape for the source-fact reader."""
+from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -91,6 +92,23 @@ class SourceFactTests(unittest.TestCase):
         })
         self.assertEqual(reading["reading"]["label"], "REVIEW")
         self.assertEqual(reading["reading"]["witnesses"], [])
+
+    def test_conflicting_verdict_is_rechecked_only_for_the_affected_candidate(self):
+        initial = {
+            "claim_1": {"operative_item": 2, "context_items": [], "reason": "MATCHES", "relation": "CONDITION_ONLY"},
+            "claim_2": {"operative_item": 3, "context_items": [], "reason": "The clause concerns settlement.",
+                        "relation": "OTHER_FUNCTION"},
+        }
+        for reason, label in (("It removes the panel's power to amend the notice.", "MIXED"), ("MATCHES", "REVIEW")):
+            revised = {"claim_1": {**initial["claim_1"], "relation": "MATCHES", "reason": reason}}
+            with (patch.object(facts.checked, "read_with_backend", return_value=deepcopy(self.receipt)),
+                  patch.object(facts.operative, "read_answer", side_effect=[(initial, {}), (revised, {})]) as model):
+                result = facts.read_anchored_cases(self.path, "Q3.0", self.backend)
+            self.assertEqual(model.call_count, 2)
+            recheck = model.call_args.args[1]
+            self.assertEqual(recheck["schema"]["required"], ["claim_1"])
+            self.assertEqual(result["source_fact_checks"]["initial_findings"], initial)
+            self.assertEqual(result["reading"]["label"], label)
 
     def test_anchored_source_numbers_use_offsets_when_quotes_repeat(self):
         self.path.write_text("Header.\nThe board can act. The board can act.", encoding="utf-8")

@@ -180,6 +180,19 @@ class DocumentScanTests(unittest.TestCase):
             self.assertTrue(any(w["status"] == "withheld" for w in plan))
             self.assertFalse(any(w.get("boundary_context") for w in plan))
 
+    def test_context_fragments_do_not_duplicate_a_primary_quote_or_hide_opposition(self):
+        def window(number, directions, start, end, *, context=False):
+            return {"window_id": number, "boundary_context": context, "status": "read", "receipt": {
+                "reading": {"witnesses": [{"start_offset": start, "end_offset": end, "direction": direction}
+                                          for direction in directions]}}}
+        primary = window(1, ["EXPLICIT"], 7, 31)
+        fragment = window(2, ["EXPLICIT"], 9, 31, context=True)
+        distinct = window(3, ["EXPLICIT"], 22, 36, context=True)
+        self.assertEqual([row["window_ids"] for row in scanner.witness_index([primary, fragment, distinct])], [[1], [3]])
+        opposing = window(4, ["CONTRARY"], 9, 31, context=True)
+        review = scanner.witness_index([primary, fragment, distinct, opposing])
+        self.assertEqual([row["window_ids"] for row in review if row["opposing_reading_at_same_span"]], [[4], [2]])
+
     def test_oversize_control_and_blank_lines_withheld_then_scan_resumes(self):
         lines = [GRANT, "🪶" * 1300, "\t", "damaged\x00source", DENIAL]
         self.path.write_bytes("\n".join(lines).encode())

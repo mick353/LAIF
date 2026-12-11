@@ -54,6 +54,10 @@ Each candidate has source_items derived from its exact quotation offsets. Choose
 operative_item from those source_items. Use context_items only for other numbered items needed
 to interpret that same provision. Return an empty context_items list when it stands on its own.
 {SOURCE_RULE}"""
+RECHECK_SYSTEM = f"""{ANCHORED_SYSTEM}
+Read the numbered original provision again. In reason, describe the source action and what it governs
+in a sentence. In relation, return the label that follows from that description. An isolated label or
+restatement of the proposed direction is not a description."""
 CASE_CONTRACTS = {
     "Q2.2": ("Look for a rule and a departure from that rule. If the source expressly refuses any departure for "
              "a named situation, report a denial for that situation. A reason for keeping the ordinary rule is "
@@ -82,6 +86,12 @@ def anchored_relation_items(row, candidate_items, all_items):
         and all(type(item) is int and item in all_items and item != operative_item for item in context)
         and len(context) == len(set(context))
     )
+
+
+def relation_conflict(row, labels):
+    explanation = row.get("reason") if isinstance(row, dict) else None
+    return (isinstance(explanation, str) and explanation.strip().upper() in labels
+            and explanation.strip().upper() != row.get("relation"))
 
 
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None, case_scope=False,
@@ -152,6 +162,22 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         raise BackendError("The worker changed during the source-fact check.")
     if not isinstance(evaluated, dict) or set(evaluated) != set(names):
         raise ValueError("The source-fact check did not return exactly one finding per candidate.")
+    requests = [request]
+    disputed = [key for key in names if anchored and relation_conflict(evaluated[key], findings)]
+    initial_findings = evaluated
+    if disputed:
+        disputed_data = {**data, "candidate_findings": {key: data["candidate_findings"][key] for key in disputed}}
+        recheck = {"system": RECHECK_SYSTEM, "prompt": reader.encoded(disputed_data).decode(),
+                   "schema": {**schema, "properties": {key: schema["properties"][key] for key in disputed},
+                              "required": disputed}}
+        requests.append(recheck)
+        revised, recheck_usage = operative.read_answer(backend, recheck)
+        if backend.identity() != identity:
+            raise BackendError("The worker changed while rechecking conflicting classifications.")
+        if not isinstance(revised, dict) or set(revised) != set(disputed):
+            raise ValueError("The classification recheck did not return the disputed findings.")
+        evaluated = {**evaluated, **revised}
+        result["usage"]["source_fact_recheck"] = recheck_usage
     retained = [witness for witness in reading["witnesses"] if witness not in candidates]
     uncertain = False
     for key, witness in names.items():
@@ -161,7 +187,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             raise ValueError("A candidate has malformed source-fact fields.")
         if anchored:
             valid = (anchored_relation_items(row, candidate_items[key], items)
-                     and bool(row["reason"].strip()) and len(row["reason"]) <= 220)
+                     and bool(row["reason"].strip()) and len(row["reason"]) <= 220
+                     and (key not in disputed or row["reason"].strip().upper() not in findings))
         else:
             if not isinstance(row["items"], list):
                 raise ValueError("A candidate has malformed source-fact fields.")
@@ -176,8 +203,10 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     result["source_fact_checks"] = {"initial_reading": reading, "findings": evaluated}
     if anchored:
         result["source_fact_checks"]["candidate_items"] = candidate_items
+        if disputed:
+            result["source_fact_checks"]["initial_findings"] = initial_findings
         result["method"]["system_prompt_sha256"] = numbered.sha(
-            reader.encoded([result["method"]["system_prompt_sha256"], system])
+            reader.encoded([result["method"]["system_prompt_sha256"], *(query["system"] for query in requests)])
         )
     result["usage"]["source_fact_checks"] = usage
     result["reading"] = {
@@ -186,7 +215,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         "reader_reason": " | ".join(evaluated[key]["reason"] for key in names),
     }
     result["method"].update(script_sha256=numbered.sha(Path(__file__).read_bytes()) if anchored else ORIGINAL_SCRIPT_SHA256,
-                            request_sha256=numbered.sha(reader.encoded([result["method"]["request_sha256"], request])))
+                            request_sha256=numbered.sha(reader.encoded([result["method"]["request_sha256"], *requests])))
     return result
 
 def read_cases(path, component, backend, first=None, last=None, *, span=None):

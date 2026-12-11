@@ -259,6 +259,7 @@ def verify_receipt(receipt, row, text, source, method):
 def witness_index(windows):
     indexed = {}
     directions = {}
+    context_ids = {row["window_id"] for row in windows if row.get("boundary_context")}
     for row in windows:
         if row["status"] != "read":
             continue
@@ -272,7 +273,20 @@ def witness_index(windows):
             directions.setdefault(position, set()).add(direction)
     for (start, end, _), entry in indexed.items():
         entry["opposing_reading_at_same_span"] = len(directions[(start, end)]) > 1
-    return [indexed[key] for key in sorted(indexed)]
+    # The full reading stays in its receipt. A shorter quotation from a context
+    # window adds no separate witness when a primary window already quotes it.
+    furthest_primary_end = {}
+    kept = []
+    for key in sorted(indexed, key=lambda k: (k[0], -k[1], k[2])):
+        _, end, direction = key
+        entry = indexed[key]
+        previous_end = furthest_primary_end.get(direction, -1)
+        if not context_ids.issuperset(entry["window_ids"]):
+            furthest_primary_end[direction] = max(previous_end, end)
+        elif end <= previous_end and not entry["opposing_reading_at_same_span"]:
+            continue
+        kept.append(key)
+    return [indexed[key] for key in sorted(kept)]
 
 
 def unread_ranges(windows, offsets):
