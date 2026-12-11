@@ -33,6 +33,7 @@ Token economy:
 |---|---|---|
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
+| P1 Word table reading | Codex | New local consult sessions carry native row and cell locations into requests beside the exact text. In the offline regression, two matrices with identical extracted text now produce distinguishable requests. Archived consult sessions replay with their original requests. Live model accuracy for Word matrices is pending. |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
 
 The Windows fixture fix and step 4 results are on main through
@@ -178,6 +179,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The local consult reader now receives the stored Word cell position for each table quotation. Moving a permission between two columns changed the new model request while preserving text and quote offsets. The regression checked prior-format and current offline replay. A live Word-matrix accuracy check and rendered interpretation of merged cells remain open.
 
 11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
 

@@ -14,6 +14,7 @@ from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts import laif_llm_remedy_index as remedy_index
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, RequestCapacityFailure, Session, SourceCitationError
+from scripts.laif_llm_word_tables import GUIDANCE as WORD_TABLE_GUIDANCE, attach as attach_table_locations
 from scripts.laif_prepare_reading_source import locations, render
 from scripts.laif_reading_structure import source
 
@@ -157,14 +158,24 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
     criterion, name = reader.COMPONENTS[component]
     data = {"component": name, "broader_question": reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "coverage": scope, "source_passages": [
-                {"passage": i, "text": text[start:end]} for i, (start, end) in enumerate(spans, 1)]}
+                attach_table_locations(session, {"passage": i, "text": text[start:end]}, start, end)
+                for i, (start, end) in enumerate(spans, 1)]}
+    if any("word_table_locations" in passage for passage in data["source_passages"]):
+        data["word_table_guidance"] = WORD_TABLE_GUIDANCE
     if source_units is not None:
         catalog = []
         for number, (start, end) in enumerate(spans, 1):
             first = bisect_left(source_units, (start,))
             last = bisect_left(source_units, (end,))
-            catalog.append({"passage": number, "text": citation_ids.catalog(text, source_units[first:last],
-                                                                           first_id=first + 1)})
+            selected = source_units[first:last]
+            passage = {"passage": number, "text": citation_ids.catalog(text, selected, first_id=first + 1)}
+            if "word_table_guidance" in data:
+                entries = [attach_table_locations(session, {"source_id": i}, left, right)
+                           for i, (left, right) in enumerate(selected, first + 1)]
+                locations = [entry for entry in entries if "word_table_locations" in entry]
+                if locations:
+                    passage["word_table_sources"] = locations
+            catalog.append(passage)
         data["source_passages"] = catalog
     for key, reading in (("first_reading", proposal), ("second_reading", comparison)):
         if reading is not None:

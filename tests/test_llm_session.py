@@ -6,8 +6,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import laif_llm_session as session
-from scripts.laif_llm_review import review
+from scripts import laif_llm_mechanism_check as mechanism
+from scripts.laif_llm_citation_ids import units
+from scripts.laif_llm_review import prompt, review
+from scripts.laif_reading_structure import source
 from scripts import laif_local_read as reader
+from tests.test_located_reading_source import docx, paragraph
 
 
 class LocalRuntime:
@@ -223,6 +227,67 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.ask(old), self.ask(self.offline()))
         self.assertEqual(self.offline().plan, old_plan)
         self.assertEqual(pointer.read_bytes(), reference)
+
+    def test_word_tables_keep_cell_locations_in_new_requests_and_legacy_replay(self):
+        def row(*values):
+            return "<w:tr>" + "".join("<w:tc>" + paragraph(value) + "</w:tc>" for value in values) + "</w:tr>"
+
+        inputs = []
+        for column, values in enumerate((("Permitted", ""), ("", "Permitted")), 2):
+            original = self.folder.parent / f"matrix-{column}.docx"
+            header = row("Authority", "Suspend account", "Release funds")
+            docx(original, "<w:tbl>" + header + row("Registrar", *values) + "</w:tbl>")
+            text, manifest = source(original)
+            inputs.append((text, manifest))
+
+        def request(s, text):
+            spans = [(0, len(text))]
+            payload, data = mechanism.numbered_request(
+                s, "Q3.2", text, spans, "Find the approval authority.", mechanism.FINDING,
+                "Entire extracted text", prompt, units(text, spans, multilingual=True),
+            )
+            payload["prompt"] = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            return payload, data["source_passages"][0]["units"]
+
+        self.assertEqual(inputs[0][0], inputs[1][0])
+        self.assertNotEqual(inputs[0][1]["source_sha256"], inputs[1][1]["source_sha256"])
+        current_payloads, legacy_payloads = [], []
+        for column, (text, manifest) in enumerate(inputs, 2):
+            with self.subTest(column=column):
+                self.manifest = manifest
+                self.folder = self.folder.parent / f"reading-{column}"
+                method = mechanism.RECOVERY_LINKED_METHOD
+                live = self.live(method=method)
+                payload, entries = request(live, text)
+                current_payloads.append(payload)
+                permitted = entries[-1]
+                self.assertEqual(permitted["text"], "Permitted")
+                self.assertEqual(permitted["word_table_locations"], [{
+                    "location": f"Table 1, row 2, cell {column}, Paragraph 1", "start": 0, "end": 9,
+                }])
+                self.assertEqual(request(self.offline(), text), (payload, entries))
+                self.assertEqual(live.ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
+                self.assertEqual(self.offline().ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
+
+                # Simulate a pre-existing session for this Word source. Old plans
+                # lack the version key and must still rebuild their old requests.
+                self.folder = self.folder.parent / f"legacy-{column}"
+                legacy = self.live(method=method)
+                old_plan = {key: value for key, value in legacy.plan.items() if key != "word_table_locations"}
+                pointer = self.folder / "session-plan.sha256"
+                pointer.unlink()
+                legacy._publish(pointer, old_plan)
+                legacy = self.live(method=method)
+                old_payload, old_entries = request(legacy, text)
+                legacy_payloads.append(old_payload)
+                self.assertEqual(old_entries[-1], {"source_id": 5, "text": "Permitted"})
+                self.assertNotIn("word_table_guidance", old_payload["prompt"])
+                self.assertNotEqual(old_payload, payload)
+                self.assertEqual(legacy.ask("Q3.2-old", old_payload, self.validate), ["accepted", "yes"])
+                self.assertEqual(request(self.offline(), text), (old_payload, old_entries))
+                self.assertEqual(self.offline().ask("Q3.2-old", old_payload, self.validate), ["accepted", "yes"])
+        self.assertNotEqual(current_payloads[0], current_payloads[1])
+        self.assertEqual(legacy_payloads[0], legacy_payloads[1])
 
     def test_citation_validation_is_recoverable_and_only_reused_on_request(self):
         live = self.live()
