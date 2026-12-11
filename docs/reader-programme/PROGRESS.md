@@ -126,6 +126,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Correct the scope of excluded remedies and disclosures, preserve governing wording, and then run both frozen configurations on the 71-judgment reserve.
 - [x] Run the expanded missing-direction search on a short blind diagnostic packet. The 35B got 6/8 against the 27B's 2/8, including 3/4 versus 0/4 mixed findings. Two recoveries trace directly to the new search.
 - [ ] Resolve the remaining exclusion errors and verify a separate qualification packet before changing the workstation default. The short diagnostic still had one wrong firm finding.
+- [x] Check the exception-list and self-contained waiver repair. Both original misses now replay correctly. On seven fresh judgments the 35B scored 6/7 against the 27B's 4/7. The new check changed neither the label nor evidence on the fresh packet.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
@@ -223,6 +224,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. Fixed two disclosed misses and verified the exact follow-up on seven new judgments. The 35B produced no wrong firm findings in five attempts. Both models missed one live-path emergency broadcast test requirement. The short run does not supersede the prior replacement results. The 27B remains the default.
 
 11 December 2026, Codex. The follow-up search recovered two missed exclusions on an eight-judgment blind diagnostic. The 35B still missed one exception and sent one waiver for review. The staged default package passed the full Windows gate, and live Word consultation selected the 35B without model flags, recovered both directions, and replayed exactly. The 27B remains the default.
 
