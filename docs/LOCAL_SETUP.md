@@ -163,6 +163,8 @@ and how the model identity was established.
 
 The standard reader is the default. An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
 
+`--reading-profile checked-verified-provisions` searches for both operative directions in a passage and verifies separately numbered exceptions against the same function. It is available for local passage reads, scans and document runs. The receipt seals the model calls for offline verification. Treat its readings as provisional and inspect their quotations and conditions. See the [35B diagnostic and its limitations](reader-programme/QWEN4_REPLACEMENT.md#same-model-verification-diagnostic).
+
 #### Use the 35B model on one passage
 
 The optional `sentences` profile asks which numbered passages grant the selected protection and which expressly rule it out. LAIF copies the cited text from the source and records its line and character offsets. Use an existing UTF-8 source file and a new output directory. This example selects lines 8 through 14.

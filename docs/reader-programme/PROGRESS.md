@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 separate verification of operative provisions | Codex | The same 35B improved from 10/14 to 11/14 on the frozen diagnostic. Each made one wrong firm finding. Fully grounded decisive readings were 7/11 and 6/11. A second revision separated fronted and trailing conditions from the operative clause, and passed four targeted probes with exact replay, including two new controls. Keep the standard default. The new reader is opt-in pending fresh authority, operational-test, and evidence-coverage challenges and semantic review. |
 | P6 round 3 independent comparison | Reader builder and separate adjudicator | Frozen 35B 50/60 versus checked 27B 47/60 on 13 new source documents. The 35B made 5/39 wrong firm findings and reached 34/42 decisive recall. Both miss D1. Both predictions replayed on all 60 inputs. A 57-judgment reserve was independently annotated and adjudicated and remains unseen by the builder. |
 | P2 matched provisions | Codex | The optional matched-provisions reader selects the clauses that grant a function and the clauses that remove it in a stated case. A second reading checks the actor, object and operative scope without seeing the proposed direction. A disagreement over direction can receive an independent tie-break. Both directions require distinct, exact source words. |
 | P2 evidence presentation and mixed provisions | Codex | The report explanation uses the independently retained evidence. A search for a missing opposite direction corrected one development reading and introduced one wrong mixed reading. In the paired study, the checked 27B got 48/60 against 50/60 for the 35B operation check, with better recall and more wrong firm findings. Neither qualifies. Leave the experimental search out of the candidate. |
@@ -228,6 +229,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+12 December 2026, Codex. Scored the 14-judgment blind diagnostic once on the active standard and optional verified-provisions readers, both using the same 35B. After disclosure, corrected the qualifier collision that hid a genuine release exception and verified a fresh condition that preserves access, a fresh exception that withholds it, and two disclosed cases. All four targeted receipts replayed exactly. The corrected optional passage and scan route preserves the archived workstation fingerprints. The diagnostic measured the earlier revision, so it supplies no blind score for the follow-up. The standard reader remains the workstation default.
 
 12 December 2026, Codex. Preparing a same-model diagnostic against the active 35B standard passage reader. The optional verified-provisions reader searches each direction separately, removes the proposed direction from the evidence sent to the verifier, and derives the final reading from independently checked operative wording. The preserved 14-case intake remains blind during implementation. Default promotion requires separate acceptance.
 

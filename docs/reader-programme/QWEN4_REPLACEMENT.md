@@ -1,5 +1,23 @@
 # Qwen4 PC reader replacement
 
+## Same-model verification diagnostic
+
+The current 35B standard reader and revision `886093b` of `checked-verified-provisions` each read 14 sealed diagnostic judgments on the pinned local 35B with low thinking. The preserved judgments came from 14 source sections across five jurisdictions and eight components. The two agent annotators agreed on all 14 before scoring. All 28 predictions replayed from sealed calls. The diagnostic was a reading comparison with no registered promotion marks.
+
+| Measure | Standard 35B | Verified provisions v1 |
+|---|---:|---:|
+| Correct decisions | 10/14 | 11/14 |
+| Correct decisive judgments | 7/11 | 8/11 |
+| Incorrect firm findings | 1/8 | 1/9 |
+| Fully grounded decisive judgments | 7/11 | 6/11 |
+| Exact quotations | 10/10 | 14/14 |
+
+The verified reader recovered a genuine exclusion from a protection. It still missed the withdrawal of access in a passage that expressly grants access and then provides release exceptions. The decision labels improved by one, while one fewer decisive judgment had full cited evidence. The new method also missed a required test on a representative operational route and an independent approval gate.
+
+The follow-up revision numbers an introductory exception and the governing clause separately. Adjacent exception wording is sent to the verifier as its own candidate. The verifier decides whether the exception changes delivery or withdraws the function altogether. Exact citations preserve indicated list connectives. A disclosed release case and protective-refusal case retained both directions. A fresh procedural condition retained the grant and a fresh release exception retained both the grant and the exclusion. All four receipts replayed exactly. These are targeted checks on the follow-up, separate from the blind comparison. The workstation standard remains the default.
+
+The diagnostic prediction seal is `9539cacfee51707aa43a7d854ac500188ad6949b9d2073c3151bb008e69b1699`. The score receipt SHA-256 is `d60ffc514f58036ab28bd2eaa3768da104f2a50d41e36865b8547447fb3d36ec`. The local evidence directory retains the exact blinded inputs, author and review labels, predictions, and targeted regression receipts.
+
 ## Source-effect candidate qualification
 
 The optional `checked-source-effects` reader verifies new proposals against the original words. It joins a list introduction and its object before deciding whether a provision is operative, checks the exact governing text where it can be located, and flags a material reference when the text needed to follow it is missing. It checks whether a proposed exclusion is a distinct restriction or the ordinary rule that accompanies an allowed exception.

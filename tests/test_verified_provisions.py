@@ -7,6 +7,28 @@ from scripts import laif_verified_provisions as provisions
 
 
 class VerifiedProvisionTests(unittest.TestCase):
+    def test_introductory_and_final_exceptions_are_separate_candidates(self):
+        text = ("2.Unless a court orders confidentiality, the office must grant access on request, "
+                "except when a certificate replaces the record.")
+        spans = provisions.provision_spans(text)
+        self.assertEqual([text[start:end].strip() for start, end in spans],
+                         ["2.Unless a court orders confidentiality,", "the office must grant access on request,",
+                          "except when a certificate replaces the record."])
+        source = {"start_offset": 0, "start_line": 1}
+        a, b = spans[1]
+        chosen = provisions.cases.source_witness(2, text[a:b], "EXPLICIT", text, source, spans)
+        unique = {(chosen["start_offset"], chosen["end_offset"]): chosen}
+        provisions.nominate_qualifiers(unique, text, source, spans)
+        self.assertEqual({w["segment"] for w in unique.values()}, {1, 2, 3})
+
+    def test_list_connectives_do_not_bridge_uncited_substantive_text(self):
+        items = [{"n": i, "text": value} for i, value in enumerate(
+            ["The agency may", "or", "seek an extension", "subject to written reasons", "or", "withdraw"], 1)]
+        checked = {"relation": "GRANTS", "scope": "Each cited item supplies an alternative.",
+                   "context_items": [3, 6]}
+        result = provisions.retain_list_connectives(checked, 1, items)
+        self.assertEqual(result["context_items"], [1, 2, 3, 5, 6])
+
     def test_independent_check_retains_two_scopes_and_rejects_unrelated_words(self):
         standard = "The agency must provide written reasons to applicants whose requests it refuses."
         exception = "For sealed cases, the agency must not provide those reasons."
