@@ -123,6 +123,29 @@ Reader freeze SHA-256 `5e8c7741013ddf1cc519fc757803509fbb3b60b139a34846fc94262af
 
 The matched verification discarded an actual restriction when it saw that a different actor retained the power. It also lost operations when an extractor selected the right numbered clause but copied a paraphrase or concatenated multiple clauses in the quotation field. The newer linked-operations profile searches grants and exclusions in separate requests, reconstructs tightly joined provisions by exact offsets, and checks each proposed effect without the proposed direction. When a selected quotation cannot be located, its numbered source item is a bounded candidate that still requires independent verification. A verified operative quotation retains the source clause where the other direction is outside it. Native document reports list verified governing clauses separately with their original locations and the operative quotation they support. Only operative quotations count as directional evidence. Independent work on defeasible scope parsing similarly reports that a model can locate the relevant clauses while attaching an exception to the wrong rule. [Chen et al., From Statute to Control Flow](https://arxiv.org/abs/2606.08932)
 
+### Independent paired round 5
+
+Revision `3ae0a4c` distinguishes a bounded departure from a rule, which can use negative wording, from a bar on taking that departure. On the disclosed round 4 material it matched all 57 judgments, including six mixed provisions, and all 57 replayed. Using the adjudicated evidence alternatives from the paired study, its citations grounded 36/43 decisive judgments versus 31/43 for the checked 27B. The first-annotator-only diagnostic yielded 14/43 and 7/43. These development diagnostics preserve the original round 4 scores.
+
+The builder froze revision `3ae0a4c` before inference on 71 new judgments across 18 passages from 17 primary sources. Two separate AI annotations agreed on 64/71 (κ = 0.8364). The reference was independently adjudicated before inference and scored once. All 142 predictions replayed, including one unavailable 27B result.
+
+| Measure | 35B linked operations | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 59/71 | 55/71 | Reported |
+| Decisive recall | 41/49 | 37/49 | ≥90% |
+| Wrong firm findings | 6/47 | 7/44 | ≤2% |
+| Correct not-stated findings | 18/21 | 18/24 | ≥95% |
+| Review | 3/71 | 2/71 | ≤10% |
+| Exact quotations | 176/176 | 206/206 | 100% |
+| Grounded decisive readings | 25/49 | 22/49 | Reported |
+| Mixed recall | 4/6 | 5/6 | Reported |
+
+The 35B alone solved seven judgments, the 27B alone solved three and both solved 52. The observed paired gain was 5.6 percentage points, with a document-cluster sensitivity interval of −2.94 to +14.08 points. The 35B overlooked two exclusions, added an unsupported opposite direction, inverted the direction of one bounded departure, and read two unresolved passages as explicit. The two overlooked exclusions bypassed the additional search because an earlier stage returned a one-sided answer outside the audited component list. The linked reader now searches the missing direction on any component. The focused regression exercise passes. The coverage change has no fresh accuracy result yet.
+
+Inference and replay on this workstation took about 57 minutes for the 35B and 4 minutes for the 27B. The 35B failed D1 and the 27B remains the PC default. Fresh default-route smoke tests of the staged `c8e90d4` build were deferred when the owner needed the GPU. That build's Windows gate ran 1,086 tests with 1,084 passes and two Windows symlink skips, and the reports reproduced exactly.
+
+Reader freeze SHA-256 `45865956255e9cbab23b3cf1d6cd278c47e2c059f5632c3bc30eb48a72a1224f`, paired prediction seal `a032ae7cba47192ea03ef55291be383083c73775f05a6e7016340b3b9b6d62be` and adjudicated result `4875cec4d58263355c19c9dd692b4e6965678007ee96861198d804ad34cdd59a`.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat

@@ -19,6 +19,8 @@ INLINE_PROVISION = re.compile(r"[.!?](?:\[\d{1,4}/\d{4}\])?(?=\(\d{1,3}[A-Z]?\)(
 LINKED_CLAUSE = re.compile(r",\s+(?=(?:but|except|unless|whereas|which|while)\b)", re.IGNORECASE)
 EFFECTS = {"GRANTS": "EXPLICIT", "REMOVES": "CONTRARY"}
 RELATIONS = (*EFFECTS, "OTHER", "NEEDS_SOURCE")
+SEARCHES = {"GRANTS": "Explicit operation that supplies the function in a stated case.",
+            "REMOVES": "Operative words that expressly withhold the same function in a stated case."}
 
 # Resolve boundaries between the component and adjacent operations before the source is read.
 FOCUS = {
@@ -235,6 +237,11 @@ def select_checked(previous, proposed, decisions, passage, source, spans, *, aud
             "reader_reason": cause or typed.VERIFIED_REASONS.get(label, "The source leaves the operation unresolved.")}
 
 
+def directions_to_search(label, *, audit):
+    """Search the missing direction even when the first reading has verified evidence."""
+    return {role: question for role, question in SEARCHES.items() if audit or EFFECTS[role] != label}
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
     identity = backend.identity()
     result = matched.read_with_backend(path, component, backend, first, last, span=span)
@@ -244,8 +251,6 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     audit = (component in FOCUS or prior["label"] == "MIXED"
              or (prior["label"] in ("EXPLICIT", "CONTRARY")
                  and result.get("matched_provisions", {}).get("prior_reading", {}).get("label") == "MIXED"))
-    if not audit and prior["label"] not in ("UNRESOLVED", "REVIEW"):
-        return result
     text, passage, source = reader.read_passage(path, first, last, span=span)
     if source != result["source"]:
         raise ValueError("The source changed while checking linked operations.")
@@ -258,8 +263,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
                                             f"Removes it: {function['rules_it_out']}.",
                                             f"Neighbouring wording: {function['only_neighbours']}.")).strip()
     requests, usage, proposed = [], [], {}
-    searches = {"GRANTS": "Explicit operation that supplies the function in a stated case.",
-                "REMOVES": "Operative words that expressly withhold the same function in a stated case."}
+    searches = directions_to_search(prior["label"], audit=audit)
     for role, target in searches.items():
         request = operation_request(items, function, rule, context, target)
         answer, tokens = operative.read_answer(backend, request)

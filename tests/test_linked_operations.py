@@ -1,5 +1,7 @@
 """Check source linkage, opposite effects and exact context witnesses."""
+import json
 import unittest
+from unittest.mock import Mock, patch
 
 from scripts import laif_linked_operations as linked
 from scripts import laif_provision_cases as cases
@@ -18,6 +20,13 @@ class LinkedOperationTests(unittest.TestCase):
         spans = linked.spans_for(text)
         self.assertEqual([text[a:b] for a, b in spans],
                          ["The inspector cannot revise the record, ", "which the panel may amend."])
+
+    def test_all_one_sided_findings_search_the_missing_direction(self):
+        self.assertEqual(set(linked.directions_to_search("EXPLICIT", audit=False)), {"REMOVES"})
+        self.assertEqual(set(linked.directions_to_search("CONTRARY", audit=False)), {"GRANTS"})
+        for label in ("UNRESOLVED", "REVIEW", "MIXED"):
+            self.assertEqual(set(linked.directions_to_search(label, audit=False)), {"GRANTS", "REMOVES"})
+        self.assertEqual(set(linked.directions_to_search("EXPLICIT", audit=True)), {"GRANTS", "REMOVES"})
 
     def setUp(self):
         self.text = ("On receiving a permitted application, the central panel shall:\n"
@@ -71,3 +80,24 @@ class LinkedOperationTests(unittest.TestCase):
         self.assertEqual(report["label"], "MIXED")
         self.assertEqual([w["direction"] for w in report["witnesses"]], ["EXPLICIT", "CONTRARY"])
         self.assertTrue(linked.matched.has_separate_directions(report["witnesses"]))
+
+    def test_reader_checks_an_earlier_one_sided_answer_without_a_specific_scope_rule(self):
+        text = ("An operator must review live performance against actual outcomes. "
+                "Simulation-only pilots are expressly exempt from live performance review.")
+        spans = linked.spans_for(text)
+        grant = cases.source_witness(1, text[slice(*spans[0])], "EXPLICIT", text, self.source, spans)
+        earlier = {"source": self.source, "reading": {"label": "EXPLICIT", "witnesses": [grant]},
+                   "method": {"request_sha256": "before", "system_prompt_sha256": "before"}, "usage": {}}
+        omission = text[slice(*spans[1])]
+        inventory = {"operations": [{"item": 2, "words": omission, "linked_items": [1],
+                                     "actor_operation_scope": "Pilots are exempt."}]}
+        verifier = {"operation_1": {"relation": "REMOVES", "scope": "The exemption is explicit.",
+                                    "context_items": [1]}}
+        with (patch.object(linked.matched, "read_with_backend", return_value=earlier),
+              patch.object(linked.reader, "read_passage", return_value=(text, text, self.source)),
+              patch.object(linked.effects, "source_context", return_value=([], {})),
+              patch.object(linked.operative, "read_answer", side_effect=[(inventory, {}), (verifier, {})]) as ask):
+            result = linked.read_with_backend("source.txt", "A.2.1", Mock())
+        self.assertEqual(result["reading"]["label"], "MIXED")
+        first = json.loads(ask.call_args_list[0].args[1]["prompt"])
+        self.assertEqual(first["requested_effect"], linked.SEARCHES["REMOVES"])
