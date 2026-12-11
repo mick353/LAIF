@@ -4,6 +4,7 @@ from pathlib import Path
 
 from scripts import laif_claim_object as checked
 from scripts import laif_denial_audit as scope
+from scripts import laif_fact_scope as facts
 from scripts import laif_independent_scope as independent
 from scripts import laif_local_read as reader
 from scripts import laif_model_backend as models
@@ -13,12 +14,26 @@ from scripts import laif_sentence_read as segments
 
 PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
+PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL}
+READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
+           facts.CASE_PROTOCOL: facts.read_cases}
+# The preceding study's v1 windows can still be reconstructed exactly.
+ORIGINAL_SCOPE_FINGERPRINT = "f9935205f1753e80d619e039aedbd92d58b05d1962eb8301a73f42d146ec7ed9"
 
 
-def fingerprint():
+def fingerprint(protocol=PROTOCOL):
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
+    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL):
+        modules += (facts,)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
+
+
+def verify_fingerprint(protocol, digest):
+    if digest == fingerprint(protocol):
+        return
+    if protocol != PROTOCOL or digest != ORIGINAL_SCOPE_FINGERPRINT:
+        raise ValueError("Unsupported source-checked reader fingerprint.")
 
 
 def validate_identity(identity):
@@ -72,9 +87,9 @@ def selection(row):
     return {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
 
 
-def read(path, component, row, backend):
+def read(path, component, row, backend, protocol=PROTOCOL):
     recording = WindowRecording(backend)
-    result = scope.read_combined(path, component, recording, row["start_line"], row["end_line"], **selection(row))
+    result = READERS[protocol](path, component, recording, row["start_line"], row["end_line"], **selection(row))
     return {**result, "sealed_model_calls": list(recording.records.values())}
 
 
@@ -90,7 +105,7 @@ def verify(receipt, path, row, method):
             raise ValueError(f"The checked-scope model archive differs from the planned {key}.")
     if reader.runtime_settings(identity) != reader.runtime_settings(method):
         raise ValueError("The checked-scope model archive differs from the planned runtime settings.")
-    expected = scope.read_combined(path, method["component_id"], replay, row["start_line"], row["end_line"], **selection(row))
+    expected = READERS[method["reading_protocol"]](path, method["component_id"], replay, row["start_line"], row["end_line"], **selection(row))
     if replay.used != replay.records.keys():
         raise ValueError("The checked-scope archive contains unused model calls.")
     expected["method"]["replayed"] = False

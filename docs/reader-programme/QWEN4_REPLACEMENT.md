@@ -128,9 +128,69 @@ runs establish operation through those commands. The interpretation error
 and the weaker aggregate score leave the dedicated preset unqualified
 for a PC default change.
 
+## Source facts and bounded local reasoning
+
+The isolated preset `qwen4-35b-a3b-laif-isolated` uses the same GGUF and
+16K text-only worker as the earlier dedicated preset. It disables prompt
+reuse, the RAM prompt cache, and context checkpoints. In the diagnostic
+probe, two of eight older-preset runs returned the correct distinction
+for the mediator passage, and six called it a direct denial. The
+isolated worker ran eight requests with zero cached tokens and gave
+the same incorrect denial each time. Cache isolation removed the
+variation observed in that probe. It did not cure the interpretation.
+
+The new source check requires a keyed answer for every cited claim, with
+a nonempty numbered location that overlaps the original source words.
+Before accepting a claim, it checks the relevant actor, action,
+object and condition. For example, a restriction on revising an assigned
+grade makes a different claim from a restriction on imposing a
+settlement. The case profile clarifies when an express release from a
+duty in a named circumstance supplies a contrary reading. Its preset
+caps thinking at 1,536 tokens and records explicit cache and budget
+flags in model identities.
+
+The pinned Qwen4 with low effort can give a final answer without a
+reasoning block. The reader records that fact without storing the
+reasoning text. It still checks the weights, output, source and token
+budget. Failed generations are sealed in their transcripts, so offline
+replay can reproduce the failure and a fresh live run can retry it.
+[Qwen model behavior](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control).
+
+| Reader | Round 1 | D | E | Correct on 89 | Wrong among firm on 89 | Transfer correct | Transfer wrong among firm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 27B checked, plain | 53/60 | 16/18 | 11/11 | 80/89 | 6/60 | 21/24 | 2/15 |
+| 35B earlier shared | 53/60 | 17/18 | 11/11 | 81/89 | 4/58 | 23/24 | 0/14 |
+| 35B dedicated, earlier profile | 51/60 | 15/18 | 10/11 | 76/89 | 5/56 | 24/24 | 0/15 |
+| 35B facts, isolated caches | 44/60 | 17/18 | 11/11 | 72/89 | 1/46 | 23/24 | 1/15 |
+| 35B case checks with bounded thinking | 46/60 | 18/18 | 11/11 | 75/89 | 1/49 | 24/24 | 0/15 |
+
+The bounded case run reproduced all 113 predictions exactly offline.
+It gave one incorrect firm reading out of 49 on the 89-question set,
+seven held for review and one unavailable. On the 60-question portion
+it recovered 29 of 42 decisive provisions. The plain checked 27B
+recovered 37 of 42. The remaining gap concerns finding real provisions.
+A separate recovery prompt aimed at that gap dropped the 60-question
+score from 46 to 45 and added a wrong firm answer. That profile stays
+outside the candidate.
+
+Three fresh standalone readings of the mediator passage agreed with the
+correct batch answer. Both model responses in each standalone reading
+matched the batch byte for byte. The existing-grade control remained
+a genuine denial. The normal scan reused its verified checkpoint
+without any new model calls. The native Word run and consultation
+replayed byte for byte. The previous version's Word bundle also replayed
+through the new code.
+
+Try the case profile on a selected PC passage by providing the original
+UTF-8 file with its governing clause in view.
+
+```powershell
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --component Q3.0 --reading-profile checked-source-cases --selection-only --model qwen4-35b-a3b-laif-isolated --local-effort low
+```
+
 ## 27B retirement
 
-The earlier shared 35B runs led the paired comparisons. The dedicated preset had five wrong firm calls in 56, above the programme’s 2% criterion. It remains an opt-in research preset. The second evaluation round remains sealed.
+The bounded case profile correctly read all 53 questions in D, E and the transfer packet. Round 1 still misses the required decisive recall and precision. The 27B remains the PC default and the second evaluation round remains sealed.
 
 The live tests cover the optional paths in the research branch. Before moving the application default, resolve the interpretation and repeatability gap, qualify a revised profile on the development and transfer sets, and verify it on the integrated release. The [whole-document research PR](https://github.com/mick353/LAIF/pull/223) records the earlier scanner and checkpoint design.
 

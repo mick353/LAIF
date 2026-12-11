@@ -150,6 +150,7 @@ PINNED_WEIGHTS = {
     "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
     "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
     "qwen4-35b-a3b-laif": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
+    "qwen4-35b-a3b-laif-isolated": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
 }
 
 
@@ -197,6 +198,20 @@ def router_worker_settings(args, model, *, require_explicit=False):
             raise BackendError(f"No value for {flag}.")
         value = args[i]
         settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
+    # Older presets omitted these flags. Preserve their existing identity.
+    tuning_flags = ("cache-ram", "swa-checkpoints", "ctx-checkpoints", "batch-size", "ubatch-size", "reasoning-budget")
+    for name in tuning_flags:
+        flag = "--" + name
+        if flag in args:
+            index = args.index(flag) + 1
+            if args.count(flag) != 1 or index >= len(args) or not args[index].lstrip("-").isdigit():
+                raise BackendError(f"Missing or invalid router tuning flag {flag}.")
+            settings[name] = args[index]
+    prompt_cache = [value for value in ("--cache-prompt", "--no-cache-prompt") if value in args]
+    if len(prompt_cache) > 1 or (prompt_cache and args.count(prompt_cache[0]) != 1):
+        raise BackendError("The router advertised conflicting prompt-cache flags.")
+    if prompt_cache:
+        settings["cache-prompt"] = prompt_cache[0] == "--cache-prompt"
     if settings["alias"] is not None and settings["alias"] != model:
         raise BackendError("The model worker alias differs from the requested preset.")
     settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
@@ -304,6 +319,8 @@ class LocalServerBackend:
             ident["options"]["local_thinking"] = self.effort
             if self.effort != "off":
                 ident["options"]["minimum_generation_budget"] = 4096
+                if self.model == "qwen4-35b-a3b-laif-isolated" and self.effort == "low":
+                    ident["options"]["direct_answer_allowed"] = True
             template = props.get("chat_template")
             if isinstance(template, str):
                 ident["chat_template_sha256"] = sha(template.encode("utf-8"))
@@ -341,7 +358,9 @@ class LocalServerBackend:
         if choice.get("finish_reason") != "stop" or not isinstance(content, str):
             raise BackendError("The model did not finish the requested generation normally.")
         reasoning = message.get("reasoning_content")
-        if thinking and not (isinstance(reasoning, str) and reasoning.strip()):
+        reasoning_observed = isinstance(reasoning, str) and bool(reasoning.strip())
+        direct_answer_allowed = ident["options"].get("direct_answer_allowed", False)
+        if thinking and not reasoning_observed and not direct_answer_allowed:
             raise BackendError("The model returned no indication of the requested reasoning.")
         if ident["runtime"] == "llama.cpp":
             if not thinking and isinstance(reasoning, str) and reasoning.strip():
@@ -353,8 +372,11 @@ class LocalServerBackend:
                 raise BackendError("The token counts do not fit the requested input and reserved answer context.")
             self.identity()  # Recheck routed file, build and effective context after the answer.
         usage = response.get("usage") or {}
-        return {"text": content, "finish": "stop",
-                "usage": {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}}
+        token_counts = {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
+        if direct_answer_allowed:
+            # The pinned Qwen4 template can answer a simple request without a reasoning block.
+            token_counts["reasoning_observed"] = reasoning_observed
+        return {"text": content, "finish": "stop", "usage": token_counts}
 
 
 class ReplayBackend:
@@ -401,7 +423,10 @@ class ReplayBackend:
         rec = self.records.get(key)
         if rec is None:
             raise BackendError("No sealed reading record exists for this exact request.")
-        return rec["response"]
+        response = rec["response"]
+        if "backend_error" in response:
+            raise BackendError(response["backend_error"])
+        return response
 
 
 def _request(identity, system, prompt, schema, max_tokens):
@@ -432,11 +457,18 @@ class RecordingBackend:
 
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         ident = self.inner.identity()
-        response = self.inner.generate(system, prompt, schema, max_tokens)
-        record = seal_response(ident, system, prompt, schema, max_tokens, response)
+        try:
+            response = self.inner.generate(system, prompt, schema, max_tokens)
+        except BackendError as exc:
+            self._record(ident, system, prompt, schema, max_tokens, {"backend_error": str(exc)})
+            raise
+        self._record(ident, system, prompt, schema, max_tokens, response)
+        return response
+
+    def _record(self, identity, system, prompt, schema, max_tokens, response):
+        record = seal_response(identity, system, prompt, schema, max_tokens, response)
         with self.path.open("ab") as stream:
             stream.write(canonical(record) + b"\n")
-        return response
 
 
 class ReuseLocalAnswers:
@@ -455,6 +487,8 @@ class ReuseLocalAnswers:
             if identity != self.pinned:
                 raise BackendError("Saved records use a different model identity or runtime.")
             for digest, rec in saved.records.items():
+                if "backend_error" in rec["response"]:
+                    continue  # A new live run must be able to retry an earlier failure.
                 if digest in self.answers and self.answers[digest] != rec["response"]:
                     raise BackendError("Saved records disagree on an identical model request.")
                 self.answers[digest] = rec["response"]

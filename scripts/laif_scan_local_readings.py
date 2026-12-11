@@ -20,7 +20,7 @@ from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
-READING_PROFILES = {**reader.READING_PROFILES, scope.PROFILE: scope.PROTOCOL}
+READING_PROFILES = {**reader.READING_PROFILES, **scope.PROFILES}
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
 LIMITS = [
@@ -238,7 +238,7 @@ def unread_ranges(windows, offsets):
 
 
 def verify_request(receipt, row, text, source, method, *, path=None):
-    if method.get("reading_protocol") == scope.PROTOCOL:
+    if method.get("reading_protocol") in scope.READERS:
         scope.verify(receipt, path, row, method)
         return
     verify_receipt(receipt, row, text, source, method)
@@ -290,11 +290,11 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = LocalServerBackend(DEFAULT_BASE_URL, model, options=options)
-    if protocol == scope.PROTOCOL and (backend is None or backend.kind != "local-server"):
+    if protocol in scope.READERS and (backend is None or backend.kind != "local-server"):
         raise ValueError("Checked scope requires a local llama-server backend.")
     if backend is not None:
         identity = backend.identity()
-        if protocol == scope.PROTOCOL:
+        if protocol in scope.READERS:
             scope.validate_identity(identity)
         model = identity["model"]
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
@@ -313,8 +313,8 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
               "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
               "scanner_sha256": sha256_file(Path(__file__))}
-    if protocol == scope.PROTOCOL:
-        method["scope_profile_sha256"] = scope.fingerprint()
+    if protocol in scope.READERS:
+        method["scope_profile_sha256"] = scope.fingerprint(protocol)
     else:
         method.update(system_prompt_sha256=reader.sha(reader.instruction_for(protocol).encode()),
                       answer_schema_sha256=reader.sha(reader.encoded(reader.SCHEMA)))
@@ -419,8 +419,8 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             progress(row, len(windows), "reading")
         try:
             extra = {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
-            if protocol == scope.PROTOCOL:
-                receipt = scope.read(path, component, row, backend)
+            if protocol in scope.READERS:
+                receipt = scope.read(path, component, row, backend, protocol)
             elif backend is not None:
                 receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol, **extra)
             else:
@@ -446,7 +446,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             raise IdentityError("Original source bytes changed during the scan.")
         if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
             raise IdentityError("Reader or scanner code changed during the scan.")
-        if protocol == scope.PROTOCOL and scope.fingerprint() != method["scope_profile_sha256"]:
+        if protocol in scope.READERS and scope.fingerprint(protocol) != method["scope_profile_sha256"]:
             raise IdentityError("The checked-scope reader changed during the scan.")
         if pinned is not None and (_pinned(backend) if backend is not None else runtime_identity(port, model)) != pinned:
             raise IdentityError("Installed model digest or runtime version changed during the scan.")
@@ -497,7 +497,7 @@ def main(argv=None):
     try:
         args.port = laif_model_backend.legacy_port(args)
         protocol = READING_PROFILES[args.reading_profile]
-        if protocol == scope.PROTOCOL and (args.backend != "server" or args.records is not None):
+        if protocol in scope.READERS and (args.backend != "server" or args.records is not None):
             raise ValueError("Checked scope uses llama-server and stores sealed responses in each scan window. Omit --records.")
         if os.path.lexists(args.output):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")

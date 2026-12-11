@@ -209,6 +209,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Handoff log
 
+11 December 2026, Codex. The bounded 35B source-case reader scored 18/18 on D, 11/11 on E and 24/24 on the transfer packet. It scored 46/60 on published round 1. Fresh mediator readings agreed with the corrected batch result. Source-fact validation, local failure replay and cache-isolated settings are in the [replacement record](QWEN4_REPLACEMENT.md#source-facts-and-bounded-local-reasoning).
+
 11 December 2026, Codex. The dedicated text-only 35B preset and source-sealed scan and document commands passed the live workstation route checks. The 35B scored 76/89 on the published development questions and 24/24 on the separate transfer set. Repeat inference still differed on the mediator question. [Settings, differences and remaining work](QWEN4_REPLACEMENT.md#dedicated-preset-and-workstation-trial).
 
 11 December 2026, Codex. Evaluated the 35B checked scope profile and saved the
