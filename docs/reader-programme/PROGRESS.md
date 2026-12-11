@@ -31,6 +31,7 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P1 PDF consult coverage | Codex | New PDF consult plans identify textless pages with possible visible content. Incomplete reports retain exact findings from extracted pages for review. Blank pages and pre-existing consult archives replay under their respective plans. OCR and mixed image/text page coverage remain open. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
 | P1 Word table reading | Codex | New local consult sessions carry native row and cell locations into requests beside the exact text. In the offline regression, two matrices with identical extracted text now produce distinguishable requests. Archived consult sessions replay with their original requests. Live model accuracy for Word matrices is pending. |
@@ -179,6 +180,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. PDF consult coverage now distinguishes a blank page from a page with a visible drawing and no extractable text. A model response citing page 1 retains its exact quotation and location in both cases. The report marks scope incomplete and withholds the document-level finding for the drawing case. Offline replay reproduced both new reports and an earlier-format report. No OCR was run.
 
 11 December 2026, Codex. The local consult reader now receives the stored Word cell position for each table quotation. Moving a permission between two columns changed the new model request while preserving text and quote offsets. The regression checked prior-format and current offline replay. A live Word-matrix accuracy check and rendered interpretation of merged cells remain open.
 

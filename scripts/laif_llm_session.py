@@ -13,6 +13,7 @@ from pathlib import Path
 from scripts import laif_local_read as reader
 from scripts.laif_llm_word_tables import PROTOCOL as WORD_TABLE_PROTOCOL, WordTableLocations
 from scripts.laif_scan_local_readings import runtime_identity
+from scripts.laif_pdf_reading_coverage import PLAN_KEY as PDF_COVERAGE_KEY, unread_pages
 
 OPTIONS = {"num_ctx": 16384, "num_predict": 900, "temperature": 0, "seed": 42}
 TEMPLATE_ALLOWANCE = 768
@@ -155,7 +156,7 @@ def _answer(response, model, options, budget, context, validate):
 
 class Session:
     def __init__(self, folder, manifest, model, port, gpu_layers, components, *, offline=False,
-                 passage_bytes=10500, method=None, backend=None):
+                 passage_bytes=10500, method=None, backend=None, original=None):
         self.folder = Path(folder)
         self.offline = offline
         self.port = port
@@ -212,6 +213,11 @@ class Session:
                 self.plan["citation_recovery"] = True
             if table_protocol is not None:
                 self.plan["word_table_locations"] = table_protocol
+            if saved is not None and PDF_COVERAGE_KEY in saved:
+                self.plan[PDF_COVERAGE_KEY] = saved[PDF_COVERAGE_KEY]
+            elif (saved is None and original is not None and original.suffix.lower() == ".pdf"
+                  and any(unit["start"] is None for unit in manifest["units"])):
+                self.plan[PDF_COVERAGE_KEY] = unread_pages(original, manifest)
             if saved is None:
                 if (self.folder / "session-calls").exists() or (self.folder / "session-rejections").exists():
                     raise ValueError("Call records exist without their original session plan.")

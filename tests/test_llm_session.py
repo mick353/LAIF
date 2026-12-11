@@ -1,4 +1,5 @@
 """Session integrity, generation boundaries and offline replay without a model."""
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -8,10 +9,10 @@ from unittest.mock import patch
 from scripts import laif_llm_session as session
 from scripts import laif_llm_mechanism_check as mechanism
 from scripts.laif_llm_citation_ids import units
-from scripts.laif_llm_review import prompt, review
+from scripts.laif_llm_review import display, prompt, review
 from scripts.laif_reading_structure import source
 from scripts import laif_local_read as reader
-from tests.test_located_reading_source import docx, paragraph
+from tests.test_located_reading_source import docx, paragraph, pdf
 
 
 class LocalRuntime:
@@ -68,6 +69,57 @@ class SessionTests(unittest.TestCase):
         if data["answer"] != "yes":
             raise ValueError("Unrecognised reading")
         return ["accepted", data["answer"]]
+
+    @unittest.skipUnless(importlib.util.find_spec("pypdf") or importlib.util.find_spec("PyPDF2"),
+                         "PDF backend unavailable")
+    def test_pdf_coverage_preserves_local_evidence_and_historical_replay(self):
+        quote = "The reviewer must explain the decision to the applicant."
+
+        def transport(port, endpoint, payload=None):
+            if endpoint == "generate":
+                request = json.loads(payload["prompt"])
+                answer = {"label": "EXPLICIT", "reason": "The supplied text states a duty.",
+                          "evidence": [{"passage": 1, "quote": quote, "direction": "EXPLICIT"}]}
+                if "first_reading" in request:
+                    answer["verdict"] = "AGREES"
+                self.runtime.response["response"] = json.dumps(answer)
+            return self.runtime(port, endpoint, payload)
+
+        self.network.side_effect = transport
+        root = self.folder.parent
+        archive = []
+        for drawn in (False, True):
+            original = root / f"case-{drawn}.pdf"
+            folder = root / f"reading-{drawn}"
+            pdf(original, unread_second_page=drawn)
+            result = review(original, folder, self.runtime.model, 11434, 0, ["Q3.0"], passage_bytes=1024)
+            self.assertEqual(result["source_units_without_text"], ["Page 2"])
+            self.assertEqual(result["unread_pdf_pages"], ["Page 2"] if drawn else [])
+            row, = result["components"]
+            proof, = row["proposal"]["evidence"]
+            self.assertEqual((proof["quote"], proof["locations"]), (quote, ["Page 1"]))
+            if drawn:
+                self.assertEqual(result["status"], "INCOMPLETE_READING")
+                self.assertEqual(row["status"], "SOURCE_INCOMPLETE")
+                self.assertNotIn("provisional_label", row)
+                self.assertIn("First reading of extracted pages", display(result))
+            else:
+                self.assertEqual(result["status"], "REQUESTED_REVIEW_COMPLETED")
+                self.assertEqual(row["provisional_label"], "EXPLICIT")
+            archive.append((original, folder, result))
+
+        self.folder = root / "legacy-reader"
+        original = root / "case-True.pdf"
+        _, self.manifest = source(original)
+        self.live(passage_bytes=1024)  # An archived plan without the PDF coverage key.
+        legacy = review(original, self.folder, self.runtime.model, 11434, 0, ["Q3.0"], passage_bytes=1024)
+        self.assertEqual(legacy["status"], "REQUESTED_REVIEW_COMPLETED")
+        self.assertNotIn("unread_pdf_pages", legacy)
+        archive.append((original, self.folder, legacy))
+
+        self.network.side_effect = AssertionError("Network used during replay")
+        for original, folder, expected in archive:
+            self.assertEqual(review(original, folder, offline=True), expected)
 
     def ask(self, s, **changes):
         return s.ask("Q3.0-read", {**self.payload(s), **changes}, self.validate)
