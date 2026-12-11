@@ -312,8 +312,8 @@ def read_typed(path, component, backend, first=None, last=None):
 
 
 
-def read_answer(backend, request: dict, *, max_tokens=sentences.MAX_ANSWER_TOKENS) -> tuple[dict, dict]:
-    reply = backend.generate(request["system"], request["prompt"], request["schema"], max_tokens)
+def read_answer(backend, request: dict) -> tuple[dict, dict]:
+    reply = backend.generate(request["system"], request["prompt"], request["schema"], sentences.MAX_ANSWER_TOKENS)
     if reply.get("finish") != "stop" or not isinstance(reply.get("text"), str):
         raise BackendError("The model did not finish operative evidence selection.")
     return json.loads(reply["text"]), reply.get("usage", {})

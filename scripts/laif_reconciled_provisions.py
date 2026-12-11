@@ -1,7 +1,9 @@
 """Discover operative cases and independently verify their effect and scope."""
 
 from pathlib import Path
+import json
 
+from scripts import laif_final_scope as typed
 from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
 from scripts import laif_model_backend as models
@@ -13,7 +15,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "reconciled-provisions"
-PROTOCOL = "reconciled-provisions-v4"
+PROTOCOL = "reconciled-provisions-v5"
 MAX_CASES = 8
 MAX_CITATIONS = 12
 MAX_OUTPUT_TOKENS = 2300
@@ -117,6 +119,41 @@ def select(proposals, checks, items, passage, source, spans):
     return reading
 
 
+def anchor(witness):
+    return tuple(witness.get("operative_offsets", (witness["start_offset"], witness["end_offset"])))
+
+
+def reconcile_checked(discovered, earlier):
+    """Keep separately verified cases and defer a collision on the same operative words."""
+    if earlier["label"] not in {"EXPLICIT", "CONTRARY", "MIXED"} or not earlier["witnesses"]:
+        return discovered
+    witnesses = {(*effects.witness_key(w), *anchor(w)): w
+                 for reading in (earlier, discovered) for w in reading["witnesses"]}
+    support, contrary = [], []
+    for witness in witnesses.values():
+        (support if witness["direction"] == "EXPLICIT" else contrary).append(anchor(witness))
+    overlap = any(a < d and c < b for a, b in support for c, d in contrary)
+    if overlap:
+        label = "REVIEW"
+        cause = "The checked readings assign opposite effects to overlapping operative words."
+    else:
+        label = "MIXED" if support and contrary else "EXPLICIT" if support else "CONTRARY"
+        cause = None
+    contexts = {(effects.witness_key(w), tuple(w["supports_operation"])): w
+                for reading in (earlier, discovered) for w in reading.get("supporting_context", [])}
+    result = {**discovered, "label": label, "witnesses": list(witnesses.values()),
+              "supporting_context": list(contexts.values()), "review_cause": cause,
+              "reader_reason": cause or typed.VERIFIED_REASONS[label]}
+    return result
+
+
+def read_answer(backend, request):
+    reply = backend.generate(request["system"], request["prompt"], request["schema"], MAX_OUTPUT_TOKENS)
+    if reply.get("finish") != "stop" or not isinstance(reply.get("text"), str):
+        raise models.BackendError("The model did not finish checking the operative cases.")
+    return json.loads(reply["text"]), reply.get("usage", {})
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
     text, passage, source = reader.read_passage(path, first, last, span=span)
     identity = backend.identity()
@@ -136,7 +173,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     discovery = {"system": DISCOVER, "prompt": reader.encoded({**data, "search_leads":
                  search_leads(inputs, passage, source, spans)}).decode(), "schema": cases.object_fields({
                      "cases": {"type": "array", "items": proposal_fields, "maxItems": MAX_CASES}})}
-    found, discovery_tokens = operative.read_answer(backend, discovery, max_tokens=MAX_OUTPUT_TOKENS)
+    found, discovery_tokens = read_answer(backend, discovery)
     proposals = discover(found, passage, source, spans)
     requests, usage, checks = [discovery], [discovery_tokens], {}
     if proposals:
@@ -147,10 +184,11 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
                                       "citations": citations})
         check = {"system": CHECK, "prompt": reader.encoded({**data, "hypotheses": hypotheses}).decode(),
                  "schema": cases.object_fields(dict.fromkeys(proposals, fields))}
-        checks, check_tokens = operative.read_answer(backend, check, max_tokens=MAX_OUTPUT_TOKENS)
+        checks, check_tokens = read_answer(backend, check)
         requests.append(check)
         usage.append(check_tokens)
     reading = select(proposals, checks, items, passage, source, spans)
+    reading = reconcile_checked(reading, inputs[-1]["reading"])
     reading["supporting_context"].extend(references.governing_references(passage, source, reading))
     if backend.identity() != identity:
         raise models.BackendError("The model identity changed during the case verification.")

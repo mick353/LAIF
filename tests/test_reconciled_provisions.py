@@ -67,3 +67,25 @@ class ReconciledProvisionTests(unittest.TestCase):
                                "case_4": self.proof("NEEDS_SOURCE", [4], False)})
         self.assertEqual(reading["label"], "EXPLICIT")
         self.assertEqual(reading["source_gaps"][0]["item"], 4)
+
+    def test_dropped_case_remains_when_a_separate_check_established_it(self):
+        reading = self.select({"case_1": self.proof("GRANTS", [1]),
+                               "case_2": self.proof("OTHER", [2], False),
+                               "case_3": self.proof("OTHER", [3], False)})
+        earlier = self.select({"case_1": self.proof("OTHER", [1], False),
+                               "case_2": self.proof("REMOVES", [2, 4]),
+                               "case_3": self.proof("OTHER", [3], False)})
+        result = provisions.reconcile_checked(reading, earlier)
+        self.assertEqual(result["label"], "MIXED")
+        self.assertEqual({w["exact_quote"] for w in result["witnesses"]}, set(self.parts[:2]))
+        self.assertEqual(result["supporting_context"][0]["exact_quote"], self.parts[3])
+
+    def test_overlap_between_checked_operations_requires_review(self):
+        reading = self.select({"case_1": self.proof("GRANTS", [1]),
+                               "case_2": self.proof("OTHER", [2], False),
+                               "case_3": self.proof("OTHER", [3], False)})
+        disputed = {**reading["witnesses"][0], "direction": "CONTRARY"}
+        earlier = {"label": "CONTRARY", "witnesses": [disputed]}
+        result = provisions.reconcile_checked(reading, earlier)
+        self.assertEqual(result["label"], "REVIEW")
+        self.assertTrue(result["review_cause"])
