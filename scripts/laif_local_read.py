@@ -358,6 +358,7 @@ def main():
         laif_denial_audit.COMBINED_PROFILE: laif_denial_audit.read_combined,
         laif_fact_scope.PROFILE: laif_fact_scope.read_with_backend,
         laif_fact_scope.CASE_PROFILE: laif_fact_scope.read_cases,
+        laif_fact_scope.ANCHORED_CASE_PROFILE: laif_fact_scope.read_anchored_cases,
     }
     evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence", *checked_readers)
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",

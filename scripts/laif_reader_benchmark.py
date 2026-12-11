@@ -49,6 +49,7 @@ PROFILES[denial_audit.PROFILE] = denial_audit.read_with_backend
 PROFILES[denial_audit.COMBINED_PROFILE] = denial_audit.read_combined
 PROFILES[fact_scope.PROFILE] = fact_scope.read_with_backend
 PROFILES[fact_scope.CASE_PROFILE] = fact_scope.read_cases
+PROFILES[fact_scope.ANCHORED_CASE_PROFILE] = fact_scope.read_anchored_cases
 PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)

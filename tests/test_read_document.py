@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from scripts import laif_read_document as document
 from scripts import laif_local_read as reader
-from tests.test_located_reading_source import docx, paragraph
+from tests.test_located_reading_source import docx, paragraph, pdf
 from tests.test_scan_local_readings import GRANT, DENIAL, MODEL, LocalTransport
 
 
@@ -110,6 +110,27 @@ class WholeDocumentReading(unittest.TestCase):
         self.assertEqual(report["status"], "INCOMPLETE_READING")
         self.assertEqual(row["windows"]["window_status_counts"], {"read": 2, "withheld": 1})
         self.assertEqual(row["windows"]["ranges_without_completed_reading"][0]["start_line"], 2)
+
+    def test_new_plan_reports_a_pdf_with_a_page_without_text_as_incomplete(self):
+        self.original = self.root / "pages.pdf"
+        pdf(self.original, unread_second_page=True)
+        result = document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 80, 0,
+                              reader.ORIGINAL_PROTOCOL, long_line_policy=document.scanner.BOUNDARY_CONTEXT)
+        self.assertEqual(result["status"], "INCOMPLETE_READING")
+        self.assertEqual(result["requested_components_completed"], 0)
+        row = result["components"][0]
+        self.assertTrue(row["windows"]["all_windows_read"])
+        self.assertEqual(row["unavailable_original_pages"], ["Page 2"])
+        self.assertEqual(document.replay(self.original, self.folder), result)
+
+    def test_new_plan_distinguishes_an_empty_pdf_page_from_an_unread_page(self):
+        self.original = self.root / "pages.pdf"
+        pdf(self.original)
+        result = document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 80, 0,
+                              reader.ORIGINAL_PROTOCOL, long_line_policy=document.scanner.BOUNDARY_CONTEXT)
+        self.assertEqual(result["status"], "REQUESTED_SCOPE_READ")
+        self.assertEqual(result["inventory"]["original_units_without_text"], ["Page 2"])
+        self.assertNotIn("unavailable_original_pages", result["inventory"])
 
     def test_interrupted_refinement_retries_only_the_missing_child(self):
         self.original = self.root / "source.txt"

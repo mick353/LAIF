@@ -162,9 +162,10 @@ def bind_support(result):
 
 
 def read_with_backend(path, component, backend, first=None, last=None, *, apply_condition=False, context=False,
-                      recover_citation=False, bind_evidence=False, span=None):
+                      recover_citation=False, bind_evidence=False, span=None, allow_repeated_ids=False):
     identity = backend.identity()
-    result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context, span=span)
+    result = operative.read_with_backend(path, component, backend, first, last, resolve_mixed=True, context=context,
+                                         span=span, allow_repeated_ids=allow_repeated_ids)
     if backend.identity() != identity:
         raise BackendError("Model identity changed during the initial selection.")
     original = result["reading"]
