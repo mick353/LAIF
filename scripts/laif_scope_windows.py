@@ -11,6 +11,7 @@ from scripts import laif_independent_scope as independent
 from scripts import laif_local_read as reader
 from scripts import laif_model_backend as models
 from scripts import laif_operative_evidence as operative
+from scripts import laif_provision_cases as cases
 from scripts import laif_reading_structure as structure
 from scripts import laif_scope_proof as proof
 from scripts import laif_sentence_read as segments
@@ -20,10 +21,11 @@ PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
 PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
             facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL,
-            final_scope.PROFILE: final_scope.PROTOCOL}
+            final_scope.PROFILE: final_scope.PROTOCOL, cases.PROFILE: cases.PROTOCOL}
 READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
            facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases,
-           effects.PROTOCOL: effects.read_with_backend, final_scope.PROTOCOL: final_scope.read_with_backend}
+           effects.PROTOCOL: effects.read_with_backend, final_scope.PROTOCOL: final_scope.read_with_backend,
+           cases.PROTOCOL: cases.read_with_backend}
 # Older windows remain verifiable against their original reader requests.
 ORIGINAL_FACT_FINGERPRINT = "fd731560b2f1fc89f226b61bce2061e16762bc5fd43b937547dbba0a2a8fe70a"
 ANCHORED_FINGERPRINT = "0a0153a610fe1fe8a0fbc2a195cad3df48334e63df9609bc4da3035f41cc00c6"
@@ -33,24 +35,31 @@ ORIGINAL_FINGERPRINTS = {
         "54475214e0001c95b9bed4b1c65adbd0667426c4292eb2a83c6c9c1175ed91b9",
         "9412e20566c42f598f312463478a1b8a7e3a094acc5e2a912395c0bb06228f95",
         "e8fbef48692d1c91a92f2eead34a7a24168913ba55d6a22aa44e5e5675e590ee",
+        "d2b35f15f7bf499aded9c849e4de705a7b85a7ef73100897d6605df9721b3b12",
     },
     facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f",
-                     ANCHORED_FINGERPRINT},
+                     ANCHORED_FINGERPRINT, "e5d490150ff92190925699848de3e6905c34619c3479dd58e29244e5e1d56003"},
     facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f",
-                          ANCHORED_FINGERPRINT},
-    facts.ANCHORED_CASE_PROTOCOL: {"35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f", ANCHORED_FINGERPRINT},
-    effects.PROTOCOL: {"21d9f49358e02edc3eb37f95f751f38bd88c7048f9282d3b2a0e131f6259764b"},
+                          ANCHORED_FINGERPRINT, "e5d490150ff92190925699848de3e6905c34619c3479dd58e29244e5e1d56003"},
+    facts.ANCHORED_CASE_PROTOCOL: {"35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f",
+                                   ANCHORED_FINGERPRINT, "e5d490150ff92190925699848de3e6905c34619c3479dd58e29244e5e1d56003"},
+    effects.PROTOCOL: {"21d9f49358e02edc3eb37f95f751f38bd88c7048f9282d3b2a0e131f6259764b",
+                       "1f4786372814e6eebd9d48c2595b3fda9f8c266a97b6f5eaa884b4d1cc413064"},
+    final_scope.PROTOCOL: {"bd0af420cb07187489f9a85922dbbe84ce549995368da8b956b46c82f001ebc5"},
 }
 
 
 def fingerprint(protocol=PROTOCOL):
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
-    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL, effects.PROTOCOL, final_scope.PROTOCOL):
+    extended = (effects.PROTOCOL, final_scope.PROTOCOL, cases.PROTOCOL)
+    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL, *extended):
         modules += (facts,)
-    if protocol in (effects.PROTOCOL, final_scope.PROTOCOL):
+    if protocol in extended:
         modules += (effects, context, structure)
-    if protocol == final_scope.PROTOCOL:
+    if protocol in (final_scope.PROTOCOL, cases.PROTOCOL):
         modules += (final_scope,)
+    if protocol == cases.PROTOCOL:
+        modules += (cases, cases.guides)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
 
