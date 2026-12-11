@@ -125,7 +125,7 @@ def make_reading(source, component, backend, profile_name):
                 for r in completed for w in r["reading"]["witnesses"]}
     directions = {key[2] for key in findings}
     contested = any((*key[:2], "EXPLICIT") in findings and (*key[:2], "CONTRARY") in findings for key in findings)
-    if profile_name == bench.matched_provisions.PROFILE and len(directions) == 2:
+    if profile_name in (bench.matched_provisions.PROFILE, bench.linked_operations.PROFILE) and len(directions) == 2:
         contested |= not bench.matched_provisions.has_separate_directions(findings.values())
     label = ("REVIEW" if contested or any(r["reading"]["label"] == "REVIEW" for r in completed)
              else "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED"))

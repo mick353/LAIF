@@ -119,6 +119,10 @@ The 35B made one more correct judgment overall, with four candidate-only and thr
 
 Reader freeze SHA-256 `5e8c7741013ddf1cc519fc757803509fbb3b60b139a34846fc94262af8607d11`, paired prediction seal `515a66fd42b57993a8e86c8f80d848f586cd455155b88c7ce23b98b87df8b92c` and adjudicated result `fdd534a959b13ad49b5f9998375e5e4549fea9b3f8d278c193da1a688f98119d`. The next reserve contains 71 disjoint judgments from 17 primary documents. The builder has not opened it.
 
+### Checking operations and governing clauses
+
+The matched verification discarded an actual restriction when it saw that a different actor retained the power. It also lost operations when an extractor selected the right numbered clause but copied a paraphrase or concatenated multiple clauses in the quotation field. The newer linked-operations profile searches grants and exclusions in separate requests, reconstructs tightly joined provisions by exact offsets, and checks each proposed effect without the proposed direction. When a selected quotation cannot be located, its numbered source item is a bounded candidate that still requires independent verification. Verified governing context remains attached to the original evidence receipt. Only operative quotations count as directional evidence. This keeps the governing condition available without reporting it as a separate grant or exclusion. Independent work on defeasible scope parsing similarly reports that a model can locate the relevant clauses while attaching an exception to the wrong rule. [Chen et al., From Statute to Control Flow](https://arxiv.org/abs/2606.08932)
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat

@@ -50,6 +50,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
 | P6 rounds 4 and 5 | Reader builder and separate adjudicator | Round 4 independently scored the frozen matched-provisions 35B at 51/57 versus 50/57 for the 27B. The 35B found 4/6 mixed cases versus 6/6, and grounded 25/43 decisive cases versus 31/43. Both failed D1. The 71-judgment next reserve is annotated, adjudicated and sealed. The builder has not opened it. |
+| P2 linked operations | Codex | The optional profile asks separately which operative clauses supply and which expressly remove the function. Independent verification can select supporting clauses, which the receipt keeps distinct from operative evidence. Development comparisons on round 4 are in progress. |
 
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
@@ -220,6 +221,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. Separated source discovery by effect, preserved exact offsets when a publisher concatenates numbered provisions, and allowed the independent verifier to link original source clauses to a claim. An incomplete scope check is marked for review. The next paired reserve remains sealed.
 
 11 December 2026, Codex. The independent round 4 produced 51/57 exact matches for the matched-provisions 35B and 50/57 for the checked 27B. The 35B made three wrong firm judgments and omitted two mixed exclusions. It also lost six grounded findings relative to the 27B. Both miss D1. A separate 71-judgment reference is sealed for the next candidate.
 
