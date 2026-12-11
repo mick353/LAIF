@@ -38,6 +38,54 @@ After the temporary crossover presets were removed, the logon task restarted the
 
 The installed text-only preset is `qwen3.8-27b-q8_0-plain`. The normal fast 27B alias and both Qwen 4 aliases remain available. LAIF sends text to the loopback router and loads the verified GGUF at its independent model path. The existing Ollama installation and its model store were left for the owner to remove.
 
+## Verification of the default command, 11 December 2026
+
+With no model argument, the PC benchmark selected the pinned plain preset. The router reported f16 K/V, no speculation, no projector, flash attention on, one slot and 16,384 tokens. Requests used 8,192 tokens of context, seed 42, temperature zero and thinking off. Port 11434 refused IPv4 and IPv6 connections before and after the run. All eleven decisions and ordered quotations with their directions and offsets matched the archived Ollama run. Only the E02 and E11 explanations differed, as described above. The eleven predictions replayed offline and also matched the previous plain run byte for byte (SHA-256 `d7db047849dba846ec2c4a15123606c130d69c295ffae376ac63ffb0173bafbe`).
+
+## Additional model and prompt comparison, 11 December 2026
+
+The workstation ran 11 new component questions on six excerpts from two sections of the 2024 US Code. One internal annotator recorded the passage-level reference answers before inference. None of the six excerpts exactly matched an input from round 1, D or E after whitespace normalization. The reference packet SHA-256 was `1d87aef5e9224f8ffbf61d711d9e791a4511123c7835c4410b22a0758d928a97`. The sources were the [open meetings section](https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec552b.htm) and the [scope of judicial review section](https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap7-sec706.htm).
+
+| Reader | 27B correct | 35B correct | 27B unavailable | 35B unavailable |
+|---|---:|---:|---:|---:|
+| Standard | 8/11 | 6/11 | 0 | 1 |
+| Numbered sentence selection v5 | 7/11 | 7/11 | 0 | 2 |
+| Numbered sentence selection v6 | 7/11 | 8/11 | 0 | 0 |
+
+On the 35B, v5 accepted up to eight choices during validation but allowed more during generation. After v6 applied the existing bound to the generation schema, F01 moved from unavailable to review and F02 moved from unavailable to the correct unresolved answer. The other nine decisions were identical. Every 27B decision was identical between v5 and v6. All 66 predictions replayed byte for byte.
+
+These are results for the installed 27B plain and 35B shared presets with the respective reading methods. The same temperature, seed and thinking settings were requested. The weights, quantization, KV cache and speculation settings differed between models. The small single-annotator study supports retaining the standard 27B workstation default and continuing to evaluate the 35B with numbered selection. It supplies no independent or global accuracy estimate.
+
+## Installed 35B as an optional passage reader
+
+The PC passage command accepts the numbered evidence profile for either installed model. In this comparison, both models used temperature zero, seed 42, thinking off and their existing workstation presets. The standard-profile records were re-used from the prior comparison on these exact inputs. The numbered 35B and both research checked readers ran live. All new prediction files replayed byte for byte. The checked reader used draft revision `7237ece`. Its separate second reading checks the object of a proposed finding for supported components. [PC command and replay](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage) · [Research implementation](https://github.com/mick353/LAIF/pull/230).
+
+| Reader | Published round 1 (60) | D (18) | E (11) | Total correct | Correct with required source evidence, among 61 decisive references | Wrong among firm answers |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B standard | 31 | 12 | 8 | 51/89 | 30/61 | 10/41 |
+| 35B standard | 22 | 8 | 5 | 35/89 | 14/61 | 6/22 |
+| 35B numbered | 36 | 14 | 9 | 59/89 | 35/61 | 13/51 |
+| 27B checked (research) | 53 | 16 | 11 | 80/89 | 52/61 | 6/60 |
+| 35B checked (research) | 43 | 13 | 9 | 65/89 | 45/61 | 15/62 |
+
+The standard 27B returned unresolved on 47 questions, including 27 reference provisions. On those same questions the numbered 35B recovered 17 missed provisions, changed 2 previously correct answers to errors and made 5 wrong firm calls. The research checked 27B recovered 23 missed provisions, preserved every previously correct answer and made one wrong firm call. This retrospective comparison illustrates the effect of asking for a second opinion. These paired counts are exploratory evidence for review.
+
+On the separate 11 internally labelled questions from six US Code excerpts, the checked 27B and 35B each answered 10 correctly. The 27B missed a provision for human review. The 35B made one incorrect firm denial. The numbered 35B and standard 27B each scored 8/11 on those questions. These English development samples share sources and have been used for method development. A different 85-question transfer study had already recorded regressions for the checked reader. [Transfer results](https://github.com/mick353/LAIF/blob/7237ece99b3af44a95f9d07392eea289b6898975/docs/research/reader-functional-20261210/ABC_TRANSFER.md).
+
+## Qwen4 with thinking enabled
+
+The earlier two-model comparison used thinking off. This follow-up ran the pinned 35B Q4_K_M preset through llama.cpp b12977-1579b0254 with temperature zero, seed 42 and an 8,192-token reader context budget. The backend reserved up to 4,096 tokens for reasoning and the answer. A live probe verified that the router returned separate reasoning with thinking enabled and applied different low and high effort settings. Only the final responses and token counts were retained in the sealed runs. [Qwen4 effort settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control).
+
+| Checked reader at research revision `7237ece` | Published round 1 | D | E | Correct across the three sets | Correct with required evidence, among decisive references | Wrong among firm calls |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B plain, thinking off | 53/60 | 16/18 | 11/11 | 80/89 | 52/61 | 6/60 |
+| 35B, thinking off | 43/60 | 13/18 | 9/11 | 65/89 | 45/61 | 15/62 |
+| 35B, low thinking | 51/60 | 15/18 | 11/11 | 77/89 | 50/61 | 8/59 |
+
+The 35B with low thinking passed the registered criteria on E and missed them on round 1 and D. For example, it treated a mediator’s lack of power to impose a settlement as an express denial of power to revise an earlier decision. The 27B alone was correct on six questions. The 35B alone was correct on three. High thinking with the checked 35B on E gave 10/11 and one wrong firm decision out of eight. The released numbered 35B reader with low thinking gave 8/11 and two wrong firm decisions out of six on E. Across the 11 additional US Code questions, the checked 35B with low thinking scored 11/11, while both checked models with thinking off scored 10/11.
+
+All 122 new predictions replayed byte for byte. The 89 development questions are previously scored English material. The 11 additional questions share six source excerpts and one internally prepared reference. These measurements support low thinking as a 35B research setting. The 27B remains the workstation default. The second evaluation round remains sealed.
+
 ## Evaluation record
 
 Round 1 was already scored once. Its result and sealed inputs remain the historical record. Mick approved recording the runtime comparison as development evidence and freezing a qualifying llama.cpp reader prospectively before round 2 is opened.

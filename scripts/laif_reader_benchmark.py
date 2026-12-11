@@ -159,7 +159,7 @@ def main(argv=None) -> int:
     mb.add_arguments(ap)
     args = ap.parse_args(argv)
     try:
-        args.port = mb.legacy_port(args)
+        mb.resolve_backend_arguments(args)
     except ValueError as exc:
         ap.error(str(exc))
     if args.no_score and args.result:

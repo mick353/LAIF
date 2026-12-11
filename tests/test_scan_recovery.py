@@ -202,14 +202,9 @@ class ScanRecoveryTests(unittest.TestCase):
                 self.assertIn(b"reused verified reading", resumed.stderr)
                 after = json.loads(output.read_bytes())
                 self.assertEqual(after["processing_history"]["checkpoint_windows"], [1])
-                self.assertEqual(after["processing_history"]["new_model_windows"], [2, 3, 4, 5])
-                self.assertEqual(after["method"]["long_line_policy"], scanner.BOUNDARY_CONTEXT)
-                boundaries = after["windows"][3:]
-                self.assertTrue(all(w["boundary_context"] for w in boundaries))
-                text, _ = reader.read_source(self.source)
-                expected = Counter({GRANT: 1, DENIAL: 2, TAIL: 1})
-                expected.update(text[w["start_offset"]:w["end_offset"]].strip() for w in boundaries)
-                self.assertEqual(visits, expected)
+                self.assertEqual(after["processing_history"]["new_model_windows"], [2, 3])
+                self.assertEqual(after["method"]["long_line_policy"], scanner.CHARACTER_RANGES)
+                self.assertEqual(visits, Counter({GRANT: 1, DENIAL: 2, TAIL: 1}))
                 self.assertEqual([w["window_ids"] for w in after["witness_index"]], [[1], [2]])
                 self.assertIsNotNone(viewer.verify(after, self.source))
             finally:

@@ -51,6 +51,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
 | P6 rounds 4 and 5 | Reader builder and separate adjudicator | Both frozen rounds have been scored. Round 5 linked operations reached 59/71 versus 55/71, with 41/49 versus 37/49 decisive recall and 6/47 versus 7/44 wrong firm findings. Mixed recall was 4/6 versus 5/6. Both miss D1. The staged 35B-default branch has passed its software gate. Fresh default-route model smoke tests were deferred so the owner could use the GPU. |
 | P2 linked operations | Codex | The optional profile asks separately which clauses supply and which expressly remove the function. The verifier can select the governing clauses and reassess a disagreement over direction. The native route recovered both sides of the failing Word control and a fresh Word control with distinct authorities. Both replayed exactly. Round 5 exposed two one-sided findings that skipped the missing-direction search. The search now runs for any component, with focused regression tests and fresh evaluation pending. |
+| P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
 
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
@@ -100,7 +101,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 | P1 Structure | Partly implemented | The PC structure trace locates headings, printed items and Word paragraphs with a directly declared, verified list instance and level. The Word trace recovered both governing paragraphs around an unchanged quotation and original offset. Style-inherited numbering, rendered labels, unmarked captions and visual PDF hierarchy remain open. |
 | P2 Candidates and coverage | Partly done in #182 (open) | `laif_llm_passages.py`, `laif_llm_remedy_index.py`: indexed source units, remedy/exclusion index. Remedy-focused; no per-component searched-coverage record yet. |
 | P3 Reader interface and replay | Partly done | Released optional local reader (Ollama, `qwen3.8:27b-q8_0` pinned by digest). #182 adds `consult`/`consult-replay` with byte-identical offline replay of 12–15 report pairs. Local backend only; no hosted or generic OpenAI-compatible adapter. |
-| P3 backend interface | Local runtime migration in [#228](https://github.com/mick353/LAIF/pull/228) | The original shared backend shipped in #185. The migration candidate routes the passage, scan, whole-document and benchmark commands through local llama-server. Existing readers and saved records can be replayed offline. Live workstation acceptance is tracked above. |
+| P3 backend interface | Local runtime migration in [#228](https://github.com/mick353/LAIF/pull/228) | The original shared backend shipped in #185. The merged migration routes the passage, scan, whole-document and benchmark commands through local llama-server. Existing readers and saved records can be replayed offline. Live workstation acceptance is tracked above. |
 | P4 Verifier and result | Partly done in #182 (open) | Exact citation IDs, independent link verification, review holds. 1,026 quotation occurrences matched source. Results are opt-in PC consultation only and do not change released scoring. The status set from PLAN section 3 is not adopted. |
 | P5 Model selection | Not started | Only one model has been tried (27B, workstation-class). |
 | P4/P6 clause-level development | Evaluated in draft #215 on 10 December | Exact short quotations can separate opposing provisions within one sentence. On disclosed round 1 the new reader grounded 28/42 stated answers versus 35/42 for the earlier one-call reader. Scope qualification remains open. |
@@ -136,6 +137,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Meet D1 on all three disclosed packets with one procedure. The local `checked-source-effects` candidate passed separately on round 1, D and E. Keep the previous default until release acceptance.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
+- [x] Make the optional sentence reader specify its existing evidence-choice limit in the request and verify replay of the earlier format.
+- [x] Expose the existing numbered reader for a selected passage, with sealed live answers and offline replay.
 
 - [x] Recover a rejected passage reading using smaller, source-bound ranges while preserving the accepted windows and the original failed attempt.
 - [x] Show enclosing section references and unresolved relative references in offline passage review.
@@ -154,7 +157,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] P3: backend interface and replay for `laif_local_read.py`.
 - [x] P3: whole-document scan, offline scan review and checkpoint use the backend layer (local server, records, replay). The Ollama path is unchanged.
 - [x] P3: #182 consult sessions accept `--backend server`. Their call records and offline replay are unchanged.
-- [ ] PC: on the installed llama.cpp build, verify default live reads, strict schema, model identity and compatibility with existing sealed records; report any differences in the paired comparison.
+- [x] PC: verified default live reads and sealed replay on the installed router. Strict schema and model identity checks are recorded in the [acceptance report](LLAMA_CPP_ACCEPTANCE.md).
 - [x] P6 prep: held-out round 1 built by separate annotator and adjudicator sessions so that reader builders stay blind (#198, #199, #200). Reader builders must not open its labels.
 - [ ] P6 prep: assemble held-out round 1 under D3/D4.
   - [x] Claude selects the sources and writes annotator-1 labels (2026-12-05: 60 judgments, 27 sources, sealed; eval-packet digest in [seal.json](../research/heldout-round-1/seal.json)). Not yet scored.
@@ -226,6 +229,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Handoff log
 
+12 December 2026, Codex. Assembled a local integration of the frozen optional reader and current main. The 27B plain preset and standard route remain the PC defaults. This preserves the ordinary numbered reader and its earlier exact replay path, the Windows report path fix and the recorded assessments. The archived experimental linked Word control replayed byte for byte from revision `adb1847`. Reuse that revision for the archived fingerprint. Promotion still depends on the independent paired qualification and live checks of the final package.
+
 12 December 2026, Codex. Preparing a broader replacement qualification with separately sealed source judgments. The linked reader now checks whether overlapping contrary words actually release the verified operation or require it under a different route or timing. The research comparison keeps the installed 27B baseline, the candidate's isolated 35B preset, and the adopted D1 thresholds. Workstation promotion awaits the paired results and integrated acceptance.
 
 12 December 2026, Codex. The linked reader now recognises a mandatory test of the operational path when it uses a marked signal or replaces scheduled exercises. The short A.2.1 packet produced four correct decisive judgments out of five for the 35B versus one for the 27B. Overlapping citations still caused the candidate to hold an explicit steering-drill test for review. The 27B remains the workstation default.
@@ -258,6 +263,15 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 source-sealed comparison. Follow the [replacement record](QWEN4_REPLACEMENT.md)
 for release dependencies across the PC reader routes and the still-sealed
 second evaluation round.
+11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
+
+11 December 2026, Codex. The 35B numbered passage reader scored 59/89 on the three previously exposed English development sets. The research checked reader scored 80/89 on the 27B and 65/89 on the 35B in matched llama.cpp runs. Both checked readers scored 10/11 on the separate US Code questions. Every new prediction file replayed exactly. [Per-packet results, evidence requirements and unresolved errors](LLAMA_CPP_ACCEPTANCE.md#installed-35b-as-an-optional-passage-reader).
+
+11 December 2026, Codex. The one-passage command accepts the optional numbered profile and preserves source lines, offsets and historical replay.
+
+11 December 2026, Codex. The optional sentence reader now requests at most eight choices in each direction. Historical v5 records for 11 questions on each of the two models replayed byte for byte, including the two recorded 35B failures.
+
+11 December 2026, Codex. The default PC reader and acceptance command now select the pinned plain preset. With no model override, all eleven predictions reproduced the prior plain run byte for byte. The two wording differences from the Ollama archive remain E02 and E11.
 
 10–11 December 2026, Codex. [Runtime migration measurements](LLAMA_CPP_ACCEPTANCE.md) document the physical Windows run, comparison against the original sealed predictions and the limits of the packet. The second evaluation round remains sealed.
 

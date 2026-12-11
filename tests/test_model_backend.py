@@ -70,13 +70,21 @@ class ModelBackendTests(unittest.TestCase):
         parser = argparse.ArgumentParser()
         mb.add_arguments(parser)
         args = parser.parse_args([])
-        self.assertEqual((args.backend, args.base_url, args.model, mb.legacy_port(args)),
-                         ("server", "http://127.0.0.1:8080/v1", "qwen3.8-27b-q8_0", None))
+        mb.resolve_backend_arguments(args)
+        self.assertEqual((args.backend, args.base_url, args.model, args.port),
+                         ("server", "http://127.0.0.1:8080/v1", "qwen3.8-27b-q8_0-plain", None))
         backend = mb.from_arguments(args, args.model, {})
         self.assertEqual(backend.weights_sha256, mb.PINNED_WEIGHTS[args.model])
         with self.assertRaisesRegex(ValueError, "--base-url"):
             mb.legacy_port(parser.parse_args(["--port", "11434"]))
-        self.assertEqual(mb.legacy_port(parser.parse_args(["--backend", "ollama"])), 11434)
+        for flags, expected_model in (
+                (["--backend", "ollama"], "qwen3.8-27b-q8_0"),
+                (["--model", "my-tag", "--backend", "ollama"], "my-tag"),
+                (["--backend", "server", "--model", "qwen3.8-27b-q8_0"], "qwen3.8-27b-q8_0")):
+            selected = parser.parse_args(flags)
+            mb.resolve_backend_arguments(selected)
+            self.assertEqual(selected.model, expected_model)
+            self.assertEqual(selected.port, 11434 if selected.backend == "ollama" else None)
         with self.assertRaisesRegex(ValueError, "cloud model id"):
             args = parser.parse_args(["--backend", "cloud", "--allow-external-ai"])
             mb.from_arguments(args, args.model, {})
@@ -211,9 +219,9 @@ class BackendScanTests(unittest.TestCase):
         self.assertEqual(report["status"], "REQUESTED_SCOPE_READ")
         self.assertEqual(report["reader"]["runtime"]["backend"], "local-server")
         self.assertEqual(report["reader"]["options"], {"temperature": 0, "seed": 42, "num_ctx": 8192})
-        self.assertEqual(report["reader"]["long_line_policy"], "boundary-context-v1")
-        self.assertEqual(len(self.server.requests), 5)
-        self.assertEqual(report["inventory"]["model_calls_if_all_readable_windows_attempted"], 5)
+        self.assertEqual(report["reader"]["long_line_policy"], "character-ranges-v1")
+        self.assertEqual(len(self.server.requests), 3)
+        self.assertEqual(report["inventory"]["model_calls_if_all_readable_windows_attempted"], 3)
         self.server.close()
         replay = subprocess.run([*command, "replay", str(self.path), str(folder)], capture_output=True, check=False)
         self.assertEqual(replay.returncode, 0, replay.stderr.decode())

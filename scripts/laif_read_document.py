@@ -366,7 +366,7 @@ def main(argv=None):
             from scripts import laif_llm_review as llm
             export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
-                args.port = mb.legacy_port(args)
+                mb.resolve_backend_arguments(args)
                 if args.backend == "server" or args.local_effort:
                     from scripts.laif_llm_session import OPTIONS
                     options = mb.generation_options(OPTIONS, args.gpu_layers)
@@ -384,14 +384,15 @@ def main(argv=None):
         else:
             selected = select(args.component)
             protocol = scanner.READING_PROFILES[args.reading_profile]
+            default_policy = scanner.default_long_line_policy(protocol)
             if args.action == "plan":
                 _, _, result = discover(args.original, selected, args.window_bytes, protocol=protocol,
-                                        long_line_policy=scanner.BOUNDARY_CONTEXT)
+                                        long_line_policy=default_policy)
             else:
                 saved_plan = args.folder / "plan.json"
                 policy = (json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") if saved_plan.exists()
-                          else scanner.BOUNDARY_CONTEXT)
-                args.port = mb.legacy_port(args)
+                          else default_policy)
+                mb.resolve_backend_arguments(args)
                 backend = None
                 if args.backend == "server" or args.local_effort:
                     options = mb.generation_options(reader.OPTIONS, args.gpu_layers)

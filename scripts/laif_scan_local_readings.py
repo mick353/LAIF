@@ -25,6 +25,10 @@ CHARACTER_RANGES = "character-ranges-v1"
 BOUNDARY_CONTEXT = "boundary-context-v1"
 LONG_LINE_POLICIES = (None, CHARACTER_RANGES, BOUNDARY_CONTEXT)
 READING_PROFILES = {**reader.READING_PROFILES, **scope.PROFILES}
+
+
+def default_long_line_policy(protocol):
+    return BOUNDARY_CONTEXT if protocol in scope.READERS else CHARACTER_RANGES
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
 LIMITS = [
@@ -567,7 +571,7 @@ def main(argv=None):
     laif_model_backend.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
-        args.port = laif_model_backend.legacy_port(args)
+        laif_model_backend.resolve_backend_arguments(args)
         protocol = READING_PROFILES[args.reading_profile]
         if protocol in scope.READERS and (args.backend != "server" or args.records is not None):
             raise ValueError("Checked scope uses llama-server and stores sealed responses in each scan window. Omit --records.")
@@ -595,12 +599,12 @@ def main(argv=None):
             options = laif_model_backend.generation_options(reader.OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
-            policy = BOUNDARY_CONTEXT
+            policy = default_long_line_policy(protocol)
             if args.split_long_lines is False:
                 policy = None
-            elif args.resume_from:
+            elif args.split_long_lines is None and args.resume_from:
                 policy = json.loads(args.resume_from.read_bytes())["method"].get("long_line_policy")
-            elif checkpoint:
+            elif args.split_long_lines is None and checkpoint:
                 policy = checkpoint.saved_long_line_policy(default=policy)
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
                           args.max_windows, args.gpu_layers, protocol,

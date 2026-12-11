@@ -86,7 +86,7 @@ Invoke-RestMethod http://127.0.0.1:8080/health
 (Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
 ```
 
-The default workstation model ID is `qwen3.8-27b-q8_0`. Use `--model qwen3.8-27b-q8_0-plain` for the installed preset that reproduced all eleven archived decisions and evidence locations in the [workstation comparison](reader-programme/LLAMA_CPP_ACCEPTANCE.md). To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
+The default workstation model ID is `qwen3.8-27b-q8_0-plain`. This text-only preset reproduced all eleven archived decisions and evidence locations in the [workstation comparison](reader-programme/LLAMA_CPP_ACCEPTANCE.md). To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
@@ -162,6 +162,22 @@ the request differs in any way. The output's `method` block names the backend
 and how the model identity was established.
 
 The standard reader is the default. An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
+
+#### Use the 35B model on one passage
+
+The optional `sentences` profile asks which numbered passages grant the selected protection and which expressly rule it out. LAIF copies the cited text from the source and records its line and character offsets. Use an existing UTF-8 source file and a new output directory. This example selects lines 8 through 14.
+
+```powershell
+$run = New-Item -ItemType Directory -ErrorAction Stop -Path (Join-Path 'Z:\LAIF\.local-evidence' ('passage-35b-' + (Get-Date -Format 'yyyyMMdd-HHmmssfff')))
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --model qwen4-35b-a3b --weights-sha256 daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5 --records "$run/answers.jsonl" --output "$run/reading.json"
+(Get-Content "$run/reading.json" -Raw -Encoding utf8 | ConvertFrom-Json).reading
+```
+
+The receipt gives a provisional label, both explanations and the selected quotations. A `REVIEW` label includes the reason the selection requires a person to check it. To verify a numbered reading offline, replay both saved answers with the same original file, component and line range:
+
+```powershell
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --backend replay --records "$run/answers.jsonl" --output "$run/replay.json"
+```
 
 ### Scan a whole document for one question
 

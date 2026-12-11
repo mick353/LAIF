@@ -320,7 +320,7 @@ def main(argv=None) -> int:
     mb.add_arguments(parser)
     args = parser.parse_args(argv)
     try:
-        args.port = mb.legacy_port(args)
+        mb.resolve_backend_arguments(args)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         options = {k: v for k, v in base.OPTIONS.items() if k != "num_predict"}

@@ -418,6 +418,10 @@ class ReplayBackend:
     def identity(self) -> dict:
         return {**self._identity, "replayed_by": self.kind}
 
+    def has_request(self, system: str, prompt: str, schema: dict, max_tokens: int) -> bool:
+        """Whether this archive contains the exact sealed request under its recorded identity."""
+        return request_digest(_request(self._identity, system, prompt, schema, max_tokens)) in self.records
+
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         key = request_digest(_request(self._identity, system, prompt, schema, max_tokens))
         rec = self.records.get(key)
@@ -509,7 +513,8 @@ class ReuseLocalAnswers:
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080/v1"
-DEFAULT_MODEL = "qwen3.8-27b-q8_0"
+DEFAULT_MODEL = "qwen3.8-27b-q8_0-plain"
+LEGACY_MODEL = "qwen3.8-27b-q8_0"
 LEGACY_PORT = 11434
 
 
@@ -526,7 +531,7 @@ def add_arguments(parser, *, local_only=False) -> None:
     choices = ("server", "ollama") if local_only else ("server", "ollama", "replay", "cloud")
     group.add_argument("--backend", choices=choices, default="server",
                        help="Use llama-server on this machine by default. Select ollama only for legacy runs.")
-    group.add_argument("--model", default=DEFAULT_MODEL, help=f"Exact model id (default {DEFAULT_MODEL})")
+    group.add_argument("--model", help=f"Exact model id (llama-server default {DEFAULT_MODEL})")
     group.add_argument("--base-url", default=DEFAULT_BASE_URL, help=f"Local server address (default {DEFAULT_BASE_URL})")
     group.add_argument("--weights-sha256", help="Expected SHA-256 of the GGUF file loaded by llama-server")
     group.add_argument("--port", type=int, help="Local Ollama port, only with --backend ollama")
@@ -540,6 +545,13 @@ def add_arguments(parser, *, local_only=False) -> None:
     group.add_argument("--cloud-effort", default="high", help="Cloud backend effort level (default high)")
     group.add_argument("--cloud-max-output-tokens", type=int, default=16000,
                        help="Cloud backend output budget, including the model's thinking (default 16000)")
+
+
+def resolve_backend_arguments(args):
+    """Resolve defaults for the selected backend after all options have been parsed."""
+    if args.model is None and args.backend in ("server", "ollama"):
+        args.model = LEGACY_MODEL if args.backend == "ollama" else DEFAULT_MODEL
+    args.port = legacy_port(args)
 
 
 def legacy_port(args):
@@ -562,7 +574,7 @@ def from_arguments(args, model: str, options: dict, port: int | None = None):
         return replay
     if args.backend == "cloud":
         from scripts import laif_cloud_backend  # imported only on explicit opt-in
-        if model == DEFAULT_MODEL:
+        if not model or model in PINNED_WEIGHTS:
             raise ValueError("--backend cloud requires an explicit cloud model id.")
         live = laif_cloud_backend.CloudBackend(model, effort=args.cloud_effort,
                                                max_output_tokens=args.cloud_max_output_tokens,

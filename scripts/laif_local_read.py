@@ -346,20 +346,21 @@ def write_new(path, report):
         temp.unlink(missing_ok=True)
 
 
-def main():
+def main(argv=None):
+    from scripts import laif_model_backend, laif_sentence_read
     from scripts import laif_operative_evidence as operative
     from scripts import laif_scope_proof as proof
     from scripts import laif_claim_object as object_reader
     from scripts import laif_scope_windows as checked_scope
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
     checked_readers = checked_scope.PROFILES
     evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence", *checked_readers)
-    parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
-                        help="operative-evidence traces clauses. source-scope-application also checks the source "
-                             "for equal treatment and the stated grounds for exceptions. checked-evidence "
-                             "also checks what the quoted provision actually regulates (research use).")
+    parser.add_argument("--reading-profile", choices=[*READING_PROFILES, laif_sentence_read.PROFILE, *evidence_profiles],
+                        default="standard", help="Select the passage-reading method. The sentences profile selects "
+                        "numbered source segments. Operative and checked profiles trace and verify cited clauses.")
     context_mode = parser.add_mutually_exclusive_group()
     context_mode.add_argument("--governing-context", dest="context", action="store_true",
                               help="Include the selected lines' governing text (default for operative-evidence)")
@@ -372,27 +373,33 @@ def main():
     parser.add_argument("--start-offset", type=int, help="Inclusive, zero-based Unicode character offset in the LF-normalised extraction")
     parser.add_argument("--end-offset", type=int, help="Exclusive Unicode character offset; supply both offsets to select a passage")
     parser.add_argument("--output", type=Path, help="Create a new JSON evidence file (default: standard output)")
-    from scripts import laif_model_backend
     laif_model_backend.add_arguments(parser)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
-        args.port = laif_model_backend.legacy_port(args)
+        laif_model_backend.resolve_backend_arguments(args)
         if (args.start_offset is None) != (args.end_offset is None):
             raise ValueError("Supply both --start-offset and --end-offset.")
         span = None if args.start_offset is None else (args.start_offset, args.end_offset)
+        numbered = args.reading_profile == laif_sentence_read.PROFILE
+        if numbered and span is not None:
+            raise ValueError("Use line numbers to select a passage for the sentences profile.")
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
         if args.context is not None and args.reading_profile not in evidence_profiles:
             raise ValueError("Context selection requires a source-evidence reading method.")
         if args.reading_profile in evidence_profiles and args.backend == "cloud":
             raise ValueError("Operative evidence reads the document locally. Choose a local backend or replay.")
-        if args.backend == "ollama" and not args.records and not args.local_effort and args.reading_profile not in evidence_profiles:
+        if (args.backend == "ollama" and not args.records and not args.local_effort
+                and args.reading_profile in READING_PROFILES):
             result = assess(args.source, args.component, args.model, args.port,
                             args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile], span=span)
         else:
             options = laif_model_backend.generation_options(OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            if args.reading_profile in checked_readers:
+            if numbered:
+                result = laif_sentence_read.read_with_backend(args.source, args.component, backend,
+                                                              args.start_line, args.end_line)
+            elif args.reading_profile in checked_readers:
                 if args.context:
                     raise ValueError("The checked scope review uses the selected passage. Include governing clauses in that selection.")
                 protocol = checked_readers[args.reading_profile]

@@ -17,7 +17,7 @@ Invoke-RestMethod http://127.0.0.1:8080/health
 (Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
 ```
 
-For the pinned workstation run, confirm that `qwen3.8-27b-q8_0` is listed.
+For the pinned workstation run, confirm that `qwen3.8-27b-q8_0-plain` is listed.
 The [local setup guide](../LOCAL_SETUP.md#other-local-model-servers-saved-readings-and-replay) gives the expected GGUF hash and explains how the reader verifies it.
 
 ## 1. Recover the exact passages (packet D, then the same for E)
@@ -45,7 +45,7 @@ The command prints the packet digest. Use it as `$digest` below.
 ## 3. Run the reader and score it
 
 ```powershell
-py -3 -B -X utf8 scripts/laif_reader_benchmark.py "$d/eval-packet.json" "$d/inputs.jsonl" --expect-packet-sha256 $digest --model qwen3.8-27b-q8_0 --records "$d/records.jsonl" --predictions "$d/pred-standard.jsonl" --result "$d/result-standard.json"
+py -3 -B -X utf8 scripts/laif_reader_benchmark.py "$d/eval-packet.json" "$d/inputs.jsonl" --expect-packet-sha256 $digest --records "$d/records.jsonl" --predictions "$d/pred-standard.jsonl" --result "$d/result-standard.json"
 ```
 
 - Add `--reading-profile scope-focused` (with new output names) to compare
