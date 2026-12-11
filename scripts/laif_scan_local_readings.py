@@ -15,11 +15,14 @@ if __package__ in (None, ""):
 
 from scripts import laif_local_read as reader
 from scripts import laif_scope_windows as scope
-from scripts.laif_llm_passages import blocks
+from scripts.laif_llm_passages import blocks, evidence_context
 from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
+CHARACTER_RANGES = "character-ranges-v1"
+BOUNDARY_CONTEXT = "boundary-context-v1"
+LONG_LINE_POLICIES = (None, CHARACTER_RANGES, BOUNDARY_CONTEXT)
 READING_PROFILES = {**reader.READING_PROFILES, **scope.PROFILES}
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
@@ -34,20 +37,60 @@ class IdentityError(ValueError):
     """A window or endpoint did not match the source and method fixed for this scan."""
 
 
-def plan_windows(text, budget, *, split_long_lines=False):
-    """Greedily fit full lines, overlapping one line only when a new line also fits."""
+def line_issue(line):
+    if "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
+        return "Line contains a replacement or non-text control character."
+    return None
+
+
+def boundary_windows(text, offsets, primary, budget):
+    """Keep every primary reading and supply joint context across narrow cuts."""
+    windows = [row for row in primary if row["start_offset"] < row["end_offset"]]
+    for left, right in zip(primary, primary[1:]):
+        if left["status"] != "pending" or right["status"] != "pending":
+            continue
+        start, end = left["start_offset"], right["end_offset"]
+        cut_lo, cut_hi = right["start_offset"], left["end_offset"]
+        # Require nonempty material from both exclusive sides of the cut.
+        if not start < cut_lo <= cut_hi < end:
+            continue
+        overlap = len(text[cut_lo:cut_hi].encode())
+        if overlap >= budget // 3:
+            continue
+        anchor = (cut_lo - 1 - start, cut_hi + 1 - start)
+        source = text[start:end]
+        if len(source[anchor[0]:anchor[1]].encode()) > budget:
+            continue
+        (lo, hi), = evidence_context(source, [anchor], budget)
+        raw = source[lo:hi].encode()
+        if not source[lo:anchor[0] + 1].strip() or not source[anchor[1] - 1:hi].strip():
+            continue
+        lo, hi = start + lo, start + hi
+        windows.append({"start_line": bisect_right(offsets, lo), "end_line": bisect_left(offsets, hi),
+                        "start_offset": lo, "end_offset": hi, "utf8_bytes": len(raw),
+                        "passage_sha256": reader.sha(raw), "overlap_lines": 0, "boundary_context": True,
+                        "selection": "character-range", "status": "pending"})
+    for number, row in enumerate(windows, 1):
+        row["window_id"] = number
+    return windows
+
+
+def plan_windows(text, budget, *, split_long_lines=False, long_line_policy=None):
+    """Plan exact source ranges. Older plans retain their historical boundaries."""
     if not 1 <= budget <= reader.MAX_SOURCE_BYTES:
         raise ValueError(f"Window size must be 1 to {reader.MAX_SOURCE_BYTES} UTF-8 bytes.")
+    if long_line_policy not in LONG_LINE_POLICIES:
+        raise ValueError("Unknown long-line scanning method.")
+    split_long_lines = split_long_lines or long_line_policy is not None
     lines = reader.source_lines(text)
     offsets = [0]
-    sizes, withheld = [], []
     for line in lines:
         offsets.append(offsets[-1] + len(line))
+    sizes, withheld = [], []
+    for line in lines:
         size = len(line.encode("utf-8"))
         sizes.append(size)
-        reason = None
-        if "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
-            reason = "Line contains a replacement or non-text control character."
+        reason = line_issue(line)
         if size > budget and (not split_long_lines or reason is None):
             reason = "Line exceeds the window byte limit and was left intact."
         withheld.append(reason)
@@ -96,6 +139,8 @@ def plan_windows(text, budget, *, split_long_lines=False):
         windows.append(row)
         overlap_line = None if reason else end - 1
         next_line = end
+    if long_line_policy == BOUNDARY_CONTEXT:
+        windows = boundary_windows(text, offsets, windows, budget)
     return windows, offsets
 
 
@@ -130,7 +175,7 @@ def refinement_ids(record):
     if record.get("integrity_errors") or len(refinement_steps(record["method"])) >= 2:
         return []
     return [r["window_id"] for r in record["windows"] if r["status"] == "failed"
-            and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
+            and not r.get("boundary_context") and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
 
 
 def refine_windows(text, offsets, windows, ids):
@@ -276,7 +321,8 @@ def previous_readings(path, original, source, method):
 
 def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
-         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None):
+         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None,
+         long_line_policy=None):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
@@ -320,8 +366,11 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
                       answer_schema_sha256=reader.sha(reader.encoded(reader.SCHEMA)))
     if backend is not None:
         method.update(_backend_method(backend))
-    if split_long_lines:
-        method["long_line_policy"] = "character-ranges-v1"
+    long_line_policy = long_line_policy or (CHARACTER_RANGES if split_long_lines else None)
+    if long_line_policy:
+        method["long_line_policy"] = long_line_policy
+    if long_line_policy == BOUNDARY_CONTEXT:
+        del method["max_overlap_lines"]
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
               "extracted_text_sha256": None, "extractor": "builtin",
               "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
@@ -338,7 +387,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
         return report
     if source_hash != source["source_sha256"]:
         raise IdentityError("Source bytes changed before window planning. Retry with a stable file.")
-    windows, offsets = plan_windows(text, window_bytes, split_long_lines=split_long_lines)
+    windows, offsets = plan_windows(text, window_bytes, long_line_policy=long_line_policy)
     source.update(extracted_text_sha256=reader.sha(text.encode()), extracted_lines=len(offsets) - 1,
                   extracted_code_points=len(text))
     if refine_from is not None:
@@ -479,7 +528,7 @@ def main(argv=None):
     parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--split-long-lines", dest="split_long_lines", action="store_true",
-                      help="Read long original lines in bounded pieces (default for a new scan)")
+                      help="Read overlapping exact source ranges (default for a new scan)")
     mode.add_argument("--whole-lines", dest="split_long_lines", action="store_false",
                       help="Use the original complete-line window plan")
     parser.set_defaults(split_long_lines=None)
@@ -523,16 +572,17 @@ def main(argv=None):
             options = laif_model_backend.generation_options(reader.OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
-            split = args.split_long_lines
-            if split is None and args.resume_from:
-                old = json.loads(args.resume_from.read_bytes())
-                split = old["method"].get("long_line_policy") == "character-ranges-v1"
-            if split is None and checkpoint:
-                split = checkpoint.saved_long_line_policy()
+            policy = BOUNDARY_CONTEXT
+            if args.split_long_lines is False:
+                policy = None
+            elif args.resume_from:
+                policy = json.loads(args.resume_from.read_bytes())["method"].get("long_line_policy")
+            elif checkpoint:
+                policy = checkpoint.saved_long_line_policy(default=policy)
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
                           args.max_windows, args.gpu_layers, protocol,
                           checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend,
-                          split_long_lines=split is not False)
+                          long_line_policy=policy)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
         if "processing_history" in report:

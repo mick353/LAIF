@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from scripts import laif_local_read as reader
 from scripts import laif_scan_local_readings as scanner
+from scripts.laif_review_local_scan import verify
 
 
 MODEL = "instrument:v1"
@@ -121,6 +122,63 @@ class DocumentScanTests(unittest.TestCase):
         record = self.scan(window_bytes=40, split_long_lines=True)
         self.assertEqual(len(record["windows"]), 1)
         self.assertEqual(record["windows"][0]["status"], "withheld")
+
+    def test_context_windows_recover_qualified_provisions_without_replacing_primary_ranges(self):
+        cases = (
+            ("Public notice for carriers. ", "The service must record a check\nbefore releasing the goods\n"
+                                           "except during evacuation.", "\nThe report office closes at six. "),
+            ("Registry memorandum. ", "The operator may share a receipt only after its recipient agrees.",
+             " The next section addresses cash reconciliation. "),
+            ("Communiqué du port 🪶. ", "Le dépôt doit consigner le contrôle\nsauf pendant une évacuation.",
+             " Les références sont fournies à la page suivante. "),
+        )
+        recovered = 0
+        for fill, provision, tail in cases:
+            for shift in range(1, 25):
+                for wrap in (False, True):
+                    lead = fill * shift
+                    if wrap:
+                        lead = lead.replace(" ", "\n", 5)
+                    text = lead + ("\n" if "\n" in provision else "") + provision + tail * 5
+                    primary, _ = scanner.plan_windows(text, 145, split_long_lines=True)
+                    planned, _ = scanner.plan_windows(text, 145, long_line_policy=scanner.BOUNDARY_CONTEXT)
+                    old = {(w["start_offset"], w["end_offset"]) for w in primary if w["status"] == "pending"}
+                    new = {(w["start_offset"], w["end_offset"]) for w in planned if w["status"] == "pending"}
+                    self.assertLessEqual(old, new)
+                    self.assertEqual(len(new), sum(w["status"] == "pending" for w in planned))
+                    self.assertTrue(any(provision in text[a:b] for a, b in new), (provision, shift, wrap))
+                    recovered += not any(provision in text[a:b] for a, b in old)
+                    for a, b in new:
+                        self.assertLessEqual(len(text[a:b].encode()), 145)
+        self.assertEqual(recovered, 50)
+
+    def test_context_window_recovers_exact_quote_and_offline_verification(self):
+        quote = "répond par écrit\nsauf si la personne a retiré sa demande."
+        text = ("Avis public et référence 🪶. Pour les décisions rendues, l’autorité " + quote +
+                " Informations supplémentaires.")
+        self.path.write_bytes(text.encode())
+        self.transport.answer = lambda passage: {
+            "label": "EXPLICIT" if quote in passage else "UNRESOLVED", "reason": "Fixture.",
+            "evidence": [{"direction": "EXPLICIT", "quote": quote}] if quote in passage else [],
+        }
+        previous = self.scan(window_bytes=84, split_long_lines=True)
+        self.assertTrue(previous["coverage"]["all_windows_read"])
+        self.assertFalse(previous["witness_index"])
+        current = self.scan(window_bytes=84, long_line_policy=scanner.BOUNDARY_CONTEXT)
+        entry, = current["witness_index"]
+        self.assertEqual(entry["exact_quote"], text[entry["start_offset"]:entry["end_offset"]])
+        self.assertTrue(all(current["windows"][wid - 1]["boundary_context"] for wid in entry["window_ids"]))
+        self.assertEqual(verify(current, self.path), text)
+        current["windows"][entry["window_ids"][0] - 1]["boundary_context"] = False
+        with self.assertRaisesRegex(ValueError, "different context role"):
+            verify(current, self.path)
+
+    def test_context_does_not_cross_nontext_or_oversized_source(self):
+        for unavailable in ("damaged\x00content", "x" * 150):
+            text = f"{GRANT}\n{unavailable}\n{DENIAL}"
+            plan, _ = scanner.plan_windows(text, 70, long_line_policy=scanner.BOUNDARY_CONTEXT)
+            self.assertTrue(any(w["status"] == "withheld" for w in plan))
+            self.assertFalse(any(w.get("boundary_context") for w in plan))
 
     def test_oversize_control_and_blank_lines_withheld_then_scan_resumes(self):
         lines = [GRANT, "🪶" * 1300, "\t", "damaged\x00source", DENIAL]

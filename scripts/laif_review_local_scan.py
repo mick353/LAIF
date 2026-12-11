@@ -37,6 +37,7 @@ def verify_windows(record, text, planned, *, path=None):
     for expected, row in zip(planned, rows):
         wid, state = row["window_id"], row["status"]
         require(row.get("selection") == expected.get("selection"), f"Window {wid} has a different selection method.")
+        require(row.get("boundary_context") == expected.get("boundary_context"), f"Window {wid} has a different context role.")
         for key, value in expected.items():
             if key != "status":
                 require(reader.encoded(row[key]) == reader.encoded(value), f"Window {wid} differs from the source plan ({key}).")
@@ -77,7 +78,10 @@ def verify(record, path):
             "Scan component differs from its recorded method or rubric.")
     require(record["method_id"] == reader.sha(reader.encoded(method)), "Scan method fingerprint differs.")
     protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
-    require(method["max_overlap_lines"] == 1, "Unsupported window method.")
+    policy = method.get("long_line_policy")
+    require(policy in scanner.LONG_LINE_POLICIES, "Unknown long-line scanning method.")
+    expected_overlap = None if policy == scanner.BOUNDARY_CONTEXT else 1
+    require(method.get("max_overlap_lines") == expected_overlap, "Unsupported window method.")
     if protocol in scanner.scope.READERS:
         scanner.scope.verify_fingerprint(protocol, method["scope_profile_sha256"])
         scanner.scope.validate_identity(method)
@@ -100,9 +104,7 @@ def verify(record, path):
         return None
     require(source["source_sha256"] == identity and source["extracted_text_sha256"] == reader.sha(text.encode()),
             "Extracted source identity differs.")
-    policy = method.get("long_line_policy")
-    require(policy in (None, "character-ranges-v1"), "Unknown long-line scanning method.")
-    planned, offsets = scanner.plan_windows(text, method["window_bytes"], split_long_lines=policy is not None)
+    planned, offsets = scanner.plan_windows(text, method["window_bytes"], long_line_policy=policy)
     for ids in scanner.refinement_steps(method):
         planned = scanner.refine_windows(text, offsets, planned, ids)
     require(source["extracted_lines"] == len(offsets) - 1 and source["extracted_code_points"] == len(text),
@@ -147,6 +149,8 @@ def review(record, path, window=None):
     for row in show:
         wid = row["window_id"]
         lines.extend(["", f"Window {wid} | extracted lines {row['start_line']}–{row['end_line']}"])
+        if row.get("boundary_context"):
+            lines.append("This window reads across the boundary between two primary windows.")
         if row.get("selection") == "character-range":
             lines.append(f"Characters {row['start_offset']}–{row['end_offset']} in the extraction (end exclusive). "
                          "Check adjacent pieces for qualifications or exceptions.")
