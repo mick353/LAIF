@@ -350,10 +350,12 @@ def main():
     from scripts import laif_operative_evidence as operative
     from scripts import laif_scope_proof as proof
     from scripts import laif_claim_object as object_reader
+    from scripts import laif_denial_audit
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
-    evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence")
+    evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence",
+                         laif_denial_audit.COMBINED_PROFILE)
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
                         help="operative-evidence traces clauses. source-scope-application also checks the source "
                              "for equal treatment and the stated grounds for exceptions. checked-evidence "
@@ -390,7 +392,12 @@ def main():
         else:
             options = laif_model_backend.generation_options(OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            if args.reading_profile == "checked-evidence":
+            if args.reading_profile == laif_denial_audit.COMBINED_PROFILE:
+                if args.context:
+                    raise ValueError("The checked scope review uses the selected passage. Include governing clauses in that selection.")
+                result = laif_denial_audit.read_combined(args.source, args.component, backend,
+                                                        args.start_line, args.end_line, span=span)
+            elif args.reading_profile == "checked-evidence":
                 result = object_reader.read_with_backend(args.source, args.component, backend,
                                                          args.start_line, args.end_line, context=args.context is not False, bind_evidence=True, span=span)
             elif args.reading_profile == "source-scope-application":

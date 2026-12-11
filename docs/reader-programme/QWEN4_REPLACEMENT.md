@@ -1,0 +1,88 @@
+# Qwen4 PC reader replacement
+
+The installed Qwen4 35B with low thinking and the checked scope profile beat
+the checked 27B on both comparison sets. GitHub main currently selects the 27B
+plain preset. The new profile is available as a research PC passage command.
+
+The scope profile starts with the existing checked reader. When the first
+reading cites a denial, it checks whether each cited clause refers to the
+target's actor, object, action and stage. A grant may contain a condition
+without separately ruling out the target. A denial that remains unclear is
+held for review. When the first reading calls for review, a blind reading
+and a third check can resolve it. The receipt preserves the earlier reading,
+candidate quotations and source locations.
+
+The comparison used llama.cpp b12977-1579b0254 and the verified installed
+Q8_0 27B plain and Q4_K_M 35B shared presets. Both models used seed 42 and
+temperature zero. The 27B baseline used the checked research reader with
+thinking off. The 35B runs used the same checked reader with low thinking
+as their baseline. The two additional calls were tested separately and in
+combination. All new predictions replayed offline. The 89-question result
+includes the development data used to choose where each check applies.
+
+| Reader | Correct on 89 | Wrong among firm answers on 89 | Correct with reference evidence, among 61 decisive cases | Correct on new 24 | Wrong among firm answers on new 24 | Correct with reference evidence on new 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B checked | 80/89 | 6/60 | 52/61 | 21/24 | 2/15 | 13/15 |
+| 35B checked, low thinking | 77/89 | 8/59 | 50/61 | 23/24 | 0/14 | 14/15 |
+| 35B independent reread | 76/89 | 7/57 | 49/61 | 23/24 | 0/14 | 14/15 |
+| 35B denial check | 79/89 | 4/56 | 50/61 | 22/24 | 0/13 | 13/15 |
+| 35B denial and review checks | 81/89 | 4/58 | 52/61 | 23/24 | 0/14 | 14/15 |
+
+## New passages
+
+The transfer packet contains 24 questions on 15 unique excerpts, all in
+English. A separate internal annotator fixed the labels, evidence coordinates
+and source hashes before inference. The packet contains 13 explicit, nine
+unresolved, one mixed and one contrary reference answer. It has a purposive
+sample and one annotator. It provides a check against fitting the original
+passages and leaves global accuracy uncertain.
+
+The packet SHA-256 is `f125107bc4a0ef6a2fcf42f905333acacf5de91fbf67d26c0885745a06f7b9c3`.
+The source readings use the specified editions and excerpt scopes. [Australia](https://www.legislation.gov.au/C2024A00040/2026-05-18/2026-05-18/text/original/epub/OEBPS/document_1/document_1.html) · [Canada](https://laws-lois.justice.gc.ca/eng/acts/A-1/section-10.html) · [Ireland](https://www.irishstatutebook.ie/eli/1980/act/26/enacted/en/print.html) · [New Zealand](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS76175.html) · [United Kingdom](https://www.legislation.gov.uk/ukpga/2018/12/section/45/enacted/data.xml) · [United States](https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap7-sec705.htm).
+
+## Try the profile on a PC passage
+
+Use the research branch and supply the original UTF-8 text file. Include
+any governing text in the selected passage. This is a provisional
+documentary reading for source review.
+
+```powershell
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --component Q3.0 --reading-profile checked-scope-review --selection-only --model qwen4-35b-a3b --local-effort low --weights-sha256 daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5
+```
+
+## Fresh passage check
+
+The normal PC command ran locally on the mediator example and reproduced
+its own answer exactly offline. In the paired development batch the new
+check correctly classified the mediator’s inability to impose a settlement
+as a different function. A fresh PC request reproduced the same sealed
+request digests and worker settings but judged it an express denial of the
+power to revise a decision. Three further direct requests with prompt-cache
+reuse off and three with it on all repeated the incorrect classification.
+Cache reuse alone did not explain the discrepancy. The fast shared 35B
+preset uses speculative decoding. A separate stable preset and a fresh
+complete run are needed to test whether that setting contributes.
+
+## 27B retirement
+
+The 35B led the two paired comparisons and failed the fresh passage check.
+Its four wrong firm calls across
+58 firm answers on the development sets still exceed the reader programme's
+2% criterion. The registered second evaluation round remains sealed.
+
+Resolve the repeatability and classification fault first. Before retiring
+the model across the application, carry the profile through scan, whole-document
+run and consultation, including their source and checkpoint replay. The
+consultation path reserves a different generation budget and must be tested
+separately. The [whole-document research PR](https://github.com/mick353/LAIF/pull/223)
+contains the related scanner and checkpoint design and needs integration
+with the current llama.cpp branch.
+
+Both 27B aliases share one weights file and the router discovers models under
+the configured models directory. A reversible unplug should place that model
+directory outside the discovery root, remove both preset sections and start
+the router through `Start-ScheduledTask 'llama-server router'` after its requests
+are drained. Verify that default passage, scan, document, consult and benchmark
+commands work, saved historical records replay, and Hermes still uses its 35B
+preset. The local reader change has no dependency on the Site's pinned rule
+engine.
