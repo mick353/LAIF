@@ -72,6 +72,20 @@ The standard 27B returned unresolved on 47 questions, including 27 reference pro
 
 On the separate 11 internally labelled questions from six US Code excerpts, the checked 27B and 35B each answered 10 correctly. The 27B missed a provision for human review. The 35B made one incorrect firm denial. The numbered 35B and standard 27B each scored 8/11 on those questions. These English development samples share sources and have been used for method development. A different 85-question transfer study had already recorded regressions for the checked reader. [Transfer results](https://github.com/mick353/LAIF/blob/7237ece99b3af44a95f9d07392eea289b6898975/docs/research/reader-functional-20261210/ABC_TRANSFER.md).
 
+## Qwen4 with thinking enabled
+
+The earlier two-model comparison used thinking off. This follow-up ran the pinned 35B Q4_K_M preset through llama.cpp b12977-1579b0254 with temperature zero, seed 42 and an 8,192-token reader context budget. The backend reserved up to 4,096 tokens for reasoning and the answer. A live probe verified that the router returned separate reasoning with thinking enabled and applied different low and high effort settings. Only the final responses and token counts were retained in the sealed runs. [Qwen4 effort settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control).
+
+| Checked reader at research revision `7237ece` | Published round 1 | D | E | Correct across the three sets | Correct with required evidence, among decisive references | Wrong among firm calls |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B plain, thinking off | 53/60 | 16/18 | 11/11 | 80/89 | 52/61 | 6/60 |
+| 35B, thinking off | 43/60 | 13/18 | 9/11 | 65/89 | 45/61 | 15/62 |
+| 35B, low thinking | 51/60 | 15/18 | 11/11 | 77/89 | 50/61 | 8/59 |
+
+The 35B with low thinking passed the registered criteria on E and missed them on round 1 and D. For example, it treated a mediator’s lack of power to impose a settlement as an express denial of power to revise an earlier decision. The 27B alone was correct on six questions. The 35B alone was correct on three. High thinking with the checked 35B on E gave 10/11 and one wrong firm decision out of eight. The released numbered 35B reader with low thinking gave 8/11 and two wrong firm decisions out of six on E. Across the 11 additional US Code questions, the checked 35B with low thinking scored 11/11, while both checked models with thinking off scored 10/11.
+
+All 122 new predictions replayed byte for byte. The 89 development questions are previously scored English material. The 11 additional questions share six source excerpts and one internally prepared reference. These measurements support low thinking as a 35B research setting. The 27B remains the workstation default. The second evaluation round remains sealed.
+
 ## Evaluation record
 
 Round 1 was already scored once. Its result and sealed inputs remain the historical record. Mick approved recording the runtime comparison as development evidence and freezing a qualifying llama.cpp reader prospectively before round 2 is opened.
