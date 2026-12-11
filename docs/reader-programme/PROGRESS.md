@@ -49,7 +49,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | P1 source coverage and P2 evidence checks | Codex | Development candidate `codex/reader-source-boundaries` preserves primary windows and reads across narrow cuts. The complete operative statement was available in 144/144 controlled layout variants versus 94/144 under the previous planner. The optional `checked-anchored-cases` profile binds the relation check to exact numbered source items and allows repeated valid selections to proceed through the usual validation. Correct initial evidence can still be rejected on semantic grounds, and missing initial candidate evidence needs a separate discovery fix. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
-| P6 round 4 | Reader builder and separate adjudicator | The reserve has 57 judgments from 16 primary documents. Separate annotators and the adjudicator sealed the reference before reader inference. Run the same paired method and D1 marks against the matched-provisions reader and the checked 27B. |
+| P6 rounds 4 and 5 | Reader builder and separate adjudicator | Round 4 independently scored the frozen matched-provisions 35B at 51/57 versus 50/57 for the 27B. The 35B found 4/6 mixed cases versus 6/6, and grounded 25/43 decisive cases versus 31/43. Both failed D1. The 71-judgment next reserve is annotated, adjudicated and sealed. The builder has not opened it. |
 
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
@@ -121,7 +121,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
-- [ ] Complete the matched-provisions development replay, freeze both reader configurations for the sealed reserve, and score the paired predictions independently. Qualify the normal PC entry points before considering a default change.
+- [x] Replay the matched-provisions development run and independently score both frozen readers on the 57-judgment reserve.
+- [ ] Correct the scope of excluded remedies and disclosures, and retain evidence for governing operators and bounded conditions. Compare against the now-disclosed round 4 failures before freezing a new candidate for the 71-judgment reserve.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
@@ -219,6 +220,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The independent round 4 produced 51/57 exact matches for the matched-provisions 35B and 50/57 for the checked 27B. The 35B made three wrong firm judgments and omitted two mixed exclusions. It also lost six grounded findings relative to the 27B. Both miss D1. A separate 71-judgment reference is sealed for the next candidate.
 
 11 December 2026, Codex. Added separate source evidence for grants and exclusions, exact source recovery for equivalent quotation typography, and checks that distinguish a rule's effect from its grammatical polarity. The paired runner now binds the independent intake hash and requires a replayed prediction for every frozen row. The matched-provisions profile is optional.
 

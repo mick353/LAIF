@@ -98,6 +98,27 @@ All 120 live predictions replayed from sealed calls. The blind intake freeze dig
 
 The real native Word command and staged consultation selected both directions of the same mixed example the previous consultation had read as one-sided. Both quotations were traced to the original paragraph, and the saved result replayed exactly. The staged default read this document using the isolated 35B. The independent failure keeps the promotion outside main.
 
+### Independent paired round 4
+
+The next candidate treats grammatically negative words and their effect on the requested function separately. It verifies each actor, operation and scope without seeing the extractor's proposed direction. It can consult a second checker when extraction and verification disagree. Mixed findings require distinct operative source words. The same 35B setup matched 59/60 on the now-disclosed round 3 data, with 41/42 decisive recall, no wrong firm findings and one mixed case held for review. All 60 development predictions replayed.
+
+The builder froze revision `6a7a26a` before inference on 57 held-out judgments, drawn from 17 passages in 16 primary documents. Separate AI annotators agreed on 56/57 (κ = 0.9710) before adjudication. The 35B used `checked-matched-provisions`; the 27B used `checked-evidence`. All 114 predictions replayed exactly.
+
+| Measure | 35B matched provisions | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 51/57 | 50/57 | Reported |
+| Decisive recall | 38/43 | 37/43 | ≥90% |
+| Wrong firm findings | 3/41 | 4/41 | ≤2% |
+| Correct not-stated findings | 13/15 | 13/16 | ≥95% |
+| Review | 1/57 | 0/57 | ≤10% |
+| Exact quotations | 116/116 | 142/142 | 100% |
+| Grounded decisive readings | 25/43 | 31/43 | Reported |
+| Mixed recall | 4/6 | 6/6 | Reported |
+
+The 35B made one more correct judgment overall, with four candidate-only and three baseline-only matches. Across documents it won on four, lost on three and tied on nine. The document-cluster interval for the paired gain of 1.75 percentage points was −7.14 to +10.71 points. The 35B missed two scoped exclusions inside mixed provisions and treated general risk reassessment as an accuracy threshold with a defined consequence. It also missed three stated mechanisms. Fewer decisive readings covered the annotated evidence, despite every quotation matching the source. Neither reader met D1. The 27B stays the default.
+
+Reader freeze SHA-256 `5e8c7741013ddf1cc519fc757803509fbb3b60b139a34846fc94262af8607d11`, paired prediction seal `515a66fd42b57993a8e86c8f80d848f586cd455155b88c7ce23b98b87df8b92c` and adjudicated result `fdd534a959b13ad49b5f9998375e5e4549fea9b3f8d278c193da1a688f98119d`. The next reserve contains 71 disjoint judgments from 17 primary documents. The builder has not opened it.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
