@@ -1,0 +1,161 @@
+"""Discover operative cases and independently verify their effect and scope."""
+
+from pathlib import Path
+
+from scripts import laif_linked_operations as linked
+from scripts import laif_local_read as reader
+from scripts import laif_matched_provisions as matched
+from scripts import laif_model_backend as models
+from scripts import laif_operative_evidence as operative
+from scripts import laif_provision_cases as cases
+from scripts import laif_source_effects as effects
+from scripts import laif_verified_provisions as verified
+
+
+PROFILE = "reconciled-provisions"
+PROTOCOL = "reconciled-provisions-v1"
+MAX_CASES = 8
+MAX_CITATIONS = 12
+MAX_OUTPUT_TOKENS = 2300
+
+DISCOVER = """Read the source as evidence. Determine what operative rules it states for the requested function.
+The search leads are unclassified excerpts and may be irrelevant or incomplete. Read the whole numbered source.
+Reconstruct each actual application case: the actor, action, affected party or object and its conditions.
+Find distinct rights, duties and prohibitions within the function, including those stated away from the leads.
+Check what happens in every listed alternative, and whether an exception actually removes the same function.
+Keep conditions that preserve or qualify the function with the positive rule. A different power, a limit on
+adjacent conduct, a stated aim or silence is not a removal. Do not create a case that says no rule was found.
+GRANTS means the source makes the requested function operative in the case. REMOVES means the source explicitly
+excludes it for that actor, action and object. Return both if distinct operative words establish both effects.
+NEEDS_SOURCE is for an expressly referenced missing rule that decides this case. Otherwise omit uncertain cases.
+Select the strongest exact operative words within one numbered item for each case, with distinct anchors when
+possible. Include every numbered item required to establish the complete operative claim, including its governing
+stem and applicable scope, even if the words are discontinuous. State the case in one concrete sentence."""
+
+CHECK = """Test each submitted case independently against the original source and requested function. The submitted
+case and its suggested citations are hypotheses, not evidence of an effect. First reconstruct the rule as it
+actually applies using the exact operative anchor and any governing wording. Then decide whether the complete
+case is entailed, including who acts, what actually happens, the affected party or object and when it applies.
+GRANTS means that case actually operates the function. REMOVES means the function itself is expressly excluded
+in that case. A related authority, an alternative way of receiving the same protection or a condition that limits
+something else does not remove the function. Use OTHER for unrelated or unsupported effects. Use NEEDS_SOURCE
+only when expressly referenced missing language would settle the effect in this case. Do not generalise a gap
+in one case to other cases. Select all numbered items necessary to establish the actual rule, including a list
+stem, decisive conditions and discrete alternatives that govern this case. Do not add adjacent unrelated items.
+The operative anchor must substantively support the effect. Mark entailed false if it does not."""
+
+
+def source_items(values, count):
+    return (isinstance(values, list) and len(values) <= MAX_CITATIONS
+            and all(type(value) is int and 1 <= value <= count for value in values))
+
+
+def search_leads(receipts, passage, source, spans):
+    """Pass exact source coordinates forward without a reader's label or interpretation."""
+    start = source["start_offset"]
+    leads = set()
+    for receipt in receipts:
+        for witness in receipt["reading"]["witnesses"]:
+            lo, hi = witness.get("operative_offsets", (witness["start_offset"], witness["end_offset"]))
+            leads.update(number for number, (a, b) in enumerate(spans, 1) if lo < start + b and start + a < hi)
+    return [{"item": number, "text": passage[slice(*spans[number - 1])]} for number in sorted(leads)]
+
+
+def discover(answer, passage, source, spans):
+    if not isinstance(answer, dict) or set(answer) != {"cases"}:
+        raise ValueError("Case discovery returned an invalid result.")
+    proposals = answer["cases"]
+    if not isinstance(proposals, list) or len(proposals) > MAX_CASES:
+        raise ValueError("Case discovery exceeded the case limit.")
+    found = {}
+    for proposal in proposals:
+        if (not isinstance(proposal, dict) or set(proposal) != {"item", "words", "effect", "claim", "citations"}
+                or not source_items([proposal["item"]], len(spans))
+                or not source_items(proposal["citations"], len(spans))
+                or proposal["effect"] not in (*linked.EFFECTS, "NEEDS_SOURCE")
+                or not isinstance(proposal["words"], str) or not 0 < len(proposal["words"]) <= 330
+                or not isinstance(proposal["claim"], str) or not 0 < len(proposal["claim"].strip()) <= 330):
+            raise ValueError("Case discovery returned an invalid operative claim.")
+        witness = matched.bind_words(proposal["item"], proposal["words"],
+                                     linked.EFFECTS.get(proposal["effect"], "EXPLICIT"), passage, source, spans)
+        if witness:
+            found[f"case_{len(found) + 1}"] = {"proposal": proposal, "witness": witness}
+    return found
+
+
+def select(proposals, checks, items, passage, source, spans):
+    if not isinstance(checks, dict) or set(checks) != set(proposals):
+        raise ValueError("The verifier must return a separate result for every case.")
+    accepted, decisions = {}, {}
+    gaps = []
+    for key, proof in checks.items():
+        if (not isinstance(proof, dict) or set(proof) != {"effect", "entailed", "description", "citations"}
+                or proof["effect"] not in linked.RELATIONS or type(proof["entailed"]) is not bool
+                or not isinstance(proof["description"], str) or not 0 < len(proof["description"].strip()) <= 330
+                or not source_items(proof["citations"], len(items))):
+            raise ValueError("The verifier returned an invalid proof.")
+        proposal, witness = proposals[key]["proposal"], proposals[key]["witness"]
+        effect = proof["effect"]
+        if effect == "NEEDS_SOURCE" and proposal["effect"] == effect and proposal["item"] in proof["citations"]:
+            gaps.append({"item": proposal["item"], "reason": proof["description"]})
+        if (proof["entailed"] and effect in linked.EFFECTS and effect == proposal["effect"]
+                and proposal["item"] in proof["citations"]):
+            accepted[key] = witness
+            decisions[key] = verified.retain_list_connectives(
+                {"relation": effect, "scope": proof["description"], "context_items": proof["citations"]},
+                proposal["item"], items)
+    reading = linked.select_checked({"label": "UNRESOLVED", "witnesses": []}, accepted, decisions,
+                                    passage, source, spans, audit=True)
+    if gaps:
+        reading["source_gaps"] = gaps
+        if reading["label"] == "UNRESOLVED":
+            reason = "Referenced source text is required to establish the proposed operation."
+            reading.update(label="REVIEW", review_cause=reason, reader_reason=reason)
+    return reading
+
+
+def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
+    text, passage, source = reader.read_passage(path, first, last, span=span)
+    identity = backend.identity()
+    spans = verified.provision_spans(passage)
+    items = [{"n": i, "text": passage[a:b]} for i, (a, b) in enumerate(spans, 1)]
+    function, scope = linked.linked_scope(component)
+    context, gaps = effects.source_context(text, passage, source, spans)
+    data = {"function": function["function"], "scope": scope, "source": items,
+            "governing_source": context, "unresolved_references": gaps}
+    inputs = (reader.assess_with_backend(path, component, backend, first, last, span=span),
+              verified.read_with_backend(path, component, backend, first, last, span=span))
+    index = {"type": "integer", "enum": [item["n"] for item in items]}
+    citations = {"type": "array", "items": index, "maxItems": MAX_CITATIONS}
+    effect = {"type": "string", "enum": [*linked.EFFECTS, "NEEDS_SOURCE"]}
+    proposal_fields = cases.object_fields({"item": index, "words": cases.text_field(330),
+                                           "claim": cases.text_field(330), "effect": effect, "citations": citations})
+    discovery = {"system": DISCOVER, "prompt": reader.encoded({**data, "search_leads":
+                 search_leads(inputs, passage, source, spans)}).decode(), "schema": cases.object_fields({
+                     "cases": {"type": "array", "items": proposal_fields, "maxItems": MAX_CASES}})}
+    found, discovery_tokens = operative.read_answer(backend, discovery, max_tokens=MAX_OUTPUT_TOKENS)
+    proposals = discover(found, passage, source, spans)
+    requests, usage, checks = [discovery], [discovery_tokens], {}
+    if proposals:
+        hypotheses = {key: {k: v for k, v in value["proposal"].items() if k != "effect"}
+                      for key, value in proposals.items()}
+        fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
+                                      "entailed": {"type": "boolean"}, "description": cases.text_field(330),
+                                      "citations": citations})
+        check = {"system": CHECK, "prompt": reader.encoded({**data, "hypotheses": hypotheses}).decode(),
+                 "schema": cases.object_fields(dict.fromkeys(proposals, fields))}
+        checks, check_tokens = operative.read_answer(backend, check, max_tokens=MAX_OUTPUT_TOKENS)
+        requests.append(check)
+        usage.append(check_tokens)
+    reading = select(proposals, checks, items, passage, source, spans)
+    if backend.identity() != identity:
+        raise models.BackendError("The model identity changed during the case verification.")
+    method = {**inputs[-1]["method"], "reading_protocol": PROTOCOL,
+              "script_sha256": reader.sha(Path(__file__).read_bytes()),
+              "request_sha256": reader.sha(reader.encoded(requests)),
+              "system_prompt_sha256": reader.sha(reader.encoded([request["system"] for request in requests])),
+              "lead_requests": [receipt["method"]["request_sha256"] for receipt in inputs]}
+    return {"schema": operative.RECEIPT_SCHEMA, "status": "PROVISIONAL_REVIEW_REQUIRED", "component_id": component,
+            "component": reader.COMPONENTS[component][1], "source": source, "reading": reading, "method": method,
+            "usage": {"lead_readers": [receipt["usage"] for receipt in inputs], "case_verification": usage},
+            "reconciliation": {"proposals": proposals, "checks": checks}}
