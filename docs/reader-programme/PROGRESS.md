@@ -226,6 +226,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Handoff log
 
+12 December 2026, Codex. Preparing a broader replacement qualification with separately sealed source judgments. The linked reader now checks whether overlapping contrary words actually release the verified operation or require it under a different route or timing. The research comparison keeps the installed 27B baseline, the candidate's isolated 35B preset, and the adopted D1 thresholds. Workstation promotion awaits the paired results and integrated acceptance.
+
 12 December 2026, Codex. The linked reader now recognises a mandatory test of the operational path when it uses a marked signal or replaces scheduled exercises. The short A.2.1 packet produced four correct decisive judgments out of five for the 35B versus one for the 27B. Overlapping citations still caused the candidate to hold an explicit steering-drill test for review. The 27B remains the workstation default.
 
 11 December 2026, Codex. Fixed two disclosed misses and verified the exact follow-up on seven new judgments. The 35B produced no wrong firm findings in five attempts. Both models missed one live-path emergency broadcast test requirement. The short run does not supersede the prior replacement results. The 27B remains the default.

@@ -54,6 +54,18 @@ FOCUS = {
              "they concern another body. Examine the recipient and what is actually disclosed. "
              "Restricted access to a supplemental record holding the body's own additional reasoning can be "
              "a scoped exclusion even when the main record is disclosed.",
+    "Q1.2": "Look for an enforceable remedy or corrective action following failure of the protection at issue. "
+            "A right to seek compensation, an accountable review, or a duty to investigate and act may provide it. "
+            "A mandatory recall, repair, restoration or correction can supply redress when it has an "
+            "operative effect on the affected product, person or result after that failure. "
+            "A contact point, notification duty or plan that contains no duty to act is not itself redress. "
+            "Find an express exclusion of the relevant remedy before reporting that it is unavailable.",
+    "Q2.0": "Identify the affected party in a vulnerable or materially weaker position, or the person bearing "
+            "the immediate practical harm. Look for concrete support, accommodation or protection matched "
+            "to that party's situation. A generic hearing or filing deadline for a regulated entity is "
+            "not evidence of this without a link to relative power, vulnerability or harm. An operational "
+            "safety exception to one safeguard is not a refusal to consider the person's needs if the "
+            "reason itself protects affected people. Require express exclusion of that consideration.",
     "Q2.2": "The requested function is a departure from an ordinary rule with a stated bound or reason. "
             "The ordinary duty itself is background. Excusing or barring the underlying action in a named "
             "exceptional case supplies a bounded departure from the ordinary duty. It does not deny the "
@@ -61,7 +73,10 @@ FOCUS = {
             "an express bar on taking the departure itself for a stated reason or class. Changing who "
             "must decide or how a decision must proceed in a named conflict can be a bounded departure "
             "from the otherwise applicable decision process. Merits criteria alone are not a change in "
-            "the ordinary process. Mere discretion to refuse a request does not forbid the departure.",
+            "the ordinary process. An express exclusion tied to a concrete triggering circumstance can define "
+            "a bounded departure from a general benefit, even when its wording is negative. General "
+            "discretion, an open-ended authorisation category or a condition that is never stated does "
+            "not supply the stated reason or boundary. Mere discretion to refuse does not forbid the departure.",
     "Q3.0": "An operative correction to a prior consequential record that other decision-makers use can "
             "change the prior outcome. Correcting an inconsequential typo or acknowledging an error cannot. "
             "An express allocation of authority to change a specified adverse outcome to one actor, while "
@@ -73,7 +88,17 @@ FOCUS = {
             "it denies the reviewing actor the ability to make the change effective.",
     "Q3.1": "An orderly withdrawal of a hazardous product, technical system or service can be a safe retirement "
             "mechanism when the source states both a withdrawal path and a safeguard operating during withdrawal. "
-            "Simple deletion, an announcement on its own or a possible future intention does not establish it.",
+            "A structured recall with risk assessment, notifications or a withdrawal strategy and a binding "
+            "decommissioning and remediation plan can supply that mechanism. An express release from a required "
+            "safe withdrawal process can remove it. A temporary stop-work or interim "
+            "pause pending correction does not establish retirement. Simple deletion, an announcement on its own "
+            "or a possible future intention does not establish it.",
+    "Q3.2": "Identify the lasting action and what must happen before it. A required investigation, statement "
+            "of reasons, review or authorisation can govern a lasting action such as termination or destruction. "
+            "A binding requirement to prepare, obtain approval for or follow a defined plan before permanent "
+            "removal, disposal or remediation can also supply this gate. Cite both the action and what makes "
+            "the prior control mandatory. Steps that need not govern the action are insufficient. Look for "
+            "express authority to take the lasting action without the gate to establish removal.",
 }
 
 INVENTORY = """Read the supplied source as evidence. Reconstruct the concrete rule operating in each relevant case.
@@ -113,6 +138,15 @@ being needed to establish an express waiver that states the actor, operation, an
 Return NEEDS_SOURCE if the missing provision supplies any of those elements. If the lead-in ends with a colon,
 use the listed subparagraphs to establish the named class. Return the anchor item and the other exact numbered
 items necessary for the finding in context_items. Do not treat a bare exception heading or outside knowledge as proof."""
+
+OVERLAP_SCOPE = """Resolve whether the cited clause preserves or removes the same verified operation.
+The verified alternatives identify the operation at issue and the source items establishing its effect.
+Check the operative consequences in each case identified by the cited words, including any exception.
+When the source still requires the same operation under a different time, route, or trigger, return GRANTS.
+When it expressly excludes or permits skipping that operation in a stated case, return REMOVES.
+Use OTHER when the clause addresses a different operation without affecting the verified one. Use NEEDS_SOURCE
+only if text needed to decide preservation versus removal is missing. Cite the numbered items for the
+verified operation and the words that determine whether it is retained or removed in the stated case."""
 
 
 def spans_for(passage):
@@ -163,12 +197,14 @@ def unpack(answer, direction, passage, source, spans):
     return found
 
 
-def verify(items, function, rule, context, reference_gaps, proposed, backend, *, system=VERIFY):
+def verify(items, function, rule, context, reference_gaps, proposed, backend, *, system=VERIFY, verified=None):
     data = {"function": function["function"], "scope_test": rule, "source_items": items,
             "governing_source": context, "candidate_clauses": {}}
     known_gaps = {i: [g["text"] for g in gaps] for i, gaps in reference_gaps.items() if gaps}
     if known_gaps:
         data["unresolved_source_references"] = known_gaps
+    if verified:
+        data["verified_alternatives"] = verified
     shape = {}
     for key, witness in proposed.items():
         ids = list(dict.fromkeys([witness["segment"], *witness.get("linked_source_items", [])]))
@@ -309,6 +345,48 @@ def complete_clause(witness, linked_items, passage, source, spans, opposing):
     return witness
 
 
+def resolve_prior_overlap(items, function, rule, context, gaps, previous, candidates, decisions, source, spans,
+                          backend):
+    """Independently resolve a prior claim that overlaps an opposing verified operation."""
+    established = [(key, w) for key, w in candidates.items()
+                   if EFFECTS.get(decisions[key]["relation"]) == w["direction"] and decisions[key]["scope"].strip()]
+    originals = previous["witnesses"]
+    shared = [*originals, *(w for _, w in established)]
+    if len({w["direction"] for w in shared}) != 2 or matched.has_separate_directions(shared):
+        return None
+    def overlaps(left, right):
+        return left["start_offset"] < right["end_offset"] and right["start_offset"] < left["end_offset"]
+
+    proposed, challenged, verified = {}, {}, {}
+    for prior in originals:
+        opposing = [(key, w) for key, w in established if w["direction"] != prior["direction"] and overlaps(w, prior)]
+        if not opposing or len(proposed) == 5:
+            continue
+        start = prior["start_offset"] - source["start_offset"]
+        end = prior["end_offset"] - source["start_offset"]
+        covered = [i for i, (a, b) in enumerate(spans, 1) if a < end and start < b]
+        if not covered:
+            continue
+        key = f"prior_{len(proposed) + 1}"
+        proposed[key] = {**prior, "segment": covered[0], "linked_source_items": covered[1:5]}
+        challenged[key] = prior, [w for _, w in opposing]
+        verified[key] = [{"item": w["segment"], "operative_words": w["exact_quote"], **decisions[name]}
+                         for name, w in opposing]
+    if not proposed:
+        return None
+    checked, request, tokens = verify(items, function, rule, context, gaps, proposed, backend,
+                                      system=OVERLAP_SCOPE, verified=verified)
+    discarded = []
+    for key, (prior, opposing) in challenged.items():
+        verdict = checked[key]
+        other = EFFECTS.get(verdict["relation"])
+        if (verdict["scope"].strip() and other is not None
+                and any(w["direction"] == other and w["segment"] in verdict["context_items"] for w in opposing)):
+            discarded.append(prior)
+    updated = {**previous, "witnesses": [w for w in originals if w not in discarded]}
+    return updated, {"candidates": proposed, "checks": checked, "discarded": discarded}, request, tokens
+
+
 def select_checked(previous, proposed, decisions, passage, source, spans, *, audit):
     original = [] if audit else previous["witnesses"]
     accepted = []
@@ -431,8 +509,17 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         result["linked_operations"]["scoped_exception_rechecks"] = trace
         requests.append(request)
         usage.append(tokens)
+    selected_prior = prior
+    if not audit:
+        resolution = resolve_prior_overlap(items, function, rule, context, gaps, prior, candidates, decisions,
+                                           source, spans, backend)
+        if resolution:
+            selected_prior, trace, request, tokens = resolution
+            result["linked_operations"]["prior_overlap_checks"] = trace
+            requests.append(request)
+            usage.append(tokens)
     result["usage"]["linked_operations"] = usage
-    result["reading"] = select_checked(prior, candidates, decisions, passage, source, spans, audit=audit)
+    result["reading"] = select_checked(selected_prior, candidates, decisions, passage, source, spans, audit=audit)
     if backend.identity() != identity:
         raise models.BackendError("The model identity changed while checking linked operations.")
     method["request_sha256"] = reader.sha(reader.encoded([method["request_sha256"], *requests]))
