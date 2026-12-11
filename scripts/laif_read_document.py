@@ -15,6 +15,7 @@ from scripts import laif_local_read as reader
 from scripts import laif_model_backend as mb
 from scripts.laif_llm_session import ReadingFailure
 from scripts import laif_scan_local_readings as scanner
+from scripts.laif_pdf_reading_coverage import unread_pages
 from scripts.laif_prepare_reading_source import render, locations
 from scripts.laif_reading_structure import source, structure
 from scripts.laif_review_local_scan import verify
@@ -42,6 +43,8 @@ def discover(original, components, window_bytes, *, split_long_lines=False, prot
     if protocol in scanner.scope.READERS:
         inventory["planned_window_readings"] = inventory.pop("model_calls_if_all_readable_windows_attempted")
         inventory["calls_per_window_may_vary"] = True
+    if long_line_policy == scanner.BOUNDARY_CONTEXT and (unavailable := unread_pages(original, manifest)):
+        inventory["unavailable_original_pages"] = unavailable
     return text, manifest, inventory
 
 
@@ -252,9 +255,7 @@ def replay(original, folder):
     if plan["config"] is None:
         raise ValueError("A stored run needs a pinned model configuration.")
     units = plan["source_map"]["units"]
-    unavailable_pages = (plan["inventory"]["original_units_without_text"]
-                         if plan["source_map"].get("source_format") == ".pdf"
-                         and plan["config"].get("long_line_policy") == scanner.BOUNDARY_CONTEXT else [])
+    unavailable_pages = plan["inventory"].get("unavailable_original_pages", [])
     enclosing = context_lookup(path.read_text(encoding="utf-8"), units)
     rows = []
     for component in reader.COMPONENTS:

@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from unicodedata import category
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -43,6 +44,10 @@ def line_issue(line):
     return None
 
 
+def word_character(char):
+    return char.isalnum() or category(char).startswith("M") or char in "’'_‑-"
+
+
 def boundary_windows(text, offsets, primary, budget):
     """Keep every primary reading and supply joint context across narrow cuts."""
     windows = [row for row in primary if row["start_offset"] < row["end_offset"]]
@@ -62,9 +67,13 @@ def boundary_windows(text, offsets, primary, budget):
         if len(source[anchor[0]:anchor[1]].encode()) > budget:
             continue
         (lo, hi), = evidence_context(source, [anchor], budget)
-        raw = source[lo:hi].encode()
+        while 0 < lo < anchor[0] + 1 and word_character(source[lo - 1]) and word_character(source[lo]):
+            lo += 1
+        while anchor[1] - 1 < hi < len(source) and word_character(source[hi - 1]) and word_character(source[hi]):
+            hi -= 1
         if not source[lo:anchor[0] + 1].strip() or not source[anchor[1] - 1:hi].strip():
             continue
+        raw = source[lo:hi].encode()
         lo, hi = start + lo, start + hi
         windows.append({"start_line": bisect_right(offsets, lo), "end_line": bisect_left(offsets, hi),
                         "start_offset": lo, "end_offset": hi, "utf8_bytes": len(raw),

@@ -113,7 +113,7 @@ class WholeDocumentReading(unittest.TestCase):
 
     def test_new_plan_reports_a_pdf_with_a_page_without_text_as_incomplete(self):
         self.original = self.root / "pages.pdf"
-        pdf(self.original)
+        pdf(self.original, unread_second_page=True)
         result = document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 80, 0,
                               reader.ORIGINAL_PROTOCOL, long_line_policy=document.scanner.BOUNDARY_CONTEXT)
         self.assertEqual(result["status"], "INCOMPLETE_READING")
@@ -122,6 +122,15 @@ class WholeDocumentReading(unittest.TestCase):
         self.assertTrue(row["windows"]["all_windows_read"])
         self.assertEqual(row["unavailable_original_pages"], ["Page 2"])
         self.assertEqual(document.replay(self.original, self.folder), result)
+
+    def test_new_plan_distinguishes_an_empty_pdf_page_from_an_unread_page(self):
+        self.original = self.root / "pages.pdf"
+        pdf(self.original)
+        result = document.run(self.original, self.folder, ["A.1.0"], MODEL, 11434, 80, 0,
+                              reader.ORIGINAL_PROTOCOL, long_line_policy=document.scanner.BOUNDARY_CONTEXT)
+        self.assertEqual(result["status"], "REQUESTED_SCOPE_READ")
+        self.assertEqual(result["inventory"]["original_units_without_text"], ["Page 2"])
+        self.assertNotIn("unavailable_original_pages", result["inventory"])
 
     def test_interrupted_refinement_retries_only_the_missing_child(self):
         self.original = self.root / "source.txt"
