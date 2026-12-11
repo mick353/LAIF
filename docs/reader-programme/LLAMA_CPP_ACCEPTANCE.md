@@ -56,6 +56,22 @@ On the 35B, v5 accepted up to eight choices during validation but allowed more d
 
 These are results for the installed 27B plain and 35B shared presets with the respective reading methods. The same temperature, seed and thinking settings were requested. The weights, quantization, KV cache and speculation settings differed between models. The small single-annotator study supports retaining the standard 27B workstation default and continuing to evaluate the 35B with numbered selection. It supplies no independent or global accuracy estimate.
 
+## Installed 35B as an optional passage reader
+
+The PC passage command accepts the numbered evidence profile for either installed model. In this comparison, both models used temperature zero, seed 42, thinking off and their existing workstation presets. The standard-profile records were re-used from the prior comparison on these exact inputs. The numbered 35B and both research checked readers ran live. All new prediction files replayed byte for byte. The checked reader used draft revision `7237ece`. Its separate second reading checks the object of a proposed finding for supported components. [PC command and replay](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage) · [Research implementation](https://github.com/mick353/LAIF/pull/230).
+
+| Reader | Published round 1 (60) | D (18) | E (11) | Total correct | Correct with required source evidence, among 61 decisive references | Wrong among firm answers |
+|---|---:|---:|---:|---:|---:|---:|
+| 27B standard | 31 | 12 | 8 | 51/89 | 30/61 | 10/41 |
+| 35B standard | 22 | 8 | 5 | 35/89 | 14/61 | 6/22 |
+| 35B numbered | 36 | 14 | 9 | 59/89 | 35/61 | 13/51 |
+| 27B checked (research) | 53 | 16 | 11 | 80/89 | 52/61 | 6/60 |
+| 35B checked (research) | 43 | 13 | 9 | 65/89 | 45/61 | 15/62 |
+
+The standard 27B returned unresolved on 47 questions, including 27 reference provisions. On those same questions the numbered 35B recovered 17 missed provisions, changed 2 previously correct answers to errors and made 5 wrong firm calls. The research checked 27B recovered 23 missed provisions, preserved every previously correct answer and made one wrong firm call. This retrospective comparison illustrates the effect of asking for a second opinion. These paired counts are exploratory evidence for review.
+
+On the separate 11 internally labelled questions from six US Code excerpts, the checked 27B and 35B each answered 10 correctly. The 27B missed a provision for human review. The 35B made one incorrect firm denial. The numbered 35B and standard 27B each scored 8/11 on those questions. These English development samples share sources and have been used for method development. A different 85-question transfer study had already recorded regressions for the checked reader. [Transfer results](https://github.com/mick353/LAIF/blob/7237ece99b3af44a95f9d07392eea289b6898975/docs/research/reader-functional-20261210/ABC_TRANSFER.md).
+
 ## Evaluation record
 
 Round 1 was already scored once. Its result and sealed inputs remain the historical record. Mick approved recording the runtime comparison as development evidence and freezing a qualifying llama.cpp reader prospectively before round 2 is opened.

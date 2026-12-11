@@ -334,31 +334,37 @@ def write_new(path, report):
         temp.unlink(missing_ok=True)
 
 
-def main():
+def main(argv=None):
+    from scripts import laif_model_backend, laif_sentence_read
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
-    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
-                        help="Use the standard reading or explicitly select extra guidance on grounds and revision powers")
+    parser.add_argument("--reading-profile", choices=[*READING_PROFILES, laif_sentence_read.PROFILE], default="standard",
+                        help="Select the passage-reading method. The sentences profile selects numbered source segments.")
     parser.add_argument("--gpu-layers", type=int, help="Optional local hardware offload setting")
     parser.add_argument("--start-line", type=int)
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--output", type=Path, help="Create a new JSON evidence file (default: standard output)")
-    from scripts import laif_model_backend
     laif_model_backend.add_arguments(parser)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         laif_model_backend.resolve_backend_arguments(args)
         if args.output and args.output.exists():
             raise FileExistsError("Output already exists. Use a new evidence filename.")
-        if args.backend == "ollama" and not args.records:
+        numbered = args.reading_profile == laif_sentence_read.PROFILE
+        if args.backend == "ollama" and not args.records and not numbered:
             result = assess(args.source, args.component, args.model, args.port,
                             args.start_line, args.end_line, args.gpu_layers, READING_PROFILES[args.reading_profile])
         else:
             options = laif_model_backend.generation_options(OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
-            result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
-                                         READING_PROFILES[args.reading_profile])
+            if numbered:
+                result = laif_sentence_read.read_with_backend(args.source, args.component, backend,
+                                                               args.start_line, args.end_line)
+            else:
+                result = assess_with_backend(args.source, args.component, backend, args.start_line, args.end_line,
+                                             READING_PROFILES[args.reading_profile])
         report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             write_new(args.output, report)
