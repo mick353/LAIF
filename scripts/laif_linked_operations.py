@@ -31,17 +31,26 @@ FOCUS = {
              "or reconsidering risks after a release does not establish that connection by itself.",
     "G.1.2": "The subject must be the governing body's own reasoning, decisions or governing records. "
              "The title of an official who decides an individual service request does not prove that governing role. "
+             "A body that exercises delegated oversight can govern in that capacity. Its own oversight findings "
+             "or reasons for exercising its oversight discretion can be its own governing reasoning even when "
+             "they concern another body. Examine the recipient and what is actually disclosed. "
              "Restricted access to a supplemental record holding the body's own additional reasoning can be "
              "a scoped exclusion even when the main record is disclosed.",
     "Q2.2": "Look for the same ordinarily regulated action in each case. An express permission to depart from "
             "the ordinary rule for one reason and an express refusal to permit that same departure for a "
-            "different reason are separate operative effects. Eligibility for a different right is not such a refusal.",
+            "different reason are separate operative effects. To establish either direction, identify the "
+            "ordinary operation and the power to depart from it. Giving a reviewer discretion to decline a request "
+            "is not a prohibition on exercising the discretion in the opposite way. Criteria supporting a decision "
+            "on the merits or defining an ordinary route do not themselves bar any departure.",
     "Q3.0": "An operative correction to a prior consequential record that other decision-makers use can "
             "change the prior outcome. Correcting an inconsequential typo or acknowledging an error cannot. "
             "An express allocation of authority to change a specified adverse outcome to one actor, while "
             "expressly denying that same power to another named actor, supplies two scoped effects. "
             "Resolve a referential clause naming who exercises that power against the action in its parent clause. "
-            "A bar on an unrelated or preliminary procedure does not establish that denial.",
+            "A provision which declines to create a new power does not expressly remove existing authority. "
+            "Revision of a preliminary draft is not change of the reviewed outcome. If the only stated result "
+            "of a completed review is an expressly non-binding recommendation to the original decision-maker, "
+            "it denies the reviewing actor the ability to make the change effective.",
     "Q3.1": "An orderly withdrawal of a hazardous product, technical system or service can be a safe retirement "
             "mechanism when the source states both a withdrawal path and a safeguard operating during withdrawal. "
             "Simple deletion, an announcement on its own or a possible future intention does not establish it.",
@@ -159,6 +168,17 @@ def with_context(witness, linked_items, passage, source, spans, opposing):
     return out
 
 
+def complete_clause(witness, passage, source, spans, opposing):
+    item = witness["segment"]
+    lo, hi = spans[item - 1]
+    clause = cases.source_witness(item, passage[lo:hi], witness["direction"], passage, source, spans)
+    if (clause and effects.witness_key(clause) != effects.witness_key(witness)
+            and all(clause["end_offset"] <= other["start_offset"]
+                    or other["end_offset"] <= clause["start_offset"] for other in opposing)):
+        return {**clause, "operative_offsets": [witness["start_offset"], witness["end_offset"]]}
+    return witness
+
+
 def select_checked(previous, proposed, decisions, passage, source, spans, *, audit):
     original = [] if audit else previous["witnesses"]
     accepted = []
@@ -182,10 +202,12 @@ def select_checked(previous, proposed, decisions, passage, source, spans, *, aud
     if not accepted and not audit and label != "REVIEW":
         return previous
     supporting = []
+    extracted = [*original]
     for witness, linked in accepted:
         opposing = [w for w in raw if w["direction"] != witness["direction"]]
+        extracted.append(complete_clause(witness, passage, source, spans, opposing))
         supporting.extend(with_context(witness, linked, passage, source, spans, opposing))
-    evidence = {effects.witness_key(w): w for w in raw}
+    evidence = {effects.witness_key(w): w for w in extracted}
     return {**previous, "label": label, "witnesses": list(evidence.values()), "review_cause": cause,
             "supporting_context": supporting,
             "reader_reason": cause or typed.VERIFIED_REASONS.get(label, "The source leaves the operation unresolved.")}
@@ -223,18 +245,19 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         usage.append(tokens)
         for witness in unpack(answer, EFFECTS[role], passage, source, spans):
             proposed[effects.witness_key(witness)] = witness
+    prior_stage = result.get("matched_provisions", {})
+    earlier = list(prior_stage.get("candidates", {}).values())[:6]
     if audit:
-        for witness in prior["witnesses"]:
-            start, end = witness["start_offset"] - source["start_offset"], witness["end_offset"] - source["start_offset"]
-            items_covered = [(i, max(start, a), min(end, b)) for i, (a, b) in enumerate(spans, 1)
-                             if a < end and start < b]
-            for i, a, b in items_covered:
-                if b - a > 330:
-                    continue
-                preserved = cases.source_witness(i, passage[a:b], witness["direction"], passage, source, spans)
-                if preserved:
-                    preserved["linked_source_items"] = [other for other, _, _ in items_covered if other != i][:4]
-                    proposed.setdefault(effects.witness_key(preserved), preserved)
+        earlier.extend(prior["witnesses"])
+    for witness in earlier:
+        start, end = witness["start_offset"] - source["start_offset"], witness["end_offset"] - source["start_offset"]
+        items_covered = [(i, max(start, a), min(end, b)) for i, (a, b) in enumerate(spans, 1)
+                         if a < end and start < b]
+        for i, a, b in items_covered:
+            preserved = cases.source_witness(i, passage[a:b], witness["direction"], passage, source, spans)
+            if preserved:
+                preserved["linked_source_items"] = [other for other, _, _ in items_covered if other != i][:4]
+                proposed.setdefault(effects.witness_key(preserved), preserved)
     candidates = {f"operation_{i}": w for i, w in enumerate(proposed.values(), 1)}
     decisions = {}
     names = list(candidates)

@@ -36,7 +36,8 @@ class LinkedOperationTests(unittest.TestCase):
                   "context_items": [1]},
         }, self.text, self.source, self.spans, audit=True)
         self.assertEqual(report["label"], "EXPLICIT")
-        self.assertEqual(report["witnesses"], [grant])
+        self.assertEqual(report["witnesses"][0]["exact_quote"], "correct the controlling record.")
+        self.assertEqual(report["witnesses"][0]["operative_offsets"], [grant["start_offset"], grant["end_offset"]])
         self.assertIn("shall:", report["supporting_context"][0]["exact_quote"])
         self.assertEqual(report["supporting_context"][0]["supports_operation"],
                          [grant["start_offset"], grant["end_offset"]])
@@ -68,4 +69,5 @@ class LinkedOperationTests(unittest.TestCase):
             "b": {"relation": "REMOVES", "scope": "The inspector is barred.", "context_items": []},
         }, self.text, self.source, self.spans, audit=True)
         self.assertEqual(report["label"], "MIXED")
-        self.assertEqual(report["witnesses"], [grant, refusal])
+        self.assertEqual([w["direction"] for w in report["witnesses"]], ["EXPLICIT", "CONTRARY"])
+        self.assertTrue(linked.matched.has_separate_directions(report["witnesses"]))
