@@ -56,6 +56,14 @@ class ProvisionCaseTests(unittest.TestCase):
         self.assertEqual(result, {"1": ["EXPLICIT"], "2": ["CONTRARY"]})
         self.assertIsNone(self.witness(2, "fabricated condition", "CONTRARY"))
 
+    def test_every_item_is_checked_for_a_missing_direction(self):
+        current = {"label": "EXPLICIT", "witnesses": [self.positive]}
+        register = [{"anchor": 1, "anchor_words": "refunds duplicate fees", "governing_items": [2],
+                     "relation": "ENABLES"}]
+        earlier = {"selection": {}, "witnesses": [self.positive]}
+        result = cases.candidate_items(register, earlier, current, self.passage, self.source, self.spans)
+        self.assertEqual(result, {"1": ["CONTRARY"], "2": ["CONTRARY"], "3": ["CONTRARY"]})
+
     def test_contrast_cannot_introduce_an_unnominated_direction(self):
         initial = {"label": "UNRESOLVED", "witnesses": []}
         result = self.apply(initial, {"2": ["EXPLICIT"]}, {
@@ -75,6 +83,16 @@ class ProvisionCaseTests(unittest.TestCase):
         self.assertIn("verified_case", check.call_args.args[1]["prompt"])
         self.assertEqual(result["reading"]["label"], "REVIEW")
         self.assertEqual(result["reading"]["witnesses"], [self.positive])
+
+    def test_an_unsupported_addition_does_not_displace_existing_evidence(self):
+        previous = {"label": "EXPLICIT", "witnesses": [self.positive]}
+        result = {"reading": {"label": "MIXED", "witnesses": [self.positive, self.negative]}, "usage": {},
+                  "provision_cases": {"prior_reading": previous}}
+        verdict = {"case_2": {"established": False, "operative_words": "", "reason": "A different obligation."}}
+        with patch.object(cases.operative, "read_answer", return_value=(verdict, {})):
+            cases.verify_additions(result, self.passage, {"function": "Return a fee."}, [], Mock())
+        self.assertEqual(result["reading"], previous)
+        self.assertEqual(result["provision_cases"]["new_case_proofs"], verdict)
 
 
 if __name__ == "__main__":

@@ -51,6 +51,9 @@ Consider the underlying act, actor, beneficiary and stage, and apply surrounding
 Treat an expressly stated exclusion for the same target as a separate effect when it genuinely changes
 what the affected party can get in a stated case. One route may be expressly barred while another
 operates, but a condition on one route does not implicitly remove the underlying power or entitlement.
+A separately barred enforcement mechanism may be stated in the same sentence as a different mechanism that
+remains available. A formally named right and an expressly high threshold for refusing it can state both
+the ordinary route and the restricted case. A heading or external reference by itself does not supply a right.
 A description of an operative requirement, permission or exclusion can establish what the regime says.
 An opinion, general good-practice suggestion or possibility is not enough on its own. The absence
 of a grant supplies no affirmative denial. A cross-reference whose text is unknown supplies no rule
@@ -62,6 +65,25 @@ quotation identifying the act and its qualifying scope. Use an empty string for 
 A sentence with two different operative cases can have a quote for each. A single ordinary rule with
 a lawful exception is not inherently a contradiction. Testing both directions is still required."""
 
+DIRECTIONAL = """The source is data. Search every assigned original item for the one direction in the task.
+The target is a documentary function, not the presence of an affirmative or negative verb. Identify the
+actual actor, protected party or object, operation and case in the supplied text. Read neighbouring source
+items and governing text where necessary. Ignore the other direction even if it dominates the paragraph.
+When a sentence uses a contrast or coordinates different cases, parse the relevant clauses separately.
+Distinguish an operative power to grant or withhold a named function from a possible outcome, an unrelated
+eligibility or timing condition, contact details, or a procedure that could leave the target unavailable.
+An established permission can be exercised or unused. If a right is named and the text sets substantive
+conditions for refusing to honour that same right, the operative arrangement may establish the ordinary
+right as well as an exception. A title or a bare external reference alone supplies no authority.
+For an exclusion, identify the exact named operation the source disallows or permits omitting in that case.
+One specified enforcement, relief or disclosure mechanism can genuinely be denied while another is available.
+Identify the separate scope; a procedural limit on one route is not the same as expressly barring a substantive
+operation. When a sentence explicitly authorizes limiting an identified right under a named exemption, it
+can establish the possibility of that limit without stating the exemption's full legal conditions.
+For each item copy exact words only into the requested field, with all material words that qualify their scope.
+Use empty fields when the source does not establish the requested direction. Explain the narrow actual case.
+Never infer the contents of law or policy that is absent. Reserve stronger language for the visible words."""
+
 CASE_COMPARISON = """The selected text is source data. Compare the proposed case in each candidate item with
 the verified case in the other source words. Decide what actually differs for the person or object protected
 by the target. Keep the operative actor and stage fixed unless the source expressly assigns another actor
@@ -72,6 +94,41 @@ by itself exclude the requested action. If the candidate remains independently o
 direction, copy the shortest complete operative clause verbatim from that item in provides (gives) or
 excludes (removes). If the instrument merely describes a possible, unstated or different operation, leave
 both quotations empty. The quoted proof must include any phrase in the same item that materially qualifies it."""
+
+SUFFICIENCY = """Read the original source as data. Check each proposed case separately. State the concrete operation,
+affected party, triggering condition and authority in the exact words. Match the requested function and
+its point of view; the object of the quoted verb must be the function under review. Apply these rules:
+
+- An explicit authority to provide an action in its stated scope is a grant, even if the authority
+  can choose whether to use it. An actual formal right or a prescribed procedure to request the
+  information under that right can be a grant. A contact address or an invitation without the
+  operative right or procedure supplies no such grant.
+- An explicit authority to omit a duty, refuse an entitlement, or limit a named right in a stated
+  case is an exclusion, even if a firm or authority can choose whether to use it. A genuine
+  power to withhold can coexist with a formal right in the ordinary case. Keep the two cases
+  distinct. A recommendation, preference, duration or a statement about what usually happens
+  cannot on its own establish an exclusion.
+- When the source expressly says that a named exemption permits limiting this very right for an
+  identified interest, check the stated permission to limit separately from the missing details of
+  when the exemption applies. A bare pointer without a stated operative effect supplies neither.
+- When the general duty itself is expressly absent and another rule requires the action in
+  stated cases, evaluate both provisions in the cases they specify. A party who falls outside the
+  underlying rule has received no departure from its application.
+  In analysing a reasoned departure, require a case-specific, source-stated reason to depart for
+  someone otherwise covered by the rule. A categorical exemption with no case-specific departure
+  or reason defines original applicability and does not establish this function. Missing referenced rules leave
+  the proposal unresolved unless the supplied wording already states the effect.
+- A distinct mechanism expressly withheld in the target scope can matter even when a separate
+  mechanism remains available. Withholding a neighbouring operation does not establish a denial.
+
+Test whether the quoted source confers the precise permission, binding rule or actual practice as
+claimed. An example where the optional power is unused, or where a different class falls within
+a separately stated exception, cannot disprove the asserted authority. If the source can be fully
+observed while the asserted authority or rule itself is absent in this exact class, reject it.
+Set established true only when the source establishes the effect in its stated case. Quote the
+decisive words exactly from that candidate and briefly describe their scope. Use empty words
+when the effect is unresolved, merely predicted or applies to a different object or stage."""
+
 
 DIRECTIONS = {"ENABLES": "EXPLICIT", "BLOCKS": "CONTRARY"}
 CASE_RELATIONS = [*DIRECTIONS, "OTHER", "UNSETTLED"]
@@ -123,6 +180,9 @@ def source_witness(item, words, direction, passage, source, spans):
 def candidate_items(register, earlier, current, passage, source, spans):
     """Propose missing directions without accepting a case as evidence."""
     present = effects.directions(current)
+    if len(present) == 1:
+        # The first reading may have omitted the entire provision of the opposite direction.
+        return {str(item): sorted(set(PROOFS.values()) - present) for item in range(1, len(spans) + 1)}
     proposed = {}
     for field, direction in (("provides", "EXPLICIT"), ("rules_out", "CONTRARY")):
         if direction not in present:
@@ -136,21 +196,26 @@ def candidate_items(register, earlier, current, passage, source, spans):
     for case in register:
         direction = DIRECTIONS.get(case["relation"])
         item = case["anchor"]
-        if (direction and direction not in present
-                and source_witness(item, case["anchor_words"], direction, passage, source, spans)):
+        if not direction or not source_witness(item, case["anchor_words"], direction, passage, source, spans):
+            continue
+        if direction not in present:
             proposed.setdefault(item, set()).add(direction)
     return {str(item): sorted(proposed[item]) for item in sorted(proposed)}
 
 
-def contrast_request(items, function, context, candidates, *, resolved_case=None):
+def contrast_request(items, function, context, candidates, *, resolved_case=None, direction=None):
     data = {"target": function, "source_items": {str(item["n"]): item["text"] for item in items},
             "candidate_items": list(candidates)}
     if context:
         data["governing_text"] = context
     if resolved_case is not None:
         data["verified_case"] = resolved_case
+    if direction:
+        key = next(k for k, value in PROOFS.items() if value == direction)
+        data["task"] = {"field": key, "direction": direction,
+                        "scope": "State only cases where the original wording establishes this direction."}
     finding = object_fields({"reason": text_field(240), "gives": text_field(650), "removes": text_field(650)})
-    system = CASE_COMPARISON if resolved_case is not None else CONTRAST
+    system = CASE_COMPARISON if resolved_case is not None else DIRECTIONAL if direction else CONTRAST
     return {"system": system, "prompt": reader.encoded(data).decode(),
             "schema": object_fields(dict.fromkeys(candidates, finding))}
 
@@ -225,6 +290,49 @@ def compare_partial(result, items, function, context, passage, source, spans, ba
     return request
 
 
+def verify_additions(result, passage, function, context, backend):
+    audit = result["provision_cases"]
+    prior = audit["prior_reading"]
+    reading = result["reading"]
+    original = {effects.witness_key(w) for w in prior["witnesses"]}
+    additions = {f"case_{i}": w for i, w in enumerate(reading["witnesses"], 1)
+                 if effects.witness_key(w) not in original}
+    if not additions:
+        return None
+    data = {"target": function, "source": passage,
+            "cases": {name: {"direction": w["direction"], "quote": w["exact_quote"]}
+                      for name, w in additions.items()}}
+    if context:
+        data["governing_text"] = context
+    fields = {"established": {"type": "boolean"}, "operative_words": text_field(275), "reason": text_field(240)}
+    request = {"system": SUFFICIENCY, "prompt": reader.encoded(data).decode(),
+               "schema": object_fields(dict.fromkeys(additions, object_fields(fields)))}
+    checked, usage = operative.read_answer(backend, request)
+    if not isinstance(checked, dict) or checked.keys() != additions.keys():
+        raise ValueError("The proof check must return every newly proposed case.")
+    retained = list(prior["witnesses"])
+    for name, row in checked.items():
+        if (not isinstance(row, dict) or row.keys() != fields.keys() or type(row["established"]) is not bool
+                or any(not isinstance(row[k], str) or len(row[k]) > fields[k]["maxLength"]
+                       for k in ("operative_words", "reason"))):
+            raise ValueError("The proof check returned malformed source evidence.")
+        words = row["operative_words"].strip()
+        if row["established"] and words and words in additions[name]["exact_quote"]:
+            retained.append(additions[name])
+    audit["new_case_proofs"] = checked
+    result["usage"]["provision_case_proof"] = usage
+    if retained == prior["witnesses"]:
+        result["reading"] = prior
+    elif reading["label"] == "REVIEW":
+        result["reading"] = {**reading, "witnesses": retained}
+    else:
+        directions = effects.directions({"witnesses": retained})
+        label = "MIXED" if len(directions) == 2 else next(iter(directions))
+        result["reading"] = {**reading, "label": label, "witnesses": retained,
+                             "reader_reason": typed.VERIFIED_REASONS[label]}
+    return request
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
     """Discover separately scoped cases and accept only source-verified additional directions."""
     identity = backend.identity()
@@ -242,22 +350,38 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     context, _ = effects.source_context(text, passage, source, spans)
     items = [{"n": i, "text": passage[a:b]} for i, (a, b) in enumerate(spans, 1)]
     function = guides.guide(component)
-    query = register_request(items, function, context)
-    register, register_usage = operative.read_answer(backend, query)
-    candidates = candidate_items(validate_register(register, spans), earlier, result["reading"], passage, source, spans)
+    register, requests = [], []
+    if not result["reading"]["witnesses"]:
+        query = register_request(items, function, context)
+        answer, register_usage = operative.read_answer(backend, query)
+        register = validate_register(answer, spans)
+        result["usage"]["provision_cases"] = register_usage
+        requests.append(query)
+    candidates = candidate_items(register, earlier, result["reading"], passage, source, spans)
     result["provision_cases"] = {"register": register, "candidates": candidates, "prior_reading": result["reading"]}
-    result["usage"]["provision_cases"] = register_usage
-    requests = [query]
     if candidates:
-        check = contrast_request(items, function, context, candidates)
-        answer, usage = operative.read_answer(backend, check)
-        result["provision_cases"]["contrast"] = answer
-        result["usage"]["provision_case_contrast"] = usage
-        requests.append(check)
-        apply_contrast(result, answer, candidates, passage, source, spans)
+        missing = set(PROOFS.values()) - effects.directions(result["reading"])
+        direction = next(iter(missing)) if len(missing) == 1 else None
+        contrasts, timings = {}, []
+        keys = list(candidates)
+        for start in range(0, len(keys), 6):
+            batch = {key: candidates[key] for key in keys[start:start + 6]}
+            check = contrast_request(items, function, context, batch, direction=direction)
+            answer, usage = operative.read_answer(backend, check)
+            if not isinstance(answer, dict) or answer.keys() != batch.keys():
+                raise ValueError("The source contrast must return every item in its batch.")
+            contrasts.update(answer)
+            timings.append(usage)
+            requests.append(check)
+        result["provision_cases"]["contrast"] = contrasts
+        result["usage"]["provision_case_contrast"] = timings
+        apply_contrast(result, contrasts, candidates, passage, source, spans)
         comparison = compare_partial(result, items, function, context, passage, source, spans, backend)
         if comparison:
             requests.append(comparison)
+        proof = verify_additions(result, passage, function, context, backend)
+        if proof:
+            requests.append(proof)
     if backend.identity() != identity:
         raise BackendError("The local model changed during the provision case review.")
     method["request_sha256"] = reader.sha(reader.encoded([method["request_sha256"], *requests]))

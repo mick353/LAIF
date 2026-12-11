@@ -69,6 +69,14 @@ A separate development trial searched the full passage for the opposite of each 
 
 The error in the trial concerned how a particular limitation related to the remedy the document actually provides. A second search can find more wording while still assigning it to the wrong scope. ContractNLI independently identified exceptions as a source of difficult documentary inference. Its contract benchmark uses a different task and population. [Koreeda and Manning, ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/)
 
+## Recovering provisions missed by the first reading
+
+The first operation check can only assess the quotations it receives. A one-sided finding can therefore survive a correct check because the contrary clause was missed by source selection. An unresolved finding can arise when a genuine duty or refusal was discarded before the operation check. The `checked-provision-cases` reader uses different recovery paths for these two situations. For a one-sided finding it tests each numbered source item for the missing direction. For an unresolved finding it asks which concrete cases the source provides, even where the first reading supplied no relevant quotation.
+
+The proof check asks what the named party can obtain or what the relevant actor can do in the specific case. It distinguishes an express permission to withhold a right from a chance that someone may fail to deliver it. It distinguishes a formal route for exercising a right from a suggestion to make contact, and a reason-bound departure from the original definition of the rule's scope. When a proof spans a separate qualification, the audit preserves the numbered source and exact governing wording. This approach is related to statutory reasoning work that extracts structured conditions from legal text. LAIF uses those conditions to assess documentary statements and preserves the original quotations. [Holzenberger and Van Durme, Connecting Symbolic Statutory Reasoning with Legal Information Extraction](https://aclanthology.org/2023.nllp-1.12/)
+
+The [frozen pair runner](../../scripts/laif_frozen_pair.py) takes a file of source passages and a separate labels-free row manifest. It binds both readers to one code revision and pins each model file, server version, decoding settings, and input digest before inference. It verifies each prediction against saved calls without inference. For sources exceeding the ordinary passage limit it uses the same complete, bounded window plan for both readers and retains exact source offsets. The adjudicator scores the sealed paired outputs separately.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
