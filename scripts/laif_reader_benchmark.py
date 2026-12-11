@@ -35,7 +35,6 @@ from scripts import laif_inventory_read as inventory
 from scripts import laif_final_scope as final_scope
 from scripts import laif_source_effects as effects
 from scripts import laif_provision_cases as provision_cases
-from scripts import laif_provision_evidence as provision_evidence
 from scripts import laif_matched_provisions as matched_provisions
 from scripts import laif_linked_operations as linked_operations
 from scripts import laif_verified_provisions as verified_provisions
@@ -63,7 +62,6 @@ PROFILES[provision_cases.PROFILE] = provision_cases.read_with_backend
 PROFILES[matched_provisions.PROFILE] = matched_provisions.read_with_backend
 PROFILES[linked_operations.PROFILE] = linked_operations.read_with_backend
 PROFILES[verified_provisions.PROFILE] = verified_provisions.read_with_backend
-PROFILES[provision_evidence.PROFILE] = provision_evidence.read_with_backend
 PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)
@@ -102,20 +100,13 @@ def source_coordinates(text: str, digest: str):
     return normalized, boundaries
 
 
-def to_prediction(row: dict, text: str, receipt: dict, *, include_governing_context=False) -> dict:
+def to_prediction(row: dict, text: str, receipt: dict) -> dict:
     reading = receipt["reading"]
     witnesses = []
     use_offsets = receipt.get("schema") in (operative.RECEIPT_SCHEMA, scope.RECEIPT_SCHEMA)
     if use_offsets:
         extracted, boundaries = source_coordinates(text, receipt["source"]["extracted_text_sha256"])
-    selected = list(reading["witnesses"])
-    if include_governing_context and use_offsets:
-        anchors = {(w["direction"], *w.get("operative_offsets", (w["start_offset"], w["end_offset"])))
-                   for w in selected}
-        selected.extend({**w, "role": "governing_context"} for w in reading.get("supporting_context", [])
-                        if (w["direction"], *w["supports_operation"]) in anchors)
-    seen = set()
-    for w in selected:
+    for w in reading["witnesses"]:
         quote = w["exact_quote"]
         if use_offsets:
             start, end = w["start_offset"], w["end_offset"]
@@ -128,16 +119,8 @@ def to_prediction(row: dict, text: str, receipt: dict, *, include_governing_cont
             # Legacy readers use unique-quote anchoring in the packet.
             if start < 0 or text.find(quote, start + 1) >= 0:
                 start = -1
-        citation = {"polarity": DIRECTIONS[w["direction"]], "start": start,
-                    "end": start + len(quote) if start >= 0 else -1, "quote": quote}
-        if include_governing_context:
-            coordinates = citation["polarity"], citation["start"], citation["end"], citation["quote"]
-            if coordinates in seen:
-                continue
-            seen.add(coordinates)
-            if w.get("role") == "governing_context":
-                citation["role"] = w["role"]
-        witnesses.append(citation)
+        witnesses.append({"polarity": DIRECTIONS[w["direction"]], "start": start,
+                          "end": start + len(quote) if start >= 0 else -1, "quote": quote})
     return {"id": row["id"], "component": row["component"], "input_sha256": row["input_sha256"],
             "label": reading["label"], "witnesses": witnesses,
             "method": {k: receipt["method"].get(k) for k in ("runtime", "model", "model_digest", "backend", "reading_protocol")}}
