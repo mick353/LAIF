@@ -69,6 +69,100 @@ A separate development trial searched the full passage for the opposite of each 
 
 The error in the trial concerned how a particular limitation related to the remedy the document actually provides. A second search can find more wording while still assigning it to the wrong scope. ContractNLI independently identified exceptions as a source of difficult documentary inference. Its contract benchmark uses a different task and population. [Koreeda and Manning, ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/)
 
+## Recovering provisions missed by the first reading
+
+The first operation check can only assess the quotations it receives. A one-sided finding can therefore survive a correct check because the contrary clause was missed by source selection. An unresolved finding can arise when a genuine duty or refusal was discarded before the operation check. The `checked-provision-cases` reader uses different recovery paths for these two situations. For a one-sided finding it tests each numbered source item for the missing direction. For an unresolved finding it asks which concrete cases the source provides, even where the first reading supplied no relevant quotation.
+
+The proof check asks what the named party can obtain or what the relevant actor can do in the specific case. It distinguishes an express permission to withhold a right from a chance that someone may fail to deliver it. It distinguishes a formal route for exercising a right from a suggestion to make contact, and a reason-bound departure from the original definition of the rule's scope. When a proof spans a separate qualification, the audit preserves the numbered source and exact governing wording. This approach is related to statutory reasoning work that extracts structured conditions from legal text. LAIF uses those conditions to assess documentary statements and preserves the original quotations. [Holzenberger and Van Durme, Connecting Symbolic Statutory Reasoning with Legal Information Extraction](https://aclanthology.org/2023.nllp-1.12/)
+
+The [frozen pair runner](../../scripts/laif_frozen_pair.py) takes a file of source passages and a separate labels-free row manifest. It binds both readers to one code revision and pins each model file, server version, decoding settings, and input digest before inference. It verifies each prediction against saved calls without inference. For sources exceeding the ordinary passage limit it uses the same complete, bounded window plan for both readers and retains exact source offsets. The adjudicator scores the sealed paired outputs separately.
+
+### Independent paired round 3
+
+The builder froze `a265aa2` before either reader ran on the new inputs. Two AI annotators labeled 60 judgments on 19 distinct passages from 13 primary documents without seeing each other's labels. They agreed on 57/60 with Cohen's κ of 0.9201. The adjudicator sealed the reference before opening either prediction file. The purposive sample includes repeat passages and the same document can contribute several judgments.
+
+| Measure | 35B checked provision cases | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 50/60 | 47/60 | Reported |
+| Decisive recall | 34/42 | 32/42 | ≥90% |
+| Wrong firm findings | 5/39 | 6/38 | ≤2% |
+| Correct not-stated findings | 16/19 | 15/20 | ≥95% |
+| Review | 2/60 | 2/60 | ≤10% |
+| Exact quotations | 151/151 | 147/147 | 100% |
+| Grounded decisive readings | 25/42 | 22/42 | Reported |
+| Mixed recall | 6/10 | 5/10 | Reported |
+
+The candidate alone was correct on six judgments, the baseline alone on three, and both on 44. Across documents the candidate won five, lost two and tied six. The document-cluster resampling interval for the 5.0 percentage-point paired difference was −6.9 to +16.1 points. Both readers failed D1. The candidate made five wrong firm findings: two unresolved answers called mixed, two mixed answers reduced to explicit, and one explicit answer expanded to mixed. Three stated provisions were called unresolved. Nine correct decisive labels lacked complete reference evidence despite exact source quotations.
+
+All 120 live predictions replayed from sealed calls. The blind intake freeze digest is `705a9ad66fb51ea4d394670b2a27f239080b0404b112e9b5b8f9429b29c43ce2`. The reader freeze digest is `faa905ce32c4dc182462da58d74614e19cd0333ea8ca2b13cba2dbcef7f6c028`. An additive scoring envelope `aee456725832534bdfb7dc94f6e61ce0daf4fb399d29655fa4f5c1225d7f527a` bound the two freezes to the original prediction seal. The adjudicated score digest is `d65bb9cf25a4e3818196bcfbd582d7bd9c1d9ff7ac4ea43336b57ef3d924b2fb`.
+
+The real native Word command and staged consultation selected both directions of the same mixed example the previous consultation had read as one-sided. Both quotations were traced to the original paragraph, and the saved result replayed exactly. The staged default read this document using the isolated 35B. The independent failure keeps the promotion outside main.
+
+### Independent paired round 4
+
+The next candidate treats grammatically negative words and their effect on the requested function separately. It verifies each actor, operation and scope without seeing the extractor's proposed direction. It can consult a second checker when extraction and verification disagree. Mixed findings require distinct operative source words. The same 35B setup matched 59/60 on the now-disclosed round 3 data, with 41/42 decisive recall, no wrong firm findings and one mixed case held for review. All 60 development predictions replayed.
+
+The builder froze revision `6a7a26a` before inference on 57 held-out judgments, drawn from 17 passages in 16 primary documents. Separate AI annotators agreed on 56/57 (κ = 0.9710) before adjudication. The 35B used `checked-matched-provisions`; the 27B used `checked-evidence`. All 114 predictions replayed exactly.
+
+| Measure | 35B matched provisions | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 51/57 | 50/57 | Reported |
+| Decisive recall | 38/43 | 37/43 | ≥90% |
+| Wrong firm findings | 3/41 | 4/41 | ≤2% |
+| Correct not-stated findings | 13/15 | 13/16 | ≥95% |
+| Review | 1/57 | 0/57 | ≤10% |
+| Exact quotations | 116/116 | 142/142 | 100% |
+| Grounded decisive readings | 25/43 | 31/43 | Reported |
+| Mixed recall | 4/6 | 6/6 | Reported |
+
+The 35B made one more correct judgment overall, with four candidate-only and three baseline-only matches. Across documents it won on four, lost on three and tied on nine. The document-cluster interval for the paired gain of 1.75 percentage points was −7.14 to +10.71 points. The 35B missed two scoped exclusions inside mixed provisions and treated general risk reassessment as an accuracy threshold with a defined consequence. It also missed three stated mechanisms. Fewer decisive readings covered the annotated evidence, despite every quotation matching the source. Neither reader met D1. The 27B stays the default.
+
+Reader freeze SHA-256 `5e8c7741013ddf1cc519fc757803509fbb3b60b139a34846fc94262af8607d11`, paired prediction seal `515a66fd42b57993a8e86c8f80d848f586cd455155b88c7ce23b98b87df8b92c` and adjudicated result `fdd534a959b13ad49b5f9998375e5e4549fea9b3f8d278c193da1a688f98119d`. The next reserve contains 71 disjoint judgments from 17 primary documents. The builder has not opened it.
+
+### Checking operations and governing clauses
+
+The matched verification discarded an actual restriction when it saw that a different actor retained the power. It also lost operations when an extractor selected the right numbered clause but copied a paraphrase or concatenated multiple clauses in the quotation field. The newer linked-operations profile searches grants and exclusions in separate requests, reconstructs tightly joined provisions by exact offsets, and checks each proposed effect without the proposed direction. When a selected quotation cannot be located, its numbered source item is a bounded candidate that still requires independent verification. A verified operative quotation retains the source clause where the other direction is outside it. Native document reports list verified governing clauses separately with their original locations and the operative quotation they support. Only operative quotations count as directional evidence. Independent work on defeasible scope parsing similarly reports that a model can locate the relevant clauses while attaching an exception to the wrong rule. [Chen et al., From Statute to Control Flow](https://arxiv.org/abs/2606.08932)
+
+### Independent paired round 5
+
+Revision `3ae0a4c` distinguishes a bounded departure from a rule, which can use negative wording, from a bar on taking that departure. On the disclosed round 4 material it matched all 57 judgments, including six mixed provisions, and all 57 replayed. Using the adjudicated evidence alternatives from the paired study, its citations grounded 36/43 decisive judgments versus 31/43 for the checked 27B. The first-annotator-only diagnostic yielded 14/43 and 7/43. These development diagnostics preserve the original round 4 scores.
+
+The builder froze revision `3ae0a4c` before inference on 71 new judgments across 18 passages from 17 primary sources. Two separate AI annotations agreed on 64/71 (κ = 0.8364). The reference was independently adjudicated before inference and scored once. All 142 predictions replayed, including one unavailable 27B result.
+
+| Measure | 35B linked operations | 27B checked evidence | D1 target |
+|---|---:|---:|---:|
+| Correct exact labels | 59/71 | 55/71 | Reported |
+| Decisive recall | 41/49 | 37/49 | ≥90% |
+| Wrong firm findings | 6/47 | 7/44 | ≤2% |
+| Correct not-stated findings | 18/21 | 18/24 | ≥95% |
+| Review | 3/71 | 2/71 | ≤10% |
+| Exact quotations | 176/176 | 206/206 | 100% |
+| Grounded decisive readings | 25/49 | 22/49 | Reported |
+| Mixed recall | 4/6 | 5/6 | Reported |
+
+The 35B alone solved seven judgments, the 27B alone solved three and both solved 52. The observed paired gain was 5.6 percentage points, with a document-cluster sensitivity interval of −2.94 to +14.08 points. The 35B overlooked two exclusions, added an unsupported opposite direction, inverted the direction of one bounded departure, and read two unresolved passages as explicit. The two overlooked exclusions bypassed the additional search because an earlier stage returned a one-sided answer outside the audited component list. The linked reader now searches the missing direction on any component. The focused regression exercise passes. The coverage change has no fresh accuracy result yet.
+
+Inference and replay on this workstation took about 57 minutes for the 35B and 4 minutes for the 27B. The 35B failed D1 and the 27B remains the PC default. Fresh default-route smoke tests of the staged `c8e90d4` build were deferred when the owner needed the GPU. That build's Windows gate ran 1,086 tests with 1,084 passes and two Windows symlink skips, and the reports reproduced exactly.
+
+Reader freeze SHA-256 `45865956255e9cbab23b3cf1d6cd278c47e2c059f5632c3bc30eb48a72a1224f`, paired prediction seal `a032ae7cba47192ea03ef55291be383083c73775f05a6e7016340b3b9b6d62be` and adjudicated result `4875cec4d58263355c19c9dd692b4e6965678007ee96861198d804ad34cdd59a`.
+
+### Short blind follow-up on the expanded search
+
+Revision `9234ecf` was frozen before either model saw eight new judgments drawn from seven official documents. Two separate AI annotators agreed on all eight labels before scoring. This sample deliberately concentrated on exclusions and mixed provisions. All 16 predictions replayed, and all reported quotations matched their source.
+
+| Measure | 35B with expanded search | Checked 27B |
+|---|---:|---:|
+| Correct judgments | 6/8 | 2/8 |
+| Mixed judgments correct | 3/4 | 0/4 |
+| Wrong firm judgments | 1/6 | 4/5 |
+| Grounded decisive judgments | 5/7 | 1/7 |
+
+The 35B recovered two exclusions that its previous search would have skipped. The third correct mixed judgment already qualified for the earlier audit. It missed a marketing exception and held an explicit road-test waiver for review. Separately, rechecking the two disclosed round 5 misses recovered one exclusion and left the other reading one-sided. The sample measures the targeted repair and does not qualify the replacement.
+
+Staged workstation revision `471524f` ran 1,088 tests with 1,086 passes and two Windows symlink skips. Live Word consultation without model flags selected the isolated 35B, gave both directions with exact paragraph citations, and replayed byte-for-byte. Older consultation records replayed successfully. The router and workstation default were not changed.
+
+Paired prediction seal SHA-256 `cc0cb084ae2d1309f834adb5f3bae4e6917152138541d82424869354821306c8`, score receipt `69b27dd09c5ffec51309e1972d622753b0e69885f477664fbb4669c8f365b035`, and attribution receipt `f8de369a426c6640aac24d0793f22a89330ec5ba75a953652049d4e634ea93a4`.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat
