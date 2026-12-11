@@ -32,6 +32,20 @@ Round 2 was run once after the [prospective freeze](HELDOUT_R2_FREEZE.json). The
 
 The prediction digest is `75ae2d20c16f0184fdbc931d97f5c15ea19e9bce2bfc6282b43a7f0d37af8c40`. The score digest is `60c526de0f7e37ac4ccaddae55908907697572f1aa9eccff826cac00e4134273`. These results block default promotion. Eleven wrong firm decisions came from the existing reading and three followed the discovery or recovery pass. Both can cite exact wording while drawing an unsupported conclusion.
 
+### Operation checks after scoring
+
+The 53 cases on which the two annotators agreed still had eight wrong firm decisions among 43. Label disagreement contributed to the result. The source checks also missed distinctions between outcome reasons and delay explanations, access rights and contact information, binding relief and intake steps, and a terminal bar on revision and a restriction on one route.
+
+The optional `checked-effect-types` reader presents only the original wording, the candidate quotation and the requested function to a second check. The check identifies the actual operation without receiving the earlier direction. Tests cover seven components with these distinctions. The check retains the original exact witness only when its direction agrees with the operation that was independently classified.
+
+| Round 2 after disclosure | Exact labels | Decisive recall | Wrong firm | Not-stated precision |
+|---|---:|---:|---:|---:|
+| Frozen result | 43/60 | 36/45 | 14/50 | 7/10 |
+| General quotation recheck, excluded | 36/60 | 24/45 | 9/33 | 12/20 |
+| Independent operation classification | 50/60 | 35/45 | 5/40 | 15/20 |
+
+The 37 operation checks reproduced from sealed calls. The original 12 synthetic multilingual controls retained their 11/12 result and replayed exactly. The five remaining wrong firm decisions each missed one direction of a mixed provision. Treat the operation checks as a development result. The independent round 2 score remains the frozen result above.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat

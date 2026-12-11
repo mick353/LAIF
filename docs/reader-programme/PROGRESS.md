@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 operation classification | Codex | Optional `checked-effect-types` verifies the operation described by each provisional witness without giving the checker the original decision. On the now-disclosed round 2 material, it improved 43/60 to 50/60 and reduced wrong firm answers from 14/50 to 5/40. Remaining wrong firm answers missed a direction of a mixed provision. This is development evidence. |
 | P2 source-effect discovery and P6 qualification | Codex | The optional `checked-source-effects` candidate matched 85/89 on disclosed round 1, D and E and met every D1 mark on each packet. The checked 27B matched 80/89. The prospectively frozen 35B matched 43/60 on the separately scored round 2 and failed D1. Keep the current default. Review the wrong firm decisions before registering another blind round. |
 | P1 source coverage and P2 evidence checks | Codex | Development candidate `codex/reader-source-boundaries` preserves primary windows and reads across narrow cuts. The complete operative statement was available in 144/144 controlled layout variants versus 94/144 under the previous planner. The optional `checked-anchored-cases` profile binds the relation check to exact numbered source items and allows repeated valid selections to proceed through the usual validation. Correct initial evidence can still be rejected on semantic grounds, and missing initial candidate evidence needs a separate discovery fix. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
@@ -212,6 +213,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. Tested a general extra source-quote check after round 2. It reduced the number of wrong firm decisions by discarding too many correct findings and matched 36/60, so it was excluded. A separate blind classification of the cited operation for seven scope-sensitive components matched 50/60 on the same disclosed material. It preserved the 11/12 result on synthetic multilingual controls. Five wrong firm decisions and ten missed decisive findings remain. A fresh blind packet is required for any promotion claim.
 
 11 December 2026, Codex. Froze the D1-qualified source-effects candidate before inference. Recovered five original source snapshots from public archives and reproduced the exact input seal for all 60 passages. All model receipts replayed offline. The separately run scorer returned 43/60 exact and 14/50 wrong firm decisions. Eleven of the 14 wrong firm decisions were already present before added discovery. A fixed profile must pass on a new blind packet before release promotion.
 
