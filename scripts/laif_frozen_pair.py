@@ -37,6 +37,9 @@ def open_model(side):
 
 def code_revision():
     subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], check=True)
+    untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "-z"])
+    if any(Path(name).suffix in {".py", ".pyi", ".pyd"} for name in untracked.decode().split("\0") if name):
+        raise ValueError("Track the imported reader modules before creating or using a code freeze.")
     return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
 
@@ -122,6 +125,8 @@ def make_reading(source, component, backend, profile_name):
                 for r in completed for w in r["reading"]["witnesses"]}
     directions = {key[2] for key in findings}
     contested = any((*key[:2], "EXPLICIT") in findings and (*key[:2], "CONTRARY") in findings for key in findings)
+    if profile_name == bench.matched_provisions.PROFILE and len(directions) == 2:
+        contested |= not bench.matched_provisions.has_separate_directions(findings.values())
     label = ("REVIEW" if contested or any(r["reading"]["label"] == "REVIEW" for r in completed)
              else "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED"))
     return {**completed[0], "windows": windows, "individual_readings": completed,
@@ -142,20 +147,28 @@ def main():
     cli.add_argument("--candidate-profile", choices=tuple(bench.PROFILES))
     cli.add_argument("--inputs-sha256")
     cli.add_argument("--rows-sha256")
+    cli.add_argument("--blind-freeze-sha256")
+    cli.add_argument("--round-number", type=int, default=3)
     cli.add_argument("--side", choices=tuple(MODELS))
     args = cli.parse_args()
     root = args.root.resolve()
     root.mkdir(exist_ok=True)
     freeze_path = root / "paired-reader-freeze.json"
+    blind_freeze = root / "blind" / "freeze.json"
     if args.mode == "freeze":
         if freeze_path.exists() or not args.candidate_profile or not args.inputs_sha256 or not args.rows_sha256:
             raise ValueError("Supply the blind digests and a profile when creating the only freeze.")
-        if not all(re.fullmatch(r"[0-9a-f]{64}", value) for value in (args.inputs_sha256, args.rows_sha256)):
+        blind_digest = digest(blind_freeze)
+        if not args.blind_freeze_sha256 or blind_digest != args.blind_freeze_sha256:
+            raise ValueError("The blind intake freeze differs from the supplied receipt.")
+        if args.round_number < 1 or not all(re.fullmatch(r"[0-9a-f]{64}", value)
+                                            for value in (args.inputs_sha256, args.rows_sha256)):
             raise ValueError("The blinded files require exact SHA-256 digests.")
         revision = code_revision()
         identities = {side: open_model(side).identity() for side in MODELS}
         profiles = {"candidate": args.candidate_profile, "baseline": BASELINE_PROFILE}
-        plan = {"schema": "laif.round3-reader-freeze.v1", "code_commit": revision,
+        plan = {"schema": f"laif.round{args.round_number}-reader-freeze.v1", "round": args.round_number,
+                "blind_freeze_sha256": blind_digest, "code_commit": revision,
                 "driver_sha256": digest(Path(__file__)), "inputs_sha256": args.inputs_sha256,
                 "rows_sha256": args.rows_sha256, "identity": identities, "profile": profiles,
                 "frozen_utc": datetime.now(timezone.utc).isoformat()}
@@ -165,9 +178,12 @@ def main():
     plan = json.loads(freeze_path.read_bytes())
     if plan["code_commit"] != code_revision() or plan["driver_sha256"] != digest(Path(__file__)):
         raise ValueError("Code or runner has changed since the freeze.")
+    if digest(blind_freeze) != plan["blind_freeze_sha256"]:
+        raise ValueError("The blind intake receipt changed after freezing the readers.")
     inputs, rows_file = root / "blind" / "inputs.jsonl", root / "blind" / "rows.jsonl"
     if digest(inputs) != plan["inputs_sha256"] or digest(rows_file) != plan["rows_sha256"]:
         raise ValueError("Blind inputs differ from the freeze.")
+    source_pairs = blind_rows(inputs, rows_file)
     if args.mode == "seal":
         readers = {}
         for side in MODELS:
@@ -175,14 +191,20 @@ def main():
             proof = json.loads((path.parent / "reader-seal.json").read_bytes())
             if proof["predictions_sha256"] != digest(path) or proof["freeze_sha256"] != digest(freeze_path):
                 raise ValueError("The predictions differ from their replay proof.")
+            predictions = jsonl(path)
+            if (proof["replayed_rows"] != len(source_pairs) or len(predictions) != len(source_pairs)
+                    or any(any(prediction.get(key) != value for key, value in row.items())
+                           for prediction, (row, _) in zip(predictions, source_pairs, strict=True))):
+                raise ValueError("The replayed predictions do not cover the frozen source inventory.")
             readers[side] = {"path": str(path), "sha256": digest(path),
                              "identity": {**plan["identity"][side], "code_commit": plan["code_commit"],
                                           "reading_profile": plan["profile"][side],
                                           "replayed_rows": proof["replayed_rows"]}}
         path = root / "prediction-seals.json"
-        checked_document(path, {"schema": "laif.round3-prediction-seals.v1",
+        checked_document(path, {"schema": f"laif.round{plan['round']}-prediction-seals.v1",
                                "inputs_sha256": plan["inputs_sha256"], "rows_sha256": plan["rows_sha256"],
-                               "freeze_sha256": digest(freeze_path), "readers": readers})
+                               "freeze_sha256": plan["blind_freeze_sha256"],
+                               "reader_freeze_sha256": digest(freeze_path), "readers": readers})
         print("Paired prediction seal SHA-256", digest(path))
         return
     side = args.side
@@ -193,7 +215,6 @@ def main():
     prediction_file = folder / "predictions.jsonl"
     if prediction_file.exists():
         raise ValueError("Predictions are sealed. Rerunning would consume a completed holdout.")
-    source_pairs = blind_rows(inputs, rows_file)
     model = open_model(side)
     identity = plan["identity"][side]
     if model.identity() != identity:

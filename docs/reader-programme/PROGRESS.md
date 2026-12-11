@@ -41,7 +41,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
 | P6 round 3 independent comparison | Reader builder and separate adjudicator | Frozen 35B 50/60 versus checked 27B 47/60 on 13 new source documents. The 35B made 5/39 wrong firm findings and reached 34/42 decisive recall. Both miss D1. Both predictions replayed on all 60 inputs. A 57-judgment reserve was independently annotated and adjudicated and remains unseen by the builder. |
-| P2 case coverage and P6 round 3 | Codex reader, separate annotators and adjudicator | The candidate examines every numbered item for the missing direction in a one-sided answer. For a remaining unresolved answer it builds an independent inventory of operative cases. It tests each new direction against the exact original wording and independently checks the operation and scope. The new paired qualification inputs and adjudicated reference are sealed separately. Complete the disclosed regression checks before running the 35B and checked 27B on the frozen inputs. |
+| P2 matched provisions | Codex | The optional matched-provisions reader selects the clauses that grant a function and the clauses that remove it in a stated case. A second reading checks the actor, object and operative scope without seeing the proposed direction. A disagreement over direction can receive an independent tie-break. Both directions require distinct, exact source words. |
 | P2 evidence presentation and mixed provisions | Codex | The report explanation uses the independently retained evidence. A search for a missing opposite direction corrected one development reading and introduced one wrong mixed reading. In the paired study, the checked 27B got 48/60 against 50/60 for the 35B operation check, with better recall and more wrong firm findings. Neither qualifies. Leave the experimental search out of the candidate. |
 | P3 whole-document consultation | Codex | The live 27B and 35B each matched five of six authored Word and PDF control outcomes. Both missed one side of the same mixed provision. Every session replayed. Keep consultation in the promotion checks. |
 | P2 operation classification | Codex | Optional `checked-effect-types` verifies the operation described by each provisional witness without giving the checker the original decision. On the now-disclosed round 2 material, it improved 43/60 to 50/60 and reduced wrong firm answers from 14/50 to 5/40. Remaining wrong firm answers missed a direction of a mixed provision. This is development evidence. |
@@ -49,7 +49,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | P1 source coverage and P2 evidence checks | Codex | Development candidate `codex/reader-source-boundaries` preserves primary windows and reads across narrow cuts. The complete operative statement was available in 144/144 controlled layout variants versus 94/144 under the previous planner. The optional `checked-anchored-cases` profile binds the relation check to exact numbered source items and allows repeated valid selections to proceed through the usual validation. Correct initial evidence can still be rejected on semantic grounds, and missing initial candidate evidence needs a separate discovery fix. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
-| P6 next freeze | Reader builder and adjudicator | The fresh round 3 packet has 60 judgments across 13 primary documents. Both case labels were prepared independently and the adjudicator sealed the reconciled reference while the builder remained blind. Preserve the original round 2 result. Freeze both model configurations and the exact reader revision before any round 3 inference. |
+| P6 round 4 | Reader builder and separate adjudicator | The reserve has 57 judgments from 16 primary documents. Separate annotators and the adjudicator sealed the reference before reader inference. Run the same paired method and D1 marks against the matched-provisions reader and the checked 27B. |
 
 The Windows fixture fix and step 4 results are on main through
 [#214](https://github.com/mick353/LAIF/pull/214) and
@@ -120,6 +120,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [ ] Complete the matched-provisions development replay, freeze both reader configurations for the sealed reserve, and score the paired predictions independently. Qualify the normal PC entry points before considering a default change.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
@@ -217,6 +219,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. Added separate source evidence for grants and exclusions, exact source recovery for equivalent quotation typography, and checks that distinguish a rule's effect from its grammatical polarity. The paired runner now binds the independent intake hash and requires a replayed prediction for every frozen row. The matched-provisions profile is optional.
 
 11 December 2026, Codex. Tested a general extra source-quote check after round 2. It reduced the number of wrong firm decisions by discarding too many correct findings and matched 36/60, so it was excluded. A separate blind classification of the cited operation for seven scope-sensitive components matched 50/60 on the same disclosed material. It preserved the 11/12 result on synthetic multilingual controls. Five wrong firm decisions and ten missed decisive findings remain. A fresh blind packet is required for any promotion claim.
 

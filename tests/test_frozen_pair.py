@@ -1,8 +1,9 @@
 """The paired benchmark must accept only blind inputs and preserve long source coverage."""
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts import laif_frozen_pair as pair
 from scripts import laif_local_read as reader
@@ -45,6 +46,49 @@ class FrozenPairTests(unittest.TestCase):
         self.assertTrue(all(len(text[a:b].encode()) <= reader.MAX_SOURCE_BYTES for a, b in spans))
         self.assertTrue(all(any(a <= offset < b for a, b in spans) for offset in range(len(text))))
         self.assertEqual(output["reading"]["label"], "UNRESOLVED")
+
+    def test_prediction_envelope_distinguishes_intake_and_reader_freezes(self):
+        blind = self.folder / "blind"
+        blind.mkdir()
+        intake = blind / "freeze.json"
+        inputs, rows = blind / "inputs.jsonl", blind / "rows.jsonl"
+        intake.write_bytes(b"{}\n")
+        text = "A decision can be revised."
+        idea = {"id": "item", "component": "Q3.0"}
+        metadata = {**idea, "input_sha256": reader.sha(text.encode())}
+        inputs.write_bytes(reader.encoded({**idea, "text": text}) + b"\n")
+        rows.write_bytes(reader.encoded(metadata) + b"\n")
+        args = ["pair", "freeze", str(self.folder), "--candidate-profile", "checked-matched-provisions",
+                "--round-number", "4", "--inputs-sha256", pair.digest(inputs), "--rows-sha256", pair.digest(rows),
+                "--blind-freeze-sha256", pair.digest(intake)]
+        with (patch.object(pair.sys, "argv", args), patch.object(pair, "code_revision", return_value="exact"),
+              patch.object(pair, "open_model", return_value=Mock(identity=lambda: {"model": "local"}))):
+            pair.main()
+        settings = self.folder / "paired-reader-freeze.json"
+        for side in ("candidate", "baseline"):
+            run = self.folder / f"run-{side}"
+            run.mkdir()
+            prediction = run / "predictions.jsonl"
+            prediction.write_bytes(reader.encoded({**metadata, "label": "UNRESOLVED", "witnesses": []}) + b"\n")
+            (run / "reader-seal.json").write_bytes(reader.encoded({"predictions_sha256": pair.digest(prediction),
+                                                                   "freeze_sha256": pair.digest(settings),
+                                                                   "replayed_rows": 1}))
+        with (patch.object(pair.sys, "argv", ["pair", "seal", str(self.folder)]),
+              patch.object(pair, "code_revision", return_value="exact")):
+            pair.main()
+        envelope = json.loads((self.folder / "prediction-seals.json").read_bytes())
+        self.assertEqual(envelope["schema"], "laif.round4-prediction-seals.v1")
+        self.assertEqual(envelope["freeze_sha256"], pair.digest(intake))
+        self.assertEqual(envelope["reader_freeze_sha256"], pair.digest(settings))
+        invalid = self.folder / "run-candidate" / "predictions.jsonl"
+        invalid.write_bytes(b"{}\n")
+        invalid.with_name("reader-seal.json").write_bytes(reader.encoded({
+            "predictions_sha256": pair.digest(invalid), "freeze_sha256": pair.digest(settings), "replayed_rows": 1,
+        }))
+        with (patch.object(pair.sys, "argv", ["pair", "seal", str(self.folder)]),
+              patch.object(pair, "code_revision", return_value="exact"),
+              self.assertRaisesRegex(ValueError, "frozen source inventory")):
+            pair.main()
 
 
 if __name__ == "__main__":
