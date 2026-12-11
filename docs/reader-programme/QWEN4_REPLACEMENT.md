@@ -146,6 +146,23 @@ Inference and replay on this workstation took about 57 minutes for the 35B and 4
 
 Reader freeze SHA-256 `45865956255e9cbab23b3cf1d6cd278c47e2c059f5632c3bc30eb48a72a1224f`, paired prediction seal `a032ae7cba47192ea03ef55291be383083c73775f05a6e7016340b3b9b6d62be` and adjudicated result `4875cec4d58263355c19c9dd692b4e6965678007ee96861198d804ad34cdd59a`.
 
+### Short blind follow-up on the expanded search
+
+Revision `9234ecf` was frozen before either model saw eight new judgments drawn from seven official documents. Two separate AI annotators agreed on all eight labels before scoring. This sample deliberately concentrated on exclusions and mixed provisions. All 16 predictions replayed, and all reported quotations matched their source.
+
+| Measure | 35B with expanded search | Checked 27B |
+|---|---:|---:|
+| Correct judgments | 6/8 | 2/8 |
+| Mixed judgments correct | 3/4 | 0/4 |
+| Wrong firm judgments | 1/6 | 4/5 |
+| Grounded decisive judgments | 5/7 | 1/7 |
+
+The 35B recovered two exclusions that its previous search would have skipped. The third correct mixed judgment already qualified for the earlier audit. It missed a marketing exception and held an explicit road-test waiver for review. Separately, rechecking the two disclosed round 5 misses recovered one exclusion and left the other reading one-sided. The sample measures the targeted repair and does not qualify the replacement.
+
+Staged workstation revision `471524f` ran 1,088 tests with 1,086 passes and two Windows symlink skips. Live Word consultation without model flags selected the isolated 35B, gave both directions with exact paragraph citations, and replayed byte-for-byte. Older consultation records replayed successfully. The router and workstation default were not changed.
+
+Paired prediction seal SHA-256 `cc0cb084ae2d1309f834adb5f3bae4e6917152138541d82424869354821306c8`, score receipt `69b27dd09c5ffec51309e1972d622753b0e69885f477664fbb4669c8f365b035`, and attribution receipt `f8de369a426c6640aac24d0793f22a89330ec5ba75a953652049d4e634ea93a4`.
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat

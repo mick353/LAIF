@@ -124,7 +124,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 - [x] Replay the matched-provisions development run and independently score both frozen readers on the 57-judgment reserve.
 - [x] Correct the scope of excluded remedies and disclosures, preserve governing wording, and then run both frozen configurations on the 71-judgment reserve.
-- [ ] Test the expanded missing-direction search on fresh material and measure run time, mixed recall and wrong firm findings before considering a workstation default change.
+- [x] Run the expanded missing-direction search on a short blind diagnostic packet. The 35B got 6/8 against the 27B's 2/8, including 3/4 versus 0/4 mixed findings. Two recoveries trace directly to the new search.
+- [ ] Resolve the remaining exclusion errors and verify a separate qualification packet before changing the workstation default. The short diagnostic still had one wrong firm finding.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
@@ -222,6 +223,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+11 December 2026, Codex. The follow-up search recovered two missed exclusions on an eight-judgment blind diagnostic. The 35B still missed one exception and sent one waiver for review. The staged default package passed the full Windows gate, and live Word consultation selected the 35B without model flags, recovered both directions, and replayed exactly. The 27B remains the default.
 
 11 December 2026, Codex. The independently scored linked 35B beat the checked 27B by four on round 5 and missed one more mixed case. It failed the recall, wrong-firm and not-stated precision gates. Both readers replayed all 71 records. Removed the omitted-side search bypass after the study, ran focused regression tests and left that change unqualified. The 35B model was unloaded for the owner's use of the workstation GPU.
 
