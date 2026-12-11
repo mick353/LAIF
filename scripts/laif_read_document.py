@@ -24,10 +24,10 @@ SCHEMA = "laif.document-reading-plan.v1"
 ARCHIVE_NAME = re.compile(r"attempt-[0-9]{6}\.json")
 
 
-def discover(original, components, window_bytes, *, split_long_lines=False):
+def discover(original, components, window_bytes, *, split_long_lines=False, protocol=None):
     text, manifest = source(original)
     windows, _ = scanner.plan_windows(text, window_bytes, split_long_lines=split_long_lines)
-    return text, manifest, {
+    inventory = {
         "original_sha256": manifest["source_sha256"],
         "extracted_text_sha256": manifest["extracted_text_sha256"],
         "extractor": manifest["backend"],
@@ -38,6 +38,10 @@ def discover(original, components, window_bytes, *, split_long_lines=False):
         "original_units_without_text": [u["location"] for u in manifest["units"] if u["start"] is None],
         "extraction_limitations": manifest["limitations"],
     }
+    if protocol == scanner.scope.PROTOCOL:
+        inventory["planned_window_readings"] = inventory.pop("model_calls_if_all_readable_windows_attempted")
+        inventory["calls_per_window_may_vary"] = True
+    return text, manifest, inventory
 
 
 def select(ids):
@@ -45,8 +49,9 @@ def select(ids):
 
 
 def bind(original, folder, components, window_bytes, config=None):
-    text, manifest, inventory = discover(original, components, window_bytes,
-                                          split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1")
+    text, manifest, inventory = discover(
+        original, components, window_bytes, protocol=(config or {}).get("protocol"),
+        split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1")
     # For native and plain-text inputs the scanner receives the same
     # frozen UTF-8 representation against which locations were mapped.
     located_text = folder / "source.txt"
@@ -82,6 +87,8 @@ def read_verified(raw, path, plan, component, previous_file=None):
     verify(receipt, path)
     method = receipt["method"]
     config = plan["config"]
+    if method.get("scope_profile_sha256") != config.get("scope_profile_sha256"):
+        raise ValueError("The receipt uses another checked-scope reader.")
     if method.get("long_line_policy") != config.get("long_line_policy"):
         raise ValueError("The receipt belongs to a different long-line plan.")
     expected = {"model": config["model"], "reading_protocol": config["protocol"],
@@ -162,7 +169,13 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
         runtime = {k: identity.get(k) for k in ("model_digest", "version", "backend", "runtime", "identity_basis", "location")}
         runtime.update(reader.runtime_settings(identity))
         options = identity["options"]
+    if protocol == scanner.scope.PROTOCOL:
+        if backend is None or backend.kind != "local-server":
+            raise ValueError("Checked scope requires a local llama-server backend.")
+        scanner.scope.validate_identity(identity)
     config = {"model": model, "runtime": runtime, "options": options, "protocol": protocol}
+    if protocol == scanner.scope.PROTOCOL:
+        config["scope_profile_sha256"] = scanner.scope.fingerprint()
     if split_long_lines:
         config["long_line_policy"] = "character-ranges-v1"
     plan, path = bind(original, folder, components, window_bytes, config)
@@ -293,12 +306,12 @@ def main(argv=None):
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS,
                              help="Read selected components; omit to read all")
             sub.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES)
+            sub.add_argument("--reading-profile", choices=scanner.READING_PROFILES, default="standard")
         if name != "plan":
             sub.add_argument("folder", type=Path, help="New or matching local reading folder")
         if name == "run":
             mb.add_arguments(sub, local_only=True)
             sub.add_argument("--gpu-layers", type=int)
-            sub.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
     for action in ("consult", "consult-replay"):
         sub = actions.add_parser(action, help="Read and challenge a document-level interpretation")
         sub.add_argument("original", type=Path)
@@ -344,8 +357,9 @@ def main(argv=None):
             result = replay(args.original, args.folder)
         else:
             selected = select(args.component)
+            protocol = scanner.READING_PROFILES[args.reading_profile]
             if args.action == "plan":
-                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True)
+                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True, protocol=protocol)
             else:
                 saved_plan = args.folder / "plan.json"
                 split = (not saved_plan.exists() or
@@ -356,7 +370,7 @@ def main(argv=None):
                     options = mb.generation_options(reader.OPTIONS, args.gpu_layers)
                     backend = mb.from_arguments(args, args.model, options, args.port)
                 result = run(args.original, args.folder, selected, args.model, args.port,
-                             args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                             args.window_bytes, args.gpu_layers, protocol,
                              split_long_lines=split, recover_invalid=True, backend=backend)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")

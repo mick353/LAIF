@@ -14,11 +14,13 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
+from scripts import laif_scope_windows as scope
 from scripts.laif_llm_passages import blocks
 from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
+READING_PROFILES = {**reader.READING_PROFILES, scope.PROFILE: scope.PROTOCOL}
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
 LIMITS = [
@@ -235,7 +237,10 @@ def unread_ranges(windows, offsets):
              "start_offset": start, "end_offset": end} for start, end in result]
 
 
-def verify_request(receipt, row, text, source, method):
+def verify_request(receipt, row, text, source, method, *, path=None):
+    if method.get("reading_protocol") == scope.PROTOCOL:
+        scope.verify(receipt, path, row, method)
+        return
     verify_receipt(receipt, row, text, source, method)
     protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
     if protocol != method["reading_protocol"]:
@@ -275,7 +280,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
-    if protocol not in reader.READING_PROFILES.values():
+    if protocol not in READING_PROFILES.values():
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
@@ -285,8 +290,13 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
         backend = LocalServerBackend(DEFAULT_BASE_URL, model, options=options)
+    if protocol == scope.PROTOCOL and (backend is None or backend.kind != "local-server"):
+        raise ValueError("Checked scope requires a local llama-server backend.")
     if backend is not None:
-        model = backend.identity()["model"]
+        identity = backend.identity()
+        if protocol == scope.PROTOCOL:
+            scope.validate_identity(identity)
+        model = identity["model"]
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
     if (port is not None and not 1 <= port <= 65535) or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -302,9 +312,12 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
               "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
               "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
-              "scanner_sha256": sha256_file(Path(__file__)),
-              "system_prompt_sha256": reader.sha(reader.instruction_for(protocol).encode()),
-              "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
+              "scanner_sha256": sha256_file(Path(__file__))}
+    if protocol == scope.PROTOCOL:
+        method["scope_profile_sha256"] = scope.fingerprint()
+    else:
+        method.update(system_prompt_sha256=reader.sha(reader.instruction_for(protocol).encode()),
+                      answer_schema_sha256=reader.sha(reader.encoded(reader.SCHEMA)))
     if backend is not None:
         method.update(_backend_method(backend))
     if split_long_lines:
@@ -359,7 +372,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
     if pinned is not None:
         if refine_from is not None:
             for field in ("model", "model_digest", "version", "runtime", "options", "reading_protocol",
-                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256",
+                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256", "scope_profile_sha256",
                           "context_length", "chat_template_sha256", "worker_flags_sha256"):
                 if parent["method"].get(field) != method.get(field):
                     raise IdentityError(f"Refinement differs from the original {field}.")
@@ -384,7 +397,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
         attempted += 1
         number = row["window_id"]
         def check(candidate):
-            verify_request(candidate, row, text, source, method)
+            verify_request(candidate, row, text, source, method, path=path)
 
         receipt = checkpoint.get(number, check) if checkpoint is not None else None
         if receipt is not None:
@@ -406,11 +419,13 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             progress(row, len(windows), "reading")
         try:
             extra = {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
-            if backend is not None:
+            if protocol == scope.PROTOCOL:
+                receipt = scope.read(path, component, row, backend)
+            elif backend is not None:
                 receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol, **extra)
             else:
                 receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol, **extra)
-            verify_request(receipt, row, text, source, method)
+            check(receipt)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
             blocked = str(exc)
@@ -431,6 +446,8 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             raise IdentityError("Original source bytes changed during the scan.")
         if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
             raise IdentityError("Reader or scanner code changed during the scan.")
+        if protocol == scope.PROTOCOL and scope.fingerprint() != method["scope_profile_sha256"]:
+            raise IdentityError("The checked-scope reader changed during the scan.")
         if pinned is not None and (_pinned(backend) if backend is not None else runtime_identity(port, model)) != pinned:
             raise IdentityError("Installed model digest or runtime version changed during the scan.")
     except READ_ERRORS as exc:
@@ -471,7 +488,7 @@ def main(argv=None):
     parser.add_argument("--resume-from", type=Path,
                         help="Reuse verified completed windows from an earlier JSON scan of this source")
     parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
-    parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
+    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
     from scripts import laif_model_backend
@@ -479,6 +496,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         args.port = laif_model_backend.legacy_port(args)
+        protocol = READING_PROFILES[args.reading_profile]
+        if protocol == scope.PROTOCOL and (args.backend != "server" or args.records is not None):
+            raise ValueError("Checked scope uses llama-server and stores sealed responses in each scan window. Omit --records.")
         if os.path.lexists(args.output):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
@@ -510,7 +530,7 @@ def main(argv=None):
             if split is None and checkpoint:
                 split = checkpoint.saved_long_line_policy()
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
-                          args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                          args.max_windows, args.gpu_layers, protocol,
                           checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend,
                           split_long_lines=split is not False)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
