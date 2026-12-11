@@ -127,6 +127,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Run the expanded missing-direction search on a short blind diagnostic packet. The 35B got 6/8 against the 27B's 2/8, including 3/4 versus 0/4 mixed findings. Two recoveries trace directly to the new search.
 - [ ] Resolve the remaining exclusion errors and verify a separate qualification packet before changing the workstation default. The short diagnostic still had one wrong firm finding.
 - [x] Check the exception-list and self-contained waiver repair. Both original misses now replay correctly. On seven fresh judgments the 35B scored 6/7 against the 27B's 4/7. The new check changed neither the label nor evidence on the fresh packet.
+- [ ] Check the live-test scope clarification against the disclosed broadcast example and a separate short blind packet.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
