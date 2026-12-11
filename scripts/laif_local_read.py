@@ -415,7 +415,7 @@ def main():
                                              READING_PROFILES[args.reading_profile], span=span)
         if span is not None:
             result["method"]["source_selection_sha256"] = selection_digest(result["source"])
-        report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        report = json.dumps(result, ensure_ascii=False, indent=2, sort_keys="sealed_model_calls" in result) + "\n"
         if args.output:
             write_new(args.output, report)
         else:
