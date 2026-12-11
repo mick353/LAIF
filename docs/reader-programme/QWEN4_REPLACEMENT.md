@@ -1,5 +1,31 @@
 # Qwen4 PC reader replacement
 
+## Source-coordinate reconciliation
+
+The experimental `reconciled-provisions` benchmark profile gathers exact source leads from both earlier readers. The case inventory returns numbered operative items and governing conditions. A separate model call sees the source and item identifiers and reconstructs the legal effect without the proposed finding or explanation. A newly discovered finding requires agreement between the two calls and an exact operative anchor. LAIF extracts quotations directly from the source. It attaches local references when the printed path can be resolved uniquely, including any named provision's list branches. Separately checked operations survive an omission in the case inventory. Opposing claims on overlapping operative words are held for review.
+
+The design treats citation exactness and coverage as distinct checks and allows proof to span several provisions. Exception scope and discontinuous evidence are documented challenges in [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/). [ALCE](https://aclanthology.org/2023.emnlp-main.398/) evaluates citation correctness and completeness separately.
+
+The frozen diagnostic used the same local Qwen4 35B with low thinking, llama.cpp b12977, temperature 0 and seed 42. It contained 14 judgments from 14 previously unused official sections across five jurisdictions and nine components. Two agent annotators independently agreed on all 14. All 42 predictions replayed exactly before scoring. The registration defines a diagnostic and has no promotion marks. The final column uses the same model calls with a post-disclosure reconciliation of their checked findings. It supplies development evidence.
+
+| Measure | Workstation standard | Previous verified | Frozen case reconstruction | Checked findings combined, development replay |
+|---|---:|---:|---:|---:|
+| Correct decisions | 7/14 | 10/14 | 9/14 | 11/14 |
+| Correct decisive decisions | 5/12 | 8/12 | 7/12 | 9/12 |
+| Incorrect firm findings | 2/7 | 1/9 | 1/8 | 1/10 |
+| Decisive findings with all annotated evidence | 4/12 | 7/12 | 6/12 | 8/12 |
+| Exact quotations | 12/12 | 32/32 | 32/32 | 44/44 |
+
+The fresh run recovered a representative evacuation demonstration and an independent statutory audit. The combined replay also preserved a discretionary exclusion and an available court review. Three judgments still fail. The reader missed a standing restriction alongside an appeal right, missed the exclusion from parliamentary scrutiny, and failed to recognise an independent board's mandatory approval of another regulator's practising fee. It returned one correct mixed decision out of three. The strict scorer counted none of the mixed citations as complete. The separate whitespace-only audit recovered one without filling any omitted substantive wording.
+
+On the 12 disclosed development sections, the final combined replay returned 12/12 correct decisions and 46/46 exact quotations, with 8/10 complete evidence under the strict scorer and 10/10 after joining whitespace-only gaps. The latter diagnostic does not change sealed scores. A source-reference repair recovered the text defining which parties could raise a cited protection, including both alternative triggers.
+
+Frozen decision code `3315c97`. Final combined code `49062a8`. Fresh prediction seal `39f7d19413c9c587f2a50510c9d9266c1f2682f0377f4289999183bb14196937`. Reference packet `815a78d5d7575be223fb2b708fe882a50243b60ca6713bdd573ac18b2ceea285`. Combined replay seal `59fd445deea63a1a911d3220913b043af0dc258a599e1e4c030dd7090e7f41d2`.
+
+The full local software gate passed on `49062a8`. The unittest run reported 1,097 tests, including two skips. Existing generated assessment reports passed the unchanged-content check.
+
+The workstation standard remains the default. The three disclosed errors are development cases. Any promotion requires a new sealed intake and application of the registered D1 requirements.
+
 ## Fresh check of complete provision evidence
 
 One bounded diagnostic compared the workstation standard, the previous checked reader in `7f2093d`, and the complete-evidence trial in `d3b386d` on the same pinned 35B. The new packet contained 12 unseen official sections across five jurisdictions and nine components. The two annotators agreed on 11 of 12 before adjudication. All 36 predictions replayed from sealed calls. The same evaluation included attributed governing-context citations from every profile where available.
