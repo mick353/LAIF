@@ -12,7 +12,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "reconciled-provisions"
-PROTOCOL = "reconciled-provisions-v2"
+PROTOCOL = "reconciled-provisions-v3"
 MAX_CASES = 8
 MAX_CITATIONS = 12
 MAX_OUTPUT_TOKENS = 2300
@@ -33,17 +33,18 @@ include the actor and governing stem as citations. Include all numbered items re
 even if they are discontinuous. In the claim, state who does what to whom and under which conditions. Do not use
 a category name in place of this sentence. Include independent duties and alternatives as separate cases."""
 
-CHECK = """Test each submitted case independently against the original source and requested function. The submitted
-case and its suggested citations are hypotheses, not evidence of an effect. First reconstruct the rule as it
-actually applies using the exact operative anchor and any governing wording. Then decide whether the complete
-case is entailed, including who acts, what actually happens, the affected party or object and when it applies.
-GRANTS means that case actually operates the function. REMOVES means the function itself is expressly excluded
-in that case. A related authority, an alternative way of receiving the same protection or a condition that limits
-something else does not remove the function. Use OTHER for unrelated or unsupported effects. Use NEEDS_SOURCE
-only when expressly referenced missing language would settle the effect in this case. Do not generalise a gap
-in one case to other cases. Select all numbered items necessary to establish the actual rule, including a list
-stem, decisive conditions and discrete alternatives that govern this case. Do not add adjacent unrelated items.
-The operative anchor must substantively support the effect. Mark entailed false if it does not."""
+CHECK = """Reconstruct the operative rule at each nominated numbered item using the original source. The nominations
+and suggested citations are unclassified search leads. In one short sentence give the actor, action, object,
+and when the action operates. Classify the effect of that action on the requested function. GRANTS establishes
+it. REMOVES expressly denies, prohibits or withholds it in the stated case, even when the ordinary rule is
+outside the passage. A different power, an alternative way of receiving the same protection or a limit on
+adjacent conduct is OTHER. Use NEEDS_SOURCE only when missing referenced language would settle this operation.
+Set entailed true if the nominated item and its governing items establish the reconstructed rule and effect.
+Include the operative item and every necessary governing item. When the operative rule applies to a duty,
+definition, protection, or class of cases defined elsewhere in the supplied text, include the defining words as
+governing citations, even though they do not establish the queried action on their own. Include every applicable
+branch of a combined list and any governing actor, action, trigger, object, or condition. Do not cite an unrelated
+clause or treat scope wording from a different rule as an exception to this one."""
 
 
 def source_items(values, count):
@@ -138,7 +139,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     proposals = discover(found, passage, source, spans)
     requests, usage, checks = [discovery], [discovery_tokens], {}
     if proposals:
-        hypotheses = {key: {k: v for k, v in value["proposal"].items() if k != "effect"}
+        hypotheses = {key: {k: value["proposal"][k] for k in ("item", "citations")}
                       for key, value in proposals.items()}
         fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
                                       "entailed": {"type": "boolean"}, "description": cases.text_field(330),
