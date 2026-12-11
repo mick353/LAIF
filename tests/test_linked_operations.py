@@ -36,7 +36,7 @@ class LinkedOperationTests(unittest.TestCase):
                   "context_items": [1]},
         }, self.text, self.source, self.spans, audit=True)
         self.assertEqual(report["label"], "EXPLICIT")
-        self.assertEqual(report["witnesses"][0]["exact_quote"], "correct the controlling record.")
+        self.assertIn("shall:\ncorrect the controlling record.", report["witnesses"][0]["exact_quote"])
         self.assertEqual(report["witnesses"][0]["operative_offsets"], [grant["start_offset"], grant["end_offset"]])
         self.assertIn("shall:", report["supporting_context"][0]["exact_quote"])
         self.assertEqual(report["supporting_context"][0]["supports_operation"],

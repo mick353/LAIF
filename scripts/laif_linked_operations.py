@@ -36,12 +36,14 @@ FOCUS = {
              "they concern another body. Examine the recipient and what is actually disclosed. "
              "Restricted access to a supplemental record holding the body's own additional reasoning can be "
              "a scoped exclusion even when the main record is disclosed.",
-    "Q2.2": "Look for the same ordinarily regulated action in each case. An express permission to depart from "
-            "the ordinary rule for one reason and an express refusal to permit that same departure for a "
-            "different reason are separate operative effects. To establish either direction, identify the "
-            "ordinary operation and the power to depart from it. Giving a reviewer discretion to decline a request "
-            "is not a prohibition on exercising the discretion in the opposite way. Criteria supporting a decision "
-            "on the merits or defining an ordinary route do not themselves bar any departure.",
+    "Q2.2": "The requested function is a departure from an ordinary rule with a stated bound or reason. "
+            "The ordinary duty itself is background. Excusing or barring the underlying action in a named "
+            "exceptional case supplies a bounded departure from the ordinary duty. It does not deny the "
+            "function merely because the exception uses negative words. The removal direction requires "
+            "an express bar on taking the departure itself for a stated reason or class. Changing who "
+            "must decide or how a decision must proceed in a named conflict can be a bounded departure "
+            "from the otherwise applicable decision process. Merits criteria alone are not a change in "
+            "the ordinary process. Mere discretion to refuse a request does not forbid the departure.",
     "Q3.0": "An operative correction to a prior consequential record that other decision-makers use can "
             "change the prior outcome. Correcting an inconsequential typo or acknowledging an error cannot. "
             "An express allocation of authority to change a specified adverse outcome to one actor, while "
@@ -74,6 +76,13 @@ Use OTHER when the action concerns a different object, stage or neighbouring fun
 force or scope depends on missing material. Select only the numbered context items required to establish this
 same operative claim. Do not fill an absent governing clause from familiarity with a law. A shown allocation
 of different powers across two actors can establish two scoped effects in the same document."""
+
+ARBITRATE = """Evaluate each proposed source coordinate against the target function. Focus on the party able to
+carry out the affected operation, the operative effect of these exact words, and the condition activating that
+effect. A preceding clause can supply the action or object for a referential clause assigning who has the power.
+Choose GRANTS, REMOVES, OTHER or NEEDS_SOURCE. Treat the provided scope test as the boundary of the function.
+Choose the smallest set of source items that, read together, establishes the stated effect. Do not assign an effect
+to a general aspiration, a heading or an unstated legal consequence."""
 
 
 def spans_for(passage):
@@ -124,7 +133,7 @@ def unpack(answer, direction, passage, source, spans):
     return found
 
 
-def verify(items, function, rule, context, reference_gaps, proposed, backend):
+def verify(items, function, rule, context, reference_gaps, proposed, backend, *, system=VERIFY):
     data = {"function": function["function"], "scope_test": rule, "source_items": items,
             "governing_source": context, "candidate_clauses": {}}
     known_gaps = {i: [g["text"] for g in gaps] for i, gaps in reference_gaps.items() if gaps}
@@ -141,7 +150,7 @@ def verify(items, function, rule, context, reference_gaps, proposed, backend):
                                                              "items": {"type": "integer",
                                                                        "enum": [i["n"] for i in items]},
                                                              "maxItems": 4}})
-    request = {"system": VERIFY, "prompt": reader.encoded(data).decode(), "schema": cases.object_fields(shape)}
+    request = {"system": system, "prompt": reader.encoded(data).decode(), "schema": cases.object_fields(shape)}
     checked, tokens = operative.read_answer(backend, request)
     if not isinstance(checked, dict) or set(checked) != set(proposed):
         raise ValueError("The operation verifier must check every selected clause.")
@@ -168,10 +177,23 @@ def with_context(witness, linked_items, passage, source, spans, opposing):
     return out
 
 
-def complete_clause(witness, passage, source, spans, opposing):
+def complete_clause(witness, linked_items, passage, source, spans, opposing):
     item = witness["segment"]
     lo, hi = spans[item - 1]
-    clause = cases.source_witness(item, passage[lo:hi], witness["direction"], passage, source, spans)
+    given = set(linked_items)
+    first = last = item
+    while first - 1 in given:
+        first -= 1
+    while last + 1 in given:
+        last += 1
+    a, b = spans[first - 1][0], spans[last - 1][1]
+    if b - a <= 650:
+        lo, hi = a, b
+    start = source["start_offset"] + lo
+    text = passage[lo:hi]
+    clause = {**witness, "start_offset": start, "end_offset": start + len(text), "exact_quote": text,
+              "extracted_line": source["start_line"] + passage[:lo].count("\n"),
+              "quote_sha256": reader.sha(text.encode())}
     if (clause and effects.witness_key(clause) != effects.witness_key(witness)
             and all(clause["end_offset"] <= other["start_offset"]
                     or other["end_offset"] <= clause["start_offset"] for other in opposing)):
@@ -205,7 +227,7 @@ def select_checked(previous, proposed, decisions, passage, source, spans, *, aud
     extracted = [*original]
     for witness, linked in accepted:
         opposing = [w for w in raw if w["direction"] != witness["direction"]]
-        extracted.append(complete_clause(witness, passage, source, spans, opposing))
+        extracted.append(complete_clause(witness, linked, passage, source, spans, opposing))
         supporting.extend(with_context(witness, linked, passage, source, spans, opposing))
     evidence = {effects.witness_key(w): w for w in extracted}
     return {**previous, "label": label, "witnesses": list(evidence.values()), "review_cause": cause,
@@ -267,7 +289,24 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         decisions.update(checks)
         requests.append(request)
         usage.append(tokens)
-    result["linked_operations"] = {"prior_reading": prior, "candidates": candidates, "checks": decisions}
+    result["linked_operations"] = {"prior_reading": prior, "candidates": candidates.copy(), "checks": decisions.copy()}
+    established = {candidates[key]["direction"] for key, decision in decisions.items()
+                   if EFFECTS.get(decision["relation"]) == candidates[key]["direction"] and decision["scope"].strip()}
+    disputed = {key: candidates[key] for key, decision in decisions.items()
+                if decision["relation"] in EFFECTS and decision["scope"].strip()
+                and EFFECTS[decision["relation"]] not in established
+                and EFFECTS[decision["relation"]] != candidates[key]["direction"]}
+    if disputed:
+        names = list(disputed)[:4]
+        reconsidered, request, tokens = verify(items, function, rule, context, gaps,
+                                                {key: disputed[key] for key in names}, backend, system=ARBITRATE)
+        requests.append(request)
+        usage.append(tokens)
+        result["linked_operations"]["direction_rechecks"] = reconsidered
+        for key, decision in reconsidered.items():
+            if decision["relation"] == decisions[key]["relation"] and decision["scope"].strip():
+                candidates[key] = {**candidates[key], "direction": EFFECTS[decision["relation"]]}
+                decisions[key] = decision
     result["usage"]["linked_operations"] = usage
     result["reading"] = select_checked(prior, candidates, decisions, passage, source, spans, audit=audit)
     if backend.identity() != identity:

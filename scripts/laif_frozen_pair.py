@@ -124,9 +124,14 @@ def make_reading(source, component, backend, profile_name):
     findings = {(w["start_offset"], w["end_offset"], w["direction"]): w
                 for r in completed for w in r["reading"]["witnesses"]}
     directions = {key[2] for key in findings}
-    contested = any((*key[:2], "EXPLICIT") in findings and (*key[:2], "CONTRARY") in findings for key in findings)
+    # The citation may include nearby governing words. Compare the narrower operative coordinates.
+    operative = {}
+    for witness in findings.values():
+        start, end = witness.get("operative_offsets", (witness["start_offset"], witness["end_offset"]))
+        operative[start, end, witness["direction"]] = {**witness, "start_offset": start, "end_offset": end}
+    contested = any((*key[:2], "EXPLICIT") in operative and (*key[:2], "CONTRARY") in operative for key in operative)
     if profile_name in (bench.matched_provisions.PROFILE, bench.linked_operations.PROFILE) and len(directions) == 2:
-        contested |= not bench.matched_provisions.has_separate_directions(findings.values())
+        contested |= not bench.matched_provisions.has_separate_directions(operative.values())
     label = ("REVIEW" if contested or any(r["reading"]["label"] == "REVIEW" for r in completed)
              else "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED"))
     return {**completed[0], "windows": windows, "individual_readings": completed,
