@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts import laif_local_read as reader
 from scripts import laif_model_backend as mb
 from scripts import laif_reader_benchmark as bench
 from scripts import laif_sentence_read as sr
@@ -84,6 +85,34 @@ class SentenceBenchmarkTests(unittest.TestCase):
                 sr.read_with_backend(source, component, mb.ReplayBackend(archive))
             with self.assertRaises(ValueError):
                 sr.derive({"provides": pick(*range(1, 10)), "rules_out": pick()}, PASSAGE, SOURCE)
+
+    def test_passage_cli_preserves_selected_lines_through_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            source = folder / "policy.txt"
+            line = "The panel shall reverse an incorrect decision."
+            source.write_bytes(("Introduction.\n" + line + "\nEnd.").encode("utf-8"))
+            archive = folder / "answers.jsonl"
+            live, replay = folder / "live.json", folder / "replay.json"
+            server = StubServer(content=stub)
+            self.addCleanup(server.close)
+            shared = [str(source), "--component", "Q3.0", "--start-line", "2", "--end-line", "2",
+                      "--reading-profile", "sentences", "--records", str(archive)]
+            reader.main(shared + ["--model", "stub-model", "--base-url", server.url, "--output", str(live)])
+            self.assertEqual(len(server.requests), 2)
+            result = json.loads(live.read_bytes())
+            self.assertEqual(result["schema"], sr.RECEIPT_SCHEMA)
+            self.assertEqual(result["method"]["reading_protocol"], sr.PROTOCOL)
+            self.assertEqual(result["reading"]["label"], "EXPLICIT")
+            witness, = result["reading"]["witnesses"]
+            self.assertEqual((witness["extracted_line"], witness["start_offset"], witness["exact_quote"]),
+                             (2, len("Introduction.\n"), line))
+            reader.main(shared + ["--backend", "replay", "--output", str(replay)])
+            saved = json.loads(replay.read_bytes())
+            self.assertEqual(result["reading"], saved["reading"])
+            self.assertEqual(result["source"], saved["source"])
+            self.assertTrue(saved["method"]["replayed"])
+            self.assertEqual(len(server.requests), 2)
 
     def test_two_calls_per_row_scored_and_replayed(self):
         with tempfile.TemporaryDirectory() as tmp:
