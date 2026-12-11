@@ -290,7 +290,7 @@ class SessionTests(unittest.TestCase):
             header = row("Authority", "Suspend account", "Release funds")
             docx(original, "<w:tbl>" + header + row("Registrar", *values) + "</w:tbl>")
             text, manifest = source(original)
-            inputs.append((text, manifest))
+            inputs.append((text, manifest, original))
 
         def request(s, text):
             spans = [(0, len(text))]
@@ -304,12 +304,12 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(inputs[0][0], inputs[1][0])
         self.assertNotEqual(inputs[0][1]["source_sha256"], inputs[1][1]["source_sha256"])
         current_payloads, legacy_payloads = [], []
-        for column, (text, manifest) in enumerate(inputs, 2):
+        for column, (text, manifest, original) in enumerate(inputs, 2):
             with self.subTest(column=column):
                 self.manifest = manifest
                 self.folder = self.folder.parent / f"reading-{column}"
                 method = mechanism.RECOVERY_LINKED_METHOD
-                live = self.live(method=method)
+                live = self.live(method=method, original=original)
                 payload, entries = request(live, text)
                 current_payloads.append(payload)
                 permitted = entries[-1]
@@ -317,6 +317,10 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(permitted["word_table_locations"], [{
                     "location": f"Table 1, row 2, cell {column}, Paragraph 1", "start": 0, "end": 9,
                 }])
+                group, = json.loads(payload["prompt"])["word_table_grid"]
+                self.assertEqual(group["first_cell_in_row"], [{"source_id": 4, "text": "Registrar"}])
+                self.assertEqual(group["first_row_same_cell"], [{"source_id": column,
+                                  "text": ("Suspend account", "Release funds")[column - 2]}])
                 self.assertEqual(request(self.offline(), text), (payload, entries))
                 self.assertEqual(live.ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
                 self.assertEqual(self.offline().ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
@@ -325,6 +329,7 @@ class SessionTests(unittest.TestCase):
                 # lack the version key and must still rebuild their old requests.
                 self.folder = self.folder.parent / f"legacy-{column}"
                 legacy = self.live(method=method)
+                self.assertNotIn("word_table_grid", json.loads(request(legacy, text)[0]["prompt"]))
                 old_plan = {key: value for key, value in legacy.plan.items() if key != "word_table_locations"}
                 pointer = self.folder / "session-plan.sha256"
                 pointer.unlink()
@@ -340,6 +345,17 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(self.offline().ask("Q3.2-old", old_payload, self.validate), ["accepted", "yes"])
         self.assertNotEqual(current_payloads[0], current_payloads[1])
         self.assertEqual(legacy_payloads[0], legacy_payloads[1])
+
+    def test_merged_word_cells_keep_locations_without_assuming_column_alignment(self):
+        original = self.folder.parent / "merged.docx"
+        docx(original, "<w:tbl><w:tr><w:tc><w:tcPr><w:gridSpan w:val='2'/></w:tcPr>" + paragraph("Authority") +
+             "</w:tc><w:tc>" + paragraph("Review") + "</w:tc></w:tr></w:tbl>")
+        text, self.manifest = source(original)
+        s = self.live(original=original)
+        request = prompt(s, "Q3.0", text, [(0, len(text))], "Find review powers.", {}, scope="Entire extracted text")
+        data = json.loads(request["prompt"])
+        self.assertIn("word_table_locations", data["source_passages"][0])
+        self.assertNotIn("word_table_grid", data)
 
     def test_citation_validation_is_recoverable_and_only_reused_on_request(self):
         live = self.live()

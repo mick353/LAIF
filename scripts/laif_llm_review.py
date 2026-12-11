@@ -14,7 +14,7 @@ from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts import laif_llm_remedy_index as remedy_index
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, RequestCapacityFailure, Session, SourceCitationError
-from scripts.laif_llm_word_tables import GUIDANCE as WORD_TABLE_GUIDANCE, attach as attach_table_locations
+from scripts.laif_llm_word_tables import GUIDANCE as WORD_TABLE_GUIDANCE, attach as attach_table_locations, attach_grid
 from scripts.laif_pdf_reading_coverage import PLAN_KEY as PDF_COVERAGE_KEY
 from scripts.laif_prepare_reading_source import locations, render
 from scripts.laif_reading_structure import source
@@ -163,21 +163,27 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
                 for i, (start, end) in enumerate(spans, 1)]}
     if any("word_table_locations" in passage for passage in data["source_passages"]):
         data["word_table_guidance"] = WORD_TABLE_GUIDANCE
+        if source_units is None:
+            attach_grid(session, data, data["source_passages"])
     if source_units is not None:
         catalog = []
+        table_entries = []
         for number, (start, end) in enumerate(spans, 1):
             first = bisect_left(source_units, (start,))
             last = bisect_left(source_units, (end,))
             selected = source_units[first:last]
             passage = {"passage": number, "text": citation_ids.catalog(text, selected, first_id=first + 1)}
             if "word_table_guidance" in data:
-                entries = [attach_table_locations(session, {"source_id": i}, left, right)
+                entries = [attach_table_locations(session, {"source_id": i, "text": text[left:right]}, left, right)
                            for i, (left, right) in enumerate(selected, first + 1)]
-                locations = [entry for entry in entries if "word_table_locations" in entry]
+                visible = [entry for entry in entries if "word_table_locations" in entry]
+                table_entries.extend(visible)
+                locations = [{k: v for k, v in entry.items() if k != "text"} for entry in visible]
                 if locations:
                     passage["word_table_sources"] = locations
             catalog.append(passage)
         data["source_passages"] = catalog
+        attach_grid(session, data, table_entries)
     for key, reading in (("first_reading", proposal), ("second_reading", comparison)):
         if reading is not None:
             data[key] = {"label": reading["label"], "reason": reading["reason"],

@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 from scripts import laif_local_read as reader
-from scripts.laif_llm_word_tables import PROTOCOL as WORD_TABLE_PROTOCOL, WordTableLocations
+from scripts.laif_llm_word_tables import ORIGINAL_PROTOCOL, PROTOCOL as WORD_TABLE_PROTOCOL, WordTableLocations, new_protocol
 from scripts.laif_scan_local_readings import runtime_identity
 from scripts.laif_pdf_reading_coverage import PLAN_KEY as PDF_COVERAGE_KEY, unread_pages
 
@@ -173,10 +173,10 @@ class Session:
         if saved is not None and (saved.get("schema") != PLAN_SCHEMA or saved.get("manifest_sha256") != source_id):
             raise ValueError("Original source or extraction manifest differs from the saved session plan.")
         tables = WordTableLocations(manifest)
-        table_protocol = WORD_TABLE_PROTOCOL if saved is None and tables else None
+        table_protocol = new_protocol(original, manifest) if saved is None and tables else None
         if saved is not None and "word_table_locations" in saved:
             table_protocol = saved["word_table_locations"]
-            if table_protocol != WORD_TABLE_PROTOCOL or not tables:
+            if table_protocol not in (ORIGINAL_PROTOCOL, WORD_TABLE_PROTOCOL) or not tables:
                 raise ValueError("The saved Word table location protocol is unavailable for this source.")
         if offline:
             if saved is None:
