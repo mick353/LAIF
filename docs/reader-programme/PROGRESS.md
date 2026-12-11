@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 complete provision evidence | Codex | A fixed comparison on 12 fresh official sections kept the 35B and build constant. Standard, previous checked and complete-evidence trial yielded 10/12, 11/12 and 9/12 correct decisions. Full annotated evidence was 8/10, 6/10 and 3/10 decisive cases, respectively. Standard captured the full evidence on both mixed cases. The failed trial remains in its frozen revision. Continue to use standard as the default. |
 | P2 separate verification of operative provisions | Codex | The same 35B improved from 10/14 to 11/14 on the frozen diagnostic. Each made one wrong firm finding. Fully grounded decisive readings were 7/11 and 6/11. A second revision separated fronted and trailing conditions from the operative clause, and passed four targeted probes with exact replay, including two new controls. Keep the standard default. The new reader is opt-in pending fresh authority, operational-test, and evidence-coverage challenges and semantic review. |
 | P6 round 3 independent comparison | Reader builder and separate adjudicator | Frozen 35B 50/60 versus checked 27B 47/60 on 13 new source documents. The 35B made 5/39 wrong firm findings and reached 34/42 decisive recall. Both miss D1. Both predictions replayed on all 60 inputs. A 57-judgment reserve was independently annotated and adjudicated and remains unseen by the builder. |
 | P2 matched provisions | Codex | The optional matched-provisions reader selects the clauses that grant a function and the clauses that remove it in a stated case. A second reading checks the actor, object and operative scope without seeing the proposed direction. A disagreement over direction can receive an independent tie-break. Both directions require distinct, exact source words. |
@@ -229,6 +230,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+12 December 2026, Codex. Completed and scored one three-profile comparison on 12 newly sealed source sections. The complete-evidence trial emitted more exact quotations but covered less annotated evidence and made a wrong firm claim when its structured direction contradicted its own explanation. The candidate is excluded from this draft. Standard remains the workstation default. The [comparison record](QWEN4_REPLACEMENT.md#fresh-check-of-complete-provision-evidence) records the frozen trial revision, measures and independent scoring digest.
 
 12 December 2026, Codex. Scored the 14-judgment blind diagnostic once on the active standard and optional verified-provisions readers, both using the same 35B. After disclosure, corrected the qualifier collision that hid a genuine release exception and verified a fresh condition that preserves access, a fresh exception that withholds it, and two disclosed cases. All four targeted receipts replayed exactly. The corrected optional passage and scan route preserves the archived workstation fingerprints. The diagnostic measured the earlier revision, so it supplies no blind score for the follow-up. The standard reader remains the workstation default.
 

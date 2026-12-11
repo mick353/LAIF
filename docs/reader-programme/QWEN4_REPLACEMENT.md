@@ -1,5 +1,21 @@
 # Qwen4 PC reader replacement
 
+## Fresh check of complete provision evidence
+
+One bounded diagnostic compared the workstation standard, the previous checked reader in `7f2093d`, and the complete-evidence trial in `d3b386d` on the same pinned 35B. The new packet contained 12 unseen official sections across five jurisdictions and nine components. The two annotators agreed on 11 of 12 before adjudication. All 36 predictions replayed from sealed calls. The same evaluation included attributed governing-context citations from every profile where available.
+
+| Measure | PC standard | Previous checked | Complete-evidence trial |
+|---|---:|---:|---:|
+| Correct decisions | 10/12 | 11/12 | 9/12 |
+| Incorrect firm findings | 1/9 | 0/9 | 1/8 |
+| Decisive judgments with all annotated evidence | 8/10 | 6/10 | 3/10 |
+| Mixed judgments with both sides fully supported | 2/2 | 1/2 | 0/2 |
+| Exact quotations | 17/17 | 33/33 | 41/41 |
+
+The trial produced additional exact quotations and covered less of the evidence required to establish the findings. In one case, a separate power to determine a matter was placed under removals even though the verifier's explanation expressly said the power to reverse or modify a prior decision was not withheld. Two other cases were held for missing scope despite sufficient affirmative wording in the supplied text. The previous checked profile reduced wrong firm answers on this packet, but the standard supplied fuller evidence and covered both sides of both mixed judgments. The standard remains the workstation default.
+
+The trial implementation is preserved at `d3b386d61dcc956bcc979cd8f694cba9c03e8fa9` and excluded from the selectable profiles in this draft. Its full local gate passed 1,090 tests with two Windows symlink skips. The prediction seal is `8c208abdb2c501b3bb1b04590d5ab767c007c12d0f816c4e29872d7fc2bc99dc`. The independent score receipt is `948497e5271fa65102186f7d6f278f3b5284035f5a52dba3895558ab4b009c26`.
+
 ## Same-model verification diagnostic
 
 The current 35B standard reader and revision `886093b` of `checked-verified-provisions` each read 14 sealed diagnostic judgments on the pinned local 35B with low thinking. The preserved judgments came from 14 source sections across five jurisdictions and eight components. The two agent annotators agreed on all 14 before scoring. All 28 predictions replayed from sealed calls. The diagnostic was a reading comparison with no registered promotion marks.
