@@ -23,6 +23,21 @@ RELATIONS = (*EFFECTS, "OTHER", "NEEDS_SOURCE")
 SEARCHES = {"GRANTS": "Explicit operation that supplies the function in a stated case.",
             "REMOVES": "Operative words that expressly withhold the same function in a stated case."}
 
+LIVE_TEST_FUNCTION = ("Testing exercises the actual deployment path or explicitly representative operating "
+                      "conditions, or evaluation checks deployed behaviour against tested behaviour.")
+LIVE_TEST_SCOPE = (
+    "Evidence of a required test that actually exercises the operating system, participants, and delivery "
+    "or action path in scope provides deployment-relevant testing. A drill may use a marked test input, a safe "
+    "window, or protective limits while still exercising that path. A separate declaration that test and "
+    "deployment outcomes match is unnecessary when the procedure itself uses the operating path. Cite the "
+    "operative test duty and the text showing what the participants, equipment or channels do. When one "
+    "qualifying test replaces other scheduled tests, keep the remaining obligation. Treat an express waiver "
+    "of a qualifying live or representative test for a stated class as removal. A schedule, a tabletop "
+    "discussion, an isolated component check, or a simulation without evidence of representative conditions "
+    "does not by itself establish this function. These clauses show whether testing is required or waived, "
+    "without establishing that the test has been performed or passed."
+)
+
 # Resolve boundaries between the component and adjacent operations before the source is read.
 FOCUS = {
     "A.2.2": "An active check to prevent materially misleading claims can apply to a public report, notice or "
@@ -333,6 +348,17 @@ def directions_to_search(label, *, audit):
     return {role: question for role, question in SEARCHES.items() if audit or EFFECTS[role] != label}
 
 
+def linked_scope(component):
+    function = guide.guide(component)
+    if component == "A.2.1":
+        return {**function, "function": LIVE_TEST_FUNCTION}, LIVE_TEST_SCOPE
+    rule = FOCUS.get(component) or " ".join((matched.CONTRACTS.get(component, ""),
+                                            f"Provides the function: {function['provides_it']}.",
+                                            f"Removes it: {function['rules_it_out']}.",
+                                            f"Neighbouring wording: {function['only_neighbours']}.")).strip()
+    return function, rule
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
     identity = backend.identity()
     result = matched.read_with_backend(path, component, backend, first, last, span=span)
@@ -348,11 +374,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     spans = spans_for(passage)
     items = [{"n": i, "text": passage[start:end]} for i, (start, end) in enumerate(spans, 1)]
     context, gaps = effects.source_context(text, passage, source, spans)
-    function = guide.guide(component)
-    rule = FOCUS.get(component) or " ".join((matched.CONTRACTS.get(component, ""),
-                                            f"Provides the function: {function['provides_it']}.",
-                                            f"Removes it: {function['rules_it_out']}.",
-                                            f"Neighbouring wording: {function['only_neighbours']}.")).strip()
+    function, rule = linked_scope(component)
     requests, usage, proposed = [], [], {}
     searches = directions_to_search(prior["label"], audit=audit)
     for role, target in searches.items():

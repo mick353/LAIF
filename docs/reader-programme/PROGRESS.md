@@ -127,6 +127,7 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Run the expanded missing-direction search on a short blind diagnostic packet. The 35B got 6/8 against the 27B's 2/8, including 3/4 versus 0/4 mixed findings. Two recoveries trace directly to the new search.
 - [ ] Resolve the remaining exclusion errors and verify a separate qualification packet before changing the workstation default. The short diagnostic still had one wrong firm finding.
 - [x] Check the exception-list and self-contained waiver repair. Both original misses now replay correctly. On seven fresh judgments the 35B scored 6/7 against the 27B's 4/7. The new check changed neither the label nor evidence on the fresh packet.
+- [x] Check the live-test scope clarification against the disclosed broadcast example and a separate short blind packet. The broadcast requirement and earlier road-test waiver replayed correctly. The 35B scored 6/7 against the 27B's 3/7.
 
 - [x] Replay the existing checked research profiles through the new CLI on the workstation. Keep the compatibility branch in draft pending the canonical migration and #215 review.
 
@@ -224,6 +225,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+12 December 2026, Codex. The linked reader now recognises a mandatory test of the operational path when it uses a marked signal or replaces scheduled exercises. The short A.2.1 packet produced four correct decisive judgments out of five for the 35B versus one for the 27B. Overlapping citations still caused the candidate to hold an explicit steering-drill test for review. The 27B remains the workstation default.
 
 11 December 2026, Codex. Fixed two disclosed misses and verified the exact follow-up on seven new judgments. The 35B produced no wrong firm findings in five attempts. Both models missed one live-path emergency broadcast test requirement. The short run does not supersede the prior replacement results. The 27B remains the default.
 

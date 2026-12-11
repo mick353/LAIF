@@ -137,3 +137,28 @@ class LinkedOperationTests(unittest.TestCase):
         self.assertEqual(result["reading"]["label"], "MIXED")
         first = json.loads(ask.call_args_list[0].args[1]["prompt"])
         self.assertEqual(first["requested_effect"], linked.SEARCHES["REMOVES"])
+
+    def test_live_path_scope_reaches_discovery_and_verification(self):
+        text = ("Service operators shall run a marked signal through the operational chain. "
+                "Each downstream station shall relay the signal on its normal path. "
+                "This test replaces the ordinary weekly exercise.")
+        earlier = {"source": self.source, "reading": self.prior,
+                   "method": {"request_sha256": "before", "system_prompt_sha256": "before"}, "usage": {}}
+        operation = "Service operators shall run a marked signal through the operational chain."
+        positive = {"operations": [{"item": 1, "words": operation, "linked_items": [2],
+                                    "actor_operation_scope": "Operators exercise the real relay chain."}]}
+        verified = {"operation_1": {"relation": "GRANTS", "scope": "Mandatory production-path test.",
+                                    "context_items": [1, 2]}}
+        with (patch.object(linked.matched, "read_with_backend", return_value=earlier),
+              patch.object(linked.reader, "read_passage", return_value=(text, text, self.source)),
+              patch.object(linked.effects, "source_context", return_value=([], {})),
+              patch.object(linked.operative, "read_answer",
+                           side_effect=[(positive, {}), ({"operations": []}, {}), (verified, {})]) as ask):
+            result = linked.read_with_backend("source.txt", "A.2.1", Mock())
+        self.assertEqual(result["reading"]["label"], "EXPLICIT")
+        self.assertEqual(len(ask.call_args_list), 3)
+        for call in ask.call_args_list:
+            payload = json.loads(call.args[1]["prompt"])
+            self.assertEqual(payload["function"], linked.LIVE_TEST_FUNCTION)
+            self.assertEqual(payload["scope_test"], linked.LIVE_TEST_SCOPE)
+        self.assertIn(operation, result["reading"]["witnesses"][0]["exact_quote"])
