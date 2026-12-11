@@ -14,6 +14,7 @@ from scripts import laif_local_read as reader
 from scripts import laif_operative_evidence as operative
 from scripts import laif_scope_proof as proof
 from scripts import laif_claim_object as object_reader
+from scripts import laif_scope_windows as checked_scope
 
 from scripts.laif_governing_context import relative_reference_uses, trace
 from scripts.laif_reading_structure import structure
@@ -127,7 +128,7 @@ def outside_passage(text, first, last, span=None):
     return []
 
 
-def review(record, path, dossier=None):
+def review(record, path, dossier=None, *, records_path=None):
     if record.get("schema") not in {"laif.local-documentary-reading.v1", operative.RECEIPT_SCHEMA}:
         raise ValueError("Unknown reading format.")
     if record.get("status") != "PROVISIONAL_REVIEW_REQUIRED":
@@ -150,7 +151,9 @@ def review(record, path, dossier=None):
             method["source_selection_sha256"] != reader.selection_digest(current)):
         raise ValueError("The saved character selection does not match this source and range.")
     opinion = record["reading"]
-    if record["schema"] == operative.RECEIPT_SCHEMA:
+    if method.get("reading_protocol") in checked_scope.READERS:
+        checked_scope.verify(record, path, saved, {**method, "component_id": cid}, records_path=records_path)
+    elif record["schema"] == operative.RECEIPT_SCHEMA:
         verify_operative(record, path, span=span)
     else:
         protocol = method.get("reading_protocol", reader.ORIGINAL_PROTOCOL)
@@ -196,6 +199,12 @@ def review(record, path, dossier=None):
         scope = audit.get("model_scope_reading")
         if scope and scope.strip() != opinion["reader_reason"].strip():
             lines.append("Model's account of the parties and action: " + scope)
+    discovery = audit.get("effect_discovery", {})
+    for gap in discovery.get("unresolved_references", []):
+        lines.append(f"  Source line {gap['line']} refers to “{gap['text']}”. {gap['reason']}")
+    if discovery.get("source_context"):
+        lines.extend(["", "Verified governing words used to read the selected passage",
+                      *(f"  Characters {row['start']}–{row['end']}  {row['text']}" for row in discovery["source_context"])])
     locations = {}
     if "scope_proof" in audit:
         lines.extend(["", "Source check for this finding",
@@ -248,6 +257,7 @@ def main():
     parser.add_argument("reading", nargs="?", type=Path, help="Saved local reading JSON")
     parser.add_argument("source", nargs="?", type=Path, help="Original UTF-8 text or Markdown")
     parser.add_argument("--dossier", type=Path, help="Source-bound research_data.json from the evidence workflow")
+    parser.add_argument("--records", type=Path, help="Sealed model calls for an older checked passage receipt")
     parser.add_argument("--list-components", action="store_true", help="List questions with their component identifiers")
     args = parser.parse_args()
     if args.list_components:
@@ -258,7 +268,7 @@ def main():
     try:
         record = json.loads(args.reading.read_bytes())
         dossier = json.loads(args.dossier.read_bytes()) if args.dossier else None
-        result = review(record, args.source, dossier)
+        result = review(record, args.source, dossier, records_path=args.records)
         sys.stdout.buffer.write((display(result) + "\n").encode("utf-8"))
     except (OSError, ValueError, KeyError, IndexError, AttributeError, TypeError, reader.ExtractionError) as exc:
         parser.exit(2, f"Cannot verify local reading: {display(exc)}\n")

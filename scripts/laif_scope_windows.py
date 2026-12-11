@@ -5,35 +5,43 @@ from pathlib import Path
 from scripts import laif_claim_object as checked
 from scripts import laif_denial_audit as scope
 from scripts import laif_fact_scope as facts
+from scripts import laif_governing_context as context
 from scripts import laif_independent_scope as independent
 from scripts import laif_local_read as reader
 from scripts import laif_model_backend as models
 from scripts import laif_operative_evidence as operative
+from scripts import laif_reading_structure as structure
 from scripts import laif_scope_proof as proof
 from scripts import laif_sentence_read as segments
+from scripts import laif_source_effects as effects
 
 PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
 PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
-            facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL}
+            facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL}
 READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
-           facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases}
+           facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases,
+           effects.PROTOCOL: effects.read_with_backend}
 # Older windows remain verifiable against their original reader requests.
 ORIGINAL_FACT_FINGERPRINT = "fd731560b2f1fc89f226b61bce2061e16762bc5fd43b937547dbba0a2a8fe70a"
 ORIGINAL_FINGERPRINTS = {
     PROTOCOL: {
         "f9935205f1753e80d619e039aedbd92d58b05d1962eb8301a73f42d146ec7ed9",
         "54475214e0001c95b9bed4b1c65adbd0667426c4292eb2a83c6c9c1175ed91b9",
+        "9412e20566c42f598f312463478a1b8a7e3a094acc5e2a912395c0bb06228f95",
     },
-    facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT},
-    facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT},
+    facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
+    facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
+    facts.ANCHORED_CASE_PROTOCOL: {"35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
 }
 
 
 def fingerprint(protocol=PROTOCOL):
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
-    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL):
+    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL, effects.PROTOCOL):
         modules += (facts,)
+    if protocol == effects.PROTOCOL:
+        modules += (effects, context, structure)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
 
@@ -60,12 +68,13 @@ class WindowRecording:
 
     def __init__(self, backend):
         self.backend = backend
-        self.pinned = backend.identity()
+        self.backend_identity = backend.identity()
+        self.pinned = {key: value for key, value in self.backend_identity.items() if key != "replayed_by"}
         validate_identity(self.pinned)
         self.records = {}
 
     def identity(self):
-        if self.backend.identity() != self.pinned:
+        if self.backend.identity() != self.backend_identity:
             raise models.BackendError("The local model changed during the checked-scope window.")
         return self.pinned
 
@@ -97,16 +106,23 @@ def selection(row):
 
 
 def read(path, component, row, backend, protocol=PROTOCOL):
+    return capture(path, component, backend, protocol, row["start_line"], row["end_line"], **selection(row))
+
+
+def capture(path, component, backend, protocol, first, last, *, span=None):
     recording = WindowRecording(backend)
-    result = READERS[protocol](path, component, recording, row["start_line"], row["end_line"], **selection(row))
+    result = READERS[protocol](path, component, recording, first, last, span=span)
     return {**result, "sealed_model_calls": list(recording.records.values())}
 
 
-def verify(receipt, path, row, method):
+def verify(receipt, path, row, method, *, records_path=None):
     records = receipt.get("sealed_model_calls")
-    if not isinstance(records, list) or not records:
-        raise ValueError("The checked-scope window has no sealed model calls.")
-    replay = WindowReplay.from_records(records)
+    if isinstance(records, list) and records:
+        replay = WindowReplay.from_records(records)
+    elif records is None and records_path is not None:
+        replay = WindowReplay(records_path)
+    else:
+        raise ValueError("The checked-scope receipt has no sealed model calls. Supply its local model archive.")
     identity = replay.identity()
     validate_identity(identity)
     for key in ("runtime", "version", "model", "model_digest", "options", "backend", "identity_basis", "location"):
@@ -117,7 +133,9 @@ def verify(receipt, path, row, method):
     expected = READERS[method["reading_protocol"]](path, method["component_id"], replay, row["start_line"], row["end_line"], **selection(row))
     if replay.used != replay.records.keys():
         raise ValueError("The checked-scope archive contains unused model calls.")
-    expected["method"]["replayed"] = False
+    expected["method"]["replayed"] = records_path is not None and records is None and method.get("replayed") is True
     saved = {key: value for key, value in receipt.items() if key != "sealed_model_calls"}
+    if "source_selection_sha256" in saved["method"]:
+        expected["method"]["source_selection_sha256"] = reader.selection_digest(expected["source"])
     if reader.encoded(expected) != reader.encoded(saved):
         raise ValueError("The checked-scope receipt differs from its sealed offline replay.")

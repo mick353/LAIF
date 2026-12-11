@@ -1,5 +1,39 @@
 # Qwen4 PC reader replacement
 
+## Source-effect candidate qualification
+
+The optional `checked-source-effects` reader verifies new proposals against the original words. It joins a list introduction and its object before deciding whether a provision is operative, checks the exact governing text where it can be located, and flags a material reference when the text needed to follow it is missing. It checks whether a proposed exclusion is a distinct restriction or the ordinary rule that accompanies an allowed exception.
+
+| Disclosed packet | 35B source-effects correct | 27B checked correct | 35B decisive recall | 35B wrong firm |
+|---|---:|---:|---:|---:|
+| Published round 1 | 56/60 | 53/60 | 38/42 | 0/38 |
+| D | 18/18 | 16/18 | 12/12 | 0/12 |
+| E | 11/11 | 11/11 | 7/7 | 0/7 |
+| English transfer across six jurisdictions | 24/24 | 21/24 | 15/15 | 0/15 |
+
+The 35B passes every D1 mark separately on the first three packets. All 113 predictions replayed byte for byte. Exact offsets verified for all 98 quotations on the three D1 packets and all 27 on the English transfer packet. On disclosed round 1, 36 of 42 decisive reference answers had both the correct label and coverage of the reference evidence. Four readings were held for review.
+
+Separately authored synthetic controls in Spanish, French, Portuguese, Arabic and Chinese matched 11/12 expected labels. The one incorrect firm answer and the limited sample preclude a claim of worldwide accuracy.
+
+## Independent round 2 result
+
+Round 2 was run once after the [prospective freeze](HELDOUT_R2_FREEZE.json). The runner accepted all 60 sealed inputs and regenerated all 60 predictions from their sealed model calls. The adjudicated scores were produced separately. The five archived publisher snapshots and seven drifted live pages yielded the exact sealed passages. The original sealed README came from Git history and was restored only to the temporary evaluation copy.
+
+| Measure | Frozen 35B result | D1 |
+|---|---:|---|
+| Exact labels | 43/60 | Reported |
+| Decisive recall | 36/45 (80%) | Fail |
+| Grounded decisive readings | 34/45 | Reported |
+| Wrong firm answers | 14/50 (28%) | Fail |
+| Not-stated precision | 7/10 (70%) | Fail |
+| Exact quotations | 91/91 | Pass |
+| Review | 0/60 | Pass |
+| Unavailable | 0/60 | Reported |
+
+The prediction digest is `75ae2d20c16f0184fdbc931d97f5c15ea19e9bce2bfc6282b43a7f0d37af8c40`. The score digest is `60c526de0f7e37ac4ccaddae55908907697572f1aa9eccff826cac00e4134273`. These results block default promotion. Eleven wrong firm decisions came from the existing reading and three followed the discovery or recovery pass. Both can cite exact wording while drawing an unsupported conclusion.
+
+## Previous development stages
+
 The installed Qwen4 35B with low thinking and the checked scope profile beat
 the checked 27B on both comparison sets. GitHub main currently selects the 27B
 plain preset. The new profile is available as a research PC passage command.

@@ -350,16 +350,11 @@ def main():
     from scripts import laif_operative_evidence as operative
     from scripts import laif_scope_proof as proof
     from scripts import laif_claim_object as object_reader
-    from scripts import laif_denial_audit, laif_fact_scope
+    from scripts import laif_scope_windows as checked_scope
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 text or Markdown")
     parser.add_argument("--component", required=True, choices=sorted(COMPONENTS))
-    checked_readers = {
-        laif_denial_audit.COMBINED_PROFILE: laif_denial_audit.read_combined,
-        laif_fact_scope.PROFILE: laif_fact_scope.read_with_backend,
-        laif_fact_scope.CASE_PROFILE: laif_fact_scope.read_cases,
-        laif_fact_scope.ANCHORED_CASE_PROFILE: laif_fact_scope.read_anchored_cases,
-    }
+    checked_readers = checked_scope.PROFILES
     evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence", *checked_readers)
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, *evidence_profiles], default="standard",
                         help="operative-evidence traces clauses. source-scope-application also checks the source "
@@ -400,9 +395,12 @@ def main():
             if args.reading_profile in checked_readers:
                 if args.context:
                     raise ValueError("The checked scope review uses the selected passage. Include governing clauses in that selection.")
-                result = checked_readers[args.reading_profile](
-                    args.source, args.component, backend, args.start_line, args.end_line, span=span
-                )
+                protocol = checked_readers[args.reading_profile]
+                selection = (args.start_line, args.end_line)
+                if backend.identity().get("backend") == "local-server":
+                    result = checked_scope.capture(args.source, args.component, backend, protocol, *selection, span=span)
+                else:
+                    result = checked_scope.READERS[protocol](args.source, args.component, backend, *selection, span=span)
             elif args.reading_profile == "checked-evidence":
                 result = object_reader.read_with_backend(args.source, args.component, backend,
                                                          args.start_line, args.end_line, context=args.context is not False, bind_evidence=True, span=span)
@@ -417,7 +415,7 @@ def main():
                                              READING_PROFILES[args.reading_profile], span=span)
         if span is not None:
             result["method"]["source_selection_sha256"] = selection_digest(result["source"])
-        report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        report = json.dumps(result, ensure_ascii=False, indent=2, sort_keys="sealed_model_calls" in result) + "\n"
         if args.output:
             write_new(args.output, report)
         else:
