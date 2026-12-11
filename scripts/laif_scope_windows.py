@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import laif_claim_object as checked
 from scripts import laif_denial_audit as scope
 from scripts import laif_fact_scope as facts
+from scripts import laif_final_scope as final_scope
 from scripts import laif_governing_context as context
 from scripts import laif_independent_scope as independent
 from scripts import laif_local_read as reader
@@ -18,30 +19,38 @@ from scripts import laif_source_effects as effects
 PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
 PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
-            facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL}
+            facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL,
+            final_scope.PROFILE: final_scope.PROTOCOL}
 READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
            facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases,
-           effects.PROTOCOL: effects.read_with_backend}
+           effects.PROTOCOL: effects.read_with_backend, final_scope.PROTOCOL: final_scope.read_with_backend}
 # Older windows remain verifiable against their original reader requests.
 ORIGINAL_FACT_FINGERPRINT = "fd731560b2f1fc89f226b61bce2061e16762bc5fd43b937547dbba0a2a8fe70a"
+ANCHORED_FINGERPRINT = "0a0153a610fe1fe8a0fbc2a195cad3df48334e63df9609bc4da3035f41cc00c6"
 ORIGINAL_FINGERPRINTS = {
     PROTOCOL: {
         "f9935205f1753e80d619e039aedbd92d58b05d1962eb8301a73f42d146ec7ed9",
         "54475214e0001c95b9bed4b1c65adbd0667426c4292eb2a83c6c9c1175ed91b9",
         "9412e20566c42f598f312463478a1b8a7e3a094acc5e2a912395c0bb06228f95",
+        "e8fbef48692d1c91a92f2eead34a7a24168913ba55d6a22aa44e5e5675e590ee",
     },
-    facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
-    facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
-    facts.ANCHORED_CASE_PROTOCOL: {"35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f"},
+    facts.PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f",
+                     ANCHORED_FINGERPRINT},
+    facts.CASE_PROTOCOL: {ORIGINAL_FACT_FINGERPRINT, "35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f",
+                          ANCHORED_FINGERPRINT},
+    facts.ANCHORED_CASE_PROTOCOL: {"35ddaa07b7402b044686b41ca73aadee7b9347253d4d9b2bddbd89b991198e0f", ANCHORED_FINGERPRINT},
+    effects.PROTOCOL: {"21d9f49358e02edc3eb37f95f751f38bd88c7048f9282d3b2a0e131f6259764b"},
 }
 
 
 def fingerprint(protocol=PROTOCOL):
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
-    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL, effects.PROTOCOL):
+    if protocol in (facts.PROTOCOL, facts.CASE_PROTOCOL, facts.ANCHORED_CASE_PROTOCOL, effects.PROTOCOL, final_scope.PROTOCOL):
         modules += (facts,)
-    if protocol == effects.PROTOCOL:
+    if protocol in (effects.PROTOCOL, final_scope.PROTOCOL):
         modules += (effects, context, structure)
+    if protocol == final_scope.PROTOCOL:
+        modules += (final_scope,)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
 

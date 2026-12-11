@@ -32,6 +32,43 @@ Round 2 was run once after the [prospective freeze](HELDOUT_R2_FREEZE.json). The
 
 The prediction digest is `75ae2d20c16f0184fdbc931d97f5c15ea19e9bce2bfc6282b43a7f0d37af8c40`. The score digest is `60c526de0f7e37ac4ccaddae55908907697572f1aa9eccff826cac00e4134273`. These results block default promotion. Eleven wrong firm decisions came from the existing reading and three followed the discovery or recovery pass. Both can cite exact wording while drawing an unsupported conclusion.
 
+### Operation checks after scoring
+
+The 53 cases on which the two annotators agreed still had eight wrong firm decisions among 43. Label disagreement contributed to the result. The source checks also missed distinctions between outcome reasons and delay explanations, access rights and contact information, binding relief and intake steps, and a terminal bar on revision and a restriction on one route.
+
+The optional `checked-effect-types` reader presents only the original wording, the candidate quotation and the requested function to a second check. The check identifies the actual operation without receiving the earlier direction. Tests cover seven components with these distinctions. The check retains the original exact witness only when its direction agrees with the operation that was independently classified.
+
+| Round 2 after disclosure | Exact labels | Decisive recall | Wrong firm | Not-stated precision |
+|---|---:|---:|---:|---:|
+| Frozen result | 43/60 | 36/45 | 14/50 | 7/10 |
+| General quotation recheck, excluded | 36/60 | 24/45 | 9/33 | 12/20 |
+| Independent operation classification | 50/60 | 35/45 | 5/40 | 15/20 |
+
+The 37 operation checks reproduced from sealed calls. The original 12 synthetic multilingual controls retained their 11/12 result and replayed exactly. The five remaining wrong firm decisions each missed one direction of a mixed provision. Treat the operation checks as a development result. The independent round 2 score remains the frozen result above.
+
+The finding shown to readers now uses only explanations from the evidence the operation check retained. When a model explanation reaches its length limit, the report uses a complete description of the verified result. If the check rejects all proposed evidence, the finding says that the requested operation is unresolved or identifies the need for review. Rejected proposals and the checker's explanations remain available in the audit record. Replaying the 60 passages changed 37 explanations and preserved every analytical label, quotation and model request.
+
+Three further authored examples ran through the real PC passage command. It found both directions in a refund policy and a scoped access policy, and it treated a complaint intake procedure as unresolved. The current report replayed the original model requests and evidence exactly and displayed complete explanations.
+
+### Paired comparison with the installed 27B
+
+Both readers were compared on the same 60 inputs after disclosure. The 27B used its installed text-only plain preset, `checked-evidence`, and thinking off. All 60 of its predictions replayed byte for byte. The 35B used the operation checks with low thinking. All source quotes matched their original locations.
+
+| Reader | Exact labels | Decisive recall | Wrong firm | Not-stated precision | Exact quotations |
+|---|---:|---:|---:|---:|---:|
+| 27B checked evidence | 48/60 | 40/45 | 8/48 | 8/8 | 89/89 |
+| 35B checked operation types | 50/60 | 35/45 | 5/40 | 15/20 | 65/65 |
+
+Both were correct on 42 passages. The 35B alone was correct on eight, and the 27B alone on six. The two extra exact labels do not establish a reliable overall advantage in this sample (exact paired McNemar p = 0.79). The 35B made fewer wrong firm findings and recovered fewer stated provisions. Both missed the 2% wrong-firm ceiling. The 27B prediction digest is `b9bec5aa74778f45eeae54e011a3cfa77144e0176245638070736cc87f68a00a`. The 35B digest is `f0c191ad6bdfac1f0c848fbec377594ad59fd4e7b20af2b9d712e033b8478b9b`.
+
+The separate whole-document consultation command gave the same six decisions on the two installed models, with 5/6 correct on each. It identified written reasons, decision finality, an unresolved oversight provision, an unread PDF page and a genuinely blank PDF page. Both missed the separate exclusion in an authored Word document that also provided a reasoned departure. All twelve live consultation outputs matched their offline replays. This probe used the native extraction work in [draft #239](https://github.com/mick353/LAIF/pull/239) and the existing consultation method.
+
+### Search for an overlooked grant or exclusion
+
+A separate development trial searched the full passage for the opposite of each single-direction reading. It required an exact quotation and an independent classification before changing the reading to mixed. Across the 37 single-direction readings it caught one missing exclusion and created one wrong mixed finding. The other readings were unchanged. The result stayed at 50/60 exact labels and 5/40 wrong firm answers, and all 67 quotations matched their source offsets. All 60 predictions replayed from the recorded calls. The trial did not improve the candidate and is excluded from the reader.
+
+The error in the trial concerned how a particular limitation related to the remedy the document actually provides. A second search can find more wording while still assigning it to the wrong scope. ContractNLI independently identified exceptions as a source of difficult documentary inference. Its contract benchmark uses a different task and population. [Koreeda and Manning, ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/)
+
 ## Previous development stages
 
 The installed Qwen4 35B with low thinking and the checked scope profile beat

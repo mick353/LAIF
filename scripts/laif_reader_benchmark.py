@@ -32,6 +32,7 @@ from scripts import laif_entailment_read as entailment
 from scripts import laif_resolve_readings as resolution
 from scripts import laif_scope_proof as proof
 from scripts import laif_inventory_read as inventory
+from scripts import laif_final_scope as final_scope
 from scripts import laif_source_effects as effects
 from scripts import laif_claim_object as claim_object
 from scripts import laif_denial_check as denial
@@ -52,6 +53,7 @@ PROFILES[fact_scope.PROFILE] = fact_scope.read_with_backend
 PROFILES[fact_scope.CASE_PROFILE] = fact_scope.read_cases
 PROFILES[fact_scope.ANCHORED_CASE_PROFILE] = fact_scope.read_anchored_cases
 PROFILES[effects.PROFILE] = effects.read_with_backend
+PROFILES[final_scope.PROFILE] = final_scope.read_with_backend
 PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)
