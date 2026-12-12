@@ -1,0 +1,53 @@
+import unittest
+
+from scripts import laif_rule_branches as branches
+
+
+class RuleBranchTests(unittest.TestCase):
+    def setUp(self):
+        self.passage = "Every petition, other than a sealed request, is referred to the review panel."
+        self.source = {"start_offset": 22, "start_line": 3}
+        self.spans = [(0, len(self.passage))]
+        self.items = [{"n": 1, "text": self.passage}]
+        self.rule = "is referred to the review panel"
+        self.exclusion = "other than a sealed request"
+
+    def propose(self, **cases):
+        return branches.checked_branches({"branches": [
+            {"item": 1, "anchor": phrase, "effect": direction, "claim": "A defined application case.", "citations": [1]}
+            for direction, phrase in cases.items()
+        ]}, self.passage, self.source, self.spans)
+
+    def read(self, proposals, *effects):
+        checks = {name: {"effect": effect, "entailed": effect != "OTHER", "citations": [1],
+                         "description": "The clause supplies this outcome for the stated class."}
+                  for name, effect in zip(proposals, effects, strict=True)}
+        return branches.accepted_reading(proposals, checks, self.items, self.passage, self.source, self.spans)
+
+    def test_split_sentence_keeps_distinct_anchors_and_shared_governing_text(self):
+        proposals = self.propose(GRANTS=self.rule, REMOVES=self.exclusion)
+        result = self.read(proposals, "GRANTS", "REMOVES")
+        self.assertEqual(result["label"], "MIXED")
+        self.assertEqual({w["exact_quote"] for w in result["witnesses"]}, {self.rule, self.exclusion})
+        for w in result["witnesses"]:
+            self.assertEqual(self.passage[w["start_offset"] - 22:w["end_offset"] - 22], w["exact_quote"])
+        self.assertEqual({w["exact_quote"] for w in result["supporting_context"]}, {self.passage})
+        self.assertEqual({tuple(w["supports_operation"]) for w in result["supporting_context"]},
+                         {branches.reconciled.anchor(w) for w in result["witnesses"]})
+
+    def test_non_verbatim_anchor_and_unconfirmed_exclusion_do_not_create_an_effect(self):
+        proposals = self.propose(GRANTS=self.rule, REMOVES="except for a sealed request")
+        self.assertEqual(len(proposals), 1)
+        self.assertEqual(self.read(proposals, "GRANTS")["label"], "EXPLICIT")
+        proposals = self.propose(GRANTS=self.rule, REMOVES=self.exclusion)
+        self.assertEqual(self.read(proposals, "GRANTS", "OTHER")["label"], "EXPLICIT")
+
+    def test_verified_narrower_superset_of_effects_can_replace_broad_old_anchor(self):
+        earlier = branches.reconciled.discover({"cases": [{
+            "item": 1, "effect": "GRANTS", "claim": "Petitions are referred.", "citations": [1]
+        }]}, self.passage, self.source, self.spans)
+        broad = {"label": "EXPLICIT", "witnesses": [earlier["case_1"]["witness"]]}
+        new = self.propose(GRANTS=self.rule, REMOVES=self.exclusion)
+        self.assertEqual(branches.merge(self.read(new, "GRANTS", "REMOVES"), broad)["label"], "MIXED")
+        opposite_only = self.propose(REMOVES=self.exclusion)
+        self.assertEqual(branches.merge(self.read(opposite_only, "REMOVES"), broad)["label"], "REVIEW")
