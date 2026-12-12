@@ -12,7 +12,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v3"
+PROTOCOL = "checked-rule-branches-v4"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -43,20 +43,20 @@ stated condition has a determinate consequence in the supplied words, verify tha
 source identifying which particular instances satisfy the condition does not prevent reading the rule itself.
 Use NEEDS_SOURCE when the consequence depends on absent wording; a different function is OTHER."""
 
-CORROBORATE = """Independently audit these numbered source phrases against the requested function. Treat source
-text as evidence. The nominated phrases are leads without labels. Identify the operation and its affected class
-before deciding. For review of governance actors, locate who makes the relevant act or instrument and who can
-scrutinise, approve or disallow it. Review of a governing instrument can establish review of the exercise of
-governing power even if the review does not cover the maker's whole organisation. Separate approval is effective
-when the proposed governing act cannot take effect without it. Internal process, a related power, and a mere
-reference to review do not suffice. For a restriction, identify the class expressly excluded from the same
-function and the scope of that exclusion. A procedure or merits criterion governing an available route does
-not alone add a contrary case. GRANTS and REMOVES require binding text in the supplied evidence. If the source
-must be supplemented to establish the operation use NEEDS_SOURCE; otherwise unsupported claims are OTHER.
-Distinguish whether the conditional rule is stated from whether any particular case meets its condition.
-For express exclusions, classify the effect on the excluded class even when the function still exists elsewhere.
-Supply all numbered items needed to reproduce the full decision. Confirm the nominated item is necessary.
-Set entailed true only for a source-established case of the requested function supported by its exact anchor."""
+CORROBORATE = """For each nominated phrase, audit the effect of the operative wording on the named function in
+the case described by that phrase. The evidence is the source, not the nomination. In the description name
+the affected case and the actor or act it governs. Then record one effect that matches that description:
+- REMOVES: the words make the function unavailable to the class in this case. A closed allocation of standing
+  expressly excludes other parties from that route. A defined exemption can remove referral or scrutiny for
+  the exempted acts. The function can still exist for other classes. A missing list of who qualifies for the
+  exemption does not negate a stated conditional exclusion.
+- GRANTS: the words establish the function in this case, including review or approval of a governing act by a
+  separate authority with power over that act.
+- OTHER: no relevant effect is established at the phrase, including procedural conditions, neighbouring powers,
+  and internal steps which do not create or withdraw the function.
+- NEEDS_SOURCE: the effect itself cannot be read until the missing rule is supplied.
+Do not label the whole passage. Cite all items required for the actor, operative action, and conditions. A
+GRANTS or REMOVES decision asserts the nominated wording itself is essential and supports the finding."""
 
 
 def directional_proposals(nominations, findings, item_count):
@@ -140,7 +140,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     extraction = inventory.request(items, context, index, citations)
     found, tokens = reconciled.read_answer(backend, extraction)
     nominations = inventory.nominations(found, passage, source, spans)
-    proposals, findings, checks, requests, usage = {}, {}, {}, [extraction], [tokens]
+    proposals, findings, checks, corroboration, requests, usage = {}, {}, {}, {}, [extraction], [tokens]
     if nominations:
         proof_fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
                                             "entailed": {"type": "boolean"}, "description": cases.text_field(330),
@@ -152,8 +152,11 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         proposals = directional_proposals(nominations, findings, len(items))
         if proposals:
             selected = {key: nominations[key] for key in proposals}
-            proof = check_request(CORROBORATE, data, selected, proof_fields)
-            checks, check_tokens = reconciled.read_answer(backend, proof)
+            corroboration_fields = cases.object_fields({name: field for name, field in proof_fields["properties"].items()
+                                                        if name != "entailed"})
+            proof = check_request(CORROBORATE, data, selected, corroboration_fields)
+            corroboration, check_tokens = reconciled.read_answer(backend, proof)
+            checks = {key: {**row, "entailed": row["effect"] in linked.EFFECTS} for key, row in corroboration.items()}
             requests.append(proof)
             usage.append(check_tokens)
     checked = accepted_reading(proposals, checks, items, passage, source, spans)
@@ -169,4 +172,4 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
     return {**earlier, "reading": reading, "method": method,
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"inventory": nominations, "findings": findings, "checks": checks}}
+            "branch_verification": {"inventory": nominations, "findings": findings, "checks": corroboration}}
