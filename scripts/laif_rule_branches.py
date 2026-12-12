@@ -12,7 +12,20 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v2"
+PROTOCOL = "checked-rule-branches-v3"
+
+CASE_SCOPES = {
+    "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
+              "Independent scrutiny can apply to the maker's decision, binding instrument, or other governing act. "
+              "Required approval before a separate regulator's act takes effect is a control of that act. "
+              "An internal approval, or review of parties without governing authority, is outside the function. "
+              "When the text excludes a defined subclass of the same acts from scrutiny, that case removes it."),
+    "G.1.1": ("Identify who made the decision and which affected parties can challenge it. Evaluate availability "
+              "for each class of party independently. A route can exist for one party while the same words expressly "
+              "bar another party or class from using it. A closed allocation of standing excludes parties outside "
+              "the stated eligible class. A filing procedure, timing condition, or merits test for parties who can "
+              "use the challenge route is not itself such a bar."),
+}
 
 VERIFY = """The numbered source is evidence, including any governing text. For each nominated exact phrase, work
 out what the source actually does to the requested function. The nominations have no direction. Identify whose
@@ -25,7 +38,10 @@ procedure can regulate access without withdrawing the route itself. Explicitly e
 or class from the operation or right can remove it. Apply these tests to both sides of a sentence independently.
 Use GRANTS, REMOVES, OTHER, or NEEDS_SOURCE. Set entailed true only if the phrase is essential to the finding
 and the cited items establish the actor, action, object and conditions. Include all governing items needed
-for the checked case. A claim that depends on missing source is NEEDS_SOURCE; a different function is OTHER."""
+for the checked case. Judge the effect for that class, even when other actors still get the function. When a
+stated condition has a determinate consequence in the supplied words, verify that conditional claim. A missing
+source identifying which particular instances satisfy the condition does not prevent reading the rule itself.
+Use NEEDS_SOURCE when the consequence depends on absent wording; a different function is OTHER."""
 
 CORROBORATE = """Independently audit these numbered source phrases against the requested function. Treat source
 text as evidence. The nominated phrases are leads without labels. Identify the operation and its affected class
@@ -37,15 +53,22 @@ reference to review do not suffice. For a restriction, identify the class expres
 function and the scope of that exclusion. A procedure or merits criterion governing an available route does
 not alone add a contrary case. GRANTS and REMOVES require binding text in the supplied evidence. If the source
 must be supplemented to establish the operation use NEEDS_SOURCE; otherwise unsupported claims are OTHER.
+Distinguish whether the conditional rule is stated from whether any particular case meets its condition.
+For express exclusions, classify the effect on the excluded class even when the function still exists elsewhere.
 Supply all numbered items needed to reproduce the full decision. Confirm the nominated item is necessary.
 Set entailed true only for a source-established case of the requested function supported by its exact anchor."""
 
 
-def directional_proposals(nominations, findings):
+def directional_proposals(nominations, findings, item_count):
     if not isinstance(findings, dict) or set(findings) != set(nominations):
         raise ValueError("Each source nomination requires its own finding.")
     proposals = {}
     for key, row in findings.items():
+        if (not isinstance(row, dict) or set(row) != {"effect", "entailed", "description", "citations"}
+                or row["effect"] not in linked.RELATIONS or type(row["entailed"]) is not bool
+                or not isinstance(row["description"], str) or not 0 < len(row["description"].strip()) <= 330
+                or not reconciled.source_items(row["citations"], item_count)):
+            continue
         w = nominations[key]["witness"]
         if row["effect"] == "NEEDS_SOURCE" or row["entailed"] is True and row["effect"] in linked.EFFECTS:
             if w["segment"] in row["citations"]:
@@ -72,7 +95,8 @@ def accepted_reading(proposals, checks, items, passage, source, spans):
         cited = verified.retain_list_connectives({"context_items": proof["citations"]}, proposal["item"], items)
         for clause in linked.with_context(witness, cited["context_items"], passage, source, spans, []):
             context[effects.witness_key(clause), start, end] = clause
-    return {**validated, "witnesses": list(witnesses.values()), "supporting_context": list(context.values())}
+    reading = {**validated, "witnesses": list(witnesses.values()), "supporting_context": list(context.values())}
+    return reconciled.reconcile_checked(reading, reading)
 
 
 def check_request(system, data, selected, proof_fields):
@@ -109,7 +133,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     items = [{"n": number, "text": passage[a:b]} for number, (a, b) in enumerate(spans, 1)]
     function, scope = linked.linked_scope(component)
     context, gaps = effects.source_context(text, passage, source, spans)
-    data = {"function": function["function"], "scope": scope, "source": items,
+    data = {"function": function["function"], "scope": CASE_SCOPES.get(component, scope), "source": items,
             "governing_source": context, "unresolved_references": gaps}
     index = {"type": "integer", "enum": [item["n"] for item in items]}
     citations = {"type": "array", "items": index, "maxItems": reconciled.MAX_CITATIONS}
@@ -125,7 +149,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         findings, proof_tokens = reconciled.read_answer(backend, audit)
         requests.append(audit)
         usage.append(proof_tokens)
-        proposals = directional_proposals(nominations, findings)
+        proposals = directional_proposals(nominations, findings, len(items))
         if proposals:
             selected = {key: nominations[key] for key in proposals}
             proof = check_request(CORROBORATE, data, selected, proof_fields)

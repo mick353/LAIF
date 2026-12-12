@@ -21,7 +21,7 @@ class RuleBranchTests(unittest.TestCase):
             if witnesses:
                 proposals.update({f"case_{len(proposals) + 1}": branches.directional_proposals(witnesses, {
                     "case_1": {"effect": direction, "entailed": True, "description": "A defined case.", "citations": [1]}
-                })["case_1"]})
+                }, len(self.items))["case_1"]})
         return proposals
 
     def read(self, proposals, *effects):
