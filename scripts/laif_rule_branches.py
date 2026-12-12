@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import laif_application_inventory as inventory
 from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
+from scripts import laif_printed_scope as printed
 from scripts import laif_provision_cases as cases
 from scripts import laif_reconciled_provisions as reconciled
 from scripts import laif_scan_local_readings as scanner
@@ -13,7 +14,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v5"
+PROTOCOL = "checked-rule-branches-v6"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -176,11 +177,12 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             requests.append(proof)
             usage.append(check_tokens)
     checked = accepted_reading(proposals, checks, items, passage, source, spans)
-    reading = merge(checked, earlier["reading"])
+    reading = printed.complete(merge(checked, earlier["reading"]), passage, source)
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
               "lead_reader_script_sha256": earlier["method"]["script_sha256"],
+              "scope_script_sha256": reader.sha(Path(printed.__file__).read_bytes()),
               "inventory_script_sha256": reader.sha(Path(inventory.__file__).read_bytes()),
               "script_sha256": reader.sha(Path(__file__).read_bytes()),
               "system_prompt_sha256": reader.sha(reader.encoded([earlier["method"]["system_prompt_sha256"],
