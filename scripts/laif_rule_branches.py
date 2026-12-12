@@ -14,14 +14,21 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v9"
+PROTOCOL = "checked-rule-branches-v10"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
               "Independent scrutiny can apply to the maker's decision, binding instrument, or other governing act. "
               "Required approval before a separate regulator's act takes effect is a control of that act. "
               "An internal approval, or review of parties without governing authority, is outside the function. "
-              "When the text excludes a defined subclass of the same acts from scrutiny, that case removes it."),
+              "When the text excludes a defined subclass of the same acts from scrutiny, that case removes it."
+              " Assign roles from the act first. For each decision or measure identify its originator A and the "
+              "distinct reviewer B. Test whether A exercises public or institutional governing authority in taking "
+              "that act and whether B independently examines its justification or controls its effect. If so the "
+              "scrutinised governance actor is A. B need not also be reviewed. A separate body's duty to decide "
+              "whether an authority's measure is justified counts even when expressed as B's duty. Mere notice, "
+              "consultation, or supervision of a private party alone cannot establish it. Cite the act, the "
+              "required referral or reasons, and the examination together where linked."),
     "G.1.1": ("Identify the decision being challenged and its maker as a governance actor in the source. "
               "General litigation capacity or standing for a claimant does not establish whose decisions can "
               "be challenged. Do not assume an unspecified defendant exercises governance authority or use the "
