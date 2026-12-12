@@ -24,6 +24,7 @@ def _list_end(text, head_end, confirmed):
     pos = head_end
     end = previous = None
     count = 0
+    final_item = False
     for raw in text[head_end:].splitlines(keepends=True):
         start = pos + len(raw) - len(raw.lstrip())
         pos += len(raw)
@@ -37,7 +38,9 @@ def _list_end(text, head_end, confirmed):
             if previous[1] is not None and marker[1] != previous[1] + 1:
                 break
         if not marker and not re.search(r"[;；](?:\s+(?:and|or))?$", line, re.I):
-            break
+            if not (final_item and line.endswith(".")):
+                break
+        final_item = bool(re.search(r";\s+(?:and|or)$", line, re.I))
         previous = marker
         end = start + len(line)
         count += 1

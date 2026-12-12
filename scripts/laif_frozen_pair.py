@@ -134,8 +134,16 @@ def make_reading(source, component, backend, profile_name):
         contested |= not bench.matched_provisions.has_separate_directions(operative.values())
     label = ("REVIEW" if contested or any(r["reading"]["label"] == "REVIEW" for r in completed)
              else "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED"))
-    return {**completed[0], "windows": windows, "individual_readings": completed,
-            "reading": {"label": label, "witnesses": [] if label == "REVIEW" else list(findings.values())}}
+    reading = {"label": label, "witnesses": [] if label == "REVIEW" else list(findings.values())}
+    if profile_name == bench.rule_branches.PROFILE and label != "REVIEW":
+        # Bind context only to operations that survived window aggregation.
+        retained = {(w["direction"], *w.get("operative_offsets", (w["start_offset"], w["end_offset"])))
+                    for w in reading["witnesses"]}
+        links = {(w["direction"], *w["supports_operation"], w["start_offset"], w["end_offset"]): w
+                 for result in completed for w in result["reading"].get("supporting_context", [])
+                 if (w["direction"], *w["supports_operation"]) in retained}
+        reading["supporting_context"] = list(links.values())
+    return {**completed[0], "windows": windows, "individual_readings": completed, "reading": reading}
 
 
 def recorded_reading(source, component, backend, profile_name):

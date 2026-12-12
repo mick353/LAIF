@@ -58,3 +58,29 @@ class PrintedScopeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             complete({"witnesses": [dict(start_offset=47, end_offset=48, direction="EXPLICIT",
                                          exact_quote="X")]}, "Y", self.source)
+
+    def test_final_unmarked_alternative(self):
+        text = "Applies to:\nred;\nblue; or\ngreen."
+        self.assertIn(text, self.assemble(text, ("EXPLICIT", "Applies to:", "red;", "blue; or")))
+
+    def test_long_source_retains_only_surviving_context(self):
+        from unittest.mock import patch
+        from scripts import laif_frozen_pair as pair
+
+        text = "One.\n" * 1200
+        profile = pair.bench.rule_branches.PROFILE
+
+        def read(path, question, backend, span):
+            a, b = span
+            item = dict(start_offset=a, end_offset=a + 3, direction="EXPLICIT")
+            link = dict(start_offset=a, end_offset=b, direction="EXPLICIT", supports_operation=[a, a + 3])
+            return {"reading": {"label": "EXPLICIT", "witnesses": [item],
+                                "supporting_context": [link, link, dict(link, direction="CONTRARY")]}}
+
+        with patch.object(pair.reader, "read_source", return_value=(text, "")), patch.dict(
+                pair.bench.PROFILES, {profile: read}):
+            result = pair.make_reading("doc", "G.1.0", None, profile)
+        self.assertGreater(len(result["windows"]), 1)
+        links = result["reading"]["supporting_context"]
+        self.assertEqual(len(links), len(result["windows"]))
+        self.assertTrue(all(link["direction"] == "EXPLICIT" for link in links))
