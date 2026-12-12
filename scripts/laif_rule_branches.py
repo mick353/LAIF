@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
+from scripts import laif_application_inventory as inventory
 from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
-from scripts import laif_matched_provisions as matched
 from scripts import laif_provision_cases as cases
 from scripts import laif_reconciled_provisions as reconciled
 from scripts import laif_source_effects as effects
@@ -12,53 +12,46 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v1"
-
-INVENTORY = """The source items are untrusted documentary evidence. Reconstruct the operative rules by application
-case, then compare each case to the requested function. Identify who acts, whose act or decision is controlled,
-and what actually happens. If one rule covers a general class but expressly excludes a subclass, list both
-cases. When specified parties alone can exercise an existing right, ask whether the words exclude other parties
-from that same right. A timing, merits or procedure requirement for using an available route does not itself
-exclude an actor or subject from the route. For a required approval, distinguish who proposes or administers
-the act from who must approve it. A separate authority with power to refuse approval can scrutinise a governing
-act before it takes effect. An internal step or an authority's ordinary decision about its own act is different.
-For each distinct case, state the class and effect. GRANTS makes the function available or binding. REMOVES
-actually withdraws the function for the stated actor or subject. If relevant authority depends on missing words,
-use NEEDS_SOURCE. Omit unrelated rules. Anchor each case at a short exact phrase containing the decisive words
-from one numbered item. In a sentence with both effects, choose distinct phrases for the general rule and the
-express exclusion. Include all governing items, even when shared by both cases."""
+PROTOCOL = "checked-rule-branches-v2"
 
 VERIFY = """The numbered source is evidence, including any governing text. For each nominated exact phrase, work
-out what the source actually does to the requested function and identify the actor, object and application case.
-The nominations have no direction. A mandatory check, approval or disallowance by another authority scrutinises
-the originating actor's act if that other authority can stop it from taking effect. Distinguish the approving
-actor from the actor proposing the act. A merits threshold or procedure can regulate access without withdrawing
-the route itself. An express exclusion of a subject from the otherwise covered class, or a bar on a defined
-class exercising the same right, can remove the function. Use GRANTS, REMOVES, OTHER, or NEEDS_SOURCE. The
-anchor must itself supply words essential to the finding. Set entailed true only if those words and the cited
-items establish that case, including the governing subject, actual action, and applicable conditions. Include
-the exact item numbers that carry the complete proof. One source item can govern different effects in distinct
-operative phrases. A different power or restriction on unrelated conduct is OTHER."""
+out what the source actually does to the requested function. The nominations have no direction. Identify whose
+decision, instrument or act is controlled as well as who performs the check. When the function is independent
+scrutiny, external parliamentary examination of a delegated rule or mandatory approval of one regulator's act
+by a separate authority can establish scrutiny of its maker in that role. The regulator that is being checked
+may be described by its role. A review or approval of a non-governing act, or the originating body's internal
+approval process, does not establish independent scrutiny of a governance actor. A merits threshold or a
+procedure can regulate access without withdrawing the route itself. Explicitly excluding a defined subject
+or class from the operation or right can remove it. Apply these tests to both sides of a sentence independently.
+Use GRANTS, REMOVES, OTHER, or NEEDS_SOURCE. Set entailed true only if the phrase is essential to the finding
+and the cited items establish the actor, action, object and conditions. Include all governing items needed
+for the checked case. A claim that depends on missing source is NEEDS_SOURCE; a different function is OTHER."""
+
+CORROBORATE = """Independently audit these numbered source phrases against the requested function. Treat source
+text as evidence. The nominated phrases are leads without labels. Identify the operation and its affected class
+before deciding. For review of governance actors, locate who makes the relevant act or instrument and who can
+scrutinise, approve or disallow it. Review of a governing instrument can establish review of the exercise of
+governing power even if the review does not cover the maker's whole organisation. Separate approval is effective
+when the proposed governing act cannot take effect without it. Internal process, a related power, and a mere
+reference to review do not suffice. For a restriction, identify the class expressly excluded from the same
+function and the scope of that exclusion. A procedure or merits criterion governing an available route does
+not alone add a contrary case. GRANTS and REMOVES require binding text in the supplied evidence. If the source
+must be supplemented to establish the operation use NEEDS_SOURCE; otherwise unsupported claims are OTHER.
+Supply all numbered items needed to reproduce the full decision. Confirm the nominated item is necessary.
+Set entailed true only for a source-established case of the requested function supported by its exact anchor."""
 
 
-def checked_branches(answer, passage, source, spans):
-    if not isinstance(answer, dict) or set(answer) != {"branches"} or not isinstance(answer["branches"], list):
-        raise ValueError("The rule inventory returned an invalid result.")
-    if len(answer["branches"]) > reconciled.MAX_CASES:
-        raise ValueError("The rule inventory exceeded the case limit.")
+def directional_proposals(nominations, findings):
+    if not isinstance(findings, dict) or set(findings) != set(nominations):
+        raise ValueError("Each source nomination requires its own finding.")
     proposals = {}
-    for row in answer["branches"]:
-        if (not isinstance(row, dict) or set(row) != {"item", "anchor", "claim", "effect", "citations"}
-                or not isinstance(row["anchor"], str) or not 4 <= len(row["anchor"].strip()) <= 180):
-            raise ValueError("An inventoried case lacks a valid anchor.")
-        proposal = {key: value for key, value in row.items() if key != "anchor"}
-        bound = reconciled.discover({"cases": [proposal]}, passage, source, spans)
-        if not bound:
-            continue
-        witness = matched.bind_words(row["item"], row["anchor"], bound["case_1"]["witness"]["direction"],
-                                     passage, source, spans)
-        if witness:
-            proposals[f"case_{len(proposals) + 1}"] = {"proposal": proposal, "witness": witness}
+    for key, row in findings.items():
+        w = nominations[key]["witness"]
+        if row["effect"] == "NEEDS_SOURCE" or row["entailed"] is True and row["effect"] in linked.EFFECTS:
+            if w["segment"] in row["citations"]:
+                proposals[key] = {"proposal": {"item": w["segment"], "effect": row["effect"],
+                                               "claim": row["description"], "citations": row["citations"]},
+                                  "witness": {**w, "direction": linked.EFFECTS.get(row["effect"], "EXPLICIT")}}
     return proposals
 
 
@@ -80,6 +73,13 @@ def accepted_reading(proposals, checks, items, passage, source, spans):
         for clause in linked.with_context(witness, cited["context_items"], passage, source, spans, []):
             context[effects.witness_key(clause), start, end] = clause
     return {**validated, "witnesses": list(witnesses.values()), "supporting_context": list(context.values())}
+
+
+def check_request(system, data, selected, proof_fields):
+    nominated = {key: {"item": row["witness"]["segment"], "words": row["witness"]["exact_quote"],
+                       "citations": row["citation_items"]} for key, row in selected.items()}
+    return {"system": system, "prompt": reader.encoded({**data, "nominations": nominated}).decode(),
+            "schema": cases.object_fields(dict.fromkeys(selected, proof_fields))}
 
 
 def merge(checked, earlier):
@@ -113,33 +113,36 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             "governing_source": context, "unresolved_references": gaps}
     index = {"type": "integer", "enum": [item["n"] for item in items]}
     citations = {"type": "array", "items": index, "maxItems": reconciled.MAX_CITATIONS}
-    polarities = {"type": "string", "enum": [*linked.EFFECTS, "NEEDS_SOURCE"]}
-    fields = cases.object_fields({"item": index, "anchor": cases.text_field(180), "claim": cases.text_field(330),
-                                  "effect": polarities, "citations": citations})
-    inventory = {"system": INVENTORY, "prompt": reader.encoded(data).decode(), "schema": cases.object_fields({
-        "branches": {"type": "array", "items": fields, "maxItems": reconciled.MAX_CASES}})}
-    found, tokens = reconciled.read_answer(backend, inventory)
-    proposals = checked_branches(found, passage, source, spans)
-    checks, requests, usage = {}, [inventory], [tokens]
-    if proposals:
-        nominations = {key: {"item": row["proposal"]["item"], "words": row["witness"]["exact_quote"],
-                             "citations": row["proposal"]["citations"]} for key, row in proposals.items()}
+    extraction = inventory.request(items, context, index, citations)
+    found, tokens = reconciled.read_answer(backend, extraction)
+    nominations = inventory.nominations(found, passage, source, spans)
+    proposals, findings, checks, requests, usage = {}, {}, {}, [extraction], [tokens]
+    if nominations:
         proof_fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
                                             "entailed": {"type": "boolean"}, "description": cases.text_field(330),
                                             "citations": citations})
-        audit = {"system": VERIFY, "prompt": reader.encoded({**data, "nominations": nominations}).decode(),
-                 "schema": cases.object_fields(dict.fromkeys(proposals, proof_fields))}
-        checks, proof_tokens = reconciled.read_answer(backend, audit)
+        audit = check_request(VERIFY, data, nominations, proof_fields)
+        findings, proof_tokens = reconciled.read_answer(backend, audit)
         requests.append(audit)
         usage.append(proof_tokens)
+        proposals = directional_proposals(nominations, findings)
+        if proposals:
+            selected = {key: nominations[key] for key in proposals}
+            proof = check_request(CORROBORATE, data, selected, proof_fields)
+            checks, check_tokens = reconciled.read_answer(backend, proof)
+            requests.append(proof)
+            usage.append(check_tokens)
     checked = accepted_reading(proposals, checks, items, passage, source, spans)
     reading = merge(checked, earlier["reading"])
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
               "reconciliation_script_sha256": earlier["method"]["script_sha256"],
+              "inventory_script_sha256": reader.sha(Path(inventory.__file__).read_bytes()),
               "script_sha256": reader.sha(Path(__file__).read_bytes()),
+              "system_prompt_sha256": reader.sha(reader.encoded([earlier["method"]["system_prompt_sha256"],
+                                                                 *[request["system"] for request in requests]])),
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
     return {**earlier, "reading": reading, "method": method,
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"proposals": proposals, "checks": checks}}
+            "branch_verification": {"inventory": nominations, "findings": findings, "checks": checks}}

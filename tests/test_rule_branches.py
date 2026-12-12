@@ -13,10 +13,16 @@ class RuleBranchTests(unittest.TestCase):
         self.exclusion = "other than a sealed request"
 
     def propose(self, **cases):
-        return branches.checked_branches({"branches": [
-            {"item": 1, "anchor": phrase, "effect": direction, "claim": "A defined application case.", "citations": [1]}
-            for direction, phrase in cases.items()
-        ]}, self.passage, self.source, self.spans)
+        proposals = {}
+        for direction, phrase in cases.items():
+            raw = {name: [] for name in branches.inventory.GROUPS}
+            raw["operative_rules"] = [{"item": 1, "anchor": phrase, "citations": [1]}]
+            witnesses = branches.inventory.nominations(raw, self.passage, self.source, self.spans)
+            if witnesses:
+                proposals.update({f"case_{len(proposals) + 1}": branches.directional_proposals(witnesses, {
+                    "case_1": {"effect": direction, "entailed": True, "description": "A defined case.", "citations": [1]}
+                })["case_1"]})
+        return proposals
 
     def read(self, proposals, *effects):
         checks = {name: {"effect": effect, "entailed": effect != "OTHER", "citations": [1],
