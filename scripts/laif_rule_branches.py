@@ -14,7 +14,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v6"
+PROTOCOL = "checked-rule-branches-v7"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -136,7 +136,7 @@ def initial_reading(path, component, backend, first, last, *, span):
         return reconciled.read_with_backend(path, component, backend, first, last, span=span), None
     except ValueError as error:
         reason = f"{type(error).__name__}: {error}"
-        if reason not in scanner.EVIDENCE_FAILURES:
+        if reason not in scanner.EVIDENCE_FAILURES and str(error) != "The verifier returned an invalid proof.":
             raise
         # Reject the malformed evidence without losing access to independent source checks.
         return verified.read_with_backend(path, component, backend, first, last, span=span), reason

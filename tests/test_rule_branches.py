@@ -76,3 +76,11 @@ class RuleBranchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Bad selection"):
                 branches.initial_reading("source", "G.1.0", Mock(), 1, 2, span=None)
         fallback.assert_not_called()
+
+    def test_invalid_lead_proof_is_discarded_before_fresh_checks(self):
+        with patch.object(branches.reconciled, "read_with_backend",
+                          side_effect=ValueError("The verifier returned an invalid proof.")), patch.object(
+                branches.verified, "read_with_backend", return_value={"reading": {}}):
+            result, reason = branches.initial_reading("source", "Q1.0", Mock(), 1, 2, span=None)
+        self.assertEqual(result, {"reading": {}})
+        self.assertIn("invalid proof", reason)

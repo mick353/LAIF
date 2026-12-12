@@ -84,3 +84,18 @@ class PrintedScopeTests(unittest.TestCase):
         links = result["reading"]["supporting_context"]
         self.assertEqual(len(links), len(result["windows"]))
         self.assertTrue(all(link["direction"] == "EXPLICIT" for link in links))
+
+    def test_separate_children_share_list_heading(self):
+        text = "Required:\n(1) First;\n(2) Next; and\n(3) Last.\nNext heading"
+        claims = [("EXPLICIT", child, "Required:") for child in ("(1) First;", "(2) Next; and")]
+        self.assertIn(text.split("\nNext heading")[0], self.assemble(text, *claims))
+
+    def test_back_reference_requires_both_local_links(self):
+        lead = "(4) Permit granted."
+        condition = "(5) For subsection (4), only on request."
+        last = "(6) For subsection (4), apply online."
+        claims = [("EXPLICIT", lead), ("EXPLICIT", last)]
+        text = "\n".join((lead, condition, last))
+        self.assertIn(lead + "\n" + condition, self.assemble(text, *claims))
+        for alt in ("(5) Unrelated.", "(5) See subsection (4) of another Act.", "(5) See subsection (7)."):
+            self.assertFalse(self.assemble(text.replace(condition, alt), *claims))

@@ -49,6 +49,43 @@ def _list_end(text, head_end, confirmed):
     return end if count >= 2 else None
 
 
+def _local_conditions(text, covered):
+    """Follow direct back-references inside a verified numbered sequence."""
+    sections = list(re.finditer(r"(?m)^\((\d{1,6})\)", text))
+    if len({m[1] for m in sections}) != len(sections):
+        return
+    for first, middle, last in zip(sections, sections[1:], sections[2:]):
+        if not (int(first[1]) + 1 == int(middle[1]) == int(last[1]) - 1):
+            continue
+        if not all(any(a <= x.start() < b for a, b in covered) for x in (first, last)):
+            continue
+        ref = re.compile(r"\bsubsection\s+\(" + first[1] + r"\)(?!\s+(?:of|in|under)\b)", re.I)
+        clause = text[middle.start():last.start()].rstrip()
+        if ("\n\n" not in clause and ref.search(clause.splitlines()[0])
+                and ref.search(text[last.start():].splitlines()[0])):
+            yield first.start(), middle.start(), middle.start() + len(clause)
+
+
+def _linked_runs(text, covered, spans, left, right):
+    """A shared heading can be linked separately to several verified children."""
+    for match in re.finditer(r"(?m)^[^\n]+[—:：][ \t]*\n", text):
+        a, b = match.span()
+        if not any(x <= a and b - 1 <= y for x, y in spans):
+            continue
+        end = _list_end(text, b, covered)
+        if end and a <= left < right <= end:
+            yield a, end
+    for head, a, b in _local_conditions(text, covered):
+        if head <= left < a and any(x <= head < y for x, y in spans):
+            # Require the lead to be fully cited before linking the following subsection.
+            cursor = head
+            for x, y in sorted(covered):
+                if x <= cursor or not text[cursor:x].strip():
+                    cursor = max(cursor, y)
+            if cursor >= a or not text[cursor:a].strip():
+                yield head, b
+
+
 def complete(reading, passage, source):
     """Only link original, same-direction evidence. Leave all anchors intact."""
     base = source["start_offset"]
@@ -93,6 +130,13 @@ def complete(reading, passage, source):
             if end and not any(side != direction and other[0] < base + end and base + left < other[1]
                                for side, other in operations):
                 spans.append((left, end))
+        # A heading may be context on each child rather than an operation itself.
+        covered = [(w["start_offset"] - base, w["end_offset"] - base)
+                   for (side, _), group in operations.items() if side == direction for w in group]
+        for a, b in _linked_runs(passage, covered, spans, left, right):
+            if not any(side != direction and other[0] < base + b and base + a < other[1]
+                       for side, other in operations):
+                spans.append((a, b))
         groups = []
         for a, b in sorted(spans):
             gap = passage[groups[-1][1]:a] if groups else ""
