@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 coverage and oversight | Codex | On 12 fresh documents v8 matched 9/12 vs standard 7/12. After disclosure v10 reached 11/12 and 6/9 complete, missing the recall and coverage marks. Keep standard. [Diagnostic and open controls](QWEN4_REPLACEMENT.md#broader-source-coverage-and-window-checks) |
 | P2 governing evidence | Codex | The earlier exclusion list and all six decisive evidence sets replay completely. On eight fresh passages v6 matched 7/8 with 2/6 complete findings. After disclosure v7 matched 8/8 with 6/6 complete. On three more unseen passages v7 and standard each achieved 3/3 complete. Keep standard pending qualification and human review. [Study](QWEN4_REPLACEMENT.md#preserving-governing-wording) |
 | P2 source-coordinate reconciliation | Codex | Frozen 35B case reconstruction on 14 fresh official sections gave 9/14 exact decisions, versus 7/14 standard and 10/14 previous checked. The subsequent sealed-call replay that retains complementary verified operations reached 11/14 and 8/12 complete decisive citations on these now-disclosed cases. It recovered an operative flight demonstration and an audit duty, but still missed two mixed provisions and one independent approval gate. Keep the workstation default. Requalify the reconciled reader on a new registered intake after resolving standing restrictions and independent approval gates. [Methods and results](QWEN4_REPLACEMENT.md#source-coordinate-reconciliation) |
 | P2 complete provision evidence | Codex | A fixed comparison on 12 fresh official sections kept the 35B and build constant. Standard, previous checked and complete-evidence trial yielded 10/12, 11/12 and 9/12 correct decisions. Full annotated evidence was 8/10, 6/10 and 3/10 decisive cases, respectively. Standard captured the full evidence on both mixed cases. The failed trial remains in its frozen revision. Continue to use standard as the default. |
@@ -127,8 +128,11 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 
 ## Next actions
 
+- [x] Run the broader v8 blind diagnostic and trace unexamined source items, scope and actor errors.
+- [ ] Resume S03, S08, R02 and R05 controls on an idle GPU. Resolve qualifying evidence for conditions without separate effects and the consent-waiver conflict. Require fresh qualification and semantic review before promotion.
+
 - [x] Recover the supplied exclusion list, governing qualifications and linked evidence in the experimental paired reader.
-- [ ] Qualify v7 on a larger sealed sample including negative controls, split lists and competing effects. Verify excess context and retain the current standard until qualification and semantic review.
+- [x] Check v7 evidence retention on the earlier disclosed material and carry the candidate forward into the broader v8 diagnostic. No qualification awarded.
 
 - [x] Replay the matched-provisions development run and independently score both frozen readers on the 57-judgment reserve.
 - [x] Correct the scope of excluded remedies and disclosures, preserve governing wording, and then run both frozen configurations on the 71-judgment reserve.
@@ -235,6 +239,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+12 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) now preserves distinct window anchors and checks the rest of a passage when nomination slots fill. The v10 oversight correction recovered a missed review duty on disclosed text. The full gate passed with two skips. Four extra controls remain after a GPU conflict. [Study record](QWEN4_REPLACEMENT.md#broader-source-coverage-and-window-checks). No change to the workstation default.
 
 12 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) retains shared list headings, numbered conditions and context across windows. Invalid preliminary proof can no longer suppress separate branch checks. Final revision c7617da passed the full local software gate with two skips and tied standard on three new cases. See [results and limits](QWEN4_REPLACEMENT.md#preserving-governing-wording). The default remains unchanged.
 

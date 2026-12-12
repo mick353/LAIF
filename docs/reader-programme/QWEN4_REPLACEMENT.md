@@ -1,5 +1,38 @@
 # Qwen4 PC reader replacement
 
+## Broader source coverage and window checks
+
+On 12 previously unseen sections from 12 instruments across four jurisdictions and nine criteria, the local workstation standard and `checked-rule-branches-v8` at `5f06454` used the same isolated 35B on b12977, low thinking, temperature 0, seed 42. Both readers replayed exactly. The two AI annotators agreed on 12/12 labels. The registered marks apply to this diagnostic only. No independent human validation is claimed.
+
+| Measure | Standard | Candidate v8 | Diagnostic target |
+|---|---:|---:|---:|
+| Correct decisions | 7/12 | 9/12 | Descriptive |
+| Decisive recall | 4/9 | 6/9 | ≥90% |
+| Wrong firm | 4/8 | 1/7 | ≤2% |
+| Not stated precision | 3/4 | 3/4 | ≥95% |
+| Complete decisive evidence | 1/9 | 3/9 | ≥90% |
+| Exact quotations | 19/19 | 99/99 | 100% |
+| Review | 0/12 | 1/12 | ≤10% |
+| Unavailable | 0/12 | 0/12 | 0% |
+
+Candidate accuracy was 75% (95% Wilson interval 47–91%). Complete evidence was 33% (12–65%). Only one of three mixed cases had both the right decision and complete citations. Removing printed context reduced complete coverage to 1/9. The extra links added no substantive characters outside the union of the annotators' spans on the annotated sides. This checks only the added links. Exactness does not measure relevance or completeness.
+
+The candidate recognised a bounded inspection exemption where standard reversed the direction. It referred a consent waiver for review because overlapping wording was attributed opposing effects. It missed a conditional waiver of a prerequisite and omitted scrutiny by a separate authority. In that passage the source inventory spent its three operative slots on the first two items, leaving the later decision unexamined by the branch checks.
+
+The same revision separately preserved all 15 decisive evidence sets in 19 previously disclosed readings using archived model responses. Regression tests reproduce two long-document faults. Aggregation now keeps distinct operation offsets inside the same quotation and sends partially overlapping opposite operations to review. The printed list logic follows consecutive Roman numerals and separate marker lines, stopping on a numbering or indentation change.
+
+Intake `18f476263ff06114513fa80c25cab68b25e5693a05e469a3f309dc871e59b6ef`, registration `1f3acc9267096a50db36a639a0ab1dc784ae3db508925bc38250ca7811111a46`, reference `1ef438695896b8739972075c7e5af4bd8312ae2ea295c0fba1660fb40445b4c7`, paired predictions `b256f18c7e1553f5b0da9ae2761b10a326f018b55d893117fd0757743b0a81c8`.
+
+### Follow-up on disclosed text
+
+Revision `261f205` checks remaining source items in batches of up to five whenever any nomination category fills. Each new proposal requires both directional verification and corroboration, with the item itself cited. This can increase inference time. Items without whitespace shorter than eight characters are skipped in this supplemental pass. This heuristic can miss short substantive clauses. The revision also distinguishes a waiver of a prerequisite from conditions on that waiver and retains an inline list connector separately from the preceding operation. It matched 10/12 with 5/9 fully evidenced and all three mixed cases complete. The original comparison archived 97 model calls. The follow-up required 24 more. Seal `673ba52b97fd0a20fa662bfad9390e7f17e9c28c68af9613164ec7d7fc310ad2`.
+
+The added checks reached the later scrutiny clause but treated its reviewer as the only possible subject of review. Revision `edf690d` asks first who made the governing decision and then who independently examines it. The corrected finding includes the reasons, consultation and decision. All 12 readings replayed. On disclosed data it matched 11/12, with no wrong firm decisions among eight, 3/3 correct unresolved decisions, 107/107 exact quotations and all three mixed cases fully evidenced. Decisive recall 8/9 and complete evidence 6/9 both missed the 90% diagnostic marks. Neither this development result nor the earlier fresh result qualifies the candidate. Seal `9ea30eb1f2728b9954fe21db0269238d2c68d1601074a0d207cab223f73c43dd`.
+
+Three gaps remain in this set. The consent waiver still triggers review. The consumer protection ruling omits the condition governing a choice of law. The standing permission ruling omits mandatory conditions. Additional checks saw those provisions but did not establish a separate operative effect. The next step is to distinguish text that qualifies an accepted operation from a separate effect, then verify exact coverage and excess context on unseen sources. Preserve the original reference spans and review on unresolved conflicts.
+
+The full gate at edf690d ran 1,122 tests with two skips and no failures. Existing generated assessment content was unchanged. An additional disclosed negative control (L05) remained unresolved as expected. During the subsequent controls a separate workload loaded on the GPU and free system memory fell below 150 MiB. The LAIF worker was stopped and its model unloaded. S03, S08, R02 and R05 have no completed v10 control result. Resume those four from saved calls when the GPU is free. The two completed 12-case sets above were already sealed.
+
 ## Preserving governing wording
 
 Revision `450d1b7` adds printed scope to the benchmark reader. It leaves each operative claim intact. New context links identify that claim and carry the exact continuous source text, selection-relative line translated to the source line, absolute character offsets and a SHA-256 digest. The reader can join adjacent evidence for the same operation across whitespace, recover a leading qualification, and link siblings sharing both a governing head and a trailing condition. A list requires an operative heading and evidence covering the starts of the first two children. Following the printed sequence avoids a fixed item limit. A blank line, change of marker family, numbering break or opposing verified operation limits expansion. The paired benchmark also preserves links to surviving operations across multiple reading windows.
