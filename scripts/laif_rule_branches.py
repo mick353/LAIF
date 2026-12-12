@@ -7,12 +7,13 @@ from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
 from scripts import laif_provision_cases as cases
 from scripts import laif_reconciled_provisions as reconciled
+from scripts import laif_scan_local_readings as scanner
 from scripts import laif_source_effects as effects
 from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v4"
+PROTOCOL = "checked-rule-branches-v5"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -20,7 +21,11 @@ CASE_SCOPES = {
               "Required approval before a separate regulator's act takes effect is a control of that act. "
               "An internal approval, or review of parties without governing authority, is outside the function. "
               "When the text excludes a defined subclass of the same acts from scrutiny, that case removes it."),
-    "G.1.1": ("Identify who made the decision and which affected parties can challenge it. Evaluate availability "
+    "G.1.1": ("Identify the decision being challenged and its maker as a governance actor in the source. "
+              "General litigation capacity or standing for a claimant does not establish whose decisions can "
+              "be challenged. Do not assume an unspecified defendant exercises governance authority or use the "
+              "claimant's status as evidence about the defendant. A named decision made by a stated governing "
+              "role can establish the object. Evaluate availability "
               "for each class of party independently. A route can exist for one party while the same words expressly "
               "bar another party or class from using it. A closed allocation of standing excludes parties outside "
               "the stated eligible class. A filing procedure, timing condition, or merits test for parties who can "
@@ -125,10 +130,21 @@ def merge(checked, earlier):
     return reconciled.reconcile_checked(checked, earlier)
 
 
+def initial_reading(path, component, backend, first, last, *, span):
+    try:
+        return reconciled.read_with_backend(path, component, backend, first, last, span=span), None
+    except ValueError as error:
+        reason = f"{type(error).__name__}: {error}"
+        if reason not in scanner.EVIDENCE_FAILURES:
+            raise
+        # Reject the malformed evidence without losing access to independent source checks.
+        return verified.read_with_backend(path, component, backend, first, last, span=span), reason
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
-    earlier = reconciled.read_with_backend(path, component, backend, first, last, span=span)
-    text, passage, source = reader.read_passage(path, first, last, span=span)
     identity = backend.identity()
+    text, passage, source = reader.read_passage(path, first, last, span=span)
+    earlier, source_error = initial_reading(path, component, backend, first, last, span=span)
     spans = verified.provision_spans(passage)
     items = [{"n": number, "text": passage[a:b]} for number, (a, b) in enumerate(spans, 1)]
     function, scope = linked.linked_scope(component)
@@ -164,7 +180,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
-              "reconciliation_script_sha256": earlier["method"]["script_sha256"],
+              "lead_reader_script_sha256": earlier["method"]["script_sha256"],
               "inventory_script_sha256": reader.sha(Path(inventory.__file__).read_bytes()),
               "script_sha256": reader.sha(Path(__file__).read_bytes()),
               "system_prompt_sha256": reader.sha(reader.encoded([earlier["method"]["system_prompt_sha256"],
@@ -172,4 +188,5 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
     return {**earlier, "reading": reading, "method": method,
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"inventory": nominations, "findings": findings, "checks": corroboration}}
+            "branch_verification": {"inventory": nominations, "findings": findings, "checks": corroboration,
+                                    "lead_evidence_rejected": source_error}}

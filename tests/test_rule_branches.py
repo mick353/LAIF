@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock, patch
 
 from scripts import laif_rule_branches as branches
 
@@ -57,3 +58,21 @@ class RuleBranchTests(unittest.TestCase):
         self.assertEqual(branches.merge(self.read(new, "GRANTS", "REMOVES"), broad)["label"], "MIXED")
         opposite_only = self.propose(REMOVES=self.exclusion)
         self.assertEqual(branches.merge(self.read(opposite_only, "REMOVES"), broad)["label"], "REVIEW")
+
+    def test_rejected_lead_does_not_abort_independent_source_checks(self):
+        checked = {"reading": {"label": "UNRESOLVED", "witnesses": []}}
+        error = ValueError("The judgement lacks the required direction of quoted evidence.")
+        backend = Mock()
+        with patch.object(branches.reconciled, "read_with_backend", side_effect=error), patch.object(
+                branches.verified, "read_with_backend", return_value=checked) as fallback:
+            result, reason = branches.initial_reading("source", "G.1.0", backend, 1, 2, span=None)
+        self.assertEqual(result, checked)
+        self.assertEqual(reason, f"ValueError: {error}")
+        fallback.assert_called_once_with("source", "G.1.0", backend, 1, 2, span=None)
+
+    def test_unrelated_source_failure_is_still_reported(self):
+        with patch.object(branches.reconciled, "read_with_backend", side_effect=ValueError("Bad selection")), patch.object(
+                branches.verified, "read_with_backend") as fallback:
+            with self.assertRaisesRegex(ValueError, "Bad selection"):
+                branches.initial_reading("source", "G.1.0", Mock(), 1, 2, span=None)
+        fallback.assert_not_called()
