@@ -99,3 +99,27 @@ class PrintedScopeTests(unittest.TestCase):
         self.assertIn(lead + "\n" + condition, self.assemble(text, *claims))
         for alt in ("(5) Unrelated.", "(5) See subsection (4) of another Act.", "(5) See subsection (7)."):
             self.assertFalse(self.assemble(text.replace(condition, alt), *claims))
+
+    def test_roman_markers_and_wrapped_markers(self):
+        for marks in [("(i)", "(ii)", "(iii)", "(iv)"), ("(I)", "(II)", "(III)", "(IV)"),
+                      ("(f)", "(g)", "(h)", "(i)"), ("1.", "2.", "3.", "4.")]:
+            for sep in [" ", "\n"]:
+                parts = [mark + sep + item for mark, item in zip(marks, ["Red;", "Blue;", "White;", "Green."])]
+                run = "Included:\n" + "\n".join(parts)
+                self.assertIn(run, self.assemble(run + "\nNext topic", ("EXPLICIT", "Included:", *parts[:2])))
+
+    def test_marker_alone_is_not_a_cited_child(self):
+        text = "Required:\n(a)\nFirst;\n(b)\nNext;\n(c)\nLast."
+        quotes = self.assemble(text, ("EXPLICIT", "Required:", "(a)", "(b)"))
+        self.assertNotIn(text, quotes)
+
+    def test_repeated_marker_and_indentation_reset_stop_expansion(self):
+        for line in ("(ii) Repeated;", "  (iii) Nested;", "(iv) Skipped;"):
+            run = "Except:\n(i) First;\n(ii) Second;"
+            text = run + "\n" + line
+            quotes = self.assemble(text, ("CONTRARY", "Except:", "(i) First;", "(ii) Second;"))
+            self.assertNotIn(text, quotes)
+
+    def test_ordinary_parentheses_do_not_form_a_list(self):
+        text = "Topic:\n(Note) One\n(Note) Two\n(Note) Unrelated"
+        self.assertNotIn(text, self.assemble(text, ("EXPLICIT", "Topic:", "(Note) One", "(Note) Two")))

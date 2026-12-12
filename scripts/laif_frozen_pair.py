@@ -121,8 +121,15 @@ def make_reading(source, component, backend, profile_name):
             raise ValueError("The standard planner withheld part of a blind source.")
         span = window["start_offset"], window["end_offset"]
         completed.append(read_window(source, component, backend, span=span))
-    findings = {(w["start_offset"], w["end_offset"], w["direction"]): w
-                for r in completed for w in r["reading"]["witnesses"]}
+    branches = profile_name == bench.rule_branches.PROFILE
+    findings = {}
+    for result in completed:
+        for w in result["reading"]["witnesses"]:
+            key = w["start_offset"], w["end_offset"], w["direction"]
+            if branches:
+                # Two operations can use the same surrounding quotation.
+                key += tuple(w.get("operative_offsets", key[:2]))
+            findings[key] = w
     directions = {key[2] for key in findings}
     # The citation may include nearby governing words. Compare the narrower operative coordinates.
     operative = {}
@@ -130,12 +137,21 @@ def make_reading(source, component, backend, profile_name):
         start, end = witness.get("operative_offsets", (witness["start_offset"], witness["end_offset"]))
         operative[start, end, witness["direction"]] = {**witness, "start_offset": start, "end_offset": end}
     contested = any((*key[:2], "EXPLICIT") in operative and (*key[:2], "CONTRARY") in operative for key in operative)
+    if branches and len(directions) == 2:
+        # Match the single-window review rule, even for a partial intersection.
+        ends = {"EXPLICIT": -1, "CONTRARY": -1}
+        for a, b, direction in sorted(operative):
+            other = "EXPLICIT" if direction == "CONTRARY" else "CONTRARY"
+            if a < ends[other]:
+                contested = True
+                break
+            ends[direction] = max(ends[direction], b)
     if profile_name in (bench.matched_provisions.PROFILE, bench.linked_operations.PROFILE) and len(directions) == 2:
         contested |= not bench.matched_provisions.has_separate_directions(operative.values())
     label = ("REVIEW" if contested or any(r["reading"]["label"] == "REVIEW" for r in completed)
              else "MIXED" if len(directions) == 2 else next(iter(directions), "UNRESOLVED"))
     reading = {"label": label, "witnesses": [] if label == "REVIEW" else list(findings.values())}
-    if profile_name == bench.rule_branches.PROFILE and label != "REVIEW":
+    if branches and label != "REVIEW":
         # Bind context only to operations that survived window aggregation.
         retained = {(w["direction"], *w.get("operative_offsets", (w["start_offset"], w["end_offset"])))
                     for w in reading["witnesses"]}

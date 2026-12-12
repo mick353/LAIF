@@ -2,46 +2,67 @@
 from hashlib import sha256
 import re
 
-_MARK = re.compile(r"(\(\w+\)|\d+[.)]|[•*-])\s*")
+_MARK = re.compile(r"(\(\w+\)|\d+[.)](?!\d)|[•*-](?=\s|$))\s*")
 _CONNECTOR = re.compile(r"(?:provided(?:\s+however)?\s+that|except\s+that|on\s+condition\s+that|unless|subject\s+to)\s*[,，:]?", re.I)
+_ROMAN = re.compile(r"x{0,3}(?:ix|iv|v?i{0,3})")
 
 
-def _marker(line):
-    match = _MARK.match(line)
-    if not match:
-        return None
-    mark = match[1]
+def _markers(mark):
+    """Retain ambiguous (i) as both a letter and a numeral until its successor."""
     token = mark.strip("().")
-    if token.isdecimal():
-        return mark.replace(token, "#"), int(token) if len(token) < 9 else -1
-    if len(token) == 1 and token.isalpha():
-        return ("upper" if token.isupper() else "lower"), ord(token)
-    return mark, None
+    if token.isdecimal() and len(token) <= 8:
+        return {mark.replace(token, "#"): int(token)}
+    if mark in {"•", "-", "*"}:
+        return {mark: None}
+    case = "upper" if token.isupper() else "lower"
+    options = {case: ord(token)} if len(token) == 1 and token.isalpha() else {}
+    lower = token.lower()
+    if token and (token.isupper() or token.islower()) and _ROMAN.fullmatch(lower):
+        options["roman-" + case] = (10 * lower.count("x") + 5 * lower.count("v") + lower.count("i")
+                                    - 2 * (lower.endswith("ix") or lower.endswith("iv")))
+    return options
 
 
 def _list_end(text, head_end, confirmed):
-    """Require two independently cited children before following a flat run."""
+    """Require evidence for the first two children and follow one flat sequence."""
     pos = head_end
-    end = previous = None
+    end = previous = indent = None
     count = 0
     final_item = False
-    for raw in text[head_end:].splitlines(keepends=True):
-        start = pos + len(raw) - len(raw.lstrip())
+    lines = iter(text[head_end:].splitlines(keepends=True))
+    for raw in lines:
+        padding = len(raw) - len(raw.lstrip())
+        start = pos + padding
         pos += len(raw)
         line = raw.strip()
-        if not line or (count < 2 and not any(a <= start < b for a, b in confirmed)):
+        if not line or (indent is not None and padding != indent):
             break
-        marker = _marker(line)
-        if count and (marker or previous):
-            if not marker or not previous or previous[0] != marker[0]:
+        indent = padding
+        marker = _MARK.match(line)
+        if marker:
+            options = _markers(marker[1])
+            if count:
+                options = {k: v for k, v in options.items()
+                           if k in previous and (v is None or previous[k] + 1 == v)}
+            if not options:
                 break
-            if previous[1] is not None and marker[1] != previous[1] + 1:
-                break
-        if not marker and not re.search(r"[;；](?:\s+(?:and|or))?$", line, re.I):
-            if not (final_item and line.endswith(".")):
-                break
+            previous = options
+            if not line[marker.end():]:
+                # A standalone marker cannot stand in for its following text.
+                raw = next(lines, "")
+                start = pos + len(raw) - len(raw.lstrip())
+                pos += len(raw)
+                line = raw.strip()
+                if not line or _MARK.match(line):
+                    break
+        elif previous or (not re.search(r"[;；](?:\s+(?:and|or))?$", line, re.I)
+                          and not (final_item and line.endswith("."))):
+            break
+        else:
+            previous = {}
+        if count < 2 and not any(a <= start < b for a, b in confirmed):
+            break
         final_item = bool(re.search(r";\s+(?:and|or)$", line, re.I))
-        previous = marker
         end = start + len(line)
         count += 1
         if line.endswith((".", "。", ":", "：", "—")):
@@ -133,16 +154,21 @@ def complete(reading, passage, source):
         # A heading may be context on each child rather than an operation itself.
         covered = [(w["start_offset"] - base, w["end_offset"] - base)
                    for (side, _), group in operations.items() if side == direction for w in group]
+        linked = []
         for a, b in _linked_runs(passage, covered, spans, left, right):
             if not any(side != direction and other[0] < base + b and base + a < other[1]
                        for side, other in operations):
-                spans.append((a, b))
+                linked.append((a, b))
         groups = []
         for a, b in sorted(spans):
             gap = passage[groups[-1][1]:a] if groups else ""
             if groups and not gap.strip() and gap.count("\n") <= 1:
                 groups[-1][1] = max(groups[-1][1], b)
             else:
+                groups.append([a, b])
+        # An inferred sibling does not inherit a neighbouring operation's condition.
+        for a, b in linked:
+            if not any(x <= a and b <= y for x, y in groups):
                 groups.append([a, b])
         for a, b in groups:
             if not any(w["start_offset"] < b + base and a + base < w["end_offset"] for w in parts):
