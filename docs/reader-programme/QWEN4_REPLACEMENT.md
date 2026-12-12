@@ -1,5 +1,39 @@
 # Qwen4 PC reader replacement
 
+## Preserving governing wording
+
+Revision `450d1b7` adds printed scope to the benchmark reader. It leaves each operative claim intact. New context links identify that claim and carry the exact continuous source text, selection-relative line translated to the source line, absolute character offsets and a SHA-256 digest. The reader can join adjacent evidence for the same operation across whitespace, recover a leading qualification, and link siblings sharing both a governing head and a trailing condition. A list requires an operative heading and evidence covering the starts of the first two children. Following the printed sequence avoids a fixed item limit. A blank line, change of marker family, numbering break or opposing verified operation limits expansion. The paired benchmark also preserves links to surviving operations across multiple reading windows.
+
+This is a structural aid. It cannot prove the legal meaning of each item, recover missing source pages, or infer an exhaustive list from a clipped selection. Nested lists, unrecognised punctuation and lists split between windows can still lose context. Joining whitespace restores the original characters in the receipt. The strict scorer is unchanged.
+
+On the eight disclosed follow-up passages, offline replay preserved all requests, decisions and operative witnesses. Complete evidence rose from 2/6 to 6/6 decisive findings with 50/50 exact quotations. Two gaps contained line breaks only. One omitted the introductory qualification. The last omitted five of eight supplied exclusions. The reconstructed continuous citation now covers offsets [1107,1461) of that selection. Replay seal `e5372ee77fcbe1da35479de3f742eac61f70ab796760aac8949d57b8e3dc8f93`. The 240 generated layout permutations exercise structure only.
+
+### Fresh paired diagnostic
+
+The standard workstation profile and candidate used the same isolated 35B, b12977, low thinking, temperature 0 and seed 42. Eight new sections from eight instruments covered six criteria across four jurisdictions. Two AI annotators agreed on 8/8 labels before adjudication. This is a short diagnostic with no registered promotion marks. It cannot establish general accuracy or replace independent human review.
+
+Intake `2922da4ebc3485c75825ee5a83fad349d4948aeb5fab0c2f2ae2fefe6f4fd489`, reference `6391148f79aa25f6e3f68270757b4b007e0b69ded9d23d6939b20ce13729b6d1`.
+
+| Frozen reader | Correct decisions | Wrong firm | Complete decisive evidence | Mixed fully evidenced | Exact quotes | Unavailable |
+|---|---:|---:|---:|---:|---:|---:|
+| Workstation standard | 3/8 | 2/3 | 0/6 | 0/2 | 5/5 | 1/8 |
+| Rule branches v6 | 7/8 | 0/5 | 2/6 | 1/2 | 61/61 | 1/8 |
+| Same v6 decisions with new printed context removed | 7/8 | 0/5 | 2/6 | 1/2 | 53/53 | 1/8 |
+
+Paired prediction seal `71859c0a38806f5ad146709df06a133c61ebfcbc81692d440eff520ba6af99b8`. Every reading replayed. The extra context had no effect on strict completeness on these fresh cases. The decision difference reflects the full experimental reader. Both readers correctly left two cases unresolved. The standard reader rejected a missing direction. The candidate recovered it and separately rejected three empty verifier descriptions on another mixed case.
+
+### After disclosure
+
+Revision `c7617da` links list children that cite a shared governing heading, even where the heading itself carries no operation. It also checks a narrowly bounded reverse reference. Two consecutive numbered subsections must explicitly refer to the same already cited preceding subsection. Numbering must be unique and consecutive, the lead already covered and the later subsection cited. An invalid preliminary proof is discarded before continuing with a separate verified reading and new branch checks. Source failures still propagate.
+
+The follow-up used the same 60 saved requests and three additional calls. It recovered the missing condition, the last item of a required list, and the whitespace between five listed purposes. It recovered both directions in the previously unavailable case. Decisions were 8/8, complete evidence 6/6, mixed complete 2/2, and quotations 78/78 exact. This is development evidence after disclosure. Seal `9dd79a4f5f412c6ffc6af43f9811deccb4fc9721609d0bc065f7ca42f082bf2a`. The previous eight-case development set retained 8/8 decisions and 6/6 complete evidence with 49/49 exact quotations, seal `59bc55dfc9dc908ccead6f450c828d09e0da108c6c8228a4fefc9c750acf6eea`.
+
+### Subsequent blind transfer
+
+With `c7617da` fixed, both the standard and experimental readers matched all three additional unseen judgments and covered every required span, including both sides of one mixed rule. Standard had 7/7 exact quotes and the candidate 35/35. These counts include overlapping excerpts. Removing just the new context links reduced candidate coverage to 2/3. The difference was a layout gap in a nested notice condition. The two AI annotators agreed on 3/3 decisions. All predictions replayed. Intake `686ed37476944c2f8a1bbaab041c1340f88e3093bf49bba6b0666304e96f47f5`, reference `b2e50300d0daff73344a529bb1e8425c9a0c24e4808b28482e2ce4fd6c094326`, paired predictions `62ce9681e17d89c853ff233d74820071e60ce1d0140cf35b92e80c6b7da84a1b`.
+
+No unresolved predictions occurred, so their precision cannot be estimated. With three cases and all three correct, the 95% Wilson interval for accuracy is approximately 44% to 100%. No default change. A broader sealed qualification and dedicated semantic review remain outstanding. The final local gate ran 1,112 tests with two skips and no failures. Generated assessment content was unchanged.
+
 ## Rule scope and approval gates
 
 The `checked-rule-branches` benchmark profile inventories operative wording, class exclusions and approval prerequisites before applying a criterion. Each nomination is bound to an exact phrase in a numbered source item. Two checks independently classify the effect at the phrase and identify its governing text. The final check records a single source-supported effect. Earlier versions could give a decisive effect and a conflicting sufficiency flag in the same answer.

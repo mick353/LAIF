@@ -40,7 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
-| P2 rule scope and approval gates | Codex | The rule-branch inventory recovered all three prior decision misses on disclosed development cases. A new eight-case blind run scored 6/8 for rule branches, 7/8 for reconciled, and 6/8 for standard. The follow-up fixed the rejected lead and unspecified respondent, reaching 8/8 after disclosure. Strict evidence coverage remains 2/6 decisive judgments. Close the coverage gaps for whole exclusion lists and governing remedy language before a new sealed qualification. The workstation default remains standard. [Methods and results](QWEN4_REPLACEMENT.md#rule-scope-and-approval-gates) |
+| P2 governing evidence | Codex | The earlier exclusion list and all six decisive evidence sets replay completely. On eight fresh passages v6 matched 7/8 with 2/6 complete findings. After disclosure v7 matched 8/8 with 6/6 complete. On three more unseen passages v7 and standard each achieved 3/3 complete. Keep standard pending qualification and human review. [Study](QWEN4_REPLACEMENT.md#preserving-governing-wording) |
 | P2 source-coordinate reconciliation | Codex | Frozen 35B case reconstruction on 14 fresh official sections gave 9/14 exact decisions, versus 7/14 standard and 10/14 previous checked. The subsequent sealed-call replay that retains complementary verified operations reached 11/14 and 8/12 complete decisive citations on these now-disclosed cases. It recovered an operative flight demonstration and an audit duty, but still missed two mixed provisions and one independent approval gate. Keep the workstation default. Requalify the reconciled reader on a new registered intake after resolving standing restrictions and independent approval gates. [Methods and results](QWEN4_REPLACEMENT.md#source-coordinate-reconciliation) |
 | P2 complete provision evidence | Codex | A fixed comparison on 12 fresh official sections kept the 35B and build constant. Standard, previous checked and complete-evidence trial yielded 10/12, 11/12 and 9/12 correct decisions. Full annotated evidence was 8/10, 6/10 and 3/10 decisive cases, respectively. Standard captured the full evidence on both mixed cases. The failed trial remains in its frozen revision. Continue to use standard as the default. |
 | P2 separate verification of operative provisions | Codex | The same 35B improved from 10/14 to 11/14 on the frozen diagnostic. Each made one wrong firm finding. Fully grounded decisive readings were 7/11 and 6/11. A second revision separated fronted and trailing conditions from the operative clause, and passed four targeted probes with exact replay, including two new controls. Keep the standard default. The new reader is opt-in pending fresh authority, operational-test, and evidence-coverage challenges and semantic review. |
@@ -126,6 +126,9 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [x] Recover the supplied exclusion list, governing qualifications and linked evidence in the experimental paired reader.
+- [ ] Qualify v7 on a larger sealed sample including negative controls, split lists and competing effects. Verify excess context and retain the current standard until qualification and semantic review.
 
 - [x] Replay the matched-provisions development run and independently score both frozen readers on the 57-judgment reserve.
 - [x] Correct the scope of excluded remedies and disclosures, preserve governing wording, and then run both frozen configurations on the 71-judgment reserve.
@@ -232,6 +235,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+12 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) retains shared list headings, numbered conditions and context across windows. Invalid preliminary proof can no longer suppress separate branch checks. Final revision c7617da passed the full local software gate with two skips and tied standard on three new cases. See [results and limits](QWEN4_REPLACEMENT.md#preserving-governing-wording). The default remains unchanged.
 
 12 December 2026, Codex. Continued [draft #248](https://github.com/mick353/LAIF/pull/248) with claim-specific scrutiny and challenge scope, a source-only inventory of branches, and replayable checks. The 35B blind comparison exposed a rejected lead that blocked all readers and an unsupported challenge claim. The follow-up recovered both on disclosed passages, with exact quotations and incomplete coverage of some governing text. Keep this benchmark profile experimental and preserve the blind result separately. See [the diagnostic seals](QWEN4_REPLACEMENT.md#rule-scope-and-approval-gates).
 
