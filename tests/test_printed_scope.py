@@ -123,3 +123,10 @@ class PrintedScopeTests(unittest.TestCase):
     def test_ordinary_parentheses_do_not_form_a_list(self):
         text = "Topic:\n(Note) One\n(Note) Two\n(Note) Unrelated"
         self.assertNotIn(text, self.assemble(text, ("EXPLICIT", "Topic:", "(Note) One", "(Note) Two")))
+
+    def test_inline_connector_keeps_list_without_preceding_opposite_operation(self):
+        text = "A refund is due unless:\n(i) returned; or\n(ii) lost; or\n(iii) damaged."
+        claims = [("CONTRARY", child, "unless:") for child in ("(i) returned; or", "(ii) lost; or")]
+        quotes = self.assemble(text, ("EXPLICIT", "A refund is due"), *claims)
+        self.assertIn(text[text.index("unless:"):], quotes)
+        self.assertNotIn(text, quotes)

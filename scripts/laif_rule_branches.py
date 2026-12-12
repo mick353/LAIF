@@ -14,7 +14,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v8"
+PROTOCOL = "checked-rule-branches-v9"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -105,6 +105,26 @@ def accepted_reading(proposals, checks, items, passage, source, spans):
     return reconciled.reconcile_checked(reading, reading)
 
 
+def coverage_batches(found, nominations, items, passage, source, spans):
+    """When a nomination group fills, inspect remaining substantive items in bounded batches."""
+    if not any(len(found[key]) == limit for key, limit in inventory.GROUPS.items()):
+        return
+    seen = {row["witness"]["segment"] for row in nominations.values()}
+    batch = {}
+    for item in items:
+        n, words = item["n"], item["text"]
+        if n in seen or not any(c.isspace() for c in words.strip()) and len(words.strip()) < 8:
+            continue
+        witness = cases.source_witness(n, words, "EXPLICIT", passage, source, spans)
+        if witness:
+            batch[f"item_{n}"] = {"witness": witness, "citation_items": [n], "inventory_groups": []}
+        if len(batch) == 5:
+            yield batch
+            batch = {}
+    if batch:
+        yield batch
+
+
 def check_request(system, data, selected, proof_fields):
     nominated = {key: {"item": row["witness"]["segment"], "words": row["witness"]["exact_quote"],
                        "citations": row["citation_items"]} for key, row in selected.items()}
@@ -152,23 +172,34 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     context, gaps = effects.source_context(text, passage, source, spans)
     data = {"function": function["function"], "scope": CASE_SCOPES.get(component, scope), "source": items,
             "governing_source": context, "unresolved_references": gaps}
+    if component == "Q1.0":
+        data["scope"] += (
+            " Track the exact protective prerequisite, including when it must be met. If the source expressly "
+            "waives that prerequisite for a class before an act, it is removed for that case even if another "
+            "safeguard applies afterwards. Conditions on using a waiver are not separate grants of the waived "
+            "protection. Do not infer a waiver from a mere change of procedure.")
     index = {"type": "integer", "enum": [item["n"] for item in items]}
     citations = {"type": "array", "items": index, "maxItems": reconciled.MAX_CITATIONS}
     extraction = inventory.request(items, context, index, citations)
     found, tokens = reconciled.read_answer(backend, extraction)
     nominations = inventory.nominations(found, passage, source, spans)
-    proposals, findings, checks, corroboration, requests, usage = {}, {}, {}, {}, [extraction], [tokens]
-    if nominations:
+    requests, usage = [extraction], [tokens]
+    batches = list(coverage_batches(found, nominations, items, passage, source, spans))
+    all_findings, all_checks, all_proposals = {}, {}, {}
+    for batch in [nominations, *batches]:
+        if not batch:
+            continue
+        checks, corroboration = {}, {}
         proof_fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
                                             "entailed": {"type": "boolean"}, "description": cases.text_field(330),
                                             "citations": citations})
-        audit = check_request(VERIFY, data, nominations, proof_fields)
+        audit = check_request(VERIFY, data, batch, proof_fields)
         findings, proof_tokens = reconciled.read_answer(backend, audit)
         requests.append(audit)
         usage.append(proof_tokens)
-        proposals = directional_proposals(nominations, findings, len(items))
+        proposals = directional_proposals(batch, findings, len(items))
         if proposals:
-            selected = {key: nominations[key] for key in proposals}
+            selected = {key: batch[key] for key in proposals}
             corroboration_fields = cases.object_fields({name: field for name, field in proof_fields["properties"].items()
                                                         if name != "entailed"})
             proof = check_request(CORROBORATE, data, selected, corroboration_fields)
@@ -176,7 +207,10 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             checks = {key: {**row, "entailed": row["effect"] in linked.EFFECTS} for key, row in corroboration.items()}
             requests.append(proof)
             usage.append(check_tokens)
-    checked = accepted_reading(proposals, checks, items, passage, source, spans)
+        all_findings.update(findings)
+        all_checks.update(checks)
+        all_proposals.update(proposals)
+    checked = accepted_reading(all_proposals, all_checks, items, passage, source, spans)
     reading = printed.complete(merge(checked, earlier["reading"]), passage, source)
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
@@ -190,5 +224,6 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
     return {**earlier, "reading": reading, "method": method,
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"inventory": nominations, "findings": findings, "checks": corroboration,
+            "branch_verification": {"inventory": nominations, "coverage_batches": batches,
+                                    "findings": all_findings, "checks": all_checks,
                                     "lead_evidence_rejected": source_error}}

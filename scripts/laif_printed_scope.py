@@ -92,7 +92,12 @@ def _linked_runs(text, covered, spans, left, right):
     for match in re.finditer(r"(?m)^[^\n]+[—:：][ \t]*\n", text):
         a, b = match.span()
         if not any(x <= a and b - 1 <= y for x, y in spans):
-            continue
+            # An inline list may start with a separately quoted qualifying connector.
+            starts = [x for x, y in spans if a < x < b and y == b - 1
+                      and _CONNECTOR.fullmatch(text[x:y].strip())]
+            if not starts:
+                continue
+            a = min(starts)
         end = _list_end(text, b, covered)
         if end and a <= left < right <= end:
             yield a, end

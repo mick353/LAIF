@@ -84,3 +84,21 @@ class RuleBranchTests(unittest.TestCase):
             result, reason = branches.initial_reading("source", "Q1.0", Mock(), 1, 2, span=None)
         self.assertEqual(result, {"reading": {}})
         self.assertIn("invalid proof", reason)
+
+    def test_full_group_checks_unselected_items_once_in_bounded_batches(self):
+        phrases = [f"Clause {n} applies." for n in range(14)]
+        passage = "\n".join(phrases)
+        items = [{"n": n, "text": text} for n, text in enumerate(phrases, 1)]
+        spans = [(passage.index(text), passage.index(text) + len(text)) for text in phrases]
+        found = {key: [] for key in branches.inventory.GROUPS}
+        nominations = {"case_1": {"witness": {"segment": 2}}}
+
+        def batches():
+            return list(branches.coverage_batches(found, nominations, items, passage, self.source, spans))
+
+        self.assertEqual(batches(), [])
+        found["operative_rules"] = [{}] * branches.inventory.GROUPS["operative_rules"]
+        groups = batches()
+        self.assertEqual([len(g) for g in groups], [5, 5, 3])
+        self.assertEqual([r["witness"]["segment"] for g in groups for r in g.values()],
+                         [n for n in range(1, 15) if n != 2])
