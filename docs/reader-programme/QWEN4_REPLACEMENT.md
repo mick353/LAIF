@@ -1,5 +1,148 @@
 # Qwen4 PC reader replacement
 
+## Broader source coverage and window checks
+
+On 12 previously unseen sections from 12 instruments across four jurisdictions and nine criteria, the local workstation standard and `checked-rule-branches-v8` at `5f06454` used the same isolated 35B on b12977, low thinking, temperature 0, seed 42. Both readers replayed exactly. The two AI annotators agreed on 12/12 labels. The registered marks apply to this diagnostic only. No independent human validation is claimed.
+
+| Measure | Standard | Candidate v8 | Diagnostic target |
+|---|---:|---:|---:|
+| Correct decisions | 7/12 | 9/12 | Descriptive |
+| Decisive recall | 4/9 | 6/9 | ≥90% |
+| Wrong firm | 4/8 | 1/7 | ≤2% |
+| Not stated precision | 3/4 | 3/4 | ≥95% |
+| Complete decisive evidence | 1/9 | 3/9 | ≥90% |
+| Exact quotations | 19/19 | 99/99 | 100% |
+| Review | 0/12 | 1/12 | ≤10% |
+| Unavailable | 0/12 | 0/12 | 0% |
+
+Candidate accuracy was 75% (95% Wilson interval 47–91%). Complete evidence was 33% (12–65%). Only one of three mixed cases had both the right decision and complete citations. Removing printed context reduced complete coverage to 1/9. The extra links added no substantive characters outside the union of the annotators' spans on the annotated sides. This checks only the added links. Exactness does not measure relevance or completeness.
+
+The candidate recognised a bounded inspection exemption where standard reversed the direction. It referred a consent waiver for review because overlapping wording was attributed opposing effects. It missed a conditional waiver of a prerequisite and omitted scrutiny by a separate authority. In that passage the source inventory spent its three operative slots on the first two items, leaving the later decision unexamined by the branch checks.
+
+The same revision separately preserved all 15 decisive evidence sets in 19 previously disclosed readings using archived model responses. Regression tests reproduce two long-document faults. Aggregation now keeps distinct operation offsets inside the same quotation and sends partially overlapping opposite operations to review. The printed list logic follows consecutive Roman numerals and separate marker lines, stopping on a numbering or indentation change.
+
+Intake `18f476263ff06114513fa80c25cab68b25e5693a05e469a3f309dc871e59b6ef`, registration `1f3acc9267096a50db36a639a0ab1dc784ae3db508925bc38250ca7811111a46`, reference `1ef438695896b8739972075c7e5af4bd8312ae2ea295c0fba1660fb40445b4c7`, paired predictions `b256f18c7e1553f5b0da9ae2761b10a326f018b55d893117fd0757743b0a81c8`.
+
+### Follow-up on disclosed text
+
+Revision `261f205` checks remaining source items in batches of up to five whenever any nomination category fills. Each new proposal requires both directional verification and corroboration, with the item itself cited. This can increase inference time. Items without whitespace shorter than eight characters are skipped in this supplemental pass. This heuristic can miss short substantive clauses. The revision also distinguishes a waiver of a prerequisite from conditions on that waiver and retains an inline list connector separately from the preceding operation. It matched 10/12 with 5/9 fully evidenced and all three mixed cases complete. The original comparison archived 97 model calls. The follow-up required 24 more. Seal `673ba52b97fd0a20fa662bfad9390e7f17e9c28c68af9613164ec7d7fc310ad2`.
+
+The added checks reached the later scrutiny clause but treated its reviewer as the only possible subject of review. Revision `edf690d` asks first who made the governing decision and then who independently examines it. The corrected finding includes the reasons, consultation and decision. All 12 readings replayed. On disclosed data it matched 11/12, with no wrong firm decisions among eight, 3/3 correct unresolved decisions, 107/107 exact quotations and all three mixed cases fully evidenced. Decisive recall 8/9 and complete evidence 6/9 both missed the 90% diagnostic marks. Neither this development result nor the earlier fresh result qualifies the candidate. Seal `9ea30eb1f2728b9954fe21db0269238d2c68d1601074a0d207cab223f73c43dd`.
+
+Three gaps remain in this set. The consent waiver still triggers review. The consumer protection ruling omits the condition governing a choice of law. The standing permission ruling omits mandatory conditions. Additional checks saw those provisions but did not establish a separate operative effect. The next step is to distinguish text that qualifies an accepted operation from a separate effect, then verify exact coverage and excess context on unseen sources. Preserve the original reference spans and review on unresolved conflicts.
+
+The full gate at edf690d ran 1,122 tests with two skips and no failures. Existing generated assessment content was unchanged. An additional disclosed negative control (L05) remained unresolved as expected. During the subsequent controls a separate workload loaded on the GPU and free system memory fell below 150 MiB. The LAIF worker was stopped and its model unloaded. S03, S08, R02 and R05 have no completed v10 control result. Resume those four from saved calls when the GPU is free. The two completed 12-case sets above were already sealed.
+
+## Preserving governing wording
+
+Revision `450d1b7` adds printed scope to the benchmark reader. It leaves each operative claim intact. New context links identify that claim and carry the exact continuous source text, selection-relative line translated to the source line, absolute character offsets and a SHA-256 digest. The reader can join adjacent evidence for the same operation across whitespace, recover a leading qualification, and link siblings sharing both a governing head and a trailing condition. A list requires an operative heading and evidence covering the starts of the first two children. Following the printed sequence avoids a fixed item limit. A blank line, change of marker family, numbering break or opposing verified operation limits expansion. The paired benchmark also preserves links to surviving operations across multiple reading windows.
+
+This is a structural aid. It cannot prove the legal meaning of each item, recover missing source pages, or infer an exhaustive list from a clipped selection. Nested lists, unrecognised punctuation and lists split between windows can still lose context. Joining whitespace restores the original characters in the receipt. The strict scorer is unchanged.
+
+On the eight disclosed follow-up passages, offline replay preserved all requests, decisions and operative witnesses. Complete evidence rose from 2/6 to 6/6 decisive findings with 50/50 exact quotations. Two gaps contained line breaks only. One omitted the introductory qualification. The last omitted five of eight supplied exclusions. The reconstructed continuous citation now covers offsets [1107,1461) of that selection. Replay seal `e5372ee77fcbe1da35479de3f742eac61f70ab796760aac8949d57b8e3dc8f93`. The 240 generated layout permutations exercise structure only.
+
+### Fresh paired diagnostic
+
+The standard workstation profile and candidate used the same isolated 35B, b12977, low thinking, temperature 0 and seed 42. Eight new sections from eight instruments covered six criteria across four jurisdictions. Two AI annotators agreed on 8/8 labels before adjudication. This is a short diagnostic with no registered promotion marks. It cannot establish general accuracy or replace independent human review.
+
+Intake `2922da4ebc3485c75825ee5a83fad349d4948aeb5fab0c2f2ae2fefe6f4fd489`, reference `6391148f79aa25f6e3f68270757b4b007e0b69ded9d23d6939b20ce13729b6d1`.
+
+| Frozen reader | Correct decisions | Wrong firm | Complete decisive evidence | Mixed fully evidenced | Exact quotes | Unavailable |
+|---|---:|---:|---:|---:|---:|---:|
+| Workstation standard | 3/8 | 2/3 | 0/6 | 0/2 | 5/5 | 1/8 |
+| Rule branches v6 | 7/8 | 0/5 | 2/6 | 1/2 | 61/61 | 1/8 |
+| Same v6 decisions with new printed context removed | 7/8 | 0/5 | 2/6 | 1/2 | 53/53 | 1/8 |
+
+Paired prediction seal `71859c0a38806f5ad146709df06a133c61ebfcbc81692d440eff520ba6af99b8`. Every reading replayed. The extra context had no effect on strict completeness on these fresh cases. The decision difference reflects the full experimental reader. Both readers correctly left two cases unresolved. The standard reader rejected a missing direction. The candidate recovered it and separately rejected three empty verifier descriptions on another mixed case.
+
+### After disclosure
+
+Revision `c7617da` links list children that cite a shared governing heading, even where the heading itself carries no operation. It also checks a narrowly bounded reverse reference. Two consecutive numbered subsections must explicitly refer to the same already cited preceding subsection. Numbering must be unique and consecutive, the lead already covered and the later subsection cited. An invalid preliminary proof is discarded before continuing with a separate verified reading and new branch checks. Source failures still propagate.
+
+The follow-up used the same 60 saved requests and three additional calls. It recovered the missing condition, the last item of a required list, and the whitespace between five listed purposes. It recovered both directions in the previously unavailable case. Decisions were 8/8, complete evidence 6/6, mixed complete 2/2, and quotations 78/78 exact. This is development evidence after disclosure. Seal `9dd79a4f5f412c6ffc6af43f9811deccb4fc9721609d0bc065f7ca42f082bf2a`. The previous eight-case development set retained 8/8 decisions and 6/6 complete evidence with 49/49 exact quotations, seal `59bc55dfc9dc908ccead6f450c828d09e0da108c6c8228a4fefc9c750acf6eea`.
+
+### Subsequent blind transfer
+
+With `c7617da` fixed, both the standard and experimental readers matched all three additional unseen judgments and covered every required span, including both sides of one mixed rule. Standard had 7/7 exact quotes and the candidate 35/35. These counts include overlapping excerpts. Removing just the new context links reduced candidate coverage to 2/3. The difference was a layout gap in a nested notice condition. The two AI annotators agreed on 3/3 decisions. All predictions replayed. Intake `686ed37476944c2f8a1bbaab041c1340f88e3093bf49bba6b0666304e96f47f5`, reference `b2e50300d0daff73344a529bb1e8425c9a0c24e4808b28482e2ce4fd6c094326`, paired predictions `62ce9681e17d89c853ff233d74820071e60ce1d0140cf35b92e80c6b7da84a1b`.
+
+No unresolved predictions occurred, so their precision cannot be estimated. With three cases and all three correct, the 95% Wilson interval for accuracy is approximately 44% to 100%. No default change. A broader sealed qualification and dedicated semantic review remain outstanding. The final local gate ran 1,112 tests with two skips and no failures. Generated assessment content was unchanged.
+
+## Rule scope and approval gates
+
+The `checked-rule-branches` benchmark profile inventories operative wording, class exclusions and approval prerequisites before applying a criterion. Each nomination is bound to an exact phrase in a numbered source item. Two checks independently classify the effect at the phrase and identify its governing text. The final check records a single source-supported effect. Earlier versions could give a decisive effect and a conflicting sufficiency flag in the same answer.
+
+For independent scrutiny, the profile separates the originator of the governing act from the reviewing or approving body. For challenges, it checks the right separately for each expressly covered or excluded class. It keeps ordinary procedure and merits requirements as conditions of the established route. Two opposing effects in one sentence require separate operative words and may share governing context. The profile preserves earlier independently checked cases and requires review where opposing operative words overlap.
+
+On eight **disclosed development passages**, including the three misses from the previous 14-case trial, revision `80452c0` matched all eight decisions. The earlier reconciled profile matched five. The new revision recovered both sides of an appeal standing rule and a scrutiny exemption and recognised a mandatory approval gate. Seven of eight cases had complete annotated evidence under the existing strict scorer, versus four for the earlier profile. All 50 quotations were exact. Both arms replayed. Development seal `6fba1cceaeb8a7ededb3a071ee21927fa749057303a6d79ea0eff24a92057aff`.
+
+The same revision then read eight new official sections across four jurisdictions and six components. Two agent annotators agreed on seven before adjudication. All 24 predictions replayed before scoring. The frozen rule-branch reader matched 6/8 decisions, equal to the workstation standard and below the earlier reconciled profile's 7/8. It made one wrong firm finding out of six and matched both the affected decision and all annotated evidence in two of six decisive judgments. All 38 citations were exact. A separate whitespace audit raised complete evidence to four of six. The outcome does not satisfy promotion. Intake `f0eebb998f9d3a52967fa89faa55918c03433df8e7a4eecd0a0956640856ba82`, predictions `ba33c20eff5cc46cac8a1566b8a5ec75a4ecabc429b541af976ff014e0c35895`, reference `0fe3f4597dba28699ad2566bc9095a03c110571e28d62e42715c6c2ce8c0ba46`.
+
+All three readers were unavailable on one mixed provision because the first model response omitted a required evidence direction. The rule-branch reader also misread a grant of general litigation capacity as an established route against a governing actor's decision, although the challenged decision-maker was unspecified. The follow-up treats a rejected lead as discarded evidence and continues independent checks. Its challenge criterion requires an identified governing role on the decision-making side. Evidence from the same disclosed cases is follow-up development evidence.
+
+The follow-up at `750c4b6` resolved both decision failures when rerun after disclosure. It correctly withheld a finding on the capacity clause and recovered both directions on the previously unavailable scrutiny provision. The eight decisions all matched, with 43/43 exact quotations. Strict complete evidence remained at 2/6 decisive cases and reached 4/6 when joining whitespace-only gaps. In the recovered mixed oversight decision the citations omitted part of the excluded class list. Two disclosed controls confirmed that the stricter scope still recognises a documented challenge and the recovered mixed standing rule. Follow-up prediction seal `7dd206f23ccf21d8bb7bdae68624648d49058b03e22dcf88ba317aa28e788551`, challenge controls `58da0d099b1c8cd1cf53c835f5241a9d2878b8c0446a3ac340eabc93156bd572`.
+
+The full local software gate passed on the blind revision `80452c0` and follow-up `750c4b6`. The follow-up ran 1,102 tests, including two skips. Existing generated assessment report content passed the unchanged-content check.
+
+## Source-coordinate reconciliation
+
+The experimental `reconciled-provisions` benchmark profile gathers exact source leads from both earlier readers. The case inventory returns numbered operative items and governing conditions. A separate model call sees the source and item identifiers and reconstructs the legal effect without the proposed finding or explanation. A newly discovered finding requires agreement between the two calls and an exact operative anchor. LAIF extracts quotations directly from the source. It attaches local references when the printed path can be resolved uniquely, including any named provision's list branches. Separately checked operations survive an omission in the case inventory. Opposing claims on overlapping operative words are held for review.
+
+The design treats citation exactness and coverage as distinct checks and allows proof to span several provisions. Exception scope and discontinuous evidence are documented challenges in [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/). [ALCE](https://aclanthology.org/2023.emnlp-main.398/) evaluates citation correctness and completeness separately.
+
+The frozen diagnostic used the same local Qwen4 35B with low thinking, llama.cpp b12977, temperature 0 and seed 42. It contained 14 judgments from 14 previously unused official sections across five jurisdictions and nine components. Two agent annotators independently agreed on all 14. All 42 predictions replayed exactly before scoring. The registration defines a diagnostic and has no promotion marks. The final column uses the same model calls with a post-disclosure reconciliation of their checked findings. It supplies development evidence.
+
+| Measure | Workstation standard | Previous verified | Frozen case reconstruction | Checked findings combined, development replay |
+|---|---:|---:|---:|---:|
+| Correct decisions | 7/14 | 10/14 | 9/14 | 11/14 |
+| Correct decisive decisions | 5/12 | 8/12 | 7/12 | 9/12 |
+| Incorrect firm findings | 2/7 | 1/9 | 1/8 | 1/10 |
+| Decisive findings with all annotated evidence | 4/12 | 7/12 | 6/12 | 8/12 |
+| Exact quotations | 12/12 | 32/32 | 32/32 | 44/44 |
+
+The fresh run recovered a representative evacuation demonstration and an independent statutory audit. The combined replay also preserved a discretionary exclusion and an available court review. Three judgments still fail. The reader missed a standing restriction alongside an appeal right, missed the exclusion from parliamentary scrutiny, and failed to recognise an independent board's mandatory approval of another regulator's practising fee. It returned one correct mixed decision out of three. The strict scorer counted none of the mixed citations as complete. The separate whitespace-only audit recovered one without filling any omitted substantive wording.
+
+On the 12 disclosed development sections, the final combined replay returned 12/12 correct decisions and 46/46 exact quotations, with 8/10 complete evidence under the strict scorer and 10/10 after joining whitespace-only gaps. The latter diagnostic does not change sealed scores. A source-reference repair recovered the text defining which parties could raise a cited protection, including both alternative triggers.
+
+Frozen decision code `3315c97`. Final combined code `49062a8`. Fresh prediction seal `39f7d19413c9c587f2a50510c9d9266c1f2682f0377f4289999183bb14196937`. Reference packet `815a78d5d7575be223fb2b708fe882a50243b60ca6713bdd573ac18b2ceea285`. Combined replay seal `59fd445deea63a1a911d3220913b043af0dc258a599e1e4c030dd7090e7f41d2`.
+
+The full local software gate passed on `49062a8`. The unittest run reported 1,097 tests, including two skips. Existing generated assessment reports passed the unchanged-content check.
+
+The workstation standard remains the default. The three disclosed errors are development cases. Any promotion requires a new sealed intake and application of the registered D1 requirements.
+
+## Fresh check of complete provision evidence
+
+One bounded diagnostic compared the workstation standard, the previous checked reader in `7f2093d`, and the complete-evidence trial in `d3b386d` on the same pinned 35B. The new packet contained 12 unseen official sections across five jurisdictions and nine components. The two annotators agreed on 11 of 12 before adjudication. All 36 predictions replayed from sealed calls. The same evaluation included attributed governing-context citations from every profile where available.
+
+| Measure | PC standard | Previous checked | Complete-evidence trial |
+|---|---:|---:|---:|
+| Correct decisions | 10/12 | 11/12 | 9/12 |
+| Incorrect firm findings | 1/9 | 0/9 | 1/8 |
+| Decisive judgments with all annotated evidence | 8/10 | 6/10 | 3/10 |
+| Mixed judgments with both sides fully supported | 2/2 | 1/2 | 0/2 |
+| Exact quotations | 17/17 | 33/33 | 41/41 |
+
+The trial produced additional exact quotations and covered less of the evidence required to establish the findings. In one case, a separate power to determine a matter was placed under removals even though the verifier's explanation expressly said the power to reverse or modify a prior decision was not withheld. Two other cases were held for missing scope despite sufficient affirmative wording in the supplied text. The previous checked profile reduced wrong firm answers on this packet, but the standard supplied fuller evidence and covered both sides of both mixed judgments. The standard remains the workstation default.
+
+The trial implementation is preserved at `d3b386d61dcc956bcc979cd8f694cba9c03e8fa9` and excluded from the selectable profiles in this draft. Its full local gate passed 1,090 tests with two Windows symlink skips. The prediction seal is `8c208abdb2c501b3bb1b04590d5ab767c007c12d0f816c4e29872d7fc2bc99dc`. The independent score receipt is `948497e5271fa65102186f7d6f278f3b5284035f5a52dba3895558ab4b009c26`.
+
+## Same-model verification diagnostic
+
+The current 35B standard reader and revision `886093b` of `checked-verified-provisions` each read 14 sealed diagnostic judgments on the pinned local 35B with low thinking. The preserved judgments came from 14 source sections across five jurisdictions and eight components. The two agent annotators agreed on all 14 before scoring. All 28 predictions replayed from sealed calls. The diagnostic was a reading comparison with no registered promotion marks.
+
+| Measure | Standard 35B | Verified provisions v1 |
+|---|---:|---:|
+| Correct decisions | 10/14 | 11/14 |
+| Correct decisive judgments | 7/11 | 8/11 |
+| Incorrect firm findings | 1/8 | 1/9 |
+| Fully grounded decisive judgments | 7/11 | 6/11 |
+| Exact quotations | 10/10 | 14/14 |
+
+The verified reader recovered a genuine exclusion from a protection. It still missed the withdrawal of access in a passage that expressly grants access and then provides release exceptions. The decision labels improved by one, while one fewer decisive judgment had full cited evidence. The new method also missed a required test on a representative operational route and an independent approval gate.
+
+The follow-up revision numbers an introductory exception and the governing clause separately. Adjacent exception wording is sent to the verifier as its own candidate. The verifier decides whether the exception changes delivery or withdraws the function altogether. Exact citations preserve indicated list connectives. A disclosed release case and protective-refusal case retained both directions. A fresh procedural condition retained the grant and a fresh release exception retained both the grant and the exclusion. All four receipts replayed exactly. These are targeted checks on the follow-up, separate from the blind comparison. The workstation standard remains the default.
+
+The diagnostic prediction seal is `9539cacfee51707aa43a7d854ac500188ad6949b9d2073c3151bb008e69b1699`. The score receipt SHA-256 is `d60ffc514f58036ab28bd2eaa3768da104f2a50d41e36865b8547447fb3d36ec`. The local evidence directory retains the exact blinded inputs, author and review labels, predictions, and targeted regression receipts.
+
 ## Source-effect candidate qualification
 
 The optional `checked-source-effects` reader verifies new proposals against the original words. It joins a list introduction and its object before deciding whether a provision is operative, checks the exact governing text where it can be located, and flags a material reference when the text needed to follow it is missing. It checks whether a proposed exclusion is a distinct restriction or the ordinary rule that accompanies an allowed exception.

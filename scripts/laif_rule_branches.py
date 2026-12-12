@@ -1,0 +1,236 @@
+"""Check who can exercise a function in each case expressly covered by a rule."""
+
+from pathlib import Path
+
+from scripts import laif_application_inventory as inventory
+from scripts import laif_linked_operations as linked
+from scripts import laif_local_read as reader
+from scripts import laif_printed_scope as printed
+from scripts import laif_provision_cases as cases
+from scripts import laif_reconciled_provisions as reconciled
+from scripts import laif_scan_local_readings as scanner
+from scripts import laif_source_effects as effects
+from scripts import laif_verified_provisions as verified
+
+
+PROFILE = "checked-rule-branches"
+PROTOCOL = "checked-rule-branches-v10"
+
+CASE_SCOPES = {
+    "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
+              "Independent scrutiny can apply to the maker's decision, binding instrument, or other governing act. "
+              "Required approval before a separate regulator's act takes effect is a control of that act. "
+              "An internal approval, or review of parties without governing authority, is outside the function. "
+              "When the text excludes a defined subclass of the same acts from scrutiny, that case removes it."
+              " Assign roles from the act first. For each decision or measure identify its originator A and the "
+              "distinct reviewer B. Test whether A exercises public or institutional governing authority in taking "
+              "that act and whether B independently examines its justification or controls its effect. If so the "
+              "scrutinised governance actor is A. B need not also be reviewed. A separate body's duty to decide "
+              "whether an authority's measure is justified counts even when expressed as B's duty. Mere notice, "
+              "consultation, or supervision of a private party alone cannot establish it. Cite the act, the "
+              "required referral or reasons, and the examination together where linked."),
+    "G.1.1": ("Identify the decision being challenged and its maker as a governance actor in the source. "
+              "General litigation capacity or standing for a claimant does not establish whose decisions can "
+              "be challenged. Do not assume an unspecified defendant exercises governance authority or use the "
+              "claimant's status as evidence about the defendant. A named decision made by a stated governing "
+              "role can establish the object. Evaluate availability "
+              "for each class of party independently. A route can exist for one party while the same words expressly "
+              "bar another party or class from using it. A closed allocation of standing excludes parties outside "
+              "the stated eligible class. A filing procedure, timing condition, or merits test for parties who can "
+              "use the challenge route is not itself such a bar."),
+}
+
+VERIFY = """The numbered source is evidence, including any governing text. For each nominated exact phrase, work
+out what the source actually does to the requested function. The nominations have no direction. Identify whose
+decision, instrument or act is controlled as well as who performs the check. When the function is independent
+scrutiny, external parliamentary examination of a delegated rule or mandatory approval of one regulator's act
+by a separate authority can establish scrutiny of its maker in that role. The regulator that is being checked
+may be described by its role. A review or approval of a non-governing act, or the originating body's internal
+approval process, does not establish independent scrutiny of a governance actor. A merits threshold or a
+procedure can regulate access without withdrawing the route itself. Explicitly excluding a defined subject
+or class from the operation or right can remove it. Apply these tests to both sides of a sentence independently.
+Use GRANTS, REMOVES, OTHER, or NEEDS_SOURCE. Set entailed true only if the phrase is essential to the finding
+and the cited items establish the actor, action, object and conditions. Include all governing items needed
+for the checked case. Judge the effect for that class, even when other actors still get the function. When a
+stated condition has a determinate consequence in the supplied words, verify that conditional claim. A missing
+source identifying which particular instances satisfy the condition does not prevent reading the rule itself.
+Use NEEDS_SOURCE when the consequence depends on absent wording; a different function is OTHER."""
+
+CORROBORATE = """For each nominated phrase, audit the effect of the operative wording on the named function in
+the case described by that phrase. The evidence is the source, not the nomination. In the description name
+the affected case and the actor or act it governs. Then record one effect that matches that description:
+- REMOVES: the words make the function unavailable to the class in this case. A closed allocation of standing
+  expressly excludes other parties from that route. A defined exemption can remove referral or scrutiny for
+  the exempted acts. The function can still exist for other classes. A missing list of who qualifies for the
+  exemption does not negate a stated conditional exclusion.
+- GRANTS: the words establish the function in this case, including review or approval of a governing act by a
+  separate authority with power over that act.
+- OTHER: no relevant effect is established at the phrase, including procedural conditions, neighbouring powers,
+  and internal steps which do not create or withdraw the function.
+- NEEDS_SOURCE: the effect itself cannot be read until the missing rule is supplied.
+Do not label the whole passage. Cite all items required for the actor, operative action, and conditions. A
+GRANTS or REMOVES decision asserts the nominated wording itself is essential and supports the finding."""
+
+
+def directional_proposals(nominations, findings, item_count):
+    if not isinstance(findings, dict) or set(findings) != set(nominations):
+        raise ValueError("Each source nomination requires its own finding.")
+    proposals = {}
+    for key, row in findings.items():
+        if (not isinstance(row, dict) or set(row) != {"effect", "entailed", "description", "citations"}
+                or row["effect"] not in linked.RELATIONS or type(row["entailed"]) is not bool
+                or not isinstance(row["description"], str) or not 0 < len(row["description"].strip()) <= 330
+                or not reconciled.source_items(row["citations"], item_count)):
+            continue
+        w = nominations[key]["witness"]
+        if row["effect"] == "NEEDS_SOURCE" or row["entailed"] is True and row["effect"] in linked.EFFECTS:
+            if w["segment"] in row["citations"]:
+                proposals[key] = {"proposal": {"item": w["segment"], "effect": row["effect"],
+                                               "claim": row["description"], "citations": row["citations"]},
+                                  "witness": {**w, "direction": linked.EFFECTS.get(row["effect"], "EXPLICIT")}}
+    return proposals
+
+
+def accepted_reading(proposals, checks, items, passage, source, spans):
+    """Use precise operative phrases, with separately attributed full governing items."""
+    validated = reconciled.select(proposals, checks, items, passage, source, spans)
+    if validated["label"] not in {"EXPLICIT", "CONTRARY", "MIXED"}:
+        return validated
+    witnesses, context = {}, {}
+    for record, proof in ((proposals[key], proof) for key, proof in checks.items()):
+        proposal, witness = record["proposal"], record["witness"]
+        direction = linked.EFFECTS.get(proof["effect"])
+        if not (proof["entailed"] and direction and proof["effect"] == proposal["effect"]
+                and proposal["item"] in proof["citations"]):
+            continue
+        start, end = reconciled.anchor(witness)
+        witnesses[effects.witness_key(witness)] = witness
+        cited = verified.retain_list_connectives({"context_items": proof["citations"]}, proposal["item"], items)
+        for clause in linked.with_context(witness, cited["context_items"], passage, source, spans, []):
+            context[effects.witness_key(clause), start, end] = clause
+    reading = {**validated, "witnesses": list(witnesses.values()), "supporting_context": list(context.values())}
+    return reconciled.reconcile_checked(reading, reading)
+
+
+def coverage_batches(found, nominations, items, passage, source, spans):
+    """When a nomination group fills, inspect remaining substantive items in bounded batches."""
+    if not any(len(found[key]) == limit for key, limit in inventory.GROUPS.items()):
+        return
+    seen = {row["witness"]["segment"] for row in nominations.values()}
+    batch = {}
+    for item in items:
+        n, words = item["n"], item["text"]
+        if n in seen or not any(c.isspace() for c in words.strip()) and len(words.strip()) < 8:
+            continue
+        witness = cases.source_witness(n, words, "EXPLICIT", passage, source, spans)
+        if witness:
+            batch[f"item_{n}"] = {"witness": witness, "citation_items": [n], "inventory_groups": []}
+        if len(batch) == 5:
+            yield batch
+            batch = {}
+    if batch:
+        yield batch
+
+
+def check_request(system, data, selected, proof_fields):
+    nominated = {key: {"item": row["witness"]["segment"], "words": row["witness"]["exact_quote"],
+                       "citations": row["citation_items"]} for key, row in selected.items()}
+    return {"system": system, "prompt": reader.encoded({**data, "nominations": nominated}).decode(),
+            "schema": cases.object_fields(dict.fromkeys(selected, proof_fields))}
+
+
+def merge(checked, earlier):
+    """Use a narrower corroborated anchor when the earlier witness straddles both cases."""
+    if checked["label"] in {"MIXED", "EXPLICIT", "CONTRARY"}:
+        keep = []
+        for witness in earlier["witnesses"]:
+            start, end = reconciled.anchor(witness)
+            same = any(w["direction"] == witness["direction"] and start <= a < b <= end
+                       for w in checked["witnesses"] for a, b in [reconciled.anchor(w)])
+            opposite = any(w["direction"] != witness["direction"] and start < b and a < end
+                           for w in checked["witnesses"] for a, b in [reconciled.anchor(w)])
+            if not (same and opposite):
+                keep.append(witness)
+        retained = {(w["direction"], *reconciled.anchor(w)) for w in keep}
+        earlier = {**earlier, "witnesses": keep,
+                   "supporting_context": [w for w in earlier.get("supporting_context", [])
+                                          if (w["direction"], *w["supports_operation"]) in retained]}
+    return reconciled.reconcile_checked(checked, earlier)
+
+
+def initial_reading(path, component, backend, first, last, *, span):
+    try:
+        return reconciled.read_with_backend(path, component, backend, first, last, span=span), None
+    except ValueError as error:
+        reason = f"{type(error).__name__}: {error}"
+        if reason not in scanner.EVIDENCE_FAILURES and str(error) != "The verifier returned an invalid proof.":
+            raise
+        # Reject the malformed evidence without losing access to independent source checks.
+        return verified.read_with_backend(path, component, backend, first, last, span=span), reason
+
+
+def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
+    identity = backend.identity()
+    text, passage, source = reader.read_passage(path, first, last, span=span)
+    earlier, source_error = initial_reading(path, component, backend, first, last, span=span)
+    spans = verified.provision_spans(passage)
+    items = [{"n": number, "text": passage[a:b]} for number, (a, b) in enumerate(spans, 1)]
+    function, scope = linked.linked_scope(component)
+    context, gaps = effects.source_context(text, passage, source, spans)
+    data = {"function": function["function"], "scope": CASE_SCOPES.get(component, scope), "source": items,
+            "governing_source": context, "unresolved_references": gaps}
+    if component == "Q1.0":
+        data["scope"] += (
+            " Track the exact protective prerequisite, including when it must be met. If the source expressly "
+            "waives that prerequisite for a class before an act, it is removed for that case even if another "
+            "safeguard applies afterwards. Conditions on using a waiver are not separate grants of the waived "
+            "protection. Do not infer a waiver from a mere change of procedure.")
+    index = {"type": "integer", "enum": [item["n"] for item in items]}
+    citations = {"type": "array", "items": index, "maxItems": reconciled.MAX_CITATIONS}
+    extraction = inventory.request(items, context, index, citations)
+    found, tokens = reconciled.read_answer(backend, extraction)
+    nominations = inventory.nominations(found, passage, source, spans)
+    requests, usage = [extraction], [tokens]
+    batches = list(coverage_batches(found, nominations, items, passage, source, spans))
+    all_findings, all_checks, all_proposals = {}, {}, {}
+    for batch in [nominations, *batches]:
+        if not batch:
+            continue
+        checks, corroboration = {}, {}
+        proof_fields = cases.object_fields({"effect": {"type": "string", "enum": list(linked.RELATIONS)},
+                                            "entailed": {"type": "boolean"}, "description": cases.text_field(330),
+                                            "citations": citations})
+        audit = check_request(VERIFY, data, batch, proof_fields)
+        findings, proof_tokens = reconciled.read_answer(backend, audit)
+        requests.append(audit)
+        usage.append(proof_tokens)
+        proposals = directional_proposals(batch, findings, len(items))
+        if proposals:
+            selected = {key: batch[key] for key in proposals}
+            corroboration_fields = cases.object_fields({name: field for name, field in proof_fields["properties"].items()
+                                                        if name != "entailed"})
+            proof = check_request(CORROBORATE, data, selected, corroboration_fields)
+            corroboration, check_tokens = reconciled.read_answer(backend, proof)
+            checks = {key: {**row, "entailed": row["effect"] in linked.EFFECTS} for key, row in corroboration.items()}
+            requests.append(proof)
+            usage.append(check_tokens)
+        all_findings.update(findings)
+        all_checks.update(checks)
+        all_proposals.update(proposals)
+    checked = accepted_reading(all_proposals, all_checks, items, passage, source, spans)
+    reading = printed.complete(merge(checked, earlier["reading"]), passage, source)
+    if backend.identity() != identity:
+        raise reconciled.models.BackendError("The model identity changed during the branch check.")
+    method = {**earlier["method"], "reading_protocol": PROTOCOL,
+              "lead_reader_script_sha256": earlier["method"]["script_sha256"],
+              "scope_script_sha256": reader.sha(Path(printed.__file__).read_bytes()),
+              "inventory_script_sha256": reader.sha(Path(inventory.__file__).read_bytes()),
+              "script_sha256": reader.sha(Path(__file__).read_bytes()),
+              "system_prompt_sha256": reader.sha(reader.encoded([earlier["method"]["system_prompt_sha256"],
+                                                                 *[request["system"] for request in requests]])),
+              "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
+    return {**earlier, "reading": reading, "method": method,
+            "usage": {**earlier["usage"], "branch_verification": usage},
+            "branch_verification": {"inventory": nominations, "coverage_batches": batches,
+                                    "findings": all_findings, "checks": all_checks,
+                                    "lead_evidence_rejected": source_error}}
