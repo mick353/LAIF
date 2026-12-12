@@ -12,7 +12,9 @@ The same revision then read eight new official sections across four jurisdiction
 
 All three readers were unavailable on one mixed provision because the first model response omitted a required evidence direction. The rule-branch reader also misread a grant of general litigation capacity as an established route against a governing actor's decision, although the challenged decision-maker was unspecified. The follow-up treats a rejected lead as discarded evidence and continues independent checks. Its challenge criterion requires an identified governing role on the decision-making side. Evidence from the same disclosed cases is follow-up development evidence.
 
-The full local software gate passed on the blind revision `80452c0` with 1,100 tests run, including two skips. Existing generated assessment report content passed the unchanged-content check.
+The follow-up at `750c4b6` resolved both decision failures when rerun after disclosure. It correctly withheld a finding on the capacity clause and recovered both directions on the previously unavailable scrutiny provision. The eight decisions all matched, with 43/43 exact quotations. Strict complete evidence remained at 2/6 decisive cases and reached 4/6 when joining whitespace-only gaps. In the recovered mixed oversight decision the citations omitted part of the excluded class list. Two disclosed controls confirmed that the stricter scope still recognises a documented challenge and the recovered mixed standing rule. Follow-up prediction seal `7dd206f23ccf21d8bb7bdae68624648d49058b03e22dcf88ba317aa28e788551`, challenge controls `58da0d099b1c8cd1cf53c835f5241a9d2878b8c0446a3ac340eabc93156bd572`.
+
+The full local software gate passed on the blind revision `80452c0` and follow-up `750c4b6`. The follow-up ran 1,102 tests, including two skips. Existing generated assessment report content passed the unchanged-content check.
 
 ## Source-coordinate reconciliation
 
