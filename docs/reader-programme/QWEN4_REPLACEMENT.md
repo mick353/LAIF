@@ -1,5 +1,47 @@
 # Qwen4 PC reader replacement
 
+## Short terms and evidence for each side
+
+13 December 2026, Codex, draft #248. Standard and checked-rule-branches-v16 at 73ebf65 ran on the isolated Qwen4 35B workstation profile, b12977, low thinking, seed 42, temperature zero. The new six-document diagnostic used two sections per jurisdiction (EU, UK and US), five functions and up to 1,804 UTF-8 bytes per passage. Three overlapping candidates were rejected before freezing. No 90-character normalized match was found in 477 earlier records across 27 local input inventories. This checks reuse within that inventory only.
+
+Two separately prepared AI annotations agreed on 6/6 decisions. No label adjudications were needed. The scoring packet preserves their evidence alternatives. The reference packet was sealed before the predictions. The annotators could share systematic errors. These purposively chosen passages cannot establish general performance or replace a separately registered qualification.
+
+Input freeze 6d1b1d68e603ae4d7fecd1f8a68f58bce05602197a1ff7ac3c9c291e05699495. Reference packet d4401cd6e862779f8c0c3945942a20b21cb5f38cdecdc31c27828bf286901cd5. Local evidence directory .local-evidence/transfer16b.
+
+### Changes tested in isolation
+
+Two synthetic regressions failed on v16. A substantive list entry shorter than eight characters could escape both dependency checks. A broad context quote for one side could also hide missing wording on the other side. V17 (4af34a3) checks short entries containing letters or numbers and considers the direction of an existing operation before treating its wording as covered. It requires agreement before linking a term, and refuses a new link that would contain an opposing anchor.
+
+The supplementary attribution audit checks the original receipt against its prediction, maps operative offsets back to source coordinates and reports missing ranges for each reference alternative. A citation covering an entire paragraph can still fail this check if the operation itself points elsewhere. An alphanumeric intersection is necessary for this diagnostic but cannot establish meaning. The registered scorer and pass marks are unchanged.
+
+V17 replayed all 26 earlier cases from saved model calls with the same decisions and quotations. All 21 annotated directions across the 15 decisive development findings intersected an operative anchor and had complete evidence. Five earlier single-author probes are excluded from that attribution count. The local gate against 42e89a2 ran 1,139 tests with two skips and zero failures. Generated reports matched Git after newline normalisation.
+
+### First readings and disclosed corrections
+
+| Six new real passages | Standard | V16 first reading | V18 after disclosure |
+|---|---:|---:|---:|
+| Decisions | 3/6 | 5/6 | 6/6 |
+| Decisive recall | 2/4 | 3/4 | 4/4 |
+| Complete decisive evidence | 1/4 | 3/4 | 4/4 |
+| Incorrect firm decisions | 3/5 | 1/4 | 0/4 |
+| Exact source quotes | 8/8 | 51/51 | 40/40 |
+
+Neither first reading passed. The v16 error in the twelve-entry exclusion list was a reversal of direction across one fallback batch. The two whole-passage checks agreed on the children, yet the reader treated five exclusions as withdrawals of the exception. The supplementary audit located gaps at [439,796) and [1003,1155). V17 reproduced the six results offline. Paired v16 seal d43090a45934eb8d7c8b6e004c57349d2603ca66760ee60622fdbf05ae2f7a66, v17 b6f6fd9643440a4bed554f064a365273e6d18234b7715f4093543fedd616921a.
+
+A separate two-item synthetic test of v17 retained every short list entry but dropped a permission. The corroboration had evaluated a short phrase without the conditions in the same sentence. One of two findings was complete. Target freeze 932741a69ab52f1cd5cec37931c3bfab189b50778e04e43ecde3f98bbf7b6ef8, predictions 50ccc91c3f923a9930ee50cd6de06f5c9af2820988f6fc48756d8ffc10f0428e.
+
+V18 (bac912e) uses the printed sequence, the original governing operation, both whole-source checks and a separate grammatical check of every child. It only overrides contradictions from whole-item fallback witnesses in that sequence. A failed inheritance check sends the conflict to review. The receipt retains the earlier reading. A second check can restore a rejected short phrase only when the first proposal and both role checks identify the missing operation, and checking the full item confirms that operation with its own qualifications. No document IDs or titles are used.
+
+After disclosure the new checks restored all twelve entries under one governing clause (source offsets [94,1804)) and recovered both sides of the synthetic permission. Both synthetic readings had complete evidence. V18 reused the earlier saved responses and issued new requests for new checks. Seals bc086a783cfbf05b5be05485433607d4b4473a3050e616ce10c02f939dcf6450 and a4bc77661fef245a6514650fc4a932ef0cdbcbc38cda2635214ec6335aad726e. The previous 26 cases also replayed unchanged in decisions and quotations.
+
+### New v18 probes after the fix
+
+Two new synthetic passages tested a conditional extension with three barred classes and a reasons requirement with two language choices. Both decisions and all required wording matched, with 16/16 exact quotations. Target freeze ed7e44a0c770a45988a5f5df6236c0ef7a7d79447d1e569b4c03319d59d2f1f6, predictions d5991284b732dff0bb6287847a0efc601958df915380a1f28863d9f19cbb8557.
+
+One new real passage tested the governing clause and all four exclusions in [UK SI 2013/3134 regulation 6(2), as made](https://www.legislation.gov.uk/uksi/2013/3134/regulation/6/made/data.xml). The test uses the historical text, with printed markers reconstructed from XML and internal whitespace normalized. Both readers identified the exclusions and covered the complete target, standard in one quotation and candidate in ten overlapping quotations. More quotations do not imply greater accuracy. Target freeze 18af13f08cb8d7eb080da8ecba8418629ce9f4cf7affa10b2417365fb569bfa8, paired predictions fa4789ad523a3deac0951c43611f339de84b843a2ece2dbe6297db38bbfa1355.
+
+These three targeted checks had single-author expectations fixed before inference. They cannot estimate general accuracy. V18 passed 44 focused tests and the local full gate against 42e89a2 (1,141 tests run, two skipped, zero failures). The default remains unchanged pending broader blind qualification and semantic review.
+
 ## Conditions, waivers and nested exceptions
 
 Codex, 13 December 2026 Canberra, draft #248. Local 35B on b12977 with the same workstation settings. Keep the standard profile. All new readings here are diagnostics outside the registered holdouts. All annotations are AI work. Different checks by one model can share the same mistake.
