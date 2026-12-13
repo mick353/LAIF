@@ -12,10 +12,11 @@ from scripts import laif_scan_local_readings as scanner
 from scripts import laif_scope_dependencies as dependencies
 from scripts import laif_source_effects as effects
 from scripts import laif_verified_provisions as verified
+from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v13"
+PROTOCOL = "checked-rule-branches-v14"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -71,6 +72,24 @@ the affected case and the actor or act it governs. Then record one effect that m
 - NEEDS_SOURCE: the effect itself cannot be read until the missing rule is supplied.
 Do not label the whole passage. Cite all items required for the actor, operative action, and conditions. A
 GRANTS or REMOVES decision asserts the nominated wording itself is essential and supports the finding."""
+
+
+def valid_descriptions(findings, rejected):
+    """Reject corrupted model explanations before they enter a receipt or a proof."""
+    if not isinstance(findings, dict):
+        return findings
+    clean = {}
+    for key, row in findings.items():
+        description = row.get("description") if isinstance(row, dict) else None
+        if isinstance(description, str):
+            try:
+                description.encode("utf-8")
+            except UnicodeEncodeError:
+                rejected.append(key)
+                # Retain the expected key but make this proposal ineligible.
+                row = {}
+        clean[key] = row
+    return clean
 
 
 def directional_proposals(nominations, findings, item_count):
@@ -201,6 +220,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     requests, usage = [extraction], [tokens]
     batches = list(coverage_batches(found, nominations, items, passage, source, spans))
     all_findings, all_checks, all_proposals = {}, {}, {}
+    rejected = []
     for batch in [nominations, *batches]:
         if not batch:
             continue
@@ -212,6 +232,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         findings, proof_tokens = reconciled.read_answer(backend, audit)
         requests.append(audit)
         usage.append(proof_tokens)
+        findings = valid_descriptions(findings, rejected)
         proposals = directional_proposals(batch, findings, len(items))
         if proposals:
             selected = {key: batch[key] for key in proposals}
@@ -219,6 +240,9 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
                                                         if name != "entailed"})
             proof = check_request(CORROBORATE, data, selected, corroboration_fields)
             corroboration, check_tokens = reconciled.read_answer(backend, proof)
+            corroboration = valid_descriptions(corroboration, rejected)
+            proposals = {key: row for key, row in proposals.items() if key not in rejected}
+            corroboration = {key: row for key, row in corroboration.items() if key not in rejected}
             checks = {key: {**row, "entailed": row["effect"] in linked.EFFECTS} for key, row in corroboration.items()}
             requests.append(proof)
             usage.append(check_tokens)
@@ -227,14 +251,20 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         all_proposals.update(proposals)
     checked = accepted_reading(all_proposals, all_checks, items, passage, source, spans)
     combined = merge(checked, earlier["reading"])
-    answers = []
+    answers, raw_answers = [], []
     if dependencies.required(combined, checked, source, spans):
-        for system in (dependencies.ROLE, dependencies.AUDIT):
-            dependency = dependencies.request(system, data)
+        grouped, labels = dependencies.logical_items(data, passage, spans)
+        disputed = component == "Q1.0" and combined["label"] == "REVIEW"
+        queries = (status.requests(grouped, checked) if disputed else
+                   [dependencies.request(system, grouped) for system in (dependencies.ROLE, dependencies.AUDIT)])
+        for dependency in queries:
             answer, tokens = reconciled.read_answer(backend, dependency)
             requests.append(dependency)
             usage.append(tokens)
-            answers.append(answer)
+            raw_answers.append(answer)
+            if disputed:
+                answer = status.translate(answer)
+            answers.append(dependencies.expand(answer, labels))
     reading = printed.complete(dependencies.link(combined, checked, answers, passage, source, spans),
                                passage, source)
     reading = dependencies.consecutive(reading, passage, source)
@@ -243,6 +273,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
               "lead_reader_script_sha256": earlier["method"]["script_sha256"],
               "dependency_script_sha256": reader.sha(Path(dependencies.__file__).read_bytes()),
+              "prerequisite_script_sha256": reader.sha(Path(status.__file__).read_bytes()),
               "scope_script_sha256": reader.sha(Path(printed.__file__).read_bytes()),
               "inventory_script_sha256": reader.sha(Path(inventory.__file__).read_bytes()),
               "script_sha256": reader.sha(Path(__file__).read_bytes()),
@@ -251,6 +282,8 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
     return {**earlier, "reading": reading, "method": method,
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"dependency_checks": answers, "inventory": nominations, "coverage_batches": batches,
+            "branch_verification": {"dependency_checks": answers, "raw_dependency_checks": raw_answers,
+                                    "invalid_description_keys": rejected,
+                                    "inventory": nominations, "coverage_batches": batches,
                                     "findings": all_findings, "checks": all_checks,
                                     "lead_evidence_rejected": source_error}}

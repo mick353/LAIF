@@ -79,3 +79,27 @@ class DependencyTests(unittest.TestCase):
         prior = self.contested()
         self.assertIs(dep.link(prior, self.checked, [one, dict(one, item_2="SUPPLIES")],
                                self.text, self.source, self.spans), prior)
+
+    def test_marker_and_text_cannot_be_voted_on_separately(self):
+        text = "(a)\nFirst clause.\n(b)\n\nSeparate paragraph."
+        spans = [(text.index(line), text.index(line) + len(line)) for line in text.splitlines() if line]
+        grouped, labels = dep.logical_items({}, text, spans)
+        self.assertEqual(labels, {1: 2})
+        self.assertEqual(grouped["source"][0], {"n": 2, "text": "(a)\nFirst clause."})
+        self.assertEqual(dep.expand({"item_1": "SUPPLIES"}, labels), {})
+        answer = dep.expand({"item_2": "SUPPLY_TERM"}, labels)
+        self.assertEqual(answer, {"item_1": "OTHER", "item_2": "SUPPLY_TERM"})
+
+    def test_disputed_prerequisite_keeps_independent_imposition(self):
+        from scripts import laif_prerequisite_status as status
+        response = {"item_1": "WAIVED", "item_2": "WAIVER_TERM", "item_3": "REQUIRED"}
+        translated = status.translate(response)
+        prior = self.contested()
+        self.assertIs(dep.link(prior, self.checked, [translated, translated], self.text,
+                               self.source, self.spans), prior)
+        self.assertEqual(status.translate({"item_1": "unknown"}), {})
+        self.assertEqual(status.translate({"item_1": []}), {})
+        single = status.translate(dict(response, item_3="OTHER"))
+        result = dep.link(prior, self.checked, [single, single], self.text, self.source, self.spans)
+        self.assertEqual(result["label"], "CONTRARY")
+        self.assertEqual(result["resolved_conflict"], prior)

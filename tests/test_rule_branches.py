@@ -102,3 +102,12 @@ class RuleBranchTests(unittest.TestCase):
         self.assertEqual([len(g) for g in groups], [5, 5, 3])
         self.assertEqual([r["witness"]["segment"] for g in groups for r in g.values()],
                          [n for n in range(1, 15) if n != 2])
+
+    def test_invalid_unicode_description_cannot_supply_evidence_or_break_receipt(self):
+        rejected = []
+        bad = {"description": "invalid\ud800", "effect": "GRANTS", "entailed": True, "citations": [1]}
+        good = dict(bad, description="Narrow term")
+        result = branches.valid_descriptions({"case_1": bad, "case_2": good}, rejected)
+        self.assertEqual(result, {"case_1": {}, "case_2": good})
+        self.assertEqual(rejected, ["case_1"])
+        branches.reader.encoded(result)

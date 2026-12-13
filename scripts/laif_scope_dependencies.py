@@ -1,4 +1,4 @@
-"""Check dependencies of a single operative finding, separately from its direction."""
+"""Identify the conditions of verified operations and preserve their exact source context."""
 from scripts import laif_verified_provisions as verified
 from scripts import laif_local_read as reader
 from scripts import laif_provision_cases as cases
@@ -41,6 +41,30 @@ def required(reading, checked, source, spans):
     base = source["start_offset"]
     return any(b - a >= 8 and not any(w["start_offset"] <= base + a and base + b <= w["end_offset"]
                                       for w in proofs) for a, b in spans)
+
+
+def logical_items(data, passage, spans):
+    """Keep a standalone printed label and its following wording in one question."""
+    items = []
+    labels = {}
+    for i, (a, b) in enumerate(spans, 1):
+        text = passage[a:b]
+        if i < len(spans) and text.strip().startswith("(") and verified.CONNECTIVE.fullmatch(text.strip()):
+            c, d = spans[i]
+            if (not passage[b:c].strip() and passage[b:c].count("\n") == 1
+                    and not verified.CONNECTIVE.fullmatch(passage[c:d].strip())):
+                labels[i] = i + 1
+                continue
+        if i - 1 in labels:
+            text = passage[spans[i - 2][0]:b]
+        items.append({"n": i, "text": text})
+    return {**data, "source": items}, labels
+
+
+def expand(answer, labels):
+    if not isinstance(answer, dict) or any(f"item_{i}" in answer for i in labels):
+        return {}
+    return {**answer, **{f"item_{i}": "OTHER" for i in labels}}
 
 
 def request(system, data):
