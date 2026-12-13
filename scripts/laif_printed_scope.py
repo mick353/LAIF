@@ -87,10 +87,12 @@ def _local_conditions(text, covered):
             yield first.start(), middle.start(), middle.start() + len(clause)
 
 
-def _linked_runs(text, covered, spans, left, right):
+def _linked_runs(text, covered, spans, left, right, blocked_lists):
     """A shared heading can be linked separately to several verified children."""
     for match in re.finditer(r"(?m)^[^\n]+[—:：][ \t]*\n", text):
         a, b = match.span()
+        if b in blocked_lists:
+            continue
         if not any(x <= a and b - 1 <= y for x, y in spans):
             # An inline list may start with a separately quoted qualifying connector.
             starts = [x for x, y in spans if a < x < b and y == b - 1
@@ -112,7 +114,7 @@ def _linked_runs(text, covered, spans, left, right):
                 yield head, b
 
 
-def complete(reading, passage, source):
+def complete(reading, passage, source, *, blocked_lists=()):
     """Only link original, same-direction evidence. Leave all anchors intact."""
     base = source["start_offset"]
     context = list(reading.get("supporting_context", []))
@@ -151,7 +153,7 @@ def complete(reading, passage, source):
         if _CONNECTOR.fullmatch(prefix):
             spans.append((start, right))
         head = passage.find("\n", left)
-        if head >= right and passage[start:head].rstrip().endswith(("—", ":", "：")):
+        if head >= right and head + 1 not in blocked_lists and passage[start:head].rstrip().endswith(("—", ":", "：")):
             end = _list_end(passage, head + 1, spans)
             if end and not any(side != direction and other[0] < base + end and base + left < other[1]
                                for side, other in operations):
@@ -160,7 +162,7 @@ def complete(reading, passage, source):
         covered = [(w["start_offset"] - base, w["end_offset"] - base)
                    for (side, _), group in operations.items() if side == direction for w in group]
         linked = []
-        for a, b in _linked_runs(passage, covered, spans, left, right):
+        for a, b in _linked_runs(passage, covered, spans, left, right, blocked_lists):
             if not any(side != direction and other[0] < base + b and base + a < other[1]
                        for side, other in operations):
                 linked.append((a, b))

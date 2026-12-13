@@ -125,7 +125,7 @@ def fingerprint(protocol=PROTOCOL):
         modules += (verified,)
     if selected == branches.PROTOCOL:
         from scripts import laif_scan_local_readings as scanner
-        modules += (branches, branches.dependencies, branches.status, branches.printed, branches.inventory,
+        modules += (branches, branches.dependencies, branches.status, branches.operation, branches.printed, branches.inventory,
                     branches.reconciled, branches.reconciled.references, scanner)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))

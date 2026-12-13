@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import laif_application_inventory as inventory
 from scripts import laif_linked_operations as linked
 from scripts import laif_local_read as reader
+from scripts import laif_operation_scope as operation
 from scripts import laif_printed_scope as printed
 from scripts import laif_provision_cases as cases
 from scripts import laif_reconciled_provisions as reconciled
@@ -15,7 +16,7 @@ from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v18"
+PROTOCOL = "checked-rule-branches-v19"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -489,13 +490,21 @@ borrowing another item's operation. If the phrase merely names the subject, retu
         requests.append(query)
         usage.append(tokens)
         combined = resolve_list(combined, conflict, inheritance, passage, source)
-    reading = printed.complete(dependencies.link(combined, checked, answers, passage, source, spans),
-                               passage, source)
+    reading = dependencies.link(combined, checked, answers, passage, source, spans)
+    operation_checks = []
+
+    def check(queries):
+        return operation.audit(queries, backend, requests, usage, operation_checks)
+
+    blocked = set()
+    reading = operation.refine(component, reading, data, passage, source, spans, check, blocked)
+    reading = printed.complete(reading, passage, source, blocked_lists=blocked)
     reading = dependencies.consecutive(reading, passage, source)
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
               "lead_reader_script_sha256": earlier["method"]["script_sha256"],
+              "operation_script_sha256": reader.sha(Path(operation.__file__).read_bytes()),
               "dependency_script_sha256": reader.sha(Path(dependencies.__file__).read_bytes()),
               "prerequisite_script_sha256": reader.sha(Path(status.__file__).read_bytes()),
               "scope_script_sha256": reader.sha(Path(printed.__file__).read_bytes()),
@@ -508,7 +517,8 @@ borrowing another item's operation. If the phrase merely names the subject, retu
     return {**earlier, "reading": reading, "method": method,
             "effect_discovery": {"unresolved_references": missing},
             "usage": {**earlier["usage"], "branch_verification": usage},
-            "branch_verification": {"dependency_checks": answers, "raw_dependency_checks": raw_answers,
+            "branch_verification": {"operation_checks": operation_checks,
+                                    "dependency_checks": answers, "raw_dependency_checks": raw_answers,
                                     "invalid_description_keys": rejected, "repair_checks": repair,
                                     "inheritance_check": inheritance, "qualified_checks": confirmations,
                                     "inventory": nominations, "coverage_batches": batches,

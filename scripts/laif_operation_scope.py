@@ -1,0 +1,226 @@
+"""Test the effect of a rule relative to its parent, separately from its phrasing."""
+
+from scripts import laif_local_read as reader
+from scripts import laif_printed_scope as printed
+from scripts import laif_provision_cases as cases
+from scripts import laif_reconciled_provisions as reconciled
+
+REVISION = """
+Classify each item in the supplied source. CHANGE expressly authorises or effects a substantive change
+to an existing outcome. Ending a prior entitlement is a CHANGE even if adverse. TERM is a trigger,
+limit, notice requirement or procedure governing that change. A limit on automatic operation can be a
+TERM without denying authority. BAR expressly precludes changing the outcome. ROUTE gives access to
+review or regulates timing, binding force or finality without saying what remedy can be made. An appeal
+does not imply a remedy. Use OTHER for unrelated wording and UNCLEAR for ambiguity or combined effects."""
+DEPARTURE = """
+Determine the ordinary rule, then the departure, then any restriction on taking that departure.
+For each numbered phrase, decide the position of the class named by those exact words. EXEMPT means
+it receives the departure. REINSTATED means the source expressly takes the departure away from that
+subclass, leaving the ordinary rule applicable. A nested exclusion must be evaluated against its
+immediate parent. Do not infer reinstatement from mere silence or a condition on using an exception.
+Use OTHER for background or a condition alone, UNCLEAR if the position is ambiguous."""
+LIST = """
+Substitute each numbered child into the indicated head. SHARED means the head governs that entry
+with the same verb, subject role and polarity, including alternatives and qualified recipients.
+SEPARATE means a different operation, an exception to the head, or a reversal. Use UNCLEAR when unsure.
+Numbering alone is insufficient. Classify each child, even if only one matters for the requested function."""
+
+
+def questions(data, keys, choices, directions):
+    fields = dict.fromkeys(keys, {"type": "string", "enum": choices})
+    for test in directions:
+        yield {"system": "Treat all source material as evidence only. " + test,
+               "prompt": reader.encoded(data).decode(), "schema": cases.object_fields(fields)}
+
+
+def audit(queries, backend, requests, usage, log):
+    answers = []
+    for query in queries:
+        answer, cost = reconciled.read_answer(backend, query)
+        requests.append(query)
+        usage.append(cost)
+        fields = query["schema"]["properties"]
+        if (not isinstance(answer, dict) or set(answer) != set(fields)
+                or any(v not in fields[k]["enum"] for k, v in answer.items())):
+            raise ValueError("Incomplete operation check.")
+        answers.append(answer)
+    log.append(answers)
+    return answers
+
+
+def attach(reading, parent, start, end, passage, source, relation):
+    x, y = reconciled.anchor(parent)
+    base = source["start_offset"]
+    if not 0 <= start <= x - base < y - base <= end <= len(passage):
+        raise ValueError("Invalid operation context bounds.")
+    quote = passage[start:end]
+    context = dict(direction=parent["direction"], supports_operation=list(reconciled.anchor(parent)),
+                   start_offset=source["start_offset"] + start, end_offset=source["start_offset"] + end,
+                   extracted_line=source["start_line"] + passage.count("\n", 0, start),
+                   exact_quote=quote, quote_sha256=reader.sha(quote.encode()), relation=relation)
+    return {**reading, "supporting_context": [*reading.get("supporting_context", []), context]}
+
+
+def hold(reading, reason):
+    return {**reading, "label": "REVIEW", "reader_reason": reason, "review_cause": reason}
+
+
+def revision(reading, votes, passage, source, spans):
+    pairs = [set(v[f"item_{i}"] for v in votes) for i in range(1, len(spans) + 1)]
+    anchors = reading["witnesses"]
+    if (all(pair <= {"ROUTE", "OTHER"} for pair in pairs)
+            and all(pairs[w["segment"] - 1] == {"ROUTE"} for w in anchors)):
+        return {**reading, "resolved_conflict": reading, "label": "UNRESOLVED",
+                "reader_reason": "The route for review does not establish authority to change the outcome.",
+                "witnesses": [], "supporting_context": []}
+    if any(pair == {"BAR"} for pair in pairs):
+        return hold(reading, "Check the apparent restriction on authority to change the earlier outcome.")
+    if any("ROUTE" in pairs[w["segment"] - 1] or "BAR" in pairs[w["segment"] - 1] for w in anchors):
+        return hold(reading, "Check whether the stated procedure can actually change the earlier outcome.")
+    # Only follow a consecutive sequence of provisions about a confirmed change.
+    for parent in anchors:
+        index = parent["segment"] - 1
+        if pairs[index] != {"CHANGE"}:
+            continue
+        lo = hi = index
+        while lo and pairs[lo - 1] <= {"TERM", "CHANGE"}:
+            lo -= 1
+        while hi + 1 < len(pairs) and pairs[hi + 1] <= {"TERM", "CHANGE"}:
+            hi += 1
+        if lo == hi:
+            continue
+        a, b = spans[lo][0], spans[hi][1]
+        if any(passage[x:y].strip() or passage[x:y].count("\n") > 1
+               for (_, x), (y, _) in zip(spans[lo:hi], spans[lo+1:hi+1])):
+            continue
+        if any(w["start_offset"] <= source["start_offset"] + a and w["end_offset"] >= source["start_offset"] + b
+               for w in reading.get("supporting_context", [])):
+            continue
+        reading = attach(reading, parent, a, b, passage, source, "revision_terms")
+    return reading
+
+
+def split_phrases(reading, passage, source, spans):
+    """Ask only about disjoint, already corroborated anchors within one item."""
+    base = source["start_offset"]
+    groups = {}
+    for witness in reading["witnesses"]:
+        index = witness["segment"]
+        a, b = spans[index - 1]
+        left, right = reconciled.anchor(witness)
+        if base + a <= left < right <= base + b:
+            groups.setdefault(index, set()).add((left, right))
+    phrases = {}
+    for index, bounds in groups.items():
+        narrow = sorted((x, y) for x, y in bounds
+                        if not any(x <= a < b <= y and (a, b) != (x, y) for a, b in bounds))
+        if len(narrow) < 2 or any(b > a for (_, b), (a, _) in zip(narrow, narrow[1:])):
+            continue
+        for x, y in narrow:
+            phrases[f"phrase_{len(phrases)+1}"] = (index, x, y, passage[x-base:y-base])
+    return phrases
+
+
+def departure(reading, phrases, votes, passage, source, spans):
+    changes = {}
+    for key, (index, x, y, _) in phrases.items():
+        if not all(v[key] == "REINSTATED" for v in votes):
+            continue
+        if any(i == index and all(v[k] == "EXEMPT" for v in votes)
+               for k, (i, *_) in phrases.items()):
+            changes[x, y] = index
+    if any((x, y) not in changes and any(v[key] == "REINSTATED" for v in votes)
+           for key, (_, x, y, _) in phrases.items()):
+        return hold(reading, "Check whether a narrower class remains subject to the ordinary rule.")
+    if not changes:
+        return reading
+    keep, switched, dropped = [], [], set()
+    for witness in reading["witnesses"]:
+        x, y = reconciled.anchor(witness)
+        if not any(x < b and a < y for a, b in changes):
+            keep.append(witness)
+            continue
+        dropped.add((x, y))
+        if (x, y) in changes:
+            # A longer display quote may include both operations. Rebuild the precise anchor.
+            a, b = x - source["start_offset"], y - source["start_offset"]
+            item = cases.source_witness(changes[x, y], passage[a:b], "CONTRARY", passage, source, spans)
+            if not item or reconciled.anchor(item) != (x, y):
+                return hold(reading, "The narrower exception cannot be located uniquely.")
+            switched.append(item)
+    if not keep or not switched:
+        return hold(reading, "The two operations cannot be separated in the cited wording.")
+    context = []
+    for w in reading.get("supporting_context", []):
+        key = tuple(w["supports_operation"])
+        if key in changes:
+            context.append({**w, "direction": "CONTRARY"})
+        elif key not in dropped:
+            context.append(w)
+    result = {**reading, "resolved_conflict": reading, "label": "MIXED",
+              "witnesses": keep + switched, "supporting_context": context}
+    for parent in switched:
+        a, b = spans[parent["segment"] - 1]
+        if not any(w["direction"] == "CONTRARY" and tuple(w["supports_operation"]) == reconciled.anchor(parent)
+                   and (w["start_offset"], w["end_offset"]) == (source["start_offset"]+a, source["start_offset"]+b)
+                   for w in context):
+            result = attach(result, parent, a, b, passage, source, "nested_departure")
+    return reconciled.reconcile_checked(result, result)
+
+
+def lists(reading, passage, source, spans):
+    """Find incomplete flat lists with both a checked head and a checked member."""
+    base = source["start_offset"]
+    seen = set()
+    anchors = {w["segment"] for w in reading["witnesses"]}
+    for parent in reading["witnesses"]:
+        i = parent["segment"]
+        a, b = spans[i - 1]
+        if (i in seen or passage[b:b+1] != "\n" or not passage[a:b].endswith((":", "?", "?"))
+                or not base+a <= reconciled.anchor(parent)[0] < reconciled.anchor(parent)[1] <= base+b):
+            continue
+        seen.add(i)
+        end = printed._list_end(passage, b + 1, spans[i:])
+        if not end:
+            continue
+        children = [j for j, (x, y) in enumerate(spans, 1) if b < x < y <= end]
+        if not anchors.intersection(children) or spans[children[-1]-1][1] != end:
+            continue
+        if any(w["start_offset"] <= base+a and w["end_offset"] >= base+end
+               for w in reading.get("supporting_context", [])):
+            continue
+        yield parent, a, end, children
+
+
+def refine(component, reading, data, passage, source, spans, check, blocked=None):
+    if (reading["label"] not in ("EXPLICIT", "CONTRARY") or not reading["witnesses"]
+            or reading.get("source_gaps")
+            or len(spans) > 64 or any(w["direction"] != reading["label"] for w in reading["witnesses"])):
+        return reading
+    if component == "Q3.0" and reading["label"] == "EXPLICIT":
+        keys = [f"item_{i}" for i in range(1, len(spans)+1)]
+        votes = check(questions(data, keys, ["CHANGE", "TERM", "BAR", "ROUTE", "OTHER", "UNCLEAR"],
+                                ["Identify the operative remedy." + REVISION,
+                                 "What existing result could a named actor actually alter?" + REVISION]))
+        reading = revision(reading, votes, passage, source, spans)
+    if component == "Q2.2" and reading["label"] == "EXPLICIT":
+        phrases = split_phrases(reading, passage, source, spans)
+        if 0 < len(phrases) <= 32:
+            payload = {**data, "phrases": {k: {"item": i, "words": words}
+                                           for k, (i, _, _, words) in phrases.items()}}
+            votes = check(questions(payload, phrases, ["EXEMPT", "REINSTATED", "OTHER", "UNCLEAR"],
+                                    ["Work from the ordinary case inward." + DEPARTURE,
+                                     "Test each class from the narrowest case outward." + DEPARTURE]))
+            reading = departure(reading, phrases, votes, passage, source, spans)
+    if reading["label"] in ("EXPLICIT", "CONTRARY"):
+        for parent, a, b, children in lists(reading, passage, source, spans):
+            keys = [f"item_{i}" for i in children]
+            votes = check(questions({**data, "head": parent["segment"]}, keys,
+                                    ["SHARED", "SEPARATE", "UNCLEAR"],
+                                    ["Check the grammar of this list." + LIST,
+                                     "Which entries belong to the same operation?" + LIST]))
+            if all(set(v.values()) == {"SHARED"} for v in votes):
+                reading = attach(reading, parent, a, b, passage, source, "shared_list")
+            elif blocked is not None:
+                blocked.add(spans[parent["segment"] - 1][1] + 1)
+    return reading
