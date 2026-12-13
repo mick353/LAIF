@@ -103,3 +103,33 @@ class DependencyTests(unittest.TestCase):
         result = dep.link(prior, self.checked, [single, single], self.text, self.source, self.spans)
         self.assertEqual(result["label"], "CONTRARY")
         self.assertEqual(result["resolved_conflict"], prior)
+
+    def test_short_list_tail_requires_agreement_and_keeps_original_position(self):
+        text = "A waiver applies to the following classes:\nMinors."
+        spans = [(0, text.index("\n")), (text.index("\n") + 1, len(text))]
+        w = dep.cases.source_witness(1, text[:spans[0][1]], "EXPLICIT", text, self.source, spans)
+        reading = {"label": "EXPLICIT", "witnesses": [w]}
+        roles = {"item_1": "SUPPLIES", "item_2": "SUPPLY_TERM"}
+        result = dep.link(reading, reading, [roles, roles], text, self.source, spans)
+        clause, = result["supporting_context"]
+        self.assertEqual(clause["exact_quote"], "Minors.")
+        self.assertEqual(clause["start_offset"], 87 + spans[1][0])
+        partial = dep.link(reading, reading, [roles, dict(roles, item_2="OTHER")], text, self.source, spans)
+        self.assertFalse(partial["supporting_context"])
+
+    def test_other_side_context_cannot_mask_the_operative_item(self):
+        text = "A trial may be omitted.\nThe waiver excludes leased assets."
+        spans = [(0, text.index("\n")), (text.index("\n") + 1, len(text))]
+        grant = dep.cases.source_witness(1, text[:spans[0][1]], "EXPLICIT", text, self.source, spans)
+        bar = dep.cases.source_witness(2, "excludes leased assets", "CONTRARY", text, self.source, spans)
+        context = dep.cases.source_witness(2, text[spans[1][0]:], "EXPLICIT", text, self.source, spans)
+        context["supports_operation"] = [grant["start_offset"], grant["end_offset"]]
+        reading = {"label": "MIXED", "witnesses": [grant, bar], "supporting_context": [context]}
+        roles = {"item_1": "SUPPLIES", "item_2": "WITHDRAWS"}
+        result = dep.link(reading, reading, [roles, roles], text, self.source, spans)
+        self.assertEqual(result["witnesses"], [grant, bar])
+        self.assertEqual(result["supporting_context"][-1]["direction"], "CONTRARY")
+        self.assertEqual(result["supporting_context"][-1]["exact_quote"], text[spans[1][0]:])
+        wrong = dict(roles, item_2="SUPPLY_TERM")
+        self.assertEqual(dep.link(reading, reading, [wrong, wrong], text, self.source, spans)
+                         ["supporting_context"], [context])

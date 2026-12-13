@@ -29,7 +29,7 @@ allowed exception is SUPPLY_TERM. Never infer a prohibition from silence."""
 SIDES = {"GRANTS": "EXPLICIT", "REMOVES": "CONTRARY"}
 
 
-def required(reading, checked, source, spans):
+def required(reading, checked, source, spans, passage):
     if len(spans) > 64:
         return False
     if reading["label"] == "REVIEW":
@@ -39,8 +39,16 @@ def required(reading, checked, source, spans):
         return False
     proofs = reading["witnesses"] + reading.get("supporting_context", [])
     base = source["start_offset"]
-    return any(b - a >= 8 and not any(w["start_offset"] <= base + a and base + b <= w["end_offset"]
-                                      for w in proofs) for a, b in spans)
+    for i, (a, b) in enumerate(spans, 1):
+        if not any(ch.isalnum() for ch in passage[a:b]):
+            continue
+        covered = {w["direction"] for w in proofs
+                   if w["start_offset"] <= base + a and base + b <= w["end_offset"]}
+        # A broad quotation for one side cannot complete the other side's narrower operation.
+        if not covered or any(w["segment"] == i and w["direction"] not in covered
+                              for w in reading["witnesses"]):
+            return True
+    return False
 
 
 def logical_items(data, passage, spans):
@@ -85,7 +93,7 @@ def classify(answer, count):
 
 
 def link(reading, checked, answers, passage, source, spans):
-    if len(answers) != 2 or not required(reading, checked, source, spans):
+    if len(answers) != 2 or not required(reading, checked, source, spans, passage):
         return reading
     roles = [classify(x, len(spans)) for x in answers]
     if not all(roles):
@@ -111,8 +119,12 @@ def link(reading, checked, answers, passage, source, spans):
         if not direction or ROLES.get(right) != direction:
             continue
         a, b = spans[i - 1]
-        if any(w["start_offset"] <= source["start_offset"] + a and source["start_offset"] + b <= w["end_offset"]
+        start, end = source["start_offset"] + a, source["start_offset"] + b
+        if any(w["direction"] == direction and w["start_offset"] <= start and end <= w["end_offset"]
                for w in witnesses + context):
+            continue
+        if any(w["direction"] != direction and x < end and start < y
+               for w in witnesses for x, y in [reconciled.anchor(w)]):
             continue
         anchors = [w for w in witnesses if w["direction"] == direction
                    and all(ROLES.get(values[w["segment"] - 1]) == direction for values in roles)]
@@ -131,7 +143,7 @@ def link(reading, checked, answers, passage, source, spans):
                 marker = passage[x:y].strip()
                 if (marker.startswith("(") and verified.CONNECTIVE.fullmatch(marker)
                         and not passage[y:a].strip() and passage[y:a].count("\n") <= 1
-                        and not any(w["start_offset"] <= source["start_offset"] + x
+                        and not any(w["direction"] == direction and w["start_offset"] <= source["start_offset"] + x
                                     and source["start_offset"] + y <= w["end_offset"] for w in witnesses + context)):
                     prefix = cases.source_witness(i - 1, marker, direction, passage, source, spans)
                     context.append({**prefix, "supports_operation": anchor, "relation": "scope_marker"})
@@ -139,7 +151,7 @@ def link(reading, checked, answers, passage, source, spans):
 
 
 def apply(reading, checked, answers, passage, source, spans):
-    if len(answers) != 2 or not required(reading, checked, source, spans):
+    if len(answers) != 2 or not required(reading, checked, source, spans, passage):
         return reading
     for answer in answers:
         if not isinstance(answer, dict) or set(answer) != {"effect", "primary", "dependent"}:

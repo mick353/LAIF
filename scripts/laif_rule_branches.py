@@ -16,7 +16,7 @@ from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v16"
+PROTOCOL = "checked-rule-branches-v17"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -327,7 +327,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
         cause = "Invalid model explanation. Independent checks could not verify every operation."
         combined = {**combined, "label": "REVIEW", "review_cause": cause, "reader_reason": cause}
     answers, raw_answers = [], []
-    if not rejected and dependencies.required(combined, checked, source, spans):
+    if not rejected and dependencies.required(combined, checked, source, spans, passage):
         grouped, labels = dependencies.logical_items(data, passage, spans)
         disputed = component == "Q1.0" and combined["label"] == "REVIEW"
         queries = (status.requests(grouped, checked) if disputed else
