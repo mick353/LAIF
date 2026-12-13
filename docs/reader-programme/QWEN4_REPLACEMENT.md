@@ -1,5 +1,9 @@
 # Qwen4 PC reader replacement
 
+## Wider blind reading test
+
+13 December 2026. V18 failed blind testing with 13/16 correct and three wrong firm decisions. The v23 development replay matched 21/21 decisions and all 17 decisive evidence requirements. The standard reader remains active. See the [reading-level evidence and source ledger](WIDE_READING_TEST.md). The experimental profile remains opt-in.
+
 ## Short terms and evidence for each side
 
 13 December 2026, Codex, draft #248. Standard and checked-rule-branches-v16 at 73ebf65 ran on the isolated Qwen4 35B workstation profile, b12977, low thinking, seed 42, temperature zero. The new six-document diagnostic used two sections per jurisdiction (EU, UK and US), five functions and up to 1,804 UTF-8 bytes per passage. Three overlapping candidates were rejected before freezing. No 90-character normalized match was found in 477 earlier records across 27 local input inventories. This checks reuse within that inventory only.

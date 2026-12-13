@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 wider blind reading test | Codex | V18 failed blind testing with 13/16 correct and three wrong firm decisions. The v23 development replay matched 21/21 decisions and all 17 decisive evidence requirements. The standard reader remains active. [Wider blind reading test](WIDE_READING_TEST.md). |
 | P2 list inheritance and short terms | Codex | Six fresh sections gave 5/6 on v16 vs 3/6 standard. V18 at bac912e recovered the list and permission after disclosure. [Diagnostic and fresh checks](QWEN4_REPLACEMENT.md#short-terms-and-evidence-for-each-side). Standard remains active. |
 | P2 conditions and exceptions | Codex | V16 at 35b19af recovered all 15 complete decisive evidence sets in 21 disclosed cases. [First readings and fresh probes](QWEN4_REPLACEMENT.md#conditions-waivers-and-nested-exceptions). Qualification outstanding. |
 | P2 coverage and oversight | Codex | On 12 fresh documents v8 matched 9/12 vs standard 7/12. After disclosure v10 reached 11/12 and 6/9 complete, missing the recall and coverage marks. Keep standard. [Diagnostic and open controls](QWEN4_REPLACEMENT.md#broader-source-coverage-and-window-checks) |
@@ -133,7 +134,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 - [x] Run the broader v8 blind diagnostic and trace unexamined source items, scope and actor errors.
 - [x] Complete S03, S08, R02 and R05. Recover governing conditions, waiver eligibility and the nested exclusion in the disclosed tests.
 - [x] Run the six-section blind diagnostic and investigate the failed direction on a long exclusion list. Test short terms and add offset-based attribution checks.
-- [ ] Codex owns broader blind qualification of the revised reader when authorised. Include lists with genuine reversals, cross-references, and conflicting classes. Require all registered marks and semantic review before any promotion. Keep registered holdouts separate.
+- [x] Codex ran the [Wider blind reading test](WIDE_READING_TEST.md) and checked the separate document pathway. V18 failed. No promotion.
+- [ ] Codex owns further qualification on a new frozen sample with the exact final code, including independent denials, mixed exceptions, outcomes and procedural controls. Preserve the scores and marks. Keep registered holdouts separate. Dedicated semantic review is required before promotion.
 
 - [x] Recover the supplied exclusion list, governing qualifications and linked evidence in the experimental paired reader.
 - [x] Check v7 evidence retention on the earlier disclosed material and carry the candidate forward into the broader v8 diagnostic. No qualification awarded.
@@ -243,6 +245,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+13 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248). V18 failed blind testing with 13/16 correct and three wrong firm decisions. The v23 development replay matched 21/21 decisions and all 17 decisive evidence requirements. The standard reader remains active. [Wider blind reading test](WIDE_READING_TEST.md). PC passage, scan, coverage and document routes exercised. Two Windows symlink skips. No default, Site or router change.
 
 13 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) now checks short entries, inherited list effects and conditions outside the nominated words. The [study record](QWEN4_REPLACEMENT.md#short-terms-and-evidence-for-each-side) separates the v16 blind miss, v17 synthetic miss, disclosed corrections and fresh v18 probes. Software gate complete with two skips. Wider qualification and semantic review remain open. No default or Site change.
 
