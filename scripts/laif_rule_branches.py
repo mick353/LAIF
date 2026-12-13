@@ -16,7 +16,7 @@ from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v15"
+PROTOCOL = "checked-rule-branches-v16"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -200,6 +200,18 @@ the nested case. Distinguish a named exclusion from an eligibility condition or 
 )
 
 
+def merge_recovered(checked, recovered, passage, source, spans):
+    """Use the same full-item source context as ordinary proofs, keeping precise anchors."""
+    contexts = []
+    for witness in recovered:
+        opposing = [w for w in checked["witnesses"] + recovered if w["direction"] != witness["direction"]]
+        contexts.extend(linked.with_context(witness, [witness["segment"]], passage, source, spans, opposing))
+    directions = {w["direction"] for w in recovered}
+    return reconciled.reconcile_checked(checked, {
+        "label": "MIXED" if len(directions) > 1 else next(iter(directions)),
+        "witnesses": recovered, "supporting_context": contexts})
+
+
 def repair_collision(combined, checked, earlier, answers, count):
     """Accept a split only if two fresh checks cover every earlier and proposed operative item."""
     if (len(answers) != 2 or checked["label"] != "MIXED" or earlier["label"] not in linked.EFFECTS.values()
@@ -309,9 +321,7 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             if side in linked.EFFECTS.values() and repair[1].get(item_key) == side:
                 recovered[key] = {**w, "direction": side}
         if set(recovered) == set(rejected) and checked["label"] in linked.EFFECTS.values():
-            directions = {w["direction"] for w in recovered.values()}
-            label = "MIXED" if len(directions) > 1 else next(iter(directions))
-            candidate = reconciled.reconcile_checked(checked, {"label": label, "witnesses": list(recovered.values())})
+            candidate = merge_recovered(checked, list(recovered.values()), passage, source, spans)
             combined = repair_collision(combined, candidate, earlier["reading"], repair, len(items))
     if rejected and not combined.get("resolved_conflict"):
         cause = "Invalid model explanation. Independent checks could not verify every operation."

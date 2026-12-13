@@ -126,3 +126,16 @@ class RuleBranchTests(unittest.TestCase):
             self.assertIs(branches.repair_collision(prior, checked, earlier, [answer, second], 2), prior)
         ambiguous = dict(checked, witnesses=[grant, dict(withdrawal, segment=1)])
         self.assertIs(branches.repair_collision(prior, ambiguous, earlier, [answer, answer], 2), prior)
+
+    def test_recovered_context_keeps_full_source_and_precise_anchor(self):
+        witness = self.propose(REMOVES=self.exclusion)["case_1"]["witness"]
+        base = {"label": "UNRESOLVED", "witnesses": []}
+        result = branches.merge_recovered(base, [witness], self.passage, self.source, self.spans)
+        self.assertEqual(result["witnesses"], [witness])
+        context, = result["supporting_context"]
+        self.assertEqual(context["exact_quote"], self.passage)
+        self.assertEqual(context["supports_operation"], [witness["start_offset"], witness["end_offset"]])
+        opposing = self.propose(GRANTS=self.rule)["case_1"]["witness"]
+        mixed = branches.merge_recovered({"label": "EXPLICIT", "witnesses": [opposing]},
+                                        [witness], self.passage, self.source, self.spans)
+        self.assertEqual(mixed["supporting_context"], [])
