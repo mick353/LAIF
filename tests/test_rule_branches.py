@@ -111,3 +111,18 @@ class RuleBranchTests(unittest.TestCase):
         self.assertEqual(result, {"case_1": {}, "case_2": good})
         self.assertEqual(rejected, ["case_1"])
         branches.reader.encoded(result)
+
+    def test_repair_requires_complete_independent_operations_and_agreement(self):
+        grant = {"segment": 1, "direction": "EXPLICIT"}
+        withdrawal = {"segment": 2, "direction": "CONTRARY"}
+        earlier = {"label": "EXPLICIT", "witnesses": [grant, dict(grant, segment=2)]}
+        checked = {"label": "MIXED", "witnesses": [grant, withdrawal]}
+        answer = {"item_1": "EXPLICIT", "item_2": "CONTRARY"}
+        prior = {"label": "EXPLICIT"}
+        result = branches.repair_collision(prior, checked, earlier, [answer, answer], 2)
+        self.assertEqual(result["label"], "MIXED")
+        self.assertEqual(result["resolved_conflict"], prior)
+        for second in ({}, dict(answer, item_2="OTHER"), dict(answer, item_1="CONTRARY")):
+            self.assertIs(branches.repair_collision(prior, checked, earlier, [answer, second], 2), prior)
+        ambiguous = dict(checked, witnesses=[grant, dict(withdrawal, segment=1)])
+        self.assertIs(branches.repair_collision(prior, ambiguous, earlier, [answer, answer], 2), prior)

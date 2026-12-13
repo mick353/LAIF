@@ -5,7 +5,9 @@ from scripts import laif_provision_cases as cases
 TESTS = (
     """Identify the specific prerequisite mentioned in the selected wording. Consider the case where the
 stated eligibility conditions hold. Can the regulated actor proceed without meeting that prerequisite?
-Determine the status of the prerequisite, never the actor's permission to perform the action.""",
+Determine the status of the prerequisite. For every item that defines eligibility or a boundary of
+the dispensation use WAIVER_TERM, including restrictions on who may qualify. If instead the prerequisite
+is imposed, use REQUIREMENT_TERM for all of its conditions.""",
     """Read from the perspective of the person whose interests the named prerequisite protects. In the
 specified circumstances, could this person insist on that prerequisite before the act? Distinguish the
 prerequisite from conditions that qualify an actor to dispense with it.""",
