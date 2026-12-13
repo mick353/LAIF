@@ -300,7 +300,7 @@ def replay(original, folder):
             receipt = window["receipt"]
             for gap in receipt.get("effect_discovery", {}).get("unresolved_references", []):
                 start, end = gap["start"], gap["end"]
-                dependencies[start, end] = {**gap, "original_locations": locations(plan["source_map"], start, end)}
+                dependencies[start, end, gap["reason"]] = {**gap, "original_locations": locations(plan["source_map"], start, end)}
             for clause in receipt.get("reading", {}).get("supporting_context", []):
                 start, end = clause["start_offset"], clause["end_offset"]
                 operation = tuple(clause["supports_operation"])

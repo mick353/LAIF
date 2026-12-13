@@ -60,3 +60,27 @@ class BranchDeliveryTests(unittest.TestCase):
         self.assertIn("[78, 89)", output)
         self.assertIn("[91, 98)", output)
         self.assertNotIn("\x1b", output)
+
+    def test_source_gap_stays_visible_next_to_a_verified_operation(self):
+        text = "Approved.\nSee the schedule."
+        source = {"start_offset": 99, "start_line": 8}
+        spans = [(0, 9), (10, len(text))]
+        gap = {"item": 2, "reason": "The schedule is required."}
+        earlier = {"source_gaps": [gap]}
+        finding = {"label": "EXPLICIT", "source_gaps": [gap]}
+        missing = branches.located_gaps(finding, earlier, text, source, spans)
+        self.assertEqual(len(missing), 1)
+        self.assertEqual(missing[0]["start"], 109)
+        self.assertEqual(missing[0]["end"], 99 + len(text))
+        self.assertEqual(missing[0]["line"], 9)
+        self.assertEqual(missing[0]["text"], "See the schedule.")
+        self.assertEqual(branches.located_gaps({}, earlier, text, source, spans), missing)
+        window = self.window(1, label="EXPLICIT")
+        window["receipt"]["effect_discovery"] = {"unresolved_references": missing}
+        scan = {"windows": [window], "coverage": {"all_windows_read": True},
+                "integrity_errors": [], "witness_index": []}
+        self.assertEqual(coverage.outcome(scan), "STATED")
+        window["receipt"]["reading"]["label"] = "UNRESOLVED"
+        self.assertEqual(coverage.outcome(scan), "QUALIFIED_NEEDS_REVIEW")
+        with self.assertRaises(ValueError):
+            branches.located_gaps({"source_gaps": [dict(gap, item=0)]}, {}, text, source, spans)

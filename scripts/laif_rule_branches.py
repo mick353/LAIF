@@ -334,6 +334,21 @@ def resolve_list(reading, conflict, decision, passage, source):
 
 
 
+def located_gaps(reading, earlier, passage, source, spans):
+    """Retain unresolved supporting material even when another case is independently verified."""
+    gaps = {}
+    for result in (earlier, reading):
+        for gap in result.get("source_gaps", []):
+            i = gap["item"]
+            if type(i) is not int or not 1 <= i <= len(spans):
+                raise ValueError("Source gap outside the verified item inventory.")
+            a, b = spans[i - 1]
+            gaps[i, gap["reason"]] = dict(gap, start=source["start_offset"] + a,
+                                          end=source["start_offset"] + b, text=passage[a:b],
+                                          line=source["start_line"] + passage.count("\n", 0, a))
+    return list(gaps.values())
+
+
 def read_with_backend(path, component, backend, first=None, last=None, *, span=None):
     identity = backend.identity()
     text, passage, source = reader.read_passage(path, first, last, span=span)
@@ -489,7 +504,9 @@ borrowing another item's operation. If the phrase merely names the subject, retu
               "system_prompt_sha256": reader.sha(reader.encoded([earlier["method"]["system_prompt_sha256"],
                                                                  *[request["system"] for request in requests]])),
               "request_sha256": reader.sha(reader.encoded([earlier["method"]["request_sha256"], requests]))}
+    missing = located_gaps(reading, earlier["reading"], passage, source, spans)
     return {**earlier, "reading": reading, "method": method,
+            "effect_discovery": {"unresolved_references": missing},
             "usage": {**earlier["usage"], "branch_verification": usage},
             "branch_verification": {"dependency_checks": answers, "raw_dependency_checks": raw_answers,
                                     "invalid_description_keys": rejected, "repair_checks": repair,

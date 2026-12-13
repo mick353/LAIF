@@ -59,6 +59,8 @@ def outcome(scan: dict) -> str:
         return "STATED"
     if withholds:
         return "EXPRESSLY_WITHHELD"
+    if any(w["receipt"].get("effect_discovery", {}).get("unresolved_references") for w in scan["windows"]):
+        return "QUALIFIED_NEEDS_REVIEW"
     return "NOT_STATED_IN_DOCUMENT"
 
 
@@ -69,13 +71,15 @@ def build(scan_path: Path, original: Path) -> dict:
     source = scan["source"]
     total = source.get("extracted_code_points") or 0
     windows = []
-    linked_context = {}
+    linked_context, gaps = {}, {}
     read_chars = 0
     for w in scan["windows"]:
         entry = {"window_id": w["window_id"], "lines": [w["start_line"], w["end_line"]],
                  "offsets": [w["start_offset"], w["end_offset"]], "status": w["status"]}
         if w["status"] == "read":
             reading = w["receipt"]["reading"]
+            for gap in w["receipt"].get("effect_discovery", {}).get("unresolved_references", []):
+                gaps[gap["start"], gap["end"], gap["reason"]] = gap
             for clause in reading.get("supporting_context", []):
                 a, b = clause["supports_operation"]
                 key = (clause["start_offset"], clause["end_offset"], clause["direction"], a, b)
@@ -113,6 +117,7 @@ def build(scan_path: Path, original: Path) -> dict:
                                         "opposing_operation_overlap") if k in w}
                      for w in scan["witness_index"]],
         "windows": windows,
+        "unresolved_source_references": [] if scan["integrity_errors"] else list(gaps.values()),
         "governing_evidence": [] if scan["integrity_errors"] else [linked_context[k] for k in sorted(linked_context)],
         "integrity_errors": scan["integrity_errors"],
     }
@@ -130,6 +135,11 @@ def render(record: dict) -> str:
         lines.append("## Verified quotations")
         for e in record["evidence"]:
             lines.append(f"- {e['direction']} (line {e.get('extracted_line')}): \"{e['exact_quote']}\"")
+        lines.append("")
+    if record.get("unresolved_source_references"):
+        lines.append("## Further source material needed")
+        for gap in record["unresolved_source_references"]:
+            lines.append(f"- Line {gap['line']}  {gap['text']}  {gap['reason']}")
         lines.append("")
     if record.get("governing_evidence"):
         lines.append("## Conditions and scope")
