@@ -139,3 +139,49 @@ class RuleBranchTests(unittest.TestCase):
         mixed = branches.merge_recovered({"label": "EXPLICIT", "witnesses": [opposing]},
                                         [witness], self.passage, self.source, self.spans)
         self.assertEqual(mixed["supporting_context"], [])
+
+    def test_list_inheritance_requires_consensus_and_a_flat_continuous_sequence(self):
+        text = "The waiver covers:\n(a) older leases;\n(b) short leases."
+        spans = [(text.index(line), text.index(line) + len(line)) for line in text.splitlines()]
+        def witness(i, direction):
+            a, b = spans[i-1]
+            return branches.cases.source_witness(i, text[a:b], direction, text, self.source, spans)
+        grant, child = witness(1, "EXPLICIT"), witness(2, "CONTRARY")
+        reading = {"label": "MIXED", "witnesses": [grant, child]}
+        roles = dict.fromkeys(("item_1", "item_2", "item_3"), "SUPPLIES")
+        batches = [{"item_2": {"witness": child}}]
+        def locate(second, groups=batches, passage=text):
+            return branches.list_conflict(reading, [roles, second], groups, passage, self.source, spans)
+        self.assertIsNone(locate(dict(roles, item_2="WITHDRAWS")))
+        self.assertIsNone(locate(roles, []))
+        self.assertIsNone(locate(roles, passage=text.replace("(b)", "(c)")))
+        conflict = locate(roles)
+        for choice in ({}, {"item_2": "INHERITS", "item_3": "SEPARATE"}):
+            result = branches.resolve_list(reading, conflict, choice, text, self.source)
+            self.assertEqual(result["label"], "REVIEW")
+        agreed = {"item_2": "INHERITS", "item_3": "INHERITS"}
+        result = branches.resolve_list(reading, conflict, agreed, text, self.source)
+        self.assertEqual(result["label"], "EXPLICIT")
+        self.assertEqual(result["supporting_context"][0]["exact_quote"], text)
+        self.assertEqual(result["resolved_conflict"], reading)
+
+    def test_full_item_check_requires_two_votes_and_no_borrowed_condition(self):
+        text = "During closure, a clinic can defer visits.\nNo deferral for urgent care."
+        spans = [(0, text.index("\n")), (text.index("\n")+1, len(text))]
+        first = branches.cases.source_witness(1, "can defer visits", "EXPLICIT", text, self.source, spans)
+        second = branches.cases.source_witness(2, "No deferral", "CONTRARY", text, self.source, spans)
+        reading = {"label": "CONTRARY", "witnesses": [second]}
+        roles = {"item_1": "SUPPLIES", "item_2": "WITHDRAWS"}
+        proposals = {"x": {"witness": first, "proposal": {"effect": "GRANTS", "citations": [1], "item": 1}}}
+        def select(other):
+            return branches.disputed_phrases(reading, [roles, other], proposals, {"x": {"effect": "OTHER"}},
+                                              spans, self.source)
+        self.assertFalse(select(dict(roles, item_1="SUPPLY_TERM")))
+        self.assertEqual(select(roles), proposals)
+        items = [{"n": i, "text": text[a:b]} for i, (a, b) in enumerate(spans, 1)]
+        def confirm(ids):
+            proof = {"x": {"effect": "GRANTS", "citations": ids, "entailed": True,
+                           "description": "The clinic may defer visits during closure."}}
+            return branches.qualified_reading(reading, proposals, proof, items, text, self.source, spans)
+        self.assertEqual(confirm([1, 2])["label"], "REVIEW")
+        self.assertEqual(confirm([1])["label"], "MIXED")
