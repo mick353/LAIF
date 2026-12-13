@@ -76,6 +76,33 @@ def hold(reading, reason):
     return {**reading, "label": "REVIEW", "reader_reason": reason, "review_cause": reason}
 
 
+def retain_remedies(reading, changes, pairs, passage, source, spans):
+    """Demote a linked procedure to context without silently resolving a bar."""
+    retained = {reconciled.anchor(w): w for w in changes}
+    prior = reading.get("supporting_context", [])
+    result = {**reading, "resolved_conflict": reading, "witnesses": changes,
+              "supporting_context": [w for w in prior if tuple(w["supports_operation"]) in retained]}
+    for w in reading["witnesses"]:
+        if pairs[w["segment"] - 1] not in ({"ROUTE"}, {"TEXT_ONLY"}):
+            continue
+        # Require the procedure's original proof to cite the remedy itself.
+        for term in prior:
+            if tuple(term["supports_operation"]) != reconciled.anchor(w):
+                continue
+            parent = next((op for (x, y), op in retained.items()
+                           if term["start_offset"] <= x < y <= term["end_offset"]), None)
+            if parent is None:
+                continue
+            a, b = spans[w["segment"] - 1]
+            quote = passage[a:b]
+            item = cases.source_witness(w["segment"], quote, "EXPLICIT", passage, source, spans)
+            if item:
+                result["supporting_context"].append({**item, "supports_operation": list(reconciled.anchor(parent)),
+                                                      "relation": "linked_procedure"})
+            break
+    return result
+
+
 def revision(reading, votes, passage, source, spans):
     pairs = [set(v[f"item_{i}"] for v in votes) for i in range(1, len(spans) + 1)]
     anchors = reading["witnesses"]
@@ -86,8 +113,17 @@ def revision(reading, votes, passage, source, spans):
                 "witnesses": [], "supporting_context": []}
     if any(pair == {"BAR"} for pair in pairs):
         return hold(reading, "Check the apparent restriction on authority to change the earlier outcome.")
-    if any(pairs[w["segment"] - 1] & {"BAR", "ROUTE", "TEXT_ONLY"} for w in anchors):
-        return hold(reading, "Check whether the stated procedure can actually change the earlier outcome.")
+    if any("BAR" in pairs[w["segment"] - 1] for w in anchors):
+        return hold(reading, "Check whether a restriction prevents changing the outcome in another case.")
+    if any(pairs[w["segment"] - 1] & {"ROUTE", "TEXT_ONLY"} for w in anchors):
+        # Access or textual edits are not remedies. They need not invalidate
+        # an independently verified remedy elsewhere in the same passage.
+        changes = [w for w in anchors if pairs[w["segment"] - 1] == {"CHANGE"}]
+        if changes:
+            reading = retain_remedies(reading, changes, pairs, passage, source, spans)
+            anchors = changes
+        else:
+            return hold(reading, "Check whether the stated procedure can actually change the earlier outcome.")
     # A previously cited condition may link a further qualification. Never
     # cross an uncited gap or a vote for a different operation.
     base = source["start_offset"]

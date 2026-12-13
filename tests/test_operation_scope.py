@@ -149,6 +149,21 @@ class OperationScopeTests(unittest.TestCase):
             self.assertEqual([w["exact_quote"] for w in result["supporting_context"]], expected)
             self.assertEqual(result["witnesses"], r["witnesses"])
 
+    def test_a_separate_procedure_does_not_cancel_a_confirmed_remedy(self):
+        r = self.reading("Costs may be varied.\nA party may also apply for a hearing.", (1, "varied"), (2, "apply"))
+        vote = {"item_1": "CHANGE", "item_2": "ROUTE"}
+        result = self.apply("Q3.0", r, [vote]*2)
+        self.assertEqual(result["label"], "EXPLICIT")
+        self.assertEqual(result["witnesses"], r["witnesses"][:1])
+        self.assertFalse(result["supporting_context"])
+        r["supporting_context"] = [{**r["witnesses"][0],
+                                   "supports_operation": list(ops.reconciled.anchor(r["witnesses"][1]))}]
+        linked = self.apply("Q3.0", r, [vote]*2)
+        self.assertEqual(linked["supporting_context"][0]["exact_quote"], self.text.splitlines()[1])
+        self.assertEqual(linked["supporting_context"][0]["supports_operation"],
+                         list(ops.reconciled.anchor(r["witnesses"][0])))
+        self.assertEqual(self.apply("Q3.0", r, [vote, dict(vote, item_2="BAR")])["label"], "REVIEW")
+
     def test_object_review_requires_a_cited_target_and_handles_disagreements(self):
         r = self.reading("The council can correct a result.\nIt can edit the handbook.", (1, "correct a result"))
         items = [{"n": i, "text": self.text[a:b]} for i, (a, b) in enumerate(self.spans, 1)]
