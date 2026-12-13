@@ -1,5 +1,44 @@
 # Qwen4 PC reader replacement
 
+## Conditions, waivers and nested exceptions
+
+Codex, 13 December 2026 Canberra, draft #248. Local 35B on b12977 with the same workstation settings. Keep the standard profile. All new readings here are diagnostics outside the registered holdouts. All annotations are AI work. Different checks by one model can share the same mistake.
+
+### First readings before opening reference answers
+
+| Previously unseen sections | Standard decisions | Candidate decisions | Standard complete decisive evidence | Candidate complete decisive evidence |
+|---|---:|---:|---:|---:|
+| Six sections across EU, UK, US and W3C material, five criteria | 4/6 | 5/6 (v11 and v12) | 1/4 | 0/4 |
+| Three further UK, EU and US sections, three criteria | 2/3 | 2/3 (v13) | 0/2 | 1/2 |
+
+The two AI annotations agreed on 5/6 decisions in the first set (kappa 0.75). The disputed rail exception was adjudicated mixed because a separate duty was expressly preserved. The second set had 3/3 agreement. These are very small, purposive samples. Even perfect decisions on six items would have a 95% Wilson lower bound of only 61%.
+
+The first set exposed gaps between adjacent quotations, a missing alternative and an exception read in only one direction. On the second set, v13 identified a consent waiver that standard reversed. A malformed Unicode surrogate in another model explanation prevented saving that reading. The failed attempt counts as unavailable, reconstructed from cached calls. V14 was frozen after seeing the operational failure but before opening the answers. It isolated the malformed field and saved the record, yet made a wrong firm call by retaining only the first operation. Both outcomes are retained.
+
+- Six sections, input freeze 7293d5fadbe558a41e498650baa477cc811a58ed335651e44bf72fcf5bbd07b2, reference 87ce46328458fa39166598bb07398ecc628c1eab22a9053c4263a4298f1a3478. Paired seals at 6c7475e and ef074f6 respectively d633fe42c61600e9eea13e6956cda6baa7a3a05d4d7d40951dadd64059246e2b and e9ac7747cfc828a84ed430591a066cc59da562d15ec023b671340fbd4ffda4ec.
+- Three sections, input freeze 317e5470813d16c6f6e3cb3d061cf3c6dcd2e656c5382ab6519b28b5de5212b2, reference 3e83cfa3e8401c04f4bf9dc811ca32f128cd4258ece28952ab9efb828faf5bac. Paired seal at 56d6042 was 6961589bd9db6e5da0c450ec287897ad6d1dd2b3789f988b89eceb9b6e9a73ce. Candidate at 6d18b76 was 878b8f8569e24009dedd89e2bf1ce68bcfc54cb0906cc04d635ded643a093991.
+
+### Development after disclosure
+
+The candidate links qualifying text to a verified operation, groups separately printed markers with their wording and preserves adjacent source text across whitespace while keeping individual offsets. For disputed protective prerequisites it asks whether the prerequisite is waived and which conditions bound that waiver. Two checks must agree before resolving the conflict. On damaged explanations it checks the original source item by item, requiring a grounded nomination, distinct operations and agreement on both directions. Unresolved damage goes to review. These checks are bounded to 64 items and do not rely on document identifiers.
+
+On the earlier 12 sections, v10 had 11/12 decisions and 6/9 complete. V14 recovered choice-of-law and standing-consent wording (8/9 complete), still referring one waiver. V15 (53df94b) resolved that waiver and recovered the nested exclusion on the three-section set. Its precise anchor stopped one character short of the complete annotated clause. V16 adds the complete source item for a recovered anchor, excluding context that overlaps an opposing operation. No scoring tolerance changed.
+
+Four interrupted controls were completed at v10. S03 remained unresolved, S08 and R02 were mixed and R05 explicit. All three decisive records were complete. Three initial receipts had read the script hash after an edit. Replaying with the original source changed only this metadata. Corrected seal 54975c7cef63e5bef6c157bf5e49accfb68e82aec35ea0fbfa26058783a55cde.
+
+
+At 35b19af (v16), replay of cached model calls matched 12/12, 6/6 and 3/3 decisions. Complete decisive coverage was 9/9, 4/4 and 2/2 respectively. All 194 quotations matched exact source offsets. The three prediction seals in order were 6019763ba4d68b172c8f0c8bff766a70971f2675f91797d0b63c0c54037e9016, c24c8f6e5c18464fa605d57a5f64d3522f8215a8e18f0d71a651e8ea031d0257 and e6b11b89442898aa1e72436c97bef46deb99acbf01f28e386c79973447c946b8. This measures regression coverage on disclosed data.
+
+### Fresh checks of the frozen revision
+
+The following small probes had prewritten single-author targets, separate from the registered evaluation. Each quotation had to match at its predicted offsets. Evidence completeness required every character of the specified wording on the appropriate side. These probes are insufficient for promotion.
+
+- Synthetic diagnostic, one nested postponement exclusion, one multi-part consent requirement and one result list without reasons. V16 matched 3/3 with both decisive evidence sets complete and 10/10 exact quotations. Input and target freeze b5ac0763dff42da7e439fc3ee1a54ac3a0d9dc8b301d9c068c481ee05f28c3cf, prediction seal d1873e92f25b04c80bd65ea381b7c87c3fd52837b06634b001fd6837d54d8b3a.
+- Two US Code 2024 extracts from GovInfo, [29 USC 1133(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap18-subchapI-subtitleB-part5-sec1133.htm) and [42 USC 405(b)(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapII-sec405.htm). Both tested A.1.0 on explanations for adverse decisions. The required spans covered the plan duty through its readability condition and the disability decision sentence including its qualifying circumstances. Text was extracted with whitespace normalised before freezing. Exactness refers to those extracts. No matching distinctive phrases were found in the searched prior local input inventories. This cannot establish absence from model training. Freeze e6317decfca55efc922feb1c51633de42293a8a922a37d694a887b9c581cef31.
+  Both readers matched both decisions. Standard preserved 1/2 complete spans, omitting the opening regulatory condition in the benefit-plan provision. V16 retained 2/2 complete spans with 4/4 exact quotations. Paired prediction seal 27a5cfc60ef7d1750073f8fb6437fb95cc5a4d992a6d29767da084de7b8e9a63.
+
+All v16 records reproduced from their saved responses. The local full software gate against origin/main (42e89a2) ran 1,133 tests with two skips and no failures on code 35b19af. These five fresh checks have one author, limited criteria and no estimate of broad error rates. Keep v16 experimental pending wider blind qualification and semantic review. Local receipts and source extracts remain separate under .local-evidence/qualified-context-20261213.
+
 ## Broader source coverage and window checks
 
 On 12 previously unseen sections from 12 instruments across four jurisdictions and nine criteria, the local workstation standard and `checked-rule-branches-v8` at `5f06454` used the same isolated 35B on b12977, low thinking, temperature 0, seed 42. Both readers replayed exactly. The two AI annotators agreed on 12/12 labels. The registered marks apply to this diagnostic only. No independent human validation is claimed.

@@ -40,6 +40,7 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| P2 conditions and exceptions | Codex | V16 at 35b19af recovered all 15 complete decisive evidence sets in 21 disclosed cases. [First readings and fresh probes](QWEN4_REPLACEMENT.md#conditions-waivers-and-nested-exceptions). Qualification outstanding. |
 | P2 coverage and oversight | Codex | On 12 fresh documents v8 matched 9/12 vs standard 7/12. After disclosure v10 reached 11/12 and 6/9 complete, missing the recall and coverage marks. Keep standard. [Diagnostic and open controls](QWEN4_REPLACEMENT.md#broader-source-coverage-and-window-checks) |
 | P2 governing evidence | Codex | The earlier exclusion list and all six decisive evidence sets replay completely. On eight fresh passages v6 matched 7/8 with 2/6 complete findings. After disclosure v7 matched 8/8 with 6/6 complete. On three more unseen passages v7 and standard each achieved 3/3 complete. Keep standard pending qualification and human review. [Study](QWEN4_REPLACEMENT.md#preserving-governing-wording) |
 | P2 source-coordinate reconciliation | Codex | Frozen 35B case reconstruction on 14 fresh official sections gave 9/14 exact decisions, versus 7/14 standard and 10/14 previous checked. The subsequent sealed-call replay that retains complementary verified operations reached 11/14 and 8/12 complete decisive citations on these now-disclosed cases. It recovered an operative flight demonstration and an audit duty, but still missed two mixed provisions and one independent approval gate. Keep the workstation default. Requalify the reconciled reader on a new registered intake after resolving standing restrictions and independent approval gates. [Methods and results](QWEN4_REPLACEMENT.md#source-coordinate-reconciliation) |
@@ -129,7 +130,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
 ## Next actions
 
 - [x] Run the broader v8 blind diagnostic and trace unexamined source items, scope and actor errors.
-- [ ] Resume S03, S08, R02 and R05 controls on an idle GPU. Resolve qualifying evidence for conditions without separate effects and the consent-waiver conflict. Require fresh qualification and semantic review before promotion.
+- [x] Complete S03, S08, R02 and R05. Recover governing conditions, waiver eligibility and the nested exclusion in the disclosed tests.
+- [ ] Codex owns the next broader blinded qualification of the frozen candidate when authorised. Keep standard until all registered marks and semantic review are satisfied. Preserve the separate holdouts.
 
 - [x] Recover the supplied exclusion list, governing qualifications and linked evidence in the experimental paired reader.
 - [x] Check v7 evidence retention on the earlier disclosed material and carry the candidate forward into the broader v8 diagnostic. No qualification awarded.
@@ -239,6 +241,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+13 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) now covers qualifying text and waiver status, checks damaged evidence against its source and retains the full item on recovery. The four interrupted controls are complete. Earlier blind diagnostics exposed incomplete evidence and a save failure. The [study record](QWEN4_REPLACEMENT.md#conditions-waivers-and-nested-exceptions) separates these from the corrected replay and small fresh probes at 35b19af. Full local software gate passed with two skips. No promotion, deployment or router change.
 
 12 December 2026, Codex. [Draft #248](https://github.com/mick353/LAIF/pull/248) now preserves distinct window anchors and checks the rest of a passage when nomination slots fill. The v10 oversight correction recovered a missed review duty on disclosed text. The full gate passed with two skips. Four extra controls remain after a GPU conflict. [Study record](QWEN4_REPLACEMENT.md#broader-source-coverage-and-window-checks). No change to the workstation default.
 
