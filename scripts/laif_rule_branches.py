@@ -8,7 +8,6 @@ from scripts import laif_local_read as reader
 from scripts import laif_printed_scope as printed
 from scripts import laif_provision_cases as cases
 from scripts import laif_reconciled_provisions as reconciled
-from scripts import laif_scan_local_readings as scanner
 from scripts import laif_scope_dependencies as dependencies
 from scripts import laif_source_effects as effects
 from scripts import laif_verified_provisions as verified
@@ -182,6 +181,7 @@ def initial_reading(path, component, backend, first, last, *, span):
     try:
         return reconciled.read_with_backend(path, component, backend, first, last, span=span), None
     except ValueError as error:
+        from scripts import laif_scan_local_readings as scanner
         reason = f"{type(error).__name__}: {error}"
         if reason not in scanner.EVIDENCE_FAILURES and str(error) != "The verifier returned an invalid proof.":
             raise

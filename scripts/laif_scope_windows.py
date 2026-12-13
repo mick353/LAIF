@@ -19,14 +19,17 @@ from scripts import laif_scope_proof as proof
 from scripts import laif_sentence_read as segments
 from scripts import laif_source_effects as effects
 from scripts import laif_verified_provisions as verified
+from scripts import laif_rule_branches as branches
 
 PROFILE = scope.COMBINED_PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
-PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
+PROFILES = {branches.PROFILE: branches.PROTOCOL,
+            PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
             facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL,
             final_scope.PROFILE: final_scope.PROTOCOL, cases.PROFILE: cases.PROTOCOL,
             matched.PROFILE: matched.PROTOCOL, linked.PROFILE: linked.PROTOCOL, verified.PROFILE: verified.PROTOCOL}
-READERS = {PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
+READERS = {branches.PROTOCOL: branches.read_with_backend,
+           PROTOCOL: scope.read_combined, facts.PROTOCOL: facts.read_with_backend,
            facts.CASE_PROTOCOL: facts.read_cases, facts.ANCHORED_CASE_PROTOCOL: facts.read_anchored_cases,
            effects.PROTOCOL: effects.read_with_backend, final_scope.PROTOCOL: final_scope.read_with_backend,
            cases.PROTOCOL: cases.read_with_backend, matched.PROTOCOL: matched.read_with_backend,
@@ -76,7 +79,33 @@ ORIGINAL_FINGERPRINTS = {
 }
 
 
+# Preserve verification of pre-branch scan plans. Model calls still have to replay exactly.
+ORIGINAL_FINGERPRINTS.setdefault("checked-scope-review-v1", set()).add(
+    "957e63abff5305ac0d21eaa8c9eed88e21e7ecc69dbda2361bfa60b0dbf827d0")
+ORIGINAL_FINGERPRINTS.setdefault("checked-source-facts-v1", set()).add(
+    "536c2fe717dfe029bb387be0797a51ce1c6313fd663df8101cea0f161b371b83")
+ORIGINAL_FINGERPRINTS.setdefault("checked-source-cases-v1", set()).add(
+    "536c2fe717dfe029bb387be0797a51ce1c6313fd663df8101cea0f161b371b83")
+ORIGINAL_FINGERPRINTS.setdefault("checked-anchored-cases-v1", set()).add(
+    "536c2fe717dfe029bb387be0797a51ce1c6313fd663df8101cea0f161b371b83")
+ORIGINAL_FINGERPRINTS.setdefault("checked-source-effects-v1", set()).add(
+    "13132af1dd36b76c95592fa8585313a2268c96616603b8e5ea6c278cbb36c0df")
+ORIGINAL_FINGERPRINTS.setdefault("checked-effect-types-v1", set()).add(
+    "545f0e36fd2a3ae7fff7184c8f4696cea86eb7498b4066bb9e250201b0a74d7a")
+ORIGINAL_FINGERPRINTS.setdefault("checked-provision-cases-v1", set()).add(
+    "98631eff1fa66de02dd881119266d8abcaeeecb2cfdca28c67c3b6f7565c9f5e")
+ORIGINAL_FINGERPRINTS.setdefault("checked-matched-provisions-v1", set()).add(
+    "cba2fa4af3aa26ea1bb2bf79a2749070fba4a679f2db9729ad6785d43ca260f3")
+ORIGINAL_FINGERPRINTS.setdefault("checked-linked-operations-v1", set()).add(
+    "ae1a9e18dbae8cb005d1676ca12b3984adac7d289740f0534a485efdaa459b96")
+ORIGINAL_FINGERPRINTS.setdefault("checked-verified-provisions-v2", set()).add(
+    "5bf0b6ed85a65a9e4db70f2f2ce9247e133942f2e8dcde79c04200806edcff1c")
+
+
 def fingerprint(protocol=PROTOCOL):
+    selected = protocol
+    if selected == branches.PROTOCOL:
+        protocol = verified.PROTOCOL
     modules = (scope, independent, checked, proof, operative, segments, reader, models)
     extended = (effects.PROTOCOL, final_scope.PROTOCOL, cases.PROTOCOL, matched.PROTOCOL, linked.PROTOCOL,
                 verified.PROTOCOL)
@@ -94,6 +123,10 @@ def fingerprint(protocol=PROTOCOL):
         modules += (linked,)
     if protocol == verified.PROTOCOL:
         modules += (verified,)
+    if selected == branches.PROTOCOL:
+        from scripts import laif_scan_local_readings as scanner
+        modules += (branches, branches.dependencies, branches.status, branches.printed, branches.inventory,
+                    branches.reconciled, branches.reconciled.references, scanner)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
 

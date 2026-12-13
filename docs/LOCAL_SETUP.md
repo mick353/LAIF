@@ -165,6 +165,10 @@ The standard reader is the default. An opt-in `--reading-profile directed` appli
 
 `--reading-profile checked-verified-provisions` searches for both operative directions in a passage and verifies separately numbered exceptions against the same function. It is available for local passage reads, scans and document runs. The receipt seals the model calls for offline verification. Treat its readings as provisional and inspect their quotations and conditions. See the [35B diagnostic and its limitations](reader-programme/QWEN4_REPLACEMENT.md#same-model-verification-diagnostic).
 
+For experimental local use, add `--reading-profile checked-rule-branches` to a passage, scan or document run with the local server. The standard profile remains the default. Use a new reading folder for each protocol or code revision. Keep existing receipts and their original checkout for replay. Several model calls can be needed per window.
+
+In a scan review, read the quoted operation with its linked conditions and scope. The bracketed character range identifies the operation in the extracted text, starting at zero and ending just before the second number. A review flag means the reading needs a decision. A completed document scan measures how much text the reader processed. Check the original provisions before relying on its interpretation.
+
 #### Use the 35B model on one passage
 
 The optional `sentences` profile asks which numbered passages grant the selected protection and which expressly rule it out. LAIF copies the cited text from the source and records its line and character offsets. Use an existing UTF-8 source file and a new output directory. This example selects lines 8 through 14.

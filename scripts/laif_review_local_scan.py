@@ -13,7 +13,7 @@ if __package__ in (None, ""):
 from scripts import laif_local_read as reader
 from scripts import laif_scan_local_readings as scanner
 from scripts.laif_reading_review_cues import review_cues
-from scripts.laif_review_local_reading import display
+from scripts.laif_review_local_reading import display, governing_lines
 
 LABELS = {"EXPLICIT": "affirmative wording", "CONTRARY": "contrary wording",
           "MIXED": "both directions", "UNRESOLVED": "unresolved", "REVIEW": "held for review"}
@@ -166,6 +166,7 @@ def review(record, path, window=None):
                 lines.append(f"{LABELS[witness['direction']]} | line {witness['extracted_line']}")
                 lines.extend("  " + line for line in witness["exact_quote"].split("\n"))
                 lines.extend(review_cues(record["component_id"], witness, source_lines))
+            lines.extend(governing_lines(opinion))
         if window is not None:
             lines.append("Complete source context")
             shown = text[row["start_offset"]:row["end_offset"]]

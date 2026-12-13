@@ -128,6 +128,24 @@ def outside_passage(text, first, last, span=None):
     return []
 
 
+def governing_lines(opinion):
+    """Show the longest linked wording per operation, with its source coordinates."""
+    grouped = {}
+    for clause in opinion.get("supporting_context", []):
+        key = clause["direction"], tuple(clause["supports_operation"])
+        grouped.setdefault(key, []).append(clause)
+    lines = []
+    for (side, (a, b)), parts in sorted(grouped.items(), key=lambda pair: pair[0][1]):
+        lines.append(f"  Conditions and scope for {side} at characters [{a}, {b})")
+        end = -1
+        for part in sorted(parts, key=lambda p: (p["start_offset"], -p["end_offset"])):
+            if part["end_offset"] <= end:
+                continue
+            end = part["end_offset"]
+            lines.append(f"    Line {part['extracted_line']}  {part['exact_quote']}")
+    return lines
+
+
 def review(record, path, dossier=None, *, records_path=None):
     if record.get("schema") not in {"laif.local-documentary-reading.v1", operative.RECEIPT_SCHEMA}:
         raise ValueError("Unknown reading format.")
@@ -244,6 +262,7 @@ def review(record, path, dossier=None, *, records_path=None):
         if linked:
             lines.append("  Read this quotation with source lines " + ", ".join(map(str, linked)) + ".")
         lines.extend(review_cues(cid, item, source_lines))
+    lines.extend(governing_lines(opinion))
     if record["schema"] != operative.RECEIPT_SCHEMA:
         lines.extend(outside_passage(text, saved["start_line"], saved["end_line"], span))
     lines.extend(["", "Selected source context", *["  " + line for line in passage.splitlines()],

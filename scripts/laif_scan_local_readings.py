@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from itertools import accumulate
 from bisect import bisect_left, bisect_right
 import http.client
 import json
@@ -260,7 +261,37 @@ def verify_receipt(receipt, row, text, source, method):
         raise ValueError("Window witness could not be verified against the planned extraction.")
 
 
+def branch_witness_index(windows):
+    """Keep each distinct operative anchor even when its printed context is shared."""
+    indexed = {}
+    for row in windows:
+        if row["status"] != "read":
+            continue
+        for witness in row["receipt"]["reading"]["witnesses"]:
+            start, end = witness["start_offset"], witness["end_offset"]
+            a, b = witness.get("operative_offsets", (start, end))
+            if type(a) is not int or type(b) is not int or not start <= a < b <= end:
+                raise ValueError("An operative anchor falls outside its source quotation.")
+            key = start, end, witness["direction"], a, b
+            item = indexed.setdefault(key, {**witness, "window_ids": []})
+            if row["window_id"] not in item["window_ids"]:
+                item["window_ids"].append(row["window_id"])
+    # For a half-open interval [a,b), compare all opposing anchors starting before b.
+    for direction in ("EXPLICIT", "CONTRARY"):
+        other = sorted((a, b) for _, _, side, a, b in indexed if side != direction)
+        starts = [a for a, _ in other]
+        ends = list(accumulate((b for _, b in other), max))
+        for (_, _, side, a, b), item in indexed.items():
+            if side == direction:
+                pos = bisect_left(starts, b)
+                item["opposing_operation_overlap"] = bool(pos and ends[pos - 1] > a)
+    return [indexed[key] for key in sorted(indexed)]
+
+
 def witness_index(windows):
+    if any(row.get("receipt", {}).get("method", {}).get("reading_protocol") == scope.branches.PROTOCOL
+           for row in windows if row["status"] == "read"):
+        return branch_witness_index(windows)
     indexed = {}
     directions = {}
     context_ids = {row["window_id"] for row in windows if row.get("boundary_context")}

@@ -304,7 +304,7 @@ def replay(original, folder):
             for clause in receipt.get("reading", {}).get("supporting_context", []):
                 start, end = clause["start_offset"], clause["end_offset"]
                 operation = tuple(clause["supports_operation"])
-                governing[start, end, operation] = {
+                governing[start, end, operation, clause["direction"]] = {
                     **clause, "original_locations": locations(plan["source_map"], start, end),
                 }
         if dependencies:
