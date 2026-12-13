@@ -132,17 +132,28 @@ def governing_lines(opinion):
     """Show the longest linked wording per operation, with its source coordinates."""
     grouped = {}
     for clause in opinion.get("supporting_context", []):
-        key = clause["direction"], tuple(clause["supports_operation"])
-        grouped.setdefault(key, []).append(clause)
-    lines = []
-    for (side, (a, b)), parts in sorted(grouped.items(), key=lambda pair: pair[0][1]):
-        lines.append(f"  Conditions and scope for {side} at characters [{a}, {b})")
+        links = [clause["supports_operation"], *clause.get("linked_operations", [])]
+        for operation in set(map(tuple, links)):
+            grouped.setdefault((clause["direction"], operation), []).append(clause)
+    # Collapse only exact repeats with the same effect and location. Keep
+    # every contributing operation visible even for merged display runs.
+    visible = {}
+    for (side, operation), parts in grouped.items():
         end = -1
         for part in sorted(parts, key=lambda p: (p["start_offset"], -p["end_offset"])):
             if part["end_offset"] <= end:
                 continue
             end = part["end_offset"]
-            lines.append(f"    Line {part['extracted_line']}  {part['exact_quote']}")
+            key = part["start_offset"], end, side, part["extracted_line"], part["exact_quote"]
+            visible.setdefault(key, set()).add(operation)
+    lines = []
+    previous = None
+    for (_, _, side, line, quote), operations in sorted(visible.items()):
+        if (side, operations) != previous:
+            ranges = ", ".join(f"[{a}, {b})" for a, b in sorted(operations))
+            lines.append(f"  Conditions and scope for {side} at characters {ranges}")
+            previous = side, operations
+        lines.append(f"    Line {line}  {quote}")
     return lines
 
 

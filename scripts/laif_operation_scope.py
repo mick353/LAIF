@@ -68,7 +68,7 @@ def hold(reading, reason):
 def revision(reading, votes, passage, source, spans):
     pairs = [set(v[f"item_{i}"] for v in votes) for i in range(1, len(spans) + 1)]
     anchors = reading["witnesses"]
-    if (all(pair <= {"ROUTE", "OTHER"} for pair in pairs)
+    if (all(pair <= {"ROUTE", "OTHER", "TERM"} for pair in pairs)
             and all(pairs[w["segment"] - 1] == {"ROUTE"} for w in anchors)):
         return {**reading, "resolved_conflict": reading, "label": "UNRESOLVED",
                 "reader_reason": "The route for review does not establish authority to change the outcome.",
@@ -77,15 +77,29 @@ def revision(reading, votes, passage, source, spans):
         return hold(reading, "Check the apparent restriction on authority to change the earlier outcome.")
     if any("ROUTE" in pairs[w["segment"] - 1] or "BAR" in pairs[w["segment"] - 1] for w in anchors):
         return hold(reading, "Check whether the stated procedure can actually change the earlier outcome.")
+    # A previously cited condition may link a further qualification. Never
+    # cross an uncited gap or a vote for a different operation.
+    base = source["start_offset"]
+    cited = reading.get("supporting_context", [])
+
+    def linked(i):
+        if pairs[i] <= {"TERM", "CHANGE"}:
+            return True
+        if pairs[i] != {"TERM", "OTHER"}:
+            return False
+        a, b = spans[i]
+        return any(w["direction"] == "EXPLICIT" and w["start_offset"] <= base+a and base+b <= w["end_offset"]
+                   for w in cited)
+
     # Only follow a consecutive sequence of provisions about a confirmed change.
     for parent in anchors:
         index = parent["segment"] - 1
         if pairs[index] != {"CHANGE"}:
             continue
         lo = hi = index
-        while lo and pairs[lo - 1] <= {"TERM", "CHANGE"}:
+        while lo and linked(lo - 1):
             lo -= 1
-        while hi + 1 < len(pairs) and pairs[hi + 1] <= {"TERM", "CHANGE"}:
+        while hi + 1 < len(pairs) and linked(hi + 1):
             hi += 1
         if lo == hi:
             continue
@@ -176,7 +190,7 @@ def lists(reading, passage, source, spans):
     for parent in reading["witnesses"]:
         i = parent["segment"]
         a, b = spans[i - 1]
-        if (i in seen or passage[b:b+1] != "\n" or not passage[a:b].endswith((":", "?", "?"))
+        if (i in seen or passage[b:b+1] != "\n" or not passage[a:b].endswith((":", "\uff1a", "\u2014"))
                 or not base+a <= reconciled.anchor(parent)[0] < reconciled.anchor(parent)[1] <= base+b):
             continue
         seen.add(i)

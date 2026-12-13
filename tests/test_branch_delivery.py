@@ -61,6 +61,16 @@ class BranchDeliveryTests(unittest.TestCase):
         self.assertIn("[91, 98)", output)
         self.assertNotIn("\x1b", output)
 
+    def test_shared_display_run_lists_all_operations_without_repeating_the_text(self):
+        clause = {"exact_quote": "Pay. Wait.", "direction": "EXPLICIT", "extracted_line": 5,
+                  "start_offset": 100, "end_offset": 110, "supports_operation": [100, 103],
+                  "linked_operations": [[100, 103], [105, 109]]}
+        repeated = dict(clause, supports_operation=[105, 109])
+        output = "\n".join(review.governing_lines({"supporting_context": [clause, repeated]}))
+        self.assertEqual(output.count("Pay. Wait."), 1)
+        self.assertIn("[100, 103), [105, 109)", output)
+        self.assertEqual(review.governing_lines({"supporting_context": [clause]}), output.splitlines())
+
     def test_source_gap_stays_visible_next_to_a_verified_operation(self):
         text = "Approved.\nSee the schedule."
         source = {"start_offset": 99, "start_line": 8}

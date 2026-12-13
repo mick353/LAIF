@@ -3,6 +3,7 @@ from hashlib import sha256
 import re
 
 _MARK = re.compile(r"(\(\w+\)|\d+[.)](?!\d)|[•*-](?=\s|$))\s*")
+_ORDINAL = re.compile(r"[ \t]*(?:\d{1,6}[.)]|\((?:\d{1,6}|[a-zA-Z]{1,5})\))[ \t]+")
 _CONNECTOR = re.compile(r"(?:provided(?:\s+however)?\s+that|except\s+that|on\s+condition\s+that|unless|subject\s+to)\s*[,，:]?", re.I)
 _ROMAN = re.compile(r"x{0,3}(?:ix|iv|v?i{0,3})")
 
@@ -138,6 +139,12 @@ def complete(reading, passage, source, *, blocked_lists=()):
             if not 0 <= a < b <= len(passage) or passage[a:b] != part["exact_quote"]:
                 raise ValueError("Evidence differs from selected source.")
             spans.append((a, b))
+            # The segmenter can split an article or schedule number from the
+            # rest of its printed line. Restore only that line's exact prefix.
+            line = passage.rfind("\n", 0, a) + 1
+            prefix = passage[line:a]
+            if _ORDINAL.fullmatch(prefix) and _markers(prefix.strip()):
+                spans.append((line, b))
         left, right = (x - base for x in anchor)
         if not 0 <= left < right <= len(passage):
             raise ValueError("Operation outside selected source.")

@@ -227,6 +227,11 @@ def consecutive(reading, passage, source):
         a, b = w["start_offset"] - source["start_offset"], w["end_offset"] - source["start_offset"]
         if not 0 <= a < b <= len(passage) or passage[a:b] != w["exact_quote"]:
             raise ValueError("Display evidence differs from the source.")
+        # Keep shared context in the record. Do not let a quote spanning
+        # both sides absorb all the clean runs on either side of the reversal.
+        if any(side != w["direction"] and x < w["end_offset"] and w["start_offset"] < y
+               for side, (x, y) in anchors):
+            continue
         runs.append((w["direction"], a, b, anchor))
     grouped = []
     for side, a, b, anchor in sorted(runs):

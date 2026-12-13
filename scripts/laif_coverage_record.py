@@ -82,10 +82,14 @@ def build(scan_path: Path, original: Path) -> dict:
                 gaps[gap["start"], gap["end"], gap["reason"]] = gap
             for clause in reading.get("supporting_context", []):
                 a, b = clause["supports_operation"]
-                key = (clause["start_offset"], clause["end_offset"], clause["direction"], a, b)
-                linked_context.setdefault(key, {**clause, "window_ids": []})["window_ids"].append(w["window_id"])
+                links = tuple(sorted(map(tuple, clause.get("linked_operations", []))))
+                key = (clause["start_offset"], clause["end_offset"], clause["direction"], a, b, links)
+                ids = linked_context.setdefault(key, {**clause, "window_ids": []})["window_ids"]
+                if w["window_id"] not in ids:
+                    ids.append(w["window_id"])
             entry.update(label=reading["label"], reader_reason=reading["reader_reason"],
-                         witnesses=[{k: x[k] for k in ("direction", "start_offset", "end_offset", "quote_sha256")}
+                         witnesses=[{**{k: x[k] for k in ("direction", "start_offset", "end_offset", "quote_sha256")},
+                                     **({"operative_offsets": x["operative_offsets"]} if "operative_offsets" in x else {})}
                                     for x in reading["witnesses"]])
         else:
             entry["reason"] = w.get("reason")

@@ -55,7 +55,9 @@ class OperationScopeTests(unittest.TestCase):
         self.assertEqual(result["label"], "UNRESOLVED")
         self.assertFalse(result["witnesses"])
         self.assertEqual(result["resolved_conflict"], r)
-        for other in ("BAR", "CHANGE", "UNCLEAR", "TERM"):
+        conditional = self.apply("Q3.0", r, [vote, dict(vote, item_2="TERM")])
+        self.assertEqual(conditional["label"], "UNRESOLVED")
+        for other in ("BAR", "CHANGE", "UNCLEAR"):
             self.assertEqual(self.apply("Q3.0", r, [vote, dict(vote, item_2=other)])["label"], "REVIEW")
 
     def test_revision_terms_stop_at_a_different_subject(self):
@@ -96,6 +98,47 @@ class OperationScopeTests(unittest.TestCase):
         self.assertEqual(blocked, {len(head)+1})
         result = ops.printed.complete(r, text, self.source, blocked_lists=blocked)
         self.assertFalse(any("bags" in c["exact_quote"] for c in result["supporting_context"]))
+
+    def test_preserve_cited_intervening_term_but_never_jump_uncited_gaps(self):
+        r = self.reading("Grades can be revised.\nSend a copy.\nNo automatic change.", (1, "can be revised"))
+        vote = {"item_1": "CHANGE", "item_2": "TERM", "item_3": "TERM"}
+        votes = [vote, dict(vote, item_2="OTHER")]
+        self.assertIs(self.apply("Q3.0", r, votes), r)
+        item = ops.cases.source_witness(2, "Send a copy.", "EXPLICIT", self.text, self.source, self.spans)
+        anchor = list(ops.reconciled.anchor(r["witnesses"][0]))
+        r["supporting_context"] = [dict(item, supports_operation=anchor)]
+        result = self.apply("Q3.0", r, votes)
+        self.assertEqual(result["supporting_context"][-1]["exact_quote"], self.text)
+        self.assertIs(self.apply("Q3.0", r, [vote, dict(vote, item_2="BAR")]), r)
+
+    def test_list_boundaries_preserve_unicode(self):
+        for mark in ("\u2014", "\uff1a", ":", "?"):
+            head = "Notify" + mark
+            text = head + "\n(a) a donor,\n(b) a buyer."
+            r = self.reading(text, (1, head), (3, "buyer"))
+            vote = {"item_2": "SHARED", "item_3": "SHARED"}
+            result = self.apply("A.1.2", r, [] if mark == "?" else [vote]*2)
+            self.assertEqual(bool(result["supporting_context"]), mark != "?")
+
+    def test_opposing_context_does_not_break_later_same_side_run(self):
+        text = "Use filters.\nExcept at night.\nUse masks.\nUse gloves."
+        r = self.reading(text, (1, "Use filters."), (2, "Except at night."), (3, "Use masks."), (4, "Use gloves."))
+        r["label"] = "MIXED"
+        r["witnesses"][1]["direction"] = "CONTRARY"
+        r = ops.attach(r, r["witnesses"][0], 0, self.spans[2][1], text, self.source, "governing")
+        result = branches.dependencies.consecutive(r, text, self.source)
+        runs = [w["exact_quote"] for w in result["supporting_context"] if w["relation"] == "continuous_source"]
+        self.assertEqual(runs, ["Use masks.\nUse gloves."])
+
+    def test_restore_only_an_isolated_leading_printed_number(self):
+        for prefix in ("7. ", "12) ", "  (iii) ", "1.5 ", "(note) ", "Clause 2. ", "8.\n", "A. "):
+            text = prefix + "Record the decision."
+            i = len(branches.verified.provision_spans(text))
+            r = self.reading(text, (i, "Record the decision."))
+            result = ops.printed.complete(r, text, self.source)
+            expected = [text] if prefix in ("7. ", "12) ", "  (iii) ") else []
+            self.assertEqual([w["exact_quote"] for w in result["supporting_context"]], expected)
+            self.assertEqual(result["witnesses"], r["witnesses"])
 
     def test_reject_partial_unknown_and_extra_model_votes(self):
         for malformed in ({}, {"p": "true"}, {"p": "OK", "q": "OK"}, None):
