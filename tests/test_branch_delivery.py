@@ -84,3 +84,21 @@ class BranchDeliveryTests(unittest.TestCase):
         self.assertEqual(coverage.outcome(scan), "QUALIFIED_NEEDS_REVIEW")
         with self.assertRaises(ValueError):
             branches.located_gaps({"source_gaps": [dict(gap, item=0)]}, {}, text, source, spans)
+
+    def test_plain_text_locations_preserve_leading_lines_and_exclusive_ends(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts import laif_read_document as doc
+        with TemporaryDirectory() as root:
+            path = Path(root) / "policy.md"
+            path.write_bytes(b"\r\n \r\n  First\r\nSecond\rThird\r")
+            text, manifest = doc.source(path)
+            locate = doc.location_lookup(path, manifest, text)
+            self.assertEqual(locate(0, 6), ["Line 3"])
+            self.assertEqual(locate(6, 12), ["Line 4"])
+            self.assertEqual(locate(0, len(text)), ["Lines 3–5"])
+            with self.assertRaises(ValueError):
+                locate(0, len(text) + 1)
+            path.write_bytes(b"First\nSecond\nThird")
+            with self.assertRaises(ValueError):
+                doc.location_lookup(path, manifest, text)
