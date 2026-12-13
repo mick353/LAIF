@@ -149,6 +149,27 @@ class OperationScopeTests(unittest.TestCase):
             self.assertEqual([w["exact_quote"] for w in result["supporting_context"]], expected)
             self.assertEqual(result["witnesses"], r["witnesses"])
 
+    def test_object_review_requires_a_cited_target_and_handles_disagreements(self):
+        r = self.reading("The council can correct a result.\nIt can edit the handbook.", (1, "correct a result"))
+        items = [{"n": i, "text": self.text[a:b]} for i, (a, b) in enumerate(self.spans, 1)]
+        def decide(left, right):
+            def vote(queries):
+                self.assertEqual(len(queries), 2)
+                self.assertNotIn("witnesses", queries[0]["prompt"])
+                self.assertNotEqual(queries[0]["system"], queries[1]["system"])
+                return [left, right]
+            return ops.check_object(r, items, vote)
+        result = {"object_words": "a result", "kind": "OUTCOME"}
+        general = {"object_words": "the handbook", "kind": "GENERAL_TEXT"}
+        self.assertIs(decide(result, result), r)
+        self.assertEqual(decide(result, general)["label"], "REVIEW")
+        self.assertEqual(decide(general, general)["label"], "REVIEW")
+        self.assertEqual(decide(result, dict(result, object_words="made up"))["label"], "REVIEW")
+        self.assertEqual(decide(result, dict(result, object_words="handbook"))["label"], "REVIEW")
+        self.assertEqual(decide(result, dict(result, object_words="."))["label"], "REVIEW")
+        wording = self.reading("The council can correct a result.\nIt can edit the handbook.", (2, "edit"))
+        self.assertEqual(ops.check_object(wording, items, lambda _: [general]*2)["label"], "UNRESOLVED")
+
     def test_reject_partial_unknown_and_extra_model_votes(self):
         for malformed in ({}, {"p": "true"}, {"p": "OK", "q": "OK"}, None):
             with patch.object(ops.reconciled, "read_answer", return_value=(malformed, {})):

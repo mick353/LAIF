@@ -16,7 +16,7 @@ from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v21"
+PROTOCOL = "checked-rule-branches-v22"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -498,6 +498,8 @@ borrowing another item's operation. If the phrase merely names the subject, retu
 
     blocked = set()
     reading = operation.refine(component, reading, data, passage, source, spans, check, blocked)
+    if component == "Q3.0":
+        reading = operation.check_object(reading, items, check)
     reading = printed.complete(reading, passage, source, blocked_lists=blocked)
     reading = dependencies.consecutive(reading, passage, source)
     if backend.identity() != identity:
