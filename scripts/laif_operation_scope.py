@@ -7,7 +7,13 @@ from scripts import laif_reconciled_provisions as reconciled
 
 REVISION = """
 Classify each item in the supplied source. CHANGE expressly authorises or effects a substantive change
-to an existing outcome. Ending a prior entitlement is a CHANGE even if adverse. TERM is a trigger,
+to an existing outcome. First identify the object before the action. A completed decision, operative
+status or consequential finding being revisited is an outcome. Ending an existing permission is a CHANGE
+even if adverse. TEXT_ONLY modifies wording, a general norm, or a record without establishing that an
+earlier outcome can be changed. A general rule can itself confer a power over earlier outcomes. Follow
+what the power acts on, not the form of the source. Distinguish a consequential individual correction
+from editing the text alone. Include the parent and its dependent objects in the same category.
+TERM is a trigger,
 limit, notice requirement or procedure governing that change. A limit on automatic operation can be a
 TERM without denying authority. BAR expressly precludes changing the outcome. ROUTE gives access to
 review or regulates timing, binding force or finality without saying what remedy can be made. An appeal
@@ -68,14 +74,14 @@ def hold(reading, reason):
 def revision(reading, votes, passage, source, spans):
     pairs = [set(v[f"item_{i}"] for v in votes) for i in range(1, len(spans) + 1)]
     anchors = reading["witnesses"]
-    if (all(pair <= {"ROUTE", "OTHER", "TERM"} for pair in pairs)
-            and all(pairs[w["segment"] - 1] == {"ROUTE"} for w in anchors)):
+    if (all(pair <= {"ROUTE", "OTHER", "TERM", "TEXT_ONLY"} for pair in pairs)
+            and any(pairs[w["segment"] - 1] in ({"ROUTE"}, {"TEXT_ONLY"}) for w in anchors)):
         return {**reading, "resolved_conflict": reading, "label": "UNRESOLVED",
-                "reader_reason": "The route for review does not establish authority to change the outcome.",
+                "reader_reason": "The wording does not establish authority to change a prior decision or outcome.",
                 "witnesses": [], "supporting_context": []}
     if any(pair == {"BAR"} for pair in pairs):
         return hold(reading, "Check the apparent restriction on authority to change the earlier outcome.")
-    if any("ROUTE" in pairs[w["segment"] - 1] or "BAR" in pairs[w["segment"] - 1] for w in anchors):
+    if any(pairs[w["segment"] - 1] & {"BAR", "ROUTE", "TEXT_ONLY"} for w in anchors):
         return hold(reading, "Check whether the stated procedure can actually change the earlier outcome.")
     # A previously cited condition may link a further qualification. Never
     # cross an uncited gap or a vote for a different operation.
@@ -213,7 +219,7 @@ def refine(component, reading, data, passage, source, spans, check, blocked=None
         return reading
     if component == "Q3.0" and reading["label"] == "EXPLICIT":
         keys = [f"item_{i}" for i in range(1, len(spans)+1)]
-        votes = check(questions(data, keys, ["CHANGE", "TERM", "BAR", "ROUTE", "OTHER", "UNCLEAR"],
+        votes = check(questions(data, keys, ["CHANGE", "TERM", "BAR", "ROUTE", "TEXT_ONLY", "OTHER", "UNCLEAR"],
                                 ["Identify the operative remedy." + REVISION,
                                  "What existing result could a named actor actually alter?" + REVISION]))
         reading = revision(reading, votes, passage, source, spans)

@@ -16,7 +16,7 @@ from scripts import laif_prerequisite_status as status
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v20"
+PROTOCOL = "checked-rule-branches-v21"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "

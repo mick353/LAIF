@@ -60,6 +60,15 @@ class OperationScopeTests(unittest.TestCase):
         for other in ("BAR", "CHANGE", "UNCLEAR"):
             self.assertEqual(self.apply("Q3.0", r, [vote, dict(vote, item_2=other)])["label"], "REVIEW")
 
+    def test_change_requires_an_operative_object(self):
+        r = self.reading("The chair may amend the handbook.", (1, "may amend"))
+        text = {"item_1": "TEXT_ONLY"}
+        change = {"item_1": "CHANGE"}
+        self.assertEqual(self.apply("Q3.0", r, [text, text])["label"], "UNRESOLVED")
+        self.assertEqual(self.apply("Q3.0", r, [change, text])["label"], "REVIEW")
+        r = self.reading("The chair may amend a ruling under the handbook.", (1, "may amend"))
+        self.assertIs(self.apply("Q3.0", r, [change, change]), r)
+
     def test_revision_terms_stop_at_a_different_subject(self):
         r = self.reading("The board may cancel an award.\nIt must first consult.\nPay fees promptly.",
                          (1, "may cancel"))
