@@ -47,3 +47,35 @@ class DependencyTests(unittest.TestCase):
         self.assertIs(self.apply(self.answer, prior), prior)
         prior = dict(self.contested(), label="MIXED")
         self.assertIs(self.apply(self.answer, prior), prior)
+
+    def test_two_role_checks_must_link_the_same_side(self):
+        one = {"item_1": "WITHDRAWS", "item_2": "WITHDRAWAL_TERM", "item_3": "OTHER"}
+        two = dict(one, item_3="SUPPLY_TERM")
+        result = dep.link(self.checked, self.checked, [one, two], self.text, self.source, self.spans)
+        self.assertEqual([w["segment"] for w in result["supporting_context"]], [1, 2])
+        for bad in ({}, dict(one, item_2="BOTH"), dict(one, item_2="INVALID")):
+            self.assertIs(dep.link(self.checked, self.checked, [one, bad], self.text, self.source,
+                                   self.spans), self.checked)
+
+    def test_continuous_source_keeps_exact_layout_and_proof_anchors(self):
+        def item(i, side):
+            a, b = self.spans[i - 1]
+            return dep.cases.source_witness(i, self.text[a:b], side, self.text, self.source, self.spans)
+
+        first = item(1, "CONTRARY")
+        second = item(2, "CONTRARY")
+        third = item(3, "EXPLICIT")
+        reading = {"label": "MIXED", "witnesses": [first, second, third]}
+        out = dep.consecutive(reading, self.text, self.source)
+        self.assertEqual(out["witnesses"], reading["witnesses"])
+        run, = out["supporting_context"]
+        self.assertEqual(run["exact_quote"], self.text[:self.spans[1][1]])
+        self.assertEqual(len(run["linked_operations"]), 2)
+        reading["witnesses"] = [first, item(3, "CONTRARY")]
+        self.assertFalse(dep.consecutive(reading, self.text, self.source)["supporting_context"])
+
+    def test_contested_reading_with_independent_direction_stays_held(self):
+        one = {"item_1": "WITHDRAWS", "item_2": "WITHDRAWAL_TERM", "item_3": "OTHER"}
+        prior = self.contested()
+        self.assertIs(dep.link(prior, self.checked, [one, dict(one, item_2="SUPPLIES")],
+                               self.text, self.source, self.spans), prior)

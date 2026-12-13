@@ -15,7 +15,7 @@ from scripts import laif_verified_provisions as verified
 
 
 PROFILE = "checked-rule-branches"
-PROTOCOL = "checked-rule-branches-v12"
+PROTOCOL = "checked-rule-branches-v13"
 
 CASE_SCOPES = {
     "G.1.0": ("Identify the maker of the governing act and the separate body with authority over it. "
@@ -180,6 +180,13 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
     context, gaps = effects.source_context(text, passage, source, spans)
     data = {"function": function["function"], "scope": CASE_SCOPES.get(component, scope), "source": items,
             "governing_source": context, "unresolved_references": gaps}
+    if component == "Q2.2":
+        data["scope"] += (
+            " Separate eligibility for the departure from a refusal to extend it to a different obligation. "
+            "If the source grants flexibility but expressly preserves a distinct duty for a named class "
+            "despite that flexibility, the latter clause bars that departure for that duty (REMOVES). "
+            "A time, place, or condition for completing the original deferred duty only bounds the grant. "
+            "Do not infer any bar from silence or from a limited grant alone.")
     if component == "Q1.0":
         data["scope"] += (
             " Track the exact protective prerequisite, including when it must be met. If the source expressly "
@@ -228,8 +235,9 @@ def read_with_backend(path, component, backend, first=None, last=None, *, span=N
             requests.append(dependency)
             usage.append(tokens)
             answers.append(answer)
-    reading = printed.complete(dependencies.apply(combined, checked, answers, passage, source, spans),
+    reading = printed.complete(dependencies.link(combined, checked, answers, passage, source, spans),
                                passage, source)
+    reading = dependencies.consecutive(reading, passage, source)
     if backend.identity() != identity:
         raise reconciled.models.BackendError("The model identity changed during the branch check.")
     method = {**earlier["method"], "reading_protocol": PROTOCOL,
