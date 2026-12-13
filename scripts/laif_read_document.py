@@ -244,6 +244,27 @@ def context_lookup(text, units):
     return lookup
 
 
+def location_lookup(original, manifest, text):
+    """Map normalized text back to line numbers, retaining leading blank lines in the original."""
+    if manifest["backend"] != "builtin":
+        return lambda a, b: locations(manifest, a, b)
+    raw = original.read_bytes()
+    contents = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    if reader.sha(raw) != manifest["source_sha256"] or contents.strip() != text:
+        raise ValueError("The original text changed during location mapping.")
+    first = contents[:len(contents) - len(contents.lstrip())].count("\n") + 1
+    starts = [0] + [i + 1 for i, c in enumerate(text) if c == "\n"]
+
+    def locate(a, b):
+        if not 0 <= a < b <= len(text):
+            raise ValueError("Quotation outside the mapped source.")
+        start = first + bisect_right(starts, a) - 1
+        end = first + bisect_right(starts, b - 1) - 1
+        return [f"Line {start}" if start == end else f"Lines {start}–{end}"]
+
+    return locate
+
+
 def replay(original, folder):
     saved = json.loads((folder / "plan.json").read_bytes())
     if saved["schema"] != SCHEMA:
@@ -256,7 +277,9 @@ def replay(original, folder):
         raise ValueError("A stored run needs a pinned model configuration.")
     units = plan["source_map"]["units"]
     unavailable_pages = plan["inventory"].get("unavailable_original_pages", [])
-    enclosing = context_lookup(path.read_text(encoding="utf-8"), units)
+    text = path.read_text(encoding="utf-8")
+    enclosing = context_lookup(text, units)
+    locate = location_lookup(original, plan["source_map"], text)
     rows = []
     for component in reader.COMPONENTS:
         row = {"component_id": component, "question": reader.COMPONENTS[component][1]}
@@ -289,7 +312,7 @@ def replay(original, folder):
                 row["evidence_recovery"]["initial_receipt"] = first.relative_to(folder).as_posix()
                 row["evidence_recovery"]["initial_sha256"] = reader.sha(first.read_bytes())
         row["passages"] = [
-            {**quote, "original_locations": locations(plan["source_map"], quote["start_offset"], quote["end_offset"]),
+            {**quote, "original_locations": locate(quote["start_offset"], quote["end_offset"]),
              "enclosing_source": enclosing(quote["start_offset"])}
             for quote in quotes
         ]
@@ -300,12 +323,12 @@ def replay(original, folder):
             receipt = window["receipt"]
             for gap in receipt.get("effect_discovery", {}).get("unresolved_references", []):
                 start, end = gap["start"], gap["end"]
-                dependencies[start, end] = {**gap, "original_locations": locations(plan["source_map"], start, end)}
+                dependencies[start, end, gap["reason"]] = {**gap, "original_locations": locate(start, end)}
             for clause in receipt.get("reading", {}).get("supporting_context", []):
                 start, end = clause["start_offset"], clause["end_offset"]
                 operation = tuple(clause["supports_operation"])
-                governing[start, end, operation] = {
-                    **clause, "original_locations": locations(plan["source_map"], start, end),
+                governing[start, end, operation, clause["direction"]] = {
+                    **clause, "original_locations": locate(start, end),
                 }
         if dependencies:
             row["unresolved_source_references"] = [dependencies[key] for key in sorted(dependencies)]

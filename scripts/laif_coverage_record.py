@@ -7,8 +7,8 @@ concluded and why, and gives one provisional documentary outcome:
   withholds it.
 * EXPRESSLY_WITHHELD: at least one verified quotation withholds it, and none
   supplies it.
-* QUALIFIED_NEEDS_REVIEW: verified quotations point both ways, or one span was
-  read both ways. A person must reconcile the scope.
+* QUALIFIED_NEEDS_REVIEW: a window was held for review or verified
+  quotations point both ways. A person must reconcile the scope.
 * NOT_STATED_IN_DOCUMENT: every part of the extracted text was read and no
   window found the component stated or withheld. This is a documentary finding
   about this text only. It does not show that the protection is absent in
@@ -35,6 +35,7 @@ if __package__ in (None, ""):
 
 from scripts import laif_local_read as reader
 from scripts.laif_review_local_scan import verify
+from scripts.laif_review_local_reading import display, governing_lines
 
 SCHEMA = "laif.component-coverage-record.v1"
 OUTCOMES = ("STATED", "EXPRESSLY_WITHHELD", "QUALIFIED_NEEDS_REVIEW", "NOT_STATED_IN_DOCUMENT", "INCOMPLETE")
@@ -50,13 +51,16 @@ def outcome(scan: dict) -> str:
     labels = Counter(w["receipt"]["reading"]["label"] for w in scan["windows"])
     supplies = labels["EXPLICIT"] > 0
     withholds = labels["CONTRARY"] > 0
-    opposed = any(w.get("opposing_reading_at_same_span") for w in scan["witness_index"])
-    if labels["MIXED"] or (supplies and withholds) or opposed:
+    opposed = any(w.get("opposing_reading_at_same_span") or w.get("opposing_operation_overlap")
+                  for w in scan["witness_index"])
+    if labels["REVIEW"] or labels["MIXED"] or (supplies and withholds) or opposed:
         return "QUALIFIED_NEEDS_REVIEW"
     if supplies:
         return "STATED"
     if withholds:
         return "EXPRESSLY_WITHHELD"
+    if any(w["receipt"].get("effect_discovery", {}).get("unresolved_references") for w in scan["windows"]):
+        return "QUALIFIED_NEEDS_REVIEW"
     return "NOT_STATED_IN_DOCUMENT"
 
 
@@ -67,14 +71,25 @@ def build(scan_path: Path, original: Path) -> dict:
     source = scan["source"]
     total = source.get("extracted_code_points") or 0
     windows = []
+    linked_context, gaps = {}, {}
     read_chars = 0
     for w in scan["windows"]:
         entry = {"window_id": w["window_id"], "lines": [w["start_line"], w["end_line"]],
                  "offsets": [w["start_offset"], w["end_offset"]], "status": w["status"]}
         if w["status"] == "read":
             reading = w["receipt"]["reading"]
+            for gap in w["receipt"].get("effect_discovery", {}).get("unresolved_references", []):
+                gaps[gap["start"], gap["end"], gap["reason"]] = gap
+            for clause in reading.get("supporting_context", []):
+                a, b = clause["supports_operation"]
+                links = tuple(sorted(map(tuple, clause.get("linked_operations", []))))
+                key = (clause["start_offset"], clause["end_offset"], clause["direction"], a, b, links)
+                ids = linked_context.setdefault(key, {**clause, "window_ids": []})["window_ids"]
+                if w["window_id"] not in ids:
+                    ids.append(w["window_id"])
             entry.update(label=reading["label"], reader_reason=reading["reader_reason"],
-                         witnesses=[{k: x[k] for k in ("direction", "start_offset", "end_offset", "quote_sha256")}
+                         witnesses=[{**{k: x[k] for k in ("direction", "start_offset", "end_offset", "quote_sha256")},
+                                     **({"operative_offsets": x["operative_offsets"]} if "operative_offsets" in x else {})}
                                     for x in reading["witnesses"]])
         else:
             entry["reason"] = w.get("reason")
@@ -102,9 +117,12 @@ def build(scan_path: Path, original: Path) -> dict:
                      "window_status_counts": scan["coverage"]["window_status_counts"],
                      "ranges_not_read": scan["coverage"]["ranges_without_completed_reading"]},
         "evidence": [{k: w[k] for k in ("direction", "start_offset", "end_offset", "extracted_line", "exact_quote",
-                                        "window_ids", "opposing_reading_at_same_span") if k in w}
+                                        "window_ids", "opposing_reading_at_same_span", "operative_offsets",
+                                        "opposing_operation_overlap") if k in w}
                      for w in scan["witness_index"]],
         "windows": windows,
+        "unresolved_source_references": [] if scan["integrity_errors"] else list(gaps.values()),
+        "governing_evidence": [] if scan["integrity_errors"] else [linked_context[k] for k in sorted(linked_context)],
         "integrity_errors": scan["integrity_errors"],
     }
 
@@ -122,11 +140,20 @@ def render(record: dict) -> str:
         for e in record["evidence"]:
             lines.append(f"- {e['direction']} (line {e.get('extracted_line')}): \"{e['exact_quote']}\"")
         lines.append("")
+    if record.get("unresolved_source_references"):
+        lines.append("## Further source material needed")
+        for gap in record["unresolved_source_references"]:
+            lines.append(f"- Line {gap['line']}  {gap['text']}  {gap['reason']}")
+        lines.append("")
+    if record.get("governing_evidence"):
+        lines.append("## Conditions and scope")
+        lines.extend(governing_lines({"supporting_context": record["governing_evidence"]}))
+        lines.append("")
     lines.append("## What each window concluded")
     for w in record["windows"]:
         detail = f"{w['label']}: {w['reader_reason']}" if w["status"] == "read" else f"{w['status']}: {w.get('reason')}"
         lines.append(f"- Lines {w['lines'][0]}-{w['lines'][1]}: {detail}")
-    return "\n".join(lines) + "\n"
+    return display("\n".join(lines) + "\n")
 
 
 def main(argv=None) -> int:

@@ -37,6 +37,9 @@ from scripts import laif_source_effects as effects
 from scripts import laif_provision_cases as provision_cases
 from scripts import laif_matched_provisions as matched_provisions
 from scripts import laif_linked_operations as linked_operations
+from scripts import laif_verified_provisions as verified_provisions
+from scripts import laif_reconciled_provisions as reconciled_provisions
+from scripts import laif_rule_branches as rule_branches
 from scripts import laif_claim_object as claim_object
 from scripts import laif_denial_check as denial
 from scripts import laif_model_backend as mb
@@ -60,6 +63,9 @@ PROFILES[final_scope.PROFILE] = final_scope.read_with_backend
 PROFILES[provision_cases.PROFILE] = provision_cases.read_with_backend
 PROFILES[matched_provisions.PROFILE] = matched_provisions.read_with_backend
 PROFILES[linked_operations.PROFILE] = linked_operations.read_with_backend
+PROFILES[verified_provisions.PROFILE] = verified_provisions.read_with_backend
+PROFILES[reconciled_provisions.PROFILE] = reconciled_provisions.read_with_backend
+PROFILES[rule_branches.PROFILE] = rule_branches.read_with_backend
 PROFILES["denial-discovery"] = lambda path, component, backend: denial.read_with_backend(path, component, backend, discover=True)
 PROFILES["separate-denials"] = lambda path, component, backend: denial.read_with_backend(
     path, component, backend, discover=True, resolve_overlap=True)
@@ -98,13 +104,20 @@ def source_coordinates(text: str, digest: str):
     return normalized, boundaries
 
 
-def to_prediction(row: dict, text: str, receipt: dict) -> dict:
+def to_prediction(row: dict, text: str, receipt: dict, *, include_governing_context=False) -> dict:
     reading = receipt["reading"]
     witnesses = []
     use_offsets = receipt.get("schema") in (operative.RECEIPT_SCHEMA, scope.RECEIPT_SCHEMA)
     if use_offsets:
         extracted, boundaries = source_coordinates(text, receipt["source"]["extracted_text_sha256"])
-    for w in reading["witnesses"]:
+    selected = list(reading["witnesses"])
+    if include_governing_context and use_offsets:
+        anchors = {(w["direction"], *w.get("operative_offsets", (w["start_offset"], w["end_offset"])))
+                   for w in selected}
+        selected.extend({**w, "role": "governing_context"} for w in reading.get("supporting_context", [])
+                        if (w["direction"], *w["supports_operation"]) in anchors)
+    seen = set()
+    for w in selected:
         quote = w["exact_quote"]
         if use_offsets:
             start, end = w["start_offset"], w["end_offset"]
@@ -117,14 +130,22 @@ def to_prediction(row: dict, text: str, receipt: dict) -> dict:
             # Legacy readers use unique-quote anchoring in the packet.
             if start < 0 or text.find(quote, start + 1) >= 0:
                 start = -1
-        witnesses.append({"polarity": DIRECTIONS[w["direction"]], "start": start,
-                          "end": start + len(quote) if start >= 0 else -1, "quote": quote})
+        citation = {"polarity": DIRECTIONS[w["direction"]], "start": start,
+                    "end": start + len(quote) if start >= 0 else -1, "quote": quote}
+        if include_governing_context:
+            coordinates = citation["polarity"], citation["start"], citation["end"], citation["quote"]
+            if coordinates in seen:
+                continue
+            seen.add(coordinates)
+            if w.get("role") == "governing_context":
+                citation["role"] = w["role"]
+        witnesses.append(citation)
     return {"id": row["id"], "component": row["component"], "input_sha256": row["input_sha256"],
             "label": reading["label"], "witnesses": witnesses,
             "method": {k: receipt["method"].get(k) for k in ("runtime", "model", "model_digest", "backend", "reading_protocol")}}
 
 
-def run(packet: dict, texts: dict, read_one) -> list:
+def run(packet: dict, texts: dict, read_one, *, include_governing_context=False) -> list:
     predictions = []
     with tempfile.TemporaryDirectory(prefix="laif-bench-") as tmp:
         for row in packet["rows"]:
@@ -133,7 +154,7 @@ def run(packet: dict, texts: dict, read_one) -> list:
             path.write_bytes(text.encode("utf-8"))
             try:
                 receipt = read_one(path, row["component"])
-                predictions.append(to_prediction(row, text, receipt))
+                predictions.append(to_prediction(row, text, receipt, include_governing_context=include_governing_context))
             except (OSError, ValueError, KeyError, TypeError, reader.ExtractionError) as exc:
                 predictions.append({"id": row["id"], "component": row["component"],
                                     "input_sha256": row["input_sha256"], "error": f"{type(exc).__name__}: {exc}"})
@@ -198,7 +219,8 @@ def main(argv=None) -> int:
 
         def read_one(path, component):
             return reader.assess_with_backend(path, component, backend, None, None, protocol)
-    predictions = run(packet, texts, read_one)
+    predictions = run(packet, texts, read_one, include_governing_context=args.reading_profile in {
+        reconciled_provisions.PROFILE, rule_branches.PROFILE})
     if args.reuse_records:
         print(json.dumps({"new_model_calls": cached.generated, "verified_calls_reused": cached.reused}))
     args.predictions.write_bytes("".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n"
