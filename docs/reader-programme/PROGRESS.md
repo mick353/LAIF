@@ -31,6 +31,7 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| Browser evidence review, 16 December | Codex | Private Site v44 exposes exact topic leads, surrounding wording, source-matched earlier reviews and citation cautions. [Operating limits draft](../verification/OPERATING_LIMITS_20261216.md) changes the automatic reader separately. Semantic approval remains outstanding. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
@@ -90,6 +91,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [ ] Review the proposed operating-limit and negative-duty changes on `codex/operating-limit-evidence`. Rebuild the hosted pin only after acceptance and repeat source checks on a new run. No workstation reader qualification follows from this work.
 
 - [x] Make the optional sentence reader specify its existing evidence-choice limit in the request and verify replay of the earlier format.
 - [x] Expose the existing numbered reader for a selected passage, with sealed live answers and offline replay.
@@ -254,3 +257,4 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-06 | Claude (adjudicator; wrote neither annotation, does not build the reader) | Adjudicated held-out round 2 under D6: 53/60 agreed (kappa 0.832, same-model AI-AI); 7 rows resolved 6 to annotator 1, 1 to annotator 2, 0 third labels; adjudicated packet `d2c25119…` sealed in `seal-adjudicated.json`; scorer accepts it. Texts re-materialized with source drift allowed; digest equals `seal.json` | Annotation session verifies and merges; then freeze reader v2 and score once | `claude/heldout-round-2-adjudication` |
 | 2026-12-10 | Codex | Prepared the llama.cpp workstation migration and checked the historical freeze on `819009b`. The original round-1 packet and model manifest matched, three reader files had changed, and the installed legacy runtime version differed. | Verify the live server and paired readings before retiring the old service. Preserve both round-1 results and the round-2 blind. | `codex/llama-server-default` |
 | 2026-12-10 | Codex | Replayed four archived standard-model requests and reopened the results against the original files. The CFPB § 1005.11 source review identified the § 1005.6 citation at characters [5603, 5611) and reported the missing heading. The flattened § 1002.9 file still lacks an enclosing outline. | Consult the cited edition before using any externally incorporated provision. This change supplies navigation only. | `codex/reader-incorporated-text-20261210` |
+| 2026-12-16 | Codex | Verified the private Site v44 findings and downloaded DTA bundle. Tested a separate automatic rule correction on seven development inputs. | Review scope, lost paraphrases and the two withheld positive matches before promotion. | `codex/operating-limit-evidence` |

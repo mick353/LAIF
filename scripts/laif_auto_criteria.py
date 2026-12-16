@@ -26,7 +26,8 @@ RULES = {
         ("checks for misleading behaviour", (r"decept\w*|mislead\w*|conceal\w*|gaming", r"detect\w*|test\w*|audit\w*|prevent\w*|monitor\w*")),
     ),
     "A.3": (
-        ("defined operating boundaries", (r"boundar\w*|limit\w*|scope", r"action\w*|access|resource\w*|operat\w*")),
+        ("defined operating boundaries", (r"\b(?:boundar\w*|limit\w*|scope|restrict\w*|constrain\w*|cap(?:s|ped)?)\b",
+                                          r"\b(?:act|actions?|access|resources?|operat\w*|permissions?)\b")),
         ("interruption or deactivation", (r"interrupt\w*|deactivat\w*|disengag\w*|halt\w*|shut.?down|supersede|stop", r"system\w*|model\w*|operat\w*|AI")),
         ("escalation to an authorised person", (r"escalat\w*|authoris\w*|authoriz\w*|approv\w*", r"human|officer|owner|responsib\w*|committee|board|person\w*")),
     ),
@@ -62,6 +63,37 @@ DENIAL = re.compile(r"\b(?:need not|not (?:be )?required|no (?:requirement|oblig
 HYPOTHETICAL = re.compile(r"\b(?:for example|hypothetical|illustrat\w*|suppose|imagine|example of|previously|historically)\b", re.I)
 BOUNDARY = re.compile(r"\n+|(?<=[.!?])\s+(?=[A-Z])|(?<=[.!?])(?=(?:GOVERN|MAP|MEASURE|MANAGE)\s+\d)")
 
+# A title, applicability condition or instruction to follow a policy cannot
+# supply a missing relation between the mandatory verb and a bounded object.
+# Keep the broad retrieval witness, but reserve support for direct relations.
+_OBJECT = r"(?:actions?|access|resources?|operations?|permissions?)(?!\s+(?:requests?|reports?|reporting|disclosures?|forms?|logs?|records?|statements?)\b)"
+_MODIFIERS = r"(?:(?:the|its|their|all|any|system|model|agent|user|operator|application|external|network|data|file|database|write|read|administrative|privileged|permitted|available|authori[sz]ed|automated|autonomous|allowed|computing)\s+){0,4}"
+_FORCE = r"(?:must|shall|(?:is|are)\s+required\s+to)"
+_LIMIT = r"(?:limit|restrict|constrain|cap)"
+_BOUNDS = r"(?:limits?|boundaries|scope|constraints?|restrictions?|caps?)"
+_DIRECT_BOUND = re.compile(
+    rf"\b(?:{_FORCE}\s+(?:also\s+)?(?:"
+    # A condition on when one may restrict access does not define its extent.
+    rf"{_LIMIT}\s+{_MODIFIERS}{_OBJECT}(?!\s+(?:only\s+)?(?:if|when|where|unless)\b)"
+    rf"|(?:define|specify|enforce|set|impose|respect|maintain|establish|document)\s+{_MODIFIERS}"
+    rf"(?:(?:operating|operational|action|resource|access|permission)\s+{_BOUNDS}"
+    rf"|{_BOUNDS}\s+(?:on|of|for|to)\s+{_MODIFIERS}{_OBJECT})"
+    rf"|(?:operate|act)\s+(?:only\s+)?within\s+{_MODIFIERS}(?:defined\s+)?{_BOUNDS})"
+    rf"|{_OBJECT}\s+{_FORCE}\s+be\s+(?:limited|restricted|constrained|capped)"
+    # A required control can specify its effect instead of a limiting verb.
+    rf"|(?:requires?:?|{_FORCE}\s+(?:use|apply|implement|maintain))\s+"
+    rf"(?:[\w-]+\s+){{0,5}}(?:controls?|mechanisms?|safeguards?|checks?)\s+"
+    rf"(?:that|which)\s+(?:prevent|block|deny|prohibit)s?\s+"
+    rf"(?:[\w-]+\s+){{0,8}}{_OBJECT},?\s+(?:[\w-]+,?\s+){{0,8}}(?:outside|beyond|above|exceeding)"
+    rf"|(?:operating|operational|action|resource|access|permission)\s+{_BOUNDS}\s+"
+    rf"{_FORCE}\s+be\s+(?:defined|specified|enforced|set|documented))\b",
+    re.I,
+)
+_NEGATED_DUTY = re.compile(
+    r"\b(?:(?:does|do|did)\s+not\s+(?:require|mandate|oblige)|"
+    r"(?:is|are)\s+exempt\s+from|not\s+obliged\s+to|no\s+duty\s+to)\b", re.I,
+)
+
 
 def clauses(text):
     """Keep exact offsets; never join disjoint source passages into a witness."""
@@ -90,10 +122,17 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                     polarity = "SOURCE_VERIFICATION_REQUIRED"
                 elif len(quote) > 1600 or HYPOTHETICAL.search(quote):
                     polarity = "CONTEXT_REVIEW_REQUIRED"
+                elif _NEGATED_DUTY.search(quote):
+                    # A negative exemption can concern a different duty.
+                    # Neither support nor contradiction follows by proximity.
+                    polarity = "CONTEXT_REVIEW_REQUIRED"
                 elif DENIAL.search(quote):
                     polarity = "CONTRARY_REQUIREMENT"
                 elif OBLIGATION.search(quote) and not WEAK.search(quote):
-                    polarity = "EXPLICIT_REQUIREMENT"
+                    if cid == "A.3" and label == "defined operating boundaries" and not _DIRECT_BOUND.search(quote):
+                        polarity = "CONTEXT_REVIEW_REQUIRED"
+                    else:
+                        polarity = "EXPLICIT_REQUIREMENT"
                 else:
                     polarity = "QUALIFIED_MENTION"
                 witnesses.append({"start_char": start, "end_char": end, "exact_quote": quote,
