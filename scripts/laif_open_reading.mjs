@@ -17,7 +17,8 @@ const MAX_BLOCK=12000;
 function* units(text) {
   let start=0;
   // Do not split enumerated requirements at a semicolon. Preserve lists and adjacent exception text.
-  let list=false;
+  let list=false,governed=false;
+  const introduction=/\b(?:must|shall|should|may|need not|do not|never|(?:not )?(?:permitted|allowed|required|forbidden|prohibited)|prohibits?|requires?|forbids?)\b/iu;
   const separators=/(?:[.!?](?:[”"’)]{0,2})(?=\s|$)|(?:\r?\n[ \t]*){2,}|\r?\n(?=[ \t]*(?:[•▪‣*–-]|\([a-z0-9]{1,5}\)|[a-z0-9]{1,4}[.)])\s))/giu;
   for(const m of text.matchAll(separators)){
     const end=m.index+m[0].length;
@@ -25,9 +26,19 @@ function* units(text) {
     if(!clockBoundary&&m[0]==='.'&&/(?:\b(?:a|p)\.m|\b[A-Za-z]|\b(?:Mr|Dr|Mrs|Ms|Prof|St|Art|Sec|No|etc|vs|Fig|para)|(?:^|\s)\d{1,3})\.$/iu.test(text.slice(Math.max(0,end-12),end)))continue;
     const gap=/^\s/u.test(m[0]);
     const front=text.slice(Math.max(start,m.index-130),m.index).trimEnd();
+    // A colon can govern a whole list even when its items are complete sentences.
+    // Keep numbered siblings and unfinished sublists with the governing clause.
+    // Stop before a new unnumbered sentence or a non-list paragraph.
+    const ahead=text.slice(end,end+120).trimStart();
+    if(!governed&&end-start<=MAX_BLOCK){
+      const prefix=text.slice(start,Math.min(end,start+1500));
+      const colon=prefix.search(/:\s*(?=\([a-z0-9]{1,5}\)\s|[a-z0-9]{1,4}[.)]\s|[•▪‣*–-]\s)/iu);
+      governed=colon>=0&&introduction.test(prefix.slice(0,colon))||
+        gap&&front.endsWith(':')&&LIST.test(ahead)&&introduction.test(prefix);
+    }
+    if(governed&&ahead&&(LIST.test(ahead)||gap&&/(?:[:,;–—-]|[,;]\s*(?:or|and))$/iu.test(front)))continue;
     if(gap&&/\b(?:must|shall|may|should|ought to|have to|required to)(?:\s+(?:be|not|also|include|provide|contain|do|the|following)){0,5}\s*[:—–-]$/iu.test(front))list=true;
     if(gap&&list){
-      const ahead=text.slice(end,end+120).trimStart();
       if(ahead&&end-start<MAX_BLOCK&&(!/^\p{Lu}/u.test(ahead)||LIST.test(ahead))
           &&!/^.{0,50}\b(?:must|shall|should|may)\b/iu.test(ahead.split(/\r?\n/)[0]))continue;
     }
@@ -36,8 +47,8 @@ function* units(text) {
        /[:—–-]\s*(?:\r?\n|\s+[•▪‣])/u.test(text.slice(Math.max(start,m.index-MAX_BLOCK),m.index)))continue;
     if(/^\s/u.test(m[0])&&LIST.test(text.slice(end,end+15).trimStart())&&
        /(?:must|shall|may|should|following|to)\s*$/iu.test(text.slice(Math.max(start,m.index-24),m.index)))continue;
-    if(/^\s*(?:except\b(?!ion)|unless\b|provided that\b)/iu.test(text.slice(end,end+85))&&end-start<MAX_BLOCK)continue;
-    list=false;
+    if((!gap||/[.!?]$/u.test(front))&&/^\s*(?:except\b(?!ion)|unless\b|provided that\b)/iu.test(text.slice(end,end+85))&&end-start<MAX_BLOCK)continue;
+    list=false;governed=false;
     if(end>start)yield [start,end];
     start=end;
   }
@@ -208,12 +219,16 @@ export function readDocument(text){
         suggested||(leading.includes(',')&&lexical)||first.command>=.10||(['base','verb'].includes(first.role)&&lexical)?'review':null;
       if(!candidate)continue;
       const at=base+leading.length;
-      const negative=!quoted&&/^(?:please\s+)?(?:do not|don['’]t)\s/iu.test(rest);
+      // A negative imperative is never an affirmative recommendation. Inverted
+      // descriptive clauses ("Never before have ...") remain for review.
+      const never=/^(?:please\s+)?never\s+/iu.test(rest);
+      const inverted=never&&/^(?:please\s+)?never\s+(?:again\s+|before\s+|in\b.*?\s+)?(?:has|have|had|can|could|should|would|will|did|does|is|was|were|are)\s+(?:a|an|the|i|you|we|they|she|he|it|anyone|there)\b/iu.test(rest);
+      const negative=!quoted&&!inverted&&/^(?:please\s+)?(?:do not|don['’]t|never)\s/iu.test(rest);
       const opposite=!negative&&!quoted&&/\s+(?:and|but)\s+(do not)\s+/iu.exec(rest);
       const actionEnd=opposite?at+opposite.index:end;
       const qualifier=text.slice(at,actionEnd).match(/\b(?:if|when|unless|except|only|before|after|within|until|using|prior to|to|once|as soon as|in|from|at|on|with|without|for|by|about|every|each)\b/iu);
       const qualifiers=[lead?.span,leading.includes(',')?span(base,at):null,qualifier?span(at+qualifier.index,actionEnd):null].filter(Boolean);
-      rows.push({label:negative?'prohibition':candidate,lead:lead?.span,reason:candidate==='review'?'Possible command. Check the sentence in context.':negative?'Direct negative instruction. Check its authority.':'Possible instruction. Strength and recipient need verification.',
+      rows.push({label:inverted?'review':negative?'prohibition':candidate,lead:lead?.span,reason:inverted||candidate==='review'?'Possible command. Check the sentence in context.':negative?'Direct negative instruction. Check its authority.':'Possible instruction. Strength and recipient need verification.',
         subject:null,agent:null,passive:false,cue:span(at,at+word.length),action:span(at,actionEnd),qualifiers,inherited:false,context});
       if(opposite){
         const cueStart=actionEnd+opposite[0].indexOf(opposite[1]);

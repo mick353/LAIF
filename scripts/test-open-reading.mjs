@@ -120,4 +120,22 @@ assert.equal(weak.qualifiers[0].text,'Under the menu,');
 assert.equal(weak.action.text,'navigate to options.');
 assert.equal(read('Before departure, Turn off the lights.')[0].label,'instruction');
 assert.equal(read('Enter the label')[0].label,'review');
+for(const [one,two] of [['(i)','(ii)'],['(1)','(2)'],['•','•'],['a)','b)'],['1.','2.']]){
+ for(const sep of [' ','\n','\r\n\r\n']){
+  for(const [cue,label] of [['must not','prohibition'],['shall','duty'],['should','recommendation']]){
+   const body='Unless recalled, members '+cue+' do any of the following:'+sep+one+' Change a setting.'+sep+two+' Remove an attachment.';
+   const rows=read(body+'\n\nA visitor must register.');
+   assert.equal(rows.length,2,body);
+   assert.equal(rows[0].label,label);
+   assert.equal(rows[0].context.text,body);
+   assert.ok(rows[0].action.text.endsWith('Remove an attachment.'));
+   assert.equal(rows[1].subject.text,'A visitor');
+  }
+ }
+}
+const nestedList=read('Site rules\n\nExcept on request, users must not attempt these actions: (a) Replace any:\n\nCable,\n\nSocket, or\n\nLight.\n\n(b) Move the desk. (c) Open the door. A clerk must sign.');
+assert.deepEqual(nestedList.map(r=>r.label),['prohibition','duty']);
+assert.ok(nestedList[0].action.text.endsWith('Open the door.'));
+assert.equal(read('Never lose your ticket.')[0].label,'prohibition');
+assert.equal(read('Never before have we seen this.')[0].label,'review');
 console.log('PASS open reading, arbitrary subjects, mixed directions, source positions, scope and abstention');

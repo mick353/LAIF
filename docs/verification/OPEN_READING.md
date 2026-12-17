@@ -84,3 +84,23 @@ Public English excerpts selected on 17 December. Page contents can change. SHA-2
 - J06 [The R&A - Rule 8, Course Played as It Is Found](https://www.randa.org/rog/the-rules-of-golf/rule-8) `0ccec77cf8741e351c2a54517ea3565ba902f22546fc1940a737748f8580df67`
 - J07 [Te Ara, Encyclopedia of New Zealand - Glow-worms](https://teara.govt.nz/en/glow-worms/page-1) `afcf626dd3027f3ac2a60d6e4c5d7c33dfd63ab6ebfc485ab2da811772a746e6`
 - J08 [English Heritage - Stonehenge reconstructed](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/stonehenge-reconstructed/) `672ad724ac1b0e4bd49c64f769bc83db8fd1661ad7b31e7f716cf8a0db8620d5`
+
+## Scope safety follow-up · 17 December 2026
+
+Inspecting J revealed that treating a numbered continuation as a new command could reverse a prohibition. The follow-up preserves the introductory clause across sentence breaks and unfinished sublists, and separates negative imperatives from affirmative instructions. The regression set varies marker style, punctuation, line endings and governing direction. A list with neither repeated markers nor a structural introduction can still be split incorrectly. A repeated marker need not actually share the same parent.
+
+Revised identity `ef0abce747fcea71fa9307358ed867e7ec5751d3d69cfc52e899c486f8946734`. J is now development evidence. Counts on F through I were unchanged. Another AI-selected sample K targeted list scope and negative instructions. All three versions wrote predictions before the key was opened. K key SHA-256 `20e68963782945d15680dda47811f8c26d66c78ee20992af18e5214cb5b12276`.
+
+| Sample and stage | Targets | Located | Direction | Full span with direction | All fields | Control alerts | Unmatched classifications |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| J scope replay | 32 | 29 | 15 | 15 | 10 | 2/12 | 3 |
+| K original | 19 | 14 | 5 | 3 | 2 | 0/2 | 5 |
+| K context | 19 | 14 | 7 | 5 | 4 | 0/2 | 4 |
+| K scope follow-up | 19 | 14 | 6 | 5 | 4 | 0/2 | 4 |
+
+On K the follow-up lost one direction-only match from an incomplete list. Extending its context admitted quoted terms, triggering the quotation safeguard. The full evidence count was unchanged against the preceding trial. A descriptive title also triggered a candidate outside the marked control interval. The control count does not cover all spurious classifications. No skips. Keep this experimental. Nested lists, quotations, heading detection and implicit subjects remain unresolved. K is now spent.
+
+- K01 [United States Copyright Office - Chapter 4 Copyright Notice, Deposit, and Registration](https://www.copyright.gov/title17/92chap4.html) `43403c9fbe40b51a58180dd3e59089e9272ef25473a6632709594292de8efff7`
+- K02 [Greenways Ireland - Code of Conduct](https://greenways.gov.ie/code-of-conduct/) `20b6ea3b05cb2a972101f5c95d652e41660ee375570e21e4034ff21233d587bc`
+- K03 [New Zealand Consumer Protection - Quotes and estimates](https://www.consumerprotection.govt.nz/general-help/guide-to-buying-smart/quotes-and-estimates) `7176d2d86ff699bafe96fc3aa872ce0633a844006515a87ad1c20614edd25c74`
+- K04 [Monterey Bay Aquarium - Moon jelly](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/moon-jelly) `ed260b42ef2f921ff5256cad11771ecc1909027fee9882307563ae0370b3b9e1`
