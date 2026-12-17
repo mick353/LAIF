@@ -31,6 +31,7 @@ Token economy:
 
 | Current phase | Owner | Acceptance evidence and next action |
 |---|---|---|
+| Document-first inspection | Codex | [Open reading](../verification/OPEN_READING.md) spans and CPU context trial. K matched 5/19 directions with full evidence. Experimental only. No scoring authority. |
 | P3 local runtime migration | Codex (reader), Claude (PC server) | [Workstation acceptance](LLAMA_CPP_ACCEPTANCE.md). With Ollama physically stopped, the default text-only plain llama.cpp preset reproduced all 11 archived decisions and every quotation, direction and source location. The final Windows code gate ran 983 tests: 981 passed and two Windows symlink checks were skipped. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
 | P6 next freeze | Reader builder and owner | Mick chose to preserve the original round-1 result and register this migration as development evidence. A qualifying reader must be frozen prospectively before the adjudicated second round is opened. |
@@ -90,6 +91,8 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   tests passing and 2 skipped. This was not rerun here.
 
 ## Next actions
+
+- [ ] Verify actor and condition assignment across new subject areas with independently reviewed labels before considering any scoring use.
 
 - [x] Make the optional sentence reader specify its existing evidence-choice limit in the request and verify replay of the earlier format.
 - [x] Expose the existing numbered reader for a selected passage, with sealed live answers and offline replay.
@@ -178,6 +181,12 @@ As of 2026-12-06. #182 (owner-approved), #183–#196, #198–#201 and #203–#21
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+17 December 2026, Codex, draft #253 follow-up. [List scope and fresh K](../verification/OPEN_READING.md#scope-safety-follow-up--17-december-2026). Fixed a reversal when a prohibition governed numbered commands. Fresh K produced 5/19 complete matches versus 3 for the initial method and 5 for the preceding context trial. One direction-only match lost. K is spent. Keep opt-in. Codex owns follow-up on nested scope, quoted terms, descriptive titles and implicit subjects before further qualification.
+
+17 December 2026, Codex, draft #253. [Context trial and exact source register](../verification/OPEN_READING.md). The first I trial tied on complete spans with more unmatched calls. After development on I, fresh J improved from 9 to 12 of 32 directions with full context and from 3 to 8 with all reference fields. Two of 12 controls still triggered alerts. I and J are spent. No score, default reader or registered holdout change. Codex owns follow-up on ambiguous modality, list scope and actor assignment. Use new sources and independent references before any promotion. See the PR for local gate and separate private Site verification.
+
+17 December 2026, Codex. [Open reading](../verification/OPEN_READING.md) on codex/open-reading-20261217. F and G are development evidence. Scope errors remain. Separate Site acceptance and final source-disjoint check recorded in the draft PR. No registered holdout used.
 
 11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
 
