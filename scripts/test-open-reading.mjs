@@ -4,7 +4,7 @@ const read=text=>{
  const points=Array.from(text),out=readDocument(text);
  assert.equal(out.characters,points.length);
  for(const r of out.rows){
-  for(const s of [r.context,r.subject,r.agent,r.cue,r.action,...r.qualifiers].filter(Boolean)){
+  for(const s of [r.context,r.subject,r.agent,r.attribution,r.following,r.lead,r.cue,r.action,...r.qualifiers].filter(Boolean)){
    assert.equal(points.slice(s.start,s.end).join(''),s.text);
    assert.ok(r.context.start<=s.start&&r.context.end>=s.end);
   }
@@ -52,7 +52,8 @@ assert.throws(()=>readDocument(' '));
 const sequence='Unless interrupted, the crew shall:\n\nremove the ballast\n\ninspect every seal\n\nretain the old bolts.';
 assert.equal(read(sequence)[0].context.text,sequence);
 assert.equal(read('Check the seal before leaving.')[0].label,'instruction');
-assert.equal(read('Keep your receipt.')[0].label,'review');
+// The older detector alone was unsure. The new tagger recognises the command.
+assert.equal(read('Keep your receipt.')[0].label,'instruction');
 assert.equal(read('You may observe a change when it cools.')[0].label,'review');
 assert.equal(read('Samples are stable and must be cold.')[0].label,'review');
 assert.equal(read('The room was empty.').length,0);
@@ -63,4 +64,60 @@ assert.equal(read('Boards are not prohibited.')[0].label,'review');
 assert.equal(read('An order prohibits changes except on Tuesday.')[0].label,'prohibition');
 assert.equal(read('You must apply three weeks before departure.')[0].qualifiers[0].text,'three weeks before departure.');
 assert.equal(read('This device allows fast operation.')[0].label,'review');
+const [order]=read('The procedures require all entrants to remove their shoes before entry.');
+assert.equal(order.subject.text,'all entrants');
+assert.equal(order.attribution.text,'The procedures');
+assert.equal(order.label,'duty');
+assert.equal(order.action.text,'remove their shoes before entry.');
+assert.equal(read('The rules do not require anyone to notify the panel.')[0].label,'review');
+const [restriction]=read('The code prohibits clients from advertising without approval.');
+assert.equal(restriction.label,'prohibition');
+assert.equal(restriction.subject.text,'clients');
+assert.equal(restriction.attribution.text,'The code');
+assert.equal(read('It is illegal for a passenger to open the hatch.')[0].subject.text,'a passenger');
+const [later]=read('🐙 A request must be signed by an officer. This requirement does not apply on holidays.');
+assert.equal(later.agent.text,'an officer');
+assert.equal(later.following.text,'This requirement does not apply on holidays.');
+assert.equal(later.context.text.endsWith('holidays.'),true);
+assert.equal(read('The keys must be returned by Friday.')[0].agent,null);
+assert.equal(read('The contents must be tested by the end of the month.')[0].agent,null);
+assert.equal(read('A customer must call. If it rains, the guide may cancel.')[0].following,undefined);
+assert.equal(read('You must read the instructions.\n\nThis rule applies in spring.')[0].following,undefined);
+assert.equal(read('The poet, unless away, must answer.')[0].subject.text,'The poet');
+assert.equal(read('The device may overheat.')[0].label,'review');
+assert.equal(read('A visitor may only enter if invited.')[0].label,'permission');
+assert.equal(read('You must retain the last object which can be rebuilt.')[0].label,'duty');
+assert.equal(read('Turn off the lights.')[0].label,'instruction');
+assert.equal(read('Due to pressure, the liquid changes state.').length,0);
+const [verify,noCopy]=read('Check the seal and do not copy the key unless authorised.');
+assert.equal(verify.action.text,'Check the seal');
+assert.equal(noCopy.label,'prohibition');
+assert.equal(noCopy.qualifiers[0].text,'unless authorised.');
+const [bounded]=read('The rule prohibits visitors from entering after 7 p.m. This rule does not apply to staff.');
+assert.equal(bounded.following.text,'This rule does not apply to staff.');
+assert.ok(!bounded.action.text.includes('This rule'));
+assert.equal(read('The hub may only overheat when blocked.')[0].label,'review');
+assert.equal(read('The seal must be checked by a runner and signed by a judge.')[0].agent,null);
+const [admit]=read('The notice permits any holder to board after noon.');
+assert.equal(admit.subject.text,'any holder');
+assert.equal(admit.attribution.text,'The notice');
+assert.equal(admit.label,'permission');
+const nested=read('3.1 If it rains:\n\n3.1.1 Guides shall close the path.\n\n3.1.2 Guests must wait.\n\n3.2 Tickets must show a date.');
+assert.equal(nested[1].lead.text,'3.1 If it rains:');
+assert.equal(nested[2].lead,undefined);
+assert.equal(read('The engine may fail at altitude.')[0].label,'review');
+for(const op of ["don't have to","doesn’t need to","needn't","do not have to"]){
+  assert.equal(read('They '+op+' return.')[0].label,'exemption');
+}
+assert.equal(read('You must avoid disclosure.')[0].label,'prohibition');
+assert.equal(read('You mustn’t post the code.')[0].label,'prohibition');
+assert.equal(read('You should avoid unnecessary contact.')[0].label,'recommendation');
+assert.equal(read('The results showed that it must be drifting.')[0].label,'review');
+// Weak lexical support after an introductory clause warrants inspection only.
+const [weak]=read('Under the menu, navigate to options.');
+assert.equal(weak.label,'review');
+assert.equal(weak.qualifiers[0].text,'Under the menu,');
+assert.equal(weak.action.text,'navigate to options.');
+assert.equal(read('Before departure, Turn off the lights.')[0].label,'instruction');
+assert.equal(read('Enter the label')[0].label,'review');
 console.log('PASS open reading, arbitrary subjects, mixed directions, source positions, scope and abstention');

@@ -21,8 +21,8 @@ def evaluate(sources, predictions):
         used = set()
         local = Counter(documents=1, skipped=len(data['skipped']))
         for row in rows:
-            for span in [row[k] for k in ('context', 'cue', 'subject', 'action', 'agent')] + row['qualifiers']:
-                if span and not (0 <= span['start'] < span['end'] <= len(text)
+            for span in [row.get(k) for k in ('context', 'cue', 'subject', 'action', 'agent', 'lead', 'following', 'attribution')] + row['qualifiers']:
+                if span and not (0 <= row['context']['start'] <= span['start'] < span['end'] <= row['context']['end'] <= len(text)
                                  and text[span['start']:span['end']] == span['text']):
                     raise ValueError('Invalid source offset')
             local['reviews' if row['label'] == 'review' else 'classified'] += 1
