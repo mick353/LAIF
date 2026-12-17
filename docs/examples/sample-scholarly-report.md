@@ -10,7 +10,8 @@
 - SHA-256 (original bytes): e8e8475acaf9fa54846ceac6b0bc8f5728e26e6f5b52ce83613150a791079523
 - SHA-256 (extracted text): 35ab55f754f39d61a1e24fa7a8cc844dc45bbf223fe88864f967951ae2f2b825
 - SHA-256 (admitted evidence manifest): 6fbe01991b61afa9b453e9b017aa1ce21bafb4de08bd9a16f11fa54d8ea3cf39
-- Research renderer SHA-256: fc6c92b5d5e72dfc507b4eb3324f2b6e7ba188b96bb5bffb9441d88dad080b2f
+- Research renderer SHA-256: 8299c1f43ef2cb13c0eea42bb8ffcecebffeb36a89c3df5c9f46f07de9863e29
+- Provision search SHA-256: 3a8b7e6c7b2772930bc298e88486c7e401fd02e93f1ebd57a8ea0898ede1327b
 - LAIF principal text SHA-256: c373ed4f8bb76856ac274f40e0af1deadd990eeb68a9bc8b585eb74d7a3df407
 - Toolkit source SHA-256: 24474b9ed083bd4889e045cd843ae0c8d653f8502612f27dd792aa6f00c5ce67
 - Declared scope: excerpt
@@ -86,6 +87,66 @@ This establishes only that the passage appears in the extracted text.
 > The supplier must describe the intended use, material limitations and known risks.
 
 This establishes only that the passage appears in the extracted text.
+
+## Provisions to inspect
+
+Located 5 passages in 6 blocks. Showing 5. The links identify review questions only. They do not count toward the 24 formal requirements. Check conditions and exceptions in context.
+
+### PROV-41 · Assurance and monitoring
+
+Extracted line 3 · characters 41–223
+
+> Synthetic demonstration document. This is an invented supplier policy for learning and testing; it is not evidence about a real organisation and is not a recommended policy template.
+
+- Review · Which tests, records and independent checks demonstrate this in practice?
+
+### PROV-225 · Human review and fallback
+
+Extracted line 5 · characters 225–452
+
+> The supplier develops an AI assistant that drafts responses to requests for public services. The assistant provides recommendations to staff; it must not make final eligibility decisions or issue notices without human approval.
+
+- Prohibition wording · The assistant provides recommendations to staff; it must not make final eligibility decisions or issue notices without human approval.
+- A.3 · What triggers human review, who performs it and can they change the outcome?
+
+### PROV-454 · Explanation and disclosure, Accountability and responsibility, Reporting and records, Assurance and monitoring
+
+Extracted line 7 · characters 454–773
+
+> The supplier is committed to transparency, accountability and responsible AI. The service manager must maintain a record of material incidents and arrange an annual review of the service. Staff may raise concerns with the service manager. The supplier will monitor the system and consider improvements when appropriate.
+
+- Requirement wording · The service manager must maintain a record of material incidents and arrange an annual review of the service.
+- Permission or possibility · Staff may raise concerns with the service manager.
+- A.1 · Who can obtain the reasons for their own result and its limitations?
+- Review · Who owns this action, what evidence must they keep and who reviews the outcome?
+- Review · Which events trigger reporting, to whom and by when? Check for a separate procedure or exemption.
+- Review · Which tests, records and independent checks demonstrate this in practice?
+
+### PROV-775 · Requests and response times, Testing and release safeguards, Assurance and monitoring, Authorisation and operating limits, Human review and fallback, Intervention and control, Data and security controls
+
+Extracted line 9 · characters 775–1137
+
+> The procurement team must request evidence of testing before deployment. The supplier must describe the intended use, material limitations and known risks. A human reviewer must check a draft before it is sent to a member of the public. The service manager may suspend the assistant following a serious incident. The organisation will retain appropriate records.
+
+- Requirement wording · The procurement team must request evidence of testing before deployment.
+- Requirement wording · The supplier must describe the intended use, material limitations and known risks.
+- Requirement wording · A human reviewer must check a draft before it is sent to a member of the public.
+- Permission or possibility · The service manager may suspend the assistant following a serious incident.
+- Review · When does the period start, what extends it and who must be notified?
+- Review · Who decides if the test evidence is sufficient to proceed?
+- Review · Which tests, records and independent checks demonstrate this in practice?
+- A.3 · What requires prior approval and what prevents use outside those limits?
+- A.3 · What triggers human review, who performs it and can they change the outcome?
+- A.3 · Who can intervene, what triggers action and how is the stop tested?
+- Review · Which assets and processing stages are covered, and who verifies the safeguards?
+
+### PROV-1139 · Explanation and disclosure
+
+Extracted line 11 · characters 1139–1287
+
+> The supplier aims to explain decisions and support affected people. The supplier will determine implementation arrangements during service delivery.
+
+- A.1 · Who can obtain the reasons for their own result and its limitations?
 
 ## Automatic eight-criterion documentary judgments
 
