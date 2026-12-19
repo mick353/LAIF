@@ -95,6 +95,36 @@ _NEGATED_DUTY = re.compile(
 )
 
 
+
+# A negative command to permit out-of-bounds operation is a positive
+# boundary witness. Match only a complete and unqualified direct prohibition.
+_PROHIBITED_OUTSIDE = re.compile(
+    rf"\b(?:must|shall)\s+not\s+(?:allow|permit|grant)\s+"
+    rf"{_MODIFIERS}{_OBJECT}\s+(?:outside|beyond)\s+{_MODIFIERS}"
+    rf"(?:approved\s+|defined\s+)?{_BOUNDS}(?=\s*(?:[.!?]?$|,?\s+(?:unless|except|provided|subject)\b))", re.I,
+)
+_INDEPENDENT_BOUNDARY_SUBJECT = re.compile(
+    r"(?:the\s+)?(?:system|service|agent|model|application|operators?)\s+(?:must|shall)\s+", re.I,
+)
+
+
+def _boundary_witnesses(parts):
+    for start, end, quote in parts:
+        prefix, sep, tail = quote.partition(";")
+        tail_text = tail.lstrip()
+        if (sep and ";" not in tail and _NEGATED_DUTY.search(prefix)
+                and not re.search(r"\b(?:if|unless|when|except|provided|subject)\b", quote, re.I)
+                and not HYPOTHETICAL.search(quote) and len(quote) <= 1600
+                and _INDEPENDENT_BOUNDARY_SUBJECT.match(tail_text)
+                and _DIRECT_BOUND.search(tail_text)):
+            split = start + len(prefix)
+            left = prefix.rstrip()
+            yield start, start + len(left), left
+            yield split + 1 + len(tail) - len(tail_text), end, tail_text
+        else:
+            yield start, end, quote
+
+
 def clauses(text):
     """Keep exact offsets; never join disjoint source passages into a witness."""
     start = 0
@@ -109,13 +139,15 @@ def clauses(text):
 
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
     parts = list(clauses(text))
+    boundary_parts = list(_boundary_witnesses(parts))
     eligible = evidence_eligible is True and bool(parts)
     rows = []
     for cid, components in RULES.items():
         features = []
         for label, patterns in components:
             witnesses = []
-            for start, end, quote in parts:
+            boundary_component = cid == "A.3" and label == "defined operating boundaries"
+            for start, end, quote in boundary_parts if boundary_component else parts:
                 if not all(re.search(pattern, quote, re.I) for pattern in patterns):
                     continue
                 if not eligible:
@@ -126,10 +158,13 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
                     # A negative exemption can concern a different duty.
                     # Neither support nor contradiction follows by proximity.
                     polarity = "CONTEXT_REVIEW_REQUIRED"
+                elif boundary_component and _PROHIBITED_OUTSIDE.search(quote):
+                    scoped = re.search(r"\b(?:if|unless|when|except|provided|subject)\b", quote, re.I)
+                    polarity = "CONTEXT_REVIEW_REQUIRED" if scoped or WEAK.search(quote) else "EXPLICIT_REQUIREMENT"
                 elif DENIAL.search(quote):
                     polarity = "CONTRARY_REQUIREMENT"
                 elif OBLIGATION.search(quote) and not WEAK.search(quote):
-                    if cid == "A.3" and label == "defined operating boundaries" and not _DIRECT_BOUND.search(quote):
+                    if boundary_component and not _DIRECT_BOUND.search(quote):
                         polarity = "CONTEXT_REVIEW_REQUIRED"
                     else:
                         polarity = "EXPLICIT_REQUIREMENT"
