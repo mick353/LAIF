@@ -82,12 +82,26 @@ def fingerprint(protocol=PROTOCOL):
         modules += (matched,)
     if protocol == linked.PROTOCOL:
         modules += (linked,)
+    from scripts import laif_swift_backend
+    modules += (laif_swift_backend,)
     sources = [Path(__file__), *(Path(module.__file__) for module in modules)]
     return reader.sha(reader.encoded({source.name: reader.sha(source.read_bytes()) for source in sources}))
 
 
+# Preserve sealed Windows captures from the previous workstation build.
+PRE_SWIFT = {'checked-scope-review-v1': '76b80496126caae799ef9131adfb661501c6ee114a54c7da33c71f333503989f',
+             'checked-source-facts-v1': 'f4a3fadea93e221a5eece67cafef3bf9276045f7413df4fa46347435131ed333',
+             'checked-source-cases-v1': 'f4a3fadea93e221a5eece67cafef3bf9276045f7413df4fa46347435131ed333',
+             'checked-anchored-cases-v1': 'f4a3fadea93e221a5eece67cafef3bf9276045f7413df4fa46347435131ed333',
+             'checked-source-effects-v1': '76f9fed51eadd0c4c2f993c260d2214b0d226608bbcd699c39393a12d3de14ae',
+             'checked-effect-types-v1': '4318eb39a6c0ff78983b9b1ff2550f57d59b533ecf69be826d9e641c3cd1bfd8',
+             'checked-provision-cases-v1': '87efb21a9a841f15d593aa246df3e7895d395669ff8f2f7e895603f09257b110',
+             'checked-matched-provisions-v1': '92c20f1f574f668b4bb49e2bd463d93802667e27ad494d59453a94ef41e16d59',
+             'checked-linked-operations-v1': 'e84a49f73ddcbb3648846c75fea4e9dc3ff76e7031de57ad93e465efae898b6e'}
+
+
 def verify_fingerprint(protocol, digest):
-    if digest == fingerprint(protocol):
+    if digest == fingerprint(protocol) or (protocol in PRE_SWIFT and digest == PRE_SWIFT[protocol]):
         return
     if digest not in ORIGINAL_FINGERPRINTS.get(protocol, ()):
         raise ValueError("Unsupported source-checked reader fingerprint.")
@@ -95,12 +109,14 @@ def verify_fingerprint(protocol, digest):
 
 def validate_identity(identity):
     digest = identity.get("model_digest")
+    swift = (identity.get("runtime") == "Basalt" and identity.get("model") == models.DEFAULT_MODEL
+             and digest == models.SWIFT_PIN and identity.get("identity_basis") == "managed Basalt file SHA-256")
     if (
-        identity.get("backend") != "local-server" or identity.get("runtime") != "llama.cpp"
+        identity.get("backend") != "local-server" or (identity.get("runtime") != "llama.cpp" and not swift)
         or identity.get("location") != "local" or not isinstance(digest, str)
         or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
     ):
-        raise ValueError("Checked scope requires a local llama-server model with pinned weights.")
+        raise ValueError("Checked scope requires a local llama-server or managed Swift model with pinned weights.")
 
 
 class WindowRecording:

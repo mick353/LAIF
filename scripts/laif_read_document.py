@@ -163,7 +163,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     if backend is None and port is None:
         if gpu_layers is not None:
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
-        backend = mb.LocalServerBackend(mb.DEFAULT_BASE_URL, model,
+        backend = mb.local_backend(mb.DEFAULT_BASE_URL, model,
                                         options={k: v for k, v in options.items() if k != "num_predict"})
     if backend is None:
         runtime = scanner.runtime_identity(port, model)

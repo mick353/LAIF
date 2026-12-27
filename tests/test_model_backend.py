@@ -72,11 +72,11 @@ class ModelBackendTests(unittest.TestCase):
         args = parser.parse_args([])
         mb.resolve_backend_arguments(args)
         self.assertEqual((args.backend, args.base_url, args.model, args.port),
-                         ("server", "http://127.0.0.1:8080/v1", "qwen4-35b-a3b-laif-isolated", None))
+                         ("server", "http://127.0.0.1:8080/v1", "swift-qwen4-35b-a3b-laif", None))
         backend = mb.from_arguments(args, args.model, {})
         self.assertEqual(backend.weights_sha256, mb.PINNED_WEIGHTS[args.model])
         self.assertEqual(backend.effort, "low")
-        self.assertEqual(mb.LocalServerBackend(args.base_url, args.model, effort="off").effort, "off")
+        self.assertEqual(mb.local_backend(args.base_url, args.model, effort="off").effort, "off")
         with self.assertRaisesRegex(ValueError, "--base-url"):
             mb.legacy_port(parser.parse_args(["--port", "11434"]))
         with self.assertRaisesRegex(ValueError, "explicit installed --model"):
@@ -91,6 +91,27 @@ class ModelBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cloud model id"):
             args = parser.parse_args(["--backend", "cloud", "--allow-external-ai"])
             mb.from_arguments(args, args.model, {})
+
+    def test_swift_pins_and_legacy_isolation(self):
+        from scripts import laif_scope_windows as scope
+        from scripts.laif_swift_backend import SwiftBackend
+        swift = mb.local_backend(mb.DEFAULT_BASE_URL, mb.DEFAULT_MODEL)
+        self.assertIsInstance(swift, SwiftBackend)
+        self.assertEqual(swift.weights_sha256, mb.SWIFT_PIN)
+        self.assertIsNone(swift.process)
+        with self.assertRaises(ValueError):
+            mb.local_backend("http://127.0.0.1:8096/v1", mb.DEFAULT_MODEL)
+        with self.assertRaises(ValueError):
+            mb.local_backend(mb.DEFAULT_BASE_URL, mb.DEFAULT_MODEL, weights_sha256="a"*64)
+        legacy = mb.local_backend(mb.DEFAULT_BASE_URL, mb.LEGACY_GGUF_MODEL)
+        self.assertNotEqual(legacy.weights_sha256, swift.weights_sha256)
+        ident = dict(backend="local-server", runtime="Basalt", location="local", model=mb.DEFAULT_MODEL,
+                     identity_basis="managed Basalt file SHA-256", model_digest=mb.SWIFT_PIN)
+        scope.validate_identity(ident)
+        with self.assertRaises(ValueError):
+            scope.validate_identity(dict(ident, model_digest=legacy.weights_sha256))
+        for protocol, digest in scope.PRE_SWIFT.items():
+            scope.verify_fingerprint(protocol, digest)
 
     def test_local_server_reading_is_grounded(self):
         server = self.server()

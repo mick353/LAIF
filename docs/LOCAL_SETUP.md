@@ -79,14 +79,7 @@ without rerunning the guide into its nonempty output folder.
 
 Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
 
-The local reader uses llama.cpp's `llama-server` on this PC. Check that the server is ready and lists the intended model before opening your document.
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8080/health
-(Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
-```
-
-The default workstation model is `qwen4-35b-a3b-laif-isolated` with low thinking, served by the local LAIF router on port 8080. An explicit `--local-effort` overrides that setting. To choose another installed model, use `--model` followed by its exact listed ID. The Ollama route requires an explicit model. The reader sends the passage over loopback. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
+The PC default is standard Swift Qwen4 35B A3B NVFP4, with low thinking. It requires Python 3.11 with psutil 7, Basalt 0.11.0 and the installed Swift weights at the paths in `scripts/laif_swift_backend.py`. LAIF verifies both files, launches an isolated loopback worker on a free port and stops it on CLI exit. Leave the old 8080 task off. Use a free GPU. This does not route through Hermes. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
@@ -141,19 +134,7 @@ External instruments and unmarked structure require a separate source check.
 
 #### Other local model servers, saved readings and replay
 
-The default endpoint is `http://127.0.0.1:8080/v1`. The workstation model has a pinned SHA-256 for its text weights:
-`2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf`.
-LAIF obtains the selected model's GGUF path from the server, hashes the local
-file and compares it with the pin. A missing path, mismatched hash or
-insufficient context stops a pinned run. The historical Ollama manifest
-digest identifies a different object. Use the GGUF hash with
-`--weights-sha256` for another pinned model. An unpinned model name alone
-gives weaker evidence of identity. The saved reading identifies its basis.
-
-The workstation reader runs with thinking off by default. Use `--local-effort on`
-to request Qwen's thinking mode. A named level (`low`, `medium` or `high`)
-requires explicit support from the loaded model's template. Recheck any
-comparison that changes this setting or the available context.
+The Swift model SHA-256 is `e8b3afdd3494e4b6230fe15e627bda6fdac972787de7110701f55f3fce307052`. A changed pin stops the run. Start a new folder for Swift. Previous captures remain available through offline replay. For a separately configured llama.cpp server specify its own `--model`, `--base-url` and GGUF `--weights-sha256`. Legacy comparison protocols retain their historical identities. Neither historical qualification nor performance transfers to Swift.
 
 Add `--records readings.jsonl` to save every model answer as a sealed record.
 `--backend replay --records readings.jsonl` rebuilds the same reading from those
@@ -169,7 +150,7 @@ The optional `sentences` profile asks which numbered passages grant the selected
 
 ```powershell
 $run = New-Item -ItemType Directory -ErrorAction Stop -Path (Join-Path 'Z:\LAIF\.local-evidence' ('passage-35b-' + (Get-Date -Format 'yyyyMMdd-HHmmssfff')))
-py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --model qwen4-35b-a3b --weights-sha256 daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5 --records "$run/answers.jsonl" --output "$run/reading.json"
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --records "$run/answers.jsonl" --output "$run/reading.json"
 (Get-Content "$run/reading.json" -Raw -Encoding utf8 | ConvertFrom-Json).reading
 ```
 
@@ -417,7 +398,7 @@ py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/poli
 py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
 ```
 
-The `plan` and `replay` commands work offline. For `run`, the PC's llama-server must be serving the requested model. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
+The `plan` and `replay` commands work offline. For `run`, the default Swift worker starts on demand. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
 If a model answer has untraceable quotations or claims both directions while
 quoting only one, the document command preserves the rejected attempt. It

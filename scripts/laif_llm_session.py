@@ -159,10 +159,10 @@ class Session:
         self.offline = offline
         self.port = port
         if not offline and backend is None and port is None:
-            from scripts.laif_model_backend import DEFAULT_BASE_URL, DEFAULT_MODEL, LocalServerBackend
+            from scripts.laif_model_backend import DEFAULT_BASE_URL, DEFAULT_MODEL, local_backend
             if gpu_layers is not None:
                 raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
-            backend = LocalServerBackend(DEFAULT_BASE_URL, model or DEFAULT_MODEL,
+            backend = local_backend(DEFAULT_BASE_URL, model or DEFAULT_MODEL,
                                          options={k: v for k, v in OPTIONS.items() if k != "num_predict"})
         self.backend = backend
         pointer = self.folder / "session-plan.sha256"

@@ -145,14 +145,17 @@ class OllamaBackend:
                 "usage": {"prompt_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}}
 
 
-DEFAULT_MODEL = "qwen4-35b-a3b-laif-isolated"
+DEFAULT_MODEL = "swift-qwen4-35b-a3b-laif"
+SWIFT_PIN = "e8b3afdd3494e4b6230fe15e627bda6fdac972787de7110701f55f3fce307052"
+LEGACY_GGUF_MODEL = "qwen4-35b-a3b-laif-isolated"
 DEFAULT_MODEL_EFFORT = "low"
 WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
 PINNED_WEIGHTS = {
     "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
     "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
     "qwen4-35b-a3b-laif": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
-    DEFAULT_MODEL: "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
+    DEFAULT_MODEL: SWIFT_PIN,
+    LEGACY_GGUF_MODEL: "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
 }
 
 
@@ -236,12 +239,14 @@ class LocalServerBackend:
             raise ValueError("A local server model id is required.")
         if weights_sha256 is not None and not re.fullmatch("[0-9a-f]{64}", weights_sha256):
             raise ValueError("weights_sha256 must be a lowercase SHA-256 hex digest.")
+        if model == DEFAULT_MODEL and self.__class__ is LocalServerBackend:
+            raise ValueError("Swift requires the managed Basalt backend.")
         known_hash = PINNED_WEIGHTS.get(model)
         if known_hash and weights_sha256 and known_hash != weights_sha256:
             raise ValueError("The requested weights hash conflicts with LAIF's pin for this model id.")
         if effort not in (None, "off", "none", "on", "low", "medium", "high"):
             raise ValueError("Choose a supported local thinking setting.")
-        if effort is None and model == DEFAULT_MODEL:
+        if effort is None and model in (DEFAULT_MODEL, LEGACY_GGUF_MODEL):
             effort = DEFAULT_MODEL_EFFORT
         self.effort = "off" if effort in (None, "none") else effort
         self.host, self.port = parts.hostname, parts.port or 80
@@ -340,17 +345,19 @@ class LocalServerBackend:
         body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
                 "temperature": self.options.get("temperature", 0), "max_tokens": budget,
                 "response_format": {"type": "json_schema", "json_schema": {"name": "laif_reading", "strict": True, "schema": schema}}}
-        if ident["runtime"] == "llama.cpp":
+        if ident["runtime"] in ("llama.cpp", "Basalt"):
             usable_context = min(ident["context_length"], self.options.get("num_ctx", ident["context_length"]))
             if budget >= usable_context:
                 raise BackendError("The reserved answer budget leaves no room for the input in the requested context.")
             body["chat_template_kwargs"] = {"enable_thinking": thinking}
             if self.effort != "on":
                 body["reasoning_effort"] = self.effort if thinking else "none"
+        if ident["runtime"] == "Basalt":
+            body.pop("chat_template_kwargs", None)
         if "seed" in self.options:
             body["seed"] = self.options["seed"]
         response = self._call("POST", "/chat/completions", body)
-        if ((ident["runtime"] == "llama.cpp" or "model" in response)
+        if ((ident["runtime"] in ("llama.cpp", "Basalt") or "model" in response)
                 and response.get("model") != self.model):
             raise BackendError("The model id that answered differs from the requested model.")
         choices = response.get("choices")
@@ -366,7 +373,7 @@ class LocalServerBackend:
         direct_answer_allowed = ident["options"].get("direct_answer_allowed", False)
         if thinking and not reasoning_observed and not direct_answer_allowed:
             raise BackendError("The model returned no indication of the requested reasoning.")
-        if ident["runtime"] == "llama.cpp":
+        if ident["runtime"] in ("llama.cpp", "Basalt"):
             if not thinking and isinstance(reasoning, str) and reasoning.strip():
                 raise BackendError("The model returned reasoning despite the request to disable it.")
             usage = response.get("usage") or {}
@@ -532,8 +539,8 @@ def add_arguments(parser, *, local_only=False) -> None:
     group = parser.add_argument_group("model backend")
     choices = ("server", "ollama") if local_only else ("server", "ollama", "replay", "cloud")
     group.add_argument("--backend", choices=choices, default="server",
-                       help="Use llama-server on this machine by default. Select ollama only for legacy runs.")
-    group.add_argument("--model", help=f"Exact model id (llama-server default {DEFAULT_MODEL})")
+                       help="Use managed Swift Qwen on this PC by default. Select ollama only for legacy runs.")
+    group.add_argument("--model", help=f"Exact model id (managed default {DEFAULT_MODEL})")
     group.add_argument("--base-url", default=DEFAULT_BASE_URL, help=f"Local server address (default {DEFAULT_BASE_URL})")
     group.add_argument("--weights-sha256", help="Expected SHA-256 of the GGUF file loaded by llama-server")
     group.add_argument("--port", type=int, help="Local Ollama port, only with --backend ollama")
@@ -568,6 +575,15 @@ def legacy_port(args):
     return LEGACY_PORT if args.port is None else args.port
 
 
+def local_backend(base_url, model, **kwargs):
+    if model == DEFAULT_MODEL:
+        from scripts.laif_swift_backend import SwiftBackend
+        if base_url != DEFAULT_BASE_URL:
+            raise ValueError("Swift manages its own loopback port. Omit --base-url.")
+        return SwiftBackend(base_url, model, **kwargs)
+    return LocalServerBackend(base_url, model, **kwargs)
+
+
 def from_arguments(args, model: str, options: dict, port: int | None = None):
     if args.backend == "cloud" and args.local_effort is not None:
         raise ValueError("--local-effort applies to local models and their replays.")
@@ -589,7 +605,7 @@ def from_arguments(args, model: str, options: dict, port: int | None = None):
     if args.backend == "server":
         if "num_gpu" in options:
             raise ValueError("Configure GPU layers on llama-server. --gpu-layers only applies to legacy Ollama.")
-        live = LocalServerBackend(args.base_url, model, options=options, weights_sha256=args.weights_sha256,
+        live = local_backend(args.base_url, model, options=options, weights_sha256=args.weights_sha256,
                                   effort=args.local_effort)
     else:
         live = OllamaBackend(model, LEGACY_PORT if port is None else port, options,

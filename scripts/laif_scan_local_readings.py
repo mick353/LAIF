@@ -358,11 +358,11 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
     if backend is None and port is None:
-        from scripts.laif_model_backend import DEFAULT_BASE_URL, LocalServerBackend
+        from scripts.laif_model_backend import DEFAULT_BASE_URL, local_backend
         if gpu_layers is not None:
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
-        backend = LocalServerBackend(DEFAULT_BASE_URL, model, options=options)
+        backend = local_backend(DEFAULT_BASE_URL, model, options=options)
     if protocol in scope.READERS and (backend is None or backend.kind != "local-server"):
         raise ValueError("Checked scope requires a local llama-server backend.")
     if backend is not None:
