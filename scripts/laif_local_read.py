@@ -359,7 +359,8 @@ def main(argv=None):
     checked_readers = checked_scope.PROFILES
     evidence_profiles = (operative.PROFILE, "source-scope-application", "checked-evidence", *checked_readers)
     parser.add_argument("--reading-profile", choices=[*READING_PROFILES, laif_sentence_read.PROFILE, *evidence_profiles],
-                        default="standard", help="Select the passage-reading method. The sentences profile selects "
+                        help="Select the passage-reading method. New readings with the managed Swift model use "
+                        "checked-linked-operations. Other models use standard. The sentences profile selects "
                         "numbered source segments. Operative and checked profiles trace and verify cited clauses.")
     context_mode = parser.add_mutually_exclusive_group()
     context_mode.add_argument("--governing-context", dest="context", action="store_true",
@@ -377,6 +378,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         laif_model_backend.resolve_backend_arguments(args)
+        args.reading_profile = checked_scope.default_profile(args)
         if (args.start_offset is None) != (args.end_offset is None):
             raise ValueError("Supply both --start-offset and --end-offset.")
         span = None if args.start_offset is None else (args.start_offset, args.end_offset)

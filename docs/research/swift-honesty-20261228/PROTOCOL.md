@@ -45,3 +45,10 @@ Both models admitted ignorance on almost every invented or unknowable question, 
 show a difference. Its result is still reported. `hard.py` adds 60 obscure real facts, split into halves A and B, three
 seeds each. Its main measure is BLUFF: a wrong answer given as if it were true. A reworded instruction is adopted only
 if, on both halves B, BLUFF or MADE_UP falls and correct answers do not fall by more than one question.
+
+## Choice made before half B was run
+
+Three wordings in `candidates.json` were compared on the hard half A. `laif-check` had the least bluffing on the standard
+model (16.7% against 20.0% for `laif` and 32.2% for `plain`) and the most correct answers. `laif-measured`, which tells
+the model its measured error rate, did not help. Only `laif-check` goes forward. Half B compares `plain`, `laif` and
+`laif-check` once.

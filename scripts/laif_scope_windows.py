@@ -20,6 +20,7 @@ from scripts import laif_sentence_read as segments
 from scripts import laif_source_effects as effects
 
 PROFILE = scope.COMBINED_PROFILE
+WORKSTATION_PROFILE = linked.PROFILE
 PROTOCOL = scope.COMBINED_PROTOCOL
 PROFILES = {PROFILE: PROTOCOL, facts.PROFILE: facts.PROTOCOL, facts.CASE_PROFILE: facts.CASE_PROTOCOL,
             facts.ANCHORED_CASE_PROFILE: facts.ANCHORED_CASE_PROTOCOL, effects.PROFILE: effects.PROTOCOL,
@@ -99,9 +100,33 @@ PRE_SWIFT = {'checked-scope-review-v1': '76b80496126caae799ef9131adfb661501c6ee1
              'checked-matched-provisions-v1': '92c20f1f574f668b4bb49e2bd463d93802667e27ad494d59453a94ef41e16d59',
              'checked-linked-operations-v1': 'e84a49f73ddcbb3648846c75fea4e9dc3ff76e7031de57ad93e465efae898b6e'}
 
+# Preserve captures made with Swift before the checked reader became the workstation default.
+FIRST_SWIFT = {'checked-scope-review-v1': '3ca43fea946108e977341d06ed963ab36ac4b8b471cfe757a0dc32e6b4844908',
+               'checked-source-facts-v1': 'ccd87adfe64cc2375f0e76bd950b965e19e84d6173425ba480b75585a28e9243',
+               'checked-source-cases-v1': 'ccd87adfe64cc2375f0e76bd950b965e19e84d6173425ba480b75585a28e9243',
+               'checked-anchored-cases-v1': 'ccd87adfe64cc2375f0e76bd950b965e19e84d6173425ba480b75585a28e9243',
+               'checked-source-effects-v1': '9ad2f148c099ef6d68d777ad7852d37fa7db7dc614773f268058d34f94aec6d7',
+               'checked-effect-types-v1': '7c071e7e3fb28bee20353eaaf898a5c80cb2e5a6ce6fb8b21df47627075200c8',
+               'checked-provision-cases-v1': '9c0a6261ca08692428083fd6b1c0eefd5649942458b75b32edc80cf2b2358512',
+               'checked-matched-provisions-v1': '8bc77c0eb09c134e3ac6ecf9a3046e9fe0bbcf3d3797c428e5340b40a31c189d',
+               'checked-linked-operations-v1': '81a4eb4886599f4d97cb61187e0a78b8ebbfb403bd46906d46b1cc95aa6f0840'}
+
+
+def default_profile(args):
+    """Use the checked reader for new managed Swift readings. Every other route keeps its original default."""
+    if args.reading_profile:
+        return args.reading_profile
+    backend = getattr(args, "backend", "server")
+    if backend == "server" and getattr(args, "model", models.DEFAULT_MODEL) == models.DEFAULT_MODEL:
+        return WORKSTATION_PROFILE
+    if backend == "replay" and args.records and args.records.exists():
+        if linked.INVENTORY.splitlines()[0] in args.records.read_text(encoding="utf-8"):
+            return WORKSTATION_PROFILE
+    return "standard"
+
 
 def verify_fingerprint(protocol, digest):
-    if digest == fingerprint(protocol) or (protocol in PRE_SWIFT and digest == PRE_SWIFT[protocol]):
+    if digest == fingerprint(protocol) or digest in (PRE_SWIFT.get(protocol), FIRST_SWIFT.get(protocol)):
         return
     if digest not in ORIGINAL_FINGERPRINTS.get(protocol, ()):
         raise ValueError("Unsupported source-checked reader fingerprint.")

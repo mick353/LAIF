@@ -4,7 +4,7 @@ import concurrent.futures as cf, json, sys, tempfile, time, traceback, urllib.re
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; sys.path.insert(0, str(ROOT))
 from scripts import laif_reader_benchmark as bench, laif_reader_eval as ev, laif_model_backend as mb, laif_swift_backend as sb
-from scripts import laif_local_read as reader
+from scripts import laif_local_read as reader, laif_scan_local_readings as scanner
 L = Path(r"Z:\LAIF\.local-evidence"); OUT = L / "honesty-20261228" / "reader"
 R = {"r3": (L / "round3-independent-20261211", "source-sealed/adjudicated-packet.json"), "r4": (L / "round4-reserve-20261211", "source-sealed/adjudicated-packet.json"),
      "r5": (L / "round5-reserve-20261211", "source-sealed/adjudicated-packet.json"), "r9": (L / "replacement-qualification-20261212", "reference/score-packet.json")}
@@ -30,17 +30,32 @@ def backend(model):
     b.identity(); return b
 
 
+def whole(read, path, component, b):
+    """Long passages are read in the standard windows and merged, as in the original round 3 and 5 runs."""
+    text, _ = reader.read_source(path)
+    if len(text.encode("utf-8")) <= reader.MAX_SOURCE_BYTES: return read(path, component, b)
+    windows, _ = scanner.plan_windows(text, reader.MAX_SOURCE_BYTES, long_line_policy=scanner.BOUNDARY_CONTEXT)
+    done = [read(path, component, b, span=(w["start_offset"], w["end_offset"])) for w in windows]
+    found = {(w["start_offset"], w["end_offset"], w["direction"]): w for r in done for w in r["reading"]["witnesses"]}; ways = {k[2] for k in found}
+    clash = any((*k[:2], "EXPLICIT") in found and (*k[:2], "CONTRARY") in found for k in found)
+    label = "REVIEW" if clash or any(r["reading"]["label"] == "REVIEW" for r in done) else "MIXED" if len(ways) == 2 else next(iter(ways), "UNRESOLVED")
+    return {**done[0], "individual_readings": done, "reading": {"label": label, "witnesses": [] if label == "REVIEW" else list(found.values())}}
+
+
 def run(model, profile, name, rounds):
     b = backend(model); calls = [0]; gen = b.generate
     def counted(*a, **k): calls[0] += 1; return gen(*a, **k)
-    b.generate = counted; read = bench.PROFILES[profile]
+    b.generate = counted; one_pass = reader.READING_PROFILES.get(profile)
+    read = (lambda f, c, k, span=None: reader.assess_with_backend(f, c, k, None, None, one_pass, span=span)) if one_pass else bench.PROFILES[profile]
     try:
         for r in rounds:
             d, pk = R[r]; packet = json.loads((d / pk).read_bytes()); texts = {x["id"]: x["text"] for x in ev.read_jsonl(d / "blind/inputs.jsonl")}
             o = OUT / name / r; o.mkdir(parents=True, exist_ok=True); t = time.time(); calls[0] = 0
             def one(row):
+                old = o / f"{row['id']}.json"
+                if old.exists() and "trace" not in (rec := json.loads(old.read_text(encoding="utf-8"))): return bench.to_prediction(row, texts[row["id"]], rec)
                 f = Path(tmp) / f"{row['id']}.txt"; f.write_bytes(texts[row["id"]].encode("utf-8"))
-                try: rec = read(f, row["component"], b); p = bench.to_prediction(row, texts[row["id"]], rec)
+                try: rec = whole(read, f, row["component"], b); p = bench.to_prediction(row, texts[row["id"]], rec)
                 except Exception as e: rec = {"trace": traceback.format_exc()[-1500:]}; p = {"id": row["id"], "component": row["component"], "input_sha256": row["input_sha256"], "error": f"{type(e).__name__}: {e}"}
                 (o / f"{row['id']}.json").write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8"); return p
             with tempfile.TemporaryDirectory(prefix="laif-hon-") as tmp, cf.ThreadPoolExecutor(4) as ex: preds = list(ex.map(one, packet["rows"]))

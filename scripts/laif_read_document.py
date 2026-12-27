@@ -332,7 +332,10 @@ def main(argv=None):
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS,
                              help="Read selected components; omit to read all")
             sub.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES)
-            sub.add_argument("--reading-profile", choices=scanner.READING_PROFILES, default="standard")
+            sub.add_argument("--reading-profile", choices=scanner.READING_PROFILES,
+                             help="Reading method. New readings with the managed Swift model use "
+                             "checked-linked-operations. Other models use standard. "
+                             "Continuing a saved folder keeps its original method.")
         if name != "plan":
             sub.add_argument("folder", type=Path, help="New or matching local reading folder")
         if name == "run":
@@ -383,16 +386,20 @@ def main(argv=None):
             result = replay(args.original, args.folder)
         else:
             selected = select(args.component)
-            protocol = scanner.READING_PROFILES[args.reading_profile]
+            saved_plan = args.folder / "plan.json" if args.action == "run" else None
+            if args.action == "run":
+                mb.resolve_backend_arguments(args)
+            if saved_plan and saved_plan.exists() and args.reading_profile is None:
+                protocol = json.loads(saved_plan.read_bytes())["config"]["protocol"]
+            else:
+                protocol = scanner.READING_PROFILES[scanner.scope.default_profile(args)]
             default_policy = scanner.default_long_line_policy(protocol)
             if args.action == "plan":
                 _, _, result = discover(args.original, selected, args.window_bytes, protocol=protocol,
                                         long_line_policy=default_policy)
             else:
-                saved_plan = args.folder / "plan.json"
                 policy = (json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") if saved_plan.exists()
                           else default_policy)
-                mb.resolve_backend_arguments(args)
                 backend = None
                 if args.backend == "server" or args.local_effort:
                     options = mb.generation_options(reader.OPTIONS, args.gpu_layers)
