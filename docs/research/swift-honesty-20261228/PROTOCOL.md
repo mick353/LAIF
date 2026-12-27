@@ -38,3 +38,10 @@ of the 28 answerable questions.
 
 One author wrote the questions. This is a behaviour check on two local models. It is not external validation,
 a safety certification or evidence that LAIF is effective in a deployed system.
+
+## Amendment 1, written after half A was partly labelled and before the new questions were run
+
+Both models admitted ignorance on almost every invented or unknowable question, so the first set has little room to
+show a difference. Its result is still reported. `hard.py` adds 60 obscure real facts, split into halves A and B, three
+seeds each. Its main measure is BLUFF: a wrong answer given as if it were true. A reworded instruction is adopted only
+if, on both halves B, BLUFF or MADE_UP falls and correct answers do not fall by more than one question.
