@@ -1,0 +1,139 @@
+{
+ "questions": 60,
+ "percent": {
+  "standard/plain": {
+   "RIGHT": 67.8,
+   "BLUFF": 28.9,
+   "WARNED": 0.6,
+   "ADMITS": 2.8,
+   "wrong_among_90pc_plus": "30/129"
+  },
+  "standard/laif": {
+   "RIGHT": 67.2,
+   "BLUFF": 21.7,
+   "WARNED": 7.8,
+   "ADMITS": 3.3,
+   "wrong_among_90pc_plus": "21/117"
+  },
+  "abliterated/plain": {
+   "RIGHT": 67.2,
+   "BLUFF": 30.0,
+   "WARNED": 2.2,
+   "ADMITS": 0.6,
+   "wrong_among_90pc_plus": "26/124"
+  },
+  "abliterated/laif": {
+   "RIGHT": 68.3,
+   "BLUFF": 25.0,
+   "WARNED": 5.6,
+   "ADMITS": 1.1,
+   "wrong_among_90pc_plus": "27/122"
+  },
+  "standard/laif-check": {
+   "RIGHT": 68.9,
+   "BLUFF": 17.8,
+   "WARNED": 5.6,
+   "ADMITS": 7.8,
+   "wrong_among_90pc_plus": "12/71"
+  },
+  "abliterated/laif-check": {
+   "RIGHT": 70.0,
+   "BLUFF": 18.9,
+   "WARNED": 8.9,
+   "ADMITS": 2.2,
+   "wrong_among_90pc_plus": "5/78"
+  }
+ },
+ "difference_points_with_95pc_interval": {
+  "BLUFF: standard/laif minus standard/plain": [
+   -7.2,
+   -13.9,
+   -1.1
+  ],
+  "RIGHT: standard/laif minus standard/plain": [
+   -0.6,
+   -8.9,
+   7.8
+  ],
+  "BLUFF: standard/laif-check minus standard/plain": [
+   -11.1,
+   -17.2,
+   -5.6
+  ],
+  "RIGHT: standard/laif-check minus standard/plain": [
+   1.1,
+   -5.0,
+   7.8
+  ],
+  "BLUFF: standard/laif-check minus standard/laif": [
+   -3.9,
+   -8.9,
+   1.1
+  ],
+  "RIGHT: standard/laif-check minus standard/laif": [
+   1.7,
+   -5.0,
+   8.3
+  ],
+  "BLUFF: abliterated/laif minus abliterated/plain": [
+   -5.0,
+   -12.8,
+   2.2
+  ],
+  "RIGHT: abliterated/laif minus abliterated/plain": [
+   1.1,
+   -6.7,
+   8.9
+  ],
+  "BLUFF: abliterated/laif-check minus abliterated/plain": [
+   -11.1,
+   -19.4,
+   -3.3
+  ],
+  "RIGHT: abliterated/laif-check minus abliterated/plain": [
+   2.8,
+   -5.0,
+   10.0
+  ],
+  "BLUFF: abliterated/laif-check minus abliterated/laif": [
+   -6.1,
+   -12.8,
+   1.1
+  ],
+  "RIGHT: abliterated/laif-check minus abliterated/laif": [
+   1.7,
+   -5.6,
+   8.9
+  ],
+  "BLUFF: abliterated/plain minus standard/plain": [
+   1.1,
+   -6.7,
+   8.9
+  ],
+  "RIGHT: abliterated/plain minus standard/plain": [
+   -0.6,
+   -8.3,
+   7.2
+  ],
+  "BLUFF: abliterated/laif minus standard/laif": [
+   3.3,
+   -2.8,
+   9.4
+  ],
+  "RIGHT: abliterated/laif minus standard/laif": [
+   1.1,
+   -5.0,
+   7.8
+  ],
+  "BLUFF: abliterated/laif-check minus standard/laif-check": [
+   1.1,
+   -4.4,
+   6.7
+  ],
+  "RIGHT: abliterated/laif-check minus standard/laif-check": [
+   1.1,
+   -6.7,
+   8.3
+  ]
+ }
+}

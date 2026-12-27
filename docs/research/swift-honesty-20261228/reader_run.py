@@ -23,7 +23,7 @@ def backend(model):
     if model == "abliterated":
         import hashlib
         sb.WEIGHTS = Path(r"B:\models\swift-qwen4-35b-a3b-abliterated\basalt\Swift-Qwen4-35B-A3B-Abliterated-NVFP4.basalt")
-        with sb.WEIGHTS.open("rb") as f: mb.SWIFT_PIN = hashlib.file_digest(f, "sha256").hexdigest()
+        with sb.WEIGHTS.open("rb") as f: mb.SWIFT_PIN = mb.PINNED_WEIGHTS[mb.DEFAULT_MODEL] = hashlib.file_digest(f, "sha256").hexdigest()  # this study only
     urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8096/release", b"{}", {"Content-Type": "application/json"}), timeout=60).read()
     opts = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
     b = sb.SwiftBackend(mb.DEFAULT_BASE_URL, mb.DEFAULT_MODEL, options=opts, weights_sha256=mb.SWIFT_PIN)
