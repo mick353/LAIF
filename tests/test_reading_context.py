@@ -52,6 +52,17 @@ class ReadingContext(unittest.TestCase):
         self.assertEqual(result["cards"][0]["linked"], [(self.b+1, self.hi)])
         self.assertFalse(result["unattached"])
 
+    def test_surrounding_qualification_is_separate_and_in_window(self):
+        receipt = deepcopy(self.record)
+        receipt["reading"]["witnesses"] = [self.quote(self.a, self.cut)]
+        receipt["reading"]["supporting_context"] = []
+        page = c.render(self.text, receipt, c.build(self.text, receipt))
+        self.assertIn("<mark>must provide reasons</mark>", page)
+        self.assertIn("Read the surrounding wording", page)
+        self.assertIn("<blockquote>They must provide reasons,\nunless sealed.</blockquote>", page)
+        self.assertNotIn("Before.", page)
+        self.assertNotIn("After.", page)
+
     def test_archive_required_for_combined_readings(self):
         with self.assertRaisesRegex(ValueError, "archive"):
             c.verified_parts(None, {"individual_readings": [self.record]}, None)
