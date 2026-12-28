@@ -346,35 +346,27 @@
             "criterion_id": "A.1",
             "locations": [
               [
-                14405,
-                14701
-              ],
-              [
                 7971,
                 8339
-              ],
-              [
-                625,
-                885
               ],
               [
                 9381,
                 9540
               ],
               [
+                625,
+                885
+              ],
+              [
                 10739,
                 10932
+              ],
+              [
+                14405,
+                14701
               ]
             ],
             "passages": [
-              {
-                "end_char": 14701,
-                "exact_quote": "(c) Within 180 days of the date of this order, to combat unlawful discrimination enabled by automated or algorithmic tools used to make decisions about access to housing and in other real estate-related transactions, the Secretary of Housing and Urban Development shall issue additional guidance.",
-                "extracted_line": 67,
-                "partial": false,
-                "quote_sha256": "8e86efcffcbf10f897c8abf024b337267cf860f54db2f300a5f0f1b3432741d4",
-                "start_char": 14405
-              },
               {
                 "end_char": 8339,
                 "exact_quote": "The Federal Government will work to ensure that all members of its workforce receive adequate training to understand the benefits, risks, and limitations of AI for their job functions, and to modernize Federal Government information technology infrastructure, remove bureaucratic obstacles, and ensure that safe and rights-respecting AI is adopted, deployed, and used.",
@@ -382,6 +374,14 @@
                 "partial": false,
                 "quote_sha256": "97a743f257eab6d6d0144eb9d5b4a396f2e6e221e7308da3b5024ae402e83224",
                 "start_char": 7971
+              },
+              {
+                "end_char": 9540,
+                "exact_quote": "(a) To advance the Government's understanding of AI's implications for workers, the following actions shall be taken within 180 days of the date of this order:",
+                "extracted_line": 25,
+                "partial": false,
+                "quote_sha256": "7206b6cd4b98f06752493715744076c2a39759caff19c56040ef50f4e409264d",
+                "start_char": 9381
               },
               {
                 "context_after": {
@@ -430,34 +430,88 @@
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 10,
             "criterion_id": "A.3",
             "locations": [
               [
-                2665,
-                3018
+                7020,
+                7329
+              ],
+              [
+                7331,
+                7545
+              ],
+              [
+                625,
+                885
+              ],
+              [
+                1617,
+                1742
+              ],
+              [
+                187,
+                570
+              ],
+              [
+                6718,
+                6844
+              ],
+              [
+                13986,
+                14403
+              ],
+              [
+                8801,
+                9001
               ],
               [
                 7971,
                 8339
+              ],
+              [
+                2665,
+                3018
               ]
             ],
             "passages": [
               {
-                "end_char": 3018,
-                "exact_quote": "Doing so requires stopping unlawful collusion and addressing risks from dominant firms' use of key assets such as semiconductors, computing power, cloud storage, and data to disadvantage competitors, and it requires supporting a marketplace that harnesses the benefits of AI to provide new opportunities for small businesses, workers, and entrepreneurs.",
-                "extracted_line": 7,
+                "end_char": 7329,
+                "exact_quote": "Agencies shall use available policy and technical tools, including privacy-enhancing technologies (PETs) where appropriate, to protect privacy and to combat the broader legal and societal risks—including the chilling of First Amendment rights—that result from the improper collection and use of people's data.",
+                "extracted_line": 15,
                 "partial": false,
-                "quote_sha256": "fe08cafbf3ba464fb2ddb830a9a67c535bd8f3ae46c8d37f1a01e27815fc163b",
-                "start_char": 2665
+                "quote_sha256": "0e3e4a634e3a0be9b0aca2f39cefae42da7ca220c287af400d2bf6b43ea8a569",
+                "start_char": 7020
               },
               {
-                "end_char": 8339,
-                "exact_quote": "The Federal Government will work to ensure that all members of its workforce receive adequate training to understand the benefits, risks, and limitations of AI for their job functions, and to modernize Federal Government information technology infrastructure, remove bureaucratic obstacles, and ensure that safe and rights-respecting AI is adopted, deployed, and used.",
+                "context_after": {
+                  "end_char": 7970,
+                  "exact_quote": "These efforts start with people, our Nation's greatest asset. My Administration will take steps to attract, retain, and develop public service-oriented AI professionals, including from underserved communities, across disciplines—including technology, policy, managerial, procurement, regulatory, ethical, governance, and legal fields—and ease AI professionals' path into the Federal Government to help harness and govern AI.",
+                  "extracted_line": 17,
+                  "quote_sha256": "e8a740e446e020c74e0481f598798f95cb0c4473dcc882ab548b1bd39185bbd9",
+                  "start_char": 7546
+                },
+                "end_char": 7545,
+                "exact_quote": "(g) It is important to manage the risks from the Federal Government's own use of AI and increase its internal capacity to regulate, govern, and support responsible use of AI to deliver better results for Americans.",
                 "extracted_line": 17,
                 "partial": false,
-                "quote_sha256": "97a743f257eab6d6d0144eb9d5b4a396f2e6e221e7308da3b5024ae402e83224",
-                "start_char": 7971
+                "quote_sha256": "2a93227d6d27af12f819673578a068e0433504b4c486bd12c0813e985b89dc9e",
+                "start_char": 7331
+              },
+              {
+                "context_after": {
+                  "end_char": 1422,
+                  "exact_quote": "It also requires addressing AI systems' most pressing security risks—including with respect to biotechnology, cybersecurity, critical infrastructure, and other national security dangers—while navigating AI's opacity and complexity. Testing and evaluations, including post-deployment performance monitoring, will help ensure that AI systems function as intended, are resilient against misuse or dangerous modifications, are ethically developed and operated in a secure manner, and are compliant with applicable Federal laws and policies.",
+                  "extracted_line": 5,
+                  "quote_sha256": "d9388a948bd6fb2bfb728651fb40fd01894fcbccf0b392daddee6410b444f698",
+                  "start_char": 886
+                },
+                "end_char": 885,
+                "exact_quote": "Meeting this goal requires robust, reliable, repeatable, and standardized evaluations of AI systems, as well as policies, institutions, and, as appropriate, other mechanisms to test, understand, and mitigate risks from these systems before they are put to use.",
+                "extracted_line": 5,
+                "partial": false,
+                "quote_sha256": "d6160e6727307e6b6f321c3a923a7880312d76dc1d0eaf921f4a54be915d83b8",
+                "start_char": 625
               }
             ],
             "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
@@ -491,12 +545,48 @@
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 11,
+            "candidate_count": 15,
             "criterion_id": "Q1",
             "locations": [
               [
+                7020,
+                7329
+              ],
+              [
+                5777,
+                5993
+              ],
+              [
+                6456,
+                6543
+              ],
+              [
                 5434,
                 5580
+              ],
+              [
+                9002,
+                9340
+              ],
+              [
+                10567,
+                10737
+              ],
+              [
+                11888,
+                12191
+              ],
+              [
+                3444,
+                3690
+              ],
+              [
+                5994,
+                6259
+              ],
+              [
+                11092,
+                11564
               ],
               [
                 10739,
@@ -507,77 +597,72 @@
                 14403
               ],
               [
-                5994,
-                6259
-              ],
-              [
-                6456,
-                6543
-              ],
-              [
                 12998,
                 13338
               ],
               [
-                10567,
-                10737
-              ],
-              [
-                5777,
-                5993
-              ],
-              [
-                7020,
-                7329
+                13714,
+                13984
               ],
               [
                 5130,
                 5328
-              ],
-              [
-                13714,
-                13984
               ]
             ],
             "passages": [
               {
+                "end_char": 7329,
+                "exact_quote": "Agencies shall use available policy and technical tools, including privacy-enhancing technologies (PETs) where appropriate, to protect privacy and to combat the broader legal and societal risks—including the chilling of First Amendment rights—that result from the improper collection and use of people's data.",
+                "extracted_line": 15,
+                "partial": false,
+                "quote_sha256": "0e3e4a634e3a0be9b0aca2f39cefae42da7ca220c287af400d2bf6b43ea8a569",
+                "start_char": 7020
+              },
+              {
                 "context_after": {
-                  "end_char": 5993,
-                  "exact_quote": "Use of new technologies, such as AI, does not excuse organizations from their legal obligations, and hard-won consumer protections are more important than ever in moments of technological change. The Federal Government will enforce existing consumer protection laws and principles and enact appropriate safeguards against fraud, unintended bias, discrimination, infringements on privacy, and other harms from AI.",
+                  "end_char": 6454,
+                  "exact_quote": "Such protections are especially important in critical fields like healthcare, financial services, education, housing, law, and transportation, where mistakes by or misuse of AI could harm patients, cost consumers or small businesses, or jeopardize safety or rights. At the same time, my Administration will promote responsible uses of AI that protect consumers, raise the quality of goods and services, lower their prices, or expand selection and availability.",
                   "extracted_line": 13,
-                  "quote_sha256": "c6235a8e6929fd98bfb9a78b8401595e4867ca1fba87355385e15cb1985d2fa4",
-                  "start_char": 5581
+                  "quote_sha256": "c2a04aaf456696b7a653ba9a14c5b3f87a2a3cc818db5302f19277266bcb3ff4",
+                  "start_char": 5994
                 },
-                "end_char": 5580,
-                "exact_quote": "(e) The interests of Americans who increasingly use, interact with, or purchase AI and AI-enabled products in their daily lives must be protected.",
+                "end_char": 5993,
+                "exact_quote": "The Federal Government will enforce existing consumer protection laws and principles and enact appropriate safeguards against fraud, unintended bias, discrimination, infringements on privacy, and other harms from AI.",
                 "extracted_line": 13,
                 "partial": false,
-                "quote_sha256": "d510fcc80f4a17a30314c4a4fde46cc1fa67738de825b2b1da91ab31092f946c",
-                "start_char": 5434
+                "quote_sha256": "b145e688c7a7cf68ee564c7ae6ba57b6c9a9387a840ebfa4196664cae41f0a13",
+                "start_char": 5777
               },
               {
-                "end_char": 10932,
-                "exact_quote": "(C) implications for workers of employers' AI-related collection and use of data about them, including transparency, engagement, management, and activity protected under worker-protection laws.",
-                "extracted_line": 39,
+                "context_after": {
+                  "end_char": 6844,
+                  "exact_quote": "Artificial Intelligence is making it easier to extract, re-identify, link, infer, and act on sensitive information about people's identities, locations, habits, and desires. Artificial Intelligence's capabilities in these areas can increase the risk that personal data could be exploited and exposed.",
+                  "extracted_line": 15,
+                  "quote_sha256": "2267c41e3a33d53e8c19c43f7cc15d6dbcebd3c54db075f616f66ac4e1d3067b",
+                  "start_char": 6544
+                },
+                "end_char": 6543,
+                "exact_quote": "(f) Americans' privacy and civil liberties must be protected as AI continues advancing.",
+                "extracted_line": 15,
                 "partial": false,
-                "quote_sha256": "3cea0cf42128f655cb51c118c35f7f2f32633b4ea69f364fb5923f0c994450b6",
-                "start_char": 10739
-              },
-              {
-                "end_char": 14403,
-                "exact_quote": "(b) To address discrimination and biases against protected groups in housing markets and consumer financial markets, the Director of the Federal Housing Finance Agency and the Director of the Consumer Financial Protection Bureau are encouraged to consider using their authorities to require their respective regulated entities to use appropriate methodologies including AI tools to ensure compliance with Federal law.",
-                "extracted_line": 65,
-                "partial": false,
-                "quote_sha256": "6f02efc25ed9600a6b54d5d0a433eba8a41c1442f9df123d8841d4df93ffa16e",
-                "start_char": 13986
+                "quote_sha256": "0b6efe6cb3b830c75d39f08472af5a2294918b28f179e8bcab3be88e0ddfdab6",
+                "start_char": 6456
               }
             ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 4,
+            "candidate_count": 6,
             "criterion_id": "Q2",
             "locations": [
+              [
+                5994,
+                6259
+              ],
+              [
+                187,
+                570
+              ],
               [
                 13986,
                 14403
@@ -597,28 +682,35 @@
             ],
             "passages": [
               {
+                "context_after": {
+                  "end_char": 6454,
+                  "exact_quote": "At the same time, my Administration will promote responsible uses of AI that protect consumers, raise the quality of goods and services, lower their prices, or expand selection and availability.",
+                  "extracted_line": 13,
+                  "quote_sha256": "f4bc97f85f229204c899c66fcc403b5d8387031f994cd9e9ec587f4bbf892798",
+                  "start_char": 6260
+                },
+                "end_char": 6259,
+                "exact_quote": "Such protections are especially important in critical fields like healthcare, financial services, education, housing, law, and transportation, where mistakes by or misuse of AI could harm patients, cost consumers or small businesses, or jeopardize safety or rights.",
+                "extracted_line": 13,
+                "partial": false,
+                "quote_sha256": "2ad389e27beb6a93f30350e07322efb051269edd4dc70a37fa9668ea9c1c2ab9",
+                "start_char": 5994
+              },
+              {
+                "end_char": 570,
+                "exact_quote": "When undertaking the actions set forth in this order, executive departments and agencies (agencies) shall, as appropriate and consistent with applicable law, adhere to these principles, while, as feasible, taking into account the views of other agencies, industry, members of academia, civil society, labor unions, international allies and partners, and other relevant organizations:",
+                "extracted_line": 3,
+                "partial": false,
+                "quote_sha256": "fc6e1a59be9726ec1cfba87832403f7987f4299e5d5277b5ffc1fef1a207b650",
+                "start_char": 187
+              },
+              {
                 "end_char": 14403,
                 "exact_quote": "(b) To address discrimination and biases against protected groups in housing markets and consumer financial markets, the Director of the Federal Housing Finance Agency and the Director of the Consumer Financial Protection Bureau are encouraged to consider using their authorities to require their respective regulated entities to use appropriate methodologies including AI tools to ensure compliance with Federal law.",
                 "extracted_line": 65,
                 "partial": false,
                 "quote_sha256": "6f02efc25ed9600a6b54d5d0a433eba8a41c1442f9df123d8841d4df93ffa16e",
                 "start_char": 13986
-              },
-              {
-                "end_char": 12918,
-                "exact_quote": "(b) To promote the equitable treatment of individuals and adhere to the Federal Government's fundamental obligation to ensure fair and impartial justice for all, with respect to the use of AI in the criminal justice system, the Attorney General shall, in consultation with the Secretary of Homeland Security and the Director of OSTP, within 365 days of the date of this order, submit to the President a report that addresses the use of AI in the criminal justice system, including any use in: sentencing; parole, supervised release, and probation; bail, pretrial release, and pretrial detention; risk assessments; police surveillance; crime forecasting and predictive policing; prison-management tools; and forensic analysis.",
-                "extracted_line": 53,
-                "partial": false,
-                "quote_sha256": "8e7de6c0b38a9f04b8ae1a6774d7229a52046b5e731fa11b5997360960a89b22",
-                "start_char": 12193
-              },
-              {
-                "end_char": 12191,
-                "exact_quote": "(a) To address unlawful discrimination and other harms that may be exacerbated by AI, the Attorney General shall coordinate with and support agencies in their implementation and enforcement of existing Federal laws to address civil rights and civil liberties violations and discrimination related to AI.",
-                "extracted_line": 51,
-                "partial": false,
-                "quote_sha256": "794683a241b797ed53dac6d777a081442dc82108d0f22ac10f62013795ed2b27",
-                "start_char": 11888
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -631,29 +723,72 @@
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 6,
             "criterion_id": "G.1",
             "locations": [
               [
+                14405,
+                14701
+              ],
+              [
+                7608,
+                7970
+              ],
+              [
+                12998,
+                13338
+              ],
+              [
+                7331,
+                7545
+              ],
+              [
                 10739,
                 10932
+              ],
+              [
+                4620,
+                5129
               ]
             ],
             "passages": [
               {
-                "end_char": 10932,
-                "exact_quote": "(C) implications for workers of employers' AI-related collection and use of data about them, including transparency, engagement, management, and activity protected under worker-protection laws.",
-                "extracted_line": 39,
+                "end_char": 14701,
+                "exact_quote": "(c) Within 180 days of the date of this order, to combat unlawful discrimination enabled by automated or algorithmic tools used to make decisions about access to housing and in other real estate-related transactions, the Secretary of Housing and Urban Development shall issue additional guidance.",
+                "extracted_line": 67,
                 "partial": false,
-                "quote_sha256": "3cea0cf42128f655cb51c118c35f7f2f32633b4ea69f364fb5923f0c994450b6",
-                "start_char": 10739
+                "quote_sha256": "8e86efcffcbf10f897c8abf024b337267cf860f54db2f300a5f0f1b3432741d4",
+                "start_char": 14405
+              },
+              {
+                "context_after": {
+                  "end_char": 8339,
+                  "exact_quote": "The Federal Government will work to ensure that all members of its workforce receive adequate training to understand the benefits, risks, and limitations of AI for their job functions, and to modernize Federal Government information technology infrastructure, remove bureaucratic obstacles, and ensure that safe and rights-respecting AI is adopted, deployed, and used.",
+                  "extracted_line": 17,
+                  "quote_sha256": "97a743f257eab6d6d0144eb9d5b4a396f2e6e221e7308da3b5024ae402e83224",
+                  "start_char": 7971
+                },
+                "end_char": 7970,
+                "exact_quote": "My Administration will take steps to attract, retain, and develop public service-oriented AI professionals, including from underserved communities, across disciplines—including technology, policy, managerial, procurement, regulatory, ethical, governance, and legal fields—and ease AI professionals' path into the Federal Government to help harness and govern AI.",
+                "extracted_line": 17,
+                "partial": false,
+                "quote_sha256": "096a963c1907acc5216eed9c45c6f1440926f01acf546653763799137288039f",
+                "start_char": 7608
+              },
+              {
+                "end_char": 13338,
+                "exact_quote": "(a) To advance equity and civil rights, consistent with the directives of Executive Order 14091, agencies shall use their respective civil rights and civil liberties offices and authorities to prevent and address unlawful discrimination and other harms that result from uses of AI in Federal Government programs and benefits administration.",
+                "extracted_line": 57,
+                "partial": false,
+                "quote_sha256": "ac2a1aae340f921666277cd2efd5575632f150d51628b87f35c889d44101b9e4",
+                "start_char": 12998
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -1290,16 +1425,8 @@
                 2779
               ],
               [
-                2785,
-                2885
-              ],
-              [
                 3773,
                 4060
-              ],
-              [
-                7444,
-                7763
               ],
               [
                 2302,
@@ -1312,6 +1439,14 @@
               [
                 2402,
                 2495
+              ],
+              [
+                7444,
+                7763
+              ],
+              [
+                2785,
+                2885
               ]
             ],
             "passages": [
@@ -1324,78 +1459,12 @@
                 "start_char": 2502
               },
               {
-                "end_char": 2885,
-                "exact_quote": "to\nprovide information that enable those adversely affected by an AI system to\nchallenge its output.",
-                "extracted_line": 79,
-                "partial": false,
-                "quote_sha256": "258ddb282a4da75cd17ddd3ba9567da6fc47301d21a937fbfd5e52671e21443a",
-                "start_char": 2785
-              },
-              {
                 "end_char": 4060,
                 "exact_quote": "To\nthis end, AI actors should ensure traceability, including in relation to\ndatasets, processes and decisions made during the AI system lifecycle, to\nenable analysis of the AI system’s outputs and responses to inquiry,\nappropriate to the context and consistent with the state of the art.",
                 "extracted_line": 112,
                 "partial": false,
                 "quote_sha256": "3ebf287f21a4bcd85d2f37f74a6c995f0f1e9e44ab5da1b672fd13da0f6dd48f",
                 "start_char": 3773
-              }
-            ],
-            "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
-          },
-          {
-            "candidate_count": 1,
-            "criterion_id": "A.2",
-            "locations": [
-              [
-                1732,
-                2046
-              ]
-            ],
-            "passages": [
-              {
-                "end_char": 2046,
-                "exact_quote": "To\nthis end, AI actors should implement mechanisms and safeguards, such as\ncapacity for human agency and oversight, including to address risks arising\nfrom uses outside of intended purpose, intentional misuse, or unintentional\nmisuse in a manner appropriate to the context and consistent with the state of\nthe art.",
-                "extracted_line": 48,
-                "partial": false,
-                "quote_sha256": "aa12c46c216f2f5fe1f6c7406b3fb51c7bba526cd7406cb3f348ef3b7715573b",
-                "start_char": 1732
-              }
-            ],
-            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
-          },
-          {
-            "candidate_count": 3,
-            "criterion_id": "A.3",
-            "locations": [
-              [
-                1732,
-                2046
-              ],
-              [
-                3192,
-                3397
-              ],
-              [
-                2302,
-                2396
-              ]
-            ],
-            "passages": [
-              {
-                "end_char": 2046,
-                "exact_quote": "To\nthis end, AI actors should implement mechanisms and safeguards, such as\ncapacity for human agency and oversight, including to address risks arising\nfrom uses outside of intended purpose, intentional misuse, or unintentional\nmisuse in a manner appropriate to the context and consistent with the state of\nthe art.",
-                "extracted_line": 48,
-                "partial": false,
-                "quote_sha256": "aa12c46c216f2f5fe1f6c7406b3fb51c7bba526cd7406cb3f348ef3b7715573b",
-                "start_char": 1732
-              },
-              {
-                "end_char": 3397,
-                "exact_quote": "Mechanisms\nshould be in place, as appropriate, to ensure that if AI systems risk causing\nundue harm or exhibit undesired behaviour, they can be overridden, repaired,\nand/or decommissioned safely as needed.",
-                "extracted_line": 93,
-                "partial": false,
-                "quote_sha256": "3a8155ac6638eb09e46ac80674e92d86069d85f976cb8cdc84c6e88f0611be42",
-                "start_char": 3192
               },
               {
                 "end_char": 2396,
@@ -1406,19 +1475,154 @@
                 "start_char": 2302
               }
             ],
-            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
-          },
-          {
-            "candidate_count": 0,
-            "criterion_id": "A.4",
-            "locations": [],
-            "passages": [],
-            "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
+            "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
           },
           {
             "candidate_count": 4,
+            "criterion_id": "A.2",
+            "locations": [
+              [
+                6630,
+                6861
+              ],
+              [
+                8729,
+                8982
+              ],
+              [
+                4722,
+                4961
+              ],
+              [
+                1732,
+                2046
+              ]
+            ],
+            "passages": [
+              {
+                "end_char": 6861,
+                "exact_quote": "They should also adopt outcome-based\napproaches that provide flexibility in achieving governance objectives and\nco-operate within and across jurisdictions to promote interoperable governance\nand policy environments, as appropriate.",
+                "extracted_line": 177,
+                "partial": false,
+                "quote_sha256": "c909a3799c7b42ddfe2080ce4663c81dd6415bc6f5ee9ea6099910afffc8e06f",
+                "start_char": 6630
+              },
+              {
+                "end_char": 8982,
+                "exact_quote": "Governments\nshould also encourage the development, and their own use, of internationally\ncomparable indicators to measure AI research, development and deployment, and\ngather the evidence base to assess progress in the implementation of these\nprinciples.",
+                "extracted_line": 235,
+                "partial": false,
+                "quote_sha256": "99dc65fb0afc7f1c8498776218f9531397b128fcc1069d5be70b27a0ae2d1ea2",
+                "start_char": 8729
+              },
+              {
+                "end_char": 4961,
+                "exact_quote": "RECOMMENDS\nthat Adherents\nimplement the following recommendations, consistent with the principles in\nsection 1, in their national policies and international co-operation, with\nspecial attention to small and medium-sized enterprises (SMEs).",
+                "extracted_line": 133,
+                "partial": false,
+                "quote_sha256": "71f857ab5c91e851f33cf62333ca80641f8d8cabd08f97adc4b8b0d6e47d7c6e",
+                "start_char": 4722
+              }
+            ],
+            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
+          },
+          {
+            "candidate_count": 7,
+            "criterion_id": "A.3",
+            "locations": [
+              [
+                4065,
+                4486
+              ],
+              [
+                3192,
+                3397
+              ],
+              [
+                2928,
+                3187
+              ],
+              [
+                6630,
+                6861
+              ],
+              [
+                5880,
+                6045
+              ],
+              [
+                2302,
+                2396
+              ],
+              [
+                1732,
+                2046
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 4637,
+                  "exact_quote": "Risks include those related to harmful\nbias, human rights including safety, security, and privacy, as well as labour\nand intellectual property rights.",
+                  "extracted_line": 125,
+                  "quote_sha256": "f84b26bcd76dcbbda2c83bc61aee5a4cdaae0b5e234c95167e9482d4da1706bd",
+                  "start_char": 4487
+                },
+                "end_char": 4486,
+                "exact_quote": "AI\nactors, should, based on their roles, the context, and their ability to act,\napply a systematic risk management approach to each phase of the AI system\nlifecycle on an ongoing basis and adopt responsible business conduct to address\nrisks related to AI systems, including, as appropriate, via co-operation\nbetween different AI actors, suppliers of AI knowledge and AI resources, AI\nsystem users, and other stakeholders.",
+                "extracted_line": 119,
+                "partial": false,
+                "quote_sha256": "fe4349785c97155e17d357248457bf0aa95e122416464c99829261d04ac78129",
+                "start_char": 4065
+              },
+              {
+                "end_char": 3397,
+                "exact_quote": "Mechanisms\nshould be in place, as appropriate, to ensure that if AI systems risk causing\nundue harm or exhibit undesired behaviour, they can be overridden, repaired,\nand/or decommissioned safely as needed.",
+                "extracted_line": 93,
+                "partial": false,
+                "quote_sha256": "3a8155ac6638eb09e46ac80674e92d86069d85f976cb8cdc84c6e88f0611be42",
+                "start_char": 3192
+              },
+              {
+                "end_char": 3187,
+                "exact_quote": "AI\nsystems should be robust, secure and safe throughout their entire lifecycle so\nthat, in conditions of normal use, foreseeable use or misuse, or other adverse\nconditions, they function appropriately and do not pose unreasonable safety\nand/or security risks.",
+                "extracted_line": 86,
+                "partial": false,
+                "quote_sha256": "a3cead79b34bc85348877a4e8f825cb0a994453cc156f91e2569bf0a99bd2292",
+                "start_char": 2928
+              }
+            ],
+            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
+          },
+          {
+            "candidate_count": 1,
+            "criterion_id": "A.4",
+            "locations": [
+              [
+                8729,
+                8982
+              ]
+            ],
+            "passages": [
+              {
+                "end_char": 8982,
+                "exact_quote": "Governments\nshould also encourage the development, and their own use, of internationally\ncomparable indicators to measure AI research, development and deployment, and\ngather the evidence base to assess progress in the implementation of these\nprinciples.",
+                "extracted_line": 235,
+                "partial": false,
+                "quote_sha256": "99dc65fb0afc7f1c8498776218f9531397b128fcc1069d5be70b27a0ae2d1ea2",
+                "start_char": 8729
+              }
+            ],
+            "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
+          },
+          {
+            "candidate_count": 9,
             "criterion_id": "Q1",
             "locations": [
+              [
+                4487,
+                4637
+              ],
               [
                 1535,
                 1727
@@ -1428,15 +1632,39 @@
                 1534
               ],
               [
-                7444,
-                7763
+                1100,
+                1200
+              ],
+              [
+                1205,
+                1332
               ],
               [
                 5347,
                 5674
+              ],
+              [
+                5013,
+                5342
+              ],
+              [
+                636,
+                1098
+              ],
+              [
+                7444,
+                7763
               ]
             ],
             "passages": [
+              {
+                "end_char": 4637,
+                "exact_quote": "Risks include those related to harmful\nbias, human rights including safety, security, and privacy, as well as labour\nand intellectual property rights.",
+                "extracted_line": 125,
+                "partial": false,
+                "quote_sha256": "f84b26bcd76dcbbda2c83bc61aee5a4cdaae0b5e234c95167e9482d4da1706bd",
+                "start_char": 4487
+              },
               {
                 "end_char": 1727,
                 "exact_quote": "This also includes addressing\nmisinformation and disinformation amplified by AI, while respecting freedom of\nexpression and other rights and freedoms protected by applicable international\nlaw.",
@@ -1459,20 +1687,12 @@
                 "partial": false,
                 "quote_sha256": "d2700531eee0e07fb0436f090b8ec40c20a6480ab4005c6971f6bfa2ffbb70ab",
                 "start_char": 1333
-              },
-              {
-                "end_char": 7763,
-                "exact_quote": "Governments\nshould take steps, including through social dialogue, to ensure a fair\ntransition for workers as AI is deployed, such as through training programmes\nalong the working life, support for those affected by displacement, including\nthrough social protection, and access to new opportunities in the labour\nmarket.",
-                "extracted_line": 199,
-                "partial": false,
-                "quote_sha256": "d9d7fc7a2c48e246e35feca0ade8e61c68e74332e8a1ca15bf0a0cda48b6517d",
-                "start_char": 7444
               }
             ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 7,
+            "candidate_count": 10,
             "criterion_id": "Q2",
             "locations": [
               [
@@ -1480,16 +1700,20 @@
                 4486
               ],
               [
-                7444,
-                7763
-              ],
-              [
                 3773,
                 4060
               ],
               [
-                1732,
-                2046
+                3574,
+                3768
+              ],
+              [
+                5347,
+                5674
+              ],
+              [
+                4722,
+                4961
               ],
               [
                 1100,
@@ -1502,6 +1726,14 @@
               [
                 1333,
                 1534
+              ],
+              [
+                1732,
+                2046
+              ],
+              [
+                7444,
+                7763
               ]
             ],
             "passages": [
@@ -1521,20 +1753,20 @@
                 "start_char": 4065
               },
               {
-                "end_char": 7763,
-                "exact_quote": "Governments\nshould take steps, including through social dialogue, to ensure a fair\ntransition for workers as AI is deployed, such as through training programmes\nalong the working life, support for those affected by displacement, including\nthrough social protection, and access to new opportunities in the labour\nmarket.",
-                "extracted_line": 199,
-                "partial": false,
-                "quote_sha256": "d9d7fc7a2c48e246e35feca0ade8e61c68e74332e8a1ca15bf0a0cda48b6517d",
-                "start_char": 7444
-              },
-              {
                 "end_char": 4060,
                 "exact_quote": "To\nthis end, AI actors should ensure traceability, including in relation to\ndatasets, processes and decisions made during the AI system lifecycle, to\nenable analysis of the AI system’s outputs and responses to inquiry,\nappropriate to the context and consistent with the state of the art.",
                 "extracted_line": 112,
                 "partial": false,
                 "quote_sha256": "3ebf287f21a4bcd85d2f37f74a6c995f0f1e9e44ab5da1b672fd13da0f6dd48f",
                 "start_char": 3773
+              },
+              {
+                "end_char": 3768,
+                "exact_quote": "AI\nactors should be accountable for the proper functioning of AI systems and for\nthe respect of the above principles, based on their roles, the context, and\nconsistent with the state of the art.",
+                "extracted_line": 106,
+                "partial": false,
+                "quote_sha256": "21418e2d4d1f7e236d8686c54a6fa5cc048fb5a3458b0fe571770b82cd5a9ba9",
+                "start_char": 3574
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -1548,12 +1780,12 @@
                 3397
               ],
               [
-                2785,
-                2885
-              ],
-              [
                 5013,
                 5342
+              ],
+              [
+                2785,
+                2885
               ]
             ],
             "passages": [
@@ -1566,31 +1798,59 @@
                 "start_char": 3192
               },
               {
-                "end_char": 2885,
-                "exact_quote": "to\nprovide information that enable those adversely affected by an AI system to\nchallenge its output.",
-                "extracted_line": 79,
-                "partial": false,
-                "quote_sha256": "258ddb282a4da75cd17ddd3ba9567da6fc47301d21a937fbfd5e52671e21443a",
-                "start_char": 2785
-              },
-              {
                 "end_char": 5342,
                 "exact_quote": "Governments\nshould consider long-term public investment, and encourage private investment,\nin research and development and open science, including interdisciplinary\nefforts, to spur innovation in trustworthy AI that focus on challenging\ntechnical issues and on AI-related social, legal and ethical implications and\npolicy issues.",
                 "extracted_line": 142,
                 "partial": false,
                 "quote_sha256": "dfb5c85271fdab15f3b5486b3fe1e692f1a9c9bb05b95df64df4747b2c35b4ec",
                 "start_char": 5013
+              },
+              {
+                "end_char": 2885,
+                "exact_quote": "to\nprovide information that enable those adversely affected by an AI system to\nchallenge its output.",
+                "extracted_line": 79,
+                "partial": false,
+                "quote_sha256": "258ddb282a4da75cd17ddd3ba9567da6fc47301d21a937fbfd5e52671e21443a",
+                "start_char": 2785
               }
             ],
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 9,
             "criterion_id": "G.1",
             "locations": [
               [
                 2086,
                 2174
+              ],
+              [
+                6866,
+                7071
+              ],
+              [
+                5013,
+                5342
+              ],
+              [
+                5347,
+                5674
+              ],
+              [
+                6280,
+                6468
+              ],
+              [
+                7153,
+                7273
+              ],
+              [
+                7768,
+                8066
+              ],
+              [
+                7444,
+                7763
               ],
               [
                 3773,
@@ -1614,19 +1874,27 @@
                 "start_char": 2086
               },
               {
-                "end_char": 4060,
-                "exact_quote": "To\nthis end, AI actors should ensure traceability, including in relation to\ndatasets, processes and decisions made during the AI system lifecycle, to\nenable analysis of the AI system’s outputs and responses to inquiry,\nappropriate to the context and consistent with the state of the art.",
-                "extracted_line": 112,
+                "end_char": 7071,
+                "exact_quote": "Governments\nshould review and adapt, as appropriate, their policy and regulatory frameworks\nand assessment mechanisms as they apply to AI systems to encourage innovation\nand competition for trustworthy AI.",
+                "extracted_line": 183,
                 "partial": false,
-                "quote_sha256": "3ebf287f21a4bcd85d2f37f74a6c995f0f1e9e44ab5da1b672fd13da0f6dd48f",
-                "start_char": 3773
+                "quote_sha256": "0111cd33ee8ecad35810958ad143df43b7dccb2b214fd79973edc056b5eac8d1",
+                "start_char": 6866
+              },
+              {
+                "end_char": 5342,
+                "exact_quote": "Governments\nshould consider long-term public investment, and encourage private investment,\nin research and development and open science, including interdisciplinary\nefforts, to spur innovation in trustworthy AI that focus on challenging\ntechnical issues and on AI-related social, legal and ethical implications and\npolicy issues.",
+                "extracted_line": 142,
+                "partial": false,
+                "quote_sha256": "dfb5c85271fdab15f3b5486b3fe1e692f1a9c9bb05b95df64df4747b2c35b4ec",
+                "start_char": 5013
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -2246,20 +2514,8 @@
             "criterion_id": "A.1",
             "locations": [
               [
-                12363,
-                12449
-              ],
-              [
                 8017,
                 8183
-              ],
-              [
-                8291,
-                8456
-              ],
-              [
-                9839,
-                9901
               ],
               [
                 10147,
@@ -2280,24 +2536,21 @@
               [
                 2622,
                 3394
+              ],
+              [
+                9839,
+                9901
+              ],
+              [
+                12363,
+                12449
+              ],
+              [
+                8291,
+                8456
               ]
             ],
             "passages": [
-              {
-                "context_after": {
-                  "end_char": 12936,
-                  "exact_quote": "| MAP 2:Categorization of the AI system is performed. | MAP 2.1: The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).MAP 2.2: Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented. Documentation provides sufficient information to assist relevant AI actors when making decisions and taking subsequent actions. |",
-                  "extracted_line": 61,
-                  "quote_sha256": "b9a63a27c6c1c763e45705b3c6ab421808128e507d4659905983b8ae7ef604fb",
-                  "start_char": 12450
-                },
-                "end_char": 12449,
-                "exact_quote": "Design decisions take socio-technical implications into account to address AI risks. |",
-                "extracted_line": 60,
-                "partial": false,
-                "quote_sha256": "be3222d8107e2497b0fcc6ee672a5849b9df4bd46027ee98be77b0cd7aec5839",
-                "start_char": 12363
-              },
               {
                 "context_after": {
                   "end_char": 8456,
@@ -2315,37 +2568,174 @@
               },
               {
                 "context_after": {
-                  "end_char": 8778,
-                  "exact_quote": "The information gathered while carrying out the MAP function enables negative risk prevention and informs decisions for processes such as model management, as well as an initial decision about appropriateness or the need for an AI solution. Outcomes in the\nMAP function are the basis for the MEASURE and MANAGE functions.",
-                  "extracted_line": 43,
-                  "quote_sha256": "2ab653493fa0a41e5d2003bc3d06fa59cae148f15dc203fe717699d8ca37460d",
-                  "start_char": 8457
+                  "end_char": 10742,
+                  "exact_quote": "If a decision is made to proceed, organizations should utilize the MEASURE and MANAGE functions along with policies and procedures put into place in the GOVERN function to assist in AI risk management efforts. It is incumbent on Framework users to continue applying the MAP function to AI systems as context, capabilities, risks, benefits, and potential impacts evolve over time.",
+                  "extracted_line": 54,
+                  "quote_sha256": "d797664264b4f20b05380ae24cbab663b8d090bf56c64c51a66831b5de0f4b60",
+                  "start_char": 10363
                 },
-                "end_char": 8456,
-                "exact_quote": "Anticipating, assessing, and otherwise addressing potential sources of negative risk can mitigate this uncertainty and enhance the integrity of the decision process.",
-                "extracted_line": 42,
+                "end_char": 10362,
+                "exact_quote": "After completing the MAP function, Framework users should have sufficient contextual knowledge about AI system impacts to inform an initial go/no-go decision about whether to design, develop, or deploy an AI system.",
+                "extracted_line": 54,
                 "partial": false,
-                "quote_sha256": "d7f8714a11d1bd271c33f87c20e2c6f9c974d85086fff8a1fe0899e3575d3d20",
-                "start_char": 8291
+                "quote_sha256": "591a5d5859c4173d7bf540866b9cb2224a3fdcfb09334a59fc263a8b539b2894",
+                "start_char": 10147
+              },
+              {
+                "context_after": {
+                  "end_char": 5692,
+                  "exact_quote": "| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
+                  "extracted_line": 29,
+                  "quote_sha256": "16f582430420043636b801740fabb508366c37e37dbf75f5144fdddc91eacdb3",
+                  "start_char": 5409
+                },
+                "end_char": 5408,
+                "exact_quote": "| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |",
+                "extracted_line": 28,
+                "partial": false,
+                "quote_sha256": "5b29670d34c6e5fa8138d884a8dff1a611b3945b072c0d8b090b7639a30471aa",
+                "start_char": 4848
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
           },
           {
-            "candidate_count": 4,
+            "candidate_count": 7,
             "criterion_id": "A.2",
             "locations": [
               [
+                4095,
+                4847
+              ],
+              [
+                1784,
+                1873
+              ],
+              [
+                5838,
+                6206
+              ],
+              [
+                6207,
+                6765
+              ],
+              [
+                13354,
+                14321
+              ],
+              [
+                3540,
+                4094
+              ],
+              [
                 7763,
                 8016
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 5692,
+                  "exact_quote": "| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |\n| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
+                  "extracted_line": 28,
+                  "quote_sha256": "15dce67298622483a58c496f44f2ee053993810ce943c6733f291f151038c918",
+                  "start_char": 4848
+                },
+                "end_char": 4847,
+                "exact_quote": "| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |",
+                "extracted_line": 27,
+                "partial": false,
+                "quote_sha256": "a50bb2862d67f986400487645a9df52622a1efec3438a81376703d005b55540c",
+                "start_char": 4095
+              },
+              {
+                "context_after": {
+                  "end_char": 2202,
+                  "exact_quote": "Documentation can enhance transparency, improve human review processes, and bolster accountability in AI system teams.\nAfter putting in place the structures, systems, processes, and teams described in the GOV-\nERN function, organizations should benefit from a purpose-driven culture focused on risk understanding and management.",
+                  "extracted_line": 11,
+                  "quote_sha256": "d447fda0aa143231f5be096e7b94fa3c369e9f0d3cb9ac223e3d729df0831a6e",
+                  "start_char": 1874
+                },
+                "end_char": 1873,
+                "exact_quote": "Management aligns the technical aspects of AI risk management to policies and operations.",
+                "extracted_line": 11,
+                "partial": false,
+                "quote_sha256": "1761c3a5d7e6f13c6185f6e9daac325e0192df12bccbb8d2525a5e7434ce251a",
+                "start_char": 1784
+              },
+              {
+                "context_after": {
+                  "end_char": 7260,
+                  "exact_quote": "| GOVERN 5:Processes are in place for robust engagement with relevant AI actors. | GOVERN 5.1: Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.GOVERN 5.2: Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation. |\n| GOVERN 6: Policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues. | GOVERN 6.1: Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights.GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. |",
+                  "extracted_line": 37,
+                  "quote_sha256": "db8b00f64f8bafa83554d8396e94d19247de615db32ffbeb3109877b7f17eb6f",
+                  "start_char": 6207
+                },
+                "end_char": 6206,
+                "exact_quote": "| that considers and communicates AI risk. | GOVERN 4.2: Organizational teams document the risks and potential impacts of the AI technology they design, develop, deploy, evaluate, and use, and they communicate about the impacts more broadly.GOVERN 4.3: Organizational practices are in place to enable AI testing, identification of incidents, and information sharing. |",
+                "extracted_line": 36,
+                "partial": false,
+                "quote_sha256": "3418b010b64023e93be250591c59294dd6a2226f4d0180b73027741a9454736d",
+                "start_char": 5838
+              }
+            ],
+            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
+          },
+          {
+            "candidate_count": 14,
+            "criterion_id": "A.3",
+            "locations": [
+              [
+                13354,
+                14321
               ],
               [
                 4095,
                 4847
               ],
               [
-                13354,
-                14321
+                11835,
+                12362
+              ],
+              [
+                14322,
+                14835
+              ],
+              [
+                1415,
+                1526
+              ],
+              [
+                1527,
+                1670
+              ],
+              [
+                9215,
+                9432
+              ],
+              [
+                4848,
+                5408
+              ],
+              [
+                12450,
+                12806
+              ],
+              [
+                11242,
+                11834
+              ],
+              [
+                1874,
+                1992
+              ],
+              [
+                8457,
+                8697
+              ],
+              [
+                9839,
+                9901
               ],
               [
                 3540,
@@ -2355,18 +2745,18 @@
             "passages": [
               {
                 "context_after": {
-                  "end_char": 8290,
-                  "exact_quote": "As a result, the best intentions within one dimension of the AI lifecycle can be undermined via interactions with decisions and conditions in other, later activities.\nThis complexity and varying levels of visibility can introduce uncertainty into risk management practices.",
-                  "extracted_line": 41,
-                  "quote_sha256": "9fae5eee49a23c08aeccfe15f6c5a13b5f8449c58f24725b2771f3df6de68edb",
-                  "start_char": 8017
+                  "end_char": 15261,
+                  "exact_quote": "| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |\n| MAP 5: Impacts toindividuals, groups, communities, organizations, and society are characterized. | MAP 5.1: Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. |",
+                  "extracted_line": 70,
+                  "quote_sha256": "15f06e5ee8e834eced5d7db5d1a103bb538d37206ab82c48c3d51371004c8eb9",
+                  "start_char": 14322
                 },
-                "end_char": 8016,
-                "exact_quote": "For example, early decisions in identifying purposes and objectives of an AI system can alter its behavior and capabilities, and the dynamics of deployment setting (such as end users or impacted individuals) can shape the impacts of AI system decisions.",
-                "extracted_line": 41,
+                "end_char": 14321,
+                "exact_quote": "| MAP 3: AIcapabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood. | MAP 3.1: Potential benefits of intended AI system functionality and performance are examined and documented.MAP 3.2: Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.MAP 3.3: Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.MAP 3.4: Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed, and documented.MAP 3.5: Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. |",
+                "extracted_line": 69,
                 "partial": false,
-                "quote_sha256": "a78178bc14704963d19cc34e977114d5f2aa293678886260ffd1fd4a6a2c16b2",
-                "start_char": 7763
+                "quote_sha256": "dd90ceac0a364a9165f28c6c4eaae481d8fe11b3096a04b248b9a6fc3d87a6f5",
+                "start_char": 13354
               },
               {
                 "context_after": {
@@ -2385,25 +2775,25 @@
               },
               {
                 "context_after": {
-                  "end_char": 15261,
-                  "exact_quote": "| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |\n| MAP 5: Impacts toindividuals, groups, communities, organizations, and society are characterized. | MAP 5.1: Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. |",
-                  "extracted_line": 70,
-                  "quote_sha256": "15f06e5ee8e834eced5d7db5d1a103bb538d37206ab82c48c3d51371004c8eb9",
-                  "start_char": 14322
+                  "end_char": 12806,
+                  "exact_quote": "Design decisions take socio-technical implications into account to address AI risks. |\n| MAP 2:Categorization of the AI system is performed. | MAP 2.1: The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).MAP 2.2: Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented.",
+                  "extracted_line": 60,
+                  "quote_sha256": "181e1e29e876851c40f42af284e414b382c97f01769d6d1f01f178a3c977fc61",
+                  "start_char": 12363
                 },
-                "end_char": 14321,
-                "exact_quote": "| MAP 3: AIcapabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood. | MAP 3.1: Potential benefits of intended AI system functionality and performance are examined and documented.MAP 3.2: Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.MAP 3.3: Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.MAP 3.4: Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed, and documented.MAP 3.5: Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. |",
-                "extracted_line": 69,
+                "end_char": 12362,
+                "exact_quote": "Opportunities for interdisciplinary collaboration are prioritized.MAP 1.3: The organization’s mission and relevant goals for AI technology are understood and documented.MAP 1.4: The business value or context of business use has been clearly defined or – in the case of assessing existing AI systems – re-evaluated.MAP 1.5:Organizational risk tolerances are determined and documented.MAP 1.6: System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors.",
+                "extracted_line": 60,
                 "partial": false,
-                "quote_sha256": "dd90ceac0a364a9165f28c6c4eaae481d8fe11b3096a04b248b9a6fc3d87a6f5",
-                "start_char": 13354
+                "quote_sha256": "1ee26889620080c9ea63a256a8aa6f967375f9fa491c1f03d02d598d853aac22",
+                "start_char": 11835
               }
             ],
-            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
+            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
           },
           {
-            "candidate_count": 8,
-            "criterion_id": "A.3",
+            "candidate_count": 5,
+            "criterion_id": "A.4",
             "locations": [
               [
                 13354,
@@ -2414,28 +2804,16 @@
                 5408
               ],
               [
+                12450,
+                12806
+              ],
+              [
                 11835,
                 12362
               ],
               [
                 3540,
                 4094
-              ],
-              [
-                12450,
-                12806
-              ],
-              [
-                11242,
-                11834
-              ],
-              [
-                1874,
-                1992
-              ],
-              [
-                9839,
-                9901
               ]
             ],
             "passages": [
@@ -2471,6 +2849,42 @@
               },
               {
                 "context_after": {
+                  "end_char": 12936,
+                  "exact_quote": "Documentation provides sufficient information to assist relevant AI actors when making decisions and taking subsequent actions. |",
+                  "extracted_line": 61,
+                  "quote_sha256": "7c55b90f6f4727dbcb9913142cdb6281ce2767ba2ec74a82de20c781b96b729d",
+                  "start_char": 12807
+                },
+                "end_char": 12806,
+                "exact_quote": "| MAP 2:Categorization of the AI system is performed. | MAP 2.1: The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).MAP 2.2: Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented.",
+                "extracted_line": 61,
+                "partial": false,
+                "quote_sha256": "fe30a87de3dfb24d079ffd9cf0afd983b81b01151f174355423176ab63b7f439",
+                "start_char": 12450
+              }
+            ],
+            "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
+          },
+          {
+            "candidate_count": 3,
+            "criterion_id": "Q1",
+            "locations": [
+              [
+                11835,
+                12362
+              ],
+              [
+                14322,
+                14835
+              ],
+              [
+                11242,
+                11834
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
                   "end_char": 12806,
                   "exact_quote": "Design decisions take socio-technical implications into account to address AI risks. |\n| MAP 2:Categorization of the AI system is performed. | MAP 2.1: The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).MAP 2.2: Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented.",
                   "extracted_line": 60,
@@ -2483,25 +2897,71 @@
                 "partial": false,
                 "quote_sha256": "1ee26889620080c9ea63a256a8aa6f967375f9fa491c1f03d02d598d853aac22",
                 "start_char": 11835
+              },
+              {
+                "context_after": {
+                  "end_char": 15261,
+                  "exact_quote": "| MAP 5: Impacts toindividuals, groups, communities, organizations, and society are characterized. | MAP 5.1: Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. |",
+                  "extracted_line": 71,
+                  "quote_sha256": "36052fc08eead6621324c9a9060c4fd482460aaa36a22de929c97b854bbc6ed1",
+                  "start_char": 14836
+                },
+                "end_char": 14835,
+                "exact_quote": "| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |",
+                "extracted_line": 70,
+                "partial": false,
+                "quote_sha256": "436b18fa448ee8442c00a4a2f15cc80f6e6192e33c5d96ec3e39c2da9f07d9ff",
+                "start_char": 14322
+              },
+              {
+                "context_after": {
+                  "end_char": 12449,
+                  "exact_quote": "Opportunities for interdisciplinary collaboration are prioritized.MAP 1.3: The organization’s mission and relevant goals for AI technology are understood and documented.MAP 1.4: The business value or context of business use has been clearly defined or – in the case of assessing existing AI systems – re-evaluated.MAP 1.5:Organizational risk tolerances are determined and documented.MAP 1.6: System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors. Design decisions take socio-technical implications into account to address AI risks. |",
+                  "extracted_line": 60,
+                  "quote_sha256": "5858b9557c3d3bca2f23f6479814fa8f970dbf0250f99f22f3f858121f815180",
+                  "start_char": 11835
+                },
+                "end_char": 11834,
+                "exact_quote": "Considerations include: the specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes, uses, and risks across the development or product AI lifecycle; and related TEVV and system metrics.MAP 1.2: Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented.",
+                "extracted_line": 60,
+                "partial": false,
+                "quote_sha256": "87afeda361f2f03b885efef61757310142615bfa486be47e00b3a7db15d29a78",
+                "start_char": 11242
               }
             ],
-            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
+            "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 3,
-            "criterion_id": "A.4",
+            "candidate_count": 7,
+            "criterion_id": "Q2",
             "locations": [
               [
                 13354,
                 14321
               ],
               [
-                12450,
-                12806
+                6207,
+                6765
               ],
               [
-                3540,
-                4094
+                11835,
+                12362
+              ],
+              [
+                7350,
+                7459
+              ],
+              [
+                12807,
+                12936
+              ],
+              [
+                11242,
+                11834
+              ],
+              [
+                13079,
+                13353
               ]
             ],
             "passages": [
@@ -2522,101 +2982,18 @@
               },
               {
                 "context_after": {
-                  "end_char": 12936,
-                  "exact_quote": "Documentation provides sufficient information to assist relevant AI actors when making decisions and taking subsequent actions. |",
-                  "extracted_line": 61,
-                  "quote_sha256": "7c55b90f6f4727dbcb9913142cdb6281ce2767ba2ec74a82de20c781b96b729d",
-                  "start_char": 12807
+                  "end_char": 7260,
+                  "exact_quote": "| GOVERN 6: Policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues. | GOVERN 6.1: Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights.GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. |",
+                  "extracted_line": 38,
+                  "quote_sha256": "a4137fcc48027202c1448017e2dcfcb9b58b213bc5bff939bdafe07ffc051333",
+                  "start_char": 6766
                 },
-                "end_char": 12806,
-                "exact_quote": "| MAP 2:Categorization of the AI system is performed. | MAP 2.1: The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).MAP 2.2: Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented.",
-                "extracted_line": 61,
+                "end_char": 6765,
+                "exact_quote": "| GOVERN 5:Processes are in place for robust engagement with relevant AI actors. | GOVERN 5.1: Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.GOVERN 5.2: Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation. |",
+                "extracted_line": 37,
                 "partial": false,
-                "quote_sha256": "fe30a87de3dfb24d079ffd9cf0afd983b81b01151f174355423176ab63b7f439",
-                "start_char": 12450
-              },
-              {
-                "context_after": {
-                  "end_char": 5408,
-                  "exact_quote": "| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |",
-                  "extracted_line": 27,
-                  "quote_sha256": "ec17d7f49423c2dd08a2dae83c46a2b88ffa0108b589181e2601374bcef5790f",
-                  "start_char": 4095
-                },
-                "end_char": 4094,
-                "exact_quote": "|  | GOVERN 1.5: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |",
-                "extracted_line": 26,
-                "partial": false,
-                "quote_sha256": "c4124756eed17519d4020e25ecd6ebd07351eaf03bbe0d49ef482233772e50bc",
-                "start_char": 3540
-              }
-            ],
-            "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
-          },
-          {
-            "candidate_count": 1,
-            "criterion_id": "Q1",
-            "locations": [
-              [
-                11242,
-                11834
-              ]
-            ],
-            "passages": [
-              {
-                "context_after": {
-                  "end_char": 12449,
-                  "exact_quote": "Opportunities for interdisciplinary collaboration are prioritized.MAP 1.3: The organization’s mission and relevant goals for AI technology are understood and documented.MAP 1.4: The business value or context of business use has been clearly defined or – in the case of assessing existing AI systems – re-evaluated.MAP 1.5:Organizational risk tolerances are determined and documented.MAP 1.6: System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors. Design decisions take socio-technical implications into account to address AI risks. |",
-                  "extracted_line": 60,
-                  "quote_sha256": "5858b9557c3d3bca2f23f6479814fa8f970dbf0250f99f22f3f858121f815180",
-                  "start_char": 11835
-                },
-                "end_char": 11834,
-                "exact_quote": "Considerations include: the specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes, uses, and risks across the development or product AI lifecycle; and related TEVV and system metrics.MAP 1.2: Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented.",
-                "extracted_line": 60,
-                "partial": false,
-                "quote_sha256": "87afeda361f2f03b885efef61757310142615bfa486be47e00b3a7db15d29a78",
-                "start_char": 11242
-              }
-            ],
-            "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
-          },
-          {
-            "candidate_count": 4,
-            "criterion_id": "Q2",
-            "locations": [
-              [
-                13079,
-                13353
-              ],
-              [
-                11835,
-                12362
-              ],
-              [
-                6207,
-                6765
-              ],
-              [
-                11242,
-                11834
-              ]
-            ],
-            "passages": [
-              {
-                "context_after": {
-                  "end_char": 14835,
-                  "exact_quote": "| MAP 3: AIcapabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood. | MAP 3.1: Potential benefits of intended AI system functionality and performance are examined and documented.MAP 3.2: Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.MAP 3.3: Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.MAP 3.4: Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed, and documented.MAP 3.5: Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. |\n| MAP 4: Risks and benefits are mapped for all components of the AI systemincluding third-party software and data. | MAP 4.1: Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.MAP 4.2: Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented. |",
-                  "extracted_line": 69,
-                  "quote_sha256": "9ada63ce1846e1f73055be0fbf3e02cd87c64d7fd53a5fe44851c5bdd41bc034",
-                  "start_char": 13354
-                },
-                "end_char": 13353,
-                "exact_quote": "|  | MAP 2.3: Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation. |",
-                "extracted_line": 68,
-                "partial": false,
-                "quote_sha256": "0b5e321b9de69cbf91faac5eca23764d17ad4d1e2d7d1b80f870399bbb87953c",
-                "start_char": 13079
+                "quote_sha256": "42bc8cd3fd45de593022c5cd1ab8f537d964a1de96fcce821294f403f84f0c9c",
+                "start_char": 6207
               },
               {
                 "context_after": {
@@ -2632,21 +3009,6 @@
                 "partial": false,
                 "quote_sha256": "1ee26889620080c9ea63a256a8aa6f967375f9fa491c1f03d02d598d853aac22",
                 "start_char": 11835
-              },
-              {
-                "context_after": {
-                  "end_char": 7260,
-                  "exact_quote": "| GOVERN 6: Policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues. | GOVERN 6.1: Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights.GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. |",
-                  "extracted_line": 38,
-                  "quote_sha256": "a4137fcc48027202c1448017e2dcfcb9b58b213bc5bff939bdafe07ffc051333",
-                  "start_char": 6766
-                },
-                "end_char": 6765,
-                "exact_quote": "| GOVERN 5:Processes are in place for robust engagement with relevant AI actors. | GOVERN 5.1: Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.GOVERN 5.2: Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation. |",
-                "extracted_line": 37,
-                "partial": false,
-                "quote_sha256": "42bc8cd3fd45de593022c5cd1ab8f537d964a1de96fcce821294f403f84f0c9c",
-                "start_char": 6207
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -2687,6 +3049,93 @@
                 "partial": false,
                 "quote_sha256": "c4124756eed17519d4020e25ecd6ebd07351eaf03bbe0d49ef482233772e50bc",
                 "start_char": 3540
+              }
+            ],
+            "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
+          },
+          {
+            "candidate_count": 12,
+            "criterion_id": "G.1",
+            "locations": [
+              [
+                3540,
+                4094
+              ],
+              [
+                1527,
+                1670
+              ],
+              [
+                10363,
+                10572
+              ],
+              [
+                2203,
+                2363
+              ],
+              [
+                15404,
+                15607
+              ],
+              [
+                6207,
+                6765
+              ],
+              [
+                4848,
+                5408
+              ],
+              [
+                4095,
+                4847
+              ],
+              [
+                2622,
+                3394
+              ],
+              [
+                1874,
+                1992
+              ],
+              [
+                1254,
+                1414
+              ],
+              [
+                12807,
+                12936
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 5408,
+                  "exact_quote": "| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |",
+                  "extracted_line": 27,
+                  "quote_sha256": "ec17d7f49423c2dd08a2dae83c46a2b88ffa0108b589181e2601374bcef5790f",
+                  "start_char": 4095
+                },
+                "end_char": 4094,
+                "exact_quote": "|  | GOVERN 1.5: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |",
+                "extracted_line": 26,
+                "partial": false,
+                "quote_sha256": "c4124756eed17519d4020e25ecd6ebd07351eaf03bbe0d49ef482233772e50bc",
+                "start_char": 3540
+              },
+              {
+                "context_after": {
+                  "end_char": 1873,
+                  "exact_quote": "Senior leadership sets the tone for risk management within an organization, and with it, organizational culture. Management aligns the technical aspects of AI risk management to policies and operations.",
+                  "extracted_line": 11,
+                  "quote_sha256": "53a314347639acdb57edd2eb55dd9316fbbf51bf256b5c22547769538974b432",
+                  "start_char": 1671
+                },
+                "end_char": 1670,
+                "exact_quote": "Governing authorities can determine the overarching policies that direct an organization’s mission, goals, values, culture, and risk tolerance.",
+                "extracted_line": 11,
+                "partial": false,
+                "quote_sha256": "4c0665ba3f4700bf46f933a8ff42905bde9811e23623ffd057594aa9110cbb9c",
+                "start_char": 1527
               },
               {
                 "context_after": {
@@ -2702,95 +3151,13 @@
                 "partial": false,
                 "quote_sha256": "ee7316a7014d6c10ca76121bc12fcbbe133f36acdd332b956090427ad078ab7a",
                 "start_char": 10363
-              },
-              {
-                "context_after": {
-                  "end_char": 5692,
-                  "exact_quote": "| GOVERN 4:Organizational teams are committed to a culture | GOVERN 4.1: Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize potential negative impacts. |",
-                  "extracted_line": 29,
-                  "quote_sha256": "16f582430420043636b801740fabb508366c37e37dbf75f5144fdddc91eacdb3",
-                  "start_char": 5409
-                },
-                "end_char": 5408,
-                "exact_quote": "| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).GOVERN 3.2: Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems. |",
-                "extracted_line": 28,
-                "partial": false,
-                "quote_sha256": "5b29670d34c6e5fa8138d884a8dff1a611b3945b072c0d8b090b7639a30471aa",
-                "start_char": 4848
-              }
-            ],
-            "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
-          },
-          {
-            "candidate_count": 5,
-            "criterion_id": "G.1",
-            "locations": [
-              [
-                1874,
-                1992
-              ],
-              [
-                1254,
-                1414
-              ],
-              [
-                12807,
-                12936
-              ],
-              [
-                3540,
-                4094
-              ],
-              [
-                2622,
-                3394
-              ]
-            ],
-            "passages": [
-              {
-                "context_after": {
-                  "end_char": 2363,
-                  "exact_quote": "After putting in place the structures, systems, processes, and teams described in the GOV-\nERN function, organizations should benefit from a purpose-driven culture focused on risk understanding and management. It is incumbent on Framework users to continue to execute the GOVERN function as knowledge, cultures, and needs or expectations from AI actors evolve over time.",
-                  "extracted_line": 12,
-                  "quote_sha256": "589a4ff9e46ab93e87fc23e8172ea5905d8c6fbb0d3dc2bbc91b50dda3cbb4cd",
-                  "start_char": 1993
-                },
-                "end_char": 1992,
-                "exact_quote": "Documentation can enhance transparency, improve human review processes, and bolster accountability in AI system teams.",
-                "extracted_line": 11,
-                "partial": false,
-                "quote_sha256": "60315703c576c546551ec0bfb877ba3963b87265b588a9b86259f568a46c8ece",
-                "start_char": 1874
-              },
-              {
-                "context_after": {
-                  "end_char": 1670,
-                  "exact_quote": "Strong governance can drive and enhance internal practices and norms to facilitate organizational risk culture. Governing authorities can determine the overarching policies that direct an organization’s mission, goals, values, culture, and risk tolerance.",
-                  "extracted_line": 11,
-                  "quote_sha256": "f27e280ed97bbecbf08f77fe79e2a3469ca319e15573af31a9d99860972659be",
-                  "start_char": 1415
-                },
-                "end_char": 1414,
-                "exact_quote": "Attention to governance is a continual and intrinsic requirement for effective AI risk management over an AI system’s lifespan and the organization’s hierarchy.",
-                "extracted_line": 10,
-                "partial": false,
-                "quote_sha256": "9e65db612edb38a7bd592ae9f18a7c8c92bc3f0931103f29b9d18163c158a82f",
-                "start_char": 1254
-              },
-              {
-                "end_char": 12936,
-                "exact_quote": "Documentation provides sufficient information to assist relevant AI actors when making decisions and taking subsequent actions. |",
-                "extracted_line": 61,
-                "partial": false,
-                "quote_sha256": "7c55b90f6f4727dbcb9913142cdb6281ce2767ba2ec74a82de20c781b96b729d",
-                "start_char": 12807
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -3411,6 +3778,135 @@
             "criterion_id": "A.2",
             "locations": [
               [
+                1564,
+                2753
+              ],
+              [
+                12366,
+                13384
+              ],
+              [
+                10506,
+                10933
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 2841,
+                  "exact_quote": "HR or payroll systems). In these cases while elements within DTAC may still apply (e.g.",
+                  "extracted_line": 14,
+                  "quote_sha256": "83931f3d2400c058eab2ea84facd7925b995e2f70ef44c7422bb4e3228b4c5ef",
+                  "start_char": 2754
+                },
+                "end_char": 2753,
+                "exact_quote": "| medical devices classed as software or AI as a medical device, or software designed to work alongside a medical devicesoftware, apps or wearable devices used to help people manage their own health or well-being, or designed to work alongside devices to do so | software or apps designed to help deliver, manage, or administrate the provision of care by the health and care system that might influence the care an individual receives: e.g. appointment scheduling or management of digital referrals.Software designed to release staff time, reduce costs or improve efficiency: e.g. or example systems for managing utilisation of facilities such as bed management. | DTAC is not intended to be used to assess onboard software (e.g. firmware) or software embedded in hardware devices, such as in vitro diagnostic (IVD) medical devices (e.g., laboratory equipment) and medical devices used for imaging, diagnosis and treatment (e.g., CT scanners, ECG equipment, radiotherapy equipment).DTAC is also not intended to be applied to products used to support the delivery of care and operation of the health and care system but which are not marketed specifically for a health or care context (e.g.",
+                "extracted_line": 14,
+                "partial": false,
+                "quote_sha256": "9960c74ace2824ce5418556d3c5c385ac4fe3cb87231b6e45797f8af395a7179",
+                "start_char": 1564
+              },
+              {
+                "context_after": {
+                  "end_char": 13788,
+                  "exact_quote": "All foreseeable hazards should be identified, and the risk of such hazards should be reduced to acceptable levels.A summary should also be provided to the assessor of identified hazards that the manufacturer has been unable to mitigate to as low as it is reasonably practicable. It should also clearly identify the hazards which will require user or commissioner action to reach acceptable mitigation. |",
+                  "extracted_line": 44,
+                  "quote_sha256": "f049d6becf11e04e6511c8be75f68ecaa057a23593425608a147a61447c69150",
+                  "start_char": 13385
+                },
+                "end_char": 13384,
+                "exact_quote": "It should provide the reader with a summary of all the relevant knowledge that has been acquired relating to the clinical risks associated with the product at that point in the life cycle:A clear and concise record of the process that has been applied to determine the clinical safety of the productA summary of the outcomes of the assessment procedures appliedA clear listing of any residual clinical risks that have been identified and the related operational constraints and limitations that are applicableA clear listing of any hazards and associated clinical risks that have been transferred, together with any declared risk control measures, that are to be addressed as part of the clinical risk management process in the organisation where the product is being deployedA listing of outstanding test issues / defects associated with the product which may have a clinical safety impact.The Hazard Log should record and communicate the on-going identification and resolution of hazards associated with the product.",
+                "extracted_line": 44,
+                "partial": false,
+                "quote_sha256": "3cfce26952ff15073012edc3ea2a5342ba41501a1df50f307b6e58f02695a44d",
+                "start_char": 12366
+              }
+            ],
+            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
+          },
+          {
+            "candidate_count": 6,
+            "criterion_id": "A.3",
+            "locations": [
+              [
+                13789,
+                14390
+              ],
+              [
+                5347,
+                5652
+              ],
+              [
+                10506,
+                10933
+              ],
+              [
+                4204,
+                4434
+              ],
+              [
+                8374,
+                8601
+              ],
+              [
+                12106,
+                12365
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 14950,
+                  "exact_quote": "The requirements of the role are summarised above; with full details of expected responsibilities and competencies found in the DCB0129 documentation and implementation guidance. Training by a suitable provider remains a strongly recommended way of meeting these requirements. | To pass, the manufacturer must have a named CSO, which may be provided through an outsourced arrangement.They must be a suitably qualified and experienced clinician and hold a current registration with an appropriate professional body relevant to their training and experience. |",
+                  "extracted_line": 45,
+                  "quote_sha256": "b4ed3e7b0b6535af2d3f4fc4379fc652ccef181487a9ee3e6b4ff14bdad31e9a",
+                  "start_char": 14392
+                },
+                "end_char": 14390,
+                "exact_quote": "| C1.2.5 | Please provide the name of your Clinical Safety Officer (CSO), their profession and registration details | Free Text | The CSO must:Be a suitably qualified and experienced clinicianHold a current registration with an appropriate professional body relevant to their training and experienceBe knowledgeable in risk management and its application to clinical domainsHave sufficient responsibility to be able to ensure processes defined in DCB0129 are followedTo note: the requirement for the Clinical Safety Officer to have undergone NHS training specific to DTAC v1.0 is no longer applicable.",
+                "extracted_line": 45,
+                "partial": false,
+                "quote_sha256": "58ae34331684552ad14519d748503766d5c873f1b53181be811d0c1cbd22f0bb",
+                "start_char": 13789
+              },
+              {
+                "context_after": {
+                  "end_char": 5774,
+                  "exact_quote": "Health and care organisations should ensure that all questions in this section of DTAC is assessed by the same personnel.",
+                  "extracted_line": 32,
+                  "quote_sha256": "4669774a5bde5f5d11979549de70ab2713272d8c4251769bfe114de1c033efb6",
+                  "start_char": 5653
+                },
+                "end_char": 5652,
+                "exact_quote": "Health and care organisations must do so in accordance with the requirements and obligations set out in the standard, which includes that personnel involved have the knowledge, experience and competences appropriate to undertaking the clinical risk management, such as a qualified Clinical Safety Officer.",
+                "extracted_line": 32,
+                "partial": false,
+                "quote_sha256": "479cce7d92c2b2fca18929bb58804baf969d7a55ed50c961c1bb08dbdc5160af",
+                "start_char": 5347
+              },
+              {
+                "context_after": {
+                  "end_char": 11437,
+                  "exact_quote": "A Test Summary section that demonstrates that the product has been appropriately (Functionally & Non-functionally) testedA summary of any perceived Test Issues (Defects) The clear identification of hazards which will require user or commissioner action to reach acceptable mitigation (for example, training and business process change)The hazard log can be appended at the end of this document. Example Clinical Safety Case Report and Hazard Log templates can be downloaded from the NHS England website.",
+                  "extracted_line": 44,
+                  "quote_sha256": "abc3641fe7d04c1a672ea48fd3e7871cc89783bfc135b5e3a9c57505b3a76dda",
+                  "start_char": 10934
+                },
+                "end_char": 10933,
+                "exact_quote": "| C1.2.4 | Please supply your Clinical Safety Case Report and Hazard Log | Provided | Not provided | Specifically, your DTAC submission should include:A definition of the scope of your assessmentA summary of your approach to clinical risk management and the activities you followed A summary of the hazard assessment undertaken, including identified risks, their evaluation and mitigation strategies considered and implemented.",
+                "extracted_line": 44,
+                "partial": false,
+                "quote_sha256": "ce24101424ad915a096af648f0ee2956fc754af4ef07a7993dc06273f8f4c75a",
+                "start_char": 10506
+              }
+            ],
+            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
+          },
+          {
+            "candidate_count": 8,
+            "criterion_id": "A.4",
+            "locations": [
+              [
                 10506,
                 10933
               ],
@@ -3419,8 +3915,28 @@
                 2753
               ],
               [
-                12366,
-                13384
+                13789,
+                14390
+              ],
+              [
+                4204,
+                4434
+              ],
+              [
+                8374,
+                8601
+              ],
+              [
+                12106,
+                12365
+              ],
+              [
+                3680,
+                3796
+              ],
+              [
+                10934,
+                11328
               ]
             ],
             "passages": [
@@ -3456,46 +3972,6 @@
               },
               {
                 "context_after": {
-                  "end_char": 13788,
-                  "exact_quote": "All foreseeable hazards should be identified, and the risk of such hazards should be reduced to acceptable levels.A summary should also be provided to the assessor of identified hazards that the manufacturer has been unable to mitigate to as low as it is reasonably practicable. It should also clearly identify the hazards which will require user or commissioner action to reach acceptable mitigation. |",
-                  "extracted_line": 44,
-                  "quote_sha256": "f049d6becf11e04e6511c8be75f68ecaa057a23593425608a147a61447c69150",
-                  "start_char": 13385
-                },
-                "end_char": 13384,
-                "exact_quote": "It should provide the reader with a summary of all the relevant knowledge that has been acquired relating to the clinical risks associated with the product at that point in the life cycle:A clear and concise record of the process that has been applied to determine the clinical safety of the productA summary of the outcomes of the assessment procedures appliedA clear listing of any residual clinical risks that have been identified and the related operational constraints and limitations that are applicableA clear listing of any hazards and associated clinical risks that have been transferred, together with any declared risk control measures, that are to be addressed as part of the clinical risk management process in the organisation where the product is being deployedA listing of outstanding test issues / defects associated with the product which may have a clinical safety impact.The Hazard Log should record and communicate the on-going identification and resolution of hazards associated with the product.",
-                "extracted_line": 44,
-                "partial": false,
-                "quote_sha256": "3cfce26952ff15073012edc3ea2a5342ba41501a1df50f307b6e58f02695a44d",
-                "start_char": 12366
-              }
-            ],
-            "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
-          },
-          {
-            "candidate_count": 4,
-            "criterion_id": "A.3",
-            "locations": [
-              [
-                13789,
-                14390
-              ],
-              [
-                4204,
-                4434
-              ],
-              [
-                12106,
-                12365
-              ],
-              [
-                8374,
-                8601
-              ]
-            ],
-            "passages": [
-              {
-                "context_after": {
                   "end_char": 14950,
                   "exact_quote": "The requirements of the role are summarised above; with full details of expected responsibilities and competencies found in the DCB0129 documentation and implementation guidance. Training by a suitable provider remains a strongly recommended way of meeting these requirements. | To pass, the manufacturer must have a named CSO, which may be provided through an outsourced arrangement.They must be a suitably qualified and experienced clinician and hold a current registration with an appropriate professional body relevant to their training and experience. |",
                   "extracted_line": 45,
@@ -3508,96 +3984,6 @@
                 "partial": false,
                 "quote_sha256": "58ae34331684552ad14519d748503766d5c873f1b53181be811d0c1cbd22f0bb",
                 "start_char": 13789
-              },
-              {
-                "end_char": 4434,
-                "exact_quote": "A Health IT system is defined as “product used to provide electronic information for health and social care purposes” meaning it can “influence, support or manage real time or near real time direct care of patients/service users”.",
-                "extracted_line": 28,
-                "partial": false,
-                "quote_sha256": "66b7242de205ace339f23b1e0ddb49e3be39e87636b5cf07022207b66fd7b118",
-                "start_char": 4204
-              },
-              {
-                "context_after": {
-                  "end_char": 13663,
-                  "exact_quote": "It should provide the reader with a summary of all the relevant knowledge that has been acquired relating to the clinical risks associated with the product at that point in the life cycle:A clear and concise record of the process that has been applied to determine the clinical safety of the productA summary of the outcomes of the assessment procedures appliedA clear listing of any residual clinical risks that have been identified and the related operational constraints and limitations that are applicableA clear listing of any hazards and associated clinical risks that have been transferred, together with any declared risk control measures, that are to be addressed as part of the clinical risk management process in the organisation where the product is being deployedA listing of outstanding test issues / defects associated with the product which may have a clinical safety impact.The Hazard Log should record and communicate the on-going identification and resolution of hazards associated with the product. All foreseeable hazards should be identified, and the risk of such hazards should be reduced to acceptable levels.A summary should also be provided to the assessor of identified hazards that the manufacturer has been unable to mitigate to as low as it is reasonably practicable.",
-                  "extracted_line": 44,
-                  "quote_sha256": "34a6a7b442623462e44e97feae6eb76765be86d73310778e041f2b931af3727d",
-                  "start_char": 12366
-                },
-                "end_char": 12365,
-                "exact_quote": "The Clinical Safety Case Report should present the arguments and supporting evidence that provides a compelling, comprehensible and valid case that a system is safe for a given application in a given environment at the defined point in the products lifecycle.",
-                "extracted_line": 44,
-                "partial": false,
-                "quote_sha256": "41dbf73ff4eebb9d6f19985ea3e3a7091865a14c073dd7cb69aa5e8ea749389e",
-                "start_char": 12106
-              }
-            ],
-            "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
-          },
-          {
-            "candidate_count": 5,
-            "criterion_id": "A.4",
-            "locations": [
-              [
-                3680,
-                3796
-              ],
-              [
-                4204,
-                4434
-              ],
-              [
-                8374,
-                8601
-              ],
-              [
-                12106,
-                12365
-              ],
-              [
-                10934,
-                11328
-              ]
-            ],
-            "passages": [
-              {
-                "context_after": {
-                  "end_char": 3927,
-                  "exact_quote": "Section D details the key Usability and Accessibility principles and provides a scored element to inform choices between products.",
-                  "extracted_line": 20,
-                  "quote_sha256": "68478458a93b62c84b82789d2d162a08116b36b271bea3eca61d3a7a591432ab",
-                  "start_char": 3797
-                },
-                "end_char": 3796,
-                "exact_quote": "The core assessment criteria are defined in section C1-C4, and products must meet these criteria to pass assessment.",
-                "extracted_line": 20,
-                "partial": false,
-                "quote_sha256": "e39a3965be64b16c2f7d4a6ff795e73b49064ca6d9bba36022cfb1ecf6864bd3",
-                "start_char": 3680
-              },
-              {
-                "end_char": 4434,
-                "exact_quote": "A Health IT system is defined as “product used to provide electronic information for health and social care purposes” meaning it can “influence, support or manage real time or near real time direct care of patients/service users”.",
-                "extracted_line": 28,
-                "partial": false,
-                "quote_sha256": "66b7242de205ace339f23b1e0ddb49e3be39e87636b5cf07022207b66fd7b118",
-                "start_char": 4204
-              },
-              {
-                "context_after": {
-                  "end_char": 9369,
-                  "exact_quote": "Further guidance on applicability can be found on NHS England’s website.If you have answered Yes, you may skip question C1.2.1 and proceed to C1.2.2If you have answered No, please provide a justification in C1.2.1. You may then skip the following questions and proceed to question C2. |  |\n| C1.2.1 | Please provide a justification for why your product does not fall in scope of DCB0129 | Free Text | Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement. |  |",
-                  "extracted_line": 40,
-                  "quote_sha256": "1f56f0d1c6039ddb2af02ff5cdc4ae014cbc4d5e6d4ee4e3a7ffde3cf24dce5a",
-                  "start_char": 8602
-                },
-                "end_char": 8601,
-                "exact_quote": "A Health IT system is defined as product used to provide electronic information for health and social care purposes, meaning it may influence, support or manage real time or near real time direct care of patients/service users.",
-                "extracted_line": 40,
-                "partial": false,
-                "quote_sha256": "9166f3746df5b0d47dcb96063717c49a7806d0839cfa8f23098b2dd360c6fd38",
-                "start_char": 8374
               }
             ],
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
@@ -3610,48 +3996,96 @@
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 12,
             "criterion_id": "Q2",
             "locations": [
+              [
+                4865,
+                5035
+              ],
+              [
+                797,
+                921
+              ],
+              [
+                2778,
+                2841
+              ],
+              [
+                9370,
+                9560
+              ],
               [
                 5037,
                 5165
               ],
               [
-                9370,
-                9560
+                395,
+                588
+              ],
+              [
+                1017,
+                1314
+              ],
+              [
+                7276,
+                7977
+              ],
+              [
+                589,
+                795
+              ],
+              [
+                12106,
+                12365
+              ],
+              [
+                1564,
+                2753
+              ],
+              [
+                8892,
+                9369
               ]
             ],
             "passages": [
               {
-                "context_after": {
-                  "end_char": 5652,
-                  "exact_quote": "It is a requirement of the standard (2.5.1) that prior to deploying Health IT systems the organisation must ensure that the manufacturer and Health IT system complies with DCB0129. Health and care organisations must do so in accordance with the requirements and obligations set out in the standard, which includes that personnel involved have the knowledge, experience and competences appropriate to undertaking the clinical risk management, such as a qualified Clinical Safety Officer.",
-                  "extracted_line": 32,
-                  "quote_sha256": "321f3d30f9dcd2d6bc8ab5fdc4351d0ce6268ab8c2c7ea6cf2bb84547cc7fc4c",
-                  "start_char": 5166
-                },
-                "end_char": 5165,
-                "exact_quote": "Health and care organisations should note that he  standard applies to organisations in which the health IT is deployed or used.",
-                "extracted_line": 32,
+                "end_char": 5035,
+                "exact_quote": "If a manufacturer considers that the C1 Clinical Safety is not applicable to the product being assessed, rationale must be submitted detailing why DCB0129 does not apply.",
+                "extracted_line": 30,
                 "partial": false,
-                "quote_sha256": "0a1aa1ad49b5f60cddc060c5700de443862f9ed69958a81bdb705c17e58416c2",
-                "start_char": 5037
+                "quote_sha256": "b629be1af6cc688c2f05f35985e438f2c5d348ab967686bf363efab741678003",
+                "start_char": 4865
               },
               {
                 "context_after": {
-                  "end_char": 10362,
-                  "exact_quote": "If your software product is placed on the market as part of a system including hardware components, please provide DCB0129 documentation for the whole Health IT system, including hardware elements. | To pass, the manufacturer is required to confirm that they have undertaken Clinical Risk Management activities in compliance with DCB0129. |\n| C1.2.3 | Please detail your clinical risk management system | Provided | Not provided | DCB0129 sets out the activities that must and should be undertaken for Health IT systems.An example clinical risk management system template can be downloaded from the NHS England website. | To pass, the manufacturer must demonstrate that a clinical risk management system, compliant with DCB 0129, is in place and that it was adhered to throughout product development.",
-                  "extracted_line": 42,
-                  "quote_sha256": "4ab414a65aaae652a1536b74d9ff7c1e6dfb492e75d2c215c1256b87ca133311",
-                  "start_char": 9562
+                  "end_char": 1015,
+                  "exact_quote": "DTAC gives confidence to healthcare professionals and patients that products are safe to use.",
+                  "extracted_line": 7,
+                  "quote_sha256": "fdc102214f723fbfa568574cd967eb62e4f3c61a2296f3b210f7b3ef5fbf82d4",
+                  "start_char": 922
                 },
-                "end_char": 9560,
-                "exact_quote": "| C1.2.2 | Have you undertaken Clinical Risk Management activities for this product which comply with DCB0129? | Yes | No | The DCB0129 standard applies to manufacturers of Health IT system.",
-                "extracted_line": 42,
+                "end_char": 921,
+                "exact_quote": "DTAC brings clarity and consistency to the assurance process, which reduces burden on industry and healthcare organisations.",
+                "extracted_line": 7,
                 "partial": false,
-                "quote_sha256": "3738856c227d4ba1d72ace5c743c3a7eb34a65ed8f5c62eea5f78582d110f9bc",
-                "start_char": 9370
+                "quote_sha256": "017c491d4c5abbb4533ce57e3f23ddf5b8d3433621e56daf192590c285b89062",
+                "start_char": 797
+              },
+              {
+                "context_after": {
+                  "end_char": 2914,
+                  "exact_quote": "DSPT), but DTAC as a whole is not an appropriate assessment framework. |",
+                  "extracted_line": 14,
+                  "quote_sha256": "40d809c2a96ced66ff04287fd6dfbd08d88a3a47bb438b99a12b62bc2cf202d6",
+                  "start_char": 2842
+                },
+                "end_char": 2841,
+                "exact_quote": "In these cases while elements within DTAC may still apply (e.g.",
+                "extracted_line": 14,
+                "partial": false,
+                "quote_sha256": "4c2faaf224242bae0a02f6e39b456fe5f3683f8fb24f674a58522e8c44a4f32a",
+                "start_char": 2778
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -3714,7 +4148,7 @@
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -4302,16 +4736,16 @@
             "criterion_id": "A.1",
             "locations": [
               [
-                2016,
-                2162
-              ],
-              [
                 2799,
                 2982
               ],
               [
                 1483,
                 1682
+              ],
+              [
+                1683,
+                1797
               ],
               [
                 0,
@@ -4322,19 +4756,11 @@
                 1481
               ],
               [
-                1683,
-                1797
+                2016,
+                2162
               ]
             ],
             "passages": [
-              {
-                "end_char": 2162,
-                "exact_quote": "Providers shall supply\nmeaningful information about the system's capabilities, limitations, and the\ndegree of accuracy and reliability of outputs.",
-                "extracted_line": 34,
-                "partial": false,
-                "quote_sha256": "8f367338d4f04783e59a969b52086f8905ad63a8b50470b11678c217c108b077",
-                "start_char": 2016
-              },
               {
                 "context_after": {
                   "end_char": 3145,
@@ -4364,6 +4790,14 @@
                 "partial": false,
                 "quote_sha256": "1e90f3a010e910a4f2cd1de429985c46b8b10c4a976c0c098490e06a41297ffd",
                 "start_char": 1483
+              },
+              {
+                "end_char": 1797,
+                "exact_quote": "An appropriate type and degree of\ntransparency shall be ensured, in view of the intended purpose of the AI system.",
+                "extracted_line": 29,
+                "partial": false,
+                "quote_sha256": "1853dea7139779669b494530b78a56646148a8a19344769be6d4a2b48f75ca1c",
+                "start_char": 1683
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
@@ -4402,7 +4836,7 @@
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
           },
           {
-            "candidate_count": 7,
+            "candidate_count": 10,
             "criterion_id": "A.3",
             "locations": [
               [
@@ -4414,6 +4848,22 @@
                 2431
               ],
               [
+                1799,
+                2015
+              ],
+              [
+                295,
+                829
+              ],
+              [
+                1483,
+                1682
+              ],
+              [
+                831,
+                985
+              ],
+              [
                 0,
                 85
               ],
@@ -4422,16 +4872,12 @@
                 2797
               ],
               [
-                1799,
-                2015
+                2016,
+                2162
               ],
               [
                 2164,
                 2192
-              ],
-              [
-                2016,
-                2162
               ]
             ],
             "passages": [
@@ -4459,12 +4905,19 @@
                 "start_char": 2194
               },
               {
-                "end_char": 85,
-                "exact_quote": "EU AI Act (Regulation 2024/1689) — Risk Management, Transparency, and Human Oversight",
-                "extracted_line": 1,
+                "context_after": {
+                  "end_char": 2162,
+                  "exact_quote": "Providers shall supply\nmeaningful information about the system's capabilities, limitations, and the\ndegree of accuracy and reliability of outputs.",
+                  "extracted_line": 34,
+                  "quote_sha256": "8f367338d4f04783e59a969b52086f8905ad63a8b50470b11678c217c108b077",
+                  "start_char": 2016
+                },
+                "end_char": 2015,
+                "exact_quote": "2. Deployers shall have sufficient information about the system to ensure its use\nremains within the scope of its intended purpose and does not put at risk the\nhealth, safety or fundamental rights of natural persons.",
+                "extracted_line": 32,
                 "partial": false,
-                "quote_sha256": "f118007a6a2c7231caeab82dca49cc0029a1787f566a027152c1324ef41531d7",
-                "start_char": 0
+                "quote_sha256": "a413c31cfbd6dd91b38189a6bfd2894bc9cfee5c938e58ef8bcc7a64770ecf3d",
+                "start_char": 1799
               }
             ],
             "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
@@ -4474,23 +4927,15 @@
             "criterion_id": "A.4",
             "locations": [
               [
-                2983,
-                3145
-              ],
-              [
                 295,
                 829
+              ],
+              [
+                2983,
+                3145
               ]
             ],
             "passages": [
-              {
-                "end_char": 3145,
-                "exact_quote": "Post-market monitoring shall be carried out by providers\nto collect and review relevant data on the performance of high-risk AI systems\nthroughout their lifetime.",
-                "extracted_line": 52,
-                "partial": false,
-                "quote_sha256": "91479ffefc59c191aa0dac45aef393215b3387080577e3c227361d5067d5f6b0",
-                "start_char": 2983
-              },
               {
                 "end_char": 829,
                 "exact_quote": "The risk management system shall consist of a continuous iterative\nprocess comprising: (a) identification and analysis of known and reasonably\nforeseeable risks to health, safety or fundamental rights when the system is used\nin accordance with its intended purpose; (b) estimation and evaluation of risks\narising from reasonably foreseeable misuse; (c) adoption of appropriate and\ntargeted risk management measures designed to address identified risks in\nproportion to the degree of risk posed to health, safety or fundamental rights.",
@@ -4503,12 +4948,24 @@
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 4,
             "criterion_id": "Q1",
             "locations": [
               [
                 2433,
                 2797
+              ],
+              [
+                1799,
+                2015
+              ],
+              [
+                295,
+                829
+              ],
+              [
+                2194,
+                2431
               ]
             ],
             "passages": [
@@ -4519,17 +4976,48 @@
                 "partial": false,
                 "quote_sha256": "e26aec83c99d06668e95813400008ff10d26e15d151bf9448d05a1ce4e1dbf68",
                 "start_char": 2433
+              },
+              {
+                "context_after": {
+                  "end_char": 2162,
+                  "exact_quote": "Providers shall supply\nmeaningful information about the system's capabilities, limitations, and the\ndegree of accuracy and reliability of outputs.",
+                  "extracted_line": 34,
+                  "quote_sha256": "8f367338d4f04783e59a969b52086f8905ad63a8b50470b11678c217c108b077",
+                  "start_char": 2016
+                },
+                "end_char": 2015,
+                "exact_quote": "2. Deployers shall have sufficient information about the system to ensure its use\nremains within the scope of its intended purpose and does not put at risk the\nhealth, safety or fundamental rights of natural persons.",
+                "extracted_line": 32,
+                "partial": false,
+                "quote_sha256": "a413c31cfbd6dd91b38189a6bfd2894bc9cfee5c938e58ef8bcc7a64770ecf3d",
+                "start_char": 1799
+              },
+              {
+                "end_char": 829,
+                "exact_quote": "The risk management system shall consist of a continuous iterative\nprocess comprising: (a) identification and analysis of known and reasonably\nforeseeable risks to health, safety or fundamental rights when the system is used\nin accordance with its intended purpose; (b) estimation and evaluation of risks\narising from reasonably foreseeable misuse; (c) adoption of appropriate and\ntargeted risk management measures designed to address identified risks in\nproportion to the degree of risk posed to health, safety or fundamental rights.",
+                "extracted_line": 7,
+                "partial": false,
+                "quote_sha256": "6319bc90f9b93f2e29249b8ab4f1ea7857d54d1ca4e225e9ef48b2f257c3ecc0",
+                "start_char": 295
               }
             ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 3,
             "criterion_id": "Q2",
             "locations": [
               [
                 831,
                 985
+              ],
+              [
+                2433,
+                2797
+              ],
+              [
+                295,
+                829
               ]
             ],
             "passages": [
@@ -4547,6 +5035,22 @@
                 "partial": false,
                 "quote_sha256": "c329d8de8875b40d6a1fbcce0c6c1b0e3241809b9f66e255608ef5024d19e0cb",
                 "start_char": 831
+              },
+              {
+                "end_char": 2797,
+                "exact_quote": "2. Human oversight shall aim to prevent or minimise the risks to health, safety\nor fundamental rights that may emerge when a high-risk AI system is used in\naccordance with its intended purpose or under conditions of reasonably foreseeable\nmisuse, in particular where such risks persist notwithstanding the application of\nother requirements set out in this Chapter.",
+                "extracted_line": 44,
+                "partial": false,
+                "quote_sha256": "e26aec83c99d06668e95813400008ff10d26e15d151bf9448d05a1ce4e1dbf68",
+                "start_char": 2433
+              },
+              {
+                "end_char": 829,
+                "exact_quote": "The risk management system shall consist of a continuous iterative\nprocess comprising: (a) identification and analysis of known and reasonably\nforeseeable risks to health, safety or fundamental rights when the system is used\nin accordance with its intended purpose; (b) estimation and evaluation of risks\narising from reasonably foreseeable misuse; (c) adoption of appropriate and\ntargeted risk management measures designed to address identified risks in\nproportion to the degree of risk posed to health, safety or fundamental rights.",
+                "extracted_line": 7,
+                "partial": false,
+                "quote_sha256": "6319bc90f9b93f2e29249b8ab4f1ea7857d54d1ca4e225e9ef48b2f257c3ecc0",
+                "start_char": 295
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -4581,7 +5085,7 @@
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -5208,23 +5712,15 @@
             "criterion_id": "A.1",
             "locations": [
               [
-                366,
-                564
-              ],
-              [
                 1478,
                 1632
+              ],
+              [
+                366,
+                564
               ]
             ],
             "passages": [
-              {
-                "end_char": 564,
-                "exact_quote": "GOVERN 1.1: Policies, processes, procedures, and practices across the organisation\nrelated to the mapping, measuring, and managing of AI risks are in place,\ntransparent, and implemented effectively.",
-                "extracted_line": 10,
-                "partial": false,
-                "quote_sha256": "fd740e612ffa0ac1fa5e3b91fe7519164fa1c6959f74897e62f20fc30ad14c69",
-                "start_char": 366
-              },
               {
                 "context_after": {
                   "end_char": 1745,
@@ -5239,6 +5735,14 @@
                 "partial": false,
                 "quote_sha256": "ae46c22a8c72815bbb425106806368e94bb7916032e8a7caa34d073ea62cf956",
                 "start_char": 1478
+              },
+              {
+                "end_char": 564,
+                "exact_quote": "GOVERN 1.1: Policies, processes, procedures, and practices across the organisation\nrelated to the mapping, measuring, and managing of AI risks are in place,\ntransparent, and implemented effectively.",
+                "extracted_line": 10,
+                "partial": false,
+                "quote_sha256": "fd740e612ffa0ac1fa5e3b91fe7519164fa1c6959f74897e62f20fc30ad14c69",
+                "start_char": 366
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
@@ -5265,12 +5769,20 @@
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 4,
             "criterion_id": "A.3",
             "locations": [
               [
                 2153,
                 2252
+              ],
+              [
+                566,
+                752
+              ],
+              [
+                83,
+                236
               ],
               [
                 932,
@@ -5287,20 +5799,39 @@
                 "start_char": 2153
               },
               {
-                "end_char": 1033,
-                "exact_quote": "This includes intended uses, known limitations, technical\nspecifications, and deployment environment.",
-                "extracted_line": 20,
+                "end_char": 752,
+                "exact_quote": "GOVERN 1.2: Accountability, criteria, and processes exist so that appropriate teams\nand individuals are empowered, responsible, and trained for mapping, measuring,\nand managing AI risks.",
+                "extracted_line": 14,
                 "partial": false,
-                "quote_sha256": "4c306d80ba500a263dc00432603e2d2cb46a5b36035757a569c1bac6844dd612",
-                "start_char": 932
+                "quote_sha256": "ac59bc3fa37f50181c3669317e8eec6cbee629ab7567dcb72e591c355d00ca83",
+                "start_char": 566
+              },
+              {
+                "context_after": {
+                  "end_char": 364,
+                  "exact_quote": "Policies, processes, and cultural practices are in place to achieve responsible\nAI risk management throughout the AI lifecycle.",
+                  "extracted_line": 7,
+                  "quote_sha256": "5a47c91176aac0ee8e8fffc7a292b865ea7c7de15f2d413163ffc6f081f0f694",
+                  "start_char": 237
+                },
+                "end_char": 236,
+                "exact_quote": "The GOVERN function cultivates and implements organisational practices where\naccountability for AI risk outcomes is distributed across appropriate roles.",
+                "extracted_line": 5,
+                "partial": false,
+                "quote_sha256": "dfe5bb5f80f4b4c6bcffe0177fb4e2e59c7139252ffe15b8eb768b1cfdb8d934",
+                "start_char": 83
               }
             ],
             "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 2,
             "criterion_id": "A.4",
             "locations": [
+              [
+                754,
+                931
+              ],
               [
                 1633,
                 1745
@@ -5308,12 +5839,19 @@
             ],
             "passages": [
               {
-                "end_char": 1745,
-                "exact_quote": "Mechanisms for independent oversight of AI systems are in place to review\nperformance and ensure accountability.",
-                "extracted_line": 35,
+                "context_after": {
+                  "end_char": 1033,
+                  "exact_quote": "This includes intended uses, known limitations, technical\nspecifications, and deployment environment.",
+                  "extracted_line": 20,
+                  "quote_sha256": "4c306d80ba500a263dc00432603e2d2cb46a5b36035757a569c1bac6844dd612",
+                  "start_char": 932
+                },
+                "end_char": 931,
+                "exact_quote": "GOVERN 2.1: Organisational teams that develop, deploy, evaluate, and assess AI\nsystems document the context in which the AI system will be used as a basis for\nidentifying risks.",
+                "extracted_line": 18,
                 "partial": false,
-                "quote_sha256": "6687df6b9db6469f8136316e665ed42a4f042e8ea79e7a91b5e890026ab5e046",
-                "start_char": 1633
+                "quote_sha256": "b497f1c92aa40d03db6a2ef83b72df86c6ee0477ca6c57e5d409937192f5f50b",
+                "start_char": 754
               }
             ],
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
@@ -5326,10 +5864,31 @@
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 0,
+            "candidate_count": 1,
             "criterion_id": "Q2",
-            "locations": [],
-            "passages": [],
+            "locations": [
+              [
+                1877,
+                1953
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 2036,
+                  "exact_quote": "Records of risk assessment\ndecisions are maintained for audit and review purposes.",
+                  "extracted_line": 40,
+                  "quote_sha256": "d674987f6798635c287f5ed04917cb122e245153a382098d288c60559db2ce40",
+                  "start_char": 1954
+                },
+                "end_char": 1953,
+                "exact_quote": "Stakeholder consultations are\nconsidered and documented for affected groups.",
+                "extracted_line": 39,
+                "partial": false,
+                "quote_sha256": "29cf46917abe63c661342b292ec5706e3b6da96b27da67986e505a3d79668e1a",
+                "start_char": 1877
+              }
+            ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
           },
           {
@@ -5340,12 +5899,16 @@
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 3,
             "criterion_id": "G.1",
             "locations": [
               [
                 1954,
                 2036
+              ],
+              [
+                366,
+                564
               ],
               [
                 1633,
@@ -5362,6 +5925,14 @@
                 "start_char": 1954
               },
               {
+                "end_char": 564,
+                "exact_quote": "GOVERN 1.1: Policies, processes, procedures, and practices across the organisation\nrelated to the mapping, measuring, and managing of AI risks are in place,\ntransparent, and implemented effectively.",
+                "extracted_line": 10,
+                "partial": false,
+                "quote_sha256": "fd740e612ffa0ac1fa5e3b91fe7519164fa1c6959f74897e62f20fc30ad14c69",
+                "start_char": 366
+              },
+              {
                 "end_char": 1745,
                 "exact_quote": "Mechanisms for independent oversight of AI systems are in place to review\nperformance and ensure accountability.",
                 "extracted_line": 35,
@@ -5374,7 +5945,7 @@
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -6001,10 +6572,24 @@
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
           },
           {
-            "candidate_count": 0,
+            "candidate_count": 1,
             "criterion_id": "A.2",
-            "locations": [],
-            "passages": [],
+            "locations": [
+              [
+                803,
+                969
+              ]
+            ],
+            "passages": [
+              {
+                "end_char": 969,
+                "exact_quote": "AI actors should\nimplement mechanisms and safeguards, including capacity for human determination,\nappropriate to the context and consistent with the state of the art.",
+                "extracted_line": 15,
+                "partial": false,
+                "quote_sha256": "ed04f56ed35de3c3899177fad0dc57f024f0b0bf050d0365b05e1620dce1d328",
+                "start_char": 803
+              }
+            ],
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
           },
           {
@@ -6022,12 +6607,16 @@
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 3,
+            "candidate_count": 4,
             "criterion_id": "Q1",
             "locations": [
               [
                 613,
                 802
+              ],
+              [
+                463,
+                612
               ],
               [
                 121,
@@ -6055,38 +6644,46 @@
                 "start_char": 613
               },
               {
+                "context_after": {
+                  "end_char": 969,
+                  "exact_quote": "These include freedom, dignity and autonomy,\nprivacy and data protection, non-discrimination and equality, diversity, fairness,\nsocial justice, and internationally recognised labour rights. AI actors should\nimplement mechanisms and safeguards, including capacity for human determination,\nappropriate to the context and consistent with the state of the art.",
+                  "extracted_line": 13,
+                  "quote_sha256": "1c1a06af6b4236fb528c96e902ebf50cecbdbb96c929136d30ced370dc6b5cdc",
+                  "start_char": 613
+                },
+                "end_char": 612,
+                "exact_quote": "2. Human-centred values and fairness\nAI actors should respect the rule of law, human rights and democratic values\nthroughout the AI system lifecycle.",
+                "extracted_line": 11,
+                "partial": false,
+                "quote_sha256": "7af8cc98039ccd51b60742b8ae59af22079cd58f46325b6f1a733850a9ac77b6",
+                "start_char": 463
+              },
+              {
                 "end_char": 461,
                 "exact_quote": "1. Inclusive growth, sustainable development and well-being\nStakeholders should proactively engage in responsible stewardship of trustworthy\nAI in pursuit of beneficial outcomes for people and the planet, while decreasing\ninequalities and protecting natural environments, including by augmenting human\ncapabilities and enhancing creativity.",
                 "extracted_line": 5,
                 "partial": false,
                 "quote_sha256": "3b6709a44cbbcdbe4bbc7fd9722ea86b6cf7652266c0800bd6ea440d3490433c",
                 "start_char": 121
-              },
-              {
-                "context_after": {
-                  "end_char": 1742,
-                  "exact_quote": "AI actors should ensure traceability in relation to\ndatasets, processes and decisions made during the AI system lifecycle to enable\nanalysis of outputs and accountability for decisions.",
-                  "extracted_line": 29,
-                  "quote_sha256": "1e266163e5e8262774a7f084cf65586426ff2d55201d4563ffd9565fada0cf02",
-                  "start_char": 1557
-                },
-                "end_char": 1556,
-                "exact_quote": "4. Robustness, security and safety\nAI systems should be technically robust and developed and run in ways that\nminimise and where possible prevent unsafe outcomes, including unintended or\nunexpected applications.",
-                "extracted_line": 26,
-                "partial": false,
-                "quote_sha256": "da8f38a6f3a6be2da7e8c3f3e42b0dafb126252e576376e18676c91590370db4",
-                "start_char": 1345
               }
             ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 3,
+            "candidate_count": 5,
             "criterion_id": "Q2",
             "locations": [
               [
                 803,
                 969
+              ],
+              [
+                1095,
+                1343
+              ],
+              [
+                1744,
+                1942
               ],
               [
                 463,
@@ -6107,34 +6704,27 @@
                 "start_char": 803
               },
               {
-                "context_after": {
-                  "end_char": 969,
-                  "exact_quote": "These include freedom, dignity and autonomy,\nprivacy and data protection, non-discrimination and equality, diversity, fairness,\nsocial justice, and internationally recognised labour rights. AI actors should\nimplement mechanisms and safeguards, including capacity for human determination,\nappropriate to the context and consistent with the state of the art.",
-                  "extracted_line": 13,
-                  "quote_sha256": "1c1a06af6b4236fb528c96e902ebf50cecbdbb96c929136d30ced370dc6b5cdc",
-                  "start_char": 613
-                },
-                "end_char": 612,
-                "exact_quote": "2. Human-centred values and fairness\nAI actors should respect the rule of law, human rights and democratic values\nthroughout the AI system lifecycle.",
-                "extracted_line": 11,
+                "end_char": 1343,
+                "exact_quote": "This includes providing meaningful information to enable those adversely\naffected by an AI system to understand and challenge its outcome based on plain\nand intelligible information about the factors and logic that served as a basis\nfor a decision.",
+                "extracted_line": 21,
                 "partial": false,
-                "quote_sha256": "7af8cc98039ccd51b60742b8ae59af22079cd58f46325b6f1a733850a9ac77b6",
-                "start_char": 463
+                "quote_sha256": "3c2c01820ce5eacc5f27624b481445df24145bd34fc4b9f57f3da8a48545bcff",
+                "start_char": 1095
               },
               {
                 "context_after": {
-                  "end_char": 969,
-                  "exact_quote": "AI actors should\nimplement mechanisms and safeguards, including capacity for human determination,\nappropriate to the context and consistent with the state of the art.",
-                  "extracted_line": 15,
-                  "quote_sha256": "ed04f56ed35de3c3899177fad0dc57f024f0b0bf050d0365b05e1620dce1d328",
-                  "start_char": 803
+                  "end_char": 2152,
+                  "exact_quote": "Mechanisms should ensure responsibility and redress for\nAI systems and their outcomes. Those adversely affected should have access to\neffective remedies and the ability to contest decisions made by or with AI.",
+                  "extracted_line": 36,
+                  "quote_sha256": "f9ed37fb18f30443c345a7c35d519a7e2a9cbc1604a70eb689abe812ee7f7f1c",
+                  "start_char": 1943
                 },
-                "end_char": 802,
-                "exact_quote": "These include freedom, dignity and autonomy,\nprivacy and data protection, non-discrimination and equality, diversity, fairness,\nsocial justice, and internationally recognised labour rights.",
-                "extracted_line": 13,
+                "end_char": 1942,
+                "exact_quote": "5. Accountability\nAI actors should be accountable for the proper functioning of AI systems and for\nthe respect of the above principles, based on their roles and consistent with\nthe state of the art.",
+                "extracted_line": 33,
                 "partial": false,
-                "quote_sha256": "deb5c9ff2c64852d4999df317dc4096182f316814781c81a752e10ba99c6fe4b",
-                "start_char": 613
+                "quote_sha256": "0a9e8b839fef7ab38d267c479d8778b1305cf7b8afb903dfc7193d830ef93e07",
+                "start_char": 1744
               }
             ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
@@ -6200,16 +6790,16 @@
                 1094
               ],
               [
+                1095,
+                1343
+              ],
+              [
                 2030,
                 2152
               ],
               [
                 1557,
                 1742
-              ],
-              [
-                1095,
-                1343
               ]
             ],
             "passages": [
@@ -6229,27 +6819,19 @@
                 "start_char": 971
               },
               {
-                "end_char": 2152,
-                "exact_quote": "Those adversely affected should have access to\neffective remedies and the ability to contest decisions made by or with AI.",
-                "extracted_line": 37,
+                "end_char": 1343,
+                "exact_quote": "This includes providing meaningful information to enable those adversely\naffected by an AI system to understand and challenge its outcome based on plain\nand intelligible information about the factors and logic that served as a basis\nfor a decision.",
+                "extracted_line": 21,
                 "partial": false,
-                "quote_sha256": "9ecd23f293863f34752223dea3d013c1df6acd9cc17275d9c2d787cebafa65b6",
-                "start_char": 2030
-              },
-              {
-                "end_char": 1742,
-                "exact_quote": "AI actors should ensure traceability in relation to\ndatasets, processes and decisions made during the AI system lifecycle to enable\nanalysis of outputs and accountability for decisions.",
-                "extracted_line": 29,
-                "partial": false,
-                "quote_sha256": "1e266163e5e8262774a7f084cf65586426ff2d55201d4563ffd9565fada0cf02",
-                "start_char": 1557
+                "quote_sha256": "3c2c01820ce5eacc5f27624b481445df24145bd34fc4b9f57f3da8a48545bcff",
+                "start_char": 1095
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -6851,14 +7433,6 @@
                 "partial": false,
                 "quote_sha256": "72236c8607c3a934022f91688d4a189a51d783c659d6a7a6672ae9e51e2a1299",
                 "start_char": 631
-              },
-              {
-                "end_char": 1377,
-                "exact_quote": "Where AI systems produce consequential\ndecisions, agencies shall establish mechanisms for review, correction, and redress\nfor affected individuals.",
-                "extracted_line": 25,
-                "partial": false,
-                "quote_sha256": "26c6446d0edb709720f21351adb848c3cfba129637b0129cb6aa415d061b6f8e",
-                "start_char": 1230
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
@@ -6891,21 +7465,6 @@
                 "partial": false,
                 "quote_sha256": "e659330205a74e6a87b7f32996187bde207743a03014d6b72d2398620b562440",
                 "start_char": 153
-              },
-              {
-                "context_after": {
-                  "end_char": 1746,
-                  "exact_quote": "No deployment\nshall sever the linkage between a worker's legal obligations and their\ncorresponding rights.",
-                  "extracted_line": 33,
-                  "quote_sha256": "73a960fd619ed970d38214ab52b55abf65b92d96cc303bfcc3b155cc2b3c623f",
-                  "start_char": 1640
-                },
-                "end_char": 1639,
-                "exact_quote": "Agencies shall ensure that AI deployment in workplaces preserves fundamental\nprotections for workers, maintaining the connection between obligations imposed on\nworkers and the protections those obligations are intended to serve.",
-                "extracted_line": 31,
-                "partial": false,
-                "quote_sha256": "65aada09c57d4bb030f7969fae0a82cb1847b11214fecb7a955d998442491710",
-                "start_char": 1411
               }
             ],
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
@@ -6932,24 +7491,85 @@
             "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
           },
           {
-            "candidate_count": 0,
+            "candidate_count": 1,
             "criterion_id": "A.4",
-            "locations": [],
-            "passages": [],
+            "locations": [
+              [
+                1230,
+                1377
+              ]
+            ],
+            "passages": [
+              {
+                "end_char": 1377,
+                "exact_quote": "Where AI systems produce consequential\ndecisions, agencies shall establish mechanisms for review, correction, and redress\nfor affected individuals.",
+                "extracted_line": 25,
+                "partial": false,
+                "quote_sha256": "26c6446d0edb709720f21351adb848c3cfba129637b0129cb6aa415d061b6f8e",
+                "start_char": 1230
+              }
+            ],
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 0,
+            "candidate_count": 2,
             "criterion_id": "Q1",
-            "locations": [],
-            "passages": [],
+            "locations": [
+              [
+                153,
+                434
+              ],
+              [
+                933,
+                1070
+              ]
+            ],
+            "passages": [
+              {
+                "context_after": {
+                  "end_char": 572,
+                  "exact_quote": "Safety standards shall be proportionate\nto the level of risk posed, with higher-risk applications subject to more\nstringent requirements.",
+                  "extracted_line": 9,
+                  "quote_sha256": "c0d2553f5fbc3cce0c0760a4235a23f9e2a12556d3c10748349c3481b81e83dc",
+                  "start_char": 435
+                },
+                "end_char": 434,
+                "exact_quote": "The Secretary of Commerce shall engage with industry, civil society, and other\nstakeholders to develop guidelines, standards, methodologies, and related tools\nfor AI safety and security, including for the evaluation of AI systems' alignment\nwith democratic values and human rights.",
+                "extracted_line": 6,
+                "partial": false,
+                "quote_sha256": "e659330205a74e6a87b7f32996187bde207743a03014d6b72d2398620b562440",
+                "start_char": 153
+              },
+              {
+                "end_char": 1070,
+                "exact_quote": "Agencies shall ensure that\nAI deployment maintains appropriate human oversight and does not abrogate the\nrights or welfare of the public.",
+                "extracted_line": 18,
+                "partial": false,
+                "quote_sha256": "028287023229aa52e7fc22338a6e1148bc5af7b03bbe5f2151646388226bca6a",
+                "start_char": 933
+              }
+            ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
           },
           {
-            "candidate_count": 0,
+            "candidate_count": 1,
             "criterion_id": "Q2",
-            "locations": [],
-            "passages": [],
+            "locations": [
+              [
+                435,
+                572
+              ]
+            ],
+            "passages": [
+              {
+                "end_char": 572,
+                "exact_quote": "Safety standards shall be proportionate\nto the level of risk posed, with higher-risk applications subject to more\nstringent requirements.",
+                "extracted_line": 9,
+                "partial": false,
+                "quote_sha256": "c0d2553f5fbc3cce0c0760a4235a23f9e2a12556d3c10748349c3481b81e83dc",
+                "start_char": 435
+              }
+            ],
             "question": "How are burdens on smaller organisations assessed, and are exceptions justified consistently for comparable actors?"
           },
           {
@@ -6974,9 +7594,13 @@
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 2,
             "criterion_id": "G.1",
             "locations": [
+              [
+                631,
+                861
+              ],
               [
                 1230,
                 1377
@@ -6984,19 +7608,26 @@
             ],
             "passages": [
               {
-                "end_char": 1377,
-                "exact_quote": "Where AI systems produce consequential\ndecisions, agencies shall establish mechanisms for review, correction, and redress\nfor affected individuals.",
-                "extracted_line": 25,
+                "context_after": {
+                  "end_char": 1070,
+                  "exact_quote": "Accountability\nfor all Federal agencies for their AI use is paramount. Agencies shall ensure that\nAI deployment maintains appropriate human oversight and does not abrogate the\nrights or welfare of the public.",
+                  "extracted_line": 17,
+                  "quote_sha256": "7a951de10a024fcd31a293fe24a4bc3407a168c6989fb28e160c403dceb9b7e1",
+                  "start_char": 862
+                },
+                "end_char": 861,
+                "exact_quote": "Federal agencies using AI in high-stakes decisions affecting members of the public\nshall design systems to provide meaningful explanations of their outputs and to\nsupport oversight by affected individuals and government officials.",
+                "extracted_line": 15,
                 "partial": false,
-                "quote_sha256": "26c6446d0edb709720f21351adb848c3cfba129637b0129cb6aa415d061b6f8e",
-                "start_char": 1230
+                "quote_sha256": "72236c8607c3a934022f91688d4a189a51d783c659d6a7a6672ae9e51e2a1299",
+                "start_char": 631
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -7623,6 +8254,10 @@
             "criterion_id": "A.1",
             "locations": [
               [
+                2417,
+                2571
+              ],
+              [
                 211,
                 371
               ],
@@ -7631,15 +8266,19 @@
                 1767
               ],
               [
-                2417,
-                2571
-              ],
-              [
                 2014,
                 2139
               ]
             ],
             "passages": [
+              {
+                "end_char": 2571,
+                "exact_quote": "4.3 Providers shall disclose the AI system's material limitations to deploying\nclinicians, including known performance gaps in specific patient subgroups.",
+                "extracted_line": 51,
+                "partial": false,
+                "quote_sha256": "bb1db6205baeacc9ca3f4b08d4413ae9120b826864fb3b74726fafe3354b5c09",
+                "start_char": 2417
+              },
               {
                 "context_after": {
                   "end_char": 473,
@@ -7662,14 +8301,6 @@
                 "partial": false,
                 "quote_sha256": "8031ab219bb2baf21e104355d48e8b32a657db24930d1103a76a4c39f436694c",
                 "start_char": 1558
-              },
-              {
-                "end_char": 2571,
-                "exact_quote": "4.3 Providers shall disclose the AI system's material limitations to deploying\nclinicians, including known performance gaps in specific patient subgroups.",
-                "extracted_line": 51,
-                "partial": false,
-                "quote_sha256": "bb1db6205baeacc9ca3f4b08d4413ae9120b826864fb3b74726fafe3354b5c09",
-                "start_char": 2417
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
@@ -7755,16 +8386,16 @@
                 1556
               ],
               [
-                2244,
-                2351
-              ],
-              [
                 2417,
                 2571
               ],
               [
                 2982,
                 3155
+              ],
+              [
+                2244,
+                2351
               ]
             ],
             "passages": [
@@ -7796,9 +8427,17 @@
             "question": "Who can control, stop or override the system, approve its use and escalate risks to a responsible officer?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 3,
             "criterion_id": "A.4",
             "locations": [
+              [
+                766,
+                885
+              ],
+              [
+                633,
+                764
+              ],
               [
                 1769,
                 1976
@@ -7806,26 +8445,60 @@
             ],
             "passages": [
               {
-                "end_char": 1976,
-                "exact_quote": "3.3 Post-market surveillance: Trusts shall conduct quarterly performance monitoring\nof deployed AI systems, including review of override rates, adverse events, and\nequity metrics across patient demographics.",
-                "extracted_line": 37,
+                "context_after": {
+                  "end_char": 997,
+                  "exact_quote": "Technical documentation shall be updated\nfollowing any material change to the system or its deployment context.",
+                  "extracted_line": 19,
+                  "quote_sha256": "64b54be96985f78fa2330f96d9382a4cc5e18d8dd351a724f652a42954e291e7",
+                  "start_char": 886
+                },
+                "end_char": 885,
+                "exact_quote": "2.2 Providers shall maintain technical documentation of validation methodology,\ndatasets used, and performance metrics.",
+                "extracted_line": 18,
                 "partial": false,
-                "quote_sha256": "83e56d0f93808a6c23b58c246cc960cf8997bd3ee05b556eeaf382451a0b74e3",
-                "start_char": 1769
+                "quote_sha256": "f2b4514229dd819031e5b33bd3fb60bac0456267b1dcc8645402a43d93b62d57",
+                "start_char": 766
+              },
+              {
+                "end_char": 764,
+                "exact_quote": "Validation studies shall demonstrate\nclinical accuracy, sensitivity, and specificity appropriate to the intended\nclinical use case.",
+                "extracted_line": 14,
+                "partial": false,
+                "quote_sha256": "f21f0259c1f4bc4856dca5e6f4a5dd106ae79e75ac59bb7754efd324f31e29c2",
+                "start_char": 633
               }
             ],
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 1,
+            "candidate_count": 2,
             "criterion_id": "Q1",
             "locations": [
+              [
+                2244,
+                2351
+              ],
               [
                 2352,
                 2415
               ]
             ],
             "passages": [
+              {
+                "context_after": {
+                  "end_char": 2415,
+                  "exact_quote": "This right shall not be subject to conditions\nor prerequisites.",
+                  "extracted_line": 48,
+                  "quote_sha256": "8e419e4aeb9d84cbba7afd51c73de2afd1e597ce85663ff06bea780315450f81",
+                  "start_char": 2352
+                },
+                "end_char": 2351,
+                "exact_quote": "4.2 Patients have the right to request a human clinician review of any\nAI-assisted clinical recommendation.",
+                "extracted_line": 47,
+                "partial": false,
+                "quote_sha256": "78fe0be024bc19ecfa57f8d09ca16db5407023c01f860a4f8400e5b37ba0c45f",
+                "start_char": 2244
+              },
               {
                 "end_char": 2415,
                 "exact_quote": "This right shall not be subject to conditions\nor prerequisites.",
@@ -7873,16 +8546,20 @@
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 3,
+            "candidate_count": 4,
             "criterion_id": "G.1",
             "locations": [
+              [
+                1342,
+                1407
+              ],
               [
                 0,
                 75
               ],
               [
-                1342,
-                1407
+                99,
+                210
               ],
               [
                 999,
@@ -7890,14 +8567,6 @@
               ]
             ],
             "passages": [
-              {
-                "end_char": 75,
-                "exact_quote": "NHS England — Governance Framework for AI-Enabled Clinical Decision Support",
-                "extracted_line": 1,
-                "partial": false,
-                "quote_sha256": "9d8a0dc98a7d580832937994e5bff6be26105e9ea5e20e579614c16886766bfe",
-                "start_char": 0
-              },
               {
                 "context_after": {
                   "end_char": 1556,
@@ -7914,19 +8583,34 @@
                 "start_char": 1342
               },
               {
-                "end_char": 1230,
-                "exact_quote": "2.3 Adverse event reporting: Any AI-generated recommendation that contributes to\na patient safety incident must be reported through the National Reporting and\nLearning System (NRLS) and reviewed by the Clinical AI Safety Committee.",
-                "extracted_line": 22,
+                "end_char": 75,
+                "exact_quote": "NHS England — Governance Framework for AI-Enabled Clinical Decision Support",
+                "extracted_line": 1,
                 "partial": false,
-                "quote_sha256": "b92dd65dc433163468de819ad5f5e752a19bd6211ff341bee5f99c0931fe8c16",
-                "start_char": 999
+                "quote_sha256": "9d8a0dc98a7d580832937994e5bff6be26105e9ea5e20e579614c16886766bfe",
+                "start_char": 0
+              },
+              {
+                "context_after": {
+                  "end_char": 473,
+                  "exact_quote": "It applies to all AI systems that generate\nclinical recommendations, diagnostic outputs, or treatment suggestions that\nmaterially affect patient care decisions. The framework covers the full deployment\nlifecycle from procurement through post-market surveillance.",
+                  "extracted_line": 6,
+                  "quote_sha256": "f1c102d154cd4a8db06120f5b77fd5387a3e60d2a7df9dfced866ff5fbe336d4",
+                  "start_char": 211
+                },
+                "end_char": 210,
+                "exact_quote": "This framework governs the deployment of AI-enabled clinical decision support\nsystems (CDSS) across NHS trusts.",
+                "extracted_line": 5,
+                "partial": false,
+                "quote_sha256": "df5fd0a2b7471cd4280f21f5c9ddb08ab83e914b30141c1e7f29b182504fdcd4",
+                "start_char": 99
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -8560,6 +9244,10 @@
             "criterion_id": "A.1",
             "locations": [
               [
+                1780,
+                2002
+              ],
+              [
                 624,
                 842
               ],
@@ -8568,12 +9256,12 @@
                 1751
               ],
               [
-                1780,
-                2002
-              ],
-              [
                 2257,
                 2420
+              ],
+              [
+                2584,
+                2811
               ],
               [
                 2421,
@@ -8586,13 +9274,17 @@
               [
                 175,
                 342
-              ],
-              [
-                2584,
-                2811
               ]
             ],
             "passages": [
+              {
+                "end_char": 2002,
+                "exact_quote": "3.1 Right to explanation: Any worker adversely affected by an AI-assisted\nemployment decision has the right to a written explanation of the decision\nin plain language, including the factors that contributed to the outcome.",
+                "extracted_line": 36,
+                "partial": false,
+                "quote_sha256": "c857d401d20dfed9fc64445a7e8d3f38ed52733157b67328e79753de5ed87c3d",
+                "start_char": 1780
+              },
               {
                 "end_char": 842,
                 "exact_quote": "2.1 Transparency: Employers shall notify workers when AI systems are used in\nemployment decisions affecting them and shall provide a meaningful explanation\nof the factors and weighting used in any AI-assisted decision.",
@@ -8608,14 +9300,6 @@
                 "partial": false,
                 "quote_sha256": "39e537a1307b7425af4a9fbf425c4cc35030094c6de83a9eeaa5f8e4b0093c0b",
                 "start_char": 1485
-              },
-              {
-                "end_char": 2002,
-                "exact_quote": "3.1 Right to explanation: Any worker adversely affected by an AI-assisted\nemployment decision has the right to a written explanation of the decision\nin plain language, including the factors that contributed to the outcome.",
-                "extracted_line": 36,
-                "partial": false,
-                "quote_sha256": "c857d401d20dfed9fc64445a7e8d3f38ed52733157b67328e79753de5ed87c3d",
-                "start_char": 1780
               }
             ],
             "question": "Can affected people obtain an explanation of the decision, its reasons, uncertainty and limitations?"
@@ -8625,12 +9309,12 @@
             "criterion_id": "A.2",
             "locations": [
               [
-                343,
-                486
-              ],
-              [
                 1485,
                 1751
+              ],
+              [
+                343,
+                486
               ],
               [
                 2584,
@@ -8638,6 +9322,14 @@
               ]
             ],
             "passages": [
+              {
+                "end_char": 1751,
+                "exact_quote": "2.4 Worker consultation: Before deploying AI systems that will monitor worker\nperformance or determine employment outcomes, employers shall consult with trade\nunions or worker representatives on the system's purpose, decision logic,\nsafeguards, and appeal processes.",
+                "extracted_line": 29,
+                "partial": false,
+                "quote_sha256": "39e537a1307b7425af4a9fbf425c4cc35030094c6de83a9eeaa5f8e4b0093c0b",
+                "start_char": 1485
+              },
               {
                 "context_after": {
                   "end_char": 588,
@@ -8654,14 +9346,6 @@
                 "start_char": 343
               },
               {
-                "end_char": 1751,
-                "exact_quote": "2.4 Worker consultation: Before deploying AI systems that will monitor worker\nperformance or determine employment outcomes, employers shall consult with trade\nunions or worker representatives on the system's purpose, decision logic,\nsafeguards, and appeal processes.",
-                "extracted_line": 29,
-                "partial": false,
-                "quote_sha256": "39e537a1307b7425af4a9fbf425c4cc35030094c6de83a9eeaa5f8e4b0093c0b",
-                "start_char": 1485
-              },
-              {
                 "end_char": 2811,
                 "exact_quote": "3.4 Collective rights: Trade unions and worker representatives have the right\nto request disclosure of algorithmic audit results, model documentation, and\nperformance monitoring data for AI systems used in employment decisions.",
                 "extracted_line": 51,
@@ -8673,16 +9357,16 @@
             "question": "How do tests compare actual behaviour in deployment with intended objectives and detect misleading behaviour?"
           },
           {
-            "candidate_count": 5,
+            "candidate_count": 6,
             "criterion_id": "A.3",
             "locations": [
               [
-                844,
-                1093
+                2004,
+                2193
               ],
               [
-                1094,
-                1168
+                844,
+                1093
               ],
               [
                 2257,
@@ -8695,9 +9379,28 @@
               [
                 3129,
                 3309
+              ],
+              [
+                1094,
+                1168
               ]
             ],
             "passages": [
+              {
+                "context_after": {
+                  "end_char": 2255,
+                  "exact_quote": "The appeal process shall be\ncompleted within 20 working days.",
+                  "extracted_line": 42,
+                  "quote_sha256": "102fab9f60d7d7b63b3510fbcf9d7f511589de4f7c6f11fdbe3af453257689f0",
+                  "start_char": 2194
+                },
+                "end_char": 2193,
+                "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
+                "extracted_line": 40,
+                "partial": false,
+                "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
+                "start_char": 2004
+              },
               {
                 "context_after": {
                   "end_char": 1168,
@@ -8712,14 +9415,6 @@
                 "partial": false,
                 "quote_sha256": "ca2cd70b40207044c101f49c8db17f5f55ab22e38f6e27776498f1a890385246",
                 "start_char": 844
-              },
-              {
-                "end_char": 1168,
-                "exact_quote": "Workers have the right to request human review of any adverse AI decision.",
-                "extracted_line": 22,
-                "partial": false,
-                "quote_sha256": "ec55049aebcaac75d061b802815b91218680aa4868799c8a3b499561b584450a",
-                "start_char": 1094
               },
               {
                 "context_after": {
@@ -8768,12 +9463,20 @@
             "question": "How is confidence compared with measured accuracy across populations, and which thresholds trigger corrective action?"
           },
           {
-            "candidate_count": 2,
+            "candidate_count": 4,
             "criterion_id": "Q1",
             "locations": [
               [
                 2257,
                 2420
+              ],
+              [
+                2004,
+                2193
+              ],
+              [
+                1094,
+                1168
               ],
               [
                 1304,
@@ -8798,18 +9501,26 @@
               },
               {
                 "context_after": {
-                  "end_char": 1483,
-                  "exact_quote": "Results\nshall be documented and made available to worker representatives on request.",
-                  "extracted_line": 26,
-                  "quote_sha256": "a4430c78b2a5a0919d3a0a24c80da9fee831d628011482d85ccd5757b8740a6a",
-                  "start_char": 1399
+                  "end_char": 2255,
+                  "exact_quote": "The appeal process shall be\ncompleted within 20 working days.",
+                  "extracted_line": 42,
+                  "quote_sha256": "102fab9f60d7d7b63b3510fbcf9d7f511589de4f7c6f11fdbe3af453257689f0",
+                  "start_char": 2194
                 },
-                "end_char": 1398,
-                "exact_quote": "The audit shall assess\nthe system for discriminatory outputs across protected characteristics.",
-                "extracted_line": 25,
+                "end_char": 2193,
+                "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
+                "extracted_line": 40,
                 "partial": false,
-                "quote_sha256": "a0ce6351243759a963f46b3485c466a0231eb7ac7cd612ee55f454c1c9fe86ff",
-                "start_char": 1304
+                "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
+                "start_char": 2004
+              },
+              {
+                "end_char": 1168,
+                "exact_quote": "Workers have the right to request human review of any adverse AI decision.",
+                "extracted_line": 22,
+                "partial": false,
+                "quote_sha256": "ec55049aebcaac75d061b802815b91218680aa4868799c8a3b499561b584450a",
+                "start_char": 1094
               }
             ],
             "question": "Which rights are restricted, what protection is enforceable, and how can affected people seek a remedy?"
@@ -8819,42 +9530,19 @@
             "criterion_id": "Q2",
             "locations": [
               [
+                3008,
+                3127
+              ],
+              [
                 175,
                 342
               ],
               [
                 1780,
                 2002
-              ],
-              [
-                3008,
-                3127
               ]
             ],
             "passages": [
-              {
-                "context_after": {
-                  "end_char": 588,
-                  "exact_quote": "performance assessment and management; pay and bonus determination; promotion and\nprogression decisions; and dismissal or redundancy selection. Any system whose\noutputs materially affect a worker's employment status or income falls within scope.",
-                  "extracted_line": 9,
-                  "quote_sha256": "97c5b2cf9bb9f7f45789a61d040e78ade221f59d05e357780fcd20a024812184",
-                  "start_char": 343
-                },
-                "end_char": 342,
-                "exact_quote": "This framework applies to AI systems used to inform or automate decisions affecting\nworkers' employment status, including: applicant screening and recruitment scoring;",
-                "extracted_line": 7,
-                "partial": false,
-                "quote_sha256": "71d03fba37aae16e622031b9bb19b66816dd38c91681d8e20400e158f2206c55",
-                "start_char": 175
-              },
-              {
-                "end_char": 2002,
-                "exact_quote": "3.1 Right to explanation: Any worker adversely affected by an AI-assisted\nemployment decision has the right to a written explanation of the decision\nin plain language, including the factors that contributed to the outcome.",
-                "extracted_line": 36,
-                "partial": false,
-                "quote_sha256": "c857d401d20dfed9fc64445a7e8d3f38ed52733157b67328e79753de5ed87c3d",
-                "start_char": 1780
-              },
               {
                 "end_char": 3127,
                 "exact_quote": "This individual shall have authority to suspend or recall AI systems\nwhere fairness or legal compliance concerns arise.",
@@ -8871,12 +9559,12 @@
             "criterion_id": "Q3",
             "locations": [
               [
-                3365,
-                3619
-              ],
-              [
                 2004,
                 2193
+              ],
+              [
+                3365,
+                3619
               ],
               [
                 1485,
@@ -8884,14 +9572,6 @@
               ]
             ],
             "passages": [
-              {
-                "end_char": 3619,
-                "exact_quote": "4.3 Redress: Workers who believe an AI-assisted employment decision has caused\nthem harm through discrimination or procedural unfairness may raise a\ndiscrimination policy complaint through internal grievance procedures or\nemployment tribunal proceedings.",
-                "extracted_line": 66,
-                "partial": false,
-                "quote_sha256": "a81b79b1a91ada4fe83abab1591ec19fdb7456d5eff3fd55f223e6ae6f54d5eb",
-                "start_char": 3365
-              },
               {
                 "context_after": {
                   "end_char": 2255,
@@ -8908,6 +9588,14 @@
                 "start_char": 2004
               },
               {
+                "end_char": 3619,
+                "exact_quote": "4.3 Redress: Workers who believe an AI-assisted employment decision has caused\nthem harm through discrimination or procedural unfairness may raise a\ndiscrimination policy complaint through internal grievance procedures or\nemployment tribunal proceedings.",
+                "extracted_line": 66,
+                "partial": false,
+                "quote_sha256": "a81b79b1a91ada4fe83abab1591ec19fdb7456d5eff3fd55f223e6ae6f54d5eb",
+                "start_char": 3365
+              },
+              {
                 "end_char": 1751,
                 "exact_quote": "2.4 Worker consultation: Before deploying AI systems that will monitor worker\nperformance or determine employment outcomes, employers shall consult with trade\nunions or worker representatives on the system's purpose, decision logic,\nsafeguards, and appeal processes.",
                 "extracted_line": 29,
@@ -8919,16 +9607,12 @@
             "question": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?"
           },
           {
-            "candidate_count": 8,
+            "candidate_count": 9,
             "criterion_id": "G.1",
             "locations": [
               [
-                844,
-                1093
-              ],
-              [
-                1485,
-                1751
+                2004,
+                2193
               ],
               [
                 624,
@@ -8939,8 +9623,20 @@
                 66
               ],
               [
-                2004,
-                2193
+                1485,
+                1751
+              ],
+              [
+                2584,
+                2811
+              ],
+              [
+                844,
+                1093
+              ],
+              [
+                2257,
+                2420
               ],
               [
                 3129,
@@ -8949,35 +9645,23 @@
               [
                 1094,
                 1168
-              ],
-              [
-                2257,
-                2420
               ]
             ],
             "passages": [
               {
                 "context_after": {
-                  "end_char": 1168,
-                  "exact_quote": "Workers have the right to request human review of any adverse AI decision.",
-                  "extracted_line": 22,
-                  "quote_sha256": "ec55049aebcaac75d061b802815b91218680aa4868799c8a3b499561b584450a",
-                  "start_char": 1094
+                  "end_char": 2255,
+                  "exact_quote": "The appeal process shall be\ncompleted within 20 working days.",
+                  "extracted_line": 42,
+                  "quote_sha256": "102fab9f60d7d7b63b3510fbcf9d7f511589de4f7c6f11fdbe3af453257689f0",
+                  "start_char": 2194
                 },
-                "end_char": 1093,
-                "exact_quote": "2.2 Human review: Every AI-assisted employment decision that adversely affects a\nworker's employment status — including decisions on hiring, performance rating,\npay, promotion, and dismissal — shall be subject to human review before it takes\neffect.",
-                "extracted_line": 19,
+                "end_char": 2193,
+                "exact_quote": "3.2 Right of appeal: Every adverse employment decision informed by AI is\nsubject to an internal appeal process before a human decision-maker with\nauthority to reverse the AI recommendation.",
+                "extracted_line": 40,
                 "partial": false,
-                "quote_sha256": "ca2cd70b40207044c101f49c8db17f5f55ab22e38f6e27776498f1a890385246",
-                "start_char": 844
-              },
-              {
-                "end_char": 1751,
-                "exact_quote": "2.4 Worker consultation: Before deploying AI systems that will monitor worker\nperformance or determine employment outcomes, employers shall consult with trade\nunions or worker representatives on the system's purpose, decision logic,\nsafeguards, and appeal processes.",
-                "extracted_line": 29,
-                "partial": false,
-                "quote_sha256": "39e537a1307b7425af4a9fbf425c4cc35030094c6de83a9eeaa5f8e4b0093c0b",
-                "start_char": 1485
+                "quote_sha256": "31946b94db85c81137dc15103f79ac758481fb53da9c790f5ec94a4b0942381f",
+                "start_char": 2004
               },
               {
                 "end_char": 842,
@@ -8986,13 +9670,21 @@
                 "partial": false,
                 "quote_sha256": "f88ba9e58cf23bd861d012a4beee2650c2bc96492e81656c86847efa12e5c6ef",
                 "start_char": 624
+              },
+              {
+                "end_char": 66,
+                "exact_quote": "Framework for the Governance of AI Systems in Employment Decisions",
+                "extracted_line": 1,
+                "partial": false,
+                "quote_sha256": "9108d385edc721f295f8cd649a0cf5c6015f2e1cdab87d4a9611884d065099cc",
+                "start_char": 0
               }
             ],
             "question": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?"
           }
         ],
         "schema": "laif.automatic-criteria.v2",
-        "search_method_sha256": "37517103ea58a2e026a57fe4db1841429e0ff92e467f285825cfd8546c1539e5",
+        "search_method_sha256": "4e5f225ecb620a8085ba35d2e899f804d126a6b437255c4c592ead1873c0c6ec",
         "source_scope": "unknown"
       },
       "calibration": {
@@ -9289,5 +9981,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "ffaa006dfabceee4"
+  "toolchain_fingerprint": "0f1d3424091b3360"
 }
