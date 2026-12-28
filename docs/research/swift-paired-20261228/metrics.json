@@ -1,0 +1,1823 @@
+{
+  "comparisons": {
+    "candidate": {
+      "alternative_complete": 121,
+      "class_recall": {
+        "CONTRARY": [
+          12,
+          16
+        ],
+        "EXPLICIT": [
+          111,
+          136
+        ],
+        "MIXED": [
+          28,
+          32
+        ],
+        "UNRESOLVED": [
+          56,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 12,
+        "CONTRARY/UNRESOLVED": 4,
+        "EXPLICIT/EXPLICIT": 111,
+        "EXPLICIT/MIXED": 9,
+        "EXPLICIT/REVIEW": 4,
+        "EXPLICIT/UNRESOLVED": 12,
+        "MIXED/CONTRARY": 1,
+        "MIXED/MIXED": 28,
+        "MIXED/REVIEW": 2,
+        "MIXED/UNRESOLVED": 1,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 3,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/REVIEW": 3,
+        "UNRESOLVED/UNRESOLVED": 56
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.7588,
+          0.8693
+        ],
+        "k": 151,
+        "n": 184,
+        "value": 0.8207
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 5,
+          "dist_over_200": 14,
+          "near_1_32": 6,
+          "touching": 33
+        },
+        "mean_citation_overlap": 0.6787705875752638,
+        "mean_ref_coverage": 0.8526635869463657,
+        "median_missing_letters_or_digits": 110.5,
+        "n_match": 151,
+        "n_missing": 58
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.7834,
+          0.8757
+        ],
+        "k": 207,
+        "n": 248,
+        "value": 0.8347
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9958,
+          1.0
+        ],
+        "k": 901,
+        "n": 901,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3914,
+          0.534
+        ],
+        "k": 85,
+        "n": 184,
+        "value": 0.462
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.6583,
+          0.8492
+        ],
+        "k": 56,
+        "n": 73,
+        "value": 0.7671
+      },
+      "review_rate": {
+        "ci95": [
+          0.0192,
+          0.0675
+        ],
+        "k": 9,
+        "n": 248,
+        "value": 0.0363
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 115862,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0555,
+          0.1437
+        ],
+        "k": 15,
+        "n": 166,
+        "value": 0.0904
+      }
+    },
+    "challenge": {
+      "alternative_complete": 105,
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          16
+        ],
+        "EXPLICIT": [
+          95,
+          136
+        ],
+        "MIXED": [
+          14,
+          32
+        ],
+        "UNRESOLVED": [
+          59,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "CONTRARY/EXPLICIT": 5,
+        "CONTRARY/UNRESOLVED": 9,
+        "EXPLICIT/CONTRARY": 26,
+        "EXPLICIT/EXPLICIT": 95,
+        "EXPLICIT/MIXED": 2,
+        "EXPLICIT/REVIEW": 1,
+        "EXPLICIT/UNRESOLVED": 12,
+        "MIXED/CONTRARY": 5,
+        "MIXED/EXPLICIT": 8,
+        "MIXED/MIXED": 14,
+        "MIXED/REVIEW": 2,
+        "MIXED/UNRESOLVED": 3,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 4,
+        "UNRESOLVED/UNRESOLVED": 59
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5312,
+          0.6711
+        ],
+        "k": 111,
+        "n": 184,
+        "value": 0.6033
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 2,
+          "dist_over_200": 3,
+          "near_1_32": 2,
+          "touching": 14
+        },
+        "mean_citation_overlap": 0.4748268835244194,
+        "mean_ref_coverage": 0.9458931429018782,
+        "median_missing_letters_or_digits": 67,
+        "n_match": 111,
+        "n_missing": 21
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6252,
+          0.7401
+        ],
+        "k": 170,
+        "n": 248,
+        "value": 0.6855
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9926,
+          1.0
+        ],
+        "k": 517,
+        "n": 517,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4126,
+          0.5555
+        ],
+        "k": 89,
+        "n": 184,
+        "value": 0.4837
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.6057,
+          0.7973
+        ],
+        "k": 59,
+        "n": 83,
+        "value": 0.7108
+      },
+      "review_rate": {
+        "ci95": [
+          0.0041,
+          0.035
+        ],
+        "k": 3,
+        "n": 248,
+        "value": 0.0121
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 182243,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.2483,
+          0.3899
+        ],
+        "k": 51,
+        "n": 162,
+        "value": 0.3148
+      }
+    },
+    "challenged": {
+      "alternative_complete": 105,
+      "class_recall": {
+        "CONTRARY": [
+          2,
+          16
+        ],
+        "EXPLICIT": [
+          92,
+          136
+        ],
+        "MIXED": [
+          14,
+          32
+        ],
+        "UNRESOLVED": [
+          56,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 2,
+        "CONTRARY/REVIEW": 12,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 92,
+        "EXPLICIT/MIXED": 2,
+        "EXPLICIT/REVIEW": 41,
+        "EXPLICIT/UNRESOLVED": 1,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 1,
+        "MIXED/MIXED": 14,
+        "MIXED/REVIEW": 16,
+        "UNRESOLVED/EXPLICIT": 3,
+        "UNRESOLVED/REVIEW": 5,
+        "UNRESOLVED/UNRESOLVED": 56
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5147,
+          0.6556
+        ],
+        "k": 108,
+        "n": 184,
+        "value": 0.587
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_over_200": 1,
+          "near_1_32": 2,
+          "touching": 13
+        },
+        "mean_citation_overlap": 0.4740247076804994,
+        "mean_ref_coverage": 0.9640443099509703,
+        "median_missing_letters_or_digits": 62.0,
+        "n_match": 108,
+        "n_missing": 16
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6003,
+          0.7173
+        ],
+        "k": 164,
+        "n": 248,
+        "value": 0.6613
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.989,
+          1.0
+        ],
+        "k": 344,
+        "n": 344,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4285,
+          0.5715
+        ],
+        "k": 92,
+        "n": 184,
+        "value": 0.5
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8608,
+          0.9826
+        ],
+        "k": 56,
+        "n": 59,
+        "value": 0.9492
+      },
+      "review_rate": {
+        "ci95": [
+          0.2449,
+          0.3581
+        ],
+        "k": 74,
+        "n": 248,
+        "value": 0.2984
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 133809,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0298,
+          0.1203
+        ],
+        "k": 7,
+        "n": 115,
+        "value": 0.0609
+      }
+    },
+    "default": {
+      "alternative_complete": 113,
+      "class_recall": {
+        "CONTRARY": [
+          13,
+          16
+        ],
+        "EXPLICIT": [
+          128,
+          136
+        ],
+        "MIXED": [
+          29,
+          32
+        ],
+        "UNRESOLVED": [
+          57,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 13,
+        "CONTRARY/REVIEW": 1,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 128,
+        "EXPLICIT/MIXED": 5,
+        "EXPLICIT/UNRESOLVED": 3,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 29,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 5,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 57
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.8763,
+          0.9541
+        ],
+        "k": 170,
+        "n": 184,
+        "value": 0.9239
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 13,
+          "dist_over_200": 18,
+          "near_1_32": 8,
+          "touching": 44
+        },
+        "mean_citation_overlap": 0.741182306516007,
+        "mean_ref_coverage": 0.7848860530036893,
+        "median_missing_letters_or_digits": 115,
+        "n_match": 170,
+        "n_missing": 83
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.874,
+          0.944
+        ],
+        "k": 227,
+        "n": 248,
+        "value": 0.9153
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9923,
+          1.0
+        ],
+        "k": 496,
+        "n": 496,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3548,
+          0.4962
+        ],
+        "k": 78,
+        "n": 184,
+        "value": 0.4239
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8247,
+          0.9651
+        ],
+        "k": 57,
+        "n": 62,
+        "value": 0.9194
+      },
+      "review_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 85066,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0497,
+          0.1295
+        ],
+        "k": 15,
+        "n": 185,
+        "value": 0.0811
+      }
+    },
+    "defer": {
+      "alternative_complete": 106,
+      "class_recall": {
+        "CONTRARY": [
+          8,
+          16
+        ],
+        "EXPLICIT": [
+          98,
+          136
+        ],
+        "MIXED": [
+          8,
+          32
+        ],
+        "UNRESOLVED": [
+          53,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 8,
+        "CONTRARY/REVIEW": 6,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 98,
+        "EXPLICIT/MIXED": 1,
+        "EXPLICIT/REVIEW": 35,
+        "EXPLICIT/UNRESOLVED": 2,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 8,
+        "MIXED/REVIEW": 21,
+        "UNRESOLVED/EXPLICIT": 4,
+        "UNRESOLVED/REVIEW": 7,
+        "UNRESOLVED/UNRESOLVED": 53
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5476,
+          0.6866
+        ],
+        "k": 114,
+        "n": 184,
+        "value": 0.6196
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 1,
+          "dist_over_200": 3,
+          "touching": 24
+        },
+        "mean_citation_overlap": 0.5424604229623867,
+        "mean_ref_coverage": 0.9602184990061393,
+        "median_missing_letters_or_digits": 38.0,
+        "n_match": 114,
+        "n_missing": 28
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6128,
+          0.7287
+        ],
+        "k": 167,
+        "n": 248,
+        "value": 0.6734
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9884,
+          1.0
+        ],
+        "k": 327,
+        "n": 327,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3967,
+          0.5394
+        ],
+        "k": 86,
+        "n": 184,
+        "value": 0.4674
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.833,
+          0.9724
+        ],
+        "k": 53,
+        "n": 57,
+        "value": 0.9298
+      },
+      "review_rate": {
+        "ci95": [
+          0.2262,
+          0.3371
+        ],
+        "k": 69,
+        "n": 248,
+        "value": 0.2782
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 122210,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0336,
+          0.1241
+        ],
+        "k": 8,
+        "n": 122,
+        "value": 0.0656
+      }
+    },
+    "dual": {
+      "alternative_complete": 132,
+      "class_recall": {
+        "CONTRARY": [
+          11,
+          16
+        ],
+        "EXPLICIT": [
+          120,
+          136
+        ],
+        "MIXED": [
+          22,
+          32
+        ],
+        "UNRESOLVED": [
+          49,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 11,
+        "CONTRARY/UNRESOLVED": 5,
+        "EXPLICIT/EXPLICIT": 120,
+        "EXPLICIT/MIXED": 3,
+        "EXPLICIT/REVIEW": 1,
+        "EXPLICIT/UNRESOLVED": 12,
+        "MIXED/CONTRARY": 3,
+        "MIXED/EXPLICIT": 6,
+        "MIXED/MIXED": 22,
+        "MIXED/UNRESOLVED": 1,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 11,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/REVIEW": 2,
+        "UNRESOLVED/UNRESOLVED": 49
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.7708,
+          0.8787
+        ],
+        "k": 153,
+        "n": 184,
+        "value": 0.8315
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 4,
+          "dist_over_200": 6,
+          "near_1_32": 7,
+          "touching": 33
+        },
+        "mean_citation_overlap": 0.5946092430871288,
+        "mean_ref_coverage": 0.9006104192955777,
+        "median_missing_letters_or_digits": 81.0,
+        "n_match": 153,
+        "n_missing": 50
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.7615,
+          0.858
+        ],
+        "k": 202,
+        "n": 248,
+        "value": 0.8145
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9913,
+          1.0
+        ],
+        "k": 436,
+        "n": 436,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.4876,
+          0.6296
+        ],
+        "k": 103,
+        "n": 184,
+        "value": 0.5598
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.6148,
+          0.8228
+        ],
+        "k": 49,
+        "n": 67,
+        "value": 0.7313
+      },
+      "review_rate": {
+        "ci95": [
+          0.0041,
+          0.035
+        ],
+        "k": 3,
+        "n": 248,
+        "value": 0.0121
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 157231,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.097,
+          0.1991
+        ],
+        "k": 25,
+        "n": 178,
+        "value": 0.1404
+      }
+    },
+    "dual_agreement": {
+      "alternative_complete": 135,
+      "class_recall": {
+        "CONTRARY": [
+          11,
+          16
+        ],
+        "EXPLICIT": [
+          115,
+          136
+        ],
+        "MIXED": [
+          22,
+          32
+        ],
+        "UNRESOLVED": [
+          48,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 11,
+        "CONTRARY/REVIEW": 3,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 115,
+        "EXPLICIT/MIXED": 1,
+        "EXPLICIT/REVIEW": 18,
+        "EXPLICIT/UNRESOLVED": 2,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 22,
+        "MIXED/REVIEW": 7,
+        "UNRESOLVED/EXPLICIT": 2,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/REVIEW": 13,
+        "UNRESOLVED/UNRESOLVED": 48
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.7411,
+          0.8552
+        ],
+        "k": 148,
+        "n": 184,
+        "value": 0.8043
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 2,
+          "dist_over_200": 4,
+          "near_1_32": 5,
+          "touching": 22
+        },
+        "mean_citation_overlap": 0.5856636030238667,
+        "mean_ref_coverage": 0.9329348017350289,
+        "median_missing_letters_or_digits": 77,
+        "n_match": 148,
+        "n_missing": 33
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.7354,
+          0.8364
+        ],
+        "k": 196,
+        "n": 248,
+        "value": 0.7903
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.99,
+          1.0
+        ],
+        "k": 379,
+        "n": 379,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.5532,
+          0.6917
+        ],
+        "k": 115,
+        "n": 184,
+        "value": 0.625
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8183,
+          0.9697
+        ],
+        "k": 48,
+        "n": 52,
+        "value": 0.9231
+      },
+      "review_rate": {
+        "ci95": [
+          0.1243,
+          0.2166
+        ],
+        "k": 41,
+        "n": 248,
+        "value": 0.1653
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 144893,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.022,
+          0.0903
+        ],
+        "k": 7,
+        "n": 155,
+        "value": 0.0452
+      }
+    },
+    "dual_evidence": {
+      "alternative_complete": 149,
+      "class_recall": {
+        "CONTRARY": [
+          13,
+          16
+        ],
+        "EXPLICIT": [
+          128,
+          136
+        ],
+        "MIXED": [
+          29,
+          32
+        ],
+        "UNRESOLVED": [
+          57,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 13,
+        "CONTRARY/REVIEW": 1,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 128,
+        "EXPLICIT/MIXED": 5,
+        "EXPLICIT/UNRESOLVED": 3,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 29,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 5,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 57
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.8763,
+          0.9541
+        ],
+        "k": 170,
+        "n": 184,
+        "value": 0.9239
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 5,
+          "dist_over_200": 6,
+          "near_1_32": 6,
+          "touching": 27
+        },
+        "mean_citation_overlap": 0.6019293145307151,
+        "mean_ref_coverage": 0.909199976359018,
+        "median_missing_letters_or_digits": 98.0,
+        "n_match": 170,
+        "n_missing": 44
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.874,
+          0.944
+        ],
+        "k": 227,
+        "n": 248,
+        "value": 0.9153
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9912,
+          1.0
+        ],
+        "k": 434,
+        "n": 434,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.6088,
+          0.7425
+        ],
+        "k": 125,
+        "n": 184,
+        "value": 0.6793
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8247,
+          0.9651
+        ],
+        "k": 57,
+        "n": 62,
+        "value": 0.9194
+      },
+      "review_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 158205,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0497,
+          0.1295
+        ],
+        "k": 15,
+        "n": 185,
+        "value": 0.0811
+      }
+    },
+    "expanded": {
+      "alternative_complete": 147,
+      "class_recall": {
+        "CONTRARY": [
+          13,
+          16
+        ],
+        "EXPLICIT": [
+          128,
+          136
+        ],
+        "MIXED": [
+          29,
+          32
+        ],
+        "UNRESOLVED": [
+          57,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 13,
+        "CONTRARY/REVIEW": 1,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 128,
+        "EXPLICIT/MIXED": 5,
+        "EXPLICIT/UNRESOLVED": 3,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 29,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 5,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 57
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.8763,
+          0.9541
+        ],
+        "k": 170,
+        "n": 184,
+        "value": 0.9239
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 5,
+          "dist_over_200": 7,
+          "near_1_32": 6,
+          "touching": 26
+        },
+        "mean_citation_overlap": 0.5664246955987303,
+        "mean_ref_coverage": 0.9014162655123104,
+        "median_missing_letters_or_digits": 103.5,
+        "n_match": 170,
+        "n_missing": 44
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.874,
+          0.944
+        ],
+        "k": 227,
+        "n": 248,
+        "value": 0.9153
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.992,
+          1.0
+        ],
+        "k": 478,
+        "n": 478,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.6032,
+          0.7375
+        ],
+        "k": 124,
+        "n": 184,
+        "value": 0.6739
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8247,
+          0.9651
+        ],
+        "k": 57,
+        "n": 62,
+        "value": 0.9194
+      },
+      "review_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 169437,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0497,
+          0.1295
+        ],
+        "k": 15,
+        "n": 185,
+        "value": 0.0811
+      }
+    },
+    "independent": {
+      "alternative_complete": 110,
+      "class_recall": {
+        "CONTRARY": [
+          8,
+          16
+        ],
+        "EXPLICIT": [
+          102,
+          136
+        ],
+        "MIXED": [
+          9,
+          32
+        ],
+        "UNRESOLVED": [
+          53,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 8,
+        "CONTRARY/REVIEW": 3,
+        "CONTRARY/UNRESOLVED": 5,
+        "EXPLICIT/CONTRARY": 9,
+        "EXPLICIT/EXPLICIT": 102,
+        "EXPLICIT/MIXED": 2,
+        "EXPLICIT/REVIEW": 11,
+        "EXPLICIT/UNRESOLVED": 12,
+        "MIXED/CONTRARY": 2,
+        "MIXED/EXPLICIT": 16,
+        "MIXED/MIXED": 9,
+        "MIXED/REVIEW": 1,
+        "MIXED/UNRESOLVED": 4,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 5,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/REVIEW": 4,
+        "UNRESOLVED/UNRESOLVED": 53
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.5753,
+          0.7122
+        ],
+        "k": 119,
+        "n": 184,
+        "value": 0.6467
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 2,
+          "dist_over_200": 4,
+          "near_1_32": 2,
+          "touching": 26
+        },
+        "mean_citation_overlap": 0.5425661037149261,
+        "mean_ref_coverage": 0.944870004036772,
+        "median_missing_letters_or_digits": 47.5,
+        "n_match": 119,
+        "n_missing": 34
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.6336,
+          0.7476
+        ],
+        "k": 172,
+        "n": 248,
+        "value": 0.6935
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9921,
+          1.0
+        ],
+        "k": 485,
+        "n": 485,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3914,
+          0.534
+        ],
+        "k": 85,
+        "n": 184,
+        "value": 0.462
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.6048,
+          0.8063
+        ],
+        "k": 53,
+        "n": 74,
+        "value": 0.7162
+      },
+      "review_rate": {
+        "ci95": [
+          0.0496,
+          0.1165
+        ],
+        "k": 19,
+        "n": 248,
+        "value": 0.0766
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 148892,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.1727,
+          0.3047
+        ],
+        "k": 36,
+        "n": 155,
+        "value": 0.2323
+      }
+    },
+    "linked": {
+      "alternative_complete": 138,
+      "class_recall": {
+        "CONTRARY": [
+          13,
+          16
+        ],
+        "EXPLICIT": [
+          128,
+          136
+        ],
+        "MIXED": [
+          29,
+          32
+        ],
+        "UNRESOLVED": [
+          57,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 13,
+        "CONTRARY/REVIEW": 1,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 128,
+        "EXPLICIT/MIXED": 5,
+        "EXPLICIT/UNRESOLVED": 3,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 29,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 4,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/UNAVAILABLE": 1,
+        "UNRESOLVED/UNRESOLVED": 57
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.8763,
+          0.9541
+        ],
+        "k": 170,
+        "n": 184,
+        "value": 0.9239
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 7,
+          "dist_over_200": 11,
+          "near_1_32": 6,
+          "touching": 30
+        },
+        "mean_citation_overlap": 0.6092570974408683,
+        "mean_ref_coverage": 0.8807516654404232,
+        "median_missing_letters_or_digits": 109.5,
+        "n_match": 170,
+        "n_missing": 54
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.874,
+          0.944
+        ],
+        "k": 227,
+        "n": 248,
+        "value": 0.9153
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9908,
+          1.0
+        ],
+        "k": 415,
+        "n": 415,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.5476,
+          0.6866
+        ],
+        "k": 114,
+        "n": 184,
+        "value": 0.6196
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8247,
+          0.9651
+        ],
+        "k": 57,
+        "n": 62,
+        "value": 0.9194
+      },
+      "review_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unique_quote_characters": 142733,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0459,
+          0.1237
+        ],
+        "k": 14,
+        "n": 184,
+        "value": 0.0761
+      }
+    },
+    "relationship": {
+      "alternative_complete": 96,
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          16
+        ],
+        "EXPLICIT": [
+          101,
+          136
+        ],
+        "MIXED": [
+          0,
+          32
+        ],
+        "UNRESOLVED": [
+          44,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/EXPLICIT": 5,
+        "CONTRARY/REVIEW": 3,
+        "CONTRARY/UNRESOLVED": 8,
+        "EXPLICIT/CONTRARY": 14,
+        "EXPLICIT/EXPLICIT": 101,
+        "EXPLICIT/MIXED": 2,
+        "EXPLICIT/REVIEW": 12,
+        "EXPLICIT/UNRESOLVED": 7,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 26,
+        "MIXED/REVIEW": 4,
+        "MIXED/UNRESOLVED": 1,
+        "UNRESOLVED/CONTRARY": 2,
+        "UNRESOLVED/EXPLICIT": 4,
+        "UNRESOLVED/REVIEW": 13,
+        "UNRESOLVED/UNAVAILABLE": 1,
+        "UNRESOLVED/UNRESOLVED": 44
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4767,
+          0.6191
+        ],
+        "k": 101,
+        "n": 184,
+        "value": 0.5489
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 1,
+          "dist_over_200": 1,
+          "touching": 20
+        },
+        "mean_citation_overlap": 0.5203519417131043,
+        "mean_ref_coverage": 0.9486538064342025,
+        "median_missing_letters_or_digits": 32.5,
+        "n_match": 101,
+        "n_missing": 22
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.5225,
+          0.6443
+        ],
+        "k": 145,
+        "n": 248,
+        "value": 0.5847
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9922,
+          1.0
+        ],
+        "k": 488,
+        "n": 488,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3496,
+          0.4907
+        ],
+        "k": 77,
+        "n": 184,
+        "value": 0.4185
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.6099,
+          0.8287
+        ],
+        "k": 44,
+        "n": 60,
+        "value": 0.7333
+      },
+      "review_rate": {
+        "ci95": [
+          0.0929,
+          0.1765
+        ],
+        "k": 32,
+        "n": 248,
+        "value": 0.129
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unique_quote_characters": 155163,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.2779,
+          0.4262
+        ],
+        "k": 54,
+        "n": 155,
+        "value": 0.3484
+      }
+    },
+    "supplement": {
+      "alternative_complete": 139,
+      "class_recall": {
+        "CONTRARY": [
+          13,
+          16
+        ],
+        "EXPLICIT": [
+          128,
+          136
+        ],
+        "MIXED": [
+          29,
+          32
+        ],
+        "UNRESOLVED": [
+          57,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/CONTRARY": 13,
+        "CONTRARY/REVIEW": 1,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 128,
+        "EXPLICIT/MIXED": 5,
+        "EXPLICIT/UNRESOLVED": 3,
+        "MIXED/CONTRARY": 1,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/MIXED": 29,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 5,
+        "UNRESOLVED/MIXED": 1,
+        "UNRESOLVED/UNRESOLVED": 57
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.8763,
+          0.9541
+        ],
+        "k": 170,
+        "n": 184,
+        "value": 0.9239
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "dist_33_200": 8,
+          "dist_over_200": 9,
+          "near_1_32": 4,
+          "touching": 34
+        },
+        "mean_citation_overlap": 0.6072829093264539,
+        "mean_ref_coverage": 0.8985452212453233,
+        "median_missing_letters_or_digits": 89,
+        "n_match": 170,
+        "n_missing": 55
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.874,
+          0.944
+        ],
+        "k": 227,
+        "n": 248,
+        "value": 0.9153
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9917,
+          1.0
+        ],
+        "k": 459,
+        "n": 459,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.5421,
+          0.6815
+        ],
+        "k": 113,
+        "n": 184,
+        "value": 0.6141
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8247,
+          0.9651
+        ],
+        "k": 57,
+        "n": 62,
+        "value": 0.9194
+      },
+      "review_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0,
+          0.0153
+        ],
+        "k": 0,
+        "n": 248,
+        "value": 0.0
+      },
+      "unique_quote_characters": 153942,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0497,
+          0.1295
+        ],
+        "k": 15,
+        "n": 185,
+        "value": 0.0811
+      }
+    },
+    "verified_only": {
+      "alternative_complete": 93,
+      "class_recall": {
+        "CONTRARY": [
+          0,
+          16
+        ],
+        "EXPLICIT": [
+          96,
+          136
+        ],
+        "MIXED": [
+          0,
+          32
+        ],
+        "UNRESOLVED": [
+          43,
+          64
+        ]
+      },
+      "confusion": {
+        "CONTRARY/REVIEW": 14,
+        "CONTRARY/UNRESOLVED": 2,
+        "EXPLICIT/EXPLICIT": 96,
+        "EXPLICIT/REVIEW": 38,
+        "EXPLICIT/UNRESOLVED": 2,
+        "MIXED/EXPLICIT": 2,
+        "MIXED/REVIEW": 30,
+        "UNRESOLVED/CONTRARY": 1,
+        "UNRESOLVED/EXPLICIT": 2,
+        "UNRESOLVED/REVIEW": 17,
+        "UNRESOLVED/UNAVAILABLE": 1,
+        "UNRESOLVED/UNRESOLVED": 43
+      },
+      "decisive_recall": {
+        "ci95": [
+          0.4499,
+          0.5927
+        ],
+        "k": 96,
+        "n": 184,
+        "value": 0.5217
+      },
+      "evidence_analysis": {
+        "max_nearest_citation_distance_bins": {
+          "touching": 16
+        },
+        "mean_citation_overlap": 0.522154768707704,
+        "mean_ref_coverage": 0.9649839641396398,
+        "median_missing_letters_or_digits": 32.5,
+        "n_match": 96,
+        "n_missing": 16
+      },
+      "exact_match_rate": {
+        "ci95": [
+          0.4983,
+          0.6209
+        ],
+        "k": 139,
+        "n": 248,
+        "value": 0.5605
+      },
+      "exact_quote_rate": {
+        "ci95": [
+          0.9838,
+          1.0
+        ],
+        "k": 234,
+        "n": 234,
+        "value": 1.0
+      },
+      "grounded_decisive_rate": {
+        "ci95": [
+          0.3652,
+          0.507
+        ],
+        "k": 80,
+        "n": 184,
+        "value": 0.4348
+      },
+      "n": 248,
+      "not_stated_precision": {
+        "ci95": [
+          0.8007,
+          0.9664
+        ],
+        "k": 43,
+        "n": 47,
+        "value": 0.9149
+      },
+      "review_rate": {
+        "ci95": [
+          0.3402,
+          0.4612
+        ],
+        "k": 99,
+        "n": 248,
+        "value": 0.3992
+      },
+      "unavailable_rate": {
+        "ci95": [
+          0.0007,
+          0.0225
+        ],
+        "k": 1,
+        "n": 248,
+        "value": 0.004
+      },
+      "unique_quote_characters": 98407,
+      "wrong_firm_rate": {
+        "ci95": [
+          0.0213,
+          0.1107
+        ],
+        "k": 5,
+        "n": 101,
+        "value": 0.0495
+      }
+    }
+  },
+  "crosscheck": {
+    "harness": "97bcc41fb382b0fd5d8d106ec2d977e5c1ca93223aff70d9b4422b4bc66a5fb7",
+    "identity": "7cc53d944e93ee8d1aac0cb2693556dc31a2bd457e17fa9162fd5b60134f5bce",
+    "profiles": {
+      "challenge.py": "0e7271fc1a6ea43ea1e087310aeaa0eeee71080c3e7d35e97298c403b4a53205",
+      "proof.py": "d059faca3be2611fc680695471f35b3faf446146162f0f0f87357dcee80bf9eb",
+      "reconstruct.py": "3b873eee9b3a95c20cbf0480d687af52e00ef4894371e7fc05072624de4598b3"
+    },
+    "protocol": "5c661e00882277d9cd0bff1157ccc4bdba2045a6ec49e70271ac7ef8408a2967"
+  },
+  "dual": {
+    "harness": "aaec4be931421e9b3cfbadc86b0aeef8214bfd97bd0f25fe4470edfea7e290dd",
+    "identity": "7cc53d944e93ee8d1aac0cb2693556dc31a2bd457e17fa9162fd5b60134f5bce",
+    "profiles": {
+      "dual.py": "f5f42ef145364c01ac3792ea3967998535221ce36c18a1661af06c300a4089b7",
+      "proof.py": "d059faca3be2611fc680695471f35b3faf446146162f0f0f87357dcee80bf9eb",
+      "reconstruct.py": "3b873eee9b3a95c20cbf0480d687af52e00ef4894371e7fc05072624de4598b3"
+    },
+    "protocol": "5c661e00882277d9cd0bff1157ccc4bdba2045a6ec49e70271ac7ef8408a2967"
+  },
+  "packets": {
+    "r3": [
+      "fc745277a91e00cf1242bd497412b8573147da4b896906db2a540255f9e14838",
+      "c211d1be59894b860bec8b97d42d67c9aa5cb239ee07cc049ccd62041616807e",
+      60
+    ],
+    "r4": [
+      "37d2682c55838b6a2e4055cc087d787175ed63e91909f500f166f835b81449a4",
+      "fdb4b937119f6c12d73b556ad821d9610fe05cd3ebd582ca293aff986b69d372",
+      57
+    ],
+    "r5": [
+      "890393170a9d4ef51f14535dc9cc9a12fe69fea358f27b9ff96a80709b0b3607",
+      "b75baea02b74c6514e4e312e32e5271fc3be694674fa34030fb1a1e54b0ba143",
+      71
+    ],
+    "r9": [
+      "ecb30fcb78903ce19a4d8cc1c7908f12d905051a1b135bc6c8fe331b1bdfa5be",
+      "7d1d411552db000f8d0a94bc400f7b4b399a3416752f4c47ee1965695e22cee8",
+      60
+    ]
+  },
+  "pair_order": "5c661e00882277d9cd0bff1157ccc4bdba2045a6ec49e70271ac7ef8408a2967",
+  "reconstruction": {
+    "harness": "604a3b4fcd0a3be8dfc90a2e45a2a2a90963a36b83276c37b0e0f70595dd3a84",
+    "identity": "7cc53d944e93ee8d1aac0cb2693556dc31a2bd457e17fa9162fd5b60134f5bce",
+    "profiles": {
+      "proof.py": "d059faca3be2611fc680695471f35b3faf446146162f0f0f87357dcee80bf9eb",
+      "reconstruct.py": "3b873eee9b3a95c20cbf0480d687af52e00ef4894371e7fc05072624de4598b3"
+    },
+    "protocol": "5c661e00882277d9cd0bff1157ccc4bdba2045a6ec49e70271ac7ef8408a2967"
+  },
+  "relationship": {
+    "harness": "1f2d0b4eaa85bff36b9e3800928eea558be54885cd4363a69e09c9e552c51009",
+    "identity": "7cc53d944e93ee8d1aac0cb2693556dc31a2bd457e17fa9162fd5b60134f5bce",
+    "profiles": {
+      "proof.py": "d059faca3be2611fc680695471f35b3faf446146162f0f0f87357dcee80bf9eb",
+      "reconstruct.py": "3b873eee9b3a95c20cbf0480d687af52e00ef4894371e7fc05072624de4598b3",
+      "relationship.py": "589e94c49a33cfa3ba22c27a74aff017f1cb67d8d93a8cfc5a05e715fc4f680c"
+    },
+    "protocol": "5c661e00882277d9cd0bff1157ccc4bdba2045a6ec49e70271ac7ef8408a2967"
+  },
+  "replay_manifest": "49d0333f27bfdb562c3a9b1b7ef4ba9016bc2dd22ce52befcbf6d3d53975319d",
+  "runtime": {
+    "backend": "local-server",
+    "context_length": 65536,
+    "engine_sha256": "f9607dbf2e8f905bdaba8405bfe109c1b00009e17519738dc77a17f850c22fb6",
+    "identity_basis": "managed Basalt file SHA-256",
+    "location": "local",
+    "model": "swift-qwen4-35b-a3b-laif",
+    "model_digest": "e8b3afdd3494e4b6230fe15e627bda6fdac972787de7110701f55f3fce307052",
+    "options": {
+      "direct_answer_allowed": true,
+      "local_thinking": "low",
+      "minimum_generation_budget": 4096,
+      "num_ctx": 8192,
+      "reasoning_budget": 1536,
+      "seed": 42,
+      "temperature": 0
+    },
+    "runtime": "Basalt",
+    "version": "Basalt 0.11.0"
+  }
+}

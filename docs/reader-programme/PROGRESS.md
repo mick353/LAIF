@@ -29,17 +29,18 @@ Token economy:
 ## Current state, 28 December 2026
 
 Codex owns the evidence-first release. Mick approved replacing automatic
-verdict headings with questions and passages. Keep #258 on hold. #259 is in
-main. Site v60 uses the same 31 engine files as v59. Preserve historical records.
+verdict headings with questions and passages. Keep #258 on hold. #259 and #260 are in
+main. Site v61 verified all 31 engine files. Preserve historical records.
 
 | Phase | State | Evidence or next action |
 |---|---|---|
-| Presentation | Live on owner-private Site v60 | Keep machine labels available as diagnostics only |
+| Presentation | Live on owner-private Site v61 | Keep machine labels available as diagnostics only |
 | Retrieval | [11-source check](../verification/RETRIEVAL_CHECK.md) | Component ranking found 9/19 targets in the first three. No score or verdict change. |
 | Wrapped prose | Verified for retrieval | Wrapped right and following paragraphs recovered from the retained text |
 | Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
-| #248 | Paired run in progress | All 248 disclosed cases, one Swift configuration |
-| Qualification | Pending | No new default or sealed scoring without a frozen candidate |
+| #248 | [Compared on Swift](../research/swift-paired-20261228/README.md) | Keep linked operations. The alternative lost 20 correct labels overall |
+| Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified, including eight multi-window records |
+| Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
 **Lead:** Codex. **Integration branch:** main. Before this consolidation the PC
@@ -71,8 +72,8 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 
 | PR | State | Needs |
 |---|---|---|
-| [#248](https://github.com/mick353/LAIF/pull/248) | Later reader work (v23), 46 commits not on main | Compare with the current default on Swift before the next freeze. Its v18 failed a blind test at 13/16. |
-| #156, #249, #250, #251 | Approved by Mick and combined on codex/approved-evidence-20261228 | See [review and limitations](../verification/CURRENT.md). Hosted pin is separate. |
+| [#248](https://github.com/mick353/LAIF/pull/248) | Rejected for promotion | 207/248 correct, 15/166 wrong firm, 85/184 complete against 78/184 for default. |
+| #156, #249, #250, #251 | Combined in #257 | See [review and limitations](../verification/CURRENT.md). Hosted pin is separate. |
 
 **Closed on 28 December without merging.** Branches are kept and any PR can be reopened.
 
@@ -86,10 +87,10 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 
 ## What to do next
 
-- [ ] Run #248's reader and the current default on Swift over the same disclosed
+- [x] Run #248's reader and the current default on Swift over the same disclosed
   rounds. Keep one and close the other line of work.
 - [ ] Work on the known errors: wrong MIXED findings and governing-body (G.1) findings.
-- [ ] Build a new sealed round. Rounds 1 to 5 and 9 have been scored. Use separate
+- [x] Build a new sealed round. Independent AI labelling sessions agreed on 58 of 60 before adjudication. Owner spot check remains outstanding. Rounds 1 to 5 and 9 have been scored. Use separate
   annotator, second annotator and adjudicator sessions that do not build the reader.
 - [ ] Freeze the reader, score that round once on the PC and publish the result
   whether it passes or fails.
@@ -314,6 +315,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December · Codex · Swift comparison and replay branch. [Results](../research/swift-paired-20261228/RESULTS.md) separate exact decisions, complete evidence, deferrals and reference sensitivity. #260 verified live on private Site v61. New PC evidence view preserves linked context and restores a truncated operation. No change to the production reader, formal checks or thresholds. Do not spend the new sealed set until development results justify qualification.
 
 28 December · Codex · Verified #259 on real DTA and EU exports. Site v60 completed 2,559 windows and reused results without keeping a model loaded. Extending the provision index and question retrieval. Paired Swift run continues separately. Fresh round sealed, unscored.
 

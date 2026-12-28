@@ -146,6 +146,27 @@ class ModelBackendTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.assess_with_backend(self.path, "A.1.2", backend, 2, 3)
 
+    def test_identical_repeated_requests_replay_without_weakening_seals(self):
+        ident = dict(model="test", backend="local-server", options={"seed": 42})
+        args = ("system", "prompt", {}, 50)
+        record = mb.seal_response(ident, *args, {"text": "answer", "usage": {"n": 1}})
+        path = self.dir / "repeat.jsonl"
+        path.write_bytes((mb.canonical(record) + b"\n") * 2)
+        before = path.read_bytes()
+        for replay in (mb.ReplayBackend(path), mb.ReplayBackend.from_records([record, record])):
+            self.assertEqual(replay.repeated_records, 1)
+            self.assertEqual(len(replay.records), 1)
+            self.assertEqual(replay.generate(*args), record["response"])
+            self.assertEqual(replay.generate(*args), record["response"])
+        self.assertEqual(path.read_bytes(), before)
+        with self.assertRaisesRegex(mb.BackendError, "seal"):
+            mb.ReplayBackend.from_records([record, dict(record, record_sha256="bad")])
+        for other in ({"text": "different"}, {"text": "answer", "usage": {"n": True}},
+                      {"backend_error": "timeout"}):
+            changed = mb.seal_response(ident, *args, other)
+            with self.assertRaisesRegex(mb.BackendError, "conflicting"):
+                mb.ReplayBackend.from_records([record, changed])
+
     def test_recorded_reading_replays_byte_identically_without_a_model(self):
         records = self.dir / "records.jsonl"
         server = self.server()
