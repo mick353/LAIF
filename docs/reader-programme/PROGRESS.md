@@ -13,6 +13,10 @@ added restricted actors, passive limits, negative contractions and consequence
 clauses. Replay over all four spent batches found 42/42 and flagged 3/26 controls
 (two format rules and a retention period), on both raw and collapsed text. These
 are development results for retrieval, not accuracy, legal authority or A.3 credit.
+A fifth unseen batch at 27ffb85 located 6/7 and flagged 1/5 controls.
+A description of an absent facility was mistaken for a prohibition. A condition
+on availability was missed. After separating descriptive negatives from modal
+prohibitions and adding conditional availability, this batch is development only.
 No sealed study labels used. Owner review remains necessary for this new report section.
 
 Swift development probe of #248 against seven selected prior errors on the 16K

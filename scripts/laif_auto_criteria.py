@@ -141,12 +141,14 @@ def clauses(text):
 # is worth showing even when there is no evidence of an AI operating control.
 _REVIEW_FORMS = (
     ("Possible prohibition", re.compile(
-        r"\b(?:(?:must|may|shall|can|does|do)\s+not|cannot|"
+        r"\b(?:(?:must|may|shall|can)\s+not|(?:does|do)\s+not\s+(?:allow|permit|authori[sz]e|accept|grant)|cannot|"
         r"(?:(?:is|are|was|were)\s+not|(?:is|are|was|were)n['’]t)\s+(?:allowed|permitted|authori[sz]ed|accepted)"
         r"|(?:is|are)\s+(?:forbidden|prohibited|barred)|"
         r"(?:must|shall)\s+(?:have\s+no|refrain\s+from|avoid|stay\s+clear\s+of))\b", re.I)),
     ("Possible prerequisite or exception", re.compile(
-        r"\b(?:only\s+(?:[\w'-]+\s+){1,14}(?:can|may|(?:is|are)\s+(?:allowed|permitted|authori[sz]ed))"
+        r"\b(?:only\s+(?:available|open|applicable|valid|accessible|offered|allowed|permitted|eligible)"
+        r"\s+(?:to|for|when|if|after|before|until|during|within|with|on|in)"
+        r"|only\s+(?:[\w'-]+\s+){1,14}(?:can|may|(?:is|are)\s+(?:allowed|permitted|authori[sz]ed))"
         r"|(?:must|shall)\s+[^.!?;]{1,150}\b(?:no\s+later\s+than|or\s+else|on\s+pain\s+of)"
         r"|unless|except\s+(?:where|when|on|as|if|with)|only\s+(?:if|when|where|after|before|with|to|within|for|by)|"
         r"(?:must|shall|required\s+to)\s+(?:[\w-]+\s+){0,6}(?:approval|consent|permission|authori[sz]ation))\b", re.I)),

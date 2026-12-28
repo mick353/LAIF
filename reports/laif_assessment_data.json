@@ -339,7 +339,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
           "items": [
             {
@@ -350,15 +350,6 @@
               "quote_sha256": "c7e6a2ee18440aa1851e1e134493b14ee494469e4cd0654d1aab0ee4d96d9742",
               "reason": "Possible prohibition",
               "start_char": 4000
-            },
-            {
-              "end_char": 6454,
-              "exact_quote": "(e) The interests of Americans who increasingly use, interact with, or purchase AI and AI-enabled products in their daily lives must be protected. Use of new technologies, such as AI, does not excuse organizations from their legal obligations, and hard-won consumer protections are more important than ever in moments of technological change. The Federal Government will enforce existing consumer protection laws and principles and enact appropriate safeguards against fraud, unintended bias, discrimination, infringements on privacy, and other harms from AI. Such protections are especially important in critical fields like healthcare, financial services, education, housing, law, and transportation, where mistakes by or misuse of AI could harm patients, cost consumers or small businesses, or jeopardize safety or rights. At the same time, my Administration will promote responsible uses of AI that protect consumers, raise the quality of goods and services, lower their prices, or expand selection and availability.",
-              "extracted_line": 13,
-              "partial": false,
-              "quote_sha256": "548fd1417aa7b2f2fd6b95efeee695eebb2549049d64f0c9571e47e2927ed193",
-              "reason": "Possible prohibition",
-              "start_char": 5434
             }
           ],
           "omitted": 0
@@ -989,19 +980,9 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
-          "items": [
-            {
-              "end_char": 3187,
-              "exact_quote": "a)\nAI\nsystems should be robust, secure and safe throughout their entire lifecycle so\nthat, in conditions of normal use, foreseeable use or misuse, or other adverse\nconditions, they function appropriately and do not pose unreasonable safety\nand/or security risks.",
-              "extracted_line": 85,
-              "partial": false,
-              "quote_sha256": "f5ab3cd3d8343eb937b98138decae4ca5621bba857e78e4eb72dff8a1ef29fb9",
-              "reason": "Possible prohibition",
-              "start_char": 2925
-            }
-          ],
+          "items": [],
           "omitted": 0
         },
         "schema": "laif.automatic-criteria.v2",
@@ -1617,28 +1598,9 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
-          "items": [
-            {
-              "end_char": 5221,
-              "exact_quote": "ocess and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness. |\n| GOVERN 2:Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks. | GOVERN 2.1: Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.GOVERN 2.2: The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.GOVERN 2.3: Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment. |\n| GOVERN 3:Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle. | GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, exp",
-              "extracted_line": 26,
-              "partial": true,
-              "quote_sha256": "329e8d6f13abec03f189c73531c59d614fcfdf08c2871a9701bf0d1daf81857a",
-              "reason": "Possible prohibition",
-              "start_char": 3621
-            },
-            {
-              "end_char": 8862,
-              "exact_quote": "## Map\nThe MAP function establishes the context to frame risks related to an AI system. The AI lifecycle consists of many interdependent activities involving a diverse set of actors (See Figure 3). In practice, AI actors in charge of one part of the process often do not have full visibility or control over other parts and their associated contexts. The interdependencies between these activities, and among the relevant AI actors, can make it difficult to reliably anticipate impacts of AI systems. For example, early decisions in identifying purposes and objectives of an AI system can alter its behavior and capabilities, and the dynamics of deployment setting (such as end users or impacted individuals) can shape the impacts of AI system decisions. As a result, the best intentions within one dimension of the AI lifecycle can be undermined via interactions with decisions and conditions in other, later activities.\nThis complexity and varying levels of visibility can introduce uncertainty into risk management practices. Anticipating, assessing, and otherwise addressing potential sources of negative risk can mitigate this uncertainty and enhance the integrity of the decision process.\nThe information gathered while carrying out the MAP function enables negative risk prevention and informs decisions for processes such as model management, as well as an initial decision about appropriateness or the need for an AI solution. Outcomes in the\nMAP function are the basis for the MEASURE and MANAGE functions. Without contextual knowledge, and awareness of risks within the identified contexts",
-              "extracted_line": 40,
-              "partial": true,
-              "quote_sha256": "ce38fc36547008e905b021d1645b39c25db92c8c978c0abbfeafb5470818214a",
-              "reason": "Possible prohibition",
-              "start_char": 7262
-            }
-          ],
+          "items": [],
           "omitted": 0
         },
         "schema": "laif.automatic-criteria.v2",
@@ -2248,28 +2210,9 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
-          "items": [
-            {
-              "end_char": 5035,
-              "exact_quote": "Suppliers should note that while DTAC applies to DHTs which cover software products, Health IT systems subject to DCB0129 may include hardware elements provided alongside the software. If the DHT product under assessment is being provided as part of a Health IT system with hardware elements, the DCB0129 documentation requested should cover the full scope of the Health IT system being offered, including any hardware elements. If a manufacturer considers that the C1 Clinical Safety is not applicable to the product being assessed, rationale must be submitted detailing why DCB0129 does not apply.",
-              "extracted_line": 30,
-              "partial": false,
-              "quote_sha256": "faee9fb7134b688fea421abc3c2adff5fc552c66adb9723f2b15db924c770d7f",
-              "reason": "Possible prohibition",
-              "start_char": 4436
-            },
-            {
-              "end_char": 10155,
-              "exact_quote": "al time direct care of patients/service users. Further guidance on applicability can be found on NHS England’s website.If you have answered Yes, you may skip question C1.2.1 and proceed to C1.2.2If you have answered No, please provide a justification in C1.2.1. You may then skip the following questions and proceed to question C2. |  |\n| C1.2.1 | Please provide a justification for why your product does not fall in scope of DCB0129 | Free Text | Where a manufacturer believes their product is not in scope, they must provide their reasons justifying this.This justification should be provided by the manufacturer considering the terms as defined in the DCB0129 standard and applicability guidance linked previously.Please note commissioning organisations can challenge the determination if not in agreement. |  |\n| C1.2.2 | Have you undertaken Clinical Risk Management activities for this product which comply with DCB0129? | Yes | No | The DCB0129 standard applies to manufacturers of Health IT system.  If your software product is placed on the market as part of a system including hardware components, please provide DCB0129 documentation for the whole Health IT system, including hardware elements. | To pass, the manufacturer is required to confirm that they have undertaken Clinical Risk Management activities in compliance with DCB0129. |\n| C1.2.3 | Please detail your clinical risk management system | Provided | Not provided | DCB0129 sets out the activities that must and should be undertaken for Health IT systems.An example clinical risk management system template can be downloaded fro",
-              "extracted_line": 40,
-              "partial": true,
-              "quote_sha256": "14808ea28b2fa33837aeebd38a5b483f39d3c89861eb1e045e9be602cff68fd6",
-              "reason": "Possible prohibition",
-              "start_char": 8555
-            }
-          ],
+          "items": [],
           "omitted": 0
         },
         "schema": "laif.automatic-criteria.v2",
@@ -2853,19 +2796,9 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
-          "items": [
-            {
-              "end_char": 2162,
-              "exact_quote": "2. Deployers shall have sufficient information about the system to ensure its use\nremains within the scope of its intended purpose and does not put at risk the\nhealth, safety or fundamental rights of natural persons. Providers shall supply\nmeaningful information about the system's capabilities, limitations, and the\ndegree of accuracy and reliability of outputs.",
-              "extracted_line": 32,
-              "partial": false,
-              "quote_sha256": "b562c943bf6580729f5c38db91c4e532db184fcea445595c653b0105566fde7f",
-              "reason": "Possible prohibition",
-              "start_char": 1799
-            }
-          ],
+          "items": [],
           "omitted": 0
         },
         "schema": "laif.automatic-criteria.v2",
@@ -3488,7 +3421,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
           "items": [],
           "omitted": 0
@@ -4068,7 +4001,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
           "items": [],
           "omitted": 0
@@ -4645,19 +4578,9 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
-          "items": [
-            {
-              "end_char": 1070,
-              "exact_quote": "Federal agencies using AI in high-stakes decisions affecting members of the public\nshall design systems to provide meaningful explanations of their outputs and to\nsupport oversight by affected individuals and government officials. Accountability\nfor all Federal agencies for their AI use is paramount. Agencies shall ensure that\nAI deployment maintains appropriate human oversight and does not abrogate the\nrights or welfare of the public.",
-              "extracted_line": 15,
-              "partial": false,
-              "quote_sha256": "765dae60f3d01a8d1ce5c9fb4fc25f26633ec916d8a9eb952ae4eb4e17ba935f",
-              "reason": "Possible prohibition",
-              "start_char": 631
-            }
-          ],
+          "items": [],
           "omitted": 0
         },
         "schema": "laif.automatic-criteria.v2",
@@ -5280,7 +5203,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
           "items": [
             {
@@ -5931,7 +5854,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "e01d71ee29f31d47954c75e46757e42de29bc001d803fc9200f3fa16593164a5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
         "restriction_review": {
           "items": [],
           "omitted": 0
@@ -6233,5 +6156,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "24aaad4c2f8921fe"
+  "toolchain_fingerprint": "cea34381c79704ec"
 }

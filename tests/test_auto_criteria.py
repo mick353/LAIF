@@ -45,6 +45,20 @@ class RestrictionReviewTests(unittest.TestCase):
                 self.assertEqual(result["restriction_review"]["items"][0]["exact_quote"], text)
                 self.assertFalse(result["criteria"][2]["components"][0]["supported"])
 
+    def test_conditions_and_prohibitions_are_distinct_from_descriptions(self):
+        for subject in ("This clinic", "An account"):
+            for predicate, expected in (
+                ("does not have a listed address.", False),
+                ("does not display a user count.", False),
+                ("must not have a shared password.", True),
+                ("is only available to approved members.", True),
+                ("is only accessible during office hours.", True),
+                ("does not permit unaccompanied visits.", True),
+            ):
+                with self.subTest(subject=subject, predicate=predicate):
+                    review = judge(f"{subject} {predicate}")["restriction_review"]
+                    self.assertEqual(bool(review["items"]), expected)
+
     def test_unfinished_modal_only_across_layout_gap(self):
         text = "Allocation must be\n \n limited to resident members."
         self.assertEqual(judge(text)["restriction_review"]["items"][0]["exact_quote"], text)
