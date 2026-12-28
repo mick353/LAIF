@@ -138,6 +138,7 @@ def clauses(text):
 
 
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
+    from laif_engine import evidence_search
     parts = list(clauses(text))
     boundary_parts = list(_boundary_witnesses(parts))
     eligible = evidence_eligible is True and bool(parts)
@@ -208,6 +209,8 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
     return {"schema": SCHEMA, "method_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "extracted_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "source_scope": source_scope, "evidence_eligible": eligible, "criteria": rows,
+            "review_questions": evidence_search.retrieve(text, RULES) if eligible else [],
+            "search_method_sha256": evidence_search.method_sha256(),
             "limitations": ["Rules cover explicit English wording and can miss equivalent formulations.",
                             "Clause matches do not resolve cross-references, exceptions, legal authority or actor identity.",
                             "No calibrated accuracy probability or independently validated effectiveness is available.",
@@ -220,19 +223,54 @@ def markdown(result):
     def safe(value):
         value = html.escape(str(value), quote=False)
         return re.sub(r"([\\`*_{}\[\]()#+!|>])", r"\\\1", value)
-    lines = ["## Automatic eight-criterion documentary judgments", "",
-             "Provisional rule-based assessment; inspect source context before relying on it. Authored conclusions remain separate.", ""]
+    def quoted(passage):
+        from scripts.laif_process_document import (
+            _incomplete_quote_reason, normalize_quote_for_display, unresolved_split_word_damage,
+        )
+        raw = passage["exact_quote"]
+        display, changed, _ = normalize_quote_for_display(raw)
+        if unresolved_split_word_damage(display)[0] or _incomplete_quote_reason(display):
+            return ["Check this location in the original. The extract may be damaged or incomplete.", ""]
+        note = ["Spacing repaired for display. The exact text remains in the JSON.", ""] if changed else []
+        return note + ["> " + safe(line) for line in display.splitlines()] + [""]
+
+    lines = ["## Questions to resolve", "",
+             "**Not yet judged.** These are starting points for a reader. A text match cannot establish "
+             "that a safeguard applies, and a missing match cannot establish that it is absent.",
+             "", "For each question, identify who must act, which cases are covered and what could "
+             "change the answer. Compare the wording with evidence of actual practice. "
+             "Any authored conclusions appear separately.", ""]
+    eligible = result.get("evidence_eligible") is True
+    questions = {q["criterion_id"]: q for q in result.get("review_questions", [])}
+    if not eligible:
+        lines += ["SOURCE_VERIFICATION_REQUIRED — not assessed; check the original source.", ""]
+    else:
+        lines += ["### Passages to inspect", "",
+                  "The search ranks overlapping words and related provisions across the full extracted text. "
+                  "It shows up to three distinct passages per question. Line numbers refer to extracted text. "
+                  "The JSON includes all candidate locations. Nearby text can qualify or contradict a passage.", ""]
     for row in result["criteria"]:
-        lines += [f"### {row['criterion_id']} — {row['determination']}", "", row["reader_summary"], ""]
-        for feature in row["components"]:
-            if row["determination"] == "REVIEW_REQUIRED":
-                reading = "not assessed; check the original source"
-            else:
-                reading = "explicit requirement found" if feature["supported"] else "not established by explicit wording"
-            lines.append(f"- {feature['component']}: {reading}")
-            for witness in feature["witnesses"]:
-                polarity = "SOURCE_VERIFICATION_REQUIRED" if row["determination"] == "REVIEW_REQUIRED" else witness["polarity"]
-                lines += [f"  - Extracted line {witness['extracted_line']}; {polarity}", "",
-                          *["> " + safe(line) for line in witness["exact_quote"].splitlines()], ""]
+        cid = row["criterion_id"]
+        question = questions.get(cid)
+        lines += [f"### {cid} — {safe(row['name'])}", ""]
+        if question:
+            lines += [question["question"], ""]
+        lines += ["Check for " + ", ".join(f["component"] for f in row["components"]) + ".", ""]
+        if not eligible:
+            continue
+        if not question:
+            lines += ["This earlier record has no ranked search. Consult its saved source and diagnostic data.", ""]
+            continue
+        if not question["passages"]:
+            lines += ["No passage selected. Check definitions, cross-references and any separate procedures.", ""]
+            continue
+        lines += [f"Showing {len(question['passages'])} of {question['candidate_count']} candidate locations.", ""]
+        for passage in question["passages"]:
+            note = " (partial sentence, inspect the original)" if passage["partial"] else ""
+            lines += [f"**Extracted line {passage['extracted_line']}**{note}", "", *quoted(passage)]
+            if "context_after" in passage:
+                context = passage["context_after"]
+                lines += [f"Following text from line {context['extracted_line']} (check its scope)", "",
+                          *quoted(context)]
     lines += ["### Limits", "", *["- " + line for line in result["limitations"]], ""]
     return lines

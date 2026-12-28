@@ -1,5 +1,32 @@
 # Current verified state
 
+## Evidence-first release candidate, 28 December 2026
+
+Mick approved replacing automatic verdict headlines with passages and questions.
+The [authored comparison](AUTHORED_COMPARISON.md) explains why raw diagnostic
+matches are unsuitable for a score. Existing authored findings remain separate.
+No automatic credit, reader default, source record or pass mark is changed.
+
+The [retrieval module](../../laif_engine/evidence_search.py) searches the
+extracted prose, including wrapped lines, with BM25 term weighting, query
+coverage and existing provision routes. The rank helps choose where to start
+reading. Neither retrieval nor text overlap establishes that a requirement
+applies. The legacy diagnostic still works line by line for historical comparison.
+Locations are Unicode offsets into the extract.
+
+The design follows [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/)
+in evaluating evidence independently from conclusions, and
+[LegalBench-RAG](https://arxiv.org/abs/2408.10343) in checking precise source spans.
+Those studies do not establish performance on LAIF. Short passages can omit
+a parent duty. Following text can be unrelated. Tables, OCR errors, abbreviations,
+cross-references and vocabulary outside English need review.
+
+The owner-private Site has separate release steps. Baseline v58 matched
+a93c8eb. On that version DTA 2.1 retained 119 source-linked passages. Its
+downloaded bundle verified against all 24 manifest entries and the original
+extraction. Revert the evidence-first merge and restore v58 for rollback.
+No record migration is needed.
+
 ## Approved evidence integration, 28 December 2026
 
 Codex combined the four owner-approved changes on codex/approved-evidence-20261228 from 6343d22. #156 keeps the matched occurrence in the quotation. The assessment JSON changes 15 quotations and method identities only. #251 adds related passages to the [sample research report](../examples/sample-scholarly-report.md) without formal credit. Even a demonstration disclaimer can appear as a lead. Check relevance. Preserve older dossiers with their matching software and generate new ones separately.
