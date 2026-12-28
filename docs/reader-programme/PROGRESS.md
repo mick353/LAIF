@@ -29,12 +29,13 @@ Token economy:
 ## Current state, 28 December 2026
 
 Codex owns the evidence-first release. Mick approved replacing automatic
-verdict headings with questions and passages. Keep #258 on hold. #257 is in
-main and Site v58 checked all 29 pinned files. Preserve historical records.
+verdict headings with questions and passages. Keep #258 on hold. #259 is in
+main. Site v60 uses the same 31 engine files as v59. Preserve historical records.
 
 | Phase | State | Evidence or next action |
 |---|---|---|
-| Presentation | Approved, preparing release | Keep machine labels available as diagnostics only |
+| Presentation | Live on owner-private Site v60 | Keep machine labels available as diagnostics only |
+| Retrieval | [11-source check](../verification/RETRIEVAL_CHECK.md) | Component ranking found 9/19 targets in the first three. No score or verdict change. |
 | Wrapped prose | Verified for retrieval | Wrapped right and following paragraphs recovered from the retained text |
 | Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
 | #248 | Paired run in progress | All 248 disclosed cases, one Swift configuration |
@@ -313,6 +314,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December · Codex · Verified #259 on real DTA and EU exports. Site v60 completed 2,559 windows and reused results without keeping a model loaded. Extending the provision index and question retrieval. Paired Swift run continues separately. Fresh round sealed, unscored.
 
 28 December · Codex · Audited all seven retained sources. The retrieval index covers all matching locations with a short ranked display and separate following context. Report generation and PC/browser integration are under release verification. The paired comparison is running against a93c8eb. No fresh labels opened.
 

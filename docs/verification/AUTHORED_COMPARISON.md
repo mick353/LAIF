@@ -4,7 +4,7 @@
 
 The automatic and source-bound reviews share a label on **12 of 16 criteria**. Of 38 authored excerpts, **3** overlap a rule witness for the same criterion and **0** overlap an explicitly credited witness. A matching label can hide different evidence.
 
-The full candidate list overlaps **10 of 38** criterion-linked excerpts. The displayed core passages overlap **3**. **0** are wholly contained. Improving rank alone cannot recover a passage that never entered the candidate list.
+The full candidate list overlaps **17 of 38** criterion-linked excerpts. The displayed core passages overlap **3**. **0** are wholly contained. Improving rank alone cannot recover a passage that never entered the candidate list.
 
 DTA has four disagreements. On A.3, a mention of scope gives a partial rule label even without an explicit component match. The author discusses deployment gates and outstanding operational tests. On Q2, Q3 and G.1 the author finds partial support in proportionality, change review and oversight. The rules find none. All eight NIST labels coincide. Neither source has independently adjudicated answers.
 
@@ -18,21 +18,21 @@ Count each authored excerpt once per column. Rule includes all automatic witness
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Australian DTA policy 2.1 | A.1 | same | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | Australian DTA policy 2.1 | A.2 | same | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Australian DTA policy 2.1 | A.3 | **different** | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Australian DTA policy 2.1 | A.3 | **different** | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Australian DTA policy 2.1 | A.4 | same | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Australian DTA policy 2.1 | Q1 | same | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Australian DTA policy 2.1 | Q2 | **different** | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Australian DTA policy 2.1 | Q1 | same | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Australian DTA policy 2.1 | Q2 | **different** | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | Australian DTA policy 2.1 | Q3 | **different** | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Australian DTA policy 2.1 | G.1 | **different** | 4 | 0 | 0 | 1 | 2 | 1 | 1 | 0 |
-| NIST AI RMF 1.0 | A.1 | same | 2 | 1 | 0 | 2 | 1 | 1 | 1 | 0 |
+| Australian DTA policy 2.1 | G.1 | **different** | 4 | 0 | 0 | 1 | 3 | 1 | 1 | 0 |
+| NIST AI RMF 1.0 | A.1 | same | 2 | 1 | 0 | 2 | 1 | 0 | 0 | 0 |
 | NIST AI RMF 1.0 | A.2 | same | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| NIST AI RMF 1.0 | A.3 | same | 2 | 1 | 0 | 2 | 2 | 0 | 0 | 0 |
+| NIST AI RMF 1.0 | A.3 | same | 2 | 1 | 0 | 2 | 2 | 1 | 1 | 0 |
 | NIST AI RMF 1.0 | A.4 | same | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | NIST AI RMF 1.0 | Q1 | same | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | NIST AI RMF 1.0 | Q2 | same | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | NIST AI RMF 1.0 | Q3 | same | 2 | 1 | 0 | 1 | 2 | 1 | 1 | 0 |
-| NIST AI RMF 1.0 | G.1 | same | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | 38 | 3 | 0 | 9 | 10 | 3 | 3 | 0 |
+| NIST AI RMF 1.0 | G.1 | same | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| **Total** | | | 38 | 3 | 0 | 9 | 17 | 3 | 3 | 0 |
 
 ## All retained sources
 

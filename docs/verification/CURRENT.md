@@ -1,6 +1,14 @@
 # Current verified state
 
-## Evidence-first release candidate, 28 December 2026
+## Search and downloads, 28 December 2026
+
+The private Site v60 ran the complete original EU Act extract (92,141 words) through all eight questions and 2,559 local semantic windows. The browser opened the final one of 310 ranked A.1 locations. The lead at line 5538 included the wrapped provision and adjacent qualifications. A second question reopened immediately without another model run. Earlier v59 saved DTA 2.1 and the record survived deployment.
+
+Both downloaded archives verified all 24 manifest entries against their bytes. The two standalone copies matched the bundled HTML except for export times. All displayed core quotes and following context matched the retained extract. The DTA index kept 119 provisions. A separate EU index kept 160 detailed provisions of 459, motivating the follow-up below.
+
+The follow-up keeps up to 640 detailed cards and records every additional location with exact offsets, line and SHA-256. For low-quality text it retains locations only. Historical records stay as produced. See [retrieval results and misses](RETRIEVAL_CHECK.md). The browser deployment has its own release check. To roll back, revert this index update, restore Site v60 and preserve newer records for their matching engine.
+
+## Evidence-first release, 28 December 2026
 
 Mick approved replacing automatic verdict headlines with passages and questions.
 The [authored comparison](AUTHORED_COMPARISON.md) explains why raw diagnostic

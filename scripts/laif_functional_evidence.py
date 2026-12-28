@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 SCHEMA = "laif.functional-evidence.v1"
-MAX_ITEMS = 160
+MAX_ITEMS = 640  # Detailed cards. Additional matches retain their exact source coordinates.
 MAX_SPAN = 1800
 PAGE = re.compile(r"<!--\s*PDF page \d+\s*-->", re.I)
 LABEL = re.compile(r"(?:[A-Z]{1,5}[-.]?)?\d+(?:\.\d+){0,4}[.):]?|\([a-z0-9]+\)")
@@ -319,10 +319,16 @@ def analyse(text, *, eligible):
         counts.update(set(link["criterion"] for link in links))
         result["located"] += 1
         records.append((start, end, cut, cues, links, intro))
-    # Sample throughout very long sources rather than silently keeping just the beginning.
+    # Bound repeated route prose in large workspace snapshots. Keep an index
+    # into the hash-bound extract for every passage outside the detailed cards.
     if len(records) > MAX_ITEMS:
-        result["omitted"] = len(records)-MAX_ITEMS
-        records = [records[i*(len(records)-1)//(MAX_ITEMS-1)] for i in range(MAX_ITEMS)]
+        detailed = {i*(len(records)-1)//(MAX_ITEMS-1) for i in range(MAX_ITEMS)}
+        result["omitted"] = len(records)-len(detailed)
+        result["additional_locations"] = [
+            dict(start_char=a, end_char=b, extracted_line=1+bisect_right(starts, a),
+                 quote_sha256=hashlib.sha256(text[a:b].encode()).hexdigest())
+            for i, (a, b, *_) in enumerate(records) if i not in detailed]
+        records = [records[i] for i in sorted(detailed)]
     for start, end, cut, cues, links, intro in records:
         body = text[start:end]
         result["items"].append(dict(start_char=start, end_char=end, exact_quote=body, extracted_line=1+bisect_right(starts, start),
