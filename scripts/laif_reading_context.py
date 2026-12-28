@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from scripts import laif_local_read as reader
+from scripts import laif_citation_context as context
 from scripts import laif_linked_operations as linked
 from scripts import laif_scope_windows as windows
 from scripts import laif_model_backend as models
@@ -93,6 +94,19 @@ def render(text, receipt, result):
         return (f'<p>Line {line} · Characters {a+1}–{b}</p><blockquote>{value}</blockquote>'
                 f'<small>SHA-256 {digest(text[a:b])}</small>')
 
+    units = context.local_units(text, result["window"])
+    displayed = set()
+
+    def nearby(span):
+        full = context.expand(span, units)
+        if full == span or full in displayed:
+            return ""
+        displayed.add(full)
+        return ('<details><summary>Read the surrounding wording</summary>'
+                '<p>Extra wording from the same text block. Check which parts apply. '
+                'The reader did not necessarily cite the whole block.</p>'
+                + quote(full) + '</details>')
+
     component = receipt["component_id"]
     question = linked.linked_scope(component)[0]["function"]
     page = ["""<!doctype html><html lang="en"><meta charset="utf-8">
@@ -114,14 +128,15 @@ summary{cursor:pointer;font-weight:bold}summary:focus{outline:3px solid #207483}
     if not result["cards"]:
         page.append('<p>No operative passage selected. This does not establish absence. Read the full selection below.</p>')
     for i, card in enumerate(result["cards"], 1):
+        displayed.clear()  # Standalone access even when a different card cites the same block.
         title = "Possible provision" if card["direction"] == "EXPLICIT" else "Possible exclusion"
         page.append(f'<section><h2>{i}. {title}</h2>')
         if card["restored"]:
             page.append('<p><strong>Check the longer passage.</strong> The saved quotation cut through '
                         'the selected operation. The full range is shown here.</p>')
-        page.append(quote(card["envelope"], card["anchor"]))
+        page.append(quote(card["envelope"], card["anchor"]) + nearby(card["envelope"]))
         for span in sorted(card["linked"]):
-            page.append('<h3>Linked context</h3>'+quote(span))
+            page.append('<h3>Linked context</h3>'+quote(span)+nearby(span))
         page.append('</section>')
     if result["unattached"]:
         page.append('<h2>Check these links</h2><p>More than one reading may fit. Check each pair in its source.</p>')

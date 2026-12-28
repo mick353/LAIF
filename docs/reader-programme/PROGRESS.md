@@ -39,7 +39,7 @@ main. Site v61 verified all 31 engine files. Preserve historical records.
 | Wrapped prose | Verified for retrieval | Wrapped right and following paragraphs recovered from the retained text |
 | Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
 | #248 | [Compared on Swift](../research/swift-paired-20261228/README.md) | Keep linked operations. The alternative lost 20 correct labels overall |
-| Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified, including eight multi-window records |
+| Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified. Optional surrounding blocks expose more wording |
 | Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
@@ -88,7 +88,7 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 ## What to do next
 
 - [x] Run #248's reader and the current default on Swift over the same disclosed
-  rounds. Keep one and close the other line of work.
+  rounds. Kept linked operations. #248 closed after #261.
 - [ ] Work on the known errors: wrong MIXED findings and governing-body (G.1) findings.
 - [x] Build a new sealed round. Independent AI labelling sessions agreed on 58 of 60 before adjudication. Owner spot check remains outstanding. Rounds 1 to 5 and 9 have been scored. Use separate
   annotator, second annotator and adjudicator sessions that do not build the reader.
@@ -315,6 +315,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December · Codex · #261 merged. Closed #248 without removing its branch. Offline context follow-up on codex/inspect-citation-context-20261228. On 184 decisive development rows, 115 have the required text available around an otherwise correct reading, including 78 with complete original citations. Context never changes a decision. Keep the new sealed set closed to reader builders.
 
 28 December · Codex · Swift comparison and replay branch. [Results](../research/swift-paired-20261228/RESULTS.md) separate exact decisions, complete evidence, deferrals and reference sensitivity. #260 verified live on private Site v61. New PC evidence view preserves linked context and restores a truncated operation. No change to the production reader, formal checks or thresholds. Do not spend the new sealed set until development results justify qualification.
 

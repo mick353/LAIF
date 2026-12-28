@@ -24,3 +24,25 @@ The view checks the recorded responses against their seals and reproduces the re
 This optional view adds no verdict and does not change production labels, prompts, published reports or the official benchmark. Existing receipts remain usable without it. To revert, stop generating the additional HTML and use the original JSON. Older replay code rejects repeated requests even when they are identical. Keep the original archive intact.
 
 See the [Swift comparison](../research/swift-paired-20261228/README.md) for known limitations.
+
+## Optional surrounding wording
+
+Use **Read the surrounding wording** to see the beginning or end of a clause that extends beyond a highlight or linked passage. Text outside the selection stays out of the export. LAIF uses the same structural boundaries as the browser's question search. A block may be shorter or longer than a grammatical sentence. Very long split blocks are left alone. The whole selection remains available below.
+
+This control never changes a proposed outcome or adds to the reader's witnesses. A neighbouring restriction could concern another actor. Check the source before relying on it.
+
+### What was visible on the development set?
+
+Across 248 saved readings, 184 had decisive reference labels. We measured how often the right label was accompanied by enough visible material to cover the marked spans in each direction. The full-selection fallback and ambiguous links are excluded. The calculation groups overlapping intervals and single whitespace wraps. Character counts are unique per direction, including incorrect calls.
+
+| Material | Complete against the primary reference | Characters |
+|---|---:|---:|
+| Original witnesses | 78 | 85,066 |
+| Join adjacent selected quotations only | 85 | 85,159 |
+| Preserve full operative anchors | 85 | 85,656 |
+| Include unambiguously linked context | 88 | 92,598 |
+| Include the surrounding blocks available on demand | 115 | 110,236 |
+
+Seven of the 37 additional rows reflect whitespace between already selected quotations. Another three used linked passages and 27 needed surrounding characters. Against adjudicated alternatives where available, the counts at the beginning and end are 113 and 143. These are visibility checks on known material. The official benchmark still scores only the original witnesses. No wrong firm call was fixed by expanding a block.
+
+To reproduce the counts privately, run `python -B docs/research/swift-paired-20261228/visibility.py .local-evidence` with the preserved paired responses and replayed traces.
