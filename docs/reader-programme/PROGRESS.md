@@ -4,9 +4,7 @@ Single source of truth for status. Design: [PLAN.md](PLAN.md).
 
 ## How to work on this (Claude, Codex or a person)
 
-Claude leads LAIF from 28 December 2026 by owner instruction. Codex led before
-that and may take over again. Whoever leads, this file is the handoff. It lives
-on main so that every session sees it.
+Codex resumed lead on 28 December 2026 after Claude consolidated main. This file is the handoff between sessions.
 
 1. Read this file, then PLAN.md, `CLAUDE.md` and `AGENTS.md`. Fetch main and
    check the open PRs listed under "Current state".
@@ -30,7 +28,7 @@ Token economy:
 
 ## Current state, 28 December 2026
 
-**Lead:** Claude. **Integration branch:** main. Before this consolidation the PC
+**Lead:** Codex. **Integration branch:** main. Before this consolidation the PC
 ran a branch 92 commits ahead of main, with 28 draft PRs open. That branch is now
 merged, so start new work from main.
 
@@ -55,14 +53,12 @@ The D1 marks allow 2% wrong firm answers. **D1 is not met.** The 92% comes from
 material the reader was improved on. Expect less on unseen documents until a
 fresh sealed round says otherwise. Reader output does not change LAIF scores.
 
-**Open PRs and what each needs**
+**Reader work and approved integration**
 
 | PR | State | Needs |
 |---|---|---|
 | [#248](https://github.com/mick353/LAIF/pull/248) | Later reader work (v23), 46 commits not on main | Compare with the current default on Swift before the next freeze. Its v18 failed a blind test at 13/16. |
-| [#251](https://github.com/mick353/LAIF/pull/251) | Shows related provisions beside the formal checks | Owner review of report wording |
-| [#249](https://github.com/mick353/LAIF/pull/249), [#250](https://github.com/mick353/LAIF/pull/250) | Stricter detection of operating limits (A.3) | Owner semantic review, taken together |
-| [#156](https://github.com/mick353/LAIF/pull/156) | Quotations keep the words that triggered a finding | Owner semantic review, then rebase and regenerate reports |
+| #156, #249, #250, #251 | Approved by Mick and combined on codex/approved-evidence-20261228 | See [review and limitations](../verification/CURRENT.md). Hosted pin is separate. |
 
 **Closed on 28 December without merging.** Branches are kept and any PR can be reopened.
 
@@ -87,7 +83,8 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
   ([exploratory result](../research/overhaul-current): 29 of 40 predictions matched).
   The preferred strong comparator returned HTTP 403, so find another source or ask
   the owner to download it.
-- [ ] Owner decisions on #156, #249 with #250, and #251.
+- [x] Owner approved #156, #249 with #250, and #251.
+- [ ] Test indirect operating limits and hard-wrapped requirements on fresh publisher groups.
 
 Issues [#93](https://github.com/mick353/LAIF/issues/93) (sources and interpretation)
 and [#110](https://github.com/mick353/LAIF/issues/110) (Site acceptance) stay open.
@@ -303,6 +300,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December 2026 · Codex resumed lead. Combined approved #156, #249, #250 and #251 after #256. #248 remains separate pending Swift qualification. No change to the default reader or D1 marks.
 
 28 December 2026 · Claude (cloud session, lead by owner instruction) · branch `claude/consolidate-20261228`. Merged the PC branch (#254) with #239 and #246 onto main, closed superseded drafts and rewrote the current state and next actions above. No scoring, detector, report or Site change. No model was run and no sealed labels were opened. A Windows-only false refusal of model files was fixed (`claude/windows-file-stamp`) and the full Windows gate passed. The PC checkout is on main. Nineteen older local branches on the PC hold a few commits that were never pushed. They were left alone and need sorting. Nothing else is half-done. Next: compare #248 with the current default on Swift.
 
