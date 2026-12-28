@@ -1,5 +1,48 @@
 # Current verified state
 
+## Private Site v65, 28 December 2026
+
+**Decision.** Keep checked-linked-operations on the PC and the existing
+assessment method on the [private Site](https://laif-research-workspace.mick353.chatgpt.site).
+The [fresh transfer comparison](../research/proof-28b/README.md) found
+13/16 correct for the incumbent and 8/16 for the event challenger. The
+current reader still exceeds the wrong-firm limit. The sealed round is
+untouched. Grammar cues, nearby passages and earlier proposals are unjudged.
+
+[PR #265](https://github.com/mick353/LAIF/pull/265) merged as 622dd30.
+Two DTA selections from private v63 (130/131 and 130/132) and two EU
+selections from v64 (4166/4168 and 3212) reconstructed on the PC.
+Version 64 added cancellation and retry for slow workspace opening and
+disabled downloads during selection changes. The live check also exposed a
+shortened cue within a long subject, despite an intact source passage.
+
+[PR #266](https://github.com/mick353/LAIF/pull/266) merged as bf028b0.
+At 22:50 Canberra private v65 published from Site source
+`d512c85c2da3c1321bac9b6cd83b31d9f61b900f` with the same owner-only access.
+The inspection package SHA-256 is
+`d4a9b6ed8349b3c8cda8afb321888c7ceb907800e085cb0a5ec1287d649a6102`.
+The three navigation modules and 24 question briefs matched 3a6d4c4.
+The 31-file automatic assessment runtime and existing records were unchanged.
+
+By 22:52 the live EU record ending 3a69413f showed the whole final list
+in the qualification at line 5538. Two downloads reconstructed exactly
+against the retained EU Markdown, including the original line break.
+Selection JSON SHA-256 values in inspection order
+
+* Passage 3212 with A.1.0 — `bcb0465cdae1bcd07b0ea1a3b3033aa8142fc162e7338f0c61d48b881f411d62`
+* Passages 3212 then 3210 — `aea882decb824ebc350d494431f85385df6ad11c46dd962f69f07fa9987691c8`
+
+[Offline reconstruction](../reader-programme/PROVISION_REVIEW.md) also
+accepted all four prior v1 files with a warning. Local WebAssembly and PC
+inspection JSON matched for 7,404 individual selections, including 169
+from the fresh excerpts. Across seven retained sources 135 passages had
+changed cues or cautions. No compared qualifier span shortened. Longer
+hints may include extra context. The 480 generated actor and list checks
+only assess mechanics. TypeScript and 28 Site scripts passed. Full Windows
+verification at 3a6d4c4 ran 1,203 tests with two unsupported symbolic-link
+skips, zero failures and an empty generated report diff. Rollback would
+restore private v64 before reverting #266. Retain v2 files and their verifier.
+
 ## Private Site v62, 28 December 2026
 
 At 21:17 Canberra the owner-only [Workspace](https://laif-research-workspace.mick353.chatgpt.site)
