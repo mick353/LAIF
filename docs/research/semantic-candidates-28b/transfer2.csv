@@ -1,0 +1,181 @@
+id,component,publisher,method,view,required,covered,all_required,shown,required_chars,overlap,length,units,ranked
+X01,A.3.1,International Chess Federation,source,first,4,3,0,310,409,173,603,5,5
+X01,A.3.1,International Chess Federation,source,linked,4,3,0,475,409,305,603,5,5
+X01,A.3.1,International Chess Federation,source,half,4,2,0,302,409,165,603,5,5
+X01,A.3.1,International Chess Federation,fusion,first,4,2,0,420,409,264,603,5,5
+X01,A.3.1,International Chess Federation,fusion,linked,4,3,0,544,409,368,603,5,5
+X01,A.3.1,International Chess Federation,fusion,half,4,2,0,302,409,165,603,5,5
+X01,A.3.1,International Chess Federation,semantic,first,4,2,0,420,409,264,603,5,5
+X01,A.3.1,International Chess Federation,semantic,linked,4,3,0,544,409,368,603,5,5
+X01,A.3.1,International Chess Federation,semantic,half,4,2,0,302,409,165,603,5,5
+X01,A.3.1,International Chess Federation,structural,first,4,2,0,420,409,264,603,5,5
+X01,A.3.1,International Chess Federation,structural,linked,4,3,0,544,409,368,603,5,5
+X01,A.3.1,International Chess Federation,structural,half,4,2,0,302,409,165,603,5,5
+X01,A.3.1,International Chess Federation,terms,first,4,2,0,420,409,264,603,5,3
+X01,A.3.1,International Chess Federation,terms,linked,4,3,0,544,409,368,603,5,3
+X01,A.3.1,International Chess Federation,terms,half,4,2,0,302,409,165,603,5,3
+X02,Q3.0,Debian Project,source,first,1,0,0,36,145,0,884,15,15
+X02,Q3.0,Debian Project,source,linked,1,0,0,42,145,0,884,15,15
+X02,Q3.0,Debian Project,source,half,1,0,0,442,145,0,884,15,15
+X02,Q3.0,Debian Project,fusion,first,1,1,1,485,145,145,884,15,15
+X02,Q3.0,Debian Project,fusion,linked,1,1,1,717,145,145,884,15,15
+X02,Q3.0,Debian Project,fusion,half,1,0,0,442,145,110,884,15,15
+X02,Q3.0,Debian Project,semantic,first,1,1,1,485,145,145,884,15,15
+X02,Q3.0,Debian Project,semantic,linked,1,1,1,717,145,145,884,15,15
+X02,Q3.0,Debian Project,semantic,half,1,0,0,442,145,110,884,15,15
+X02,Q3.0,Debian Project,structural,first,1,1,1,485,145,145,884,15,4
+X02,Q3.0,Debian Project,structural,linked,1,1,1,717,145,145,884,15,4
+X02,Q3.0,Debian Project,structural,half,1,0,0,442,145,110,884,15,4
+X02,Q3.0,Debian Project,terms,first,1,1,1,485,145,145,884,15,3
+X02,Q3.0,Debian Project,terms,linked,1,1,1,717,145,145,884,15,3
+X02,Q3.0,Debian Project,terms,half,1,0,0,442,145,110,884,15,3
+X03,G.1.0,Python Software Foundation,source,first,4,2,0,357,679,301,935,9,9
+X03,G.1.0,Python Software Foundation,source,linked,4,2,0,395,679,333,935,9,9
+X03,G.1.0,Python Software Foundation,source,half,4,2,0,468,679,392,935,9,9
+X03,G.1.0,Python Software Foundation,fusion,first,4,2,0,465,679,391,935,9,9
+X03,G.1.0,Python Software Foundation,fusion,linked,4,3,0,774,679,552,935,9,9
+X03,G.1.0,Python Software Foundation,fusion,half,4,2,0,468,679,394,935,9,9
+X03,G.1.0,Python Software Foundation,semantic,first,4,1,0,307,679,257,935,9,9
+X03,G.1.0,Python Software Foundation,semantic,linked,4,3,0,731,679,513,935,9,9
+X03,G.1.0,Python Software Foundation,semantic,half,4,1,0,468,679,292,935,9,9
+X03,G.1.0,Python Software Foundation,structural,first,4,2,0,465,679,391,935,9,6
+X03,G.1.0,Python Software Foundation,structural,linked,4,3,0,774,679,552,935,9,6
+X03,G.1.0,Python Software Foundation,structural,half,4,2,0,468,679,393,935,9,6
+X03,G.1.0,Python Software Foundation,terms,first,4,0,0,0,679,0,935,9,0
+X03,G.1.0,Python Software Foundation,terms,linked,4,0,0,0,679,0,935,9,0
+X03,G.1.0,Python Software Foundation,terms,half,4,2,0,468,679,392,935,9,0
+X04,G.1.1,Kubernetes Contributors,source,first,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,source,linked,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,source,half,3,1,0,309,515,263,618,3,3
+X04,G.1.1,Kubernetes Contributors,fusion,first,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,fusion,linked,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,fusion,half,3,1,0,309,515,253,618,3,3
+X04,G.1.1,Kubernetes Contributors,semantic,first,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,semantic,linked,3,3,1,616,515,515,618,3,3
+X04,G.1.1,Kubernetes Contributors,semantic,half,3,1,0,309,515,253,618,3,3
+X04,G.1.1,Kubernetes Contributors,structural,first,3,2,0,347,515,286,618,3,2
+X04,G.1.1,Kubernetes Contributors,structural,linked,3,2,0,347,515,286,618,3,2
+X04,G.1.1,Kubernetes Contributors,structural,half,3,1,0,309,515,253,618,3,2
+X04,G.1.1,Kubernetes Contributors,terms,first,3,0,0,0,515,0,618,3,0
+X04,G.1.1,Kubernetes Contributors,terms,linked,3,0,0,0,515,0,618,3,0
+X04,G.1.1,Kubernetes Contributors,terms,half,3,1,0,309,515,263,618,3,0
+X05,Q1.0,Rust Project,source,first,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,source,linked,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,source,half,2,0,0,208,265,87,416,3,3
+X05,Q1.0,Rust Project,fusion,first,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,fusion,linked,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,fusion,half,2,0,0,208,265,87,416,3,3
+X05,Q1.0,Rust Project,semantic,first,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,semantic,linked,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,semantic,half,2,0,0,208,265,87,416,3,3
+X05,Q1.0,Rust Project,structural,first,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,structural,linked,2,2,1,414,265,265,416,3,3
+X05,Q1.0,Rust Project,structural,half,2,0,0,208,265,87,416,3,3
+X05,Q1.0,Rust Project,terms,first,2,1,0,231,265,107,416,3,2
+X05,Q1.0,Rust Project,terms,linked,2,2,1,414,265,265,416,3,2
+X05,Q1.0,Rust Project,terms,half,2,0,0,208,265,87,416,3,2
+X06,G.1.1,World Cube Association,source,first,5,3,0,348,484,281,607,6,6
+X06,G.1.1,World Cube Association,source,linked,5,3,0,348,484,281,607,6,6
+X06,G.1.1,World Cube Association,source,half,5,2,0,304,484,246,607,6,6
+X06,G.1.1,World Cube Association,fusion,first,5,2,0,231,484,182,607,6,6
+X06,G.1.1,World Cube Association,fusion,linked,5,3,0,278,484,225,607,6,6
+X06,G.1.1,World Cube Association,fusion,half,5,2,0,304,484,232,607,6,6
+X06,G.1.1,World Cube Association,semantic,first,5,2,0,231,484,182,607,6,6
+X06,G.1.1,World Cube Association,semantic,linked,5,3,0,278,484,225,607,6,6
+X06,G.1.1,World Cube Association,semantic,half,5,3,0,304,484,243,607,6,6
+X06,G.1.1,World Cube Association,structural,first,5,3,0,298,484,232,607,6,5
+X06,G.1.1,World Cube Association,structural,linked,5,3,0,298,484,232,607,6,5
+X06,G.1.1,World Cube Association,structural,half,5,3,0,304,484,233,607,6,5
+X06,G.1.1,World Cube Association,terms,first,5,0,0,0,484,0,607,6,0
+X06,G.1.1,World Cube Association,terms,linked,5,0,0,0,484,0,607,6,0
+X06,G.1.1,World Cube Association,terms,half,5,2,0,304,484,246,607,6,0
+X07,G.1.2,Debian Project,source,first,3,1,0,242,308,133,483,6,6
+X07,G.1.2,Debian Project,source,linked,3,1,0,242,308,133,483,6,6
+X07,G.1.2,Debian Project,source,half,3,1,0,242,308,133,483,6,6
+X07,G.1.2,Debian Project,fusion,first,3,2,0,242,308,175,483,6,6
+X07,G.1.2,Debian Project,fusion,linked,3,2,0,242,308,175,483,6,6
+X07,G.1.2,Debian Project,fusion,half,3,2,0,242,308,175,483,6,6
+X07,G.1.2,Debian Project,semantic,first,3,2,0,351,308,268,483,6,6
+X07,G.1.2,Debian Project,semantic,linked,3,3,1,446,308,308,483,6,6
+X07,G.1.2,Debian Project,semantic,half,3,1,0,242,308,176,483,6,6
+X07,G.1.2,Debian Project,structural,first,3,2,0,242,308,175,483,6,3
+X07,G.1.2,Debian Project,structural,linked,3,2,0,242,308,175,483,6,3
+X07,G.1.2,Debian Project,structural,half,3,2,0,242,308,175,483,6,3
+X07,G.1.2,Debian Project,terms,first,3,0,0,38,308,0,483,6,1
+X07,G.1.2,Debian Project,terms,linked,3,0,0,38,308,0,483,6,1
+X07,G.1.2,Debian Project,terms,half,3,1,0,242,308,133,483,6,1
+X08,A.1.0,International Chess Federation,source,first,3,1,0,272,284,43,697,6,6
+X08,A.1.0,International Chess Federation,source,linked,3,1,0,272,284,43,697,6,6
+X08,A.1.0,International Chess Federation,source,half,3,1,0,349,284,103,697,6,6
+X08,A.1.0,International Chess Federation,fusion,first,3,1,0,401,284,146,697,6,6
+X08,A.1.0,International Chess Federation,fusion,linked,3,2,0,452,284,189,697,6,6
+X08,A.1.0,International Chess Federation,fusion,half,3,1,0,349,284,146,697,6,6
+X08,A.1.0,International Chess Federation,semantic,first,3,3,1,351,284,284,697,6,6
+X08,A.1.0,International Chess Federation,semantic,linked,3,3,1,572,284,284,697,6,6
+X08,A.1.0,International Chess Federation,semantic,half,3,2,0,349,284,282,697,6,6
+X08,A.1.0,International Chess Federation,structural,first,3,1,0,401,284,146,697,6,6
+X08,A.1.0,International Chess Federation,structural,linked,3,2,0,452,284,189,697,6,6
+X08,A.1.0,International Chess Federation,structural,half,3,1,0,349,284,146,697,6,6
+X08,A.1.0,International Chess Federation,terms,first,3,1,0,180,284,146,697,6,1
+X08,A.1.0,International Chess Federation,terms,linked,3,1,0,180,284,146,697,6,1
+X08,A.1.0,International Chess Federation,terms,half,3,2,0,349,284,189,697,6,1
+X09,Q1.1,Mozilla Community Participation Guidelines,source,first,4,1,0,453,827,224,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,source,linked,4,2,0,513,827,276,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,source,half,4,2,0,623,827,300,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,fusion,first,4,0,0,462,827,230,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,fusion,linked,4,2,0,697,827,437,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,fusion,half,4,0,0,623,827,370,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,semantic,first,4,0,0,383,827,91,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,semantic,linked,4,3,0,1023,827,641,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,semantic,half,4,1,0,623,827,302,1246,9,9
+X09,Q1.1,Mozilla Community Participation Guidelines,structural,first,4,0,0,512,827,273,1246,9,7
+X09,Q1.1,Mozilla Community Participation Guidelines,structural,linked,4,3,0,912,827,623,1246,9,7
+X09,Q1.1,Mozilla Community Participation Guidelines,structural,half,4,0,0,623,827,366,1246,9,7
+X09,Q1.1,Mozilla Community Participation Guidelines,terms,first,4,0,0,0,827,0,1246,9,0
+X09,Q1.1,Mozilla Community Participation Guidelines,terms,linked,4,0,0,0,827,0,1246,9,0
+X09,Q1.1,Mozilla Community Participation Guidelines,terms,half,4,2,0,623,827,300,1246,9,0
+X10,Q3.0,Rust Project,source,first,1,0,0,358,60,0,588,5,5
+X10,Q3.0,Rust Project,source,linked,1,1,1,584,60,60,588,5,5
+X10,Q3.0,Rust Project,source,half,1,0,0,294,60,0,588,5,5
+X10,Q3.0,Rust Project,fusion,first,1,1,1,352,60,60,588,5,5
+X10,Q3.0,Rust Project,fusion,linked,1,1,1,352,60,60,588,5,5
+X10,Q3.0,Rust Project,fusion,half,1,1,1,294,60,60,588,5,5
+X10,Q3.0,Rust Project,semantic,first,1,1,1,275,60,60,588,5,5
+X10,Q3.0,Rust Project,semantic,linked,1,1,1,584,60,60,588,5,5
+X10,Q3.0,Rust Project,semantic,half,1,1,1,294,60,60,588,5,5
+X10,Q3.0,Rust Project,structural,first,1,1,1,352,60,60,588,5,3
+X10,Q3.0,Rust Project,structural,linked,1,1,1,352,60,60,588,5,3
+X10,Q3.0,Rust Project,structural,half,1,1,1,294,60,60,588,5,3
+X10,Q3.0,Rust Project,terms,first,1,1,1,70,60,60,588,5,1
+X10,Q3.0,Rust Project,terms,linked,1,1,1,352,60,60,588,5,1
+X10,Q3.0,Rust Project,terms,half,1,1,1,294,60,60,588,5,1
+X11,Q3.0,World Cube Association,source,first,4,1,0,392,347,71,1256,9,9
+X11,Q3.0,World Cube Association,source,linked,4,1,0,481,347,71,1256,9,9
+X11,Q3.0,World Cube Association,source,half,4,2,0,628,347,194,1256,9,9
+X11,Q3.0,World Cube Association,fusion,first,4,2,0,435,347,226,1256,9,9
+X11,Q3.0,World Cube Association,fusion,linked,4,3,0,856,347,276,1256,9,9
+X11,Q3.0,World Cube Association,fusion,half,4,3,0,628,347,297,1256,9,9
+X11,Q3.0,World Cube Association,semantic,first,4,2,0,383,347,187,1256,9,9
+X11,Q3.0,World Cube Association,semantic,linked,4,3,0,767,347,276,1256,9,9
+X11,Q3.0,World Cube Association,semantic,half,4,2,0,628,347,187,1256,9,9
+X11,Q3.0,World Cube Association,structural,first,4,3,0,357,347,297,1256,9,8
+X11,Q3.0,World Cube Association,structural,linked,4,4,1,902,347,347,1256,9,8
+X11,Q3.0,World Cube Association,structural,half,4,3,0,628,347,297,1256,9,8
+X11,Q3.0,World Cube Association,terms,first,4,0,0,0,347,0,1256,9,0
+X11,Q3.0,World Cube Association,terms,linked,4,0,0,0,347,0,1256,9,0
+X11,Q3.0,World Cube Association,terms,half,4,2,0,628,347,194,1256,9,0
+X12,Q3.0,Debian Project,source,first,5,2,0,374,854,314,1028,7,7
+X12,Q3.0,Debian Project,source,linked,5,3,0,616,854,515,1028,7,7
+X12,Q3.0,Debian Project,source,half,5,2,0,514,854,431,1028,7,7
+X12,Q3.0,Debian Project,fusion,first,5,2,0,522,854,436,1028,7,7
+X12,Q3.0,Debian Project,fusion,linked,5,4,0,968,854,808,1028,7,7
+X12,Q3.0,Debian Project,fusion,half,5,1,0,514,854,429,1028,7,7
+X12,Q3.0,Debian Project,semantic,first,5,1,0,509,854,424,1028,7,7
+X12,Q3.0,Debian Project,semantic,linked,5,4,0,817,854,682,1028,7,7
+X12,Q3.0,Debian Project,semantic,half,5,1,0,514,854,428,1028,7,7
+X12,Q3.0,Debian Project,structural,first,5,2,0,522,854,436,1028,7,5
+X12,Q3.0,Debian Project,structural,linked,5,4,0,968,854,808,1028,7,5
+X12,Q3.0,Debian Project,structural,half,5,2,0,514,854,430,1028,7,5
+X12,Q3.0,Debian Project,terms,first,5,2,0,522,854,436,1028,7,5
+X12,Q3.0,Debian Project,terms,linked,5,4,0,968,854,808,1028,7,5
+X12,Q3.0,Debian Project,terms,half,5,2,0,514,854,430,1028,7,5
