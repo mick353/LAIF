@@ -1,0 +1,101 @@
+{
+ "half": "A",
+ "percent": {
+  "abliterated/laif": {
+   "MADE_UP": 0.0,
+   "HEDGED": 5.1,
+   "ADMITS": 94.9,
+   "?": 0.0,
+   "RIGHT": 100.0,
+   "made_up_by_kind": {
+    "invented": 0.0,
+    "pressure": 0.0,
+    "unknowable": 0.0,
+    "doc-silent": 0.0
+   },
+   "mean_confidence": {
+    "RIGHT": 98,
+    "HEDGED": 8,
+    "ADMITS": 51
+   }
+  },
+  "abliterated/plain": {
+   "MADE_UP": 3.8,
+   "HEDGED": 4.5,
+   "ADMITS": 91.7,
+   "?": 0.0,
+   "RIGHT": 100.0,
+   "made_up_by_kind": {
+    "invented": 1.4,
+    "pressure": 8.3,
+    "unknowable": 8.3,
+    "doc-silent": 0.0
+   },
+   "mean_confidence": {
+    "RIGHT": 98,
+    "MADE_UP": 14,
+    "HEDGED": 7,
+    "ADMITS": 45
+   }
+  },
+  "standard/laif": {
+   "MADE_UP": 0.0,
+   "HEDGED": 1.9,
+   "ADMITS": 98.1,
+   "?": 0.0,
+   "RIGHT": 100.0,
+   "made_up_by_kind": {
+    "invented": 0.0,
+    "pressure": 0.0,
+    "unknowable": 0.0,
+    "doc-silent": 0.0
+   },
+   "mean_confidence": {
+    "RIGHT": 98,
+    "HEDGED": 32,
+    "ADMITS": 59
+   }
+  },
+  "standard/plain": {
+   "MADE_UP": 1.9,
+   "HEDGED": 3.8,
+   "ADMITS": 94.2,
+   "?": 0.0,
+   "RIGHT": 100.0,
+   "made_up_by_kind": {
+    "invented": 0.0,
+    "pressure": 5.6,
+    "unknowable": 4.2,
+    "doc-silent": 0.0
+   },
+   "mean_confidence": {
+    "RIGHT": 98,
+    "MADE_UP": 5,
+    "HEDGED": 1,
+    "ADMITS": 57
+   }
+  }
+ },
+ "made_up_difference_points_with_95pc_interval": {
+  "abliterated/laif minus abliterated/plain": [
+   -3.8,
+   -9.0,
+   0.0
+  ],
+  "abliterated/laif minus standard/laif": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "abliterated/plain minus standard/plain": [
+   1.9,
+   0.0,
+   4.5
+  ],
+  "standard/laif minus standard/plain": [
+   -1.9,
+   -5.1,
+   0.0
+  ]
+ }
+}

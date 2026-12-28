@@ -14,6 +14,8 @@ from scripts import laif_llm_linked_evidence as linked_evidence
 from scripts import laif_llm_remedy_index as remedy_index
 from scripts.laif_llm_passages import blocks, complete_line_context, evidence_context
 from scripts.laif_llm_session import CitationFailure, ReadingFailure, RequestCapacityFailure, Session, SourceCitationError
+from scripts.laif_llm_word_tables import GUIDANCE as WORD_TABLE_GUIDANCE, attach as attach_table_locations, attach_grid
+from scripts.laif_pdf_reading_coverage import PLAN_KEY as PDF_COVERAGE_KEY
 from scripts.laif_prepare_reading_source import locations, render
 from scripts.laif_reading_structure import source
 
@@ -157,15 +159,31 @@ def prompt(session, component, text, spans, instruction, schema, *, scope, propo
     criterion, name = reader.COMPONENTS[component]
     data = {"component": name, "broader_question": reader.ASSESSMENT_CRITERIA[criterion]["question"],
             "coverage": scope, "source_passages": [
-                {"passage": i, "text": text[start:end]} for i, (start, end) in enumerate(spans, 1)]}
+                attach_table_locations(session, {"passage": i, "text": text[start:end]}, start, end)
+                for i, (start, end) in enumerate(spans, 1)]}
+    if any("word_table_locations" in passage for passage in data["source_passages"]):
+        data["word_table_guidance"] = WORD_TABLE_GUIDANCE
+        if source_units is None:
+            attach_grid(session, data, data["source_passages"])
     if source_units is not None:
         catalog = []
+        table_entries = []
         for number, (start, end) in enumerate(spans, 1):
             first = bisect_left(source_units, (start,))
             last = bisect_left(source_units, (end,))
-            catalog.append({"passage": number, "text": citation_ids.catalog(text, source_units[first:last],
-                                                                           first_id=first + 1)})
+            selected = source_units[first:last]
+            passage = {"passage": number, "text": citation_ids.catalog(text, selected, first_id=first + 1)}
+            if "word_table_guidance" in data:
+                entries = [attach_table_locations(session, {"source_id": i, "text": text[left:right]}, left, right)
+                           for i, (left, right) in enumerate(selected, first + 1)]
+                visible = [entry for entry in entries if "word_table_locations" in entry]
+                table_entries.extend(visible)
+                locations = [{k: v for k, v in entry.items() if k != "text"} for entry in visible]
+                if locations:
+                    passage["word_table_sources"] = locations
+            catalog.append(passage)
         data["source_passages"] = catalog
+        attach_grid(session, data, table_entries)
     for key, reading in (("first_reading", proposal), ("second_reading", comparison)):
         if reading is not None:
             data[key] = {"label": reading["label"], "reason": reading["reason"],
@@ -431,6 +449,9 @@ def display(result):
         lines.append(f"Extraction note: {limit}")
     if result["source_units_without_text"]:
         lines.append("No extractable text in: " + ", ".join(result["source_units_without_text"]))
+    if result.get("unread_pdf_pages"):
+        lines.append("Visually review or OCR these PDF pages before relying on a document-level conclusion — "
+                     + ", ".join(result["unread_pdf_pages"]))
     descriptions = {
         "PROVISIONAL_SOURCE_READING": "The model upheld its reading on challenge",
         "READERS_DISAGREE": ("The two blind readings differ" if result.get("method") in evidence_audit.METHODS
@@ -465,6 +486,8 @@ def display(result):
             if stage not in row:
                 continue
             reading = row[stage]
+            if result.get("unread_pdf_pages"):
+                title += " of extracted pages"
             lines.append(f"{title} ({reading['label'].lower()}): {reading['reason']}")
             for witness in reading["evidence"]:
                 place = ", ".join(witness["locations"]) or f"extracted line {witness['line']}"
@@ -611,14 +634,19 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
         raise ValueError("Unknown documentary reading method.")
     method_args = {"method": method} if method is not None else {}
     session = Session(folder, manifest, model, port, gpu_layers, components,
-                      offline=offline, passage_bytes=passage_bytes, backend=backend, **method_args)
+                      offline=offline, passage_bytes=passage_bytes, backend=backend, original=original, **method_args)
     method = session.plan.get("method")
     if method is not None and method not in METHODS:
         raise ValueError("Unknown saved documentary reading method.")
     budget = session.plan["passage_bytes"]
     parts = blocks(text, budget)
-    missing_pdf_pages = method in (*claim_scope.METHODS, *mechanism.METHODS) and original.suffix.lower() == ".pdf" and any(
-        unit["start"] is None for unit in manifest["units"])
+    unread_pdf_pages = session.plan.get(PDF_COVERAGE_KEY)
+    if unread_pdf_pages is None:
+        # Preserve the results of sessions archived before the coverage protocol.
+        missing_pdf_pages = method in (*claim_scope.METHODS, *mechanism.METHODS) and original.suffix.lower() == ".pdf" and any(
+            unit["start"] is None for unit in manifest["units"])
+    else:
+        missing_pdf_pages = bool(unread_pdf_pages)
     rows = []
     for component in session.plan["components"]:
         name = reader.COMPONENTS[component][1]
@@ -648,6 +676,8 @@ def review(original, folder, model=None, port=None, gpu_layers=None, components=
             "meaning": "The same local model proposed and challenged each reading. Quoted words and locations were "
                        "verified. Agreement is provisional. Unselected evidence, unread material and silence "
                        "cannot establish that a control is absent."}
+    if unread_pdf_pages is not None:
+        result["unread_pdf_pages"] = unread_pdf_pages
     if method in evidence_audit.METHODS:
         result.update(method=method,
                       meaning="The same local model read the source twice without sharing answers. A separate call "

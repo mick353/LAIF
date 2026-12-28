@@ -1,0 +1,12 @@
+{"id":"reservoir-1","component":"Q2.1","source":"Rangers must apply matching eligibility rules to residents seeking access on opposite shores.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"reservoir-2","component":"Q2.1","source":"Rangers must apply matching numbering rules to the access ramps on opposite shores.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"charge-1","component":"Q2.1","source":"Where two tenants have equivalent claims, the cooperative need not use the same basis to determine their rebates.","first":1,"last":1,"expected":"CONTRARY"}
+{"id":"charge-2","component":"Q2.1","source":"Where two tenants have equivalent claims, the cooperative need not use the same paper stock for their receipts.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"copy-1","component":"A.1.0","source":"On denying a mooring, the harbourmaster must deliver the grounds to the boat owner.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"copy-2","component":"A.1.0","source":"On denying a mooring, the harbourmaster must deliver the grounds to the finance inspector.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"contested-1","component":"Q3.0","source":"After a zoning classification is contested the tribunal can substitute a different classification.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"contested-2","component":"Q3.0","source":"After a zoning classification is contested the tribunal can substitute a different photograph for the one on the notice.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"excused-1","component":"Q2.2","source":"A delivery after closing is accepted if a bridge closure prevented timely arrival.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"excused-2","component":"Q2.2","source":"A delivery after closing may be accepted whenever management thinks fit.","first":1,"last":1,"expected":"UNRESOLVED"}
+{"id":"custody-1","component":"A.1.2","source":"Only the borrower can inspect the record used to assign that borrower's lending limit.","first":1,"last":1,"expected":"EXPLICIT"}
+{"id":"custody-2","component":"A.1.2","source":"Only the lender's internal staff can inspect the record used to assign that borrower's lending limit.","first":1,"last":1,"expected":"CONTRARY"}

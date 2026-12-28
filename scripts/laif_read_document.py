@@ -15,6 +15,7 @@ from scripts import laif_local_read as reader
 from scripts import laif_model_backend as mb
 from scripts.laif_llm_session import ReadingFailure
 from scripts import laif_scan_local_readings as scanner
+from scripts.laif_pdf_reading_coverage import unread_pages
 from scripts.laif_prepare_reading_source import render, locations
 from scripts.laif_reading_structure import source, structure
 from scripts.laif_review_local_scan import verify
@@ -24,10 +25,11 @@ SCHEMA = "laif.document-reading-plan.v1"
 ARCHIVE_NAME = re.compile(r"attempt-[0-9]{6}\.json")
 
 
-def discover(original, components, window_bytes, *, split_long_lines=False):
+def discover(original, components, window_bytes, *, split_long_lines=False, protocol=None, long_line_policy=None):
     text, manifest = source(original)
-    windows, _ = scanner.plan_windows(text, window_bytes, split_long_lines=split_long_lines)
-    return text, manifest, {
+    windows, _ = scanner.plan_windows(text, window_bytes, split_long_lines=split_long_lines,
+                                      long_line_policy=long_line_policy)
+    inventory = {
         "original_sha256": manifest["source_sha256"],
         "extracted_text_sha256": manifest["extracted_text_sha256"],
         "extractor": manifest["backend"],
@@ -38,6 +40,12 @@ def discover(original, components, window_bytes, *, split_long_lines=False):
         "original_units_without_text": [u["location"] for u in manifest["units"] if u["start"] is None],
         "extraction_limitations": manifest["limitations"],
     }
+    if protocol in scanner.scope.READERS:
+        inventory["planned_window_readings"] = inventory.pop("model_calls_if_all_readable_windows_attempted")
+        inventory["calls_per_window_may_vary"] = True
+    if long_line_policy == scanner.BOUNDARY_CONTEXT and (unavailable := unread_pages(original, manifest)):
+        inventory["unavailable_original_pages"] = unavailable
+    return text, manifest, inventory
 
 
 def select(ids):
@@ -45,8 +53,9 @@ def select(ids):
 
 
 def bind(original, folder, components, window_bytes, config=None):
-    text, manifest, inventory = discover(original, components, window_bytes,
-                                          split_long_lines=(config or {}).get("long_line_policy") == "character-ranges-v1")
+    text, manifest, inventory = discover(
+        original, components, window_bytes, protocol=(config or {}).get("protocol"),
+        long_line_policy=(config or {}).get("long_line_policy"))
     # For native and plain-text inputs the scanner receives the same
     # frozen UTF-8 representation against which locations were mapped.
     located_text = folder / "source.txt"
@@ -82,6 +91,8 @@ def read_verified(raw, path, plan, component, previous_file=None):
     verify(receipt, path)
     method = receipt["method"]
     config = plan["config"]
+    if method.get("scope_profile_sha256") != config.get("scope_profile_sha256"):
+        raise ValueError("The receipt uses another checked-scope reader.")
     if method.get("long_line_policy") != config.get("long_line_policy"):
         raise ValueError("The receipt belongs to a different long-line plan.")
     expected = {"model": config["model"], "reading_protocol": config["protocol"],
@@ -141,7 +152,7 @@ def archived_parent(path, raw):
 
 
 def run(original, folder, components, model, port, window_bytes, gpu_layers, protocol, *,
-        split_long_lines=False, recover_invalid=False, backend=None):
+        split_long_lines=False, recover_invalid=False, backend=None, long_line_policy=None):
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("Choose an installed local model tag.")
     if (port is not None and not 1 <= port <= 65535) or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -152,7 +163,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
     if backend is None and port is None:
         if gpu_layers is not None:
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
-        backend = mb.LocalServerBackend(mb.DEFAULT_BASE_URL, model,
+        backend = mb.local_backend(mb.DEFAULT_BASE_URL, model,
                                         options={k: v for k, v in options.items() if k != "num_predict"})
     if backend is None:
         runtime = scanner.runtime_identity(port, model)
@@ -162,9 +173,16 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
         runtime = {k: identity.get(k) for k in ("model_digest", "version", "backend", "runtime", "identity_basis", "location")}
         runtime.update(reader.runtime_settings(identity))
         options = identity["options"]
+    if protocol in scanner.scope.READERS:
+        if backend is None or backend.kind != "local-server":
+            raise ValueError("Checked scope requires a local llama-server backend.")
+        scanner.scope.validate_identity(identity)
     config = {"model": model, "runtime": runtime, "options": options, "protocol": protocol}
-    if split_long_lines:
-        config["long_line_policy"] = "character-ranges-v1"
+    if protocol in scanner.scope.READERS:
+        config["scope_profile_sha256"] = scanner.scope.fingerprint(protocol)
+    long_line_policy = long_line_policy or (scanner.CHARACTER_RANGES if split_long_lines else None)
+    if long_line_policy:
+        config["long_line_policy"] = long_line_policy
     plan, path = bind(original, folder, components, window_bytes, config)
     for index, component in enumerate(components, 1):
         previous_file, next_file = latest(folder, component)
@@ -184,7 +202,7 @@ def run(original, folder, components, model, port, window_bytes, gpu_layers, pro
             with open_checkpoint(next_file.parent / checkpoint_name) as checkpoint:
                 receipt = scanner.scan(path, component, model, port, window_bytes,
                                        gpu_layers=gpu_layers, protocol=protocol, checkpoint=checkpoint,
-                                       split_long_lines=split_long_lines, refine_from=parent_file, backend=backend)
+                                       long_line_policy=long_line_policy, refine_from=parent_file, backend=backend)
             raw = render(receipt)
             read_verified(raw, path, plan, component, parent_file)
             reader.write_new(next_file, raw.decode())
@@ -237,6 +255,7 @@ def replay(original, folder):
     if plan["config"] is None:
         raise ValueError("A stored run needs a pinned model configuration.")
     units = plan["source_map"]["units"]
+    unavailable_pages = plan["inventory"].get("unavailable_original_pages", [])
     enclosing = context_lookup(path.read_text(encoding="utf-8"), units)
     rows = []
     for component in reader.COMPONENTS:
@@ -257,6 +276,8 @@ def replay(original, folder):
         row.update(status=record["status"], witness_count=len(quotes), window_opinion_counts=outcomes,
                    windows=record["coverage"], receipt=record_path.relative_to(folder).as_posix(),
                    receipt_sha256=reader.sha(raw))
+        if unavailable_pages:
+            row.update(status="INCOMPLETE_REVIEW_REQUIRED", unavailable_original_pages=unavailable_pages)
         if "refined_windows" in record["method"]:
             history = record["processing_history"]
             row["evidence_recovery"] = {"original_receipt": parent_file.relative_to(folder).as_posix(),
@@ -272,6 +293,24 @@ def replay(original, folder):
              "enclosing_source": enclosing(quote["start_offset"])}
             for quote in quotes
         ]
+        dependencies, governing = {}, {}
+        for window in record["windows"]:
+            if window["status"] != "read":
+                continue
+            receipt = window["receipt"]
+            for gap in receipt.get("effect_discovery", {}).get("unresolved_references", []):
+                start, end = gap["start"], gap["end"]
+                dependencies[start, end] = {**gap, "original_locations": locations(plan["source_map"], start, end)}
+            for clause in receipt.get("reading", {}).get("supporting_context", []):
+                start, end = clause["start_offset"], clause["end_offset"]
+                operation = tuple(clause["supports_operation"])
+                governing[start, end, operation] = {
+                    **clause, "original_locations": locations(plan["source_map"], start, end),
+                }
+        if dependencies:
+            row["unresolved_source_references"] = [dependencies[key] for key in sorted(dependencies)]
+        if governing:
+            row["governing_evidence"] = [governing[key] for key in sorted(governing)]
     # “Read” measures coverage only. Silence and unresolved interpretations
     # remain distinct from an express exclusion supported by a quotation.
     completed = sum(row["status"] == "PROVISIONAL_REVIEW_REQUIRED" for row in rows)
@@ -293,12 +332,15 @@ def main(argv=None):
             sub.add_argument("--component", action="append", choices=reader.COMPONENTS,
                              help="Read selected components; omit to read all")
             sub.add_argument("--window-bytes", type=int, default=reader.MAX_SOURCE_BYTES)
+            sub.add_argument("--reading-profile", choices=scanner.READING_PROFILES,
+                             help="Reading method. New readings with the managed Swift model use "
+                             "checked-linked-operations. Other models use standard. "
+                             "Continuing a saved folder keeps its original method.")
         if name != "plan":
             sub.add_argument("folder", type=Path, help="New or matching local reading folder")
         if name == "run":
             mb.add_arguments(sub, local_only=True)
             sub.add_argument("--gpu-layers", type=int)
-            sub.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard")
     for action in ("consult", "consult-replay"):
         sub = actions.add_parser(action, help="Read and challenge a document-level interpretation")
         sub.add_argument("original", type=Path)
@@ -328,10 +370,10 @@ def main(argv=None):
             export = {"report_dir": args.report_dir} if args.report_dir else {}
             if args.action == "consult":
                 mb.resolve_backend_arguments(args)
-                if args.backend == "server":
+                if args.backend == "server" or args.local_effort:
                     from scripts.laif_llm_session import OPTIONS
                     options = mb.generation_options(OPTIONS, args.gpu_layers)
-                    export["backend"] = mb.from_arguments(args, args.model, options)
+                    export["backend"] = mb.from_arguments(args, args.model, options, args.port)
                 result = llm.review(args.original, args.folder, args.model, args.port, args.gpu_layers,
                                     select(args.component), passage_bytes=args.passage_bytes, method=args.method,
                                     **export)
@@ -344,20 +386,27 @@ def main(argv=None):
             result = replay(args.original, args.folder)
         else:
             selected = select(args.component)
-            if args.action == "plan":
-                _, _, result = discover(args.original, selected, args.window_bytes, split_long_lines=True)
-            else:
-                saved_plan = args.folder / "plan.json"
-                split = (not saved_plan.exists() or
-                         json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") == "character-ranges-v1")
+            saved_plan = args.folder / "plan.json" if args.action == "run" else None
+            if args.action == "run":
                 mb.resolve_backend_arguments(args)
+            if saved_plan and saved_plan.exists() and args.reading_profile is None:
+                protocol = json.loads(saved_plan.read_bytes())["config"]["protocol"]
+            else:
+                protocol = scanner.READING_PROFILES[scanner.scope.default_profile(args)]
+            default_policy = scanner.default_long_line_policy(protocol)
+            if args.action == "plan":
+                _, _, result = discover(args.original, selected, args.window_bytes, protocol=protocol,
+                                        long_line_policy=default_policy)
+            else:
+                policy = (json.loads(saved_plan.read_bytes())["config"].get("long_line_policy") if saved_plan.exists()
+                          else default_policy)
                 backend = None
-                if args.backend == "server":
+                if args.backend == "server" or args.local_effort:
                     options = mb.generation_options(reader.OPTIONS, args.gpu_layers)
-                    backend = mb.from_arguments(args, args.model, options)
+                    backend = mb.from_arguments(args, args.model, options, args.port)
                 result = run(args.original, args.folder, selected, args.model, args.port,
-                             args.window_bytes, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
-                             split_long_lines=split, recover_invalid=True, backend=backend)
+                             args.window_bytes, args.gpu_layers, protocol,
+                             long_line_policy=policy, recover_invalid=True, backend=backend)
     except (*scanner.READ_ERRORS, IndexError, ReadingFailure) as exc:
         parser.exit(2, f"Cannot read document: {exc}\n")
     sys.stdout.buffer.write(render(result))

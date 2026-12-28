@@ -89,12 +89,13 @@ def _http_json(host, port, method, path, body=None, timeout=600):
 class OllamaBackend:
     kind = "ollama"
 
-    def __init__(self, model: str, port: int = 11434, options: dict | None = None):
+    def __init__(self, model: str, port: int = 11434, options: dict | None = None, *, effort=None):
         if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
             raise ValueError("Use a local TCP port between 1 and 65535.")
         if not model or model.lower().endswith(("-cloud", ":cloud")):
             raise ValueError("A local model is required.")
         self.model, self.port, self.options = model, port, dict(options or {})
+        self.effort = effort
         self._identity = None
 
     def _api(self, endpoint, data=None):
@@ -117,14 +118,23 @@ class OllamaBackend:
             self._identity = {"backend": self.kind, "runtime": "Ollama", "version": version, "model": self.model,
                               "model_digest": self._digest(), "identity_basis": "runtime-verified digest",
                               "location": "local", "options": self.options}
+            if self.effort:
+                if self.effort not in (details.get("thinking") or {}).get("values", []):
+                    self._identity = None
+                    raise BackendError("The installed model does not advertise this thinking level.")
+                self._identity["options"] = {**self.options, "local_thinking": self.effort,
+                                             "minimum_generation_budget": 4096}
         return self._identity
 
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         ident = self.identity()
-        options = {**self.options, "num_predict": max_tokens}
+        options = {**self.options, "num_predict": max(4096, max_tokens) if self.effort else max_tokens}
         payload = {"model": self.model, "system": system, "prompt": prompt, "format": schema,
-                   "stream": False, "think": False, "keep_alive": "15m", "options": options}
+                   "stream": False, "think": self.effort or False, "keep_alive": "15m", "options": options}
         response = self._api("generate", payload)
+        reasoning = response.pop("thinking", None)
+        if self.effort and not (isinstance(reasoning, str) and reasoning.strip()):
+            raise BackendError("Local runtime returned no indication of requested reasoning.")
         if response.get("model") != self.model or response.get("done") is not True or response.get("done_reason") != "stop":
             raise BackendError("The local model did not finish the requested generation normally.")
         if not isinstance(response.get("response"), str):
@@ -135,10 +145,17 @@ class OllamaBackend:
                 "usage": {"prompt_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}}
 
 
+DEFAULT_MODEL = "swift-qwen4-35b-a3b-laif"
+SWIFT_PIN = "e8b3afdd3494e4b6230fe15e627bda6fdac972787de7110701f55f3fce307052"
+LEGACY_GGUF_MODEL = "qwen4-35b-a3b-laif-isolated"
+DEFAULT_MODEL_EFFORT = "low"
 WORKSTATION_GGUF_SHA256 = "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
 PINNED_WEIGHTS = {
     "qwen3.8-27b-q8_0": WORKSTATION_GGUF_SHA256,
     "qwen3.8-27b-q8_0-plain": WORKSTATION_GGUF_SHA256,
+    "qwen4-35b-a3b-laif": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
+    DEFAULT_MODEL: SWIFT_PIN,
+    LEGACY_GGUF_MODEL: "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
 }
 
 
@@ -186,6 +203,20 @@ def router_worker_settings(args, model, *, require_explicit=False):
             raise BackendError(f"No value for {flag}.")
         value = args[i]
         settings[name] = PureWindowsPath(value).name if name in ("mmproj", "model") else value
+    # Older presets omitted these flags. Preserve their existing identity.
+    tuning_flags = ("cache-ram", "swa-checkpoints", "ctx-checkpoints", "batch-size", "ubatch-size", "reasoning-budget")
+    for name in tuning_flags:
+        flag = "--" + name
+        if flag in args:
+            index = args.index(flag) + 1
+            if args.count(flag) != 1 or index >= len(args) or not args[index].lstrip("-").isdigit():
+                raise BackendError(f"Missing or invalid router tuning flag {flag}.")
+            settings[name] = args[index]
+    prompt_cache = [value for value in ("--cache-prompt", "--no-cache-prompt") if value in args]
+    if len(prompt_cache) > 1 or (prompt_cache and args.count(prompt_cache[0]) != 1):
+        raise BackendError("The router advertised conflicting prompt-cache flags.")
+    if prompt_cache:
+        settings["cache-prompt"] = prompt_cache[0] == "--cache-prompt"
     if settings["alias"] is not None and settings["alias"] != model:
         raise BackendError("The model worker alias differs from the requested preset.")
     settings["mmproj-auto-disabled"] = "--no-mmproj-auto" in args
@@ -208,11 +239,15 @@ class LocalServerBackend:
             raise ValueError("A local server model id is required.")
         if weights_sha256 is not None and not re.fullmatch("[0-9a-f]{64}", weights_sha256):
             raise ValueError("weights_sha256 must be a lowercase SHA-256 hex digest.")
+        if model == DEFAULT_MODEL and self.__class__ is LocalServerBackend:
+            raise ValueError("Swift requires the managed Basalt backend.")
         known_hash = PINNED_WEIGHTS.get(model)
         if known_hash and weights_sha256 and known_hash != weights_sha256:
             raise ValueError("The requested weights hash conflicts with LAIF's pin for this model id.")
         if effort not in (None, "off", "none", "on", "low", "medium", "high"):
             raise ValueError("Choose a supported local thinking setting.")
+        if effort is None and model in (DEFAULT_MODEL, LEGACY_GGUF_MODEL):
+            effort = DEFAULT_MODEL_EFFORT
         self.effort = "off" if effort in (None, "none") else effort
         self.host, self.port = parts.hostname, parts.port or 80
         self.prefix = parts.path.rstrip("/")
@@ -293,6 +328,8 @@ class LocalServerBackend:
             ident["options"]["local_thinking"] = self.effort
             if self.effort != "off":
                 ident["options"]["minimum_generation_budget"] = 4096
+                if self.model == "qwen4-35b-a3b-laif-isolated" and self.effort == "low":
+                    ident["options"]["direct_answer_allowed"] = True
             template = props.get("chat_template")
             if isinstance(template, str):
                 ident["chat_template_sha256"] = sha(template.encode("utf-8"))
@@ -308,17 +345,19 @@ class LocalServerBackend:
         body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
                 "temperature": self.options.get("temperature", 0), "max_tokens": budget,
                 "response_format": {"type": "json_schema", "json_schema": {"name": "laif_reading", "strict": True, "schema": schema}}}
-        if ident["runtime"] == "llama.cpp":
+        if ident["runtime"] in ("llama.cpp", "Basalt"):
             usable_context = min(ident["context_length"], self.options.get("num_ctx", ident["context_length"]))
             if budget >= usable_context:
                 raise BackendError("The reserved answer budget leaves no room for the input in the requested context.")
             body["chat_template_kwargs"] = {"enable_thinking": thinking}
             if self.effort != "on":
                 body["reasoning_effort"] = self.effort if thinking else "none"
+        if ident["runtime"] == "Basalt":
+            body.pop("chat_template_kwargs", None)
         if "seed" in self.options:
             body["seed"] = self.options["seed"]
         response = self._call("POST", "/chat/completions", body)
-        if ((ident["runtime"] == "llama.cpp" or "model" in response)
+        if ((ident["runtime"] in ("llama.cpp", "Basalt") or "model" in response)
                 and response.get("model") != self.model):
             raise BackendError("The model id that answered differs from the requested model.")
         choices = response.get("choices")
@@ -330,9 +369,11 @@ class LocalServerBackend:
         if choice.get("finish_reason") != "stop" or not isinstance(content, str):
             raise BackendError("The model did not finish the requested generation normally.")
         reasoning = message.get("reasoning_content")
-        if thinking and not (isinstance(reasoning, str) and reasoning.strip()):
+        reasoning_observed = isinstance(reasoning, str) and bool(reasoning.strip())
+        direct_answer_allowed = ident["options"].get("direct_answer_allowed", False)
+        if thinking and not reasoning_observed and not direct_answer_allowed:
             raise BackendError("The model returned no indication of the requested reasoning.")
-        if ident["runtime"] == "llama.cpp":
+        if ident["runtime"] in ("llama.cpp", "Basalt"):
             if not thinking and isinstance(reasoning, str) and reasoning.strip():
                 raise BackendError("The model returned reasoning despite the request to disable it.")
             usage = response.get("usage") or {}
@@ -342,8 +383,11 @@ class LocalServerBackend:
                 raise BackendError("The token counts do not fit the requested input and reserved answer context.")
             self.identity()  # Recheck routed file, build and effective context after the answer.
         usage = response.get("usage") or {}
-        return {"text": content, "finish": "stop",
-                "usage": {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}}
+        token_counts = {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
+        if direct_answer_allowed:
+            # The pinned Qwen4 template can answer a simple request without a reasoning block.
+            token_counts["reasoning_observed"] = reasoning_observed
+        return {"text": content, "finish": "stop", "usage": token_counts}
 
 
 class ReplayBackend:
@@ -351,12 +395,22 @@ class ReplayBackend:
     kind = "replay"
 
     def __init__(self, records_path: Path):
+        self._load(json.loads(line) for line in Path(records_path).read_bytes().splitlines() if line.strip())
+
+    @classmethod
+    def from_records(cls, records):
+        """Verify embedded sealed model answers using the same archive format."""
+        backend = cls.__new__(cls)
+        backend._load(records)
+        return backend
+
+    def _load(self, records):
         self.records = {}
         identities = set()
-        for line in Path(records_path).read_bytes().splitlines():
-            if not line.strip():
-                continue
-            rec = json.loads(line)
+        for original in records:
+            if not isinstance(original, dict):
+                raise BackendError("A sealed model response must be an object.")
+            rec = original.copy()
             if rec.get("schema") != RECORD_SCHEMA:
                 raise BackendError("Unsupported reading record schema.")
             seal = rec.pop("record_sha256", None)
@@ -384,7 +438,10 @@ class ReplayBackend:
         rec = self.records.get(key)
         if rec is None:
             raise BackendError("No sealed reading record exists for this exact request.")
-        return rec["response"]
+        response = rec["response"]
+        if "backend_error" in response:
+            raise BackendError(response["backend_error"])
+        return response
 
 
 def _request(identity, system, prompt, schema, max_tokens):
@@ -393,6 +450,14 @@ def _request(identity, system, prompt, schema, max_tokens):
     return {**routing, "backend": identity["backend"], "model": identity["model"], "model_digest": identity.get("model_digest"),
             "options": identity.get("options", {}), "system": system, "prompt": prompt, "schema": schema,
             "max_tokens": max_tokens}
+
+
+def seal_response(identity, system, prompt, schema, max_tokens, response):
+    request = _request(identity, system, prompt, schema, max_tokens)
+    record = {"schema": RECORD_SCHEMA, "identity": identity, "request": request,
+              "request_sha256": request_digest(request), "response": response}
+    record["record_sha256"] = sha(canonical(record))
+    return record
 
 
 class RecordingBackend:
@@ -407,19 +472,58 @@ class RecordingBackend:
 
     def generate(self, system: str, prompt: str, schema: dict, max_tokens: int) -> dict:
         ident = self.inner.identity()
-        response = self.inner.generate(system, prompt, schema, max_tokens)
-        request = _request(ident, system, prompt, schema, max_tokens)
-        rec = {"schema": RECORD_SCHEMA, "identity": ident, "request": request,
-               "request_sha256": request_digest(request), "response": response}
-        rec["record_sha256"] = sha(canonical(rec))
-        with self.path.open("ab") as stream:
-            stream.write(canonical(rec) + b"\n")
+        try:
+            response = self.inner.generate(system, prompt, schema, max_tokens)
+        except BackendError as exc:
+            self._record(ident, system, prompt, schema, max_tokens, {"backend_error": str(exc)})
+            raise
+        self._record(ident, system, prompt, schema, max_tokens, response)
         return response
+
+    def _record(self, identity, system, prompt, schema, max_tokens, response):
+        record = seal_response(identity, system, prompt, schema, max_tokens, response)
+        with self.path.open("ab") as stream:
+            stream.write(canonical(record) + b"\n")
+
+
+class ReuseLocalAnswers:
+    """Answer identical local requests from verified records before contacting the same runtime."""
+    def __init__(self, live, paths):
+        if live.kind not in {"ollama", "local-server"}:
+            raise BackendError("Saved-answer reuse requires a local model.")
+        self.live, self.kind = live, live.kind
+        self.pinned = live.identity()
+        self.answers = {}
+        self.reused = self.generated = 0
+        for path in paths:
+            saved = ReplayBackend(path)
+            identity = saved.identity()
+            identity.pop("replayed_by")
+            if identity != self.pinned:
+                raise BackendError("Saved records use a different model identity or runtime.")
+            for digest, rec in saved.records.items():
+                if "backend_error" in rec["response"]:
+                    continue  # A new live run must be able to retry an earlier failure.
+                if digest in self.answers and self.answers[digest] != rec["response"]:
+                    raise BackendError("Saved records disagree on an identical model request.")
+                self.answers[digest] = rec["response"]
+
+    def identity(self):
+        if self.live.identity() != self.pinned:
+            raise BackendError("Local runtime identity changed during answer reuse.")
+        return self.pinned
+
+    def generate(self, system, prompt, schema, max_tokens):
+        key = request_digest(_request(self.identity(), system, prompt, schema, max_tokens))
+        if key in self.answers:
+            self.reused += 1
+            return self.answers[key]
+        answer = self.live.generate(system, prompt, schema, max_tokens)
+        self.generated += 1
+        return answer
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080/v1"
-DEFAULT_MODEL = "qwen3.8-27b-q8_0-plain"
-LEGACY_MODEL = "qwen3.8-27b-q8_0"
 LEGACY_PORT = 11434
 
 
@@ -435,13 +539,14 @@ def add_arguments(parser, *, local_only=False) -> None:
     group = parser.add_argument_group("model backend")
     choices = ("server", "ollama") if local_only else ("server", "ollama", "replay", "cloud")
     group.add_argument("--backend", choices=choices, default="server",
-                       help="Use llama-server on this machine by default. Select ollama only for legacy runs.")
-    group.add_argument("--model", help=f"Exact model id (llama-server default {DEFAULT_MODEL})")
+                       help="Use managed Swift Qwen on this PC by default. Select ollama only for legacy runs.")
+    group.add_argument("--model", help=f"Exact model id (managed default {DEFAULT_MODEL})")
     group.add_argument("--base-url", default=DEFAULT_BASE_URL, help=f"Local server address (default {DEFAULT_BASE_URL})")
     group.add_argument("--weights-sha256", help="Expected SHA-256 of the GGUF file loaded by llama-server")
     group.add_argument("--port", type=int, help="Local Ollama port, only with --backend ollama")
-    group.add_argument("--local-effort", choices=("off", "on", "low", "medium", "high"),
-                       help="Qwen thinking request for llama-server (default off)")
+    group.add_argument("--local-effort", choices=("off", "on", "low", "medium", "high", "xhigh"),
+                       help=f"Thinking level ({DEFAULT_MODEL_EFFORT} for the default model, off for other presets); "
+                            "xhigh is supported only by legacy Ollama or its replay")
     if local_only:
         return
     group.add_argument("--records", type=Path, help="Append sealed reading records here (live) or read them (replay)")
@@ -455,7 +560,10 @@ def add_arguments(parser, *, local_only=False) -> None:
 def resolve_backend_arguments(args):
     """Resolve defaults for the selected backend after all options have been parsed."""
     if args.model is None:
-        args.model = LEGACY_MODEL if args.backend == "ollama" else DEFAULT_MODEL
+        if args.backend == "server":
+            args.model = DEFAULT_MODEL
+        elif args.backend == "ollama":
+            raise ValueError("--backend ollama requires an explicit installed --model.")
     args.port = legacy_port(args)
 
 
@@ -464,18 +572,28 @@ def legacy_port(args):
         if args.port is not None:
             raise ValueError("--port requires --backend ollama. Use --base-url for llama-server.")
         return None
-    if args.local_effort is not None:
-        raise ValueError("--local-effort requires the llama-server backend.")
     return LEGACY_PORT if args.port is None else args.port
 
 
+def local_backend(base_url, model, **kwargs):
+    if model == DEFAULT_MODEL:
+        from scripts.laif_swift_backend import SwiftBackend
+        if base_url != DEFAULT_BASE_URL:
+            raise ValueError("Swift manages its own loopback port. Omit --base-url.")
+        return SwiftBackend(base_url, model, **kwargs)
+    return LocalServerBackend(base_url, model, **kwargs)
+
+
 def from_arguments(args, model: str, options: dict, port: int | None = None):
-    if args.backend != "server" and getattr(args, "local_effort", None) is not None:
-        raise ValueError("--local-effort applies only to llama-server.")
+    if args.backend == "cloud" and args.local_effort is not None:
+        raise ValueError("--local-effort applies to local models and their replays.")
     if args.backend == "replay":
         if not args.records:
             raise ValueError("--backend replay needs --records.")
-        return ReplayBackend(args.records)
+        replay = ReplayBackend(args.records)
+        if args.local_effort and replay.identity()["options"].get("local_thinking", "off") != args.local_effort:
+            raise ValueError("The recorded thinking level differs from the requested local effort.")
+        return replay
     if args.backend == "cloud":
         from scripts import laif_cloud_backend  # imported only on explicit opt-in
         if not model or model in PINNED_WEIGHTS:
@@ -487,8 +605,9 @@ def from_arguments(args, model: str, options: dict, port: int | None = None):
     if args.backend == "server":
         if "num_gpu" in options:
             raise ValueError("Configure GPU layers on llama-server. --gpu-layers only applies to legacy Ollama.")
-        live = LocalServerBackend(args.base_url, model, options=options, weights_sha256=args.weights_sha256,
+        live = local_backend(args.base_url, model, options=options, weights_sha256=args.weights_sha256,
                                   effort=args.local_effort)
     else:
-        live = OllamaBackend(model, LEGACY_PORT if port is None else port, options)
+        live = OllamaBackend(model, LEGACY_PORT if port is None else port, options,
+                             effort=None if args.local_effort == "off" else args.local_effort)
     return RecordingBackend(live, args.records) if getattr(args, "records", None) else live

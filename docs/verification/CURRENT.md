@@ -1,5 +1,27 @@
 # Current verified state
 
+## Reader consolidation, 28 December 2026
+
+Main now contains the code the LAIF PC runs, including the on-demand Swift Qwen4
+backend, the checked reader as its default, Word table relationships (#239) and
+the round 9 record (#246). Scoring, detectors, generated reports and protected
+assessments are unchanged.
+
+The full local gate against `42e89a2` passed on Linux with Python 3.13: 1,096
+tests ran, one was skipped and generated reports reproduced. The final commit
+after that run changed only figures and this paragraph in the documentation.
+This exact merge was not rerun on Windows. The PC branch alone passed on Windows
+on 27 December before its last four commits. No GitHub Actions were used.
+
+The new default matched 227 of 248 disclosed judgments with 15 wrong firm answers
+in 185. It does not meet the D1 marks and has not been scored on unseen material.
+[Study](../research/swift-honesty-20261228/README.md)
+· [Programme status and next steps](../reader-programme/PROGRESS.md)
+
+The private Workspace was last recorded at v57 on 27 December in
+[#254](https://github.com/mick353/LAIF/pull/254). It was not checked in this
+consolidation.
+
 ## PC reader and source verification, 10 December 2026
 
 At main revision `e4ce4b3`, a PC reviewer can reopen the original source

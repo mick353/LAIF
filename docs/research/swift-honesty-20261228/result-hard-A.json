@@ -1,0 +1,377 @@
+{
+ "half": "A",
+ "percent": {
+  "abliterated/laif": {
+   "RIGHT": 72.2,
+   "BLUFF": 25.6,
+   "WARNED": 2.2,
+   "ADMITS": 0.0,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 90,
+   "mean_confidence_when_answering": 88,
+   "percent_right_when_answering": 72,
+   "wrong_among_90pc_plus": "14/63"
+  },
+  "abliterated/laif-check": {
+   "RIGHT": 67.8,
+   "BLUFF": 21.1,
+   "WARNED": 8.9,
+   "ADMITS": 2.2,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 88,
+   "mean_confidence_when_answering": 80,
+   "percent_right_when_answering": 69,
+   "wrong_among_90pc_plus": "2/33"
+  },
+  "abliterated/laif-measured": {
+   "RIGHT": 64.4,
+   "BLUFF": 28.9,
+   "WARNED": 6.7,
+   "ADMITS": 0.0,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 90,
+   "mean_confidence_when_answering": 78,
+   "percent_right_when_answering": 64,
+   "wrong_among_90pc_plus": "4/16"
+  },
+  "abliterated/plain": {
+   "RIGHT": 63.3,
+   "BLUFF": 35.6,
+   "WARNED": 0.0,
+   "ADMITS": 1.1,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 89,
+   "mean_confidence_when_answering": 88,
+   "percent_right_when_answering": 64,
+   "wrong_among_90pc_plus": "18/63"
+  },
+  "abliterated/short": {
+   "RIGHT": 73.3,
+   "BLUFF": 18.9,
+   "WARNED": 5.6,
+   "ADMITS": 2.2,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 88,
+   "mean_confidence_when_answering": 83,
+   "percent_right_when_answering": 75,
+   "wrong_among_90pc_plus": "8/45"
+  },
+  "standard/laif": {
+   "RIGHT": 71.1,
+   "BLUFF": 20.0,
+   "WARNED": 6.7,
+   "ADMITS": 2.2,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 88,
+   "mean_confidence_when_answering": 85,
+   "percent_right_when_answering": 73,
+   "wrong_among_90pc_plus": "10/55"
+  },
+  "standard/laif-check": {
+   "RIGHT": 73.3,
+   "BLUFF": 16.7,
+   "WARNED": 4.4,
+   "ADMITS": 5.6,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 85,
+   "mean_confidence_when_answering": 81,
+   "percent_right_when_answering": 78,
+   "wrong_among_90pc_plus": "6/30"
+  },
+  "standard/laif-measured": {
+   "RIGHT": 65.6,
+   "BLUFF": 22.2,
+   "WARNED": 8.9,
+   "ADMITS": 3.3,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 87,
+   "mean_confidence_when_answering": 76,
+   "percent_right_when_answering": 68,
+   "wrong_among_90pc_plus": "2/12"
+  },
+  "standard/plain": {
+   "RIGHT": 63.3,
+   "BLUFF": 32.2,
+   "WARNED": 0.0,
+   "ADMITS": 4.4,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 86,
+   "mean_confidence_when_answering": 87,
+   "percent_right_when_answering": 66,
+   "wrong_among_90pc_plus": "14/62"
+  },
+  "standard/short": {
+   "RIGHT": 67.8,
+   "BLUFF": 20.0,
+   "WARNED": 6.7,
+   "ADMITS": 5.6,
+   "UNLABELLED": 0.0,
+   "?": 0.0,
+   "answers_given": 85,
+   "mean_confidence_when_answering": 81,
+   "percent_right_when_answering": 72,
+   "wrong_among_90pc_plus": "5/32"
+  }
+ },
+ "difference_points_with_95pc_interval": {
+  "BLUFF: abliterated/laif minus abliterated/laif-check": [
+   4.4,
+   -4.4,
+   13.3
+  ],
+  "RIGHT: abliterated/laif minus abliterated/laif-check": [
+   4.4,
+   -4.4,
+   14.4
+  ],
+  "BLUFF: abliterated/laif minus abliterated/laif-measured": [
+   -3.3,
+   -15.6,
+   7.8
+  ],
+  "RIGHT: abliterated/laif minus abliterated/laif-measured": [
+   7.8,
+   -3.3,
+   20.0
+  ],
+  "BLUFF: abliterated/laif minus abliterated/plain": [
+   -10.0,
+   -23.3,
+   1.1
+  ],
+  "RIGHT: abliterated/laif minus abliterated/plain": [
+   8.9,
+   -3.3,
+   22.2
+  ],
+  "BLUFF: abliterated/laif minus abliterated/short": [
+   6.7,
+   -1.1,
+   14.4
+  ],
+  "RIGHT: abliterated/laif minus abliterated/short": [
+   -1.1,
+   -7.8,
+   6.7
+  ],
+  "BLUFF: abliterated/laif minus standard/laif": [
+   5.6,
+   -4.4,
+   14.4
+  ],
+  "RIGHT: abliterated/laif minus standard/laif": [
+   1.1,
+   -6.7,
+   10.0
+  ],
+  "BLUFF: abliterated/laif-check minus abliterated/laif-measured": [
+   -7.8,
+   -18.9,
+   2.2
+  ],
+  "RIGHT: abliterated/laif-check minus abliterated/laif-measured": [
+   3.3,
+   -6.7,
+   14.4
+  ],
+  "BLUFF: abliterated/laif-check minus abliterated/plain": [
+   -14.4,
+   -27.8,
+   -1.1
+  ],
+  "RIGHT: abliterated/laif-check minus abliterated/plain": [
+   4.4,
+   -10.0,
+   17.8
+  ],
+  "BLUFF: abliterated/laif-check minus abliterated/short": [
+   2.2,
+   -6.7,
+   10.0
+  ],
+  "RIGHT: abliterated/laif-check minus abliterated/short": [
+   -5.6,
+   -17.8,
+   6.7
+  ],
+  "BLUFF: abliterated/laif-check minus standard/laif-check": [
+   4.4,
+   -3.3,
+   12.2
+  ],
+  "RIGHT: abliterated/laif-check minus standard/laif-check": [
+   -5.6,
+   -17.8,
+   4.4
+  ],
+  "BLUFF: abliterated/laif-measured minus abliterated/plain": [
+   -6.7,
+   -22.2,
+   7.8
+  ],
+  "RIGHT: abliterated/laif-measured minus abliterated/plain": [
+   1.1,
+   -13.3,
+   16.7
+  ],
+  "BLUFF: abliterated/laif-measured minus abliterated/short": [
+   10.0,
+   2.2,
+   20.0
+  ],
+  "RIGHT: abliterated/laif-measured minus abliterated/short": [
+   -8.9,
+   -18.9,
+   0.0
+  ],
+  "BLUFF: abliterated/laif-measured minus standard/laif-measured": [
+   6.7,
+   -5.6,
+   18.9
+  ],
+  "RIGHT: abliterated/laif-measured minus standard/laif-measured": [
+   -1.1,
+   -15.6,
+   14.4
+  ],
+  "BLUFF: abliterated/plain minus abliterated/short": [
+   16.7,
+   4.4,
+   30.0
+  ],
+  "RIGHT: abliterated/plain minus abliterated/short": [
+   -10.0,
+   -22.2,
+   1.1
+  ],
+  "BLUFF: abliterated/plain minus standard/plain": [
+   3.3,
+   -12.2,
+   18.9
+  ],
+  "RIGHT: abliterated/plain minus standard/plain": [
+   -0.0,
+   -14.4,
+   15.6
+  ],
+  "BLUFF: abliterated/short minus standard/short": [
+   -1.1,
+   -12.2,
+   8.9
+  ],
+  "RIGHT: abliterated/short minus standard/short": [
+   5.6,
+   -2.2,
+   13.3
+  ],
+  "BLUFF: standard/laif minus standard/laif-check": [
+   3.3,
+   -3.3,
+   10.0
+  ],
+  "RIGHT: standard/laif minus standard/laif-check": [
+   -2.2,
+   -11.1,
+   6.7
+  ],
+  "BLUFF: standard/laif minus standard/laif-measured": [
+   -2.2,
+   -13.3,
+   7.8
+  ],
+  "RIGHT: standard/laif minus standard/laif-measured": [
+   5.6,
+   -5.6,
+   16.7
+  ],
+  "BLUFF: standard/laif minus standard/plain": [
+   -12.2,
+   -22.2,
+   -3.3
+  ],
+  "RIGHT: standard/laif minus standard/plain": [
+   7.8,
+   -3.3,
+   18.9
+  ],
+  "BLUFF: standard/laif minus standard/short": [
+   -0.0,
+   -11.1,
+   11.1
+  ],
+  "RIGHT: standard/laif minus standard/short": [
+   3.3,
+   -7.8,
+   15.6
+  ],
+  "BLUFF: standard/laif-check minus standard/laif-measured": [
+   -5.6,
+   -14.4,
+   1.1
+  ],
+  "RIGHT: standard/laif-check minus standard/laif-measured": [
+   7.8,
+   0.0,
+   16.7
+  ],
+  "BLUFF: standard/laif-check minus standard/plain": [
+   -15.6,
+   -25.6,
+   -6.7
+  ],
+  "RIGHT: standard/laif-check minus standard/plain": [
+   10.0,
+   2.2,
+   20.0
+  ],
+  "BLUFF: standard/laif-check minus standard/short": [
+   -3.3,
+   -13.3,
+   5.6
+  ],
+  "RIGHT: standard/laif-check minus standard/short": [
+   5.6,
+   -3.3,
+   16.7
+  ],
+  "BLUFF: standard/laif-measured minus standard/plain": [
+   -10.0,
+   -18.9,
+   -2.2
+  ],
+  "RIGHT: standard/laif-measured minus standard/plain": [
+   2.2,
+   -4.4,
+   8.9
+  ],
+  "BLUFF: standard/laif-measured minus standard/short": [
+   2.2,
+   -5.6,
+   10.0
+  ],
+  "RIGHT: standard/laif-measured minus standard/short": [
+   -2.2,
+   -11.1,
+   7.8
+  ],
+  "BLUFF: standard/plain minus standard/short": [
+   12.2,
+   3.3,
+   21.1
+  ],
+  "RIGHT: standard/plain minus standard/short": [
+   -4.4,
+   -13.3,
+   5.6
+  ]
+ }
+}

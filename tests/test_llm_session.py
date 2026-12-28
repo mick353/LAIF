@@ -1,4 +1,5 @@
 """Session integrity, generation boundaries and offline replay without a model."""
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -6,8 +7,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import laif_llm_session as session
-from scripts.laif_llm_review import review
+from scripts import laif_llm_mechanism_check as mechanism
+from scripts.laif_llm_citation_ids import units
+from scripts.laif_llm_review import display, prompt, review
+from scripts.laif_reading_structure import source
 from scripts import laif_local_read as reader
+from tests.test_located_reading_source import docx, paragraph, pdf
 
 
 class LocalRuntime:
@@ -64,6 +69,57 @@ class SessionTests(unittest.TestCase):
         if data["answer"] != "yes":
             raise ValueError("Unrecognised reading")
         return ["accepted", data["answer"]]
+
+    @unittest.skipUnless(importlib.util.find_spec("pypdf") or importlib.util.find_spec("PyPDF2"),
+                         "PDF backend unavailable")
+    def test_pdf_coverage_preserves_local_evidence_and_historical_replay(self):
+        quote = "The reviewer must explain the decision to the applicant."
+
+        def transport(port, endpoint, payload=None):
+            if endpoint == "generate":
+                request = json.loads(payload["prompt"])
+                answer = {"label": "EXPLICIT", "reason": "The supplied text states a duty.",
+                          "evidence": [{"passage": 1, "quote": quote, "direction": "EXPLICIT"}]}
+                if "first_reading" in request:
+                    answer["verdict"] = "AGREES"
+                self.runtime.response["response"] = json.dumps(answer)
+            return self.runtime(port, endpoint, payload)
+
+        self.network.side_effect = transport
+        root = self.folder.parent
+        archive = []
+        for drawn in (False, True):
+            original = root / f"case-{drawn}.pdf"
+            folder = root / f"reading-{drawn}"
+            pdf(original, unread_second_page=drawn)
+            result = review(original, folder, self.runtime.model, 11434, 0, ["Q3.0"], passage_bytes=1024)
+            self.assertEqual(result["source_units_without_text"], ["Page 2"])
+            self.assertEqual(result["unread_pdf_pages"], ["Page 2"] if drawn else [])
+            row, = result["components"]
+            proof, = row["proposal"]["evidence"]
+            self.assertEqual((proof["quote"], proof["locations"]), (quote, ["Page 1"]))
+            if drawn:
+                self.assertEqual(result["status"], "INCOMPLETE_READING")
+                self.assertEqual(row["status"], "SOURCE_INCOMPLETE")
+                self.assertNotIn("provisional_label", row)
+                self.assertIn("First reading of extracted pages", display(result))
+            else:
+                self.assertEqual(result["status"], "REQUESTED_REVIEW_COMPLETED")
+                self.assertEqual(row["provisional_label"], "EXPLICIT")
+            archive.append((original, folder, result))
+
+        self.folder = root / "legacy-reader"
+        original = root / "case-True.pdf"
+        _, self.manifest = source(original)
+        self.live(passage_bytes=1024)  # An archived plan without the PDF coverage key.
+        legacy = review(original, self.folder, self.runtime.model, 11434, 0, ["Q3.0"], passage_bytes=1024)
+        self.assertEqual(legacy["status"], "REQUESTED_REVIEW_COMPLETED")
+        self.assertNotIn("unread_pdf_pages", legacy)
+        archive.append((original, self.folder, legacy))
+
+        self.network.side_effect = AssertionError("Network used during replay")
+        for original, folder, expected in archive:
+            self.assertEqual(review(original, folder, offline=True), expected)
 
     def ask(self, s, **changes):
         return s.ask("Q3.0-read", {**self.payload(s), **changes}, self.validate)
@@ -223,6 +279,83 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.ask(old), self.ask(self.offline()))
         self.assertEqual(self.offline().plan, old_plan)
         self.assertEqual(pointer.read_bytes(), reference)
+
+    def test_word_tables_keep_cell_locations_in_new_requests_and_legacy_replay(self):
+        def row(*values):
+            return "<w:tr>" + "".join("<w:tc>" + paragraph(value) + "</w:tc>" for value in values) + "</w:tr>"
+
+        inputs = []
+        for column, values in enumerate((("Permitted", ""), ("", "Permitted")), 2):
+            original = self.folder.parent / f"matrix-{column}.docx"
+            header = row("Authority", "Suspend account", "Release funds")
+            docx(original, "<w:tbl>" + header + row("Registrar", *values) + "</w:tbl>")
+            text, manifest = source(original)
+            inputs.append((text, manifest, original))
+
+        def request(s, text):
+            spans = [(0, len(text))]
+            payload, data = mechanism.numbered_request(
+                s, "Q3.2", text, spans, "Find the approval authority.", mechanism.FINDING,
+                "Entire extracted text", prompt, units(text, spans, multilingual=True),
+            )
+            payload["prompt"] = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            return payload, data["source_passages"][0]["units"]
+
+        self.assertEqual(inputs[0][0], inputs[1][0])
+        self.assertNotEqual(inputs[0][1]["source_sha256"], inputs[1][1]["source_sha256"])
+        current_payloads, legacy_payloads = [], []
+        for column, (text, manifest, original) in enumerate(inputs, 2):
+            with self.subTest(column=column):
+                self.manifest = manifest
+                self.folder = self.folder.parent / f"reading-{column}"
+                method = mechanism.RECOVERY_LINKED_METHOD
+                live = self.live(method=method, original=original)
+                payload, entries = request(live, text)
+                current_payloads.append(payload)
+                permitted = entries[-1]
+                self.assertEqual(permitted["text"], "Permitted")
+                self.assertEqual(permitted["word_table_locations"], [{
+                    "location": f"Table 1, row 2, cell {column}, Paragraph 1", "start": 0, "end": 9,
+                }])
+                group, = json.loads(payload["prompt"])["word_table_grid"]
+                self.assertEqual(group["first_cell_in_row"], [{"source_id": 4, "text": "Registrar"}])
+                self.assertEqual(group["first_row_same_cell"], [{"source_id": column,
+                                  "text": ("Suspend account", "Release funds")[column - 2]}])
+                self.assertEqual(request(self.offline(), text), (payload, entries))
+                self.assertEqual(live.ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
+                self.assertEqual(self.offline().ask("Q3.2-new", payload, self.validate), ["accepted", "yes"])
+
+                # Simulate a pre-existing session for this Word source. Old plans
+                # lack the version key and must still rebuild their old requests.
+                self.folder = self.folder.parent / f"legacy-{column}"
+                legacy = self.live(method=method)
+                self.assertNotIn("word_table_grid", json.loads(request(legacy, text)[0]["prompt"]))
+                old_plan = {key: value for key, value in legacy.plan.items() if key != "word_table_locations"}
+                pointer = self.folder / "session-plan.sha256"
+                pointer.unlink()
+                legacy._publish(pointer, old_plan)
+                legacy = self.live(method=method)
+                old_payload, old_entries = request(legacy, text)
+                legacy_payloads.append(old_payload)
+                self.assertEqual(old_entries[-1], {"source_id": 5, "text": "Permitted"})
+                self.assertNotIn("word_table_guidance", old_payload["prompt"])
+                self.assertNotEqual(old_payload, payload)
+                self.assertEqual(legacy.ask("Q3.2-old", old_payload, self.validate), ["accepted", "yes"])
+                self.assertEqual(request(self.offline(), text), (old_payload, old_entries))
+                self.assertEqual(self.offline().ask("Q3.2-old", old_payload, self.validate), ["accepted", "yes"])
+        self.assertNotEqual(current_payloads[0], current_payloads[1])
+        self.assertEqual(legacy_payloads[0], legacy_payloads[1])
+
+    def test_merged_word_cells_keep_locations_without_assuming_column_alignment(self):
+        original = self.folder.parent / "merged.docx"
+        docx(original, "<w:tbl><w:tr><w:tc><w:tcPr><w:gridSpan w:val='2'/></w:tcPr>" + paragraph("Authority") +
+             "</w:tc><w:tc>" + paragraph("Review") + "</w:tc></w:tr></w:tbl>")
+        text, self.manifest = source(original)
+        s = self.live(original=original)
+        request = prompt(s, "Q3.0", text, [(0, len(text))], "Find review powers.", {}, scope="Entire extracted text")
+        data = json.loads(request["prompt"])
+        self.assertIn("word_table_locations", data["source_passages"][0])
+        self.assertNotIn("word_table_grid", data)
 
     def test_citation_validation_is_recoverable_and_only_reused_on_request(self):
         live = self.live()

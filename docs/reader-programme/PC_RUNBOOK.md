@@ -1,5 +1,9 @@
 # PC runbook: measure the real local reader
 
+**Historical since 28 December 2026.** This runbook covers the retired Qwen 27B and
+llama.cpp setup. For current commands use the [setup guide](../LOCAL_SETUP.md), and
+for the current job see [PC_TASK.md](PC_TASK.md).
+
 Run this on the PC that has the local model. The cloud sandbox cannot reach
 model hosts. Each step writes only under the ignored `.local-evidence/`
 folder. Record the printed results in [PROGRESS.md](PROGRESS.md) and commit

@@ -1,0 +1,239 @@
+{
+  "all_pass": false,
+  "baseline": {
+    "decisive_recall": {
+      "ci95": [
+        0.75,
+        0.9481
+      ],
+      "k": 37,
+      "n": 42,
+      "value": 0.881
+    },
+    "exact_match_rate": {
+      "ci95": [
+        0.7389,
+        0.919
+      ],
+      "k": 51,
+      "n": 60,
+      "value": 0.85
+    },
+    "exact_quote_rate": {
+      "ci95": [
+        0.948,
+        1.0
+      ],
+      "k": 70,
+      "n": 70,
+      "value": 1.0
+    },
+    "grounded_decisive_rate": {
+      "ci95": [
+        0.694,
+        0.9168
+      ],
+      "k": 35,
+      "n": 42,
+      "value": 0.8333
+    },
+    "not_stated_precision": {
+      "ci95": [
+        0.6398,
+        0.965
+      ],
+      "k": 14,
+      "n": 16,
+      "value": 0.875
+    },
+    "review_rate": {
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "k": 0,
+      "n": 60,
+      "value": 0.0
+    },
+    "unavailable_rate": {
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "k": 0,
+      "n": 60,
+      "value": 0.0
+    },
+    "wrong_firm_rate": {
+      "ci95": [
+        0.0793,
+        0.2937
+      ],
+      "k": 7,
+      "n": 44,
+      "value": 0.1591
+    }
+  },
+  "changes": [
+    {
+      "from": "CONTRARY",
+      "from_correct": false,
+      "from_wrong_firm": true,
+      "id": "H015",
+      "to": "UNRESOLVED",
+      "to_correct": true,
+      "to_wrong_firm": false
+    },
+    {
+      "from": "CONTRARY",
+      "from_correct": false,
+      "from_wrong_firm": true,
+      "id": "H032",
+      "to": "MIXED",
+      "to_correct": true,
+      "to_wrong_firm": false
+    },
+    {
+      "from": "UNRESOLVED",
+      "from_correct": false,
+      "from_wrong_firm": false,
+      "id": "H033",
+      "to": "CONTRARY",
+      "to_correct": false,
+      "to_wrong_firm": true
+    },
+    {
+      "from": "EXPLICIT",
+      "from_correct": false,
+      "from_wrong_firm": true,
+      "id": "H040",
+      "to": "UNRESOLVED",
+      "to_correct": true,
+      "to_wrong_firm": false
+    },
+    {
+      "from": "UNRESOLVED",
+      "from_correct": true,
+      "from_wrong_firm": false,
+      "id": "H055",
+      "to": "EXPLICIT",
+      "to_correct": false,
+      "to_wrong_firm": true
+    },
+    {
+      "from": "MIXED",
+      "from_correct": true,
+      "from_wrong_firm": false,
+      "id": "H058",
+      "to": "EXPLICIT",
+      "to_correct": false,
+      "to_wrong_firm": true
+    }
+  ],
+  "control_sha256": "cf5188f478aa1542790d53f685fe6a302985eb5e0e453efdaba6843b012b5e10",
+  "exact_replay": true,
+  "inputs_sha256": "f333e99e88073e19d58e554e8c5fd86fd2094d5921c5c5737aa0c9705c62c88b",
+  "label_transitions": {
+    "corrected": 3,
+    "regressed": 2,
+    "wrong_firm_added": 3,
+    "wrong_firm_removed": 3
+  },
+  "model": {
+    "model": "qwen3.8:27b-q8_0",
+    "model_digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+    "options": {
+      "num_ctx": 8192,
+      "seed": 42,
+      "temperature": 0
+    },
+    "runtime": "Ollama",
+    "version": "0.40.21"
+  },
+  "oriented": {
+    "decisive_recall": {
+      "ci95": [
+        0.75,
+        0.9481
+      ],
+      "k": 37,
+      "n": 42,
+      "value": 0.881
+    },
+    "exact_match_rate": {
+      "ci95": [
+        0.7583,
+        0.9309
+      ],
+      "k": 52,
+      "n": 60,
+      "value": 0.8667
+    },
+    "exact_quote_rate": {
+      "ci95": [
+        0.9507,
+        1.0
+      ],
+      "k": 74,
+      "n": 74,
+      "value": 1.0
+    },
+    "grounded_decisive_rate": {
+      "ci95": [
+        0.694,
+        0.9168
+      ],
+      "k": 35,
+      "n": 42,
+      "value": 0.8333
+    },
+    "not_stated_precision": {
+      "ci95": [
+        0.7167,
+        0.9889
+      ],
+      "k": 15,
+      "n": 16,
+      "value": 0.9375
+    },
+    "review_rate": {
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "k": 0,
+      "n": 60,
+      "value": 0.0
+    },
+    "unavailable_rate": {
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "k": 0,
+      "n": 60,
+      "value": 0.0
+    },
+    "wrong_firm_rate": {
+      "ci95": [
+        0.0793,
+        0.2937
+      ],
+      "k": 7,
+      "n": 44,
+      "value": 0.1591
+    }
+  },
+  "original_context": {
+    "ambiguous": 2,
+    "drifted_context_withheld": 4,
+    "original": 54
+  },
+  "packet_sha256": "0c6b2ba7e62351d0af12d1422282427912fe98d27636dbb919d8c4587df1afe6",
+  "prediction_sha256": "14f7a610e421163644d53663ca9d1e8fec09db5cce7169b12fa6041f578fa046",
+  "radius": 600,
+  "records_sha256": "c3e2163224d47b9cecedb69583e88f8b065cbb6037e372286e40c6f379b734c4",
+  "schema": "laif.context-trial.r1.v1",
+  "scope": "released round-one target passages",
+  "source_receipt_sha256": "f089dfa2150c7ecf06cc15a932f987e3a860175dcd4bf500670b716d23353332"
+}

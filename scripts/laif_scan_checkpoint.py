@@ -15,11 +15,11 @@ class Checkpoint:
         self.db = db
         self.repairs = []
 
-    def saved_long_line_policy(self):
+    def saved_long_line_policy(self, *, default):
         prior = self.db.execute("SELECT identity FROM scan WHERE id = 1").fetchone()
         if prior is None:
-            return None
-        return json.loads(prior[0])["method"].get("long_line_policy") == "character-ranges-v1"
+            return default
+        return json.loads(prior[0])["method"].get("long_line_policy")
 
     def bind(self, source, method):
         # The attempt cap affects the selected work, never the actual model request.
@@ -31,8 +31,13 @@ class Checkpoint:
             self.db.execute("INSERT INTO scan VALUES (1, ?)", (identity,))
             self.db.commit()
         elif previous[0] != identity:
-            raise ValueError("Checkpoint source, model, runtime, or scan settings differ. "
-                             "Use the original settings or choose a new checkpoint file.")
+            original, current = json.loads(previous[0]), json.loads(identity)
+            # Like JSON resume, recheck every reused receipt against the versioned source plan.
+            for record in (original, current):
+                record["method"].pop("scanner_sha256", None)
+            if original != current:
+                raise ValueError("Checkpoint source, model, runtime, or scan settings differ. "
+                                 "Use the original settings or choose a new checkpoint file.")
 
     def get(self, window_id, check):
         row = self.db.execute("SELECT body, sha256 FROM receipts WHERE window_id = ?", (window_id,)).fetchone()

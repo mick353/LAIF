@@ -79,14 +79,7 @@ without rerunning the guide into its nonempty output folder.
 
 Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
 
-The local reader uses llama.cpp's `llama-server` on this PC. Check that the server is ready and lists the intended model before opening your document.
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8080/health
-(Invoke-RestMethod http://127.0.0.1:8080/v1/models).data | Select-Object id
-```
-
-The default workstation model ID is `qwen3.8-27b-q8_0-plain`. This text-only preset reproduced all eleven archived decisions and evidence locations in the [workstation comparison](reader-programme/LLAMA_CPP_ACCEPTANCE.md). To choose another model, use `--model` followed by its exact listed ID. The reader sends the passage over loopback. The server must already have the weights. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
+The PC default is standard Swift Qwen4 35B A3B NVFP4, with low thinking. It requires Python 3.11 with psutil 7, Basalt 0.11.0 and the installed Swift weights at the paths in `scripts/laif_swift_backend.py`. LAIF verifies both files, launches an isolated loopback worker on a free port and stops it on CLI exit. Leave the old 8080 task off. Use a free GPU. This does not route through Hermes. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
@@ -95,6 +88,25 @@ py -3 -X utf8 scripts/laif_review_local_reading.py reading.json policy.txt
 ```
 
 To open the reading alongside an existing research assessment, add `--dossier YOUR_RUN.research_data.json` to the last command. The review command rechecks both document hashes and each quotation against the original source. It shows the dossier's whole-criterion result and the second reader's passage-specific opinion. It withholds the opinion when the dossier's quotation gate is closed. Reviewing a saved reading works offline without a running model.
+
+If the selected text is a list item or incorporates another provision, the
+experimental PC option `--reading-profile operative-evidence` reads the item
+with its governing introduction and verified references in the same document.
+Give it the original file and the line range you want to investigate. A file
+containing only the copied excerpt can leave the reader without that context.
+
+```powershell
+py -3 -X utf8 scripts/laif_local_read.py policy.md --start-line 12 --end-line 12 --component Q3.0 --model YOUR_INSTALLED_TAG --reading-profile operative-evidence --records calls.jsonl --output passage.json
+py -3 -X utf8 scripts/laif_review_local_reading.py passage.json policy.md
+```
+
+The review shows the original governing words, the incorporated provisions
+and their line numbers. Check that the actor, recipient and object in those
+lines match the finding. A missing, ambiguous or oversized reference can
+produce `REVIEW` and identify the source that needs checking. External
+documents require separate inspection. Use `--selection-only` to compare
+the reading of the excerpt alone. This option is under development and its
+firm answers still require checking.
 
 When a passage incorporates wording from “this section”, the offline review
 can show the enclosing section, its extracted line range and related text.
@@ -122,19 +134,7 @@ External instruments and unmarked structure require a separate source check.
 
 #### Other local model servers, saved readings and replay
 
-The default endpoint is `http://127.0.0.1:8080/v1`. The workstation model has a pinned SHA-256 for its text weights:
-`2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf`.
-LAIF obtains the selected model's GGUF path from the server, hashes the local
-file and compares it with the pin. A missing path, mismatched hash or
-insufficient context stops a pinned run. The historical Ollama manifest
-digest identifies a different object. Use the GGUF hash with
-`--weights-sha256` for another pinned model. An unpinned model name alone
-gives weaker evidence of identity. The saved reading identifies its basis.
-
-The workstation reader runs with thinking off by default. Use `--local-effort on`
-to request Qwen's thinking mode. A named level (`low`, `medium` or `high`)
-requires explicit support from the loaded model's template. Recheck any
-comparison that changes this setting or the available context.
+The Swift model SHA-256 is `e8b3afdd3494e4b6230fe15e627bda6fdac972787de7110701f55f3fce307052`. A changed pin stops the run. Start a new folder for Swift. Previous captures remain available through offline replay. For a separately configured llama.cpp server specify its own `--model`, `--base-url` and GGUF `--weights-sha256`. Legacy comparison protocols retain their historical identities. Neither historical qualification nor performance transfers to Swift.
 
 Add `--records readings.jsonl` to save every model answer as a sealed record.
 `--backend replay --records readings.jsonl` rebuilds the same reading from those
@@ -142,7 +142,9 @@ records with no model and no network. It is refused if a record was edited or
 the request differs in any way. The output's `method` block names the backend
 and how the model identity was established.
 
-The standard reader is the default. An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
+New readings with the managed Swift model use `checked-linked-operations` by default. It searches for each direction separately and checks every quoted clause, so it takes about nine model calls. On the PC a short passage took 40 seconds including starting the model, and each further question about 15 seconds. Reading a long document for all 24 questions can take an hour or more, so name the questions you need with `--component`. On 248 previously scored judgments it matched 227, against 149 for `standard` ([study](research/swift-honesty-20261228/README.md)). It does not yet meet LAIF's accuracy marks, so check the quoted evidence. Add `--reading-profile standard` for the quick single-call reader. Other models keep `standard` as their default, a saved document folder keeps the method it started with, and a replay follows the method in its records.
+
+An opt-in `--reading-profile directed` applies a fixed order of checks: express denial first, then grant, then mixed only for the same object, then unresolved. It was written after the first real-model benchmark, in which the standard reader missed plain refusals and powers. It remains under evaluation. Both commands accept `--reading-profile scope-focused` for an alternate reading that gives more detailed instructions on explanations, access to reasons and revision powers. On an eleven-passage test, the extra instructions corrected one case and lost two previously correct judgments. Select the profile deliberately, and check its quoted evidence. Both use the same local model and source safeguards.
 
 #### Use the 35B model on one passage
 
@@ -150,7 +152,7 @@ The optional `sentences` profile asks which numbered passages grant the selected
 
 ```powershell
 $run = New-Item -ItemType Directory -ErrorAction Stop -Path (Join-Path 'Z:\LAIF\.local-evidence' ('passage-35b-' + (Get-Date -Format 'yyyyMMdd-HHmmssfff')))
-py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --model qwen4-35b-a3b --weights-sha256 daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5 --records "$run/answers.jsonl" --output "$run/reading.json"
+py -3.11 -B -X utf8 scripts/laif_local_read.py policy.txt --start-line 8 --end-line 14 --component Q3.0 --reading-profile sentences --records "$run/answers.jsonl" --output "$run/reading.json"
 (Get-Content "$run/reading.json" -Raw -Encoding utf8 | ConvertFrom-Json).reading
 ```
 
@@ -398,7 +400,7 @@ py -3 -X utf8 scripts/laif_read_document.py run policy.docx .local-evidence/poli
 py -3 -X utf8 scripts/laif_read_document.py replay policy.docx .local-evidence/policy-reading
 ```
 
-The `plan` and `replay` commands work offline. For `run`, the PC's llama-server must be serving the requested model. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
+The `plan` and `replay` commands work offline. For `run`, the default Swift worker starts on demand. Optional repeated `--component` values restrict the requested questions. For example, `--component A.1.0 --component Q3.0` asks about explanations and decision revision. Repeating the same run continues from the verified checkpoints. A change of source, model digest, options or requested components requires a new folder.
 
 If a model answer has untraceable quotations or claims both directions while
 quoting only one, the document command preserves the rejected attempt. It

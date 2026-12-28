@@ -9,16 +9,26 @@ import json
 import os
 from pathlib import Path
 import sys
+from unicodedata import category
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import laif_local_read as reader
-from scripts.laif_llm_passages import blocks
+from scripts import laif_scope_windows as scope
+from scripts.laif_llm_passages import blocks, evidence_context
 from scripts.laif_scan_checkpoint import open_checkpoint
 from scripts.laif_process_document import BUILTIN_EXTENSIONS, sha256_file
 
 SCHEMA = "laif.local-documentary-scan.v1"
+CHARACTER_RANGES = "character-ranges-v1"
+BOUNDARY_CONTEXT = "boundary-context-v1"
+LONG_LINE_POLICIES = (None, CHARACTER_RANGES, BOUNDARY_CONTEXT)
+READING_PROFILES = {**reader.READING_PROFILES, **scope.PROFILES}
+
+
+def default_long_line_policy(protocol):
+    return BOUNDARY_CONTEXT if protocol in scope.READERS else CHARACTER_RANGES
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError,
                AttributeError, reader.ExtractionError)
 LIMITS = [
@@ -32,20 +42,68 @@ class IdentityError(ValueError):
     """A window or endpoint did not match the source and method fixed for this scan."""
 
 
-def plan_windows(text, budget, *, split_long_lines=False):
-    """Greedily fit full lines, overlapping one line only when a new line also fits."""
+def line_issue(line):
+    if "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
+        return "Line contains a replacement or non-text control character."
+    return None
+
+
+def word_character(char):
+    return char.isalnum() or category(char).startswith("M") or char in "’'_‑-"
+
+
+def boundary_windows(text, offsets, primary, budget):
+    """Keep every primary reading and supply joint context across narrow cuts."""
+    windows = [row for row in primary if row["start_offset"] < row["end_offset"]]
+    for left, right in zip(primary, primary[1:]):
+        if left["status"] != "pending" or right["status"] != "pending":
+            continue
+        start, end = left["start_offset"], right["end_offset"]
+        cut_lo, cut_hi = right["start_offset"], left["end_offset"]
+        # Require nonempty material from both exclusive sides of the cut.
+        if not start < cut_lo <= cut_hi < end:
+            continue
+        overlap = len(text[cut_lo:cut_hi].encode())
+        if overlap >= budget // 3:
+            continue
+        anchor = (cut_lo - 1 - start, cut_hi + 1 - start)
+        source = text[start:end]
+        if len(source[anchor[0]:anchor[1]].encode()) > budget:
+            continue
+        (lo, hi), = evidence_context(source, [anchor], budget)
+        while 0 < lo < anchor[0] + 1 and word_character(source[lo - 1]) and word_character(source[lo]):
+            lo += 1
+        while anchor[1] - 1 < hi < len(source) and word_character(source[hi - 1]) and word_character(source[hi]):
+            hi -= 1
+        if not source[lo:anchor[0] + 1].strip() or not source[anchor[1] - 1:hi].strip():
+            continue
+        raw = source[lo:hi].encode()
+        lo, hi = start + lo, start + hi
+        windows.append({"start_line": bisect_right(offsets, lo), "end_line": bisect_left(offsets, hi),
+                        "start_offset": lo, "end_offset": hi, "utf8_bytes": len(raw),
+                        "passage_sha256": reader.sha(raw), "overlap_lines": 0, "boundary_context": True,
+                        "selection": "character-range", "status": "pending"})
+    for number, row in enumerate(windows, 1):
+        row["window_id"] = number
+    return windows
+
+
+def plan_windows(text, budget, *, split_long_lines=False, long_line_policy=None):
+    """Plan exact source ranges. Older plans retain their historical boundaries."""
     if not 1 <= budget <= reader.MAX_SOURCE_BYTES:
         raise ValueError(f"Window size must be 1 to {reader.MAX_SOURCE_BYTES} UTF-8 bytes.")
+    if long_line_policy not in LONG_LINE_POLICIES:
+        raise ValueError("Unknown long-line scanning method.")
+    split_long_lines = split_long_lines or long_line_policy is not None
     lines = reader.source_lines(text)
     offsets = [0]
-    sizes, withheld = [], []
     for line in lines:
         offsets.append(offsets[-1] + len(line))
+    sizes, withheld = [], []
+    for line in lines:
         size = len(line.encode("utf-8"))
         sizes.append(size)
-        reason = None
-        if "\ufffd" in line or any(ord(c) < 32 and c not in "\t\n" for c in line):
-            reason = "Line contains a replacement or non-text control character."
+        reason = line_issue(line)
         if size > budget and (not split_long_lines or reason is None):
             reason = "Line exceeds the window byte limit and was left intact."
         withheld.append(reason)
@@ -94,6 +152,8 @@ def plan_windows(text, budget, *, split_long_lines=False):
         windows.append(row)
         overlap_line = None if reason else end - 1
         next_line = end
+    if long_line_policy == BOUNDARY_CONTEXT:
+        windows = boundary_windows(text, offsets, windows, budget)
     return windows, offsets
 
 
@@ -128,7 +188,7 @@ def refinement_ids(record):
     if record.get("integrity_errors") or len(refinement_steps(record["method"])) >= 2:
         return []
     return [r["window_id"] for r in record["windows"] if r["status"] == "failed"
-            and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
+            and not r.get("boundary_context") and r.get("reason") in EVIDENCE_FAILURES and r["utf8_bytes"] > 1]
 
 
 def refine_windows(text, offsets, windows, ids):
@@ -203,6 +263,7 @@ def verify_receipt(receipt, row, text, source, method):
 def witness_index(windows):
     indexed = {}
     directions = {}
+    context_ids = {row["window_id"] for row in windows if row.get("boundary_context")}
     for row in windows:
         if row["status"] != "read":
             continue
@@ -216,7 +277,20 @@ def witness_index(windows):
             directions.setdefault(position, set()).add(direction)
     for (start, end, _), entry in indexed.items():
         entry["opposing_reading_at_same_span"] = len(directions[(start, end)]) > 1
-    return [indexed[key] for key in sorted(indexed)]
+    # The full reading stays in its receipt. A shorter quotation from a context
+    # window adds no separate witness when a primary window already quotes it.
+    furthest_primary_end = {}
+    kept = []
+    for key in sorted(indexed, key=lambda k: (k[0], -k[1], k[2])):
+        _, end, direction = key
+        entry = indexed[key]
+        previous_end = furthest_primary_end.get(direction, -1)
+        if not context_ids.issuperset(entry["window_ids"]):
+            furthest_primary_end[direction] = max(previous_end, end)
+        elif end <= previous_end and not entry["opposing_reading_at_same_span"]:
+            continue
+        kept.append(key)
+    return [indexed[key] for key in sorted(kept)]
 
 
 def unread_ranges(windows, offsets):
@@ -235,7 +309,10 @@ def unread_ranges(windows, offsets):
              "start_offset": start, "end_offset": end} for start, end in result]
 
 
-def verify_request(receipt, row, text, source, method):
+def verify_request(receipt, row, text, source, method, *, path=None):
+    if method.get("reading_protocol") in scope.READERS:
+        scope.verify(receipt, path, row, method)
+        return
     verify_receipt(receipt, row, text, source, method)
     protocol = receipt["method"].get("reading_protocol", reader.ORIGINAL_PROTOCOL)
     if protocol != method["reading_protocol"]:
@@ -271,22 +348,28 @@ def previous_readings(path, original, source, method):
 
 def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES,
          max_windows=None, gpu_layers=None, protocol=reader.ORIGINAL_PROTOCOL, *,
-         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None):
+         checkpoint=None, resume_from=None, progress=None, backend=None, split_long_lines=False, refine_from=None,
+         long_line_policy=None):
     path = Path(path).expanduser().resolve()
     if path.suffix.lower() not in BUILTIN_EXTENSIONS:
         raise ValueError("Supply a UTF-8 .txt, .md or .markdown file.")
-    if protocol not in reader.READING_PROFILES.values():
+    if protocol not in READING_PROFILES.values():
         raise ValueError("Unknown reading profile.")
     if component not in reader.COMPONENTS:
         raise ValueError("Unknown LAIF component.")
     if backend is None and port is None:
-        from scripts.laif_model_backend import DEFAULT_BASE_URL, LocalServerBackend
+        from scripts.laif_model_backend import DEFAULT_BASE_URL, local_backend
         if gpu_layers is not None:
             raise ValueError("Configure GPU layers on llama-server when using the default local backend.")
         options = {k: v for k, v in reader.OPTIONS.items() if k != "num_predict"}
-        backend = LocalServerBackend(DEFAULT_BASE_URL, model, options=options)
+        backend = local_backend(DEFAULT_BASE_URL, model, options=options)
+    if protocol in scope.READERS and (backend is None or backend.kind != "local-server"):
+        raise ValueError("Checked scope requires a local llama-server backend.")
     if backend is not None:
-        model = backend.identity()["model"]
+        identity = backend.identity()
+        if protocol in scope.READERS:
+            scope.validate_identity(identity)
+        model = identity["model"]
     if not model.strip() or model.lower().endswith(("-cloud", ":cloud")):
         raise ValueError("An exact installed local model tag is required.")
     if (port is not None and not 1 <= port <= 65535) or gpu_layers is not None and not 0 <= gpu_layers <= 999:
@@ -302,13 +385,19 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
               "broader_question": reader.ASSESSMENT_CRITERIA[reader.COMPONENTS[component][0]]["question"],
               "reading_protocol": protocol, "window_bytes": window_bytes, "max_windows": max_windows, "max_overlap_lines": 1,
               "script_sha256": sha256_file(Path(reader.__file__)),
-              "scanner_sha256": sha256_file(Path(__file__)),
-              "system_prompt_sha256": reader.sha(reader.instruction_for(protocol).encode()),
-              "answer_schema_sha256": reader.sha(reader.encoded(reader.SCHEMA))}
+              "scanner_sha256": sha256_file(Path(__file__))}
+    if protocol in scope.READERS:
+        method["scope_profile_sha256"] = scope.fingerprint(protocol)
+    else:
+        method.update(system_prompt_sha256=reader.sha(reader.instruction_for(protocol).encode()),
+                      answer_schema_sha256=reader.sha(reader.encoded(reader.SCHEMA)))
     if backend is not None:
         method.update(_backend_method(backend))
-    if split_long_lines:
-        method["long_line_policy"] = "character-ranges-v1"
+    long_line_policy = long_line_policy or (CHARACTER_RANGES if split_long_lines else None)
+    if long_line_policy:
+        method["long_line_policy"] = long_line_policy
+    if long_line_policy == BOUNDARY_CONTEXT:
+        del method["max_overlap_lines"]
     source = {"source_file": path.name, "source_sha256": sha256_file(path), "source_bytes": path.stat().st_size,
               "extracted_text_sha256": None, "extractor": "builtin",
               "coordinates": "One-based inclusive extracted lines, zero-based Unicode code points, exclusive end offset."}
@@ -325,7 +414,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
         return report
     if source_hash != source["source_sha256"]:
         raise IdentityError("Source bytes changed before window planning. Retry with a stable file.")
-    windows, offsets = plan_windows(text, window_bytes, split_long_lines=split_long_lines)
+    windows, offsets = plan_windows(text, window_bytes, long_line_policy=long_line_policy)
     source.update(extracted_text_sha256=reader.sha(text.encode()), extracted_lines=len(offsets) - 1,
                   extracted_code_points=len(text))
     if refine_from is not None:
@@ -359,7 +448,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
     if pinned is not None:
         if refine_from is not None:
             for field in ("model", "model_digest", "version", "runtime", "options", "reading_protocol",
-                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256",
+                          "component_id", "system_prompt_sha256", "answer_schema_sha256", "script_sha256", "scope_profile_sha256",
                           "context_length", "chat_template_sha256", "worker_flags_sha256"):
                 if parent["method"].get(field) != method.get(field):
                     raise IdentityError(f"Refinement differs from the original {field}.")
@@ -384,7 +473,7 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
         attempted += 1
         number = row["window_id"]
         def check(candidate):
-            verify_request(candidate, row, text, source, method)
+            verify_request(candidate, row, text, source, method, path=path)
 
         receipt = checkpoint.get(number, check) if checkpoint is not None else None
         if receipt is not None:
@@ -406,11 +495,13 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             progress(row, len(windows), "reading")
         try:
             extra = {"span": (row["start_offset"], row["end_offset"])} if row.get("selection") else {}
-            if backend is not None:
+            if protocol in scope.READERS:
+                receipt = scope.read(path, component, row, backend, protocol)
+            elif backend is not None:
                 receipt = reader.assess_with_backend(path, component, backend, row["start_line"], row["end_line"], protocol, **extra)
             else:
                 receipt = reader.assess(path, component, model, port, row["start_line"], row["end_line"], gpu_layers, protocol, **extra)
-            verify_request(receipt, row, text, source, method)
+            check(receipt)
             row.update(status="read", receipt=receipt)
         except IdentityError as exc:
             blocked = str(exc)
@@ -431,6 +522,8 @@ def scan(path, component, model, port=None, window_bytes=reader.MAX_SOURCE_BYTES
             raise IdentityError("Original source bytes changed during the scan.")
         if sha256_file(Path(reader.__file__)) != method["script_sha256"] or sha256_file(Path(__file__)) != method["scanner_sha256"]:
             raise IdentityError("Reader or scanner code changed during the scan.")
+        if protocol in scope.READERS and scope.fingerprint(protocol) != method["scope_profile_sha256"]:
+            raise IdentityError("The checked-scope reader changed during the scan.")
         if pinned is not None and (_pinned(backend) if backend is not None else runtime_identity(port, model)) != pinned:
             raise IdentityError("Installed model digest or runtime version changed during the scan.")
     except READ_ERRORS as exc:
@@ -462,7 +555,7 @@ def main(argv=None):
     parser.add_argument("--max-windows", type=int, help="Optional cap on attempted model windows; all deferred ranges are listed")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--split-long-lines", dest="split_long_lines", action="store_true",
-                      help="Read long original lines in bounded pieces (default for a new scan)")
+                      help="Read overlapping exact source ranges (default for a new scan)")
     mode.add_argument("--whole-lines", dest="split_long_lines", action="store_false",
                       help="Use the original complete-line window plan")
     parser.set_defaults(split_long_lines=None)
@@ -471,7 +564,7 @@ def main(argv=None):
     parser.add_argument("--resume-from", type=Path,
                         help="Reuse verified completed windows from an earlier JSON scan of this source")
     parser.add_argument("--progress", action="store_true", help="Print window progress on standard error")
-    parser.add_argument("--reading-profile", choices=reader.READING_PROFILES, default="standard",
+    parser.add_argument("--reading-profile", choices=READING_PROFILES, default="standard",
                         help="Select the documentary reading used across all windows")
     parser.add_argument("--gpu-layers", type=int)
     from scripts import laif_model_backend
@@ -479,6 +572,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         laif_model_backend.resolve_backend_arguments(args)
+        protocol = READING_PROFILES[args.reading_profile]
+        if protocol in scope.READERS and (args.backend != "server" or args.records is not None):
+            raise ValueError("Checked scope uses llama-server and stores sealed responses in each scan window. Omit --records.")
         if os.path.lexists(args.output):
             raise FileExistsError("Output already exists. Choose a new evidence filename.")
         if not args.output.parent.is_dir():
@@ -499,20 +595,21 @@ def main(argv=None):
 
         progress = show if args.progress or args.checkpoint or sys.stderr.isatty() else None
         backend = None
-        if args.backend != "ollama" or args.records:
+        if args.backend != "ollama" or args.records or args.local_effort:
             options = laif_model_backend.generation_options(reader.OPTIONS, args.gpu_layers)
             backend = laif_model_backend.from_arguments(args, args.model, options, args.port)
         with open_checkpoint(args.checkpoint) as checkpoint:
-            split = args.split_long_lines
-            if split is None and args.resume_from:
-                old = json.loads(args.resume_from.read_bytes())
-                split = old["method"].get("long_line_policy") == "character-ranges-v1"
-            if split is None and checkpoint:
-                split = checkpoint.saved_long_line_policy()
+            policy = default_long_line_policy(protocol)
+            if args.split_long_lines is False:
+                policy = None
+            elif args.split_long_lines is None and args.resume_from:
+                policy = json.loads(args.resume_from.read_bytes())["method"].get("long_line_policy")
+            elif args.split_long_lines is None and checkpoint:
+                policy = checkpoint.saved_long_line_policy(default=policy)
             report = scan(args.source, args.component, args.model, args.port, args.window_bytes,
-                          args.max_windows, args.gpu_layers, reader.READING_PROFILES[args.reading_profile],
+                          args.max_windows, args.gpu_layers, protocol,
                           checkpoint=checkpoint, resume_from=args.resume_from, progress=progress, backend=backend,
-                          split_long_lines=split is not False)
+                          long_line_policy=policy)
             reader.write_new(args.output, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         print(f"{report['status']} | {report['coverage']['windows_planned']} planned windows | {args.output}")
         if "processing_history" in report:
