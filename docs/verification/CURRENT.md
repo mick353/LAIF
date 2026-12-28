@@ -1,5 +1,33 @@
 # Current verified state
 
+## Private Site v62, 28 December 2026
+
+At 21:17 Canberra the owner-only [Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+published Site source b652e7d2. [PR #263](https://github.com/mick353/LAIF/pull/263)
+merged as d0d6340. The 31-file assessment method remains unchanged. Optional
+[provision review](../reader-programme/PROVISION_REVIEW.md) loads two separate
+files from d75ceb7, verified against the packaged archive. In local tests
+the Site worker and PC produced identical maps on all seven retained text
+sources (7,235 passages). On the live Site between 21:19 and 21:20 Canberra, the EU record
+ending 3a69413f opened passages 4,166–4,168. The first G.1 question divided
+the map into 193 question matches, 1,771 grammar-only suggestions and 2,204
+outside suggestions. The grammar-only and outside groups both opened. A source link opened
+lines 127–131. DTA record c66e4ebd opened 365 passages. Searching for
+“must” returned 35. The first displayed a qualification at line 127.
+
+Both live review downloads reconstructed on the PC from the retained raw
+Markdown with no record edits. Download SHA-256 values
+
+* EU — `55778794aed5fce86a65b71656ea1ca5d9bc4342383204bed04a7bf5493ba40e`
+* DTA — `6884db4bdb700dafc4fe03ea2d232a733c7d0ad9f3ce2c7153a5a0baf33315be`
+
+[PR #264](https://github.com/mick353/LAIF/pull/264) also tested standalone
+creation and reconstruction from six original PDF and two DOCX files.
+All eight reconstructed, covering 8,182 passage units with no map truncation.
+These are separate extractions. The browser checks above use stored text. [Retrieval limits](../research/provision-study-20261228/README.md)
+remain material. No new reader qualified. Revert the Site to v61 to remove
+the optional viewer. Stored assessments require no migration.
+
 ## Private Site v61, 28 December 2026
 
 At 16:00 Canberra time the owner-only Site verified all 31 pinned files from

@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts import laif_document_reasoning as review
 from scripts import laif_provision_review as cli
@@ -76,6 +77,25 @@ class ProvisionReviewTests(unittest.TestCase):
         text = "The printers must keep copies.\n\n"*800+"Tribunals must publish reasons."
         p = review.analyse(text)
         self.assertEqual(review.leads(p, "G.1.2")[0], len(p["units"])-1)
+
+    def test_format_specific_readers_and_omissions(self):
+        from scripts.laif_process_document import ExtractionResult, PreparedDocument
+        for suffix, backend, warnings in [
+            (".docx", "word-body", ["Body paragraphs and table cells in stored order. Layout excluded."]),
+            (".pdf", "pypdf", []),
+        ]:
+            path = Path("sample"+suffix)
+            data = ExtractionResult("The panel must give reasons.", backend, "medium", warnings)
+            with patch("scripts.laif_process_document.prepare_document",
+                       return_value=PreparedDocument(path, backend, "0"*64, data)) as reader:
+                text, packet = cli.prepare(path)
+                reader.assert_called_once_with(path, backend)
+                if warnings:
+                    self.assertEqual(packet["extraction_limits"], warnings)
+                    self.assertIn("Layout excluded.", cli.render(text, packet))
+                data.warnings.append("Unread content.")
+                with self.assertRaisesRegex(ValueError, "Unread content"):
+                    cli.prepare(path)
 
     def test_html_and_export_reconstruction(self):
         with tempfile.TemporaryDirectory() as temp:

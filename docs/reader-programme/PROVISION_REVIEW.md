@@ -8,6 +8,13 @@ python -m scripts.laif_provision_review source.txt --write review.json
 python -m scripts.laif_provision_review source.txt --verify review.json
 ~~~
 
+Plain review uses the built-in text reader, pypdf for PDF files and the
+ordered body and table reader for Word .docx files. A Word export includes
+its layout limitations. Unread PDF pages and additional Word omissions
+block export. A successful read cannot guarantee a correct text layer or
+recover visual layout. The Site and PC require identical extracted text
+for the same map. Receipt replay keeps the original reader's extraction.
+
 Open the HTML file locally. Follow parent links to the introduction of a list
 and check every qualification. Find the named party, in what capacity it acts,
 what is required, who is affected and what happens if the requirement is not
