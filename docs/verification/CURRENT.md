@@ -7,11 +7,13 @@ backend, the checked reader as its default, Word table relationships (#239) and
 the round 9 record (#246). Scoring, detectors, generated reports and protected
 assessments are unchanged.
 
-The full local gate against `42e89a2` passed on Linux with Python 3.13: 1,096
-tests ran, one was skipped and generated reports reproduced. The final commit
-after that run changed only figures and this paragraph in the documentation.
-This exact merge was not rerun on Windows. The PC branch alone passed on Windows
-on 27 December before its last four commits. No GitHub Actions were used.
+The consolidation ([#255](https://github.com/mick353/LAIF/pull/255)) passed the full
+gate on Linux with 1,096 tests and one skip. The first Windows run on the LAIF PC
+then failed two tests, because Windows reported a different timestamp for an open
+model file than for its path. LAIF refused valid files, and never accepted a wrong
+one. Commit `51ad196` corrects that. On it the full Windows gate ran 1,097 tests
+with two skips and no failures, and generated reports reproduced. Later commits in
+that change are documentation only. No GitHub Actions were used.
 
 The new default matched 227 of 248 disclosed judgments with 15 wrong firm answers
 in 185. It does not meet the D1 marks and has not been scored on unseen material.
