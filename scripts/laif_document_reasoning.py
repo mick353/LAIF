@@ -5,8 +5,8 @@ from hashlib import sha256
 import json
 import re
 
-from .provision_graph import build_graph
-from .evidence_search import SEARCH, _tokens
+from .laif_provision_graph import build_graph
+from laif_engine.evidence_search import SEARCH, _tokens
 
 SCHEMA = "laif.provision-review.v1"
 MAX_UNITS = 40000

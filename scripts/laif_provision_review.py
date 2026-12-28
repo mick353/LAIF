@@ -4,7 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from laif_engine import document_reasoning as review
+from scripts import laif_document_reasoning as review
 
 
 def prepare(path, receipt=None, archive=None):

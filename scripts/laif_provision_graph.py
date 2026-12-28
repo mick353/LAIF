@@ -82,6 +82,20 @@ def _lines(text):
         yield start + cursor, line[cursor:], indent, False
 
 
+def _definition(line, offset=0):
+    m = _DEFINITION.match(line, offset)
+    if not m or m[1]:
+        return m
+    # Unquoted "means" may be a noun, including in a wrapped sentence.
+    # Require a term-like head and reject articles or stranded prepositions.
+    term = m[2].split()
+    if (not term[0][0].isupper() or term[0].casefold() in {"a", "an", "the"}
+            or term[-1].casefold() in {"by", "through", "of", "for", "in", "as"}
+            or re.match(r"\s*(?:[.,;:]|(?:of|to|by|and|or)\b)", line[m.end():], re.I)):
+        return None
+    return m
+
+
 def _blocks(text):
     """Keep line wraps inside provisions but never cross a structural break."""
     current = None
@@ -92,6 +106,11 @@ def _blocks(text):
         gap = text[current[1]:start].replace("\r\n", "\n") if current else ""
         boundary = "\f" in gap or gap.count("\n") + gap.count("\r") > 1
         if current:
+            # A bare citation can wrap onto the last line of a sentence.
+            if (title and title[1] and not boundary and not current[3] and not current[5]
+                    and previous[-1:].islower() and line.endswith(".")
+                    and re.fullmatch(_LABEL + r"\.", line, re.I)):
+                title = None
             # Some publishers print a number and an all-caps title on
             # successive lines. Preserve the identifier for its children.
             if (current[3] and current[3][1] and title and not title[1] and line.isupper()
@@ -102,7 +121,7 @@ def _blocks(text):
                 continue
             if not (boundary or table or title or marker or current[3] or current[5]
                     or END.search(previous) or previous.endswith((":", ";", "—", "–"))
-                    or _DEFINITION.match(line)
+                    or _definition(line)
                     or (current[4] and len(previous) < 45 and line[0].isupper()
                         and previous[current[4].end():].istitle())):
                 current[1] = end
@@ -204,7 +223,7 @@ def _outline(text, graph):
                 kind = "clause" if style == "numeric" else "item"
                 if style != "bullet":
                     metadata["markers"] = list(path)
-            definition = _DEFINITION.match(line, marker.end() if marker else 0)
+            definition = _definition(line, marker.end() if marker else 0)
             if definition:
                 kind = "definition"
                 metadata["term"] = definition[1] or definition[2]

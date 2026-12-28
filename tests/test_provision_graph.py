@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from laif_engine import provision_graph as pg
+from scripts import laif_provision_graph as pg
 
 
 def links(graph, kind="reference"):
@@ -11,6 +11,17 @@ def links(graph, kind="reference"):
 
 
 class ProvisionGraphTests(unittest.TestCase):
+    def test_noun_means_does_not_define_an_article(self):
+        graph = pg.build_graph("A means of contact is needed.\n(a) the means to proceed.\n"
+                               "Technical means and tools.\nA user reports the fault.")
+        self.assertFalse(any("term" in n for n in graph["nodes"]))
+
+    def test_line_final_citation_is_not_a_duplicate_heading(self):
+        graph = pg.build_graph("Section 1\nThe controller shall act in accordance with\n"
+                               "Section 3.\nSection 3\nAn appeal is available.")
+        self.assertEqual(sum(n.get("label") == "section 3" for n in graph["nodes"]), 1)
+        self.assertTrue(any(e["kind"] == "reference" for e in graph["edges"]))
+
     def graph(self, text):
         graph = pg.build_graph(text)
         self.assertEqual(graph, json.loads(json.dumps(graph)))

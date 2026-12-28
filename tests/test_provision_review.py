@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from laif_engine import document_reasoning as review
+from scripts import laif_document_reasoning as review
 from scripts import laif_provision_review as cli
 
 

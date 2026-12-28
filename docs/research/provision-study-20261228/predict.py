@@ -5,7 +5,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
-from laif_engine import document_reasoning as review
+from scripts import laif_document_reasoning as review
 
 
 def predict(row, fallback=False):

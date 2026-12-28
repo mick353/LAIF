@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/"swift-paired-20261228"))
 import verify_overlays as study
-from laif_engine import document_reasoning as review
+from scripts import laif_document_reasoning as review
 from scripts import laif_reader_eval as ev
 from scripts import laif_reading_context as view
 import proof
