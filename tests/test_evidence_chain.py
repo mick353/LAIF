@@ -56,6 +56,17 @@ class TestChain(unittest.TestCase):
             with self.assertRaises(ValueError):
                 chain.verify(text, broken)
 
+    def test_intervening_text_preserves_order_and_scope(self):
+        text = "A may collect. B must apply in advance. A may decline."
+        idx = chain.Index(text)
+        gap, = idx.trace([3, 1])["between"]
+        self.assertEqual(" B must apply in advance. ", gap["quote"])
+        self.assertEqual([2], gap["passages"])
+        self.assertNotIn("direction", gap)
+        self.assertEqual([], idx.between([dict(start=0, end=20), dict(start=2, end=5), dict(start=20, end=25)]))
+        other = chain.Index("A. " + "word " * 500 + "end.")
+        self.assertTrue(other.between([dict(start=0, end=2), dict(start=2503, end=2507)])[0]["omitted"])
+
     def test_invalid_selections(self):
         idx = chain.Index("One. Two. Three.")
         for ids in ([], [0], [True], [1, 1], [1, 2, 3], [4], [1.0], "1"):

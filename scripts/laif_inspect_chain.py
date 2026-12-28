@@ -64,7 +64,7 @@ def _replay(path, receipt, archive):
                 for current in final)
         ids = sorted({j for anchor in final+prior for j in anchor["passages"]})
         answer.append(dict(window=list(window), component=part["component_id"], selected=final,
-                           earlier_only=prior, passages=ids))
+                           earlier_only=prior, passages=ids, between=index.between(final)))
     if saved.reader.sha(path.read_bytes()) != original:
         raise ValueError("Source changed during reconstruction.")
     ids = sorted({i for window in answer for i in window["passages"]})

@@ -140,8 +140,23 @@ class Index:
                            for k in ROLES if k in first or k in second or k in ("subject", "action", "object")]
         return dict(schema=SCHEMA, text_sha256=self.packet["text_sha256"], status="Not yet judged",
                     offsets=self.packet["offsets"], selected=selected, anchors=anchors,
-                    comparison=comparisons, questions=list(QUESTIONS),
+                    comparison=comparisons, questions=list(QUESTIONS), between=self.between(anchors),
                     partial=self.ctx.partial, total_passages=len(self.units))
+
+    def between(self, selections):
+        """Expose gaps between successive citations without assigning a direction."""
+        gaps = []
+        cursor = None
+        for a, b in sorted((s["start"], s["end"]) for s in selections):
+            if cursor is not None and a > cursor:
+                if a - cursor > 1200:
+                    gaps.append(dict(start=cursor, end=a, omitted=True))
+                else:
+                    gap = self.span(cursor, a)
+                    gaps.append(dict(**gap, omitted=False, spacing=not gap["quote"].strip(),
+                                     passages=[j+1 for j in self.ctx.overlaps(cursor, a)]))
+            cursor = b if cursor is None else max(b, cursor)
+        return gaps
 
     def _anchor(self, i):
         u = self.units[i]
