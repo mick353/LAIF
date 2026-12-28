@@ -277,7 +277,10 @@ class LocalServerBackend:
             if stamp == self._verified_file:
                 return
             with path.open("rb") as stream:
-                if _file_stamp(os.fstat(stream.fileno())) != stamp[1]:
+                opened = _file_stamp(os.fstat(stream.fileno()))
+                # Windows can report a different ctime for an open handle than for its path,
+                # so ctime is compared only between two readings of the same kind.
+                if opened[:-1] != stamp[1][:-1]:
                     raise BackendError("The GGUF changed before verification.")
                 if stream.read(4) != b"GGUF":
                     raise BackendError("The reported model file has no GGUF header.")
@@ -285,7 +288,7 @@ class LocalServerBackend:
                 digest = hashlib.sha256()
                 for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
                     digest.update(block)
-                if (_file_stamp(os.fstat(stream.fileno())) != stamp[1]
+                if (_file_stamp(os.fstat(stream.fileno())) != opened
                         or _file_stamp(path.stat()) != stamp[1]):
                     raise BackendError("The GGUF changed during verification.")
             if digest.hexdigest() != self.weights_sha256:
