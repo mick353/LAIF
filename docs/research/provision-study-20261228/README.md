@@ -1,6 +1,6 @@
 # Does following document structure recover missing wording?
 
-28 December 2026 · Codex · [plan](PROTOCOL.md) at d0877ee · review engine 5211dfa
+28 December 2026 · Codex · [plan](PROTOCOL.md) at d0877ee · review engine d75ceb7
 on 6644d9b. Windows, offline CPU, disclosed Swift results replayed from receipts.
 The new tool is for inspecting a source. Keep the current reader and hold qualification.
 
@@ -64,6 +64,18 @@ They are not label accuracy. The second sample still misses nine spans on
 eight passages despite showing 74% of the text. Examples include a right
 stated separately from its exercise and provisions split across paragraphs.
 Keep the full source available. Never infer absence from an empty queue.
+
+## Long source check
+
+Inspection of the retained EU extraction exposed spurious definitions of the
+articles “a” and “the” in noun phrases using “means”. They accounted for 2,230
+links. Require a term-like unquoted head and distinguish wrapped references
+from headings. The revised map retained 4,574 links and flagged 457 gaps,
+including external references. These counts do not validate the links.
+All four transfer prediction files and the paired CSV reproduced byte for
+byte after these corrections. The initial optional engine location also
+changed the assessment fingerprint. The release gate caught this. The
+standalone scripts preserve the fingerprint without altering its calculation.
 
 ## Reproduction with retained private files
 

@@ -320,7 +320,7 @@ The current list is under "What to do next" above.
 
 ## Handoff log
 
-28 December 2026 · Codex · codex/document-reasoning-20261228. Optional provision review and receipt replay. Two new 12-passage tests. Exact actor matching lost 29 correct mixed readings. Compact inference failed. Neither promoted. Full gate, merge and private Site acceptance tracked separately.
+28 December 2026 · Codex · #263 on codex/document-reasoning-20261228. Optional provision review and receipt replay. Two new 12-passage tests. Exact actor matching lost 29 correct mixed readings. Compact inference failed. Neither promoted. Full gate, merge and private Site acceptance tracked separately.
 
 28 December · Codex · #261 merged. Closed #248 without removing its branch. Offline context follow-up on codex/inspect-citation-context-20261228. On 184 decisive development rows, 115 have the required text available around an otherwise correct reading, including 78 with complete original citations. Context never changes a decision. Keep the new sealed set closed to reader builders.
 
