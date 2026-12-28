@@ -224,7 +224,15 @@ def markdown(result):
         value = html.escape(str(value), quote=False)
         return re.sub(r"([\\`*_{}\[\]()#+!|>])", r"\\\1", value)
     def quoted(passage):
-        return ["> " + safe(line) for line in passage["exact_quote"].splitlines()] + [""]
+        from scripts.laif_process_document import (
+            _incomplete_quote_reason, normalize_quote_for_display, unresolved_split_word_damage,
+        )
+        raw = passage["exact_quote"]
+        display, changed, _ = normalize_quote_for_display(raw)
+        if unresolved_split_word_damage(display)[0] or _incomplete_quote_reason(display):
+            return ["Check this location in the original. The extract may be damaged or incomplete.", ""]
+        note = ["Spacing repaired for display. The exact text remains in the JSON.", ""] if changed else []
+        return note + ["> " + safe(line) for line in display.splitlines()] + [""]
 
     lines = ["## Questions to resolve", "",
              "**Not yet judged.** These are starting points for a reader. A text match cannot establish "

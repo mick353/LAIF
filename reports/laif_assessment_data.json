@@ -339,7 +339,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 5,
@@ -1279,7 +1279,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 7,
@@ -2239,7 +2239,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 9,
@@ -3397,7 +3397,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 0,
@@ -4295,7 +4295,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 6,
@@ -5201,7 +5201,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 2,
@@ -5949,7 +5949,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 4,
@@ -6821,7 +6821,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 2,
@@ -7616,7 +7616,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 4,
@@ -8553,7 +8553,7 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "c203c40190976013efd61a333e93fe0253271cc9e900ee4fea3acd529fae3fa9",
+        "method_sha256": "683983c3e38397223c74c016b1107e5d91a4e051fd517ac9bd94667565f534e8",
         "review_questions": [
           {
             "candidate_count": 8,
@@ -9289,5 +9289,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "05b85bf0aeb4afcb"
+  "toolchain_fingerprint": "ffaa006dfabceee4"
 }
