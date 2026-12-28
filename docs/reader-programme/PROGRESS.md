@@ -4,9 +4,7 @@ Single source of truth for status. Design: [PLAN.md](PLAN.md).
 
 ## How to work on this (Claude, Codex or a person)
 
-Claude leads LAIF from 28 December 2026 by owner instruction. Codex led before
-that and may take over again. Whoever leads, this file is the handoff. It lives
-on main so that every session sees it.
+Codex resumed lead on 28 December 2026 after Claude consolidated main. This file is the handoff between sessions.
 
 1. Read this file, then PLAN.md, `CLAUDE.md` and `AGENTS.md`. Fetch main and
    check the open PRs listed under "Current state".
@@ -30,7 +28,7 @@ Token economy:
 
 ## Current state, 28 December 2026
 
-**Lead:** Claude. **Integration branch:** main. Before this consolidation the PC
+**Lead:** Codex. **Integration branch:** main. Before this consolidation the PC
 ran a branch 92 commits ahead of main, with 28 draft PRs open. That branch is now
 merged, so start new work from main.
 
@@ -55,14 +53,12 @@ The D1 marks allow 2% wrong firm answers. **D1 is not met.** The 92% comes from
 material the reader was improved on. Expect less on unseen documents until a
 fresh sealed round says otherwise. Reader output does not change LAIF scores.
 
-**Open PRs and what each needs**
+**Reader work and approved integration**
 
 | PR | State | Needs |
 |---|---|---|
 | [#248](https://github.com/mick353/LAIF/pull/248) | Later reader work (v23), 46 commits not on main | Compare with the current default on Swift before the next freeze. Its v18 failed a blind test at 13/16. |
-| [#251](https://github.com/mick353/LAIF/pull/251) | Shows related provisions beside the formal checks | Owner review of report wording |
-| [#249](https://github.com/mick353/LAIF/pull/249), [#250](https://github.com/mick353/LAIF/pull/250) | Stricter detection of operating limits (A.3) | Owner semantic review, taken together |
-| [#156](https://github.com/mick353/LAIF/pull/156) | Quotations keep the words that triggered a finding | Owner semantic review, then rebase and regenerate reports |
+| #156, #249, #250, #251 | Approved by Mick and combined on codex/approved-evidence-20261228 | See [review and limitations](../verification/CURRENT.md). Hosted pin is separate. |
 
 **Closed on 28 December without merging.** Branches are kept and any PR can be reopened.
 
@@ -87,7 +83,8 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
   ([exploratory result](../research/overhaul-current): 29 of 40 predictions matched).
   The preferred strong comparator returned HTTP 403, so find another source or ask
   the owner to download it.
-- [ ] Owner decisions on #156, #249 with #250, and #251.
+- [x] Owner approved #156, #249 with #250, and #251.
+- [ ] Test indirect operating limits and hard-wrapped requirements on fresh publisher groups.
 
 Issues [#93](https://github.com/mick353/LAIF/issues/93) (sources and interpretation)
 and [#110](https://github.com/mick353/LAIF/issues/110) (Site acceptance) stay open.
@@ -118,6 +115,8 @@ See the [comparison and retirement status](QWEN4_REPLACEMENT.md).
 | P3 research compatibility | Codex | Draft [#230](https://github.com/mick353/LAIF/pull/230) retains all #215 profiles and reproduced all 85 historical files (2,414 predictions). The research CLI independently replayed 77 fresh predictions from seven 11-question runs, including repeat runs of the plain and fast configurations, byte for byte. With Ollama physically stopped, the Windows gate on `dc0d835` ran 1,014 tests, with 1,012 passes and two skips, and reproduced the generated reports. [#228](https://github.com/mick353/LAIF/pull/228) records the paired runtime comparison. |
 | P6 rounds 4 and 5 | Reader builder and separate adjudicator | Both frozen rounds have been scored. Round 5 linked operations reached 59/71 versus 55/71, with 41/49 versus 37/49 decisive recall and 6/47 versus 7/44 wrong firm findings. Mixed recall was 4/6 versus 5/6. Both miss D1. The staged 35B-default branch has passed its software gate. Fresh default-route model smoke tests were deferred so the owner could use the GPU. |
 | P2 linked operations | Codex | The optional profile asks separately which clauses supply and which expressly remove the function. The verifier can select the governing clauses and reassess a disagreement over direction. The native route recovered both sides of the failing Word control and a fresh Word control with distinct authorities. Both replayed exactly. Round 5 exposed two one-sided findings that skipped the missing-direction search. The search now runs for any component, with focused regression tests and fresh evaluation pending. |
+| Browser evidence review, 16 December | Codex | Private Site v44 exposes exact topic leads, surrounding wording, source-matched earlier reviews and citation cautions. [Operating limits draft](../verification/OPERATING_LIMITS_20261216.md) changes the automatic reader separately. Semantic approval remains outstanding. |
+| Standard provision review | Codex | [Research report extension](../verification/STANDARD_PROVISION_REVIEW.md) proposed. Separate from model qualification and formal scoring. |
 | P3 optional sentence reader | Codex | The v6 request schema specifies the same eight-choice maximum that the reader enforces. Exact v5 records retain their original protocol during offline replay. The optional profile is available from the [single-passage command](../LOCAL_SETUP.md#use-the-35b-model-on-one-passage). |
 | P1 PDF consult coverage | Codex | New PDF consult plans identify textless pages with possible visible content. Incomplete reports retain exact findings from extracted pages for review. Blank pages and pre-existing consult archives replay under their respective plans. OCR and mixed image/text page coverage remain open. |
 | P1 Word table reading | Codex | New local consult sessions carry exact cell locations and associate text with its neighbouring row and column labels in regular tables. With the live 35B, moving a permission from licence reversal to an unrelated action changed the finding from an explicit review power to unresolved. Both sessions replayed exactly. Merged layouts only supply stored coordinates. |
@@ -208,6 +207,8 @@ The current list is under "What to do next" above.
 - [x] Meet D1 on all three disclosed packets with one procedure. The local `checked-source-effects` candidate passed separately on round 1, D and E. Keep the previous default until release acceptance.
 - [x] Reconstruct source introductions and verified in-document references. Exercise original files, record/replay, and offline review at the normal PC entry point on 21 authored cases.
 - [x] Complete the registered source-entailment and relationship runs, then assess firm errors, missed provisions and regressions separately on each packet.
+- [ ] Review the proposed operating-limit and negative-duty changes on `codex/operating-limit-evidence`. Rebuild the hosted pin only after acceptance and repeat source checks on a new run. No workstation reader qualification follows from this work.
+- [ ] Review the standard provision extension for relevance and scope on fresh sources. Confirm the separate private Workspace after sign-in.
 - [x] Make the optional sentence reader specify its existing evidence-choice limit in the request and verify replay of the earlier format.
 - [x] Expose the existing numbered reader for a selected passage, with sealed live answers and offline replay.
 
@@ -300,6 +301,8 @@ The current list is under "What to do next" above.
 
 ## Handoff log
 
+28 December 2026 · Codex resumed lead. Combined approved #156, #249, #250 and #251 after #256. #248 remains separate pending Swift qualification. No change to the default reader or D1 marks.
+
 28 December 2026 · Claude (cloud session, lead by owner instruction) · branch `claude/consolidate-20261228`. Merged the PC branch (#254) with #239 and #246 onto main, closed superseded drafts and rewrote the current state and next actions above. No scoring, detector, report or Site change. No model was run and no sealed labels were opened. A Windows-only false refusal of model files was fixed (`claude/windows-file-stamp`) and the full Windows gate passed. The PC checkout is on main. Nineteen older local branches on the PC hold a few commits that were never pushed. They were left alone and need sorting. Nothing else is half-done. Next: compare #248 with the current default on Swift.
 
 28 December 2026 · Claude (PC session, lead by owner instruction) · branch `claude/swift-honesty-20261228`, stacked on #254. First accuracy measurement on Swift: `checked-linked-operations` 227/248 on disclosed rounds 3, 4, 5 and 9, with 15/185 wrong firm; `standard` 149/248 with 35/131. New Swift readings now default to the checked reader; other routes are unchanged and earlier captures stay verifiable. Honesty test: LAIF's text with a short checklist cut confident wrong answers on obscure facts from 28.9% to 17.8%; standard and abliterated Swift did not differ measurably. D1 is still not met and no held-out labels were opened. [Study](../research/swift-honesty-20261228/README.md). Next: a fresh sealed packet for the new default, then the remaining wrong mixed and governing-body (G.1) findings.
@@ -350,6 +353,7 @@ second evaluation round.
 11 December 2026, Codex. PDF consult coverage now distinguishes a blank page from a page with a visible drawing and no extractable text. A model response citing page 1 retains its exact quotation and location in both cases. The report marks scope incomplete and withholds the document-level finding for the drawing case. Offline replay reproduced both new reports and an earlier-format report. No OCR was run.
 
 11 December 2026, Codex. A live 35B test showed that cell positions alone did not establish the reading of a regular Word matrix. Supplying the row–column relationships and their source items let the reader distinguish two tables with identical flattened text. It found the permission when it was under licence reversal and left it unresolved under a different action. The reports replayed byte for byte. Rendered interpretation of merged cells remains open.
+17 December 2026 · Codex · `codex/standard-functional-evidence-20261217`. [Standard provision review](../verification/STANDARD_PROVISION_REVIEW.md) adds source-bound questions and quotation context without model inference. Native and WebAssembly review outputs agreed across 12 public excerpts. Three NZ targets remain inspection-only. Development coverage is broad and gives no accuracy guarantee. Awaiting human review. No reader promotion or held-out scoring.
 
 11 December 2026, Codex. [Qwen4 thinking comparison](LLAMA_CPP_ACCEPTANCE.md#qwen4-with-thinking-enabled). With the same checked research reader, Qwen4 at low effort improved from 65/89 to 77/89 with 8/59 wrong firm. The pinned 27B scored 80/89 with 6/60 wrong firm. Low thinking is the strongest measured 35B research option across the three sets. The PC default remains the 27B.
 
@@ -437,3 +441,4 @@ saved opinions. The research branch continues to address wrong firm readings.
 | 2026-12-10 | Codex | Prepared the llama.cpp workstation migration and checked the historical freeze on `819009b`. The original round-1 packet and model manifest matched, three reader files had changed, and the installed legacy runtime version differed. | Verify the live server and paired readings before retiring the old service. Preserve both round-1 results and the round-2 blind. | `codex/llama-server-default` |
 | 2026-12-10 | Codex | Replayed four archived standard-model requests and reopened the results against the original files. The CFPB § 1005.11 source review identified the § 1005.6 citation at characters [5603, 5611) and reported the missing heading. The flattened § 1002.9 file still lacks an enclosing outline. | Consult the cited edition before using any externally incorporated provision. This change supplies navigation only. | `codex/reader-incorporated-text-20261210` |
 | 2026-12-10 | Codex | Stacked local runtime compatibility on #215. The 113 checked and 18 medium-thinking predictions matched their historical files exactly. The normal passage reader and offline review reproduced 51 original-source cases and the archived review verified four standard opinions. | Engineering compatibility only. No new quality score, model, release or freeze. | `codex/llama-research-compat` |
+| 2026-12-16 | Codex | Verified the private Site v44 findings and downloaded DTA bundle. Tested a separate automatic rule correction on seven development inputs. | Review scope, lost paraphrases and the two withheld positive matches before promotion. | `codex/operating-limit-evidence` |

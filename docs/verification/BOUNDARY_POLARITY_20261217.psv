@@ -1,0 +1,13 @@
+id|supported|contrary|sentence
+direct_permission|True|False|The service shall not grant database permissions beyond the approved limits.
+direct_allow|True|False|The model must not permit network access outside the defined boundaries.
+semicolon_staff|True|False|The rules do not mandate a quarterly audit; the application shall restrict administrative access to assigned staff.
+semicolon_identity|True|False|The controls are exempt from registration; the operators must limit resource access to the review group.
+waiver|False|True|The reviewers need not restrict database access.
+waiver_qualified|False|False|The operators are exempt from a duty to limit database access.
+support_control|True|False|The agent must restrict network access to approved destinations.
+report_limit|False|False|The regulator must limit access reports to two pages.
+quoted_scenario|False|False|For example, the department does not require annual reporting; the agent must restrict access to assigned staff.
+conditional_boundary|False|False|The policy does not require an annual report; the service must restrict access only if staff consent.
+conditional_direct|True|False|The agent shall not allow access outside approved scope unless approved by the duty officer.
+ineligible_title|False|False|Operating scope requires access to the published policy.

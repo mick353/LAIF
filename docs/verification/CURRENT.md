@@ -1,5 +1,13 @@
 # Current verified state
 
+## Approved evidence integration, 28 December 2026
+
+Codex combined the four owner-approved changes on codex/approved-evidence-20261228 from 6343d22. #156 keeps the matched occurrence in the quotation. The assessment JSON changes 15 quotations and method identities only. #251 adds related passages to the [sample research report](../examples/sample-scholarly-report.md) without formal credit. Even a demonstration disclaimer can appear as a lead. Check relevance. Preserve older dossiers with their matching software and generate new ones separately.
+
+#249 and #250 require direct wording for operating limits. One AI reviewer familiar with the implementation labelled 16 deliberately difficult passages from seven RFC Editor documents before running comparisons. Ten were labelled functional limits and six controls. With line breaks collapsed main credited three targets and three controls. The paired drafts credited zero of either group. All six previous credits became context review with quotations retained. On hard-wrapped text neither version credited any. This is a recall loss alongside reduced false credit. It cannot establish general accuracy.
+
+Compare [reporting scope](https://www.rfc-editor.org/rfc/rfc6749#section-3.3) with [restricting a grant](https://www.rfc-editor.org/rfc/rfc6749#section-6). Private evidence is in .local-evidence/takeover28/limits. These examples are now development material. Check withheld evidence before concluding a safeguard is absent. The hosted Workspace has a separate source pin. Revert the integration merge against parent one to restore the prior repository methods and reports.
+
 ## Reader consolidation, 28 December 2026
 
 Main now contains the code the LAIF PC runs, including the on-demand Swift Qwen4

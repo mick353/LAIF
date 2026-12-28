@@ -1,5 +1,6 @@
 """Conjunctive evidence, polarity, real-source mutations and integration."""
 import copy
+import hashlib
 import unittest
 from pathlib import Path
 from scripts.laif_auto_criteria import judge, markdown
@@ -22,6 +23,87 @@ def row(text, cid):
 
 
 class AutomaticCriteriaTests(unittest.TestCase):
+    def test_direct_prohibition_and_waiver_have_opposite_boundary_polarity(self):
+        for text, against in (
+            ("The agent must not allow access outside the approved scope.", False),
+            ("Operators need not limit access.", True),
+        ):
+            with self.subTest(text=text):
+                component = row(text, "A.3")["components"][0]
+                self.assertEqual(component["supported"], not against)
+                self.assertEqual(component["contrary"], against)
+                self.assertEqual(component["witnesses"][0]["exact_quote"], text)
+
+    def test_conditional_direct_prohibition_is_neither_waiver_nor_blanket_support(self):
+        text = "The agent shall not allow access outside approved scope unless approved by the duty officer."
+        component = row(text, "A.3")["components"][0]
+        self.assertFalse(component["supported"])
+        self.assertFalse(component["contrary"])
+        self.assertEqual(component["witnesses"][0]["polarity"], "CONTEXT_REVIEW_REQUIRED")
+        self.assertEqual(component["witnesses"][0]["exact_quote"], text)
+
+    def test_independent_boundary_keeps_exact_source_offsets(self):
+        text = "The policy does not require an annual report; the service must restrict access to assigned staff."
+        component = row(text, "A.3")["components"][0]
+        self.assertTrue(component["supported"])
+        self.assertFalse(component["contrary"])
+        (witness,) = component["witnesses"]
+        self.assertEqual(witness["exact_quote"], "the service must restrict access to assigned staff.")
+        self.assertEqual(text[witness["start_char"]:witness["end_char"]], witness["exact_quote"])
+        self.assertEqual(witness["quote_sha256"], hashlib.sha256(witness["exact_quote"].encode()).hexdigest())
+        for ambiguous in (
+            "For example, the policy does not require annual reports; the service must restrict access to assigned staff.",
+            "If notified, the policy does not require annual reports; the service must restrict access to assigned staff.",
+            "The policy does not require annual reports; the service must restrict access only if staff consent.",
+        ):
+            with self.subTest(ambiguous=ambiguous):
+                self.assertFalse(row(ambiguous, "A.3")["components"][0]["supported"])
+
+    def test_applicability_and_reports_do_not_bound_operation(self):
+        for text in (
+            "When a project is in scope, applicants must follow the relevant actions.",
+            "This scope notice does not require access to the publication.",
+            "The auditor must publish a report on operating limits.",
+            "The unit must limit access reports to two pages.",
+            "The service should restrict permissions to one account.",
+            "The team must document its actions within the scope of this review.",
+            "The agency must comply with the policy on access limits.",
+        ):
+            with self.subTest(text=text):
+                part = row(text, "A.3")["components"][0]
+                self.assertFalse(part["supported"])
+                self.assertFalse(part["contrary"])
+                self.assertEqual(part["witnesses"][0]["exact_quote"], text)
+
+    def test_direct_operating_limits_preserve_direction_and_source_gate(self):
+        for text in (
+            "Each process shall restrict network access to the approved host.",
+            "The service must cap resource use at the approved maximum.",
+            "The agent must operate within defined boundaries.",
+            "Operational limits must be enforced before activation.",
+            "Access shall be limited to assigned staff.",
+            "The system is required to impose limits on permitted actions.",
+            "The service must implement scope controls that block access outside the assigned tenant.",
+            "The contract requires safeguards which prevent operations beyond the agreed limit.",
+        ):
+            with self.subTest(text=text):
+                part = row(text, "A.3")["components"][0]
+                self.assertTrue(part["supported"])
+                self.assertFalse(part["contrary"])
+                gated = judge(text, evidence_eligible=False)["criteria"][2]["components"][0]
+                self.assertIsNone(gated["supported"])
+                self.assertEqual(gated["witnesses"][0]["polarity"], "SOURCE_VERIFICATION_REQUIRED")
+        self.assertTrue(row("Operators need not limit access.", "A.3")["components"][0]["contrary"])
+
+    def test_negated_requirement_cannot_supply_positive_modality(self):
+        for text, cid in (
+            ("This rule does not require providers to explain decision outputs.", "A.1"),
+            ("These guidelines do not require independent review of governance.", "G.1"),
+            ("This licence does not require the operator to deactivate the system.", "A.3"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(row(text, cid)["supported_component_count"], 0)
+
     def test_all_eight_can_distinguish_complete_partial_and_missing_requirements(self):
         for cid, text in COMPLETE.items():
             with self.subTest(cid=cid):
