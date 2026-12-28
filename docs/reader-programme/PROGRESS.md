@@ -41,6 +41,7 @@ main. Site v62 retains the v61 assessment method and adds optional provision nav
 | #248 | [Compared on Swift](../research/swift-paired-20261228/README.md) | Keep linked operations. The alternative lost 20 correct labels overall |
 | Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified. Optional surrounding blocks expose more wording |
 | Provision navigation | [PC and private Site v62](PROVISION_REVIEW.md) | [135/184 visible](../research/provision-study-20261228/README.md), 78/184 complete original citations. No change to decisions. |
+| Actor and evidence review | [Development results](../research/proof-28b/README.md) | Current 13/16 on fresh transfer, event challenger 8/16. No default change. [Earlier selections](PROVISION_REVIEW.md) available offline. |
 | Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
@@ -91,7 +92,8 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 - [x] Verify maps across all seven retained text files and test PC review on eight original PDF and DOCX sources.
 
 - [x] Test provision links, actor matching and compact CPU inference on disclosed data. Test retrieval on two fresh samples.
-- [ ] Codex owns the remaining research. Test role and exception reasoning with matched-length controls. Keep D3 owner adjudication and the new round separate until qualification is justified.
+- [x] Test role and exception reasoning with matched-length controls. [Results](../research/proof-28b/README.md).
+- [ ] Codex owns a matched actor and target brief for independent development annotation. Resolve the difference between excluding a reviewer and exempting a reviewed body. Keep D3 owner adjudication and the new round separate until qualification is justified.
 
 - [x] Run #248's reader and the current default on Swift over the same disclosed
   rounds. Kept linked operations. #248 closed after #261.
@@ -321,6 +323,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December 2026 · Codex · codex/reasoning-28b. Replayed 248 receipts and 105 fresh model outputs across disclosed and transfer work. [Stage losses](../research/attrition-28b/README.md) and [retrieval](../research/semantic-candidates-28b/README.md). Optional PC and browser navigation only. Private release acceptance to be recorded on the PR. Default and qualification unchanged. Independent adjudication remains open.
 
 28 December 2026 · Codex · #264 on codex/review-ingestion-20261228. [EU and DTA live exports verified](../verification/CURRENT.md). #263 merged, owner-only v62 deployed. The optional PC reviewer now selects local readers directly to avoid mistaking unavailable optional converters for source defects. Six PDFs and two Word files read, unread page and omitted content checks retained. No change to the assessment runner. Reader accuracy and owner adjudication remain open.
 

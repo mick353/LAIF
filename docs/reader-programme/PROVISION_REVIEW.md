@@ -42,3 +42,28 @@ extraction. English grammar is approximate. No model, account or network
 is needed for plain text. No changes to existing reviews, grades or decisions.
 Rollback by closing the optional review and using the original assessment.
 [Measured limitations](../research/provision-study-20261228/README.md).
+
+## Inspect a selection and its dependencies
+
+Use one or two passage numbers from the source order. Include a component
+to see the exact question used by the linked reader. No model is started.
+
+~~~powershell
+python -m scripts.laif_inspect_chain SOURCE --passages 2 5 --component G.1.0 --write REVIEW.json
+python -m scripts.laif_inspect_chain SOURCE --verify REVIEW.json
+python -m scripts.laif_inspect_chain SOURCE --receipt READING.json --archive CALLS.jsonl --write HISTORY.json
+~~~
+
+To reconstruct a history, repeat the receipt command with --verify in place
+of --write. Omit --archive for inline calls. Use new output paths inside
+local evidence. Downloads contain the source wording. Only use the identical
+extraction when rebuilding a browser selection. The legacy review-map export
+keeps its original schema and grammar hints.
+
+Check each proposed action, governing stem and linked list in context.
+The role comparison ignores case and repeated whitespace. Multiple actions
+leave a passage-level comparison unresolved. Different words may have the
+same effect. The same words may refer to different people. Gaps of up to
+1,200 characters show exact intervening text, with longer omissions marked.
+A gap has no assigned direction. Earlier selections can be rejected claims.
+Neither display alters the saved reading or judges the document.

@@ -1,0 +1,181 @@
+id,component,publisher,method,view,required,covered,all_required,shown,required_chars,overlap,length,units,ranked
+T01,G.1.2,Vermont General Assembly,source,first,3,1,0,233,467,197,566,7,7
+T01,G.1.2,Vermont General Assembly,source,linked,3,3,1,560,467,467,566,7,7
+T01,G.1.2,Vermont General Assembly,source,half,3,1,0,283,467,240,566,7,7
+T01,G.1.2,Vermont General Assembly,fusion,first,3,1,0,395,467,330,566,7,7
+T01,G.1.2,Vermont General Assembly,fusion,linked,3,3,1,560,467,467,566,7,7
+T01,G.1.2,Vermont General Assembly,fusion,half,3,0,0,283,467,236,566,7,7
+T01,G.1.2,Vermont General Assembly,semantic,first,3,1,0,324,467,267,566,7,7
+T01,G.1.2,Vermont General Assembly,semantic,linked,3,2,0,385,467,322,566,7,7
+T01,G.1.2,Vermont General Assembly,semantic,half,3,0,0,283,467,232,566,7,7
+T01,G.1.2,Vermont General Assembly,structural,first,3,1,0,330,467,277,566,7,7
+T01,G.1.2,Vermont General Assembly,structural,linked,3,3,1,560,467,467,566,7,7
+T01,G.1.2,Vermont General Assembly,structural,half,3,0,0,283,467,236,566,7,7
+T01,G.1.2,Vermont General Assembly,terms,first,3,0,0,121,467,102,566,7,1
+T01,G.1.2,Vermont General Assembly,terms,linked,3,2,0,385,467,322,566,7,1
+T01,G.1.2,Vermont General Assembly,terms,half,3,0,0,283,467,236,566,7,1
+T02,A.3.1,Washington State Legislature,source,first,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,source,linked,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,source,half,4,1,0,631,1055,528,1261,2,2
+T02,A.3.1,Washington State Legislature,fusion,first,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,fusion,linked,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,fusion,half,4,1,0,631,1055,528,1261,2,2
+T02,A.3.1,Washington State Legislature,semantic,first,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,semantic,linked,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,semantic,half,4,2,0,631,1055,524,1261,2,2
+T02,A.3.1,Washington State Legislature,structural,first,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,structural,linked,4,4,1,1260,1055,1055,1261,2,2
+T02,A.3.1,Washington State Legislature,structural,half,4,1,0,631,1055,528,1261,2,2
+T02,A.3.1,Washington State Legislature,terms,first,4,0,0,0,1055,0,1261,2,0
+T02,A.3.1,Washington State Legislature,terms,linked,4,0,0,0,1055,0,1261,2,0
+T02,A.3.1,Washington State Legislature,terms,half,4,1,0,631,1055,528,1261,2,0
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,source,first,1,0,0,30,107,0,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,source,linked,1,0,0,30,107,0,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,source,half,1,0,0,198,107,0,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,fusion,first,1,1,1,375,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,fusion,linked,1,1,1,375,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,fusion,half,1,1,1,198,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,semantic,first,1,1,1,375,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,semantic,linked,1,1,1,375,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,semantic,half,1,1,1,198,107,107,396,7,7
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,structural,first,1,1,1,352,107,107,396,7,2
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,structural,linked,1,1,1,352,107,107,396,7,2
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,structural,half,1,1,1,198,107,107,396,7,2
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,terms,first,1,1,1,352,107,107,396,7,2
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,terms,linked,1,1,1,352,107,107,396,7,2
+T03,G.1.1,Minnesota Office of the Revisor of Statutes,terms,half,1,1,1,198,107,107,396,7,2
+T04,G.1.1,Virginia General Assembly,source,first,2,1,0,689,574,464,974,5,5
+T04,G.1.1,Virginia General Assembly,source,linked,2,1,0,834,574,464,974,5,5
+T04,G.1.1,Virginia General Assembly,source,half,2,0,0,487,574,409,974,5,5
+T04,G.1.1,Virginia General Assembly,fusion,first,2,1,0,641,574,416,974,5,5
+T04,G.1.1,Virginia General Assembly,fusion,linked,2,2,1,970,574,574,974,5,5
+T04,G.1.1,Virginia General Assembly,fusion,half,2,0,0,487,574,403,974,5,5
+T04,G.1.1,Virginia General Assembly,semantic,first,2,2,1,686,574,574,974,5,5
+T04,G.1.1,Virginia General Assembly,semantic,linked,2,2,1,825,574,574,974,5,5
+T04,G.1.1,Virginia General Assembly,semantic,half,2,0,0,487,574,403,974,5,5
+T04,G.1.1,Virginia General Assembly,structural,first,2,1,0,641,574,416,974,5,5
+T04,G.1.1,Virginia General Assembly,structural,linked,2,2,1,970,574,574,974,5,5
+T04,G.1.1,Virginia General Assembly,structural,half,2,0,0,487,574,306,974,5,5
+T04,G.1.1,Virginia General Assembly,terms,first,2,0,0,0,574,0,974,5,0
+T04,G.1.1,Virginia General Assembly,terms,linked,2,0,0,0,574,0,974,5,0
+T04,G.1.1,Virginia General Assembly,terms,half,2,0,0,487,574,409,974,5,0
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,source,first,4,3,0,726,837,607,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,source,linked,4,4,1,998,837,837,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,source,half,4,1,0,501,837,420,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,fusion,first,4,3,0,726,837,607,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,fusion,linked,4,4,1,998,837,837,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,fusion,half,4,1,0,501,837,420,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,semantic,first,4,1,0,579,837,486,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,semantic,linked,4,4,1,998,837,837,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,semantic,half,4,1,0,501,837,421,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,structural,first,4,3,0,726,837,607,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,structural,linked,4,4,1,998,837,837,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,structural,half,4,1,0,501,837,420,1002,5,5
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,terms,first,4,0,0,0,837,0,1002,5,0
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,terms,linked,4,0,0,0,837,0,1002,5,0
+T05,A.1.2,Minnesota Office of the Revisor of Statutes,terms,half,4,1,0,501,837,420,1002,5,0
+T06,Q1.2,Maine Legislature,source,first,4,3,0,782,766,645,929,4,4
+T06,Q1.2,Maine Legislature,source,linked,4,4,1,926,766,766,929,4,4
+T06,Q1.2,Maine Legislature,source,half,4,1,0,465,766,382,929,4,4
+T06,Q1.2,Maine Legislature,fusion,first,4,3,0,813,766,673,929,4,4
+T06,Q1.2,Maine Legislature,fusion,linked,4,4,1,926,766,766,929,4,4
+T06,Q1.2,Maine Legislature,fusion,half,4,1,0,465,766,386,929,4,4
+T06,Q1.2,Maine Legislature,semantic,first,4,3,0,813,766,673,929,4,4
+T06,Q1.2,Maine Legislature,semantic,linked,4,4,1,926,766,766,929,4,4
+T06,Q1.2,Maine Legislature,semantic,half,4,1,0,465,766,386,929,4,4
+T06,Q1.2,Maine Legislature,structural,first,4,3,0,813,766,673,929,4,4
+T06,Q1.2,Maine Legislature,structural,linked,4,4,1,926,766,766,929,4,4
+T06,Q1.2,Maine Legislature,structural,half,4,1,0,465,766,386,929,4,4
+T06,Q1.2,Maine Legislature,terms,first,4,1,0,144,766,121,929,4,1
+T06,Q1.2,Maine Legislature,terms,linked,4,4,1,926,766,766,929,4,1
+T06,Q1.2,Maine Legislature,terms,half,4,1,0,465,766,386,929,4,1
+T07,G.1.1,Virginia General Assembly,source,first,3,0,0,639,688,322,1423,8,8
+T07,G.1.1,Virginia General Assembly,source,linked,3,1,0,722,688,392,1423,8,8
+T07,G.1.1,Virginia General Assembly,source,half,3,0,0,712,688,383,1423,8,8
+T07,G.1.1,Virginia General Assembly,fusion,first,3,1,0,543,688,168,1423,8,8
+T07,G.1.1,Virginia General Assembly,fusion,linked,3,2,0,694,688,296,1423,8,8
+T07,G.1.1,Virginia General Assembly,fusion,half,3,1,0,712,688,168,1423,8,8
+T07,G.1.1,Virginia General Assembly,semantic,first,3,1,0,543,688,168,1423,8,8
+T07,G.1.1,Virginia General Assembly,semantic,linked,3,2,0,694,688,296,1423,8,8
+T07,G.1.1,Virginia General Assembly,semantic,half,3,1,0,712,688,310,1423,8,8
+T07,G.1.1,Virginia General Assembly,structural,first,3,1,0,600,688,168,1423,8,8
+T07,G.1.1,Virginia General Assembly,structural,linked,3,3,1,1217,688,688,1423,8,8
+T07,G.1.1,Virginia General Assembly,structural,half,3,1,0,712,688,168,1423,8,8
+T07,G.1.1,Virginia General Assembly,terms,first,3,1,0,600,688,168,1423,8,3
+T07,G.1.1,Virginia General Assembly,terms,linked,3,3,1,1217,688,688,1423,8,3
+T07,G.1.1,Virginia General Assembly,terms,half,3,1,0,712,688,262,1423,8,3
+T08,G.1.0,Washington State Legislature,source,first,2,1,0,706,784,371,1207,4,4
+T08,G.1.0,Washington State Legislature,source,linked,2,1,0,706,784,371,1207,4,4
+T08,G.1.0,Washington State Legislature,source,half,2,0,0,604,784,284,1207,4,4
+T08,G.1.0,Washington State Legislature,fusion,first,2,1,0,896,784,529,1207,4,4
+T08,G.1.0,Washington State Legislature,fusion,linked,2,2,1,1204,784,784,1207,4,4
+T08,G.1.0,Washington State Legislature,fusion,half,2,0,0,604,784,281,1207,4,4
+T08,G.1.0,Washington State Legislature,semantic,first,2,1,0,1067,784,668,1207,4,4
+T08,G.1.0,Washington State Legislature,semantic,linked,2,2,1,1204,784,784,1207,4,4
+T08,G.1.0,Washington State Legislature,semantic,half,2,0,0,604,784,281,1207,4,4
+T08,G.1.0,Washington State Legislature,structural,first,2,1,0,896,784,529,1207,4,4
+T08,G.1.0,Washington State Legislature,structural,linked,2,2,1,1204,784,784,1207,4,4
+T08,G.1.0,Washington State Legislature,structural,half,2,0,0,604,784,283,1207,4,4
+T08,G.1.0,Washington State Legislature,terms,first,2,0,0,0,784,0,1207,4,0
+T08,G.1.0,Washington State Legislature,terms,linked,2,0,0,0,784,0,1207,4,0
+T08,G.1.0,Washington State Legislature,terms,half,2,0,0,604,784,284,1207,4,0
+T09,Q3.0,Vermont General Assembly,source,first,3,1,0,371,635,296,784,8,8
+T09,Q3.0,Vermont General Assembly,source,linked,3,2,0,623,635,511,784,8,8
+T09,Q3.0,Vermont General Assembly,source,half,3,1,0,392,635,314,784,8,8
+T09,Q3.0,Vermont General Assembly,fusion,first,3,1,0,366,635,301,784,8,8
+T09,Q3.0,Vermont General Assembly,fusion,linked,3,3,1,777,635,635,784,8,8
+T09,Q3.0,Vermont General Assembly,fusion,half,3,1,0,392,635,318,784,8,8
+T09,Q3.0,Vermont General Assembly,semantic,first,3,1,0,366,635,301,784,8,8
+T09,Q3.0,Vermont General Assembly,semantic,linked,3,3,1,777,635,635,784,8,8
+T09,Q3.0,Vermont General Assembly,semantic,half,3,1,0,392,635,317,784,8,8
+T09,Q3.0,Vermont General Assembly,structural,first,3,1,0,419,635,340,784,8,8
+T09,Q3.0,Vermont General Assembly,structural,linked,3,3,1,777,635,635,784,8,8
+T09,Q3.0,Vermont General Assembly,structural,half,3,1,0,392,635,315,784,8,8
+T09,Q3.0,Vermont General Assembly,terms,first,3,1,0,154,635,124,784,8,1
+T09,Q3.0,Vermont General Assembly,terms,linked,3,1,0,154,635,124,784,8,1
+T09,Q3.0,Vermont General Assembly,terms,half,3,2,0,392,635,311,784,8,1
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,source,first,3,0,0,107,678,68,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,source,linked,3,0,0,107,678,68,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,source,half,3,1,0,421,678,331,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,fusion,first,3,1,0,383,678,328,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,fusion,linked,3,1,0,391,678,334,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,fusion,half,3,1,0,421,678,361,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,semantic,first,3,0,0,434,678,368,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,semantic,linked,3,0,0,442,678,374,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,semantic,half,3,0,0,421,678,356,841,12,12
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,structural,first,3,1,0,383,678,328,841,12,3
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,structural,linked,3,1,0,391,678,334,841,12,3
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,structural,half,3,1,0,421,678,337,841,12,3
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,terms,first,3,0,0,0,678,0,841,12,0
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,terms,linked,3,0,0,0,678,0,841,12,0
+T10,Q2.2,Minnesota Office of the Revisor of Statutes,terms,half,3,1,0,421,678,331,841,12,0
+T11,A.3.1,Washington State Legislature,source,first,3,2,0,341,483,282,595,5,5
+T11,A.3.1,Washington State Legislature,source,linked,3,2,0,341,483,282,595,5,5
+T11,A.3.1,Washington State Legislature,source,half,3,1,0,298,483,246,595,5,5
+T11,A.3.1,Washington State Legislature,fusion,first,3,2,0,475,483,393,595,5,5
+T11,A.3.1,Washington State Legislature,fusion,linked,3,3,1,581,483,483,595,5,5
+T11,A.3.1,Washington State Legislature,fusion,half,3,1,0,298,483,248,595,5,5
+T11,A.3.1,Washington State Legislature,semantic,first,3,2,0,475,483,393,595,5,5
+T11,A.3.1,Washington State Legislature,semantic,linked,3,3,1,581,483,483,595,5,5
+T11,A.3.1,Washington State Legislature,semantic,half,3,1,0,298,483,247,595,5,5
+T11,A.3.1,Washington State Legislature,structural,first,3,2,0,475,483,393,595,5,4
+T11,A.3.1,Washington State Legislature,structural,linked,3,3,1,581,483,483,595,5,4
+T11,A.3.1,Washington State Legislature,structural,half,3,0,0,298,483,247,595,5,4
+T11,A.3.1,Washington State Legislature,terms,first,3,0,0,0,483,0,595,5,0
+T11,A.3.1,Washington State Legislature,terms,linked,3,0,0,0,483,0,595,5,0
+T11,A.3.1,Washington State Legislature,terms,half,3,1,0,298,483,246,595,5,0
+T12,A.3.0,Washington State Legislature,source,first,4,2,0,211,375,165,475,6,6
+T12,A.3.0,Washington State Legislature,source,linked,4,4,1,470,375,375,475,6,6
+T12,A.3.0,Washington State Legislature,source,half,4,2,0,238,375,185,475,6,6
+T12,A.3.0,Washington State Legislature,fusion,first,4,2,0,193,375,152,475,6,6
+T12,A.3.0,Washington State Legislature,fusion,linked,4,4,1,470,375,375,475,6,6
+T12,A.3.0,Washington State Legislature,fusion,half,4,2,0,238,375,187,475,6,6
+T12,A.3.0,Washington State Legislature,semantic,first,4,1,0,346,375,278,475,6,6
+T12,A.3.0,Washington State Legislature,semantic,linked,4,3,0,428,375,343,475,6,6
+T12,A.3.0,Washington State Legislature,semantic,half,4,1,0,238,375,189,475,6,6
+T12,A.3.0,Washington State Legislature,structural,first,4,2,0,211,375,165,475,6,6
+T12,A.3.0,Washington State Legislature,structural,linked,4,4,1,470,375,375,475,6,6
+T12,A.3.0,Washington State Legislature,structural,half,4,2,0,238,375,185,475,6,6
+T12,A.3.0,Washington State Legislature,terms,first,4,1,0,42,375,32,475,6,1
+T12,A.3.0,Washington State Legislature,terms,linked,4,1,0,42,375,32,475,6,1
+T12,A.3.0,Washington State Legislature,terms,half,4,2,0,238,375,185,475,6,1
