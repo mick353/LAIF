@@ -30,18 +30,18 @@ Token economy:
 
 Codex owns the evidence-first release. Mick approved replacing automatic
 verdict headings with questions and passages. Keep #258 on hold. #259 and #260 are in
-main. Site v62 retains the v61 assessment method and adds optional provision navigation. Preserve historical records.
+main. Site v64 retains the v61 assessment method and adds optional selection inspection. Preserve historical records.
 
 | Phase | State | Evidence or next action |
 |---|---|---|
-| Presentation | Live on owner-private Site v62 | Keep machine labels available as diagnostics only |
+| Presentation | Live on owner-private Site v64 | Keep machine labels available as diagnostics only |
 | Retrieval | [11-source check](../verification/RETRIEVAL_CHECK.md) | Component ranking found 9/19 targets in the first three. No score or verdict change. |
 | Wrapped prose | Verified for retrieval | Wrapped right and following paragraphs recovered from the retained text |
 | Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
 | #248 | [Compared on Swift](../research/swift-paired-20261228/README.md) | Keep linked operations. The alternative lost 20 correct labels overall |
 | Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified. Optional surrounding blocks expose more wording |
 | Provision navigation | [PC and private Site v62](PROVISION_REVIEW.md) | [135/184 visible](../research/provision-study-20261228/README.md), 78/184 complete original citations. No change to decisions. |
-| Actor and evidence review | [Development results](../research/proof-28b/README.md) | Current 13/16 on fresh transfer, event challenger 8/16. No default change. [Earlier selections](PROVISION_REVIEW.md) available offline. |
+| Actor and evidence review | [Development results](../research/proof-28b/README.md) | Current 13/16 on fresh transfer, event challenger 8/16. No default change. [Earlier selections](PROVISION_REVIEW.md) available offline. New inspections use v2. |
 | Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
@@ -88,6 +88,8 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 | #253 | Experimental CPU instruction reader. The private Site carries an opt-in copy, so its branch must stay. |
 
 ## What to do next
+
+- [x] Retain qualifiers embedded within the subject in the optional inspector. Reconstruct prior v1 records.
 
 - [x] Verify maps across all seven retained text files and test PC review on eight original PDF and DOCX sources.
 
@@ -324,7 +326,9 @@ The current list is under "What to do next" above.
 
 ## Handoff log
 
-28 December 2026 · Codex · codex/reasoning-28b. Replayed 248 receipts and 105 fresh model outputs across disclosed and transfer work. [Stage losses](../research/attrition-28b/README.md) and [retrieval](../research/semantic-candidates-28b/README.md). Optional PC and browser navigation only. Private release acceptance to be recorded on the PR. Default and qualification unchanged. Independent adjudication remains open.
+28 December · Codex · codex/reasoning-release-28b. After #265, a live long document check exposed an embedded list cut at a comma. The v2 inspection format retains the whole pre-modal qualification with a caution. The verifier still reconstructs v1. Follow release PR for the live recheck. No change to automated assessment or qualification.
+
+28 December 2026 · Codex · codex/reasoning-28b. Replayed 248 receipts and 105 fresh model outputs across disclosed and transfer work. [Stage losses](../research/attrition-28b/README.md) and [retrieval](../research/semantic-candidates-28b/README.md). Optional PC and browser navigation only. #265 merged as 622dd30. The v63 and v64 live exports reconstructed. Default and qualification unchanged. Independent adjudication remains open.
 
 28 December 2026 · Codex · #264 on codex/review-ingestion-20261228. [EU and DTA live exports verified](../verification/CURRENT.md). #263 merged, owner-only v62 deployed. The optional PC reviewer now selects local readers directly to avoid mistaking unavailable optional converters for source defects. Six PDFs and two Word files read, unread page and omitted content checks retained. No change to the assessment runner. Reader accuracy and owner adjudication remain open.
 

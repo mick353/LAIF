@@ -4,7 +4,8 @@ import json
 import re
 from scripts import laif_document_reasoning as doc
 
-SCHEMA = "laif.evidence-chain.v1"
+LEGACY = "laif.evidence-chain.v1"
+SCHEMA = "laif.evidence-chain.v2"
 ROLES = ("subject", "capacity", "agent", "modal", "action", "object", "recipient",
          "trigger", "condition", "exception", "consequence")
 QUESTIONS = (
@@ -23,7 +24,7 @@ _JOIN = re.compile(r"(?:,\s*|\s+)(?:and|but|or|yet|whereas|while)\s+|,\s+", re.I
 _ADVERB = re.compile(r"(?:only|also|still|then|instead|immediately)\s+", re.I)
 
 
-def _operations(text, unit):
+def _operations(text, unit, *, legacy=False):
     a, b = unit["start"], unit["end"]
     modes = list(doc._MODE.finditer(text, a, b))
     cuts = []
@@ -55,14 +56,28 @@ def _operations(text, unit):
             if not modal or x > modal[1]:
                 stop = end
             elif x < modal[0]:
-                # The last comma before the main modal closes an introductory
-                # list only if a subject remains. Preserve an explicit gap otherwise.
-                stop = text.rfind(",", x, modal[0])
-                if stop <= x or not text[stop+1:modal[0]].strip():
-                    flags.append("uncertain qualifier boundary")
-                    continue
-                if (x == lo or doc._MARK.fullmatch(text[lo:x])) and key != "consequence" and "capacity" not in roles:
-                    roles["subject"] = list(doc._cut(text, stop+1, modal[0]))
+                # A comma can separate list items inside the subject. Only
+                # use the last comma as a separator for a leading qualifier.
+                leading = x == lo or bool(doc._MARK.fullmatch(text[lo:x]))
+                comma = text.rfind(",", x, modal[0])
+                has_tail = comma > x and bool(text[comma+1:modal[0]].strip())
+                if legacy:
+                    # Reproduce existing v1 exports exactly, including the
+                    # historical first-comma hint when the boundary is unclear.
+                    if not has_tail:
+                        flags.append("uncertain qualifier boundary")
+                        continue
+                    stop = comma
+                elif leading and has_tail:
+                    stop = comma
+                else:
+                    stop = doc._cut(text, x, modal[0])[1]
+                    flags.append("uncertain qualifier boundary" if leading
+                                 else "qualification within the wording before the modal")
+                    if leading:
+                        roles.pop("subject", None)
+                if leading and has_tail and key != "consequence" and "capacity" not in roles:
+                    roles["subject"] = list(doc._cut(text, comma+1, modal[0]))
             else:
                 continue
             if stop > x:
@@ -104,7 +119,10 @@ def _compare(a, b):
 class Index:
     """Operate on a freshly computed map, never trust imported roles or links."""
 
-    def __init__(self, text, packet=None):
+    def __init__(self, text, packet=None, *, schema=SCHEMA):
+        if schema not in (SCHEMA, LEGACY):
+            raise ValueError("Unknown inspection method.")
+        self.schema = schema
         self.text = text
         self.packet = doc.analyse(text) if packet is None else packet
         if self.packet["text_sha256"] != doc.digest(text):
@@ -124,7 +142,7 @@ class Index:
     def operations(self, index):
         return [dict(**self.span(o["start"], o["end"]), flags=o["flags"],
                      roles={k: self.span(*s) for k, s in o["roles"].items()})
-                for o in _operations(self.text, self.units[index])]
+                for o in _operations(self.text, self.units[index], legacy=self.schema == LEGACY)]
 
     def trace(self, selected):
         """One-based passage numbers, retaining the reviewer’s selection order."""
@@ -138,7 +156,7 @@ class Index:
             first, second = (a["roles"] for a in anchors)
             comparisons = [{"role": k, "status": _compare(first.get(k), second.get(k))}
                            for k in ROLES if k in first or k in second or k in ("subject", "action", "object")]
-        return dict(schema=SCHEMA, text_sha256=self.packet["text_sha256"], status="Not yet judged",
+        return dict(schema=self.schema, text_sha256=self.packet["text_sha256"], status="Not yet judged",
                     offsets=self.packet["offsets"], selected=selected, anchors=anchors,
                     comparison=comparisons, questions=list(QUESTIONS), between=self.between(anchors),
                     partial=self.ctx.partial, total_passages=len(self.units))
@@ -250,7 +268,7 @@ class Index:
 def verify(text, obj):
     if not isinstance(obj, dict):
         raise ValueError("Expected a saved review.")
-    expected = Index(text).trace(obj.get("selected"))
+    expected = Index(text, schema=obj.get("schema")).trace(obj.get("selected"))
     def canonical(x):
         return json.dumps(x, ensure_ascii=False, sort_keys=True, allow_nan=False)
     if canonical(obj) != canonical(expected):
