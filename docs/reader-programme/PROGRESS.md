@@ -35,8 +35,8 @@ main and Site v58 checked all 29 pinned files. Preserve historical records.
 | Phase | State | Evidence or next action |
 |---|---|---|
 | Presentation | Approved, preparing release | Keep machine labels available as diagnostics only |
-| Wrapped prose | Implemented for retrieval | Check offsets, list and page boundaries before release |
-| Authored evidence | Audit in progress | Compare labels and source overlap separately |
+| Wrapped prose | Verified for retrieval | Wrapped right and following paragraphs recovered from the retained text |
+| Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
 | #248 | Paired run in progress | All 248 disclosed cases, one Swift configuration |
 | Qualification | Pending | No new default or sealed scoring without a frozen candidate |
 
@@ -313,6 +313,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December · Codex · Audited all seven retained sources. The retrieval index covers all matching locations with a short ranked display and separate following context. Report generation and PC/browser integration are under release verification. The paired comparison is running against a93c8eb. No fresh labels opened.
 
 28 December · Codex · Evidence-first report wording approved. The new search ranks questions across the full extracted document. Legacy diagnostic output is retained. Only retrieval combines wrapped prose, avoiding new credits from combined text. Paired development measurements are separate.
 

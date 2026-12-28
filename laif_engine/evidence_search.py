@@ -16,7 +16,13 @@ QUESTIONS = {
     "Q3": "Can a decision be reversed or a system retired safely, and who authorises irreversible action?",
     "G.1": "Who independently reviews the governing body, publishes reasons and hears challenges to its decisions?",
 }
-STOP = frozenset("a an and are as at be by can do for from how in is its of on or the to what which who with that they their this these them its other under for how than when also what must shall should".split())
+STOP = frozenset("""
+    a an and are as at be by can do for from how in is its of on or the to what which who with
+    that they their this these them other under than when also must shall should through same such
+    into provide any against have give where use made only why behind was over system people
+    all each across not but been being about among may include more actions
+    according able take make something following
+""".split())
 WORD = re.compile(r"[^\W\d_]+")
 ITEM = re.compile(r"^(?:[-*•▪‣]\s|\(?[A-Za-z0-9]{1,4}[.)]\s|#{1,6}\s|\|)")
 END = re.compile(r"""[.!?。！？](?:["'”’)]*)$""")
@@ -85,31 +91,84 @@ def _tokens(value):
 
 
 def method_sha256():
-    return sha256(Path(__file__).read_bytes()).hexdigest()
+    from scripts import laif_functional_evidence
+    return sha256(Path(__file__).read_bytes() + b"\0" +
+                  Path(laif_functional_evidence.__file__).read_bytes()).hexdigest()
+
+
+# The same component questions as the offline semantic search. They do not assign credit.
+SEARCH = {
+    "A.1": (
+        "explain why the decision was made and the reasons or logic behind the result",
+        "disclose uncertainty, errors and limitations of predictions",
+        "give affected people access to an explanation or a written statement of reasons",
+    ),
+    "A.2": (
+        "verify that actual behaviour in operation matches the stated purpose",
+        "compare behaviour in testing and deployment for consistency",
+        "test for manipulation, deceptive or misleading behaviour",
+    ),
+    "A.3": (
+        "restrict system access, permissions and operations to authorised purposes and people",
+        "interrupt, override, pause or shut down a system",
+        "escalate a risk or refer a matter to an authorised person for approval or intervention",
+    ),
+    "A.4": (
+        "compare predicted confidence against observed accuracy and calibrate probabilities",
+        "specify the sample population or dataset used to evaluate accuracy",
+        "take corrective action when accuracy or calibration crosses a threshold",
+    ),
+    "Q1": (
+        "restrict conduct only to protect privacy, human rights, safety or other protected interests",
+        "make the matching protection as enforceable as the restriction",
+        "provide an appeal, remedy or compensation for a violation of rights",
+    ),
+    "Q2": (
+        "consider costs and burdens for the smallest affected providers",
+        "apply the same standards consistently to comparable cases",
+        "document the reasons for exceptions, exemptions or waivers",
+    ),
+    "Q3": (
+        "change, set aside, reverse, withdraw or reconsider a decision",
+        "retire or decommission the system safely",
+        "obtain authority and justify irreversible action",
+    ),
+    "G.1": (
+        "independently audit or review the regulator, board or governing body",
+        "appeal or challenge the governing authority's decisions",
+        "publish or disclose reasons for a governing body's decisions",
+    ),
+}
 
 
 def retrieve(text, components):
-    """BM25 over the complete source. Require two distinct terms and deduplicate repeats."""
+    """Rank whole sentences against each component and the overall question."""
     from scripts.laif_functional_evidence import _classify, FRAME, DUTY, ADVICE, OPTION
-    framed = bool(FRAME.search(text))
-    queries = {cid: set(_tokens(question + " " + " ".join(name for name, _ in components[cid])))
-               for cid, question in QUESTIONS.items()}
-    vocabulary = set.union(*queries.values())
+    from laif_spec import ASSESSMENT_CRITERIA
+
+    queries = {}
+    for cid, title in QUESTIONS.items():
+        parts = components[cid]
+        queries[cid] = [set(_tokens(phrase + " " + part[0]))
+                        for phrase, part in zip(SEARCH[cid], parts, strict=True)]
+        queries[cid].append(set(_tokens(title + " " + ASSESSMENT_CRITERIA[cid]["question"] + " " + " ".join(label for label, _ in parts))))
+
+    vocabulary = set.union(*(words for group in queries.values() for words in group))
     lines = [m.end() for m in re.finditer(r"\r\n?|\n", text)]
     spans = list(passages(text))
     df = Counter()
     index = []
     size = 0
+    framed = bool(FRAME.search(text))
     for i, (a, b, _) in enumerate(spans):
-        tokens = list(_tokens(text[a:b]))
+        body = text[a:b]
+        tokens = list(_tokens(body))
         counts = Counter(t for t in tokens if t in vocabulary)
         df.update(counts.keys())
         size += len(tokens)
-        # Reuse the existing provision routes on the complete sentence rather
-        # than only on the 160 blocks selected for the detailed topic view.
-        routes = {r["criterion"] for r in _classify(" ".join(text[a:b].split()))} if framed else set()
-        if len(counts) >= 2 or routes:
-            index.append((i, counts, len(tokens), routes))
+        routes = {r["criterion"] for r in _classify(" ".join(body.split()))} if framed else set()
+        force = 2 if DUTY.search(body) else int(bool(ADVICE.search(body) or OPTION.search(body)))
+        index.append((counts, len(tokens), routes, force))
     n = len(spans)
     avg = max(1, size / max(n, 1))
     idf = {t: log1p((n - f + .5) / (f + .5)) for t, f in df.items()}
@@ -121,25 +180,39 @@ def retrieve(text, components):
                     quote_sha256=sha256(value.encode()).hexdigest())
 
     rows = []
-    for cid, query in queries.items():
-        hits = []
-        query_focus = set(_tokens(" ".join(name for name, _ in components[cid])))
-        for i, counts, length, routes in index:
-            common = sorted(query.intersection(counts))
-            if cid not in routes and (len(common) < 2 or not any(
-                    t in query_focus for t in common)):
-                continue
+    for cid, group in queries.items():
+        focus = set(_tokens(" ".join(label for label, _ in components[cid])))
+        ranks = [[] for q in group]
+        for i, (counts, length, routes, force) in enumerate(index):
             norm = 1.2 * (.25 + .75 * length / avg)
-            rank = sum(idf[t] * counts[t] * 2.2 / (counts[t] + norm) for t in common)
-            # Prefer agreement across retrieval methods without asserting truth.
-            a, b, _ = spans[i]
-            clause = text[a:b]
-            force = 2 if DUTY.search(clause) else int(bool(ADVICE.search(clause) or OPTION.search(clause)))
-            agreement = int(cid in routes and bool(common))
-            hits.append((-(2 * agreement + force), -rank, i))
+            for k, query in enumerate(group):
+                common = sorted(query.intersection(counts))
+                if cid not in routes and (len(common) < 2 or not focus.intersection(common)):
+                    continue
+                # A repeated term with a grammatical suffix is not a second concept.
+                if cid not in routes and len({t.removesuffix("ing") for t in common}) < 2:
+                    continue
+                if len(common) < 2 and not (cid in routes and k == 3):
+                    continue
+                rank = len(common) * sum(idf[t] * counts[t] * 2.2 / (counts[t] + norm) for t in common)
+                ranks[k].append((-(1 + .25 * force + .5 * (cid in routes)) * rank, i))
+        # Take one lead per query before backfilling. Retain every location in rank order.
+        ordered = []
+        unique = set()
+        for k in (3, 0, 1, 2):
+            ranking = ranks[k]
+            for score, i in sorted(ranking):
+                if i not in unique:
+                    ordered.append((k, score, i))
+                    unique.add(i)
+        first = {}
+        for item in ordered:
+            first.setdefault(item[0], item)
+        hits = sorted(first.values(), key=lambda h: (h[0] != 3, h[1]))
+        hits += [h for h in sorted(ordered, key=lambda h: h[1]) if h != first[h[0]]]
         selected = []
         seen = set()
-        for _, _, i in sorted(hits):
+        for _, _, i in hits:
             a, b, partial = spans[i]
             key = " ".join(text[a:b].casefold().split())
             if key in seen:
@@ -150,7 +223,8 @@ def retrieve(text, components):
             end = b
             for x, y, cut in spans[i+1:i+3]:
                 gap = text[end:x]
-                if cut or y-b > MAX or gap.strip() or "\f" in gap or len(gap.splitlines()) > 1:
+                if (cut or y-b > MAX or gap.strip() or "\f" in gap
+                        or len(re.findall(r"\r\n?|\n", gap)) > 1):
                     break
                 end = y
             if end > b:
@@ -159,5 +233,5 @@ def retrieve(text, components):
             if len(selected) == 3:
                 break
         rows.append(dict(criterion_id=cid, question=QUESTIONS[cid], candidate_count=len(hits),
-                         passages=selected, locations=[[spans[i][0], spans[i][1]] for _, _, i in sorted(hits)]))
+                         passages=selected, locations=[[spans[i][0], spans[i][1]] for _, _, i in hits]))
     return rows
