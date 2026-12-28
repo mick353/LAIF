@@ -1,5 +1,26 @@
 # Qwen4 PC reader replacement
 
+## Round 9 replacement qualification
+
+The 35B retains its optional status and the 27B remains the PC default. Both readers failed three of the five preregistered D1 checks. The 35B read more mixed provisions correctly and made more mistakes overall.
+
+| Measure | D1 minimum or maximum | 27B checked evidence | 35B linked operations |
+|---|---:|---:|---:|
+| Correct readings | Reported | 48/60 | 43/60 |
+| Stated or decisive provisions found | ≥90% | 41/50 | 37/50 |
+| Incorrect firm readings | ≤2% | 7/48 | 9/46 |
+| Precision of “not stated” | ≥95% | 7/12 | 6/8 |
+| Held for review | ≤10% | 0/60 | 6/60 |
+| Verbatim quotations | 100% | 107/107 | 114/114 |
+| Both sides of mixed provisions | Reported | 6/10 | 8/10 |
+| Correct decisive readings with matching evidence | Reported | 21/50 | 22/50 |
+
+The English-language packet covered 24 components and 26 official legal instruments or regulatory parts in the US, UK, Canada, New Zealand and EU. Its 60 selections were new relative to the earlier rounds. The two agent annotators agreed on 57 of 60 labels before adjudication (Cohen's κ 0.9165). They sealed their judgments before reading either model's outputs. The separately run scorer used the archived adjudicated labels and original preregistered thresholds. Both readers completed every item and all 120 predictions replayed byte for byte. The 27B used its installed plain preset with thinking off. The 35B used the isolated preset with low thinking. The tested paths took about 2½ and 24 minutes respectively after loading, including their evidence checks and replay. The 35B executed 461 stored requests against 81 for the 27B. The comparison concerns these reader configurations on this packet.
+
+The intermediate 35B matched-provisions reading was correct on 49/60 before the final linked checks. The linked checks recovered some genuine exclusions and also read qualifications as removals, accepted contradictory effects on the same words, and discarded covered earlier findings in some audits. This points to the need to reconcile competing claims against the same function and its operative scopes before changing an established label. Recovering the extra direction remains valuable when that direction has separate supporting words. The known broadcast and steering cases both validated through the integrated passage route. The native Word live output replayed byte for byte. Those route checks establish the local software workflow.
+
+The frozen implementation is `ac4e5f611303940b7badc17943095eeba478abfe`. The paired prediction seal is `9e7ac11ac078ee5f4e0acb961c93276851450cbf42fbe1ea47c68389a1c65473`. The independent score digest is `66eb414dc18d99656c0a6ab773adb3bc4527532224734edb3fc0101949ad7c9b`. The integrated local revision `f7ef6215540d4da0f676d0fab61ac58e5724be82` regenerated all 120 frozen predictions from their sealed calls and passed 1,083 tests with two Windows symlink skips. The original text, judgments, sealed requests and scores remain in the workstation evidence directory.
+
 ## Source-effect candidate qualification
 
 The optional `checked-source-effects` reader verifies new proposals against the original words. It joins a list introduction and its object before deciding whether a provision is operative, checks the exact governing text where it can be located, and flags a material reference when the text needed to follow it is missing. It checks whether a proposed exclusion is a distinct restriction or the ordinary rule that accompanies an allowed exception.
