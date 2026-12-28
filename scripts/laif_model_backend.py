@@ -409,6 +409,7 @@ class ReplayBackend:
 
     def _load(self, records):
         self.records = {}
+        self.repeated_records = 0
         identities = set()
         for original in records:
             if not isinstance(original, dict):
@@ -421,8 +422,15 @@ class ReplayBackend:
                 raise BackendError("A reading record does not match its seal.")
             if request_digest(rec["request"]) != rec["request_sha256"]:
                 raise BackendError("A reading record request does not match its digest.")
+            # Separate windows or verification passes can issue the same
+            # request. Check every seal first, then require identical content
+            # including the response, identity and usage. Python equality
+            # alone conflates distinct JSON values such as true and 1.
             if rec["request_sha256"] in self.records:
-                raise BackendError("Duplicate reading record.")
+                if canonical(self.records[rec["request_sha256"]]) != canonical(rec):
+                    raise BackendError("Duplicate reading record with conflicting content.")
+                self.repeated_records += 1
+                continue
             self.records[rec["request_sha256"]] = rec
             identities.add(canonical(rec["identity"]))
         if len(identities) != 1:

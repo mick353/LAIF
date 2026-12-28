@@ -1,5 +1,22 @@
 # Current verified state
 
+## Private Site v61, 28 December 2026
+
+At 16:00 Canberra time the owner-only Site verified all 31 pinned files from
+041c60a against GitHub main after #260. A new original-edition EU record
+ending 3a69413f opened passages 457–459 of 459. The downloaded bundle
+verified 24 manifest entries, the retained source, extracted text, all 459
+provision quotations and hashes, and 24 question previews with their supplied
+following context. The eight questions indexed 2,202 locations across topics.
+The separate offline copy matched the bundled version apart from preparation
+time. All four presentations showed the approved headings.
+
+Opening the earlier DTA record c66e4ebd and searching all three parts of A.1
+processed 146 text windows locally. All 240 exported search quotations
+matched their exact line and one-based inclusive character positions in
+the identified extract. These are retrieval checks. They establish no legal
+interpretation or accuracy of a model. No older records were rewritten.
+
 ## Search and downloads, 28 December 2026
 
 The private Site v60 ran the complete original EU Act extract (92,141 words) through all eight questions and 2,559 local semantic windows. The browser opened the final one of 310 ranked A.1 locations. The lead at line 5538 included the wrapped provision and adjacent qualifications. A second question reopened immediately without another model run. Earlier v59 saved DTA 2.1 and the record survived deployment.
