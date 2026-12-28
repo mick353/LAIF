@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from collections import Counter
 from hashlib import sha256
+from itertools import groupby
 from math import log1p
 from pathlib import Path
 import re
@@ -141,9 +142,28 @@ SEARCH = {
 }
 
 
+_DESCRIPTION = re.compile(r"^(?:an?|the) (?:[\w-]+ ){1,5}is an? |\bsuch as\b", re.I)
+_DEFINITION = re.compile(r"\b(?:(?:is|are|as) defined (?:as|by|in)|means(?! (?:of|to|by))|refers? (?:generally )?to|has the meaning|encompass(?:es)?)\b", re.I)
+
+
+def _pool(ranks):
+    """Prefer unsampled components, then backfill in relevance order."""
+    covered = set()
+    for tier, rows in groupby(sorted(ranks), key=lambda row: row[0]):
+        extras = []
+        for _, _, i, parts in rows:
+            if parts - covered:
+                covered.update(parts)
+                yield tier, i
+            else:
+                extras.append(i)
+        for i in extras:
+            yield tier, i
+
+
 def retrieve(text, components):
     """Rank whole sentences against each component and the overall question."""
-    from scripts.laif_functional_evidence import _classify, FRAME, DUTY, ADVICE, OPTION
+    from scripts.laif_functional_evidence import _classify, FRAME, DUTY, ADVICE, OPTION, EXAMPLE, NEGATIVE
     from laif_spec import ASSESSMENT_CRITERIA
 
     queries = {}
@@ -154,21 +174,40 @@ def retrieve(text, components):
         queries[cid].append(set(_tokens(title + " " + ASSESSMENT_CRITERIA[cid]["question"] + " " + " ".join(label for label, _ in parts))))
 
     vocabulary = set.union(*(words for group in queries.values() for words in group))
+
+    def stem(t):
+        # Retrieval only. Two different prefixes must coincide within a clause.
+        return t[:5]
+
+    keys = {stem(t) for t in vocabulary}
+    signals = {(cid, k): {stem(t) for t in q} for cid, group in queries.items()
+               for k, q in enumerate(group[:3])}
     lines = [m.end() for m in re.finditer(r"\r\n?|\n", text)]
     spans = list(passages(text))
     df = Counter()
     index = []
     size = 0
     framed = bool(FRAME.search(text))
-    for i, (a, b, _) in enumerate(spans):
+    for a, b, _ in spans:
         body = text[a:b]
         tokens = list(_tokens(body))
         counts = Counter(t for t in tokens if t in vocabulary)
         df.update(counts.keys())
         size += len(tokens)
-        routes = {r["criterion"] for r in _classify(" ".join(body.split()))} if framed else set()
-        force = 2 if DUTY.search(body) else int(bool(ADVICE.search(body) or OPTION.search(body)))
-        index.append((counts, len(tokens), routes, force))
+        flat = " ".join(body.split())
+        routes = {r["criterion"] for r in _classify(flat)} if framed else set()
+        # A negative clause may matter just as much as an obligation.
+        force = 2 if DUTY.search(flat) or NEGATIVE.search(flat) else int(bool(ADVICE.search(flat) or OPTION.search(flat)))
+        # Definitions can still be material. Keep them, but let other
+        # provisions lead. Treat short unpunctuated captions similarly.
+        caption = len(flat) < 65 and not END.search(flat) and not force and not ITEM.match(flat)
+        aside = bool(EXAMPLE.search(flat) or _DEFINITION.search(flat) or caption
+                     or (force != 2 and _DESCRIPTION.search(flat)))
+        related = set()
+        for clause in re.split(r"[|;]", flat):
+            roots = {stem(t) for t in _tokens(clause) if stem(t) in keys}
+            related.update(key for key, words in signals.items() if len(words & roots) >= 2)
+        index.append((counts, len(tokens), routes, force, aside, related))
     n = len(spans)
     avg = max(1, size / max(n, 1))
     idf = {t: log1p((n - f + .5) / (f + .5)) for t, f in df.items()}
@@ -182,37 +221,41 @@ def retrieve(text, components):
     rows = []
     for cid, group in queries.items():
         focus = set(_tokens(" ".join(label for label, _ in components[cid])))
-        ranks = [[] for q in group]
-        for i, (counts, length, routes, force) in enumerate(index):
+        ranks = []
+        for i, (counts, length, routes, force, aside, related) in enumerate(index):
+            linked = {k for code, k in related if code == cid}
+            lexical = set()
+            scores = []
             norm = 1.2 * (.25 + .75 * length / avg)
             for k, query in enumerate(group):
                 common = sorted(query.intersection(counts))
-                if cid not in routes and (len(common) < 2 or not focus.intersection(common)):
-                    continue
-                # A repeated term with a grammatical suffix is not a second concept.
-                if cid not in routes and len({t.removesuffix("ing") for t in common}) < 2:
-                    continue
-                if len(common) < 2 and not (cid in routes and k == 3):
-                    continue
+                # Keep all legacy lexical and provision-route locations. An
+                # additional lead may use inflections absent from BM25.
+                # For such a lead, score every query, even a one-word match,
+                # but use the actual pair to decide component coverage.
+                if not linked and not (cid in routes and k == 3):
+                    if len(common) < 2:
+                        continue
+                    if cid not in routes and (not focus.intersection(common)
+                            or len({t.removesuffix("ing") for t in common}) < 2):
+                        continue
+                if not linked and k != 3:
+                    lexical.add(k)
                 rank = len(common) * sum(idf[t] * counts[t] * 2.2 / (counts[t] + norm) for t in common)
-                ranks[k].append((-(1 + .25 * force + .5 * (cid in routes)) * rank, i))
-        # Take one lead per query before backfilling. Retain every location in rank order.
-        ordered = []
-        unique = set()
-        for k in (3, 0, 1, 2):
-            ranking = ranks[k]
-            for score, i in sorted(ranking):
-                if i not in unique:
-                    ordered.append((k, score, i))
-                    unique.add(i)
-        first = {}
-        for item in ordered:
-            first.setdefault(item[0], item)
-        hits = sorted(first.values(), key=lambda h: (h[0] != 3, h[1]))
-        hits += [h for h in sorted(ordered, key=lambda h: h[1]) if h != first[h[0]]]
+                scores.append((1 + .25 * force + .5 * (cid in routes)) * rank)
+            if scores:
+                # One entry per location. Do not let the broad question
+                # consume a passage before its component queries compete.
+                broad_only = not linked and not lexical and cid not in routes
+                tier = (broad_only, aside, not linked)
+                ranks.append((tier, (-max(scores), -force), i, linked or lexical))
+        hits = list(_pool(ranks))
         selected = []
         seen = set()
-        for _, _, i in hits:
+        for tier, i in hits:
+            # Use a broad match only as a fallback when no narrower lead exists.
+            if tier[0] and selected:
+                break
             a, b, partial = spans[i]
             key = " ".join(text[a:b].casefold().split())
             if key in seen:
@@ -233,5 +276,5 @@ def retrieve(text, components):
             if len(selected) == 3:
                 break
         rows.append(dict(criterion_id=cid, question=QUESTIONS[cid], candidate_count=len(hits),
-                         passages=selected, locations=[[spans[i][0], spans[i][1]] for _, _, i in hits]))
+                         passages=selected, locations=[[spans[i][0], spans[i][1]] for _, i in hits]))
     return rows

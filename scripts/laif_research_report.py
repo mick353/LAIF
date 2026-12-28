@@ -338,7 +338,9 @@ def provision_review(text, *, eligible):
         result["inspection_locations"] = [
             {k: item[k] for k in ("start_char", "end_char", "extracted_line", "quote_sha256")}
             for item in found["items"]]
-        result["locations_omitted"] = found["omitted"]
+        result["inspection_locations"].extend(found.get("additional_locations", []))
+        result["inspection_locations"].sort(key=lambda row: row["start_char"])
+        result["locations_omitted"] = 0
     return result
 
 
@@ -549,6 +551,12 @@ def render_markdown(dossier: dict) -> str:
                   f"Located {functional['located']} passages in {functional['examined']} blocks. "
                   f"Showing {len(functional['items'])}. The links identify review questions only. "
                   "They do not count toward the 24 formal requirements. Check conditions and exceptions in context.", ""]
+        if functional.get("additional_locations"):
+            lines += ["### Further passages in the source", "",
+                      "These locations have no detailed card. Inspect them in the retained extract.", ""]
+            for loc in functional["additional_locations"]:
+                lines.append(f"- Line {loc['extracted_line']}, characters {loc['start_char']}–{loc['end_char']}")
+            lines.append("")
         for item in functional["items"]:
             lines += ["### " + _md_text(item["evidence_id"]) + " · " +
                       _md_text(", ".join(r["title"] for r in item["routes"])), ""]

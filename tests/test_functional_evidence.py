@@ -79,6 +79,21 @@ class FunctionalEvidenceTest(unittest.TestCase):
         text = "\n\n".join(f"Officers must stop the system at point {n}." for n in range(MAX_ITEMS+5))
         result = self.read(text)
         self.assertEqual(result["omitted"], 5)
+        from scripts.laif_research_report import provision_review
+        from hashlib import sha256
+        locations = sorted(result["items"] + result["additional_locations"], key=lambda q: q["start_char"])
+        self.assertEqual(len(locations), MAX_ITEMS+5)
+        for n, location in enumerate(locations):
+            quote = text[location["start_char"]:location["end_char"]]
+            self.assertEqual(quote, f"Officers must stop the system at point {n}.")
+            self.assertEqual(sha256(quote.encode()).hexdigest(), location["quote_sha256"])
+        gated = provision_review(text, eligible=False)
+        self.assertFalse(gated["items"])
+        self.assertEqual(gated["locations_omitted"], 0)
+        self.assertEqual([v["start_char"] for v in gated["inspection_locations"]],
+                         [v["start_char"] for v in locations])
+        self.assertNotIn("Officers", str(gated))
+        self.assertEqual(len(self.read(text.split("point 201.")[0])["items"]), 202)
         self.assertEqual(result["items"][0]["start_char"], 0)
         self.assertEqual(result["items"][-1]["end_char"], len(text))
         self.assertTrue(self.read("The system must stop. "+"a"*3000)["items"][0]["cut"])
