@@ -102,6 +102,17 @@ sentence split was exploratory after seeing that run.
   finite scores. Repeat execution reproduced both CSVs byte for byte.
 These figures do not predict browser speed.
 
+## Transfer follow-up
+
+With the unchanged probes and thresholds, the [two additional samples](../provision-study-20261228/SOURCES.md)
+yielded 8/24 correct labels using overlapping slices (1 wrong of 5 firm)
+and 10/24 on sentences (8 wrong of 15 firm). Neither recovered any of the
+five mixed readings. For this exploratory follow-up the references had
+already been opened for the retrieval study. This is not an independent
+qualification. Apply the same segment and evaluate functions to the two
+inputs.jsonl files with each row's component and text. Use the supplied
+reference labels only for comparison after prediction.
+
 ## Reproduction
 
 With NumPy 2.4.6, run from this directory to verify the

@@ -322,7 +322,7 @@ The current list is under "What to do next" above.
 
 ## Handoff log
 
-28 December 2026 · Codex · codex/review-ingestion-20261228. #263 merged, owner-only v62 deployed. The optional PC reviewer now selects local readers directly to avoid mistaking unavailable optional converters for source defects. Six PDFs and two Word files read, unread page and omitted content checks retained. No change to the assessment runner. Reader accuracy and owner adjudication remain open.
+28 December 2026 · Codex · #264 on codex/review-ingestion-20261228. [EU and DTA live exports verified](../verification/CURRENT.md). #263 merged, owner-only v62 deployed. The optional PC reviewer now selects local readers directly to avoid mistaking unavailable optional converters for source defects. Six PDFs and two Word files read, unread page and omitted content checks retained. No change to the assessment runner. Reader accuracy and owner adjudication remain open.
 
 28 December 2026 · Codex · #263 on codex/document-reasoning-20261228. Optional provision review and receipt replay. Two new 12-passage tests. Exact actor matching lost 29 correct mixed readings. Compact inference failed. Neither promoted. Full gate, merge and private Site acceptance tracked separately.
 
