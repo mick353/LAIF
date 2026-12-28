@@ -30,11 +30,23 @@ def prepare(path, receipt=None, archive=None):
         packet["replay"] = dict(component=record["component_id"], anchors=anchors, source_sha256=original,
                                 windows=len(parts))
         return text, packet
-    source = prepare_document(path)
+    # Use LAIF's local readers explicitly. Failed discovery of optional
+    # converters must not masquerade as a warning about a readable source.
+    extractor = {".pdf": "pypdf", ".docx": "word-body"}.get(path.suffix.lower(), "builtin")
+    source = prepare_document(path, extractor)
     extraction = source.extraction
-    if extraction.errors or extraction.warnings:
+    # word-body-v1 always declares its body-only scope first. Additional
+    # entries describe actual omissions (hidden runs, revisions or objects).
+    scope = extraction.warnings[:1] if (
+        extractor == "word-body" and extraction.warnings
+        and extraction.warnings[0].startswith("Body paragraphs and table cells in stored order.")
+    ) else []
+    if extraction.errors or extraction.warnings != scope:
         raise ValueError("Check extraction before review. " + " ".join(extraction.errors + extraction.warnings))
-    return extraction.text, review.analyse(extraction.text)
+    packet = review.analyse(extraction.text)
+    if scope:
+        packet["extraction_limits"] = scope
+    return extraction.text, packet
 
 
 def render(text, packet):
@@ -47,6 +59,8 @@ def render(text, packet):
            'exceptions and any linked provisions. English grammar cues can be wrong. '
            'Only the original text establishes what the document says.</aside>',
            '<p>Extracted text SHA-256 <code>'+packet["text_sha256"]+'</code></p>']
+    for limit in packet.get("extraction_limits", []):
+        out.append("<p><b>Word extraction scope</b> · "+escape(limit)+"</p>")
     if packet["graph"]["truncated"]:
         out.append('<p><b>Partial map. Check the entire source separately.</b></p>')
     if "replay" in packet:

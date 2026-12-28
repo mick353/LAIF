@@ -1,5 +1,18 @@
 # Current verified state
 
+## Private Site v62, 28 December 2026
+
+At 21:17 Canberra the owner-only [Workspace](https://laif-research-workspace.mick353.chatgpt.site)
+published Site source b652e7d2. [PR #263](https://github.com/mick353/LAIF/pull/263)
+merged as d0d6340. The 31-file assessment method remains unchanged. Optional
+[provision review](../reader-programme/PROVISION_REVIEW.md) loads two separate
+files from d75ceb7, verified against the packaged archive. In local tests
+the Site worker and PC produced identical maps on all seven retained text
+sources (7,235 passages). Publication and worker tests alone do not establish
+live browser acceptance. [Retrieval limits](../research/provision-study-20261228/README.md)
+remain material. No new reader qualified. Revert the Site to v61 to remove
+the optional viewer. Stored assessments require no migration.
+
 ## Private Site v61, 28 December 2026
 
 At 16:00 Canberra time the owner-only Site verified all 31 pinned files from
