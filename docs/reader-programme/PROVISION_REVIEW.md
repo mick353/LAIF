@@ -67,3 +67,10 @@ same effect. The same words may refer to different people. Gaps of up to
 1,200 characters show exact intervening text, with longer omissions marked.
 A gap has no assigned direction. Earlier selections can be rejected claims.
 Neither display alters the saved reading or judges the document.
+
+New selection and history downloads use v2. In a description such as
+"people subject to wind, rain or hail may apply", the location runs up
+to the modal "may". A comma alone cannot close the qualification. This
+is a potentially broad source span, so check where the qualification ends.
+Existing v1 downloads verify using their original method. They can have
+shortened hints and should be reopened from source for a current review.

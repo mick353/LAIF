@@ -56,6 +56,35 @@ class TestChain(unittest.TestCase):
             with self.assertRaises(ValueError):
                 chain.verify(text, broken)
 
+    def test_embedded_qualification_has_no_invented_comma_boundary(self):
+        for clause in ("subject to snow, hail or ice", "other than staff, contractors and volunteers",
+                       "where a fault risks injury, loss or delay", "after a warning, recall or refusal"):
+            text = f"Any resident {clause} may request transport."
+            anchor = chain.Index(text).trace([1])["anchors"][0]
+            roles = anchor["roles"]
+            self.assertIn(clause, [r["quote"] for r in roles.values()])
+            self.assertEqual("Any resident "+clause, roles["subject"]["quote"])
+            self.assertEqual("request", roles["action"]["quote"])
+            self.assertIn("qualification within the wording before the modal", anchor["operations"][0]["flags"])
+
+    def test_modal_inside_condition_does_not_cut_the_hint(self):
+        for opening in ("| Service | If you are required to apply for a permit",
+                        "Residents who can apply where a clinic must register"):
+            text = opening + ", check the schedule."
+            role = chain.Index(text).operations(0)[0]["roles"]["condition"]["quote"]
+            self.assertIn(opening.split(" | ")[-1].split("where ")[-1], role)
+
+    def test_legacy_reconstruction_and_tamper(self):
+        text = "Residents subject to heat, rain or flooding may apply."
+        old = chain.Index(text, schema=chain.LEGACY).trace([1])
+        self.assertEqual("subject to heat", old["anchors"][0]["roles"]["exception"]["quote"])
+        self.assertTrue(chain.verify(text, old))
+        old["schema"] = chain.SCHEMA
+        with self.assertRaises(ValueError):
+            chain.verify(text, old)
+        with self.assertRaises(ValueError):
+            chain.Index(text, schema="future")
+
     def test_intervening_text_preserves_order_and_scope(self):
         text = "A may collect. B must apply in advance. A may decline."
         idx = chain.Index(text)

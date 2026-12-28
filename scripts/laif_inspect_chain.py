@@ -21,12 +21,12 @@ def questions():
             for guide, rule in [linked.linked_scope(key)]}
 
 
-def _replay(path, receipt, archive):
+def _replay(path, receipt, archive, schema):
     from scripts import laif_reading_context as saved
 
     text, original = saved.reader.read_source(path)
     parts = saved.verified_parts(path, json.loads(receipt.read_bytes(), object_pairs_hook=_unique), archive)
-    index = chain.Index(text)
+    index = chain.Index(text, schema=schema)
     answer = []
     for part in parts:
         if part["source"]["source_sha256"] != original:
@@ -68,23 +68,24 @@ def _replay(path, receipt, archive):
     if saved.reader.sha(path.read_bytes()) != original:
         raise ValueError("Source changed during reconstruction.")
     ids = sorted({i for window in answer for i in window["passages"]})
-    return dict(schema="laif.selection-history.v1", question=questions()[parts[0]["component_id"]],
+    return dict(schema="laif.selection-history.v1" if schema == chain.LEGACY else "laif.selection-history.v2",
+                question=questions()[parts[0]["component_id"]],
                 status="Not yet judged",
                 warning="Earlier selections can include rejected claims. Check each against the source.",
                 source_sha256=original, text_sha256=index.packet["text_sha256"], windows=answer,
                 details=[index.trace([i])["anchors"][0] for i in ids], partial=index.ctx.partial)
 
 
-def build(path, selected, receipt=None, archive=None, component=None):
+def build(path, selected, receipt=None, archive=None, component=None, *, schema=chain.SCHEMA):
     if receipt:
         if selected or component:
             raise ValueError("Choose either numbered passages or a receipt.")
-        return _replay(path, receipt, archive)
+        return _replay(path, receipt, archive, schema)
     if archive:
         raise ValueError("A call archive needs its matching receipt.")
     from scripts.laif_provision_review import prepare
     text, packet = prepare(path)
-    result = chain.Index(text, packet).trace(selected)
+    result = chain.Index(text, packet, schema=schema).trace(selected)
     if component is not None:
         if not isinstance(component, str) or component not in questions():
             raise ValueError("Unknown component.")
@@ -117,10 +118,14 @@ def main(argv=None):
             if not isinstance(supplied["question"], dict):
                 raise ValueError("Invalid question.")
             args.component = supplied["question"].get("component")
-    result = build(args.source, selection, args.receipt, args.archive, args.component)
+    legacy = "laif.selection-history.v1" if args.receipt else chain.LEGACY
+    schema = chain.LEGACY if supplied and supplied.get("schema") == legacy else chain.SCHEMA
+    result = build(args.source, selection, args.receipt, args.archive, args.component, schema=schema)
     if args.verify:
         if json.dumps(result, sort_keys=True) != json.dumps(supplied, sort_keys=True):
             raise ValueError("Review differs from its reconstruction.")
+        if schema == chain.LEGACY:
+            print("Historical v1. Qualifier hints can end early. Reopen the original text for current hints.")
         print("Exact reconstruction. Meaning still requires review.")
     else:
         with args.write.open("x", encoding="utf8", newline="\n") as f:
