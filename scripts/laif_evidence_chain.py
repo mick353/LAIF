@@ -71,7 +71,13 @@ def _operations(text, unit, *, legacy=False):
                 elif leading and has_tail:
                     stop = comma
                 else:
-                    stop = doc._cut(text, x, modal[0])[1]
+                    # The apparent modal may itself belong to a condition
+                    # (e.g. "If you are required to register, ..."). Never
+                    # shrink the original hint to an incomplete fragment.
+                    stop = max(roles[key][1], doc._cut(text, x, modal[0])[1])
+                    if stop > modal[0]:
+                        stop = end
+                        flags.append("check the whole clause")
                     flags.append("uncertain qualifier boundary" if leading
                                  else "qualification within the wording before the modal")
                     if leading:

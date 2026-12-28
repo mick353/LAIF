@@ -67,6 +67,13 @@ class TestChain(unittest.TestCase):
             self.assertEqual("request", roles["action"]["quote"])
             self.assertIn("qualification within the wording before the modal", anchor["operations"][0]["flags"])
 
+    def test_modal_inside_condition_does_not_cut_the_hint(self):
+        for opening in ("| Service | If you are required to apply for a permit",
+                        "Residents who can apply where a clinic must register"):
+            text = opening + ", check the schedule."
+            role = chain.Index(text).operations(0)[0]["roles"]["condition"]["quote"]
+            self.assertIn(opening.split(" | ")[-1].split("where ")[-1], role)
+
     def test_legacy_reconstruction_and_tamper(self):
         text = "Residents subject to heat, rain or flooding may apply."
         old = chain.Index(text, schema=chain.LEGACY).trace([1])
