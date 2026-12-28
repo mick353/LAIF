@@ -2,6 +2,25 @@
 
 Single source of truth for status. Design: [PLAN.md](PLAN.md).
 
+## 28 December 2026 · Codex follow-up to #257
+
+PC and main reached a93c8eb. The proposed English restriction search is a separate,
+unscored section in scholarly reports. It preserves offsets and qualifications within
+a paragraph, discloses clipping and never changes the eight decisions. One AI worker
+preselected and labelled public excerpts. On the fourth batch the frozen first pass
+(69b652d6) found 6/10 restrictions and flagged 0/6 controls. After inspection we
+added restricted actors, passive limits, negative contractions and consequence
+clauses. Replay over all four spent batches found 42/42 and flagged 3/26 controls
+(two format rules and a retention period), on both raw and collapsed text. These
+are development results for retrieval, not accuracy, legal authority or A.3 credit.
+No sealed study labels used. Owner review remains necessary for this new report section.
+
+Swift development probe of #248 against seven selected prior errors on the 16K
+router recovered four decisions, deferred one and still gave two wrong firm
+answers. All 14 predictions replayed exactly. Some quotations missed qualifications.
+The archived default had 227/248 correct and 15/185 wrong firm. Keep the default
+pending paired correct controls and fresh qualification. Codex owns follow-up.
+
 ## How to work on this (Claude, Codex or a person)
 
 Codex resumed lead on 28 December 2026 after Claude consolidated main. This file is the handoff between sessions.

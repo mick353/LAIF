@@ -22,6 +22,56 @@ def row(text, cid):
     return next(r for r in judge(text)["criteria"] if r["criterion_id"] == cid)
 
 
+class RestrictionReviewTests(unittest.TestCase):
+    def test_unscored_restriction_keeps_qualification_and_offsets(self):
+        text = "Operating instructions.\r\n\r\nThe ferry must not depart\r\nunless cleared by port control."
+        result = judge(text)
+        (hit,) = result["restriction_review"]["items"]
+        quote = text[hit["start_char"]:hit["end_char"]]
+        self.assertEqual(quote, text.split("\r\n\r\n")[1])
+        self.assertEqual(hit["exact_quote"], quote)
+        self.assertEqual(hit["quote_sha256"], hashlib.sha256(quote.encode()).hexdigest())
+        self.assertEqual(hit["extracted_line"], 3)
+        self.assertEqual(result["criteria"], judge("Operating instructions.")["criteria"])
+        self.assertIn("unless cleared by port control.", "\n".join(markdown(result)))
+
+    def test_non_modal_and_conditional_limits(self):
+        for text in ("Only trained technicians are permitted inside.",
+                     "Visitors aren't allowed on the roof.",
+                     "Dispatches are capped at four per week.",
+                     "Drivers must register by noon or else lose their slot."):
+            with self.subTest(text=text):
+                result = judge(text)
+                self.assertEqual(result["restriction_review"]["items"][0]["exact_quote"], text)
+                self.assertFalse(result["criteria"][2]["components"][0]["supported"])
+
+    def test_unfinished_modal_only_across_layout_gap(self):
+        text = "Allocation must be\n \n limited to resident members."
+        self.assertEqual(judge(text)["restriction_review"]["items"][0]["exact_quote"], text)
+        self.assertFalse(judge(text.replace("\n \n", "\f"))["restriction_review"]["items"])
+
+    def test_review_is_source_gated_and_legacy_safe(self):
+        text = "A pilot must not enter <restricted> areas."
+        result = judge(text, evidence_eligible=False)
+        self.assertIsNone(result["restriction_review"])
+        self.assertNotIn("Restrictions to check", "\n".join(markdown(result)))
+        result = judge(text)
+        self.assertIn("&lt;restricted&gt;", "\n".join(markdown(result)))
+        result.pop("restriction_review")
+        self.assertNotIn("Restrictions to check", "\n".join(markdown(result)))
+
+    def test_review_discloses_omissions_and_keeps_late_trigger(self):
+        text = "Ordinary narrative. " * 140 + "Goods may not leave." + "\n\nEntry only after clearance." * 25
+        result = judge(text)
+        leads = result["restriction_review"]
+        self.assertEqual(leads["omitted"], 2)
+        self.assertEqual(len(leads["items"]), 24)
+        first = leads["items"][0]
+        self.assertIn("Goods may not leave.", first["exact_quote"])
+        self.assertTrue(first["partial"])
+        self.assertIn("omitted: 2", "\n".join(markdown(result)))
+
+
 class AutomaticCriteriaTests(unittest.TestCase):
     def test_direct_prohibition_and_waiver_have_opposite_boundary_polarity(self):
         for text, against in (

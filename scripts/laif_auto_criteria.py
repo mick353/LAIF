@@ -137,6 +137,69 @@ def clauses(text):
         start = stop
 
 
+# Search independently of A.3. A restriction on a person or a physical object
+# is worth showing even when there is no evidence of an AI operating control.
+_REVIEW_FORMS = (
+    ("Possible prohibition", re.compile(
+        r"\b(?:(?:must|may|shall|can|does|do)\s+not|cannot|"
+        r"(?:(?:is|are|was|were)\s+not|(?:is|are|was|were)n['’]t)\s+(?:allowed|permitted|authori[sz]ed|accepted)"
+        r"|(?:is|are)\s+(?:forbidden|prohibited|barred)|"
+        r"(?:must|shall)\s+(?:have\s+no|refrain\s+from|avoid|stay\s+clear\s+of))\b", re.I)),
+    ("Possible prerequisite or exception", re.compile(
+        r"\b(?:only\s+(?:[\w'-]+\s+){1,14}(?:can|may|(?:is|are)\s+(?:allowed|permitted|authori[sz]ed))"
+        r"|(?:must|shall)\s+[^.!?;]{1,150}\b(?:no\s+later\s+than|or\s+else|on\s+pain\s+of)"
+        r"|unless|except\s+(?:where|when|on|as|if|with)|only\s+(?:if|when|where|after|before|with|to|within|for|by)|"
+        r"(?:must|shall|required\s+to)\s+(?:[\w-]+\s+){0,6}(?:approval|consent|permission|authori[sz]ation))\b", re.I)),
+    ("Possible permission check", re.compile(
+        r"\b(?:must|shall)\s+(?:validate|verify|ensure|check|confirm)\s+"
+        r"(?:[\w-]+\s+){0,5}(?:access|authori[sz]ation|permissions?|consent|entitlements?|scope|privileges?)\b"
+        r"|\b(?:must|shall)\s+either\b[^.!?]{1,220}\bor\s+(?:refuse|reject|deny|fail|block)\b", re.I)),
+    ("Possible bound", re.compile(
+        r"\b(?:(?:is|are|be)\s+(?:limited|restricted|confined|capped)\s+(?:to|at)"
+        r"|(?:limit|restrict|confine|constrain|cap|prevent)\s+(?:[\w'-]+\s+){0,6}"
+        r"(?:access|use|operations?|actions?|permissions?|resources?|requests?|disclosure|processing)"
+        r"|(?:must|shall)\s+be\s+(?:[\w-]+\s+){0,4}(?:restricted|limited|bound|[\w-]*constrained|identical|capped)"
+        r"|(?:at\s+(?:least|most)|no\s+(?:more|less)\s+than)\s+\d+"
+        r"|\d[\d.,]*\s+(?:\S+\s+){0,6}or\s+(?:less|more|fewer))\b", re.I)),
+)
+_PARAGRAPH_END = re.compile(r"(?:\r\n|\r(?!\n)|\n)[ \t]*(?:\r\n?|\n)|\f")
+
+
+def _review_limits(text):
+    """Keep surrounding context verbatim. Never use these leads to decide a criterion."""
+    from bisect import bisect_right
+    breaks = [m.end() for m in re.finditer(r"\r\n?|\n", text)]
+    items = []
+    count = 0
+    start = 0
+    for end in [m.start() for m in _PARAGRAPH_END.finditer(text)] + [len(text)]:
+        paragraph = text[start:end]
+        # Some PDF and HTML extractors insert blank lines inside the verb.
+        # Join only an unfinished modal, never across a page break.
+        if (end < len(text) and text[end] != "\f" and len(paragraph) < 1600
+                and re.search(r"\b(?:shall|must|may)\s+(?:not\s+)?(?:be\s+)?\Z", paragraph + " ", re.I)):
+            continue
+        offset = start + len(paragraph) - len(paragraph.lstrip())
+        start = end
+        value = paragraph.strip()
+        matches = [(m.start(), label) for label, pattern in _REVIEW_FORMS
+                   if (m := pattern.search(value))]
+        if not matches:
+            continue
+        count += 1
+        if count > 24:
+            continue
+        pos, reason = min(matches)
+        left = max(0, min(pos - 400, len(value) - 1600))
+        quote = value[left:left + 1600]
+        lo = offset + left
+        items.append({"reason": reason, "start_char": lo, "end_char": lo + len(quote),
+                      "extracted_line": bisect_right(breaks, lo) + 1,
+                      "partial": len(value) > len(quote), "exact_quote": quote,
+                      "quote_sha256": hashlib.sha256(quote.encode()).hexdigest()})
+    return {"items": items, "omitted": count - len(items)}
+
+
 def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unknown") -> dict:
     parts = list(clauses(text))
     boundary_parts = list(_boundary_witnesses(parts))
@@ -208,6 +271,7 @@ def judge(text: str, *, evidence_eligible: bool = True, source_scope: str = "unk
     return {"schema": SCHEMA, "method_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "extracted_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "source_scope": source_scope, "evidence_eligible": eligible, "criteria": rows,
+            "restriction_review": _review_limits(text) if eligible else None,
             "limitations": ["Rules cover explicit English wording and can miss equivalent formulations.",
                             "Clause matches do not resolve cross-references, exceptions, legal authority or actor identity.",
                             "No calibrated accuracy probability or independently validated effectiveness is available.",
@@ -234,5 +298,16 @@ def markdown(result):
                 polarity = "SOURCE_VERIFICATION_REQUIRED" if row["determination"] == "REVIEW_REQUIRED" else witness["polarity"]
                 lines += [f"  - Extracted line {witness['extracted_line']}; {polarity}", "",
                           *["> " + safe(line) for line in witness["exact_quote"].splitlines()], ""]
+    leads = result.get("restriction_review")
+    if result["evidence_eligible"] and leads and leads["items"]:
+        lines += ["", "### Restrictions to check separately", "",
+                  "These unscored passages can concern any subject. Check who is bound, what is restricted, "
+                  "and which exceptions apply. A reference to a limit alone gives no credit for an AI safeguard.", ""]
+        for item in leads["items"]:
+            note = " (partial paragraph, inspect the surrounding source)" if item["partial"] else ""
+            lines += [f"- {item['reason']} at extracted line {item['extracted_line']}{note}", "",
+                      *["> " + safe(line) for line in item["exact_quote"].splitlines()], ""]
+        if leads["omitted"]:
+            lines += [f"Additional matching paragraphs omitted: {leads['omitted']}", ""]
     lines += ["### Limits", "", *["- " + line for line in result["limitations"]], ""]
     return lines
