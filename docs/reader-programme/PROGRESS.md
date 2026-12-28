@@ -28,6 +28,19 @@ Token economy:
 
 ## Current state, 28 December 2026
 
+Codex owns the evidence-first release. Mick approved replacing automatic
+verdict headings with questions and passages. Keep #258 on hold. #257 is in
+main and Site v58 checked all 29 pinned files. Preserve historical records.
+
+| Phase | State | Evidence or next action |
+|---|---|---|
+| Presentation | Approved, preparing release | Keep machine labels available as diagnostics only |
+| Wrapped prose | Implemented for retrieval | Check offsets, list and page boundaries before release |
+| Authored evidence | Audit in progress | Compare labels and source overlap separately |
+| #248 | Paired run in progress | All 248 disclosed cases, one Swift configuration |
+| Qualification | Pending | No new default or sealed scoring without a frozen candidate |
+
+
 **Lead:** Codex. **Integration branch:** main. Before this consolidation the PC
 ran a branch 92 commits ahead of main, with 28 draft PRs open. That branch is now
 merged, so start new work from main.
@@ -300,6 +313,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December · Codex · Evidence-first report wording approved. The new search ranks questions across the full extracted document. Legacy diagnostic output is retained. Only retrieval combines wrapped prose, avoiding new credits from combined text. Paired development measurements are separate.
 
 28 December 2026 · Codex resumed lead. Combined approved #156, #249, #250 and #251 after #256. #248 remains separate pending Swift qualification. No change to the default reader or D1 marks.
 
