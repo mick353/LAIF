@@ -30,6 +30,7 @@ from assessment_engine import assess, toolchain_fingerprint
 from laif_spec import ASSESSMENT_CRITERIA
 from laif_criteria_review import validate_criteria_review, criterion_template
 from scripts.laif_auto_criteria import judge as automatic_judge
+from scripts.laif_functional_evidence import analyse as functional_evidence
 from scripts.laif_reader_summaries import add_reader_summaries
 from scripts.laif_process_document import (
     ExtractionError, PreparedDocument, build_extraction_quality_profile, build_low_confidence_quote_candidates,
@@ -309,6 +310,38 @@ def _validated_annotations(path: Path | None, source_sha: str, manifest_sha: str
     return output
 
 
+def source_candidates(path, extraction, source_sha):
+    text = extraction.text
+    # The existing engine supplies candidate evidence/sector heuristics only.
+    # Its scoring, certification and stronger inferred narratives are not used.
+    assessed = assess(path.stem, "uploaded_document", text, sector="auto",
+                      assessment_mode="external_framework", include_automatic_criteria=False)
+    processing = {"original_file_name": path.name, "stored_source_path": path.name,
+                  "source_sha256": source_sha}
+    extraction_meta = {"extractor_used": extraction.extractor_used,
+                       "extraction_confidence": extraction.extraction_confidence,
+                       "warnings": extraction.warnings}
+    low = build_low_confidence_quote_candidates(text, processing, extraction_meta, assessed)
+    quotes = build_quote_bank(text, processing, extraction_meta, assessed, low)
+    verification_required = build_verification_required_evidence(
+        low, processing, extraction_meta, admitted_quotes=quotes)
+    quality = build_extraction_quality_profile(text, extraction_meta, quotes,
+                                               verification_required, low)
+    return quality, quotes, low, verification_required
+
+
+def provision_review(text, *, eligible):
+    """Preserve navigation only when the existing source gate is closed."""
+    result = functional_evidence(text, eligible=eligible)
+    if not result["eligible"]:
+        found = functional_evidence(text, eligible=True)
+        result["inspection_locations"] = [
+            {k: item[k] for k in ("start_char", "end_char", "extracted_line", "quote_sha256")}
+            for item in found["items"]]
+        result["locations_omitted"] = found["omitted"]
+    return result
+
+
 def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: str = "unknown",
                   instrument_status: str = "unknown", jurisdiction: str = "", source_url: str = "",
                   question: str = DEFAULT_QUESTION, date: str | None = None,
@@ -331,21 +364,7 @@ def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: st
     extraction = prepared.extraction
     source_sha = prepared.source_sha256
     text = extraction.text
-    # The existing engine supplies candidate evidence/sector heuristics only.
-    # Its scoring, certification and stronger inferred narratives are not used.
-    assessed = assess(path.stem, "uploaded_document", text, sector="auto",
-                      assessment_mode="external_framework", include_automatic_criteria=False)
-    processing = {"original_file_name": path.name, "stored_source_path": path.name,
-                  "source_sha256": source_sha}
-    extraction_meta = {"extractor_used": extraction.extractor_used,
-                       "extraction_confidence": extraction.extraction_confidence,
-                       "warnings": extraction.warnings}
-    low = build_low_confidence_quote_candidates(text, processing, extraction_meta, assessed)
-    quotes = build_quote_bank(text, processing, extraction_meta, assessed, low)
-    verification_required = build_verification_required_evidence(
-        low, processing, extraction_meta, admitted_quotes=quotes)
-    quality = build_extraction_quality_profile(text, extraction_meta, quotes,
-                                               verification_required, low)
+    quality, quotes, low, verification_required = source_candidates(path, extraction, source_sha)
     eligible = bool(quality.get("primary_quote_eligible"))
     observations = _observations(text, quotes, eligible, max_quotes)
     manifest_sha = _evidence_manifest_sha256(observations)
@@ -396,6 +415,7 @@ def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: st
             "analytical_lens": "Law-Aligned Intelligence Framework (LAIF) v1.2, openly disclosed, not endorsed or legally authoritative",
             "method_version": "research-neutral-presentation-v1",
             "renderer_sha256": sha256_file(Path(__file__).resolve()),
+            "functional_method_sha256": sha256_file(ROOT / "scripts/laif_functional_evidence.py"),
             "assessment_channel": "external_framework_candidate_signals_only",
             "sampling_design": "Heuristic candidate retrieval only; not random, comprehensive, or an estimator of safeguard prevalence.",
             "internal_engine_fingerprint": toolchain_fingerprint(),
@@ -410,6 +430,7 @@ def build_dossier(path: Path, *, extractor: str = "auto-local", source_scope: st
         "reviewer_findings": findings,
         "criteria_review": criteria_review,
         "automatic_criteria": automatic,
+        "functional_evidence": provision_review(text, eligible=automatic["evidence_eligible"]),
         **({"source_review": source_review} if source_review is not None else {}),
         "criteria_coverage": [
             {"criterion_id": key, **criterion,
@@ -455,6 +476,7 @@ def render_markdown(dossier: dict) -> str:
         "- SHA-256 (extracted text): " + source["extracted_text_sha256"],
         "- SHA-256 (admitted evidence manifest): " + dossier["evidence_manifest_sha256"],
         "- Research renderer SHA-256: " + dossier["method"]["renderer_sha256"],
+        "- Provision search SHA-256: " + dossier["method"].get("functional_method_sha256", "not recorded in legacy dossier"),
         "- LAIF principal text SHA-256: " + dossier["method"].get("framework_source_sha256", "not recorded in legacy dossier"),
         "- Toolkit source SHA-256: " + dossier["method"].get("toolkit_source_sha256", "not recorded in legacy dossier"),
         "- Declared scope: " + _md_text(source["source_scope"]),
@@ -513,6 +535,36 @@ def render_markdown(dossier: dict) -> str:
         lines += [f"### {row['evidence_id']} — retrieval hint: {_md_text(row['category'])}", ""]
         lines += passage(row, row["evidence_id"], "research", source=dossier["source"]["file_name"])
         lines += ["This establishes only that the passage appears in the extracted text.", ""]
+    functional = dossier.get("functional_evidence")
+    if functional and functional.get("inspection_locations"):
+        lines += ["## Locations for source verification", "",
+                  "Check the original at these locations. No quotation or judgment was admitted here.", ""]
+        for loc in functional["inspection_locations"]:
+            lines.append(f"- Line {loc['extracted_line']}, characters {loc['start_char']}–{loc['end_char']}")
+        if functional["locations_omitted"]:
+            lines.append(f"- Further locations omitted: {functional['locations_omitted']}")
+        lines.append("")
+    if functional and functional["eligible"]:
+        lines += ["## Provisions to inspect", "",
+                  f"Located {functional['located']} passages in {functional['examined']} blocks. "
+                  f"Showing {len(functional['items'])}. The links identify review questions only. "
+                  "They do not count toward the 24 formal requirements. Check conditions and exceptions in context.", ""]
+        for item in functional["items"]:
+            lines += ["### " + _md_text(item["evidence_id"]) + " · " +
+                      _md_text(", ".join(r["title"] for r in item["routes"])), ""]
+            if item.get("context"):
+                context = item["context"]
+                lines += [f"Before the series, line {context['extracted_line']}", "", _blockquote(context["exact_quote"]), ""]
+            lines += [f"Extracted line {item['extracted_line']} · characters {item['start_char']}–{item['end_char']}",
+                      "", _blockquote(item["exact_quote"]), ""]
+            if item["cut"]:
+                lines += ["A long passage was split. Inspect the adjacent text.", ""]
+            for statement in item["statements"]:
+                value = item["exact_quote"][statement["start"]:statement["end"]]
+                lines += ["- " + _md_text(statement["label"]) + " · " + _md_text(value)]
+            for route in item["routes"]:
+                lines += ["- " + _md_text(route["criterion"]) + " · " + _md_text(route["check"])]
+            lines.append("")
     automatic = dossier.get("automatic_criteria")
     if automatic:
         from scripts.laif_auto_criteria import markdown as automatic_markdown

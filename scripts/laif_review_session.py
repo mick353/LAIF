@@ -101,6 +101,14 @@ def load_context(dossier_path: Path, source_path: Path) -> tuple[dict, dict]:
     }
     if dossier_method != current_method:
         raise ReviewError("Dossier method identity is stale; regenerate it and recheck decisions")
+    quality, *_ = research.source_candidates(source_path, extraction, source["source_sha256"])
+    eligible = bool(quality.get("primary_quote_eligible"))
+    if dossier.get("primary_quote_grade") is not eligible:
+        raise ReviewError("Source eligibility changed. Regenerate from the original source.")
+    fresh = research.provision_review(text, eligible=eligible)
+    if (method.get("functional_method_sha256") != fresh["method_sha256"]
+            or dossier.get("functional_evidence") != fresh):
+        raise ReviewError("Provision evidence or method changed. Regenerate from the original source.")
     ids = set()
     for row in evidence:
         if not isinstance(row, dict) or not isinstance(row.get("evidence_id"), str):

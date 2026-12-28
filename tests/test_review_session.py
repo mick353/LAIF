@@ -40,6 +40,17 @@ class ReviewSessionTests(unittest.TestCase):
             env={**os.environ, "PYTHONUTF8": "1"},
         )
 
+    def test_provision_changes_and_source_gate_are_rechecked(self):
+        dossier = json.loads(self.dossier.read_text(encoding="utf-8"))
+        dossier["functional_evidence"]["items"][0]["routes"][0]["check"] = "Altered"
+        self.dossier.write_text(json.dumps(dossier), encoding="utf-8")
+        result = self.call("--analyst", "reviewer-1", input_text="q\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Provision evidence", result.stderr)
+        dossier["primary_quote_grade"] = False
+        self.dossier.write_text(json.dumps(dossier), encoding="utf-8")
+        self.assertIn("Source eligibility", self.call("--analyst", "reviewer-1").stderr)
+
     def test_save_resume_and_summary_keep_unanswered_passages_unresolved(self):
         first = self.call("--analyst", "reviewer-1", input_text="a\nRelevant wording only\nq\n")
         self.assertEqual(first.returncode, 0, first.stderr)
