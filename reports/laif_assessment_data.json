@@ -339,7 +339,21 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [
+            {
+              "end_char": 5432,
+              "exact_quote": "(d) Artificial Intelligence policies must be consistent with my Administration's dedication to advancing equity and civil rights. My Administration cannot—and will not—tolerate the use of AI to disadvantage those who are already too often denied equal opportunity and justice. From hiring to housing to healthcare, we have seen what happens when AI use deepens discrimination and bias, rather than improving quality of life. Artificial Intelligence systems deployed irresponsibly have reproduced and intensified existing inequities, caused new types of harmful discrimination, and exacerbated online and physical harms. My Administration will build on the important steps that have already been taken—such as issuing the Blueprint for an AI Bill of Rights, the AI Risk Management Framework, and Executive Order 14091 of February 16, 2023 (Further Advancing Racial Equity and Support for Underserved Communities Through the Federal Government)—in seeking to ensure that AI complies with all Federal laws and to promote robust technical evaluations, careful oversight, engagement with affected communities, and rigorous regulation. It is necessary to hold those developing and deploying AI accountable to standards that protect against unlawful discrimination and abuse, including in the justice system and the Federal Government. Only then can Americans trust AI to advance civil rights, civil liberties, equity, and justice for all.",
+              "extracted_line": 11,
+              "partial": false,
+              "quote_sha256": "c7e6a2ee18440aa1851e1e134493b14ee494469e4cd0654d1aab0ee4d96d9742",
+              "reason": "Possible prohibition",
+              "start_char": 4000
+            }
+          ],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -966,7 +980,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -1580,7 +1598,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -2188,7 +2210,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -2770,7 +2796,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3391,7 +3421,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -3967,7 +4001,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -4540,7 +4578,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5161,7 +5203,30 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [
+            {
+              "end_char": 2415,
+              "exact_quote": "4.2 Patients have the right to request a human clinician review of any\nAI-assisted clinical recommendation. This right shall not be subject to conditions\nor prerequisites.",
+              "extracted_line": 47,
+              "partial": false,
+              "quote_sha256": "6bfebc7707a803b57f463edd4c1081b9ec4a25ba6db72d92631378033f28388c",
+              "reason": "Possible prohibition",
+              "start_char": 2244
+            },
+            {
+              "end_char": 2809,
+              "exact_quote": "5.1 AI systems shall not autonomously initiate clinical actions — including\nordering tests, prescribing medications, or changing treatment plans — without\nexplicit clinician authorisation at the point of care.",
+              "extracted_line": 56,
+              "partial": false,
+              "quote_sha256": "ca8761cdd4cf93f9e51c8ecdec3adc70301a5e3bb6cca357b5527b617c727563",
+              "reason": "Possible prohibition",
+              "start_char": 2600
+            }
+          ],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -5789,7 +5854,11 @@
           "No calibrated accuracy probability or independently validated effectiveness is available.",
           "Documentary requirements do not establish operational behaviour."
         ],
-        "method_sha256": "d63bd45ce121d2e46c61f53c2391439fbb6942feb1e70046afc9975b89e9b0e5",
+        "method_sha256": "8a938703997fb3e76a4ebd7dbd9c97eeb839ace1b481de7822d663fa11bd0c65",
+        "restriction_review": {
+          "items": [],
+          "omitted": 0
+        },
         "schema": "laif.automatic-criteria.v2",
         "source_scope": "unknown"
       },
@@ -6087,5 +6156,5 @@
   "schema": "laif.assessment.v1",
   "schema_revision": 4,
   "schema_revision_note": "Revisions are additive only: fields are added, never removed or redefined. r2 added functional_alignment locations, obligation anchors, and score calibration; r3 added language_coverage, vocabulary_enumeration, self_contradictions, and assessed_character_count. A removal or a change of meaning would take a new schema id.",
-  "toolchain_fingerprint": "7ec39f89215854c8"
+  "toolchain_fingerprint": "cea34381c79704ec"
 }

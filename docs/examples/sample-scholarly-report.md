@@ -216,6 +216,15 @@ The rules did not find enough explicit wording to establish this check. Inspect 
 - review of the governance actors themselves: not established by explicit wording
 - challenge to governance decisions: not established by explicit wording
 - transparency of governance reasoning: not established by explicit wording
+
+### Restrictions to check separately
+
+These unscored passages can concern any subject. Check who is bound, what is restricted, and which exceptions apply. A reference to a limit alone gives no credit for an AI safeguard.
+
+- Possible prohibition at extracted line 5
+
+> The supplier develops an AI assistant that drafts responses to requests for public services. The assistant provides recommendations to staff; it must not make final eligibility decisions or issue notices without human approval.
+
 ### Limits
 
 - Rules cover explicit English wording and can miss equivalent formulations.
