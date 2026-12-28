@@ -40,6 +40,7 @@ main. Site v61 verified all 31 engine files. Preserve historical records.
 | Authored evidence | [Seven-source audit](../verification/AUTHORED_COMPARISON.md) | 12 of 16 labels coincide. No explicit overlap with the 38 author-selected excerpts |
 | #248 | [Compared on Swift](../research/swift-paired-20261228/README.md) | Keep linked operations. The alternative lost 20 correct labels overall |
 | Offline evidence | [Inspect and replay](READING_CONTEXT.md) | 248 exports verified. Optional surrounding blocks expose more wording |
+| Provision navigation | [Optional local tool](PROVISION_REVIEW.md) | [135/184 visible](../research/provision-study-20261228/README.md), 78/184 complete original citations. No change to decisions. |
 | Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
@@ -86,6 +87,9 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 | #253 | Experimental CPU instruction reader. The private Site carries an opt-in copy, so its branch must stay. |
 
 ## What to do next
+
+- [x] Test provision links, actor matching and compact CPU inference on disclosed data. Test retrieval on two fresh samples.
+- [ ] Codex owns the remaining research. Test role and exception reasoning with matched-length controls. Keep D3 owner adjudication and the new round separate until qualification is justified.
 
 - [x] Run #248's reader and the current default on Swift over the same disclosed
   rounds. Kept linked operations. #248 closed after #261.
@@ -315,6 +319,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+28 December 2026 · Codex · codex/document-reasoning-20261228. Optional provision review and receipt replay. Two new 12-passage tests. Exact actor matching lost 29 correct mixed readings. Compact inference failed. Neither promoted. Full gate, merge and private Site acceptance tracked separately.
 
 28 December · Codex · #261 merged. Closed #248 without removing its branch. Offline context follow-up on codex/inspect-citation-context-20261228. On 184 decisive development rows, 115 have the required text available around an otherwise correct reading, including 78 with complete original citations. Context never changes a decision. Keep the new sealed set closed to reader builders.
 
