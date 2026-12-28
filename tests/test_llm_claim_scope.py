@@ -83,7 +83,8 @@ class ClaimScope(unittest.TestCase):
         _, manifest = review.source(self.original)
         manifest["units"] = [{"start": None, "end": None, "location": "Page 2"}]
         self.original = self.original.with_suffix(".pdf")
-        with patch.object(review, "source", return_value=(text, manifest)):
+        with (patch.object(review, "source", return_value=(text, manifest)),
+              patch("scripts.laif_llm_session.unread_pages", return_value=["Page 2"])):
             out = self.exercise([proposition("replace refusals", "POWER", [1])], [relation(1, "ESTABLISHES")])
         row, = out["components"]
         self.assertEqual(row["status"], "SOURCE_INCOMPLETE")
