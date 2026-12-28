@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -127,6 +128,20 @@ class LlamaServerTests(unittest.TestCase):
         with self.assertRaisesRegex(mb.BackendError, "pinned SHA-256"):
             self.generate(self.backend())
         self.assertTrue(all(method == "GET" for method, _, _ in self.calls))
+
+    def test_handle_ctime_may_differ_from_path_but_a_swapped_file_is_refused(self):
+        real = mb.os.fstat
+
+        def shifted(change):
+            def stat(fd):
+                i = real(fd)
+                return SimpleNamespace(st_dev=i.st_dev, st_ino=i.st_ino + change, st_size=i.st_size,
+                                       st_mtime_ns=i.st_mtime_ns, st_ctime_ns=i.st_ctime_ns + 100, st_mode=i.st_mode)
+            return stat
+        with patch.object(mb.os, "fstat", shifted(0)):
+            self.backend()._verify_file(str(self.weights))
+        with patch.object(mb.os, "fstat", shifted(1)), self.assertRaisesRegex(mb.BackendError, "before verification"):
+            self.backend()._verify_file(str(self.weights))
 
     def test_insufficient_context_or_missing_version_never_sends_passage(self):
         self.props["default_generation_settings"]["n_ctx"] = 4096
