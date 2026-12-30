@@ -1,5 +1,4 @@
 """Run only after saving and replaying predictions. Keep the two references separate."""
-from collections import defaultdict
 import argparse
 from pathlib import Path
 import trial
@@ -79,7 +78,9 @@ def rows(root, group):
     for ref, source, row, text, default, decision in verified(root, group):
         uid = row["id"]
         roles = load(path/uid/"roles/prediction.json")
-        methods = dict(default=default, decision=decision, roles=roles)
+        other = root/"scope-follow/typed/prior" if group == "prior" else path
+        frames = load(other/uid/"frames/prediction.json")
+        methods = dict(default=default, decision=decision, roles=roles, frames=frames)
         for method, pred in methods.items():
             yield dict(group=ref, source=source, method=method, **assess(row, text, pred))
 

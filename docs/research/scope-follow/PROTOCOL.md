@@ -33,3 +33,13 @@ Method influences include [QAEVENT](https://aclanthology.org/2024.findings-eacl.
 for separating roles through questions and [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/)
 for testing both the claim and its source evidence. These are design ideas,
 not evidence of transfer to LAIF.
+
+## Secondary comparison before viewing blind judgments
+
+In development, repeated first-choice answers suggested a form constraint
+might not make the choices sufficiently clear to the reader. Add one
+secondary profile (named) to the same blind run. It explicitly lists the
+choices in the instruction, using the same schema, cases, model and resolver
+as frames. On all synthetic pairs also reverse the three choice lists, both
+with and without the instruction. Compare output labels and fields, including
+unavailable results. Neither test identifies the backend's internal workings.

@@ -4,6 +4,12 @@ import json
 from pathlib import Path
 import roles
 import frames
+import choices
+from functools import partial
+
+READERS = {"roles": roles.read, "frames": frames.read, "named": choices.read,
+           "reverse": partial(choices.read, visible=False, reverse=True),
+           "named_reverse": partial(choices.read, reverse=True)}
 import run
 from run import mb, local, swift
 
@@ -66,11 +72,13 @@ def main(args):
                                         weights_sha256=mb.SWIFT_PIN)
         for i, (g, uid, component, text) in enumerate(rows, 1):
             for name in args.methods:
+                if name in ("reverse", "named_reverse") and g != "pairs":
+                    continue
                 path = args.out/g/uid/name
                 if name in ("default", "decision"):
                     r = run.execute(path, uid, component, text, name, worker)
                 else:
-                    r = execute(path, uid, component, text, worker, frames.read if name == "frames" else roles.read)
+                    r = execute(path, uid, component, text, worker, READERS[name])
                 print(i, g, uid, name, "error" if r.get("error") else "ok", flush=True)
     finally:
         if worker:
@@ -82,6 +90,6 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("groups", nargs="+", choices=["prior", "pairs", "blind"])
-    p.add_argument("--methods", nargs="+", choices=["roles", "decision", "default", "frames"], default=["roles"])
+    p.add_argument("--methods", nargs="+", choices=["decision", "default", *READERS], default=["roles"])
     p.add_argument("--replay", action="store_true")
     main(p.parse_args())
