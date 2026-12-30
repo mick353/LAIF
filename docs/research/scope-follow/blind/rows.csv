@@ -1,0 +1,337 @@
+group,source,method,id,component,expected,predicted,exact,wrong,firm,target,complete,chars,input_sha256,disagreement,required_chars,matched_chars
+a,Office of the Ombudsman New Zealand,default,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,312,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,312
+a,Office of the Ombudsman New Zealand,decision,V01,G.1.0,MIXED,EXPLICIT,0,1,1,1,0,638,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,509
+a,Office of the Ombudsman New Zealand,roles,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,1234,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,861
+a,Office of the Ombudsman New Zealand,frames,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,1372,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,861
+a,Office of the Ombudsman New Zealand,named,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,921,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,861
+a,Office of the Ombudsman New Zealand,shared,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,1100,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,861
+a,Office of the Ombudsman New Zealand,union,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,1506,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,970,861
+a,Broadcasting Standards Authority,default,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,decision,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,roles,V02,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,592,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,frames,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,named,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,shared,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Broadcasting Standards Authority,union,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+a,Independent Office for Police Conduct,default,V03,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,0
+a,Independent Office for Police Conduct,decision,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,400,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,257
+a,Independent Office for Police Conduct,roles,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,411
+a,Independent Office for Police Conduct,frames,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,820,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,411
+a,Independent Office for Police Conduct,named,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,411
+a,Independent Office for Police Conduct,shared,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,411
+a,Independent Office for Police Conduct,union,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,820,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,411,411
+a,Victorian Ombudsman,default,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,0,20,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,20
+a,Victorian Ombudsman,decision,V04,G.1.0,CONTRARY,UNRESOLVED,0,0,0,1,0,0,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,0
+a,Victorian Ombudsman,roles,V04,G.1.0,CONTRARY,MIXED,0,1,1,1,0,618,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,62
+a,Victorian Ombudsman,frames,V04,G.1.0,CONTRARY,MIXED,0,1,1,1,0,1004,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,62
+a,Victorian Ombudsman,named,V04,G.1.0,CONTRARY,UNRESOLVED,0,0,0,1,0,0,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,0
+a,Victorian Ombudsman,shared,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,441,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,62
+a,Victorian Ombudsman,union,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,441,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,62,62
+a,US Department of Justice Office of the Inspector General,default,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,158,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,158
+a,US Department of Justice Office of the Inspector General,decision,V05,G.1.0,EXPLICIT,CONTRARY,0,1,1,1,0,897,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,0
+a,US Department of Justice Office of the Inspector General,roles,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,1086,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,505
+a,US Department of Justice Office of the Inspector General,frames,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,384,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,304
+a,US Department of Justice Office of the Inspector General,named,V05,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,0
+a,US Department of Justice Office of the Inspector General,shared,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,384,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,304
+a,US Department of Justice Office of the Inspector General,union,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,1086,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,677,505
+a,Alberta Ombudsman,default,V06,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,254,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,decision,V06,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,416,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,roles,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,frames,V06,G.1.0,UNRESOLVED,CONTRARY,0,1,1,0,0,162,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,named,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,shared,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Alberta Ombudsman,union,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+a,Professional Standards Authority for Health and Social Care,default,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,481,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,210
+a,Professional Standards Authority for Health and Social Care,decision,V07,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,0
+a,Professional Standards Authority for Health and Social Care,roles,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,440,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,211
+a,Professional Standards Authority for Health and Social Care,frames,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,211
+a,Professional Standards Authority for Health and Social Care,named,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,211
+a,Professional Standards Authority for Health and Social Care,shared,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,211
+a,Professional Standards Authority for Health and Social Care,union,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,211,211
+a,Inspector-General of Intelligence and Security,default,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,0,137,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,137
+a,Inspector-General of Intelligence and Security,decision,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,Inspector-General of Intelligence and Security,roles,V08,G.1.0,CONTRARY,MIXED,0,1,1,1,0,1524,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,Inspector-General of Intelligence and Security,frames,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,Inspector-General of Intelligence and Security,named,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,Inspector-General of Intelligence and Security,shared,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,Inspector-General of Intelligence and Security,union,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,762,762
+a,GOV.UK / Ofqual,default,V09,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,0
+a,GOV.UK / Ofqual,decision,V09,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,0
+a,GOV.UK / Ofqual,roles,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,814
+a,GOV.UK / Ofqual,frames,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,814
+a,GOV.UK / Ofqual,named,V09,G.1.0,EXPLICIT,MIXED,0,1,1,1,0,771,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,701
+a,GOV.UK / Ofqual,shared,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,814
+a,GOV.UK / Ofqual,union,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,1134,814
+a,Victorian Ombudsman,default,V10,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,decision,V10,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,roles,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,872,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,frames,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,961,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,named,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1063,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,shared,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1041,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Victorian Ombudsman,union,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1063,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+a,Financial Ombudsman Service,default,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,decision,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,roles,V11,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,728,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,frames,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,named,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,shared,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Financial Ombudsman Service,union,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+a,Australian Communications and Media Authority,default,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,decision,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,roles,V12,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,574,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,frames,V12,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,842,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,named,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,shared,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Australian Communications and Media Authority,union,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+a,Financial Ombudsman Service,default,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,0,206,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,206
+a,Financial Ombudsman Service,decision,V13,G.1.1,CONTRARY,EXPLICIT,0,1,1,1,0,150,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,0
+a,Financial Ombudsman Service,roles,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,0,150,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,150
+a,Financial Ombudsman Service,frames,V13,G.1.1,CONTRARY,UNRESOLVED,0,0,0,1,0,0,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,0
+a,Financial Ombudsman Service,named,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,380,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,207
+a,Financial Ombudsman Service,shared,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,207,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,207
+a,Financial Ombudsman Service,union,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,380,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,207,207
+a,Broadcasting Standards Authority,default,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,0,100,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,100
+a,Broadcasting Standards Authority,decision,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,476,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,230
+a,Broadcasting Standards Authority,roles,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,0,185,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,185
+a,Broadcasting Standards Authority,frames,V14,G.1.1,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,0
+a,Broadcasting Standards Authority,named,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,617,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,230
+a,Broadcasting Standards Authority,shared,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,476,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,230
+a,Broadcasting Standards Authority,union,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,617,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,230,230
+a,Inspector-General of Intelligence and Security,default,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,322,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,132
+a,Inspector-General of Intelligence and Security,decision,V15,G.1.1,MIXED,MIXED,1,0,1,1,0,936,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,627
+a,Inspector-General of Intelligence and Security,roles,V15,G.1.1,MIXED,MIXED,1,0,1,1,0,993,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,521
+a,Inspector-General of Intelligence and Security,frames,V15,G.1.1,MIXED,UNRESOLVED,0,0,0,1,0,0,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,0
+a,Inspector-General of Intelligence and Security,named,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,278,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,0
+a,Inspector-General of Intelligence and Security,shared,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,549,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,359
+a,Inspector-General of Intelligence and Security,union,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,920,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,784,359
+a,Legal Ombudsman,default,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,0,132,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,132
+a,Legal Ombudsman,decision,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,133,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,Legal Ombudsman,roles,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,591,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,Legal Ombudsman,frames,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,Legal Ombudsman,named,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,Legal Ombudsman,shared,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,Legal Ombudsman,union,V16,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,133,133
+a,GOV.UK / Ofqual,default,V17,G.1.1,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,0
+a,GOV.UK / Ofqual,decision,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,GOV.UK / Ofqual,roles,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,530,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,GOV.UK / Ofqual,frames,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,GOV.UK / Ofqual,named,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,583,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,GOV.UK / Ofqual,shared,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,GOV.UK / Ofqual,union,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,501,501
+a,Australian Communications and Media Authority,default,V18,G.1.1,UNRESOLVED,EXPLICIT,0,1,1,0,0,118,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,decision,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,roles,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,frames,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,named,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,shared,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Australian Communications and Media Authority,union,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+a,Legal Ombudsman,default,V19,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,592,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,592
+a,Legal Ombudsman,decision,V19,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,1628,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,999
+a,Legal Ombudsman,roles,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1674,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,917
+a,Legal Ombudsman,frames,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,999
+a,Legal Ombudsman,named,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,999
+a,Legal Ombudsman,shared,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,999
+a,Legal Ombudsman,union,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,1128,999
+a,Inspector-General of Intelligence and Security,default,V20,G.1.2,MIXED,MIXED,1,0,1,1,0,408,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,408
+a,Inspector-General of Intelligence and Security,decision,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,498,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,409
+a,Inspector-General of Intelligence and Security,roles,V20,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,0
+a,Inspector-General of Intelligence and Security,frames,V20,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,0
+a,Inspector-General of Intelligence and Security,named,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,671,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,409
+a,Inspector-General of Intelligence and Security,shared,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,454,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,409
+a,Inspector-General of Intelligence and Security,union,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,715,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,409,409
+a,Victorian Ombudsman,default,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,180,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,180
+a,Victorian Ombudsman,decision,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,244
+a,Victorian Ombudsman,roles,V21,G.1.2,MIXED,MIXED,1,0,1,1,1,671,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,321
+a,Victorian Ombudsman,frames,V21,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,0
+a,Victorian Ombudsman,named,V21,G.1.2,MIXED,MIXED,1,0,1,1,1,732,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,321
+a,Victorian Ombudsman,shared,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,244
+a,Victorian Ombudsman,union,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,321,244
+a,Broadcasting Standards Authority,default,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,422,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,422
+a,Broadcasting Standards Authority,decision,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,515
+a,Broadcasting Standards Authority,roles,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,515
+a,Broadcasting Standards Authority,frames,V22,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,607,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,515
+a,Broadcasting Standards Authority,named,V22,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,711,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,619
+a,Broadcasting Standards Authority,shared,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,515
+a,Broadcasting Standards Authority,union,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,619,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,987,619
+a,Professional Standards Authority for Health and Social Care,default,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,182,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,182
+a,Professional Standards Authority for Health and Social Care,decision,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,456,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,456
+a,Professional Standards Authority for Health and Social Care,roles,V23,G.1.2,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,0
+a,Professional Standards Authority for Health and Social Care,frames,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,586
+a,Professional Standards Authority for Health and Social Care,named,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,586
+a,Professional Standards Authority for Health and Social Care,shared,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,586
+a,Professional Standards Authority for Health and Social Care,union,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,586,586
+a,Legal Ombudsman,default,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,decision,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,roles,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,frames,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,named,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,shared,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+a,Legal Ombudsman,union,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Office of the Ombudsman New Zealand,default,V01,G.1.0,MIXED,MIXED,1,0,1,1,0,312,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,279
+b,Office of the Ombudsman New Zealand,decision,V01,G.1.0,MIXED,EXPLICIT,0,1,1,1,0,638,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,330
+b,Office of the Ombudsman New Zealand,roles,V01,G.1.0,MIXED,MIXED,1,0,1,1,1,1234,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,533
+b,Office of the Ombudsman New Zealand,frames,V01,G.1.0,MIXED,MIXED,1,0,1,1,1,1372,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,533
+b,Office of the Ombudsman New Zealand,named,V01,G.1.0,MIXED,MIXED,1,0,1,1,1,921,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,533
+b,Office of the Ombudsman New Zealand,shared,V01,G.1.0,MIXED,MIXED,1,0,1,1,1,1100,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,533
+b,Office of the Ombudsman New Zealand,union,V01,G.1.0,MIXED,MIXED,1,0,1,1,1,1506,800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43,1,533,533
+b,Broadcasting Standards Authority,default,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,decision,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,roles,V02,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,592,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,frames,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,named,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,shared,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Broadcasting Standards Authority,union,V02,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce,1,0,0
+b,Independent Office for Police Conduct,default,V03,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,0
+b,Independent Office for Police Conduct,decision,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,400,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,218
+b,Independent Office for Police Conduct,roles,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,300
+b,Independent Office for Police Conduct,frames,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,820,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,300
+b,Independent Office for Police Conduct,named,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,300
+b,Independent Office for Police Conduct,shared,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,555,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,300
+b,Independent Office for Police Conduct,union,V03,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,820,967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082,1,300,300
+b,Victorian Ombudsman,default,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,0,20,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,19
+b,Victorian Ombudsman,decision,V04,G.1.0,CONTRARY,UNRESOLVED,0,0,0,1,0,0,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,0
+b,Victorian Ombudsman,roles,V04,G.1.0,CONTRARY,MIXED,0,1,1,1,0,618,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,34
+b,Victorian Ombudsman,frames,V04,G.1.0,CONTRARY,MIXED,0,1,1,1,0,1004,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,34
+b,Victorian Ombudsman,named,V04,G.1.0,CONTRARY,UNRESOLVED,0,0,0,1,0,0,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,0
+b,Victorian Ombudsman,shared,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,441,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,34
+b,Victorian Ombudsman,union,V04,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,441,f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089,1,34,34
+b,US Department of Justice Office of the Inspector General,default,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,158,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,157
+b,US Department of Justice Office of the Inspector General,decision,V05,G.1.0,EXPLICIT,CONTRARY,0,1,1,1,0,897,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,0
+b,US Department of Justice Office of the Inspector General,roles,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,1086,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,501
+b,US Department of Justice Office of the Inspector General,frames,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,384,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,302
+b,US Department of Justice Office of the Inspector General,named,V05,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,0
+b,US Department of Justice Office of the Inspector General,shared,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,384,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,302
+b,US Department of Justice Office of the Inspector General,union,V05,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,1086,71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd,1,501,501
+b,Alberta Ombudsman,default,V06,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,254,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,decision,V06,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,416,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,roles,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,frames,V06,G.1.0,UNRESOLVED,CONTRARY,0,1,1,0,0,162,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,named,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,shared,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Alberta Ombudsman,union,V06,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471,1,0,0
+b,Professional Standards Authority for Health and Social Care,default,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,481,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Professional Standards Authority for Health and Social Care,decision,V07,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,0
+b,Professional Standards Authority for Health and Social Care,roles,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,440,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Professional Standards Authority for Health and Social Care,frames,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Professional Standards Authority for Health and Social Care,named,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Professional Standards Authority for Health and Social Care,shared,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Professional Standards Authority for Health and Social Care,union,V07,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,1,516,c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770,1,103,103
+b,Inspector-General of Intelligence and Security,default,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,137,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,decision,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,roles,V08,G.1.0,CONTRARY,MIXED,0,1,1,1,0,1524,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,frames,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,named,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,shared,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,Inspector-General of Intelligence and Security,union,V08,G.1.0,CONTRARY,CONTRARY,1,0,1,1,1,762,4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b,1,136,136
+b,GOV.UK / Ofqual,default,V09,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,0
+b,GOV.UK / Ofqual,decision,V09,G.1.0,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,0
+b,GOV.UK / Ofqual,roles,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,394
+b,GOV.UK / Ofqual,frames,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,394
+b,GOV.UK / Ofqual,named,V09,G.1.0,EXPLICIT,MIXED,0,1,1,1,0,771,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,283
+b,GOV.UK / Ofqual,shared,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,394
+b,GOV.UK / Ofqual,union,V09,G.1.0,EXPLICIT,EXPLICIT,1,0,1,1,0,858,80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af,1,456,394
+b,Victorian Ombudsman,default,V10,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,decision,V10,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,roles,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,872,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,frames,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,961,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,named,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1063,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,shared,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1041,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Victorian Ombudsman,union,V10,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,1063,ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f,1,0,0
+b,Financial Ombudsman Service,default,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,decision,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,roles,V11,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,728,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,frames,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,named,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,shared,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Financial Ombudsman Service,union,V11,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14,1,0,0
+b,Australian Communications and Media Authority,default,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,decision,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,roles,V12,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,574,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,frames,V12,G.1.0,UNRESOLVED,EXPLICIT,0,1,1,0,0,842,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,named,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,shared,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Australian Communications and Media Authority,union,V12,G.1.0,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2,1,0,0
+b,Financial Ombudsman Service,default,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,206,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,149
+b,Financial Ombudsman Service,decision,V13,G.1.1,CONTRARY,EXPLICIT,0,1,1,1,0,150,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,0
+b,Financial Ombudsman Service,roles,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,150,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,149
+b,Financial Ombudsman Service,frames,V13,G.1.1,CONTRARY,UNRESOLVED,0,0,0,1,0,0,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,0
+b,Financial Ombudsman Service,named,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,380,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,149
+b,Financial Ombudsman Service,shared,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,207,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,149
+b,Financial Ombudsman Service,union,V13,G.1.1,CONTRARY,CONTRARY,1,0,1,1,1,380,6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7,1,149,149
+b,Broadcasting Standards Authority,default,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,0,100,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,100
+b,Broadcasting Standards Authority,decision,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,476,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,473
+b,Broadcasting Standards Authority,roles,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,0,185,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,184
+b,Broadcasting Standards Authority,frames,V14,G.1.1,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,0
+b,Broadcasting Standards Authority,named,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,617,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,473
+b,Broadcasting Standards Authority,shared,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,476,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,473
+b,Broadcasting Standards Authority,union,V14,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,617,c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9,1,473,473
+b,Inspector-General of Intelligence and Security,default,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,322,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,131
+b,Inspector-General of Intelligence and Security,decision,V15,G.1.1,MIXED,MIXED,1,0,1,1,0,936,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,622
+b,Inspector-General of Intelligence and Security,roles,V15,G.1.1,MIXED,MIXED,1,0,1,1,0,993,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,517
+b,Inspector-General of Intelligence and Security,frames,V15,G.1.1,MIXED,UNRESOLVED,0,0,0,1,0,0,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,0
+b,Inspector-General of Intelligence and Security,named,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,278,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,0
+b,Inspector-General of Intelligence and Security,shared,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,549,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,356
+b,Inspector-General of Intelligence and Security,union,V15,G.1.1,MIXED,EXPLICIT,0,1,1,1,0,920,16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2,1,714,356
+b,Legal Ombudsman,default,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,132,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,131
+b,Legal Ombudsman,decision,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,133,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,Legal Ombudsman,roles,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,591,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,Legal Ombudsman,frames,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,Legal Ombudsman,named,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,Legal Ombudsman,shared,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,Legal Ombudsman,union,V16,G.1.1,MIXED,CONTRARY,0,1,1,1,0,849,891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e,0,496,132
+b,GOV.UK / Ofqual,default,V17,G.1.1,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,0
+b,GOV.UK / Ofqual,decision,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,GOV.UK / Ofqual,roles,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,530,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,GOV.UK / Ofqual,frames,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,GOV.UK / Ofqual,named,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,583,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,GOV.UK / Ofqual,shared,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,GOV.UK / Ofqual,union,V17,G.1.1,EXPLICIT,EXPLICIT,1,0,1,1,1,724,607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d,1,500,500
+b,Australian Communications and Media Authority,default,V18,G.1.1,UNRESOLVED,EXPLICIT,0,1,1,0,0,118,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,decision,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,roles,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,frames,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,named,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,shared,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Australian Communications and Media Authority,union,V18,G.1.1,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8,1,0,0
+b,Legal Ombudsman,default,V19,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,592,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,128
+b,Legal Ombudsman,decision,V19,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,1628,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,471
+b,Legal Ombudsman,roles,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1674,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,390
+b,Legal Ombudsman,frames,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,471
+b,Legal Ombudsman,named,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,471
+b,Legal Ombudsman,shared,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,471
+b,Legal Ombudsman,union,V19,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,1756,24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a,1,471,471
+b,Inspector-General of Intelligence and Security,default,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,408,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,212
+b,Inspector-General of Intelligence and Security,decision,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,498,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,212
+b,Inspector-General of Intelligence and Security,roles,V20,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,0
+b,Inspector-General of Intelligence and Security,frames,V20,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,0
+b,Inspector-General of Intelligence and Security,named,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,671,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,212
+b,Inspector-General of Intelligence and Security,shared,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,454,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,212
+b,Inspector-General of Intelligence and Security,union,V20,G.1.2,MIXED,MIXED,1,0,1,1,1,715,d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3,1,212,212
+b,Victorian Ombudsman,default,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,180,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,180
+b,Victorian Ombudsman,decision,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,243
+b,Victorian Ombudsman,roles,V21,G.1.2,MIXED,MIXED,1,0,1,1,1,671,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,319
+b,Victorian Ombudsman,frames,V21,G.1.2,MIXED,UNRESOLVED,0,0,0,1,0,0,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,0
+b,Victorian Ombudsman,named,V21,G.1.2,MIXED,MIXED,1,0,1,1,1,732,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,319
+b,Victorian Ombudsman,shared,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,243
+b,Victorian Ombudsman,union,V21,G.1.2,MIXED,EXPLICIT,0,1,1,1,0,244,e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f,1,319,243
+b,Broadcasting Standards Authority,default,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,422,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,174
+b,Broadcasting Standards Authority,decision,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,174
+b,Broadcasting Standards Authority,roles,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,174
+b,Broadcasting Standards Authority,frames,V22,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,607,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,174
+b,Broadcasting Standards Authority,named,V22,G.1.2,EXPLICIT,MIXED,0,1,1,1,0,711,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,277
+b,Broadcasting Standards Authority,shared,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,0,515,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,174
+b,Broadcasting Standards Authority,union,V22,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,619,49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1,1,277,277
+b,Professional Standards Authority for Health and Social Care,default,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,182,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Professional Standards Authority for Health and Social Care,decision,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,456,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Professional Standards Authority for Health and Social Care,roles,V23,G.1.2,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,0
+b,Professional Standards Authority for Health and Social Care,frames,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Professional Standards Authority for Health and Social Care,named,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Professional Standards Authority for Health and Social Care,shared,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Professional Standards Authority for Health and Social Care,union,V23,G.1.2,EXPLICIT,EXPLICIT,1,0,1,1,1,694,ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737,1,76,76
+b,Legal Ombudsman,default,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,decision,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,roles,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,frames,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,named,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,shared,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0
+b,Legal Ombudsman,union,V24,G.1.2,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a,0,0,0

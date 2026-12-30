@@ -1,0 +1,181 @@
+id,pair,component,method,expected,predicted,exact,powers,operations,effects
+P01-scrutiny,A,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P01-scrutiny,A,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P01-scrutiny,A,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P01-scrutiny,A,G.1.0,named,UNRESOLVED,UNRESOLVED,1,,,
+P01-scrutiny,A,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P01-challenge,A,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P01-challenge,A,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,,,
+P01-challenge,A,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P01-challenge,A,G.1.1,named,UNRESOLVED,UNRESOLVED,1,sets_rules oversight_or_enforcement,decision_challenge decision_challenge,neither neither
+P01-challenge,A,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P01-disclosure,A,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P01-disclosure,A,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P01-disclosure,A,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P01-disclosure,A,G.1.2,named,UNRESOLVED,UNRESOLVED,1,sets_rules oversight_or_enforcement,governing_disclosure governing_disclosure,neither neither
+P01-disclosure,A,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P02-scrutiny,D,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P02-scrutiny,D,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P02-scrutiny,D,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P02-scrutiny,D,G.1.0,named,UNRESOLVED,UNRESOLVED,1,,,
+P02-scrutiny,D,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,independent_examination,neither
+P02-challenge,D,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P02-challenge,D,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P02-challenge,D,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P02-challenge,D,G.1.1,named,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P02-challenge,D,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P02-disclosure,D,G.1.2,roles,EXPLICIT,EXPLICIT,1,,,
+P02-disclosure,D,G.1.2,frames,EXPLICIT,EXPLICIT,1,sets_rules,governing_disclosure,available
+P02-disclosure,D,G.1.2,reverse,EXPLICIT,EXPLICIT,1,sets_rules,governing_disclosure,available
+P02-disclosure,D,G.1.2,named,EXPLICIT,EXPLICIT,1,sets_rules,governing_disclosure,available
+P02-disclosure,D,G.1.2,named_reverse,EXPLICIT,EXPLICIT,1,sets_rules,governing_disclosure,available
+P03-scrutiny,F,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P03-scrutiny,F,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P03-scrutiny,F,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P03-scrutiny,F,G.1.0,named,UNRESOLVED,UNRESOLVED,1,decides_cases decides_cases,decision_challenge decision_challenge,available expressly_barred
+P03-scrutiny,F,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases decides_cases,decision_challenge decision_challenge,available expressly_barred
+P03-challenge,F,G.1.1,roles,MIXED,MIXED,1,,,
+P03-challenge,F,G.1.1,frames,MIXED,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P03-challenge,F,G.1.1,reverse,MIXED,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P03-challenge,F,G.1.1,named,MIXED,MIXED,1,decides_cases decides_cases,decision_challenge decision_challenge,available expressly_barred
+P03-challenge,F,G.1.1,named_reverse,MIXED,MIXED,1,decides_cases decides_cases,decision_challenge decision_challenge,available expressly_barred
+P03-disclosure,F,G.1.2,roles,EXPLICIT,EXPLICIT,1,,,
+P03-disclosure,F,G.1.2,frames,EXPLICIT,UNRESOLVED,0,sets_rules sets_rules,decision_challenge decision_challenge,available expressly_barred
+P03-disclosure,F,G.1.2,reverse,EXPLICIT,UNRESOLVED,0,sets_rules sets_rules,decision_challenge decision_challenge,available expressly_barred
+P03-disclosure,F,G.1.2,named,EXPLICIT,EXPLICIT,1,decides_cases decides_cases,governing_disclosure decision_challenge,available expressly_barred
+P03-disclosure,F,G.1.2,named_reverse,EXPLICIT,EXPLICIT,1,decides_cases decides_cases,governing_disclosure decision_challenge,available expressly_barred
+P04-scrutiny,B,G.1.0,roles,CONTRARY,CONTRARY,1,,,
+P04-scrutiny,B,G.1.0,frames,CONTRARY,CONTRARY,1,sets_rules,independent_examination,expressly_barred
+P04-scrutiny,B,G.1.0,reverse,CONTRARY,CONTRARY,1,sets_rules,independent_examination,expressly_barred
+P04-scrutiny,B,G.1.0,named,CONTRARY,CONTRARY,1,decides_cases,independent_examination,expressly_barred
+P04-scrutiny,B,G.1.0,named_reverse,CONTRARY,CONTRARY,1,decides_cases,independent_examination,expressly_barred
+P04-challenge,B,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P04-challenge,B,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,sets_rules,independent_examination,neither
+P04-challenge,B,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,independent_examination,neither
+P04-challenge,B,G.1.1,named,UNRESOLVED,UNRESOLVED,1,decides_cases decides_cases,decision_challenge independent_examination,neither expressly_barred
+P04-challenge,B,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases decides_cases,decision_challenge independent_examination,neither expressly_barred
+P04-disclosure,B,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P04-disclosure,B,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,sets_rules sets_rules,decision_challenge decision_challenge,available neither
+P04-disclosure,B,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,sets_rules sets_rules,decision_challenge decision_challenge,available neither
+P04-disclosure,B,G.1.2,named,UNRESOLVED,EXPLICIT,0,decides_cases decides_cases,governing_disclosure independent_examination,available expressly_barred
+P04-disclosure,B,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,independent_examination,expressly_barred
+P05-scrutiny,E,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P05-scrutiny,E,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P05-scrutiny,E,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P05-scrutiny,E,G.1.0,named,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,available
+P05-scrutiny,E,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,available
+P05-challenge,E,G.1.1,roles,EXPLICIT,EXPLICIT,1,,,
+P05-challenge,E,G.1.1,frames,EXPLICIT,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P05-challenge,E,G.1.1,reverse,EXPLICIT,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P05-challenge,E,G.1.1,named,EXPLICIT,EXPLICIT,1,decides_cases,decision_challenge,available
+P05-challenge,E,G.1.1,named_reverse,EXPLICIT,EXPLICIT,1,decides_cases,decision_challenge,available
+P05-disclosure,E,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P05-disclosure,E,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P05-disclosure,E,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P05-disclosure,E,G.1.2,named,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,available
+P05-disclosure,E,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,available
+P06-scrutiny,C,G.1.0,roles,EXPLICIT,EXPLICIT,1,,,
+P06-scrutiny,C,G.1.0,frames,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P06-scrutiny,C,G.1.0,reverse,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P06-scrutiny,C,G.1.0,named,EXPLICIT,EXPLICIT,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available available
+P06-scrutiny,C,G.1.0,named_reverse,EXPLICIT,EXPLICIT,1,oversight_or_enforcement,independent_examination,available
+P06-challenge,C,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P06-challenge,C,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,,,
+P06-challenge,C,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P06-challenge,C,G.1.1,named,UNRESOLVED,UNRESOLVED,1,decides_cases oversight_or_enforcement,decision_challenge independent_examination,neither available
+P06-challenge,C,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement,independent_examination,available
+P06-disclosure,C,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P06-disclosure,C,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P06-disclosure,C,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P06-disclosure,C,G.1.2,named,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement not_shown,independent_examination independent_examination,available expressly_barred
+P06-disclosure,C,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement not_shown,independent_examination independent_examination,available expressly_barred
+P07-scrutiny,D,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P07-scrutiny,D,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P07-scrutiny,D,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P07-scrutiny,D,G.1.0,named,UNRESOLVED,UNRESOLVED,1,,,
+P07-scrutiny,D,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P07-challenge,D,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P07-challenge,D,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P07-challenge,D,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P07-challenge,D,G.1.1,named,UNRESOLVED,UNRESOLVED,1,sets_rules ordinary_activity,decision_challenge decision_challenge,neither neither
+P07-challenge,D,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,decision_challenge,neither
+P07-disclosure,D,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P07-disclosure,D,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P07-disclosure,D,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P07-disclosure,D,G.1.2,named,UNRESOLVED,UNRESOLVED,1,,,
+P07-disclosure,D,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,ordinary_activity,other,available
+P08-scrutiny,B,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P08-scrutiny,B,G.1.0,frames,UNRESOLVED,CONTRARY,0,sets_rules,independent_examination,expressly_barred
+P08-scrutiny,B,G.1.0,reverse,UNRESOLVED,CONTRARY,0,sets_rules,independent_examination,expressly_barred
+P08-scrutiny,B,G.1.0,named,UNRESOLVED,CONTRARY,0,decides_cases,independent_examination,expressly_barred
+P08-scrutiny,B,G.1.0,named_reverse,UNRESOLVED,CONTRARY,0,sets_rules,independent_examination,expressly_barred
+P08-challenge,B,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P08-challenge,B,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,,,
+P08-challenge,B,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P08-challenge,B,G.1.1,named,UNRESOLVED,UNRESOLVED,1,decides_cases not_shown,decision_challenge independent_examination,neither expressly_barred
+P08-challenge,B,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither
+P08-disclosure,B,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P08-disclosure,B,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P08-disclosure,B,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P08-disclosure,B,G.1.2,named,UNRESOLVED,UNRESOLVED,1,decides_cases not_shown,governing_disclosure independent_examination,neither expressly_barred
+P08-disclosure,B,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases oversight_or_enforcement,governing_disclosure independent_examination,neither expressly_barred
+P09-scrutiny,A,G.1.0,roles,EXPLICIT,EXPLICIT,1,,,
+P09-scrutiny,A,G.1.0,frames,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P09-scrutiny,A,G.1.0,reverse,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P09-scrutiny,A,G.1.0,named,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P09-scrutiny,A,G.1.0,named_reverse,EXPLICIT,EXPLICIT,1,sets_rules,independent_examination,available
+P09-challenge,A,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P09-challenge,A,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,,,
+P09-challenge,A,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P09-challenge,A,G.1.1,named,UNRESOLVED,UNRESOLVED,1,sets_rules not_shown,decision_challenge independent_examination,neither available
+P09-challenge,A,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P09-disclosure,A,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P09-disclosure,A,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P09-disclosure,A,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P09-disclosure,A,G.1.2,named,UNRESOLVED,UNRESOLVED,1,sets_rules oversight_or_enforcement,governing_disclosure governing_disclosure,neither neither
+P09-disclosure,A,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement,independent_examination,available
+P10-scrutiny,F,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P10-scrutiny,F,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P10-scrutiny,F,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P10-scrutiny,F,G.1.0,named,UNRESOLVED,UNRESOLVED,1,,,
+P10-scrutiny,F,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,,,
+P10-challenge,F,G.1.1,roles,EXPLICIT,EXPLICIT,1,,,
+P10-challenge,F,G.1.1,frames,EXPLICIT,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P10-challenge,F,G.1.1,reverse,EXPLICIT,UNRESOLVED,0,sets_rules,governing_disclosure,available
+P10-challenge,F,G.1.1,named,EXPLICIT,EXPLICIT,1,oversight_or_enforcement oversight_or_enforcement,decision_challenge governing_disclosure,available expressly_barred
+P10-challenge,F,G.1.1,named_reverse,EXPLICIT,MIXED,0,decides_cases decides_cases,decision_challenge decision_challenge,available expressly_barred
+P10-disclosure,F,G.1.2,roles,MIXED,MIXED,1,,,
+P10-disclosure,F,G.1.2,frames,MIXED,UNRESOLVED,0,sets_rules sets_rules,decision_challenge decision_challenge,available expressly_barred
+P10-disclosure,F,G.1.2,reverse,MIXED,UNRESOLVED,0,sets_rules sets_rules,decision_challenge decision_challenge,available expressly_barred
+P10-disclosure,F,G.1.2,named,MIXED,MIXED,1,decides_cases decides_cases,governing_disclosure governing_disclosure,available expressly_barred
+P10-disclosure,F,G.1.2,named_reverse,MIXED,MIXED,1,oversight_or_enforcement oversight_or_enforcement,governing_disclosure governing_disclosure,available expressly_barred
+P11-scrutiny,C,G.1.0,roles,MIXED,MIXED,1,,,
+P11-scrutiny,C,G.1.0,frames,MIXED,MIXED,1,sets_rules sets_rules,independent_examination independent_examination,available expressly_barred
+P11-scrutiny,C,G.1.0,reverse,MIXED,MIXED,1,sets_rules sets_rules,independent_examination independent_examination,available expressly_barred
+P11-scrutiny,C,G.1.0,named,MIXED,MIXED,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available expressly_barred
+P11-scrutiny,C,G.1.0,named_reverse,MIXED,MIXED,1,decides_cases decides_cases,independent_examination independent_examination,available expressly_barred
+P11-challenge,C,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P11-challenge,C,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,,,
+P11-challenge,C,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P11-challenge,C,G.1.1,named,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available expressly_barred
+P11-challenge,C,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available expressly_barred
+P11-disclosure,C,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P11-disclosure,C,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P11-disclosure,C,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P11-disclosure,C,G.1.2,named,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available expressly_barred
+P11-disclosure,C,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,oversight_or_enforcement oversight_or_enforcement,independent_examination independent_examination,available expressly_barred
+P12-scrutiny,E,G.1.0,roles,UNRESOLVED,UNRESOLVED,1,,,
+P12-scrutiny,E,G.1.0,frames,UNRESOLVED,UNRESOLVED,1,,,
+P12-scrutiny,E,G.1.0,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P12-scrutiny,E,G.1.0,named,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither
+P12-scrutiny,E,G.1.0,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither
+P12-challenge,E,G.1.1,roles,UNRESOLVED,UNRESOLVED,1,,,
+P12-challenge,E,G.1.1,frames,UNRESOLVED,UNRESOLVED,1,sets_rules,governing_disclosure,neither
+P12-challenge,E,G.1.1,reverse,UNRESOLVED,UNRESOLVED,1,sets_rules,governing_disclosure,neither
+P12-challenge,E,G.1.1,named,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither
+P12-challenge,E,G.1.1,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither
+P12-disclosure,E,G.1.2,roles,UNRESOLVED,UNRESOLVED,1,,,
+P12-disclosure,E,G.1.2,frames,UNRESOLVED,UNRESOLVED,1,,,
+P12-disclosure,E,G.1.2,reverse,UNRESOLVED,UNRESOLVED,1,,,
+P12-disclosure,E,G.1.2,named,UNRESOLVED,UNRESOLVED,1,,,
+P12-disclosure,E,G.1.2,named_reverse,UNRESOLVED,UNRESOLVED,1,decides_cases,decision_challenge,neither

@@ -1,0 +1,239 @@
+reference,subset,method,n,exact,gains,losses,wrong,firm,decisive_correct,target,complete,unresolved_right,unresolved,review,unavailable,chars,disagreements,wrong_flagged,required_chars,matched_chars
+a,all,default,24,17,0,0,4,16,12,17,0,5,8,0,0,4024,22,4,9513,3191
+a,agreed,default,23,16,0,0,4,15,11,16,0,5,8,0,0,3892,22,4,9380,3059
+a,G.1.0,default,12,9,0,0,1,6,5,7,0,4,6,0,0,1362,12,1,4227,837
+a,G.1.1,default,6,3,0,0,2,5,3,5,0,0,1,0,0,878,5,2,1855,570
+a,G.1.2,default,6,5,0,0,1,5,4,5,0,1,1,0,0,1784,5,1,3431,1784
+a,Alberta Ombudsman,default,1,0,0,0,1,1,0,0,0,0,0,0,0,254,1,1,0,0
+a,Australian Communications and Media Authority,default,2,1,0,0,1,1,0,0,0,1,1,0,0,118,2,1,0,0
+a,Broadcasting Standards Authority,default,3,3,0,0,0,2,2,2,0,1,1,0,0,522,3,0,1217,522
+a,Financial Ombudsman Service,default,2,2,0,0,0,1,1,1,0,1,1,0,0,206,2,0,207,206
+a,GOV.UK / Ofqual,default,2,0,0,0,0,0,0,2,0,0,2,0,0,0,2,0,1635,0
+a,Independent Office for Police Conduct,default,1,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,411,0
+a,Inspector-General of Intelligence and Security,default,3,2,0,0,1,3,2,3,0,0,0,0,0,867,3,1,1955,677
+a,Legal Ombudsman,default,3,3,0,0,0,2,2,2,0,1,1,0,0,724,1,0,1261,724
+a,Office of the Ombudsman New Zealand,default,1,1,0,0,0,1,1,1,0,0,0,0,0,312,1,0,970,312
+a,Professional Standards Authority for Health and Social Care,default,2,2,0,0,0,2,2,2,0,0,0,0,0,663,2,0,797,392
+a,US Department of Justice Office of the Inspector General,default,1,1,0,0,0,1,1,1,0,0,0,0,0,158,1,0,677,158
+a,Victorian Ombudsman,default,3,2,0,0,1,2,1,2,0,1,1,0,0,200,3,1,383,200
+a,all,decision,24,16,4,5,5,15,10,17,5,6,9,0,0,8873,22,5,9513,5642
+a,agreed,decision,23,15,4,5,5,14,9,16,4,6,9,0,0,8740,22,5,9380,5509
+a,G.1.0,decision,12,6,1,4,3,5,2,7,1,4,7,0,0,3113,12,3,4227,1528
+a,G.1.1,decision,6,5,3,1,1,5,4,5,3,1,1,0,0,2419,5,1,1855,1491
+a,G.1.2,decision,6,5,0,0,1,5,4,5,1,1,1,0,0,3341,5,1,3431,2623
+a,Alberta Ombudsman,decision,1,0,0,0,1,1,0,0,0,0,0,0,0,416,1,1,0,0
+a,Australian Communications and Media Authority,decision,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+a,Broadcasting Standards Authority,decision,3,3,0,0,0,2,2,2,1,1,1,0,0,991,3,0,1217,745
+a,Financial Ombudsman Service,decision,2,1,0,1,1,1,0,1,0,1,1,0,0,150,2,1,207,0
+a,GOV.UK / Ofqual,decision,2,1,1,0,0,1,1,2,1,0,1,0,0,724,2,0,1635,501
+a,Independent Office for Police Conduct,decision,1,1,1,0,0,1,1,1,0,0,0,0,0,400,1,0,411,257
+a,Inspector-General of Intelligence and Security,decision,3,3,1,0,0,3,3,3,2,0,0,0,0,2196,3,0,1955,1798
+a,Legal Ombudsman,decision,3,3,0,0,0,2,2,2,1,1,1,0,0,1761,1,0,1261,1132
+a,Office of the Ombudsman New Zealand,decision,1,0,0,1,1,1,0,1,0,0,0,0,0,638,1,1,970,509
+a,Professional Standards Authority for Health and Social Care,decision,2,1,0,1,0,1,1,2,0,0,1,0,0,456,2,0,797,456
+a,US Department of Justice Office of the Inspector General,decision,1,0,0,1,1,1,0,1,0,0,0,0,0,897,1,1,677,0
+a,Victorian Ombudsman,decision,3,1,0,1,1,1,0,2,0,1,2,0,0,244,3,1,383,244
+a,all,roles,24,15,7,9,7,19,12,17,5,3,5,0,0,14390,22,7,9513,6869
+a,agreed,roles,23,14,7,9,7,18,11,16,4,3,5,0,0,13799,22,7,9380,6736
+a,G.1.0,roles,12,6,3,6,6,11,5,7,2,1,1,0,0,9081,12,6,4227,3626
+a,G.1.1,roles,6,6,3,0,0,5,5,5,2,1,1,0,0,2449,5,0,1855,1490
+a,G.1.2,roles,6,3,1,3,1,3,2,5,1,1,3,0,0,2860,5,1,3431,1753
+a,Alberta Ombudsman,roles,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+a,Australian Communications and Media Authority,roles,2,1,1,1,1,1,0,0,0,1,1,0,0,574,2,1,0,0
+a,Broadcasting Standards Authority,roles,3,2,0,1,1,3,2,2,0,0,0,0,0,1292,3,1,1217,700
+a,Financial Ombudsman Service,roles,2,1,0,1,1,2,1,1,0,0,0,0,0,878,2,1,207,150
+a,GOV.UK / Ofqual,roles,2,2,2,0,0,2,2,2,1,0,0,0,0,1388,2,0,1635,1315
+a,Independent Office for Police Conduct,roles,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,411,411
+a,Inspector-General of Intelligence and Security,roles,3,1,1,2,1,2,1,3,0,0,1,0,0,2517,3,1,1955,1283
+a,Legal Ombudsman,roles,3,2,0,1,1,2,1,2,1,1,1,0,0,2265,1,1,1261,1050
+a,Office of the Ombudsman New Zealand,roles,1,1,0,0,0,1,1,1,0,0,0,0,0,1234,1,0,970,861
+a,Professional Standards Authority for Health and Social Care,roles,2,1,0,1,0,1,1,2,1,0,1,0,0,440,2,0,797,211
+a,US Department of Justice Office of the Inspector General,roles,1,1,0,0,0,1,1,1,0,0,0,0,0,1086,1,0,677,505
+a,Victorian Ombudsman,roles,3,1,1,2,2,3,1,2,1,0,0,0,0,2161,3,2,383,383
+a,all,frames,24,13,4,8,6,15,9,17,6,4,9,0,0,12311,22,6,9513,6159
+a,agreed,frames,23,12,4,8,6,14,8,16,5,4,9,0,0,11462,22,6,9380,6026
+a,G.1.0,frames,12,8,2,3,4,10,6,7,3,2,2,0,0,7681,12,4,4227,3425
+a,G.1.1,frames,6,3,2,2,0,2,2,5,2,1,4,0,0,1573,5,0,1855,634
+a,G.1.2,frames,6,2,0,3,2,3,1,5,1,1,3,0,0,3057,5,2,3431,2100
+a,Alberta Ombudsman,frames,1,0,0,0,1,1,0,0,0,0,0,0,0,162,1,1,0,0
+a,Australian Communications and Media Authority,frames,2,1,1,1,1,1,0,0,0,1,1,0,0,842,2,1,0,0
+a,Broadcasting Standards Authority,frames,3,1,0,2,1,1,0,2,0,1,2,0,0,607,3,1,1217,515
+a,Financial Ombudsman Service,frames,2,1,0,1,0,0,0,1,0,1,2,0,0,0,2,0,207,0
+a,GOV.UK / Ofqual,frames,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,1635,1315
+a,Independent Office for Police Conduct,frames,1,1,1,0,0,1,1,1,1,0,0,0,0,820,1,0,411,411
+a,Inspector-General of Intelligence and Security,frames,3,1,0,1,0,1,1,3,1,0,2,0,0,762,3,0,1955,762
+a,Legal Ombudsman,frames,3,2,0,1,1,2,1,2,1,1,1,0,0,2605,1,1,1261,1132
+a,Office of the Ombudsman New Zealand,frames,1,1,0,0,0,1,1,1,0,0,0,0,0,1372,1,0,970,861
+a,Professional Standards Authority for Health and Social Care,frames,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,797,797
+a,US Department of Justice Office of the Inspector General,frames,1,1,0,0,0,1,1,1,0,0,0,0,0,384,1,0,677,304
+a,Victorian Ombudsman,frames,3,0,0,2,2,2,0,2,0,0,1,0,0,1965,3,2,383,62
+a,all,named,24,17,5,5,5,16,11,17,10,6,8,0,0,11859,22,5,9513,6951
+a,agreed,named,23,16,5,5,5,15,10,16,9,6,8,0,0,11010,22,5,9380,6818
+a,G.1.0,named,12,8,2,3,2,6,4,7,3,4,6,0,0,4588,12,2,4227,2946
+a,G.1.1,named,6,5,2,0,1,5,4,5,4,1,1,0,0,2707,5,1,1855,1071
+a,G.1.2,named,6,4,1,2,2,5,3,5,3,1,1,0,0,4564,5,2,3431,2934
+a,Alberta Ombudsman,named,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+a,Australian Communications and Media Authority,named,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+a,Broadcasting Standards Authority,named,3,2,0,1,1,2,1,2,1,1,1,0,0,1328,3,1,1217,849
+a,Financial Ombudsman Service,named,2,2,0,0,0,1,1,1,1,1,1,0,0,380,2,0,207,207
+a,GOV.UK / Ofqual,named,2,1,1,0,1,2,1,2,1,0,0,0,0,1354,2,1,1635,1202
+a,Independent Office for Police Conduct,named,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,411,411
+a,Inspector-General of Intelligence and Security,named,3,2,0,0,1,3,2,3,2,0,0,0,0,1711,3,1,1955,1171
+a,Legal Ombudsman,named,3,2,0,1,1,2,1,2,1,1,1,0,0,2605,1,1,1261,1132
+a,Office of the Ombudsman New Zealand,named,1,1,0,0,0,1,1,1,0,0,0,0,0,921,1,0,970,861
+a,Professional Standards Authority for Health and Social Care,named,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,797,797
+a,US Department of Justice Office of the Inspector General,named,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,677,0
+a,Victorian Ombudsman,named,3,1,1,2,1,2,1,2,1,0,1,0,0,1795,3,1,383,321
+a,all,shared,24,20,5,2,4,18,14,17,10,6,6,0,0,12125,22,4,9513,7608
+a,agreed,shared,23,19,5,2,4,17,13,16,9,6,6,0,0,11276,22,4,9380,7475
+a,G.1.0,shared,12,11,3,1,1,8,7,7,4,4,4,0,0,5657,12,1,4227,3425
+a,G.1.1,shared,6,5,2,0,1,5,4,5,4,1,1,0,0,2805,5,1,1855,1430
+a,G.1.2,shared,6,4,0,1,2,5,3,5,2,1,1,0,0,3663,5,2,3431,2753
+a,Alberta Ombudsman,shared,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+a,Australian Communications and Media Authority,shared,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+a,Broadcasting Standards Authority,shared,3,3,0,0,0,2,2,2,1,1,1,0,0,991,3,0,1217,745
+a,Financial Ombudsman Service,shared,2,2,0,0,0,1,1,1,1,1,1,0,0,207,2,0,207,207
+a,GOV.UK / Ofqual,shared,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,1635,1315
+a,Independent Office for Police Conduct,shared,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,411,411
+a,Inspector-General of Intelligence and Security,shared,3,2,0,0,1,3,2,3,2,0,0,0,0,1765,3,1,1955,1530
+a,Legal Ombudsman,shared,3,2,0,1,1,2,1,2,1,1,1,0,0,2605,1,1,1261,1132
+a,Office of the Ombudsman New Zealand,shared,1,1,0,0,0,1,1,1,0,0,0,0,0,1100,1,0,970,861
+a,Professional Standards Authority for Health and Social Care,shared,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,797,797
+a,US Department of Justice Office of the Inspector General,shared,1,1,0,0,0,1,1,1,0,0,0,0,0,384,1,0,677,304
+a,Victorian Ombudsman,shared,3,1,0,1,2,3,1,2,1,0,0,0,0,1726,3,2,383,306
+a,all,union,24,20,5,2,4,18,14,17,10,6,6,0,0,14570,22,4,9513,7913
+a,agreed,union,23,19,5,2,4,17,13,16,9,6,6,0,0,13721,22,4,9380,7780
+a,G.1.0,union,12,11,3,1,1,8,7,7,4,4,4,0,0,7052,12,1,4227,3626
+a,G.1.1,union,6,5,2,0,1,5,4,5,4,1,1,0,0,3490,5,1,1855,1430
+a,G.1.2,union,6,4,0,1,2,5,3,5,2,1,1,0,0,4028,5,2,3431,2857
+a,Alberta Ombudsman,union,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+a,Australian Communications and Media Authority,union,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+a,Broadcasting Standards Authority,union,3,3,0,0,0,2,2,2,1,1,1,0,0,1236,3,0,1217,849
+a,Financial Ombudsman Service,union,2,2,0,0,0,1,1,1,1,1,1,0,0,380,2,0,207,207
+a,GOV.UK / Ofqual,union,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,1635,1315
+a,Independent Office for Police Conduct,union,1,1,1,0,0,1,1,1,1,0,0,0,0,820,1,0,411,411
+a,Inspector-General of Intelligence and Security,union,3,2,0,0,1,3,2,3,2,0,0,0,0,2397,3,1,1955,1530
+a,Legal Ombudsman,union,3,2,0,1,1,2,1,2,1,1,1,0,0,2605,1,1,1261,1132
+a,Office of the Ombudsman New Zealand,union,1,1,0,0,0,1,1,1,0,0,0,0,0,1506,1,0,970,861
+a,Professional Standards Authority for Health and Social Care,union,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,797,797
+a,US Department of Justice Office of the Inspector General,union,1,1,0,0,0,1,1,1,0,0,0,0,0,1086,1,0,677,505
+a,Victorian Ombudsman,union,3,1,0,1,2,3,1,2,1,0,0,0,0,1748,3,2,383,306
+b,all,default,24,16,0,0,5,16,11,17,5,5,8,0,0,4024,22,4,5750,1975
+b,agreed,default,23,16,0,0,4,15,11,16,5,5,8,0,0,3892,22,4,5254,1844
+b,G.1.0,default,12,9,0,0,1,6,5,7,2,4,6,0,0,1362,12,1,2063,694
+b,G.1.1,default,6,2,0,0,3,5,2,5,1,0,1,0,0,878,5,2,2332,511
+b,G.1.2,default,6,5,0,0,1,5,4,5,2,1,1,0,0,1784,5,1,1355,770
+b,Alberta Ombudsman,default,1,0,0,0,1,1,0,0,0,0,0,0,0,254,1,1,0,0
+b,Australian Communications and Media Authority,default,2,1,0,0,1,1,0,0,0,1,1,0,0,118,2,1,0,0
+b,Broadcasting Standards Authority,default,3,3,0,0,0,2,2,2,0,1,1,0,0,522,3,0,750,274
+b,Financial Ombudsman Service,default,2,2,0,0,0,1,1,1,1,1,1,0,0,206,2,0,149,149
+b,GOV.UK / Ofqual,default,2,0,0,0,0,0,0,2,0,0,2,0,0,0,2,0,956,0
+b,Independent Office for Police Conduct,default,1,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,300,0
+b,Inspector-General of Intelligence and Security,default,3,2,0,0,1,3,2,3,2,0,0,0,0,867,3,1,1062,479
+b,Legal Ombudsman,default,3,2,0,0,1,2,1,2,0,1,1,0,0,724,1,0,967,259
+b,Office of the Ombudsman New Zealand,default,1,1,0,0,0,1,1,1,0,0,0,0,0,312,1,0,533,279
+b,Professional Standards Authority for Health and Social Care,default,2,2,0,0,0,2,2,2,2,0,0,0,0,663,2,0,179,179
+b,US Department of Justice Office of the Inspector General,default,1,1,0,0,0,1,1,1,0,0,0,0,0,158,1,0,501,157
+b,Victorian Ombudsman,default,3,2,0,0,1,2,1,2,0,1,1,0,0,200,3,1,353,199
+b,all,decision,24,15,4,5,6,15,9,17,6,6,9,0,0,8873,22,5,5750,3587
+b,agreed,decision,23,15,4,5,5,14,9,16,6,6,9,0,0,8740,22,5,5254,3455
+b,G.1.0,decision,12,6,1,4,3,5,2,7,1,4,7,0,0,3113,12,3,2063,684
+b,G.1.1,decision,6,4,3,1,2,5,3,5,2,1,1,0,0,2419,5,1,2332,1727
+b,G.1.2,decision,6,5,0,0,1,5,4,5,3,1,1,0,0,3341,5,1,1355,1176
+b,Alberta Ombudsman,decision,1,0,0,0,1,1,0,0,0,0,0,0,0,416,1,1,0,0
+b,Australian Communications and Media Authority,decision,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+b,Broadcasting Standards Authority,decision,3,3,0,0,0,2,2,2,1,1,1,0,0,991,3,0,750,647
+b,Financial Ombudsman Service,decision,2,1,0,1,1,1,0,1,0,1,1,0,0,150,2,1,149,0
+b,GOV.UK / Ofqual,decision,2,1,1,0,0,1,1,2,1,0,1,0,0,724,2,0,956,500
+b,Independent Office for Police Conduct,decision,1,1,1,0,0,1,1,1,0,0,0,0,0,400,1,0,300,218
+b,Inspector-General of Intelligence and Security,decision,3,3,1,0,0,3,3,3,2,0,0,0,0,2196,3,0,1062,970
+b,Legal Ombudsman,decision,3,2,0,0,1,2,1,2,1,1,1,0,0,1761,1,0,967,603
+b,Office of the Ombudsman New Zealand,decision,1,0,0,1,1,1,0,1,0,0,0,0,0,638,1,1,533,330
+b,Professional Standards Authority for Health and Social Care,decision,2,1,0,1,0,1,1,2,1,0,1,0,0,456,2,0,179,76
+b,US Department of Justice Office of the Inspector General,decision,1,0,0,1,1,1,0,1,0,0,0,0,0,897,1,1,501,0
+b,Victorian Ombudsman,decision,3,1,0,1,1,1,0,2,0,1,2,0,0,244,3,1,353,243
+b,all,roles,24,14,7,9,8,19,11,17,7,3,5,0,0,14390,22,7,5750,4366
+b,agreed,roles,23,14,7,9,7,18,11,16,7,3,5,0,0,13799,22,7,5254,4234
+b,G.1.0,roles,12,6,3,6,6,11,5,7,4,1,1,0,0,9081,12,6,2063,2001
+b,G.1.1,roles,6,5,3,0,1,5,4,5,2,1,1,0,0,2449,5,0,2332,1482
+b,G.1.2,roles,6,3,1,3,1,3,2,5,1,1,3,0,0,2860,5,1,1355,883
+b,Alberta Ombudsman,roles,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+b,Australian Communications and Media Authority,roles,2,1,1,1,1,1,0,0,0,1,1,0,0,574,2,1,0,0
+b,Broadcasting Standards Authority,roles,3,2,0,1,1,3,2,2,0,0,0,0,0,1292,3,1,750,358
+b,Financial Ombudsman Service,roles,2,1,0,1,1,2,1,1,1,0,0,0,0,878,2,1,149,149
+b,GOV.UK / Ofqual,roles,2,2,2,0,0,2,2,2,1,0,0,0,0,1388,2,0,956,894
+b,Independent Office for Police Conduct,roles,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,300,300
+b,Inspector-General of Intelligence and Security,roles,3,1,1,2,1,2,1,3,0,0,1,0,0,2517,3,1,1062,653
+b,Legal Ombudsman,roles,3,1,0,1,2,2,0,2,0,1,1,0,0,2265,1,1,967,522
+b,Office of the Ombudsman New Zealand,roles,1,1,0,0,0,1,1,1,1,0,0,0,0,1234,1,0,533,533
+b,Professional Standards Authority for Health and Social Care,roles,2,1,0,1,0,1,1,2,1,0,1,0,0,440,2,0,179,103
+b,US Department of Justice Office of the Inspector General,roles,1,1,0,0,0,1,1,1,1,0,0,0,0,1086,1,0,501,501
+b,Victorian Ombudsman,roles,3,1,1,2,2,3,1,2,1,0,0,0,0,2161,3,2,353,353
+b,all,frames,24,12,4,8,7,15,8,17,6,4,9,0,0,12311,22,6,5750,3155
+b,agreed,frames,23,12,4,8,6,14,8,16,6,4,9,0,0,11462,22,6,5254,3023
+b,G.1.0,frames,12,8,2,3,4,10,6,7,4,2,2,0,0,7681,12,4,2063,1802
+b,G.1.1,frames,6,2,2,2,1,2,1,5,1,1,4,0,0,1573,5,0,2332,632
+b,G.1.2,frames,6,2,0,3,2,3,1,5,1,1,3,0,0,3057,5,2,1355,721
+b,Alberta Ombudsman,frames,1,0,0,0,1,1,0,0,0,0,0,0,0,162,1,1,0,0
+b,Australian Communications and Media Authority,frames,2,1,1,1,1,1,0,0,0,1,1,0,0,842,2,1,0,0
+b,Broadcasting Standards Authority,frames,3,1,0,2,1,1,0,2,0,1,2,0,0,607,3,1,750,174
+b,Financial Ombudsman Service,frames,2,1,0,1,0,0,0,1,0,1,2,0,0,0,2,0,149,0
+b,GOV.UK / Ofqual,frames,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,956,894
+b,Independent Office for Police Conduct,frames,1,1,1,0,0,1,1,1,1,0,0,0,0,820,1,0,300,300
+b,Inspector-General of Intelligence and Security,frames,3,1,0,1,0,1,1,3,1,0,2,0,0,762,3,0,1062,136
+b,Legal Ombudsman,frames,3,1,0,1,2,2,0,2,0,1,1,0,0,2605,1,1,967,603
+b,Office of the Ombudsman New Zealand,frames,1,1,0,0,0,1,1,1,1,0,0,0,0,1372,1,0,533,533
+b,Professional Standards Authority for Health and Social Care,frames,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,179,179
+b,US Department of Justice Office of the Inspector General,frames,1,1,0,0,0,1,1,1,0,0,0,0,0,384,1,0,501,302
+b,Victorian Ombudsman,frames,3,0,0,2,2,2,0,2,0,0,1,0,0,1965,3,2,353,34
+b,all,named,24,16,5,5,6,16,10,17,10,6,8,0,0,11859,22,5,5750,3964
+b,agreed,named,23,16,5,5,5,15,10,16,10,6,8,0,0,11010,22,5,5254,3832
+b,G.1.0,named,12,8,2,3,2,6,4,7,4,4,6,0,0,4588,12,2,2063,1355
+b,G.1.1,named,6,4,2,0,2,5,3,5,3,1,1,0,0,2707,5,1,2332,1254
+b,G.1.2,named,6,4,1,2,2,5,3,5,3,1,1,0,0,4564,5,2,1355,1355
+b,Alberta Ombudsman,named,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+b,Australian Communications and Media Authority,named,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+b,Broadcasting Standards Authority,named,3,2,0,1,1,2,1,2,1,1,1,0,0,1328,3,1,750,750
+b,Financial Ombudsman Service,named,2,2,0,0,0,1,1,1,1,1,1,0,0,380,2,0,149,149
+b,GOV.UK / Ofqual,named,2,1,1,0,1,2,1,2,1,0,0,0,0,1354,2,1,956,783
+b,Independent Office for Police Conduct,named,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,300,300
+b,Inspector-General of Intelligence and Security,named,3,2,0,0,1,3,2,3,2,0,0,0,0,1711,3,1,1062,348
+b,Legal Ombudsman,named,3,1,0,1,2,2,0,2,0,1,1,0,0,2605,1,1,967,603
+b,Office of the Ombudsman New Zealand,named,1,1,0,0,0,1,1,1,1,0,0,0,0,921,1,0,533,533
+b,Professional Standards Authority for Health and Social Care,named,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,179,179
+b,US Department of Justice Office of the Inspector General,named,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,501,0
+b,Victorian Ombudsman,named,3,1,1,2,1,2,1,2,1,0,1,0,0,1795,3,1,353,319
+b,all,shared,24,19,5,2,5,18,13,17,10,6,6,0,0,12125,22,4,5750,4588
+b,agreed,shared,23,19,5,2,4,17,13,16,10,6,6,0,0,11276,22,4,5254,4456
+b,G.1.0,shared,12,11,3,1,1,8,7,7,5,4,4,0,0,5657,12,1,2063,1802
+b,G.1.1,shared,6,4,2,0,2,5,3,5,3,1,1,0,0,2805,5,1,2332,1610
+b,G.1.2,shared,6,4,0,1,2,5,3,5,2,1,1,0,0,3663,5,2,1355,1176
+b,Alberta Ombudsman,shared,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+b,Australian Communications and Media Authority,shared,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+b,Broadcasting Standards Authority,shared,3,3,0,0,0,2,2,2,1,1,1,0,0,991,3,0,750,647
+b,Financial Ombudsman Service,shared,2,2,0,0,0,1,1,1,1,1,1,0,0,207,2,0,149,149
+b,GOV.UK / Ofqual,shared,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,956,894
+b,Independent Office for Police Conduct,shared,1,1,1,0,0,1,1,1,1,0,0,0,0,555,1,0,300,300
+b,Inspector-General of Intelligence and Security,shared,3,2,0,0,1,3,2,3,2,0,0,0,0,1765,3,1,1062,704
+b,Legal Ombudsman,shared,3,1,0,1,2,2,0,2,0,1,1,0,0,2605,1,1,967,603
+b,Office of the Ombudsman New Zealand,shared,1,1,0,0,0,1,1,1,1,0,0,0,0,1100,1,0,533,533
+b,Professional Standards Authority for Health and Social Care,shared,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,179,179
+b,US Department of Justice Office of the Inspector General,shared,1,1,0,0,0,1,1,1,0,0,0,0,0,384,1,0,501,302
+b,Victorian Ombudsman,shared,3,1,0,1,2,3,1,2,1,0,0,0,0,1726,3,2,353,277
+b,all,union,24,19,5,2,5,18,13,17,12,6,6,0,0,14570,22,4,5750,4890
+b,agreed,union,23,19,5,2,4,17,13,16,12,6,6,0,0,13721,22,4,5254,4758
+b,G.1.0,union,12,11,3,1,1,8,7,7,6,4,4,0,0,7052,12,1,2063,2001
+b,G.1.1,union,6,4,2,0,2,5,3,5,3,1,1,0,0,3490,5,1,2332,1610
+b,G.1.2,union,6,4,0,1,2,5,3,5,3,1,1,0,0,4028,5,2,1355,1279
+b,Alberta Ombudsman,union,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0
+b,Australian Communications and Media Authority,union,2,2,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,0
+b,Broadcasting Standards Authority,union,3,3,0,0,0,2,2,2,2,1,1,0,0,1236,3,0,750,750
+b,Financial Ombudsman Service,union,2,2,0,0,0,1,1,1,1,1,1,0,0,380,2,0,149,149
+b,GOV.UK / Ofqual,union,2,2,2,0,0,2,2,2,1,0,0,0,0,1582,2,0,956,894
+b,Independent Office for Police Conduct,union,1,1,1,0,0,1,1,1,1,0,0,0,0,820,1,0,300,300
+b,Inspector-General of Intelligence and Security,union,3,2,0,0,1,3,2,3,2,0,0,0,0,2397,3,1,1062,704
+b,Legal Ombudsman,union,3,1,0,1,2,2,0,2,0,1,1,0,0,2605,1,1,967,603
+b,Office of the Ombudsman New Zealand,union,1,1,0,0,0,1,1,1,1,0,0,0,0,1506,1,0,533,533
+b,Professional Standards Authority for Health and Social Care,union,2,2,0,0,0,2,2,2,2,0,0,0,0,1210,2,0,179,179
+b,US Department of Justice Office of the Inspector General,union,1,1,0,0,0,1,1,1,1,0,0,0,0,1086,1,0,501,501
+b,Victorian Ombudsman,union,3,1,0,1,2,3,1,2,1,0,0,0,0,1748,3,2,353,277
