@@ -53,9 +53,11 @@ merged, so start new work from main.
 
 **What runs on the PC**
 
-- Model: standard Swift Qwen4 35B A3B NVFP4 through Basalt 0.11.0, pinned in
+- Model: standard Swift Qwen4 35B A3B NVFP4 through Basalt 0.12.0, pinned in
   `scripts/laif_swift_backend.py`. It starts on demand and stops when the command
   exits. Nothing should hold PC resources while LAIF is idle.
+  [Paired check against 0.11.0](../research/basalt-012-20261230/README.md): 225/248 against 227/248 on disclosed rows.
+  Results before 30 December 2026 used 0.11.0.
 - The old 27B, the previous 35B GGUF and Ollama are retired. Do not follow older
   instructions that start them. Saved readings from them still replay offline.
 - Default for new Swift readings: `checked-linked-operations`.
@@ -330,6 +332,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+30 December 2026 · Claude (PC session, by owner instruction) · claude/basalt-012-20261230. Moves the PC reader from Basalt 0.11.0 to 0.12.0. [Paired check](../research/basalt-012-20261230/README.md) on 248 disclosed rows: 225 against 227 correct, 14/181 against 15/185 wrong firm, ten labels changed. Saved 0.11.0 readings still open. No reader, scorer, threshold, Site or sealed-round change. Codex keeps the lead. Freeze the engine with the reader before qualification. Not done: the private Site companion on the PC still uses 0.11.0, so keep that folder.
 
 30 December · Codex · codex/scope-follow. [Power and scope](../research/scope-follow/README.md). Five local methods and a directional combination tested. Better citation coverage did not satisfy qualification. The PC comparison is optional research, the Site and default are unchanged. W04 and W08 remain open.
 

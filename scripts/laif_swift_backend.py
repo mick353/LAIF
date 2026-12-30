@@ -12,8 +12,8 @@ else:  # Standalone private Site companion.
     import laif_model_backend as mb
 
 WEIGHTS = Path(r"B:\models\swift-qwen4-35b-a3b\basalt\Swift-Qwen4-35B-A3B-NVFP4.basalt")
-ENGINE = Path(r"B:\basalt\basalt-v0.11.0-windows-x64\bin\basalt.exe")
-ENGINE_PIN = "f9607dbf2e8f905bdaba8405bfe109c1b00009e17519738dc77a17f850c22fb6"
+ENGINE = Path(r"B:\basalt\basalt-v0.12.0-windows-x64\bin\basalt.exe")
+ENGINE_PIN = "71fd53d5ac831b597d670aa6fe91fd0760f8335c639d7f27a5afc88a16fcd844"
 CONTEXT = 16384
 
 
@@ -104,7 +104,7 @@ class SwiftBackend(mb.LocalServerBackend):
         models = self._call("GET", "/models").get("data", [])
         if [entry.get("id") for entry in models] != [self.model]:
             raise mb.BackendError("Managed Swift alias mismatch.")
-        ident = dict(backend=self.kind, runtime="Basalt", version="Basalt 0.11.0", engine_sha256=ENGINE_PIN, model=self.model,
+        ident = dict(backend=self.kind, runtime="Basalt", version="Basalt 0.12.0", engine_sha256=ENGINE_PIN, model=self.model,
                      model_digest=self.weights_sha256, location="local", context_length=CONTEXT,
                      identity_basis="managed Basalt file SHA-256",
                      options=dict(self.options, local_thinking=self.effort, reasoning_budget=1536,

@@ -110,8 +110,12 @@ class ModelBackendTests(unittest.TestCase):
         scope.validate_identity(ident)
         with self.assertRaises(ValueError):
             scope.validate_identity(dict(ident, model_digest=legacy.weights_sha256))
-        for protocol, digest in scope.PRE_SWIFT.items():
-            scope.verify_fingerprint(protocol, digest)
+        for history in (scope.PRE_SWIFT, scope.BASALT_011):
+            for protocol, digest in history.items():
+                scope.verify_fingerprint(protocol, digest)
+        self.assertEqual(set(scope.BASALT_011), set(scope.PROFILES.values()))
+        with self.assertRaises(ValueError):
+            scope.verify_fingerprint(scope.PROTOCOL, "0"*64)
 
     def test_local_server_reading_is_grounded(self):
         server = self.server()
