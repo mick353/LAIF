@@ -125,8 +125,20 @@ def default_profile(args):
     return "standard"
 
 
+# Readings captured with Basalt 0.11.0. Replayable, not evidence that the engines read alike.
+BASALT_011 = {'checked-scope-review-v1': '23045a26b3e5eb0ed6e7ef2244b95261f39fde18f1ceceaa5f67da62164dba5e',
+             'checked-source-facts-v1': '9baebb066add93a0fd3708dcf3554e72443da07b8725118f1cc1e8e631c0e023',
+             'checked-source-cases-v1': '9baebb066add93a0fd3708dcf3554e72443da07b8725118f1cc1e8e631c0e023',
+             'checked-anchored-cases-v1': '9baebb066add93a0fd3708dcf3554e72443da07b8725118f1cc1e8e631c0e023',
+             'checked-source-effects-v1': '9303b9c4e746c4521bae52c73e3790f8681add62ad72491b850b73cb642c570a',
+             'checked-effect-types-v1': '44168272ba829863606c922c5996de8d6369fa8c39a9415347bfab38cb809ce0',
+             'checked-provision-cases-v1': 'e3ff78cb051a54617436e438868a816e750a6204ec4bd819adc6ed0fee562a0c',
+             'checked-matched-provisions-v1': 'f861bf409e4a3a59cb8eaf177f3b031951c7c91cdc74f2d5b3da6662229dae69',
+             'checked-linked-operations-v1': '3d6ded4c198865f4773b663fd59955a3135c5312c928a4c8d5c5f1f17b98e9a5'}
+
+
 def verify_fingerprint(protocol, digest):
-    if digest == fingerprint(protocol) or digest in (PRE_SWIFT.get(protocol), FIRST_SWIFT.get(protocol)):
+    if digest == fingerprint(protocol) or digest in (PRE_SWIFT.get(protocol), FIRST_SWIFT.get(protocol), BASALT_011.get(protocol)):
         return
     if digest not in ORIGINAL_FINGERPRINTS.get(protocol, ()):
         raise ValueError("Unsupported source-checked reader fingerprint.")

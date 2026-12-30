@@ -79,7 +79,7 @@ without rerunning the guide into its nonempty output folder.
 
 Choose a particular question and a short passage when the automatic report misses an apparent duty, denial or exception. For example, `A.1.0` asks whether the text explains a decision, `A.1.2` asks whether affected people can obtain an explanation, and `Q3.0` asks whether the decision can actually be revised or withdrawn. The last component digit is zero-based. The full set of 24 component names is available with `--list-components` in the review command below.
 
-The PC default is standard Swift Qwen4 35B A3B NVFP4, with low thinking. It requires Python 3.11 with psutil 7, Basalt 0.11.0 and the installed Swift weights at the paths in `scripts/laif_swift_backend.py`. LAIF verifies both files, launches an isolated loopback worker on a free port and stops it on CLI exit. Leave the old 8080 task off. Use a free GPU. This does not route through Hermes. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
+The PC default is standard Swift Qwen4 35B A3B NVFP4, with low thinking. It requires Python 3.11 with psutil 7, Basalt 0.12.0 and the installed Swift weights at the paths in `scripts/laif_swift_backend.py`. LAIF verifies both files, launches an isolated loopback worker on a free port and stops it on CLI exit. Leave the old 8080 task off. Use a free GPU. This does not route through Hermes. Choose a UTF-8 text or Markdown passage of up to 4,600 UTF-8 bytes. Line numbers start at one. Include the participants, governing rule and exceptions.
 
 ```powershell
 py -3 -X utf8 scripts/laif_review_local_reading.py --list-components
