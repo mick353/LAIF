@@ -1,0 +1,32 @@
+{
+  "fresh/inputs.jsonl": "47c4bd5350ec52acf0c53d0ede29eb9958ddbd32ab55c1d09a85830ace5399e4",
+  "fresh/private/a.jsonl": "3bd1960636d18f086092c648e2907b154d5c3066e953e2d99ae0435df0bfc74f",
+  "fresh/private/b.jsonl": "51f26e4bab4a8029a14faa2c00de14701bf3ac20ae166ee4649b249fb603893c",
+  "fresh/private/sources.json": "6eb346296a36298e9d5609ecad4d412fb953e3f00620dbffec70aa75094d61d8",
+  "pairs/inputs.jsonl": "901f9b66ba9463e66f106963b35ec8a4654661be59a60bd4b945d69a7702b78f",
+  "pairs/private/key.jsonl": "61eb72d5a447c053fe91f25cd3e651fbd72363f02ba785081ff70f64345b792d",
+  "first": {
+    "count": 47,
+    "sha256": "388220ac630e15ac0bd929496c1539e1ba648f17ff774d94ee010ebd2912dae4"
+  },
+  "blind": {
+    "count": 32,
+    "sha256": "5d04c3eae7ade1bff6c1cd810ffbbbe7e150b4eb6c7b80b91ffaa4cbfb818957"
+  },
+  "compact": {
+    "count": 63,
+    "sha256": "f60a433a3772d91a28911bebd97433739f08bf5e08fd3d9bde2140574cf9bb49"
+  },
+  "decision": {
+    "count": 63,
+    "sha256": "ca49a2012a9cedb90a6d0ae7a1a0f5598b92eda803b5ffc61a13da898c6e1c86"
+  },
+  "transfer/inputs.jsonl": "0ec92d6ddd5544a25124332748f1067e09b108c99663a4357c13c00fa0058a4f",
+  "transfer/private/a.jsonl": "90183e9743f991c37b4df5bb9d656fa3c31fea7a4ff668182046dffcdc59687a",
+  "transfer/private/b.jsonl": "1d870c5dd6ff864428f5afbe2d168cdef895fdf2ee8182b7f26ab8c5fcf9c48a",
+  "transfer/private/sources.json": "968bf3f8b31c28f644b3460a979dfb654153889ece5e0f390247875e76992156",
+  "sector": {
+    "count": 24,
+    "sha256": "f1676b19c5e4e203a1d554aca9b5076ac35d901a635f0401867ede0fe2d0effb"
+  }
+}

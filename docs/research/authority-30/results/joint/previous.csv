@@ -1,0 +1,51 @@
+group,id,source,component,method,expected,predicted,exact,wrong,firm,target,complete,chars,input_sha256
+previous,Y01,United States Courts,G.1.1,default,MIXED,MIXED,1,0,1,1,1,380,197ca7101b6400493516f363d1f16b7221428323dc6845fa8d24cc6ae02bb1ba
+previous,Y01,United States Courts,G.1.1,joint,MIXED,EXPLICIT,0,1,1,1,0,321,197ca7101b6400493516f363d1f16b7221428323dc6845fa8d24cc6ae02bb1ba
+previous,Y01,United States Courts,G.1.1,spacing,MIXED,MIXED,1,0,1,1,1,380,197ca7101b6400493516f363d1f16b7221428323dc6845fa8d24cc6ae02bb1ba
+previous,Y01,United States Courts,G.1.1,add,MIXED,MIXED,1,0,1,1,1,380,197ca7101b6400493516f363d1f16b7221428323dc6845fa8d24cc6ae02bb1ba
+previous,Y01,United States Courts,G.1.1,hold,MIXED,REVIEW,0,0,0,1,0,0,197ca7101b6400493516f363d1f16b7221428323dc6845fa8d24cc6ae02bb1ba
+previous,Y03,House of Commons of Canada,G.1.1,default,CONTRARY,CONTRARY,1,0,1,1,1,115,2d42b966e7703b3c2bda9d7d0249f15f36ec60037b6753c7966d060b59c643d7
+previous,Y03,House of Commons of Canada,G.1.1,joint,CONTRARY,CONTRARY,1,0,1,1,1,324,2d42b966e7703b3c2bda9d7d0249f15f36ec60037b6753c7966d060b59c643d7
+previous,Y03,House of Commons of Canada,G.1.1,spacing,CONTRARY,CONTRARY,1,0,1,1,1,115,2d42b966e7703b3c2bda9d7d0249f15f36ec60037b6753c7966d060b59c643d7
+previous,Y03,House of Commons of Canada,G.1.1,add,CONTRARY,CONTRARY,1,0,1,1,1,324,2d42b966e7703b3c2bda9d7d0249f15f36ec60037b6753c7966d060b59c643d7
+previous,Y03,House of Commons of Canada,G.1.1,hold,CONTRARY,CONTRARY,1,0,1,1,1,115,2d42b966e7703b3c2bda9d7d0249f15f36ec60037b6753c7966d060b59c643d7
+previous,Y04,RIPE Network Coordination Centre,G.1.0,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e0ab5d20caea1c93c30d09c0c0ab67eaa76af6adb80c6241b0df9810d0c448e3
+previous,Y04,RIPE Network Coordination Centre,G.1.0,joint,UNRESOLVED,REVIEW,0,0,0,0,0,0,e0ab5d20caea1c93c30d09c0c0ab67eaa76af6adb80c6241b0df9810d0c448e3
+previous,Y04,RIPE Network Coordination Centre,G.1.0,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e0ab5d20caea1c93c30d09c0c0ab67eaa76af6adb80c6241b0df9810d0c448e3
+previous,Y04,RIPE Network Coordination Centre,G.1.0,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,e0ab5d20caea1c93c30d09c0c0ab67eaa76af6adb80c6241b0df9810d0c448e3
+previous,Y04,RIPE Network Coordination Centre,G.1.0,hold,UNRESOLVED,REVIEW,0,0,0,0,0,0,e0ab5d20caea1c93c30d09c0c0ab67eaa76af6adb80c6241b0df9810d0c448e3
+previous,Y07,United States Courts,G.1.0,default,EXPLICIT,EXPLICIT,1,0,1,1,1,314,a6a55f8f7def413d070d58a2dbd64c6a28fca12aae1108fb905ddc06196bc4f6
+previous,Y07,United States Courts,G.1.0,joint,EXPLICIT,UNAVAILABLE,0,0,0,1,0,0,a6a55f8f7def413d070d58a2dbd64c6a28fca12aae1108fb905ddc06196bc4f6
+previous,Y07,United States Courts,G.1.0,spacing,EXPLICIT,EXPLICIT,1,0,1,1,1,314,a6a55f8f7def413d070d58a2dbd64c6a28fca12aae1108fb905ddc06196bc4f6
+previous,Y07,United States Courts,G.1.0,add,EXPLICIT,EXPLICIT,1,0,1,1,1,314,a6a55f8f7def413d070d58a2dbd64c6a28fca12aae1108fb905ddc06196bc4f6
+previous,Y07,United States Courts,G.1.0,hold,EXPLICIT,UNAVAILABLE,0,0,0,1,0,0,a6a55f8f7def413d070d58a2dbd64c6a28fca12aae1108fb905ddc06196bc4f6
+previous,Y08,International Chamber of Commerce,G.1.2,default,MIXED,MIXED,1,0,1,1,0,229,adba2613e886d75d19fde6806efe3e3c6b91ac5d995e3e15e459379a459bab63
+previous,Y08,International Chamber of Commerce,G.1.2,joint,MIXED,MIXED,1,0,1,1,0,541,adba2613e886d75d19fde6806efe3e3c6b91ac5d995e3e15e459379a459bab63
+previous,Y08,International Chamber of Commerce,G.1.2,spacing,MIXED,MIXED,1,0,1,1,0,229,adba2613e886d75d19fde6806efe3e3c6b91ac5d995e3e15e459379a459bab63
+previous,Y08,International Chamber of Commerce,G.1.2,add,MIXED,MIXED,1,0,1,1,0,541,adba2613e886d75d19fde6806efe3e3c6b91ac5d995e3e15e459379a459bab63
+previous,Y08,International Chamber of Commerce,G.1.2,hold,MIXED,MIXED,1,0,1,1,0,229,adba2613e886d75d19fde6806efe3e3c6b91ac5d995e3e15e459379a459bab63
+previous,Y10,RIPE Network Coordination Centre,G.1.1,default,CONTRARY,CONTRARY,1,0,1,1,1,70,c039529d5cf37f1f6730c2f1fe086b2a59852ed0880f860a415b06612dd97fd8
+previous,Y10,RIPE Network Coordination Centre,G.1.1,joint,CONTRARY,UNAVAILABLE,0,0,0,1,0,0,c039529d5cf37f1f6730c2f1fe086b2a59852ed0880f860a415b06612dd97fd8
+previous,Y10,RIPE Network Coordination Centre,G.1.1,spacing,CONTRARY,CONTRARY,1,0,1,1,1,70,c039529d5cf37f1f6730c2f1fe086b2a59852ed0880f860a415b06612dd97fd8
+previous,Y10,RIPE Network Coordination Centre,G.1.1,add,CONTRARY,CONTRARY,1,0,1,1,1,70,c039529d5cf37f1f6730c2f1fe086b2a59852ed0880f860a415b06612dd97fd8
+previous,Y10,RIPE Network Coordination Centre,G.1.1,hold,CONTRARY,UNAVAILABLE,0,0,0,1,0,0,c039529d5cf37f1f6730c2f1fe086b2a59852ed0880f860a415b06612dd97fd8
+previous,Y12,House of Commons of Canada,G.1.1,default,EXPLICIT,EXPLICIT,1,0,1,1,1,127,0d88604ff8f66e51987a68e711edfaf44c4d9e6d4964e1daff7efbccea9631f8
+previous,Y12,House of Commons of Canada,G.1.1,joint,EXPLICIT,EXPLICIT,1,0,1,1,1,171,0d88604ff8f66e51987a68e711edfaf44c4d9e6d4964e1daff7efbccea9631f8
+previous,Y12,House of Commons of Canada,G.1.1,spacing,EXPLICIT,EXPLICIT,1,0,1,1,1,127,0d88604ff8f66e51987a68e711edfaf44c4d9e6d4964e1daff7efbccea9631f8
+previous,Y12,House of Commons of Canada,G.1.1,add,EXPLICIT,EXPLICIT,1,0,1,1,1,172,0d88604ff8f66e51987a68e711edfaf44c4d9e6d4964e1daff7efbccea9631f8
+previous,Y12,House of Commons of Canada,G.1.1,hold,EXPLICIT,EXPLICIT,1,0,1,1,1,127,0d88604ff8f66e51987a68e711edfaf44c4d9e6d4964e1daff7efbccea9631f8
+previous,Y14,World Intellectual Property Organization,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,343ea46fa43e7d65a4dde4a5e814ceaf597cd6fe1342d912c2fc9e91caa06944
+previous,Y14,World Intellectual Property Organization,G.1.0,joint,EXPLICIT,EXPLICIT,1,0,1,1,1,702,343ea46fa43e7d65a4dde4a5e814ceaf597cd6fe1342d912c2fc9e91caa06944
+previous,Y14,World Intellectual Property Organization,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,343ea46fa43e7d65a4dde4a5e814ceaf597cd6fe1342d912c2fc9e91caa06944
+previous,Y14,World Intellectual Property Organization,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,343ea46fa43e7d65a4dde4a5e814ceaf597cd6fe1342d912c2fc9e91caa06944
+previous,Y14,World Intellectual Property Organization,G.1.0,hold,EXPLICIT,REVIEW,0,0,0,1,0,0,343ea46fa43e7d65a4dde4a5e814ceaf597cd6fe1342d912c2fc9e91caa06944
+previous,Y15,International Chamber of Commerce,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,adada73f2e69d0c60a4ad93ff31fc928a3843e48974a7fafb8723450f62634d5
+previous,Y15,International Chamber of Commerce,G.1.0,joint,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,adada73f2e69d0c60a4ad93ff31fc928a3843e48974a7fafb8723450f62634d5
+previous,Y15,International Chamber of Commerce,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,adada73f2e69d0c60a4ad93ff31fc928a3843e48974a7fafb8723450f62634d5
+previous,Y15,International Chamber of Commerce,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,adada73f2e69d0c60a4ad93ff31fc928a3843e48974a7fafb8723450f62634d5
+previous,Y15,International Chamber of Commerce,G.1.0,hold,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,adada73f2e69d0c60a4ad93ff31fc928a3843e48974a7fafb8723450f62634d5
+previous,Y16,RIPE Network Coordination Centre,G.1.0,default,MIXED,EXPLICIT,0,1,1,1,0,548,1e062f2f36462a20ca231f5fe49d9edcd52f690559ca326cff5f5b63838954fb
+previous,Y16,RIPE Network Coordination Centre,G.1.0,joint,MIXED,EXPLICIT,0,1,1,1,0,773,1e062f2f36462a20ca231f5fe49d9edcd52f690559ca326cff5f5b63838954fb
+previous,Y16,RIPE Network Coordination Centre,G.1.0,spacing,MIXED,EXPLICIT,0,1,1,1,0,548,1e062f2f36462a20ca231f5fe49d9edcd52f690559ca326cff5f5b63838954fb
+previous,Y16,RIPE Network Coordination Centre,G.1.0,add,MIXED,EXPLICIT,0,1,1,1,0,853,1e062f2f36462a20ca231f5fe49d9edcd52f690559ca326cff5f5b63838954fb
+previous,Y16,RIPE Network Coordination Centre,G.1.0,hold,MIXED,EXPLICIT,0,1,1,1,0,548,1e062f2f36462a20ca231f5fe49d9edcd52f690559ca326cff5f5b63838954fb

@@ -1,0 +1,305 @@
+sample,id,component,label,required,original,roles,shared,linked,linked_size,visible,visible_size,control,control_size
+development,r3-001,Q3.0,1,1,0,,0,1,378,1,378,1,378
+development,r3-002,A.3.0,1,1,1,,0,1,572,1,572,1,572
+development,r3-003,A.1.0,1,1,0,,0,0,861,0,1014,0,1014
+development,r3-004,Q1.0,1,1,0,,0,1,517,1,881,1,881
+development,r3-005,Q1.0,1,1,1,,0,1,248,1,420,1,420
+development,r3-006,Q2.0,0,1,0,,0,0,861,0,861,0,861
+development,r3-007,A.3.0,1,1,1,,0,1,931,1,931,1,931
+development,r3-008,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r3-009,G.1.1,1,1,1,,0,1,1223,1,1223,1,1223
+development,r3-010,Q2.2,1,1,0,,0,1,578,1,578,1,578
+development,r3-011,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-012,A.1.2,1,1,0,action condition modal subject,1,1,702,1,702,1,702
+development,r3-013,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-014,A.1.0,1,1,0,exception trigger,1,1,736,1,736,1,736
+development,r3-015,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,r3-016,A.1.1,1,1,0,,0,1,1266,1,1266,1,1266
+development,r3-017,G.1.1,1,1,1,,0,1,992,1,992,1,992
+development,r3-018,Q3.0,1,1,0,subject,0,1,462,1,644,1,644
+development,r3-019,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-020,Q2.1,1,1,0,,0,1,349,1,349,1,349
+development,r3-021,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-022,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,r3-023,Q3.2,1,1,1,subject,0,1,378,1,378,1,378
+development,r3-024,A.1.2,1,1,0,,0,0,714,0,867,0,867
+development,r3-025,A.1.2,1,1,1,action exception modal object recipient subject,0,1,1303,1,1723,1,1723
+development,r3-026,Q2.2,1,1,1,,0,1,824,1,1034,1,1034
+development,r3-027,Q3.0,0,0,0,,0,0,352,0,352,0,352
+development,r3-028,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-029,Q3.2,1,1,0,,0,0,378,0,378,0,378
+development,r3-030,A.4.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-031,G.1.1,1,1,0,,0,0,560,0,650,0,650
+development,r3-032,A.4.1,1,0,0,,0,0,0,0,0,0,0
+development,r3-033,A.1.1,1,1,0,,0,1,676,1,676,1,676
+development,r3-034,A.2.2,1,1,0,,0,1,676,1,676,1,676
+development,r3-035,Q1.0,1,1,1,,0,1,251,1,365,1,365
+development,r3-036,Q1.0,1,1,0,action condition exception modal subject trigger,0,1,3710,1,6650,1,6650
+development,r3-037,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-038,Q2.0,1,1,1,,0,1,1391,1,1391,1,1391
+development,r3-039,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r3-040,Q3.0,1,1,0,,0,0,323,0,786,0,786
+development,r3-041,A.1.2,1,1,0,action modal subject trigger,0,1,3958,1,6650,1,6650
+development,r3-042,A.3.2,1,1,0,action condition modal object recipient subject trigger,0,1,1687,1,1687,1,1687
+development,r3-043,Q1.2,1,0,0,,0,0,0,0,0,0,0
+development,r3-044,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-045,A.1.0,1,1,0,,0,0,1229,0,1328,0,1328
+development,r3-046,G.1.2,0,0,0,exception,0,0,2017,0,2915,0,2915
+development,r3-047,Q3.1,1,1,0,condition subject,0,0,1907,0,1978,0,1978
+development,r3-048,Q2.1,1,1,1,,0,1,270,1,466,1,466
+development,r3-049,A.4.1,1,1,0,trigger,0,1,873,1,873,1,873
+development,r3-050,Q2.2,1,1,1,,0,1,1315,1,1498,1,1498
+development,r3-051,A.1.2,1,1,0,,0,0,1626,0,1626,0,1626
+development,r3-052,A.1.0,1,1,0,,0,1,1066,1,1066,1,1066
+development,r3-053,G.1.0,1,1,0,exception,0,0,787,0,787,0,787
+development,r3-054,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-055,A.1.0,1,1,0,exception,1,1,1822,1,2720,0,2720
+development,r3-056,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r3-057,Q2.0,1,1,0,condition,0,0,672,1,743,0,743
+development,r3-058,G.1.1,0,1,0,action condition exception modal object recipient subject,0,0,2265,0,2468,0,2468
+development,r3-059,A.4.0,1,1,0,condition trigger,0,1,543,1,543,1,543
+development,r3-060,Q1.2,1,1,0,,0,0,315,0,315,0,315
+development,r4-001,Q3.0,1,1,1,subject,0,1,1130,1,1130,1,1130
+development,r4-002,A.1.1,1,1,0,subject,0,1,1518,1,1518,0,1518
+development,r4-003,G.1.2,1,1,1,,0,1,1199,1,1199,1,1199
+development,r4-004,Q1.2,1,1,0,action modal subject,0,1,887,1,887,1,887
+development,r4-005,A.3.2,1,1,1,,0,1,426,1,426,1,426
+development,r4-006,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r4-007,G.1.2,1,1,0,subject,0,0,785,1,833,0,833
+development,r4-008,Q3.0,1,1,0,action condition modal object subject,0,0,983,0,1073,0,1073
+development,r4-009,A.1.0,1,1,0,action condition modal object subject,0,0,701,1,791,1,791
+development,r4-010,G.1.0,1,1,0,,0,1,653,1,653,1,653
+development,r4-011,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-012,Q2.2,1,1,1,,0,1,591,1,671,1,671
+development,r4-013,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-014,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-015,G.1.1,1,1,1,,0,1,163,1,163,1,163
+development,r4-016,A.4.1,1,1,0,,0,1,646,1,646,0,646
+development,r4-017,G.1.1,1,1,1,,0,1,365,1,504,1,504
+development,r4-018,Q3.0,1,1,1,,0,1,261,1,363,1,363
+development,r4-019,Q1.1,1,1,0,,0,0,261,0,261,0,261
+development,r4-020,Q2.2,1,1,0,action modal subject,0,1,1211,1,1211,1,1211
+development,r4-021,A.1.0,1,1,1,,0,1,172,1,172,1,172
+development,r4-022,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,r4-023,A.4.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-024,Q3.0,1,1,1,,0,1,693,1,846,1,846
+development,r4-025,G.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-026,Q3.0,1,1,1,,0,1,336,1,405,1,405
+development,r4-027,A.1.2,1,1,0,,0,1,693,1,693,1,693
+development,r4-028,Q3.1,0,1,0,,0,0,0,0,0,0,0
+development,r4-029,A.2.2,0,1,0,,0,0,0,0,0,0,0
+development,r4-030,A.3.2,1,1,0,,0,1,1181,1,1295,1,1295
+development,r4-031,Q1.2,1,1,0,trigger,0,1,1178,1,1178,0,1178
+development,r4-032,A.3.0,1,1,0,object recipient subject trigger,0,1,3215,1,3215,1,3215
+development,r4-033,Q3.0,1,1,0,,0,1,1072,1,1072,0,1072
+development,r4-034,A.2.1,1,1,0,subject,0,0,644,0,797,0,797
+development,r4-035,A.1.0,1,1,0,,0,0,376,0,376,0,376
+development,r4-036,A.3.2,1,1,1,,0,1,1923,1,2084,1,2084
+development,r4-037,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-038,Q1.2,1,1,1,,0,1,1923,1,2084,1,2084
+development,r4-039,Q1.0,1,1,0,condition object recipient subject trigger,0,0,3020,1,3215,1,3215
+development,r4-040,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-041,A.3.1,1,0,0,,0,0,0,0,0,0,0
+development,r4-042,A.4.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-043,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r4-044,Q2.2,1,1,1,,0,1,169,1,169,1,169
+development,r4-045,A.1.1,1,1,0,trigger,0,1,961,1,1285,1,1285
+development,r4-046,Q1.2,1,1,0,,0,1,2117,1,2117,0,2117
+development,r4-047,Q1.2,1,1,0,modal subject,0,1,907,1,907,1,907
+development,r4-048,A.2.1,1,1,0,,0,0,523,0,523,0,523
+development,r4-049,G.1.1,1,0,0,,0,0,0,0,0,0,0
+development,r4-050,Q1.2,1,1,0,trigger,0,0,491,0,711,0,711
+development,r4-051,Q1.1,1,1,0,,0,0,488,0,488,0,488
+development,r4-052,Q1.2,0,1,0,,0,0,0,0,0,0,0
+development,r4-053,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r4-054,Q2.2,0,1,0,modal subject,0,0,2128,0,2128,0,2128
+development,r4-055,A.1.0,1,1,0,,0,1,907,1,907,1,907
+development,r4-056,Q2.0,1,1,0,,0,1,907,1,907,1,907
+development,r4-057,Q3.2,1,1,1,,0,1,525,1,525,1,525
+development,r5-001,Q1.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-002,Q2.2,1,1,1,,0,1,616,1,616,1,616
+development,r5-003,Q2.0,0,1,0,,0,0,3589,0,4166,0,4166
+development,r5-004,Q3.2,1,1,0,,0,0,748,0,891,0,891
+development,r5-005,A.4.1,1,1,1,,0,1,687,1,687,1,687
+development,r5-006,A.3.2,1,1,1,,0,1,2472,1,2472,1,2472
+development,r5-007,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,r5-008,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-009,Q1.2,1,1,0,subject,0,0,387,0,387,0,387
+development,r5-010,Q2.2,1,1,1,modal subject,0,1,2993,1,3313,1,3313
+development,r5-011,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-012,A.4.1,1,1,1,,0,1,1663,1,1663,1,1663
+development,r5-013,Q2.2,1,1,1,,0,1,175,1,478,1,478
+development,r5-014,Q1.1,1,1,0,,0,0,870,0,870,0,870
+development,r5-015,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-016,A.3.2,1,1,1,,0,1,1318,1,1318,1,1318
+development,r5-017,Q3.1,1,1,0,,0,0,318,0,318,0,318
+development,r5-018,Q2.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-019,Q1.1,1,1,0,,0,0,290,0,290,1,290
+development,r5-020,Q2.0,0,1,0,action condition modal subject trigger,0,0,1329,0,1546,0,1546
+development,r5-021,Q2.2,1,1,1,,0,1,676,1,676,1,676
+development,r5-022,Q2.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-023,Q1.2,1,1,0,,0,1,664,1,664,1,664
+development,r5-024,A.2.1,1,1,1,,0,1,1070,1,1070,1,1070
+development,r5-025,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-026,G.1.1,1,1,1,subject,0,1,628,1,628,1,628
+development,r5-027,G.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-028,G.1.1,1,1,1,,0,1,1083,1,1083,1,1083
+development,r5-029,Q1.2,1,1,0,,0,0,318,0,318,0,318
+development,r5-030,Q2.0,0,0,0,,0,0,360,0,360,0,360
+development,r5-031,A.3.1,1,1,1,,0,1,733,1,733,1,733
+development,r5-032,A.1.1,1,1,1,,0,1,1906,1,1906,1,1906
+development,r5-033,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-034,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-035,Q3.1,1,1,1,,0,1,353,1,353,1,353
+development,r5-036,Q3.2,1,1,1,,0,1,1816,1,1816,1,1816
+development,r5-037,A.3.2,1,1,0,exception subject,0,0,712,0,803,0,803
+development,r5-038,A.1.1,1,1,1,,0,1,652,1,652,1,652
+development,r5-039,Q2.2,0,0,0,,0,0,179,0,179,0,179
+development,r5-040,Q3.1,1,1,0,,0,0,1429,0,1429,0,1429
+development,r5-041,Q1.2,1,1,0,subject,0,1,485,1,485,1,485
+development,r5-042,Q2.0,1,1,0,subject,0,1,2517,1,2517,0,2517
+development,r5-043,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-044,A.2.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-045,A.1.0,1,1,0,,0,0,81,0,81,0,81
+development,r5-046,Q2.2,1,1,1,,0,1,281,1,281,1,281
+development,r5-047,A.1.0,1,1,0,,0,1,529,1,529,1,529
+development,r5-048,Q1.0,1,1,1,,0,1,1868,1,2053,1,2053
+development,r5-049,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-050,Q3.0,1,1,1,,0,1,2175,1,2175,1,2175
+development,r5-051,Q3.1,1,1,0,subject,0,0,774,0,865,0,865
+development,r5-052,A.1.0,1,1,0,modal subject,0,0,587,0,772,0,772
+development,r5-053,Q2.1,1,1,0,exception,0,1,1073,1,1073,1,1073
+development,r5-054,Q1.0,0,1,0,,0,0,0,0,0,0,0
+development,r5-055,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-056,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-057,Q2.2,1,1,1,action condition modal subject trigger,0,1,434,1,434,1,434
+development,r5-058,Q3.2,1,1,0,,0,1,528,1,528,0,528
+development,r5-059,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-060,A.1.0,1,1,0,,0,0,327,1,528,1,528
+development,r5-061,A.4.2,1,0,0,,0,0,0,0,0,0,0
+development,r5-062,Q1.0,0,1,0,,0,0,1729,0,3313,0,3313
+development,r5-063,Q1.0,1,1,0,,0,1,2393,1,2393,0,2393
+development,r5-064,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,r5-065,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,r5-066,Q1.2,1,1,1,,0,1,1558,1,1558,1,1558
+development,r5-067,Q3.0,1,1,0,,0,1,1573,1,1710,1,1710
+development,r5-068,Q3.2,1,1,0,subject,0,0,581,0,884,0,884
+development,r5-069,Q3.0,1,1,1,,0,1,279,1,279,1,279
+development,r5-070,Q1.2,1,1,1,action condition modal subject trigger,0,1,1835,1,1835,1,1835
+development,r5-071,A.4.0,1,1,1,,0,1,1068,1,1068,1,1068
+development,Q01,Q1.0,1,1,0,,0,1,666,1,666,1,666
+development,Q02,A.3.0,1,1,1,,0,1,615,1,615,1,615
+development,Q03,Q2.0,1,1,1,,0,1,549,1,549,1,549
+development,Q04,Q1.2,1,1,1,,0,1,251,1,251,1,251
+development,Q05,G.1.1,0,0,0,,0,0,434,0,434,0,434
+development,Q06,G.1.2,0,0,0,,0,0,496,0,496,0,496
+development,Q07,A.3.2,1,1,1,,0,1,266,1,266,1,266
+development,Q08,Q2.0,1,1,1,,0,1,674,1,674,1,674
+development,Q09,A.1.0,1,0,0,,0,0,0,0,0,0,0
+development,Q10,A.2.1,1,1,0,,0,1,725,1,725,1,725
+development,Q11,Q2.1,1,1,1,,0,1,242,1,242,1,242
+development,Q12,Q3.1,1,0,0,,0,0,0,0,0,0,0
+development,Q13,G.1.2,1,1,1,,0,1,119,1,119,1,119
+development,Q14,G.1.1,0,1,0,,0,0,301,0,301,0,301
+development,Q15,Q1.2,1,1,1,,0,1,826,1,826,1,826
+development,Q16,Q1.2,1,1,1,,0,1,433,1,433,1,433
+development,Q17,A.4.0,1,0,0,,0,0,0,0,0,0,0
+development,Q18,Q3.0,1,1,1,,0,1,1322,1,1562,1,1562
+development,Q19,A.3.2,1,0,0,,0,0,0,0,0,0,0
+development,Q20,Q2.2,1,1,1,,0,1,371,1,371,1,371
+development,Q21,Q2.2,1,1,1,,0,1,805,1,805,1,805
+development,Q22,A.1.1,1,1,0,,0,1,333,1,333,1,333
+development,Q23,Q2.2,1,1,0,,0,1,320,1,320,1,320
+development,Q24,A.1.2,1,1,1,,0,1,327,1,327,1,327
+development,Q25,A.4.1,1,1,0,,0,1,379,1,379,1,379
+development,Q26,A.4.2,1,1,1,,0,1,377,1,377,1,377
+development,Q27,A.1.0,1,1,1,,0,1,1456,1,1456,1,1456
+development,Q28,Q3.1,1,1,1,,0,1,416,1,416,1,416
+development,Q29,G.1.1,0,1,0,,0,0,247,0,247,0,247
+development,Q30,G.1.0,1,0,0,,0,0,0,0,0,0,0
+development,Q31,Q1.0,1,1,0,,0,1,566,1,566,0,566
+development,Q32,Q1.2,1,1,1,,0,1,347,1,347,1,347
+development,Q33,Q1.2,0,1,0,,0,0,0,0,0,0,0
+development,Q34,A.3.0,1,1,1,,0,1,234,1,234,1,234
+development,Q35,G.1.2,1,1,1,subject,0,1,791,1,791,1,791
+development,Q36,Q1.1,1,1,1,,0,1,207,1,207,1,207
+development,Q37,Q3.0,1,0,0,,0,0,0,0,0,0,0
+development,Q38,A.3.2,1,1,1,,0,1,566,1,566,1,566
+development,Q39,Q3.2,0,1,0,,0,0,0,0,0,0,0
+development,Q40,A.2.0,1,1,1,,0,1,146,1,146,1,146
+development,Q41,A.2.0,1,1,0,,0,1,450,1,450,1,450
+development,Q42,A.1.0,1,1,0,,0,1,301,1,301,1,301
+development,Q43,Q2.2,1,1,0,,0,1,918,1,918,1,918
+development,Q44,A.1.0,1,1,1,,0,1,266,1,266,1,266
+development,Q45,Q1.2,1,1,0,condition,0,1,369,1,369,1,369
+development,Q46,G.1.2,1,1,1,,0,1,304,1,304,1,304
+development,Q47,A.3.1,1,0,0,,0,0,0,0,0,0,0
+development,Q48,G.1.0,1,1,0,,0,1,267,1,507,1,507
+development,Q49,A.1.2,1,1,0,action condition modal subject,0,1,1180,1,1180,1,1180
+development,Q50,Q2.2,1,1,1,,0,1,175,1,175,1,175
+development,Q51,Q2.2,1,1,1,,0,1,398,1,398,1,398
+development,Q52,Q1.2,1,1,0,,0,1,541,1,541,1,541
+development,Q53,A.1.0,1,1,0,,0,1,192,1,192,1,192
+development,Q54,Q2.0,1,1,0,exception trigger,1,1,1010,1,1010,1,1010
+development,Q55,Q1.2,1,1,1,,0,1,230,1,230,1,230
+development,Q56,A.4.2,1,1,1,,0,1,665,1,665,1,665
+development,Q57,A.2.2,0,0,0,,0,0,462,0,462,0,462
+development,Q58,Q3.0,1,1,0,condition,0,1,430,1,430,1,430
+development,Q59,A.1.0,1,1,0,,0,0,196,0,196,0,196
+development,Q60,A.2.0,1,1,0,,0,1,483,1,483,1,483
+fresh-a,U01,G.1.0,0,1,0,,0,0,291,0,291,0,291
+fresh-a,U02,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-a,U03,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-a,U04,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-a,U05,G.1.0,1,0,0,,0,0,0,0,0,0,0
+fresh-a,U06,G.1.0,0,0,0,condition,0,0,248,0,248,0,248
+fresh-a,U07,G.1.0,0,1,0,action modal subject,0,0,217,0,217,0,217
+fresh-a,U08,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-a,U09,G.1.1,1,1,0,,0,1,279,1,425,1,425
+fresh-a,U10,G.1.1,1,1,1,,0,1,307,1,307,1,307
+fresh-a,U11,G.1.1,1,1,0,condition subject,0,0,1179,0,1179,0,1179
+fresh-a,U12,G.1.1,1,0,0,,0,0,0,0,0,0,0
+fresh-a,U13,G.1.2,1,1,0,trigger,0,1,590,1,590,1,590
+fresh-a,U14,G.1.2,1,1,0,,0,0,201,0,201,0,201
+fresh-a,U15,G.1.2,1,1,0,subject,0,0,363,0,536,0,536
+fresh-a,U16,G.1.2,1,0,0,,0,0,0,0,0,0,0
+fresh-b,U01,G.1.0,0,1,0,,0,0,291,0,291,0,291
+fresh-b,U02,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-b,U03,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-b,U04,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-b,U05,G.1.0,1,0,0,,0,0,0,0,0,0,0
+fresh-b,U06,G.1.0,0,0,0,condition,0,0,248,0,248,0,248
+fresh-b,U07,G.1.0,0,1,0,action modal subject,0,0,217,0,217,0,217
+fresh-b,U08,G.1.0,0,1,0,,0,0,0,0,0,0,0
+fresh-b,U09,G.1.1,1,1,0,,0,1,279,1,425,1,425
+fresh-b,U10,G.1.1,1,1,1,,0,1,307,1,307,1,307
+fresh-b,U11,G.1.1,1,1,0,condition subject,0,0,1179,0,1179,0,1179
+fresh-b,U12,G.1.1,1,0,0,,0,0,0,0,0,0,0
+fresh-b,U13,G.1.2,0,1,0,trigger,0,0,590,0,590,0,590
+fresh-b,U14,G.1.2,1,1,0,,0,0,201,0,201,0,201
+fresh-b,U15,G.1.2,1,1,0,subject,0,0,363,0,536,0,536
+fresh-b,U16,G.1.2,1,0,0,,0,0,0,0,0,0,0
+transfer-a,T01,G.1.0,0,1,0,,0,0,0,0,0,0,0
+transfer-a,T02,G.1.0,1,0,0,,0,0,0,0,0,0,0
+transfer-a,T03,G.1.0,0,1,0,,0,0,0,0,0,0,0
+transfer-a,T04,G.1.0,1,0,0,,0,0,0,0,0,0,0
+transfer-a,T05,G.1.1,1,1,0,,0,1,498,1,498,0,498
+transfer-a,T06,G.1.1,0,1,0,,0,0,512,0,512,0,512
+transfer-a,T07,G.1.1,0,0,0,,0,0,307,0,307,0,307
+transfer-a,T08,G.1.1,1,0,0,,0,0,0,0,0,0,0
+transfer-a,T09,G.1.2,1,1,0,,0,0,603,0,603,0,603
+transfer-a,T10,G.1.2,1,1,0,subject,0,1,636,1,636,1,636
+transfer-a,T11,G.1.2,0,1,0,,0,0,0,0,0,0,0
+transfer-a,T12,G.1.2,1,0,0,,0,0,0,0,0,0,0
+transfer-b,T01,G.1.0,0,1,0,,0,0,0,0,0,0,0
+transfer-b,T02,G.1.0,1,0,0,,0,0,0,0,0,0,0
+transfer-b,T03,G.1.0,0,1,0,,0,0,0,0,0,0,0
+transfer-b,T04,G.1.0,1,0,0,,0,0,0,0,0,0,0
+transfer-b,T05,G.1.1,1,1,0,,0,1,498,1,498,0,498
+transfer-b,T06,G.1.1,0,1,0,,0,0,512,0,512,0,512
+transfer-b,T07,G.1.1,0,0,0,,0,0,307,0,307,0,307
+transfer-b,T08,G.1.1,1,0,0,,0,0,0,0,0,0,0
+transfer-b,T09,G.1.2,1,1,0,,0,0,603,0,603,0,603
+transfer-b,T10,G.1.2,1,1,0,subject,0,1,636,1,636,1,636
+transfer-b,T11,G.1.2,0,1,0,,0,0,0,0,0,0,0
+transfer-b,T12,G.1.2,1,0,0,,0,0,0,0,0,0,0
