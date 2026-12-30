@@ -64,6 +64,8 @@ def check(value, spec):
     elif kind == "integer":
         if type(value) is not int or not spec["minimum"] <= value <= spec["maximum"]:
             raise ValueError("Bad unit")
+    elif "enum" in spec and value not in spec["enum"]:
+        raise ValueError("Invalid answer")
     elif type(value) is not {"string": str, "boolean": bool}[kind]:
         raise ValueError("Wrong field type")
 

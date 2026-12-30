@@ -90,7 +90,7 @@ def read(text, component, backend):
     return dict(**pred, raw=raw, prompt_sha256=mb.sha(mb.canonical([TASK, prompt, schema])))
 
 
-def main(root, out, replay):
+def main(root, out, replay, reader=read, profile=PROFILE):
     groups = {k: cases(root, k) for k in ("development", "previous", "fresh", "pairs")}
     if not replay:
         out.mkdir(exist_ok=False)
@@ -110,11 +110,11 @@ def main(root, out, replay):
                 answers = {}
                 for key in (matrix.COLUMNS.values() if group == "pairs" else [component]):
                     try:
-                        answers[key] = read(text, key, backend)
+                        answers[key] = reader(text, key, backend)
                     except (ValueError, mb.BackendError) as exc:
                         answers[key] = dict(component=key, input_sha256=mb.sha(text.encode()),
                                             label="UNAVAILABLE", error=str(exc), witnesses=[])
-                data = mb.canonical(dict(id=uid, input_sha256=mb.sha(text.encode()), answers=answers, profile=PROFILE))
+                data = mb.canonical(dict(id=uid, input_sha256=mb.sha(text.encode()), answers=answers, profile=profile))
                 saved = path/"prediction.json"
                 if replay:
                     if data != saved.read_bytes() or backend.used != backend.records.keys():
@@ -133,5 +133,10 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--decision", action="store_true")
     args = parser.parse_args()
-    main(args.root, args.out, args.replay)
+    if args.decision:
+        import decision
+        main(args.root, args.out, args.replay, decision.read, decision.PROFILE)
+    else:
+        main(args.root, args.out, args.replay)
