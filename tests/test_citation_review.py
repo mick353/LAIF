@@ -105,3 +105,14 @@ class CitationReview(unittest.TestCase):
         self.assertIn("<mark>Members</mark> <mark>may inspect.</mark>", page)
         self.assertIn("Between selections", page)
         self.assertNotIn("<mark>Unless sealed.", page)
+
+    def test_selected_item_precedes_detached_context(self):
+        text = "The panel must:\n(a) record minutes;\n(b) notify residents."
+        idx = c.chain.Index(text)
+        w = selection(idx, "notify residents")
+        review = dict(text_sha256=idx.packet["text_sha256"],
+                      windows=[dict(window=[0, len(text)], selected=[w])])
+        page = c.render(text, review)
+        self.assertLess(page.index("<mark>notify residents"), page.index("Wording outside this selection"))
+        self.assertIn("Who or what is the subject", page)
+        self.assertNotIn("Who is named", page)

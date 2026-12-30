@@ -8,10 +8,17 @@ from scripts import laif_evidence_chain as chain
 from scripts import laif_inspect_chain as inspect
 
 PROMPTS = {
-    "subject": "Who is named", "action": "Action", "object": "What is affected",
-    "agent": "Who acts", "capacity": "Capacity", "condition": "Condition",
-    "exception": "Possible limit", "trigger": "When", "consequence": "Consequence",
-    "recipient": "Recipient", "modal": "Duty or permission",
+    "subject": "Who or what is the subject of the clause?",
+    "agent": "Who carries out the action?",
+    "capacity": "In what capacity does the person act?",
+    "action": "What action does the clause describe?",
+    "object": "What is affected by the action?",
+    "condition": "What has to happen first?",
+    "exception": "Which cases are excluded?",
+    "trigger": "When does the rule apply?",
+    "consequence": "What happens as a result?",
+    "recipient": "Who receives the information or benefit?",
+    "modal": "Is this required, permitted or optional?",
 }
 TITLES = {"EXPLICIT": "Proposed provision", "CONTRARY": "Proposed exclusion",
           "selection": "Selected for inspection"}
@@ -125,7 +132,8 @@ who acts or what is excluded. Check each suggestion against the source.</p>"""]
     if q:
         html.append(f'<h2>{escape(q["component"])} · {escape(q["function"])}</h2>'
                     f'<details><summary>What does this question cover?</summary>{escape(q["scope"])}</details>')
-    html.append("<ol>"+"".join(f"<li>{escape(q)}</li>" for q in chain.QUESTIONS)+"</ol>")
+    html.append("<details><summary>Six questions to check the wording</summary><ol>"
+                +"".join(f"<li>{escape(q)}</li>" for q in chain.QUESTIONS)+"</ol></details>")
     if "extraction_limits" in review:
         html.append("<p>"+escape(str(review["extraction_limits"]))+"</p>")
     windows = review.get("windows") or [dict(selected=review["anchors"], window=[0, len(text)])]
@@ -134,30 +142,49 @@ who acts or what is excluded. Check each suggestion against the source.</p>"""]
         if len(windows) > 1:
             html.append(f"<h2>Reading {i} · Characters {start+1}–{end}</h2>")
         result = audit(index, window["selected"], (start, end))
-        for message in result["gaps"]:
-            html.append("<p>Check coverage · "+escape(message.replace("_", " "))+"</p>")
+        messages = {m.replace("_", " ").replace("inspect the full referenced section",
+                                                           "check full referenced section") for m in result["gaps"]}
+        for message in sorted(messages):
+            html.append("<p>Check coverage · "+escape(message)+"</p>")
         if not result["sides"]:
             html.append("<p>No passage selected. This does not establish absence.</p>")
         for side in result["sides"]:
             html.append("<article><h2>"+TITLES[side["direction"]]+"</h2>")
             if side["shared"]:
                 html.append("<strong>The two proposals share wording. Check whether they apply to distinct cases.</strong>")
+            def contains_selection(interval):
+                a, b = interval
+                return any(a < y and x < b for x, y in side["cited"])
+
+            def show(interval):
+                a, b = interval
+                html.append(f'<small>Characters {a+1}–{b}</small><blockquote>'
+                            +highlight(text, interval, side["cited"])+"</blockquote>")
+
+            for interval in side["display"]:
+                if contains_selection(interval):
+                    show(interval)
             if side["outside"]:
-                html.append("<h3>Wording outside this selection</h3><p>These possible roles or limits extend beyond the highlight.</p><ul>")
+                html.append("<h3>Wording outside this selection</h3>"
+                            "<p>Check these possible connections. The extra words may belong to another action.</p><ul>")
+                grouped = {}
                 for item in side["outside"]:
-                    k = item["role"]
-                    html.append(f'<li><b>{escape(PROMPTS.get(k, k))}</b> · {escape(item["quote"])}</li>')
+                    prompt = PROMPTS.get(item["role"], "Does the surrounding wording change the rule?")
+                    grouped.setdefault(prompt, []).append(f'{item["start"]+1}–{item["end"]}')
+                for prompt, positions in grouped.items():
+                    html.append(f'<li>{escape(prompt)} <small>Check characters {", ".join(positions)}</small></li>')
                 html.append("</ul>")
+            separate = [r for r in side["display"] if not contains_selection(r)]
+            if separate:
+                html.append("<h3>Other passages to check</h3><p>These passages are outside the selection.</p>")
             if side["related"]:
                 html.append("<details><summary>Why show surrounding passages?</summary><ul>")
                 for item in side["related"]:
                     reasons = sorted({cause["kind"] for cause in item["reasons"]})
                     html.append(f'<li>Characters {item["start"]+1}–{item["end"]} · {escape(", ".join(reasons))}</li>')
                 html.append("</ul></details>")
-            for interval in side["display"]:
-                a, b = interval
-                html.append(f'<small>Characters {a+1}–{b}</small><blockquote>'
-                            +highlight(text, interval, side["cited"])+"</blockquote>")
+            for interval in separate:
+                show(interval)
             html.append("</article>")
         for gap in index.between(window["selected"]):
             if gap.get("spacing"):
