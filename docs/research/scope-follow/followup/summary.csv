@@ -1,0 +1,169 @@
+reference,subset,method,n,exact,gains,losses,wrong,firm,decisive_correct,target,complete,unresolved_right,unresolved,review,unavailable,chars,disagreements,wrong_flagged,required_chars,matched_chars
+a,all,default,12,5,0,0,6,11,5,10,0,0,1,0,0,4631,9,5,7691,3724
+a,agreed,default,11,5,0,0,5,10,5,10,0,0,1,0,0,4383,9,5,7691,3724
+a,G.1.0,default,4,2,0,0,2,4,2,3,0,0,0,0,0,1575,4,2,3050,1378
+a,G.1.1,default,4,2,0,0,2,4,2,4,0,0,0,0,0,1299,3,2,2520,1299
+a,G.1.2,default,4,1,0,0,2,3,1,3,0,0,1,0,0,1757,2,1,2121,1047
+a,Australian Charities and Not-for-profits Commission,default,2,0,0,0,1,1,0,1,0,0,1,0,0,173,2,1,330,0
+a,Court of Arbitration for Sport,default,3,2,0,0,1,3,2,3,0,0,0,0,0,1402,2,1,3070,1313
+a,Creative Commons,default,1,1,0,0,0,1,1,1,0,0,0,0,0,125,1,0,242,125
+a,ICANN,default,1,0,0,0,1,1,0,1,0,0,0,0,0,763,1,1,1074,763
+a,IFRS Foundation,default,2,1,0,0,1,2,1,1,0,0,0,0,0,397,1,0,718,149
+a,Internet Engineering Task Force,default,2,0,0,0,2,2,0,2,0,0,0,0,0,1586,2,2,1789,1189
+a,Oversight Board,default,1,1,0,0,0,1,1,1,0,0,0,0,0,185,0,0,468,185
+a,all,decision,12,8,4,1,3,10,7,10,4,1,2,0,0,7598,9,2,7691,5162
+a,agreed,decision,11,8,4,1,2,9,7,10,4,1,2,0,0,6519,9,2,7691,5162
+a,G.1.0,decision,4,2,1,1,1,2,1,3,0,1,2,0,0,1369,4,1,3050,1196
+a,G.1.1,decision,4,4,2,0,0,4,4,4,2,0,0,0,0,2495,3,0,2520,2032
+a,G.1.2,decision,4,2,1,0,2,4,2,3,2,0,0,0,0,3734,2,1,2121,1934
+a,Australian Charities and Not-for-profits Commission,decision,2,2,2,0,0,1,1,1,1,1,1,0,0,510,2,0,330,330
+a,Court of Arbitration for Sport,decision,3,2,1,1,0,2,2,3,1,0,1,0,0,1859,2,0,3070,1430
+a,Creative Commons,decision,1,1,0,0,0,1,1,1,1,0,0,0,0,302,1,0,242,242
+a,ICANN,decision,1,0,0,0,1,1,0,1,0,0,0,0,0,781,1,1,1074,763
+a,IFRS Foundation,decision,2,1,0,0,1,2,1,1,0,0,0,0,0,1667,1,0,718,433
+a,Internet Engineering Task Force,decision,2,1,1,0,1,2,1,2,1,0,0,0,0,2098,2,1,1789,1602
+a,Oversight Board,decision,1,1,0,0,0,1,1,1,0,0,0,0,0,381,0,0,468,362
+a,all,roles,12,8,4,1,4,12,8,10,4,0,0,0,0,10143,9,3,7691,6051
+a,agreed,roles,11,8,4,1,3,11,8,10,4,0,0,0,0,9200,9,3,7691,6051
+a,G.1.0,roles,4,2,1,1,2,4,2,3,1,0,0,0,0,5386,4,2,3050,2923
+a,G.1.1,roles,4,3,1,0,1,4,3,4,2,0,0,0,0,1890,3,1,2520,1450
+a,G.1.2,roles,4,3,2,0,1,4,3,3,1,0,0,0,0,2867,2,0,2121,1678
+a,Australian Charities and Not-for-profits Commission,roles,2,1,1,0,1,2,1,1,1,0,0,0,0,1700,2,1,330,330
+a,Court of Arbitration for Sport,roles,3,2,0,0,1,3,2,3,0,0,0,0,0,2342,2,1,3070,1985
+a,Creative Commons,roles,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,242,242
+a,ICANN,roles,1,1,1,0,0,1,1,1,1,0,0,0,0,1484,1,0,1074,1074
+a,IFRS Foundation,roles,2,0,0,1,2,2,0,1,0,0,0,0,0,2163,1,1,718,648
+a,Internet Engineering Task Force,roles,2,2,2,0,0,2,2,2,1,0,0,0,0,1522,2,0,1789,1410
+a,Oversight Board,roles,1,1,0,0,0,1,1,1,0,0,0,0,0,381,0,0,468,362
+a,all,frames,12,5,3,3,6,11,5,10,3,0,1,0,0,10932,9,5,7691,5789
+a,agreed,frames,11,5,3,3,5,10,5,10,3,0,1,0,0,10173,9,5,7691,5789
+a,G.1.0,frames,4,0,0,2,4,4,0,3,0,0,0,0,0,5320,4,4,3050,2612
+a,G.1.1,frames,4,2,1,1,1,3,2,4,1,0,1,0,0,1987,3,1,2520,1243
+a,G.1.2,frames,4,3,2,0,1,4,3,3,2,0,0,0,0,3625,2,0,2121,1934
+a,Australian Charities and Not-for-profits Commission,frames,2,1,1,0,1,2,1,1,1,0,0,0,0,2018,2,1,330,330
+a,Court of Arbitration for Sport,frames,3,1,0,1,2,3,1,3,1,0,0,0,0,3469,2,2,3070,2084
+a,Creative Commons,frames,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,242,0
+a,ICANN,frames,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,1074,763
+a,IFRS Foundation,frames,2,0,0,1,2,2,0,1,0,0,0,0,0,1979,1,1,718,648
+a,Internet Engineering Task Force,frames,2,2,2,0,0,2,2,2,1,0,0,0,0,2221,2,0,1789,1602
+a,Oversight Board,frames,1,1,0,0,0,1,1,1,0,0,0,0,0,381,0,0,468,362
+a,all,named,12,9,4,0,2,11,9,10,7,0,0,1,0,11036,9,1,7691,6179
+a,agreed,named,11,9,4,0,1,10,9,10,7,0,0,1,0,10277,9,1,7691,6179
+a,G.1.0,named,4,3,1,0,1,4,3,3,3,0,0,0,0,5079,4,1,3050,3050
+a,G.1.1,named,4,3,1,0,0,3,3,4,3,0,0,1,0,2510,3,0,2520,1356
+a,G.1.2,named,4,3,2,0,1,4,3,3,1,0,0,0,0,3447,2,0,2121,1773
+a,Australian Charities and Not-for-profits Commission,named,2,1,1,0,1,2,1,1,1,0,0,0,0,2259,2,1,330,330
+a,Court of Arbitration for Sport,named,3,2,0,0,0,2,2,3,1,0,0,1,0,2467,2,0,3070,1842
+a,Creative Commons,named,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,242,242
+a,ICANN,named,1,1,1,0,0,1,1,1,1,0,0,0,0,1175,1,0,1074,1074
+a,IFRS Foundation,named,2,1,0,0,1,2,1,1,1,0,0,0,0,1766,1,0,718,718
+a,Internet Engineering Task Force,named,2,2,2,0,0,2,2,2,1,0,0,0,0,2297,2,0,1789,1505
+a,Oversight Board,named,1,1,0,0,0,1,1,1,1,0,0,0,0,521,0,0,468,468
+a,all,shared,12,8,3,0,3,11,8,10,4,0,0,1,0,10426,9,2,7691,5796
+a,agreed,shared,11,8,3,0,2,10,8,10,4,0,0,1,0,9483,9,2,7691,5796
+a,G.1.0,shared,4,2,0,0,2,4,2,3,0,0,0,0,0,4779,4,2,3050,2612
+a,G.1.1,shared,4,3,1,0,0,3,3,4,2,0,0,1,0,2097,3,0,2520,1250
+a,G.1.2,shared,4,3,2,0,1,4,3,3,2,0,0,0,0,3550,2,0,2121,1934
+a,Australian Charities and Not-for-profits Commission,shared,2,1,1,0,1,2,1,1,1,0,0,0,0,1997,2,1,330,330
+a,Court of Arbitration for Sport,shared,3,2,0,0,0,2,2,3,1,0,0,1,0,2601,2,0,3070,1849
+a,Creative Commons,shared,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,242,242
+a,ICANN,shared,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,1074,763
+a,IFRS Foundation,shared,2,1,0,0,1,2,1,1,0,0,0,0,0,1879,1,0,718,648
+a,Internet Engineering Task Force,shared,2,2,2,0,0,2,2,2,1,0,0,0,0,2153,2,0,1789,1602
+a,Oversight Board,shared,1,1,0,0,0,1,1,1,0,0,0,0,0,381,0,0,468,362
+a,all,union,12,8,3,0,3,11,8,10,7,0,0,1,0,12461,9,2,7691,6029
+a,agreed,union,11,8,3,0,2,10,8,10,7,0,0,1,0,11382,9,2,7691,6029
+a,G.1.0,union,4,2,0,0,2,4,2,3,2,0,0,0,0,5245,4,2,3050,2739
+a,G.1.1,union,4,3,1,0,0,3,3,4,3,0,0,1,0,2510,3,0,2520,1356
+a,G.1.2,union,4,3,2,0,1,4,3,3,2,0,0,0,0,4706,2,0,2121,1934
+a,Australian Charities and Not-for-profits Commission,union,2,1,1,0,1,2,1,1,1,0,0,0,0,2916,2,1,330,330
+a,Court of Arbitration for Sport,union,3,2,0,0,0,2,2,3,2,0,0,1,0,2887,2,0,3070,1906
+a,Creative Commons,union,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,242,242
+a,ICANN,union,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,1074,763
+a,IFRS Foundation,union,2,1,0,0,1,2,1,1,1,0,0,0,0,2086,1,0,718,718
+a,Internet Engineering Task Force,union,2,2,2,0,0,2,2,2,1,0,0,0,0,2636,2,0,1789,1602
+a,Oversight Board,union,1,1,0,0,0,1,1,1,1,0,0,0,0,521,0,0,468,468
+b,all,default,12,6,0,0,5,11,6,11,1,0,1,0,0,4631,9,5,4699,2522
+b,agreed,default,11,5,0,0,5,10,5,10,1,0,1,0,0,4383,9,5,4454,2369
+b,G.1.0,default,4,2,0,0,2,4,2,3,1,0,0,0,0,1575,4,2,1748,1053
+b,G.1.1,default,4,2,0,0,2,4,2,4,0,0,0,0,0,1299,3,2,1974,913
+b,G.1.2,default,4,2,0,0,1,3,2,4,0,0,1,0,0,1757,2,1,977,556
+b,Australian Charities and Not-for-profits Commission,default,2,0,0,0,1,1,0,1,0,0,1,0,0,173,2,1,328,0
+b,Court of Arbitration for Sport,default,3,2,0,0,1,3,2,3,0,0,0,0,0,1402,2,1,1791,712
+b,Creative Commons,default,1,1,0,0,0,1,1,1,0,0,0,0,0,125,1,0,241,124
+b,ICANN,default,1,0,0,0,1,1,0,1,0,0,0,0,0,763,1,1,806,657
+b,IFRS Foundation,default,2,2,0,0,0,2,2,2,1,0,0,0,0,397,1,0,393,301
+b,Internet Engineering Task Force,default,2,0,0,0,2,2,0,2,0,0,0,0,0,1586,2,2,780,544
+b,Oversight Board,default,1,1,0,0,0,1,1,1,0,0,0,0,0,185,0,0,360,184
+b,all,decision,12,9,4,1,2,10,8,11,8,1,2,0,0,7598,9,2,4699,3756
+b,agreed,decision,11,8,4,1,2,9,7,10,7,1,2,0,0,6519,9,2,4454,3511
+b,G.1.0,decision,4,2,1,1,1,2,1,3,1,1,2,0,0,1369,4,1,1748,805
+b,G.1.1,decision,4,4,2,0,0,4,4,4,4,0,0,0,0,2495,3,0,1974,1974
+b,G.1.2,decision,4,3,1,0,1,4,3,4,3,0,0,0,0,3734,2,1,977,977
+b,Australian Charities and Not-for-profits Commission,decision,2,2,2,0,0,1,1,1,1,1,1,0,0,510,2,0,328,328
+b,Court of Arbitration for Sport,decision,3,2,1,1,0,2,2,3,2,0,1,0,0,1859,2,0,1791,997
+b,Creative Commons,decision,1,1,0,0,0,1,1,1,1,0,0,0,0,302,1,0,241,241
+b,ICANN,decision,1,0,0,0,1,1,0,1,0,0,0,0,0,781,1,1,806,657
+b,IFRS Foundation,decision,2,2,0,0,0,2,2,2,2,0,0,0,0,1667,1,0,393,393
+b,Internet Engineering Task Force,decision,2,1,1,0,1,2,1,2,1,0,0,0,0,2098,2,1,780,780
+b,Oversight Board,decision,1,1,0,0,0,1,1,1,1,0,0,0,0,381,0,0,360,360
+b,all,roles,12,9,4,1,3,12,9,11,8,0,0,0,0,10143,9,3,4699,4103
+b,agreed,roles,11,8,4,1,3,11,8,10,7,0,0,0,0,9200,9,3,4454,3858
+b,G.1.0,roles,4,2,1,1,2,4,2,3,2,0,0,0,0,5386,4,2,1748,1748
+b,G.1.1,roles,4,3,1,0,1,4,3,4,3,0,0,0,0,1890,3,1,1974,1442
+b,G.1.2,roles,4,4,2,0,0,4,4,4,3,0,0,0,0,2867,2,0,977,913
+b,Australian Charities and Not-for-profits Commission,roles,2,1,1,0,1,2,1,1,1,0,0,0,0,1700,2,1,328,328
+b,Court of Arbitration for Sport,roles,3,2,0,0,1,3,2,3,1,0,0,0,0,2342,2,1,1791,1195
+b,Creative Commons,roles,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,241,241
+b,ICANN,roles,1,1,1,0,0,1,1,1,1,0,0,0,0,1484,1,0,806,806
+b,IFRS Foundation,roles,2,1,0,1,1,2,1,2,1,0,0,0,0,2163,1,1,393,393
+b,Internet Engineering Task Force,roles,2,2,2,0,0,2,2,2,2,0,0,0,0,1522,2,0,780,780
+b,Oversight Board,roles,1,1,0,0,0,1,1,1,1,0,0,0,0,381,0,0,360,360
+b,all,frames,12,6,3,3,5,11,6,11,6,0,1,0,0,10932,9,5,4699,3812
+b,agreed,frames,11,5,3,3,5,10,5,10,5,0,1,0,0,10173,9,5,4454,3567
+b,G.1.0,frames,4,0,0,2,4,4,0,3,0,0,0,0,0,5320,4,4,1748,1599
+b,G.1.1,frames,4,2,1,1,1,3,2,4,2,0,1,0,0,1987,3,1,1974,1236
+b,G.1.2,frames,4,4,2,0,0,4,4,4,4,0,0,0,0,3625,2,0,977,977
+b,Australian Charities and Not-for-profits Commission,frames,2,1,1,0,1,2,1,1,1,0,0,0,0,2018,2,1,328,328
+b,Court of Arbitration for Sport,frames,3,1,0,1,2,3,1,3,1,0,0,0,0,3469,2,2,1791,1294
+b,Creative Commons,frames,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,241,0
+b,ICANN,frames,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,806,657
+b,IFRS Foundation,frames,2,1,0,1,1,2,1,2,1,0,0,0,0,1979,1,1,393,393
+b,Internet Engineering Task Force,frames,2,2,2,0,0,2,2,2,2,0,0,0,0,2221,2,0,780,780
+b,Oversight Board,frames,1,1,0,0,0,1,1,1,1,0,0,0,0,381,0,0,360,360
+b,all,named,12,10,4,0,1,11,10,11,9,0,0,1,0,11036,9,1,4699,3904
+b,agreed,named,11,9,4,0,1,10,9,10,8,0,0,1,0,10277,9,1,4454,3659
+b,G.1.0,named,4,3,1,0,1,4,3,3,3,0,0,0,0,5079,4,1,1748,1748
+b,G.1.1,named,4,3,1,0,0,3,3,4,3,0,0,1,0,2510,3,0,1974,1243
+b,G.1.2,named,4,4,2,0,0,4,4,4,3,0,0,0,0,3447,2,0,977,913
+b,Australian Charities and Not-for-profits Commission,named,2,1,1,0,1,2,1,1,1,0,0,0,0,2259,2,1,328,328
+b,Court of Arbitration for Sport,named,3,2,0,0,0,2,2,3,1,0,0,1,0,2467,2,0,1791,996
+b,Creative Commons,named,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,241,241
+b,ICANN,named,1,1,1,0,0,1,1,1,1,0,0,0,0,1175,1,0,806,806
+b,IFRS Foundation,named,2,2,0,0,0,2,2,2,2,0,0,0,0,1766,1,0,393,393
+b,Internet Engineering Task Force,named,2,2,2,0,0,2,2,2,2,0,0,0,0,2297,2,0,780,780
+b,Oversight Board,named,1,1,0,0,0,1,1,1,1,0,0,0,0,521,0,0,360,360
+b,all,shared,12,9,3,0,2,11,9,11,9,0,0,1,0,10426,9,2,4699,3819
+b,agreed,shared,11,8,3,0,2,10,8,10,8,0,0,1,0,9483,9,2,4454,3574
+b,G.1.0,shared,4,2,0,0,2,4,2,3,2,0,0,0,0,4779,4,2,1748,1599
+b,G.1.1,shared,4,3,1,0,0,3,3,4,3,0,0,1,0,2097,3,0,1974,1243
+b,G.1.2,shared,4,4,2,0,0,4,4,4,4,0,0,0,0,3550,2,0,977,977
+b,Australian Charities and Not-for-profits Commission,shared,2,1,1,0,1,2,1,1,1,0,0,0,0,1997,2,1,328,328
+b,Court of Arbitration for Sport,shared,3,2,0,0,0,2,2,3,2,0,0,1,0,2601,2,0,1791,1060
+b,Creative Commons,shared,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,241,241
+b,ICANN,shared,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,806,657
+b,IFRS Foundation,shared,2,2,0,0,0,2,2,2,2,0,0,0,0,1879,1,0,393,393
+b,Internet Engineering Task Force,shared,2,2,2,0,0,2,2,2,2,0,0,0,0,2153,2,0,780,780
+b,Oversight Board,shared,1,1,0,0,0,1,1,1,1,0,0,0,0,381,0,0,360,360
+b,all,union,12,9,3,0,2,11,9,11,9,0,0,1,0,12461,9,2,4699,3819
+b,agreed,union,11,8,3,0,2,10,8,10,8,0,0,1,0,11382,9,2,4454,3574
+b,G.1.0,union,4,2,0,0,2,4,2,3,2,0,0,0,0,5245,4,2,1748,1599
+b,G.1.1,union,4,3,1,0,0,3,3,4,3,0,0,1,0,2510,3,0,1974,1243
+b,G.1.2,union,4,4,2,0,0,4,4,4,4,0,0,0,0,4706,2,0,977,977
+b,Australian Charities and Not-for-profits Commission,union,2,1,1,0,1,2,1,1,1,0,0,0,0,2916,2,1,328,328
+b,Court of Arbitration for Sport,union,3,2,0,0,0,2,2,3,2,0,0,1,0,2887,2,0,1791,1060
+b,Creative Commons,union,1,1,0,0,0,1,1,1,1,0,0,0,0,551,1,0,241,241
+b,ICANN,union,1,0,0,0,1,1,0,1,0,0,0,0,0,864,1,1,806,657
+b,IFRS Foundation,union,2,2,0,0,0,2,2,2,2,0,0,0,0,2086,1,0,393,393
+b,Internet Engineering Task Force,union,2,2,2,0,0,2,2,2,2,0,0,0,0,2636,2,0,780,780
+b,Oversight Board,union,1,1,0,0,0,1,1,1,1,0,0,0,0,521,0,0,360,360

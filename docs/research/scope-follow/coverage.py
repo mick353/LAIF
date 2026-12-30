@@ -39,7 +39,7 @@ def match(text, base, supplement):
 def compare(root, group):
     work = root/"scope-follow"
     check_lock(work, group)
-    folder = work/"ordered/prior" if group == "prior" else work/"blind/blind"
+    folder = work/{"prior": "ordered/prior", "blind": "blind/blind", "followup": "check/followup"}[group]
     for ref, source, row, text, base, _ in verified(root, group):
         uid = row["id"]
         other = load(folder/uid/"named/prediction.json")

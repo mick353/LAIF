@@ -43,6 +43,7 @@ main. Site v65 retains the v61 assessment method and adds optional selection ins
 | Provision navigation | [PC and private Site v65](PROVISION_REVIEW.md) | [135/184 visible](../research/provision-study-20261228/README.md), 78/184 complete original citations. No change to decisions. |
 | Actor and evidence review | [Development results](../research/proof-28b/README.md) | Current 13/16 on fresh transfer, event challenger 8/16. No default change. [Earlier selections](PROVISION_REVIEW.md) available offline. New inspections use v2. |
 | Oversight and citation review | [Two collections and three profiles](../research/authority-30/README.md) | 8/12 vs 7/12 on the final blind comparison. Both made two wrong firm calls. Keep the default. [PC review](PROVISION_REVIEW.md) shows missing role wording and surrounding passages. |
+| Power and scope | [New transfer and follow-up](../research/scope-follow/README.md) | Final 12, current 5 or 6 correct, explicit choices 9 or 10 and shared wording 8 or 9. No promotion. |
 | Qualification | Fresh round sealed, not scored | No new default or sealed scoring without a frozen candidate |
 
 
@@ -97,7 +98,9 @@ fresh sealed round says otherwise. Reader output does not change LAIF scores.
 - [x] Test provision links, actor matching and compact CPU inference on disclosed data. Test retrieval on two fresh samples.
 - [x] Test role and exception reasoning with matched-length controls. [Results](../research/proof-28b/README.md).
 - [x] Share an [actor and target brief](../research/authority-30/brief.json) with separate development annotators. Compare scrutiny, challenge and disclosure on two new samples.
-- [ ] Codex owns the remaining target errors. Test whether a separate source-backed account of each party's power can distinguish the reviewer, the reviewed body and a routine operator. Check the role evidence separately from the right or restriction. Investigate T07 as a reference-scope question without editing the labels. Preserve D3 for Mick. Do not open the qualification round.
+- [x] Test role evidence separately from the procedure and rerun the T07 charter with earlier context. Keep original judgments intact.
+- [ ] Codex owns unproven authority, scope and missing qualifications. Test whether role evidence establishes a power over others, not just an investigation of the party. Verify the operation affected by each exception. Keep the 36 new cases as disclosed material and D3 for Mick. No qualification run.
+
 
 - [x] Run #248's reader and the current default on Swift over the same disclosed
   rounds. Kept linked operations. #248 closed after #261.
@@ -327,6 +330,8 @@ The current list is under "What to do next" above.
   unreachable from the cloud environment on 30 November.
 
 ## Handoff log
+
+30 December · Codex · codex/scope-follow. [Power and scope](../research/scope-follow/README.md). Five local methods and a directional combination tested. Better citation coverage did not satisfy qualification. The PC comparison is optional research, the Site and default are unchanged. W04 and W08 remain open.
 
 30 December · Codex · codex/authority-30. [Recorded results](../research/authority-30/README.md). The decision-first development reader recovered two mixed cases on the final twelve but introduced a scrutiny error. No promotion. Verified offline pages for 248 records and two saved Site selections. The 28 excerpts are now disclosed development material. No Site change.
 
