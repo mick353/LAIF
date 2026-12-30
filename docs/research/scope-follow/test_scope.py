@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import inspect_scope as ui
 import trial
-from trial import frames, roles, mb
+from trial import frames, roles
 
 
 class ScopeTests(unittest.TestCase):
@@ -108,3 +108,42 @@ class ScopeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ui.main(args)
                 self.assertEqual(worker.call_count, 1)
+
+    def test_one_method_cannot_supply_multiple_votes(self):
+        from directions import combine
+        answers = {k: self.resolve() for k in ui.METHODS}
+        decision = self.resolve(self.case)
+        decision["witnesses"] *= 4
+        answers["default"] = decision
+        self.assertEqual(combine(self.text, self.component, answers)["label"], "UNRESOLVED")
+        answers["decision"] = self.resolve(self.case)
+        answers["roles"] = self.resolve(self.case)
+        result = combine(self.text, self.component, answers)
+        self.assertEqual(result["label"], "EXPLICIT")
+        self.assertEqual(len(result["witnesses"]), 1)
+        answers["frames"] = dict(self.resolve(), label="REVIEW")
+        self.assertEqual(combine(self.text, self.component, answers)["label"], "REVIEW")
+        answers["frames"] = dict(self.resolve(), label="UNAVAILABLE")
+        self.assertEqual(combine(self.text, self.component, answers)["label"], "UNAVAILABLE")
+
+    def test_separate_sides_and_exclusions(self):
+        from directions import combine
+        no = dict(self.case, d_effect="expressly_barred", f_rule=[3])
+        answers = dict(default=self.resolve(self.case), decision=self.resolve(no),
+                       roles=self.resolve(self.case), frames=self.resolve(no), named=self.resolve(no, self.case))
+        result = combine(self.text, self.component, answers)
+        self.assertEqual(result["label"], "MIXED")
+        for w in result["witnesses"]:
+            self.assertEqual(w["quote"], self.text[w["start"]:w["end"]])
+        for key, n in zip(("default", "roles", "named"), (1, 2, 3)):
+            answers[key] = self.resolve(dict(self.case, e_basis=[n], f_rule=[n]))
+        self.assertEqual(combine(self.text, self.component, answers)["label"], "REVIEW")
+        self.assertEqual(combine(self.text, self.component, answers, overlap=1)["label"], "EXPLICIT")
+
+    def test_nearby_budget_cannot_borrow_from_another_side(self):
+        from coverage import match
+        base = self.resolve(self.case)
+        excluded = self.resolve(dict(self.case, d_effect="expressly_barred", f_rule=[3]))
+        extended, control = match(self.text, base, excluded)
+        self.assertEqual(extended, base)
+        self.assertEqual(control, base)

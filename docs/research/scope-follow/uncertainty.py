@@ -5,7 +5,7 @@ from random import Random
 from statistics import quantiles
 
 
-def intervals(data, draws=5000):
+def intervals(data, size, draws=5000):
     publishers = sorted({r["source"] for r in data})
     rng = Random(42)
     weights = [rng.choices(publishers, k=len(publishers)) for _ in range(draws)]
@@ -17,9 +17,9 @@ def intervals(data, draws=5000):
                 if r["method"] in bucket:
                     raise ValueError("Repeated reading")
                 bucket[r["method"]] = r
-        if len(by_id) != 24:
+        if len(by_id) != size:
             raise ValueError("Incomplete transfer")
-        for method in ("decision", "roles", "frames", "named"):
+        for method in ("decision", "roles", "frames", "named", "shared", "union"):
             for measure in ("exact", "complete"):
                 cells = {p: [0, 0] for p in publishers}
                 for pair in by_id.values():
@@ -46,9 +46,10 @@ def intervals(data, draws=5000):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent/"blind"
+    import sys
+    root = Path(sys.argv[1])
     with (root/"rows.csv").open(encoding="utf8", newline="") as handle:
-        rows = list(intervals(list(csv.DictReader(handle))))
+        rows = list(intervals(list(csv.DictReader(handle)), int(sys.argv[2])))
     with (root/"intervals.csv").open("x", encoding="utf8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

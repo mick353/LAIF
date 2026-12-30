@@ -81,7 +81,17 @@ small{font-size:.91rem}.tag{color:#07584e}summary:focus-visible{outline:3px soli
         html.append("<p class='warn'>Only the selected passage was read. Check the rest for who holds power and what limits apply.</p>")
     for key, name in METHODS.items():
         html.append(f'<p>{name} · <b>{LABELS[answers[key]["label"]]}</b></p>')
-    html.append("</header><section><h2>Whose power is at issue?</h2>"
+    from directions import combine
+    shared = combine(text, component, answers)
+    html.append("<details><summary>Compare provision and exclusion separately</summary>"
+                "<p>Experimental result · <b>"+LABELS[shared["label"]]+"</b></p>"
+                "<p>At least three of five readings must select each direction. "
+                "The highlights below retain characters cited by at least two for that direction. "
+                "Shared fragments can omit important conditions. The five readings use the same model.</p>")
+    for w in shared["witnesses"]:
+        html.append(f'<p><b>{SIDES[w["polarity"]]}</b> · Characters {start+w["start"]+1}–{start+w["end"]}</p>'
+                    f'<blockquote>{escape(w["quote"])}</blockquote>')
+    html.append("</details></header><section><h2>Whose power is at issue?</h2>"
                 "<p>Identify the party whose conduct, decision or record is being examined. What shows they exercise authority? "
                 "Check whether the evidence concerns their conduct or just one decision.</p>")
     relation = answers["roles"].get("raw", {}).get("a_relation")

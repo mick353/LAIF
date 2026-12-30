@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import trial
+import directions
 import score
 import stats
 from run import cases, mb, matrix
@@ -28,8 +29,10 @@ def verified(root, group):
             decision = score.new_prediction(previous/"decision/previous", uid, c, text)
             yield "historical", source, reference(uid, c, text, ref), text, base, decision
         packs = [(previous/"fresh", previous/"blind/fresh"), (previous/"transfer", previous/"sector/transfer")]
-    else:
+    elif group == "blind":
         packs = [(root/"scope-follow/fresh", root/"scope-follow/blind/blind")]
+    else:
+        packs = [(root/"scope-follow/followup", root/"scope-follow/check/followup")]
     for folder, output in packs:
         sources = load(folder/"private/sources.json")
         inputs = records(folder/"inputs.jsonl")
@@ -74,7 +77,7 @@ def assess(row, text, pred):
 
 
 def rows(root, group):
-    path = root/"scope-follow"/("development" if group == "prior" else "blind")/group
+    path = root/"scope-follow"/{"prior": "development", "blind": "blind", "followup": "check"}[group]/group
     for ref, source, row, text, default, decision in verified(root, group):
         uid = row["id"]
         roles = load(path/uid/"roles/prediction.json")
@@ -84,7 +87,9 @@ def rows(root, group):
         named = load(named_path/uid/"named/prediction.json")
         methods = dict(default=default, decision=decision, roles=roles, frames=frames, named=named)
         different = int(len({v["label"] for v in methods.values()}) > 1)
-        for method, pred in methods.items():
+        aggregate = {k: directions.combine(text, row["component"], methods, overlap=n)
+                     for k, n in (("shared", 2), ("union", 1))}
+        for method, pred in {**methods, **aggregate}.items():
             record = dict(group=ref, source=source, method=method, **assess(row, text, pred))
             record.update(disagreement=different, required_chars="", matched_chars="")
             if ref != "historical":
@@ -124,6 +129,10 @@ def fingerprint(work, group):
     if group == "blind":
         folders = {"blind": 120}
         files = ["fresh/inputs.jsonl", "fresh/private/a.jsonl", "fresh/private/b.jsonl", "fresh/private/sources.json"]
+    elif group == "followup":
+        folders = {"check": 60}
+        files = ["followup/inputs.jsonl", "followup/private/a.jsonl",
+                 "followup/private/b.jsonl", "followup/private/sources.json"]
     else:
         folders = {"development": 99, "typed": 99, "ordered": 171}
         files = []
@@ -145,7 +154,7 @@ def check_lock(work, group):
 def main(root, group, out):
     check_lock(root/"scope-follow", group)
     result = list(rows(root, group))
-    if len({r["id"] for r in result}) != (63 if group == "prior" else 24):
+    if len({r["id"] for r in result}) != {"prior": 63, "blind": 24, "followup": 12}[group]:
         raise ValueError("Wrong denominator")
     totals = list(summary(result))
     stats.agreement(result)
@@ -161,7 +170,7 @@ def main(root, group, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
-    parser.add_argument("group", choices=["prior", "blind"])
+    parser.add_argument("group", choices=["prior", "blind", "followup"])
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
     main(args.root, args.group, args.out)
