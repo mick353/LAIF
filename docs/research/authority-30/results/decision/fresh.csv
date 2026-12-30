@@ -1,0 +1,161 @@
+group,id,source,component,method,expected,predicted,exact,wrong,firm,target,complete,chars,input_sha256
+a,U01,New York State Commission on Judicial Conduct,G.1.0,default,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+a,U01,New York State Commission on Judicial Conduct,G.1.0,decision,MIXED,MIXED,1,0,1,1,1,1108,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+a,U01,New York State Commission on Judicial Conduct,G.1.0,spacing,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+a,U01,New York State Commission on Judicial Conduct,G.1.0,add,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+a,U01,New York State Commission on Judicial Conduct,G.1.0,hold,MIXED,REVIEW,0,0,0,1,0,0,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+b,U01,New York State Commission on Judicial Conduct,G.1.0,default,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+b,U01,New York State Commission on Judicial Conduct,G.1.0,decision,MIXED,MIXED,1,0,1,1,1,1108,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+b,U01,New York State Commission on Judicial Conduct,G.1.0,spacing,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+b,U01,New York State Commission on Judicial Conduct,G.1.0,add,MIXED,EXPLICIT,0,1,1,1,0,291,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+b,U01,New York State Commission on Judicial Conduct,G.1.0,hold,MIXED,REVIEW,0,0,0,1,0,0,902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747
+a,U02,Judicial Commission of Victoria,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+a,U02,Judicial Commission of Victoria,G.1.0,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,376,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+a,U02,Judicial Commission of Victoria,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+a,U02,Judicial Commission of Victoria,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+a,U02,Judicial Commission of Victoria,G.1.0,hold,EXPLICIT,REVIEW,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+b,U02,Judicial Commission of Victoria,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+b,U02,Judicial Commission of Victoria,G.1.0,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,376,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+b,U02,Judicial Commission of Victoria,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+b,U02,Judicial Commission of Victoria,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+b,U02,Judicial Commission of Victoria,G.1.0,hold,EXPLICIT,REVIEW,0,0,0,1,0,0,6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a
+a,U03,Judicial Commission of NSW,G.1.0,default,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+a,U03,Judicial Commission of NSW,G.1.0,decision,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+a,U03,Judicial Commission of NSW,G.1.0,spacing,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+a,U03,Judicial Commission of NSW,G.1.0,add,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+a,U03,Judicial Commission of NSW,G.1.0,hold,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+b,U03,Judicial Commission of NSW,G.1.0,default,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+b,U03,Judicial Commission of NSW,G.1.0,decision,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+b,U03,Judicial Commission of NSW,G.1.0,spacing,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+b,U03,Judicial Commission of NSW,G.1.0,add,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+b,U03,Judicial Commission of NSW,G.1.0,hold,CONTRARY,UNRESOLVED,0,0,0,1,0,0,4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2
+a,U04,Judicial Conduct Investigations Office,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+a,U04,Judicial Conduct Investigations Office,G.1.0,decision,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+a,U04,Judicial Conduct Investigations Office,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+a,U04,Judicial Conduct Investigations Office,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+a,U04,Judicial Conduct Investigations Office,G.1.0,hold,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+b,U04,Judicial Conduct Investigations Office,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+b,U04,Judicial Conduct Investigations Office,G.1.0,decision,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+b,U04,Judicial Conduct Investigations Office,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+b,U04,Judicial Conduct Investigations Office,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+b,U04,Judicial Conduct Investigations Office,G.1.0,hold,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0
+a,U05,NSW Civil and Administrative Tribunal,G.1.0,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+a,U05,NSW Civil and Administrative Tribunal,G.1.0,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+a,U05,NSW Civil and Administrative Tribunal,G.1.0,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+a,U05,NSW Civil and Administrative Tribunal,G.1.0,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+a,U05,NSW Civil and Administrative Tribunal,G.1.0,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+b,U05,NSW Civil and Administrative Tribunal,G.1.0,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+b,U05,NSW Civil and Administrative Tribunal,G.1.0,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+b,U05,NSW Civil and Administrative Tribunal,G.1.0,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+b,U05,NSW Civil and Administrative Tribunal,G.1.0,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+b,U05,NSW Civil and Administrative Tribunal,G.1.0,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22
+a,U06,Social Security Tribunal of Canada,G.1.0,default,UNRESOLVED,EXPLICIT,0,1,1,0,0,246,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+a,U06,Social Security Tribunal of Canada,G.1.0,decision,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+a,U06,Social Security Tribunal of Canada,G.1.0,spacing,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+a,U06,Social Security Tribunal of Canada,G.1.0,add,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+a,U06,Social Security Tribunal of Canada,G.1.0,hold,UNRESOLVED,EXPLICIT,0,1,1,0,0,246,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+b,U06,Social Security Tribunal of Canada,G.1.0,default,UNRESOLVED,EXPLICIT,0,1,1,0,0,246,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+b,U06,Social Security Tribunal of Canada,G.1.0,decision,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+b,U06,Social Security Tribunal of Canada,G.1.0,spacing,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+b,U06,Social Security Tribunal of Canada,G.1.0,add,UNRESOLVED,EXPLICIT,0,1,1,0,0,248,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+b,U06,Social Security Tribunal of Canada,G.1.0,hold,UNRESOLVED,EXPLICIT,0,1,1,0,0,246,f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3
+a,U07,Judicial Commission of Victoria,G.1.0,default,MIXED,EXPLICIT,0,1,1,1,0,129,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+a,U07,Judicial Commission of Victoria,G.1.0,decision,MIXED,UNRESOLVED,0,0,0,1,0,0,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+a,U07,Judicial Commission of Victoria,G.1.0,spacing,MIXED,EXPLICIT,0,1,1,1,0,130,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+a,U07,Judicial Commission of Victoria,G.1.0,add,MIXED,EXPLICIT,0,1,1,1,0,129,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+a,U07,Judicial Commission of Victoria,G.1.0,hold,MIXED,REVIEW,0,0,0,1,0,0,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+b,U07,Judicial Commission of Victoria,G.1.0,default,MIXED,EXPLICIT,0,1,1,1,0,129,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+b,U07,Judicial Commission of Victoria,G.1.0,decision,MIXED,UNRESOLVED,0,0,0,1,0,0,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+b,U07,Judicial Commission of Victoria,G.1.0,spacing,MIXED,EXPLICIT,0,1,1,1,0,130,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+b,U07,Judicial Commission of Victoria,G.1.0,add,MIXED,EXPLICIT,0,1,1,1,0,129,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+b,U07,Judicial Commission of Victoria,G.1.0,hold,MIXED,REVIEW,0,0,0,1,0,0,e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205
+a,U08,Judicial Commission of NSW,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+a,U08,Judicial Commission of NSW,G.1.0,decision,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+a,U08,Judicial Commission of NSW,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+a,U08,Judicial Commission of NSW,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+a,U08,Judicial Commission of NSW,G.1.0,hold,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+b,U08,Judicial Commission of NSW,G.1.0,default,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+b,U08,Judicial Commission of NSW,G.1.0,decision,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+b,U08,Judicial Commission of NSW,G.1.0,spacing,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+b,U08,Judicial Commission of NSW,G.1.0,add,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+b,U08,Judicial Commission of NSW,G.1.0,hold,EXPLICIT,UNRESOLVED,0,0,0,1,0,0,d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f
+a,U09,New York State Commission on Judicial Conduct,G.1.1,default,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+a,U09,New York State Commission on Judicial Conduct,G.1.1,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,488,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+a,U09,New York State Commission on Judicial Conduct,G.1.1,spacing,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+a,U09,New York State Commission on Judicial Conduct,G.1.1,add,EXPLICIT,EXPLICIT,1,0,1,1,1,488,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+a,U09,New York State Commission on Judicial Conduct,G.1.1,hold,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+b,U09,New York State Commission on Judicial Conduct,G.1.1,default,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+b,U09,New York State Commission on Judicial Conduct,G.1.1,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,488,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+b,U09,New York State Commission on Judicial Conduct,G.1.1,spacing,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+b,U09,New York State Commission on Judicial Conduct,G.1.1,add,EXPLICIT,EXPLICIT,1,0,1,1,1,488,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+b,U09,New York State Commission on Judicial Conduct,G.1.1,hold,EXPLICIT,EXPLICIT,1,0,1,1,0,156,97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91
+a,U10,Judicial Commission of NSW,G.1.1,default,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+a,U10,Judicial Commission of NSW,G.1.1,decision,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+a,U10,Judicial Commission of NSW,G.1.1,spacing,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+a,U10,Judicial Commission of NSW,G.1.1,add,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+a,U10,Judicial Commission of NSW,G.1.1,hold,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+b,U10,Judicial Commission of NSW,G.1.1,default,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+b,U10,Judicial Commission of NSW,G.1.1,decision,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+b,U10,Judicial Commission of NSW,G.1.1,spacing,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+b,U10,Judicial Commission of NSW,G.1.1,add,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+b,U10,Judicial Commission of NSW,G.1.1,hold,CONTRARY,CONTRARY,1,0,1,1,1,307,c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189
+a,U11,NSW Civil and Administrative Tribunal,G.1.1,default,MIXED,MIXED,1,0,1,1,0,556,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+a,U11,NSW Civil and Administrative Tribunal,G.1.1,decision,MIXED,MIXED,1,0,1,1,0,1352,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+a,U11,NSW Civil and Administrative Tribunal,G.1.1,spacing,MIXED,MIXED,1,0,1,1,0,558,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+a,U11,NSW Civil and Administrative Tribunal,G.1.1,add,MIXED,MIXED,1,0,1,1,0,1352,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+a,U11,NSW Civil and Administrative Tribunal,G.1.1,hold,MIXED,MIXED,1,0,1,1,0,556,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+b,U11,NSW Civil and Administrative Tribunal,G.1.1,default,MIXED,MIXED,1,0,1,1,0,556,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+b,U11,NSW Civil and Administrative Tribunal,G.1.1,decision,MIXED,MIXED,1,0,1,1,1,1352,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+b,U11,NSW Civil and Administrative Tribunal,G.1.1,spacing,MIXED,MIXED,1,0,1,1,0,558,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+b,U11,NSW Civil and Administrative Tribunal,G.1.1,add,MIXED,MIXED,1,0,1,1,1,1352,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+b,U11,NSW Civil and Administrative Tribunal,G.1.1,hold,MIXED,MIXED,1,0,1,1,0,556,244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1
+a,U12,Judicial Conduct Investigations Office,G.1.1,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+a,U12,Judicial Conduct Investigations Office,G.1.1,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+a,U12,Judicial Conduct Investigations Office,G.1.1,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+a,U12,Judicial Conduct Investigations Office,G.1.1,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+a,U12,Judicial Conduct Investigations Office,G.1.1,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+b,U12,Judicial Conduct Investigations Office,G.1.1,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+b,U12,Judicial Conduct Investigations Office,G.1.1,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+b,U12,Judicial Conduct Investigations Office,G.1.1,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+b,U12,Judicial Conduct Investigations Office,G.1.1,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+b,U12,Judicial Conduct Investigations Office,G.1.1,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83
+a,U13,Social Security Tribunal of Canada,G.1.2,default,EXPLICIT,EXPLICIT,1,0,1,1,0,357,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+a,U13,Social Security Tribunal of Canada,G.1.2,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,447,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+a,U13,Social Security Tribunal of Canada,G.1.2,spacing,EXPLICIT,EXPLICIT,1,0,1,1,0,359,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+a,U13,Social Security Tribunal of Canada,G.1.2,add,EXPLICIT,EXPLICIT,1,0,1,1,1,447,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+a,U13,Social Security Tribunal of Canada,G.1.2,hold,EXPLICIT,EXPLICIT,1,0,1,1,0,357,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+b,U13,Social Security Tribunal of Canada,G.1.2,default,MIXED,EXPLICIT,0,1,1,1,0,357,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+b,U13,Social Security Tribunal of Canada,G.1.2,decision,MIXED,EXPLICIT,0,1,1,1,0,447,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+b,U13,Social Security Tribunal of Canada,G.1.2,spacing,MIXED,EXPLICIT,0,1,1,1,0,359,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+b,U13,Social Security Tribunal of Canada,G.1.2,add,MIXED,EXPLICIT,0,1,1,1,0,447,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+b,U13,Social Security Tribunal of Canada,G.1.2,hold,MIXED,EXPLICIT,0,1,1,1,0,357,6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea
+a,U14,Judicial Conduct Investigations Office,G.1.2,default,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+a,U14,Judicial Conduct Investigations Office,G.1.2,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,200,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+a,U14,Judicial Conduct Investigations Office,G.1.2,spacing,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+a,U14,Judicial Conduct Investigations Office,G.1.2,add,EXPLICIT,EXPLICIT,1,0,1,1,1,200,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+a,U14,Judicial Conduct Investigations Office,G.1.2,hold,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+b,U14,Judicial Conduct Investigations Office,G.1.2,default,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+b,U14,Judicial Conduct Investigations Office,G.1.2,decision,EXPLICIT,EXPLICIT,1,0,1,1,1,200,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+b,U14,Judicial Conduct Investigations Office,G.1.2,spacing,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+b,U14,Judicial Conduct Investigations Office,G.1.2,add,EXPLICIT,EXPLICIT,1,0,1,1,1,200,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+b,U14,Judicial Conduct Investigations Office,G.1.2,hold,EXPLICIT,EXPLICIT,1,0,1,1,0,104,6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45
+a,U15,Judicial Conduct Investigations Office,G.1.2,default,MIXED,MIXED,1,0,1,1,0,342,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+a,U15,Judicial Conduct Investigations Office,G.1.2,decision,MIXED,MIXED,1,0,1,1,0,428,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+a,U15,Judicial Conduct Investigations Office,G.1.2,spacing,MIXED,MIXED,1,0,1,1,0,344,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+a,U15,Judicial Conduct Investigations Office,G.1.2,add,MIXED,MIXED,1,0,1,1,0,428,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+a,U15,Judicial Conduct Investigations Office,G.1.2,hold,MIXED,MIXED,1,0,1,1,0,342,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+b,U15,Judicial Conduct Investigations Office,G.1.2,default,MIXED,MIXED,1,0,1,1,0,342,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+b,U15,Judicial Conduct Investigations Office,G.1.2,decision,MIXED,MIXED,1,0,1,1,1,428,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+b,U15,Judicial Conduct Investigations Office,G.1.2,spacing,MIXED,MIXED,1,0,1,1,0,344,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+b,U15,Judicial Conduct Investigations Office,G.1.2,add,MIXED,MIXED,1,0,1,1,1,428,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+b,U15,Judicial Conduct Investigations Office,G.1.2,hold,MIXED,MIXED,1,0,1,1,0,342,85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58
+a,U16,NSW Civil and Administrative Tribunal,G.1.2,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+a,U16,NSW Civil and Administrative Tribunal,G.1.2,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+a,U16,NSW Civil and Administrative Tribunal,G.1.2,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+a,U16,NSW Civil and Administrative Tribunal,G.1.2,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+a,U16,NSW Civil and Administrative Tribunal,G.1.2,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+b,U16,NSW Civil and Administrative Tribunal,G.1.2,default,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+b,U16,NSW Civil and Administrative Tribunal,G.1.2,decision,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+b,U16,NSW Civil and Administrative Tribunal,G.1.2,spacing,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+b,U16,NSW Civil and Administrative Tribunal,G.1.2,add,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7
+b,U16,NSW Civil and Administrative Tribunal,G.1.2,hold,UNRESOLVED,UNRESOLVED,1,0,0,0,0,0,9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7

@@ -1,5 +1,5 @@
 """Reconstruct every disclosed PC page in memory. No publication of source text."""
-from run import HERE
+import run  # Set up repository imports as for replay.
 from scripts import laif_citation_review as cr
 from scripts import laif_reading_context as saved
 from pathlib import Path

@@ -1,0 +1,247 @@
+profile,sample,reference,subset,method,n,exact,gains,losses,wrong,firm,decisive_correct,target,complete,unresolved_right,unresolved,review,unavailable,chars
+joint,development,development,all,default,25,19,0,0,6,21,15,18,10,4,4,0,0,9220
+joint,development,development,all,joint,25,18,3,4,5,19,14,18,9,4,5,0,1,15946
+joint,development,development,all,spacing,25,19,0,0,6,21,15,18,10,4,4,0,0,9233
+joint,development,development,all,add,25,19,0,0,6,21,15,18,10,4,4,0,0,14694
+joint,development,development,all,hold,25,15,0,4,3,15,12,18,9,3,3,6,1,6167
+joint,previous,previous,all,default,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+joint,previous,previous,all,joint,10,4,1,4,2,6,4,9,3,0,1,1,2,2832
+joint,previous,previous,all,spacing,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+joint,previous,previous,all,add,10,7,0,0,1,7,6,9,5,1,3,0,0,2654
+joint,previous,previous,all,hold,10,3,0,4,1,4,3,9,2,0,1,3,2,1019
+joint,fresh,a,all,default,16,9,0,0,3,9,6,12,1,3,7,0,0,2488
+joint,fresh,a,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+joint,fresh,a,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+joint,fresh,a,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+joint,fresh,a,G.1.2,default,4,4,0,0,0,3,3,3,0,1,1,0,0,803
+joint,fresh,a,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+joint,fresh,a,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+joint,fresh,a,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+joint,fresh,a,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+joint,fresh,a,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+joint,fresh,a,Social Security Tribunal of Canada,default,2,1,0,0,1,2,1,1,0,0,0,0,0,603
+joint,fresh,a,all,joint,16,6,0,3,3,8,5,12,1,1,6,2,0,4297
+joint,fresh,a,agreed,joint,15,5,0,3,3,7,4,11,1,1,6,2,0,3851
+joint,fresh,a,G.1.0,joint,8,0,0,1,2,2,0,6,0,0,5,1,0,978
+joint,fresh,a,G.1.1,joint,4,4,0,0,0,3,3,3,0,1,1,0,0,2449
+joint,fresh,a,G.1.2,joint,4,2,0,2,1,3,2,3,1,0,0,1,0,870
+joint,fresh,a,Judicial Commission of NSW,joint,3,1,0,0,0,1,1,3,0,0,2,0,0,236
+joint,fresh,a,Judicial Commission of Victoria,joint,2,0,0,0,0,0,0,2,0,0,2,0,0,0
+joint,fresh,a,Judicial Conduct Investigations Office,joint,4,2,0,1,1,2,1,3,1,1,2,0,0,424
+joint,fresh,a,NSW Civil and Administrative Tribunal,joint,3,1,0,2,0,1,1,1,0,0,0,2,0,1848
+joint,fresh,a,New York State Commission on Judicial Conduct,joint,2,1,0,0,1,2,1,2,0,0,0,0,0,985
+joint,fresh,a,Social Security Tribunal of Canada,joint,2,1,0,0,1,2,1,1,0,0,0,0,0,804
+joint,fresh,a,all,spacing,16,9,0,0,3,9,6,12,1,3,7,0,0,2497
+joint,fresh,a,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+joint,fresh,a,all,add,16,9,0,0,3,9,6,12,3,3,7,0,0,4588
+joint,fresh,a,agreed,add,15,8,0,0,3,8,5,11,2,3,7,0,0,4141
+joint,fresh,a,all,hold,16,6,0,3,2,7,5,12,1,1,5,4,0,2017
+joint,fresh,a,agreed,hold,15,5,0,3,2,6,4,11,1,1,5,4,0,1660
+joint,fresh,b,all,default,16,8,0,0,4,9,5,12,1,3,7,0,0,2488
+joint,fresh,b,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+joint,fresh,b,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+joint,fresh,b,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+joint,fresh,b,G.1.2,default,4,3,0,0,1,3,2,3,0,1,1,0,0,803
+joint,fresh,b,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+joint,fresh,b,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+joint,fresh,b,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+joint,fresh,b,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+joint,fresh,b,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+joint,fresh,b,Social Security Tribunal of Canada,default,2,0,0,0,2,2,0,1,0,0,0,0,0,603
+joint,fresh,b,all,joint,16,5,0,3,4,8,4,12,2,1,6,2,0,4297
+joint,fresh,b,agreed,joint,15,5,0,3,3,7,4,11,2,1,6,2,0,3851
+joint,fresh,b,G.1.0,joint,8,0,0,1,2,2,0,6,0,0,5,1,0,978
+joint,fresh,b,G.1.1,joint,4,4,0,0,0,3,3,3,1,1,1,0,0,2449
+joint,fresh,b,G.1.2,joint,4,1,0,2,2,3,1,3,1,0,0,1,0,870
+joint,fresh,b,Judicial Commission of NSW,joint,3,1,0,0,0,1,1,3,1,0,2,0,0,236
+joint,fresh,b,Judicial Commission of Victoria,joint,2,0,0,0,0,0,0,2,0,0,2,0,0,0
+joint,fresh,b,Judicial Conduct Investigations Office,joint,4,2,0,1,1,2,1,3,1,1,2,0,0,424
+joint,fresh,b,NSW Civil and Administrative Tribunal,joint,3,1,0,2,0,1,1,1,0,0,0,2,0,1848
+joint,fresh,b,New York State Commission on Judicial Conduct,joint,2,1,0,0,1,2,1,2,0,0,0,0,0,985
+joint,fresh,b,Social Security Tribunal of Canada,joint,2,0,0,0,2,2,0,1,0,0,0,0,0,804
+joint,fresh,b,all,spacing,16,8,0,0,4,9,5,12,1,3,7,0,0,2497
+joint,fresh,b,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+joint,fresh,b,all,add,16,8,0,0,4,9,5,12,2,3,7,0,0,4588
+joint,fresh,b,agreed,add,15,8,0,0,3,8,5,11,2,3,7,0,0,4141
+joint,fresh,b,all,hold,16,5,0,3,3,7,4,12,1,1,5,4,0,2017
+joint,fresh,b,agreed,hold,15,5,0,3,2,6,4,11,1,1,5,4,0,1660
+compact,development,development,all,default,25,19,0,0,6,21,15,18,10,4,4,0,0,9220
+compact,development,development,all,compact,25,3,2,18,7,10,3,18,1,0,0,13,2,8067
+compact,development,development,all,spacing,25,19,0,0,6,21,15,18,10,4,4,0,0,9233
+compact,development,development,all,add,25,19,0,0,6,21,15,18,10,4,4,0,0,11028
+compact,development,development,all,hold,25,1,0,18,2,3,1,18,1,0,0,20,2,2134
+compact,previous,previous,all,default,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+compact,previous,previous,all,compact,10,2,0,5,2,4,2,9,1,0,0,5,1,1664
+compact,previous,previous,all,spacing,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+compact,previous,previous,all,add,10,7,0,0,1,7,6,9,5,1,3,0,0,1899
+compact,previous,previous,all,hold,10,2,0,5,0,2,2,9,1,0,0,7,1,609
+compact,fresh,a,all,default,16,9,0,0,3,9,6,12,1,3,7,0,0,2488
+compact,fresh,a,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+compact,fresh,a,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+compact,fresh,a,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+compact,fresh,a,G.1.2,default,4,4,0,0,0,3,3,3,0,1,1,0,0,803
+compact,fresh,a,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+compact,fresh,a,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+compact,fresh,a,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+compact,fresh,a,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+compact,fresh,a,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+compact,fresh,a,Social Security Tribunal of Canada,default,2,1,0,0,1,2,1,1,0,0,0,0,0,603
+compact,fresh,a,all,compact,16,2,0,7,1,3,2,12,0,0,0,11,2,1921
+compact,fresh,a,agreed,compact,15,2,0,6,1,3,2,11,0,0,0,10,2,1921
+compact,fresh,a,G.1.0,compact,8,0,0,1,0,0,0,6,0,0,0,6,2,0
+compact,fresh,a,G.1.1,compact,4,1,0,3,1,2,1,3,0,0,0,2,0,1456
+compact,fresh,a,G.1.2,compact,4,1,0,3,0,1,1,3,0,0,0,3,0,465
+compact,fresh,a,Judicial Commission of NSW,compact,3,0,0,1,0,0,0,3,0,0,0,3,0,0
+compact,fresh,a,Judicial Commission of Victoria,compact,2,0,0,0,0,0,0,2,0,0,0,2,0,0
+compact,fresh,a,Judicial Conduct Investigations Office,compact,4,1,0,2,0,1,1,3,0,0,0,3,0,465
+compact,fresh,a,NSW Civil and Administrative Tribunal,compact,3,1,0,2,0,1,1,1,0,0,0,2,0,1144
+compact,fresh,a,New York State Commission on Judicial Conduct,compact,2,0,0,1,1,1,0,2,0,0,0,0,1,312
+compact,fresh,a,Social Security Tribunal of Canada,compact,2,0,0,1,0,0,0,1,0,0,0,1,1,0
+compact,fresh,a,all,spacing,16,9,0,0,3,9,6,12,1,3,7,0,0,2497
+compact,fresh,a,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+compact,fresh,a,all,add,16,9,0,0,3,9,6,12,1,3,7,0,0,3399
+compact,fresh,a,agreed,add,15,8,0,0,3,8,5,11,1,3,7,0,0,3042
+compact,fresh,a,all,hold,16,2,0,7,0,2,2,12,0,0,0,12,2,898
+compact,fresh,a,agreed,hold,15,2,0,6,0,2,2,11,0,0,0,11,2,898
+compact,fresh,b,all,default,16,8,0,0,4,9,5,12,1,3,7,0,0,2488
+compact,fresh,b,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+compact,fresh,b,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+compact,fresh,b,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+compact,fresh,b,G.1.2,default,4,3,0,0,1,3,2,3,0,1,1,0,0,803
+compact,fresh,b,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+compact,fresh,b,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+compact,fresh,b,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+compact,fresh,b,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+compact,fresh,b,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+compact,fresh,b,Social Security Tribunal of Canada,default,2,0,0,0,2,2,0,1,0,0,0,0,0,603
+compact,fresh,b,all,compact,16,2,0,6,1,3,2,12,0,0,0,11,2,1921
+compact,fresh,b,agreed,compact,15,2,0,6,1,3,2,11,0,0,0,10,2,1921
+compact,fresh,b,G.1.0,compact,8,0,0,1,0,0,0,6,0,0,0,6,2,0
+compact,fresh,b,G.1.1,compact,4,1,0,3,1,2,1,3,0,0,0,2,0,1456
+compact,fresh,b,G.1.2,compact,4,1,0,2,0,1,1,3,0,0,0,3,0,465
+compact,fresh,b,Judicial Commission of NSW,compact,3,0,0,1,0,0,0,3,0,0,0,3,0,0
+compact,fresh,b,Judicial Commission of Victoria,compact,2,0,0,0,0,0,0,2,0,0,0,2,0,0
+compact,fresh,b,Judicial Conduct Investigations Office,compact,4,1,0,2,0,1,1,3,0,0,0,3,0,465
+compact,fresh,b,NSW Civil and Administrative Tribunal,compact,3,1,0,2,0,1,1,1,0,0,0,2,0,1144
+compact,fresh,b,New York State Commission on Judicial Conduct,compact,2,0,0,1,1,1,0,2,0,0,0,0,1,312
+compact,fresh,b,Social Security Tribunal of Canada,compact,2,0,0,0,0,0,0,1,0,0,0,1,1,0
+compact,fresh,b,all,spacing,16,8,0,0,4,9,5,12,1,3,7,0,0,2497
+compact,fresh,b,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+compact,fresh,b,all,add,16,8,0,0,4,9,5,12,1,3,7,0,0,3399
+compact,fresh,b,agreed,add,15,8,0,0,3,8,5,11,1,3,7,0,0,3042
+compact,fresh,b,all,hold,16,2,0,6,0,2,2,12,0,0,0,12,2,898
+compact,fresh,b,agreed,hold,15,2,0,6,0,2,2,11,0,0,0,11,2,898
+decision,development,development,all,default,25,19,0,0,6,21,15,18,10,4,4,0,0,9220
+decision,development,development,all,decision,25,20,3,2,5,20,15,18,11,5,5,0,0,13279
+decision,development,development,all,spacing,25,19,0,0,6,21,15,18,10,4,4,0,0,9233
+decision,development,development,all,add,25,19,0,0,6,21,15,18,13,4,4,0,0,13528
+decision,development,development,all,hold,25,17,0,2,2,15,13,18,8,4,4,6,0,5558
+decision,previous,previous,all,default,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+decision,previous,previous,all,decision,10,7,1,1,2,8,6,9,4,1,2,0,0,2698
+decision,previous,previous,all,spacing,10,7,0,0,1,7,6,9,5,1,3,0,0,1783
+decision,previous,previous,all,add,10,7,0,0,1,7,6,9,5,1,3,0,0,3014
+decision,previous,previous,all,hold,10,6,0,1,1,6,5,9,4,1,2,2,0,1469
+decision,fresh,a,all,default,16,9,0,0,3,9,6,12,1,3,7,0,0,2488
+decision,fresh,a,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+decision,fresh,a,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+decision,fresh,a,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+decision,fresh,a,G.1.2,default,4,4,0,0,0,3,3,3,0,1,1,0,0,803
+decision,fresh,a,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+decision,fresh,a,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+decision,fresh,a,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+decision,fresh,a,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+decision,fresh,a,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+decision,fresh,a,Social Security Tribunal of Canada,default,2,1,0,0,1,2,1,1,0,0,0,0,0,603
+decision,fresh,a,all,decision,16,11,2,0,1,9,8,12,6,3,7,0,0,4954
+decision,fresh,a,agreed,decision,15,10,2,0,1,8,7,11,5,3,7,0,0,4507
+decision,fresh,a,G.1.0,decision,8,3,2,0,1,3,2,6,2,1,5,0,0,1732
+decision,fresh,a,G.1.1,decision,4,4,0,0,0,3,3,3,2,1,1,0,0,2147
+decision,fresh,a,G.1.2,decision,4,4,0,0,0,3,3,3,2,1,1,0,0,1075
+decision,fresh,a,Judicial Commission of NSW,decision,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+decision,fresh,a,Judicial Commission of Victoria,decision,2,1,1,0,0,1,1,2,1,0,1,0,0,376
+decision,fresh,a,Judicial Conduct Investigations Office,decision,4,3,0,0,0,2,2,3,1,1,2,0,0,628
+decision,fresh,a,NSW Civil and Administrative Tribunal,decision,3,3,0,0,0,1,1,1,0,2,2,0,0,1352
+decision,fresh,a,New York State Commission on Judicial Conduct,decision,2,2,1,0,0,2,2,2,2,0,0,0,0,1596
+decision,fresh,a,Social Security Tribunal of Canada,decision,2,1,0,0,1,2,1,1,1,0,0,0,0,695
+decision,fresh,a,all,spacing,16,9,0,0,3,9,6,12,1,3,7,0,0,2497
+decision,fresh,a,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+decision,fresh,a,all,add,16,9,0,0,3,9,6,12,4,3,7,0,0,3890
+decision,fresh,a,agreed,add,15,8,0,0,3,8,5,11,3,3,7,0,0,3443
+decision,fresh,a,all,hold,16,9,0,0,1,7,6,12,1,3,6,3,0,2068
+decision,fresh,a,agreed,hold,15,8,0,0,1,6,5,11,1,3,6,3,0,1711
+decision,fresh,b,all,default,16,8,0,0,4,9,5,12,1,3,7,0,0,2488
+decision,fresh,b,agreed,default,15,8,0,0,3,8,5,11,1,3,7,0,0,2131
+decision,fresh,b,G.1.0,default,8,1,0,0,3,3,0,6,0,1,5,0,0,666
+decision,fresh,b,G.1.1,default,4,4,0,0,0,3,3,3,1,1,1,0,0,1019
+decision,fresh,b,G.1.2,default,4,3,0,0,1,3,2,3,0,1,1,0,0,803
+decision,fresh,b,Judicial Commission of NSW,default,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+decision,fresh,b,Judicial Commission of Victoria,default,2,0,0,0,1,1,0,2,0,0,1,0,0,129
+decision,fresh,b,Judicial Conduct Investigations Office,default,4,3,0,0,0,2,2,3,0,1,2,0,0,446
+decision,fresh,b,NSW Civil and Administrative Tribunal,default,3,3,0,0,0,1,1,1,0,2,2,0,0,556
+decision,fresh,b,New York State Commission on Judicial Conduct,default,2,1,0,0,1,2,1,2,0,0,0,0,0,447
+decision,fresh,b,Social Security Tribunal of Canada,default,2,0,0,0,2,2,0,1,0,0,0,0,0,603
+decision,fresh,b,all,decision,16,10,2,0,2,9,7,12,7,3,7,0,0,4954
+decision,fresh,b,agreed,decision,15,10,2,0,1,8,7,11,7,3,7,0,0,4507
+decision,fresh,b,G.1.0,decision,8,3,2,0,1,3,2,6,2,1,5,0,0,1732
+decision,fresh,b,G.1.1,decision,4,4,0,0,0,3,3,3,3,1,1,0,0,2147
+decision,fresh,b,G.1.2,decision,4,3,0,0,1,3,2,3,2,1,1,0,0,1075
+decision,fresh,b,Judicial Commission of NSW,decision,3,1,0,0,0,1,1,3,1,0,2,0,0,307
+decision,fresh,b,Judicial Commission of Victoria,decision,2,1,1,0,0,1,1,2,1,0,1,0,0,376
+decision,fresh,b,Judicial Conduct Investigations Office,decision,4,3,0,0,0,2,2,3,2,1,2,0,0,628
+decision,fresh,b,NSW Civil and Administrative Tribunal,decision,3,3,0,0,0,1,1,1,1,2,2,0,0,1352
+decision,fresh,b,New York State Commission on Judicial Conduct,decision,2,2,1,0,0,2,2,2,2,0,0,0,0,1596
+decision,fresh,b,Social Security Tribunal of Canada,decision,2,0,0,0,2,2,0,1,0,0,0,0,0,695
+decision,fresh,b,all,spacing,16,8,0,0,4,9,5,12,1,3,7,0,0,2497
+decision,fresh,b,agreed,spacing,15,8,0,0,3,8,5,11,1,3,7,0,0,2138
+decision,fresh,b,all,add,16,8,0,0,4,9,5,12,5,3,7,0,0,3890
+decision,fresh,b,agreed,add,15,8,0,0,3,8,5,11,5,3,7,0,0,3443
+decision,fresh,b,all,hold,16,8,0,0,2,7,5,12,1,3,6,3,0,2068
+decision,fresh,b,agreed,hold,15,8,0,0,1,6,5,11,1,3,6,3,0,1711
+decision,transfer,a,all,default,12,7,0,0,2,5,3,7,0,4,7,0,0,1554
+decision,transfer,a,agreed,default,12,7,0,0,2,5,3,7,0,4,7,0,0,1554
+decision,transfer,a,G.1.0,default,4,2,0,0,0,0,0,2,0,2,4,0,0,0
+decision,transfer,a,G.1.1,default,4,2,0,0,2,3,1,2,0,1,1,0,0,940
+decision,transfer,a,G.1.2,default,4,3,0,0,0,2,2,3,0,1,2,0,0,614
+decision,transfer,a,Advertising Standards Authority,default,3,3,0,0,0,2,2,2,0,1,1,0,0,634
+decision,transfer,a,Law Enforcement Conduct Commission,default,3,2,0,0,0,0,0,1,0,2,3,0,0,0
+decision,transfer,a,NSW Department of Education,default,3,1,0,0,1,1,0,2,0,1,2,0,0,372
+decision,transfer,a,NSW Ombudsman,default,3,1,0,0,1,2,1,2,0,0,1,0,0,548
+decision,transfer,a,all,decision,12,8,2,1,2,7,5,7,2,3,5,0,0,3196
+decision,transfer,a,agreed,decision,12,8,2,1,2,7,5,7,2,3,5,0,0,3196
+decision,transfer,a,G.1.0,decision,4,1,0,1,1,1,0,2,0,1,3,0,0,185
+decision,transfer,a,G.1.1,decision,4,3,1,0,1,3,2,2,1,1,1,0,0,1755
+decision,transfer,a,G.1.2,decision,4,4,1,0,0,3,3,3,1,1,1,0,0,1256
+decision,transfer,a,Advertising Standards Authority,decision,3,2,0,1,1,3,2,2,1,0,0,0,0,1130
+decision,transfer,a,Law Enforcement Conduct Commission,decision,3,2,0,0,0,0,0,1,0,2,3,0,0,0
+decision,transfer,a,NSW Department of Education,decision,3,3,2,0,0,2,2,2,0,1,1,0,0,1208
+decision,transfer,a,NSW Ombudsman,decision,3,1,0,0,1,2,1,2,1,0,1,0,0,858
+decision,transfer,a,all,spacing,12,7,0,0,2,5,3,7,0,4,7,0,0,1556
+decision,transfer,a,agreed,spacing,12,7,0,0,2,5,3,7,0,4,7,0,0,1556
+decision,transfer,a,all,add,12,7,0,0,2,5,3,7,2,4,7,0,0,2175
+decision,transfer,a,agreed,add,12,7,0,0,2,5,3,7,2,4,7,0,0,2175
+decision,transfer,a,all,hold,12,6,0,1,1,4,3,7,0,3,5,3,0,1182
+decision,transfer,a,agreed,hold,12,6,0,1,1,4,3,7,0,3,5,3,0,1182
+decision,transfer,b,all,default,12,7,0,0,2,5,3,7,0,4,7,0,0,1554
+decision,transfer,b,agreed,default,12,7,0,0,2,5,3,7,0,4,7,0,0,1554
+decision,transfer,b,G.1.0,default,4,2,0,0,0,0,0,2,0,2,4,0,0,0
+decision,transfer,b,G.1.1,default,4,2,0,0,2,3,1,2,0,1,1,0,0,940
+decision,transfer,b,G.1.2,default,4,3,0,0,0,2,2,3,0,1,2,0,0,614
+decision,transfer,b,Advertising Standards Authority,default,3,3,0,0,0,2,2,2,0,1,1,0,0,634
+decision,transfer,b,Law Enforcement Conduct Commission,default,3,2,0,0,0,0,0,1,0,2,3,0,0,0
+decision,transfer,b,NSW Department of Education,default,3,1,0,0,1,1,0,2,0,1,2,0,0,372
+decision,transfer,b,NSW Ombudsman,default,3,1,0,0,1,2,1,2,0,0,1,0,0,548
+decision,transfer,b,all,decision,12,8,2,1,2,7,5,7,3,3,5,0,0,3196
+decision,transfer,b,agreed,decision,12,8,2,1,2,7,5,7,3,3,5,0,0,3196
+decision,transfer,b,G.1.0,decision,4,1,0,1,1,1,0,2,0,1,3,0,0,185
+decision,transfer,b,G.1.1,decision,4,3,1,0,1,3,2,2,1,1,1,0,0,1755
+decision,transfer,b,G.1.2,decision,4,4,1,0,0,3,3,3,2,1,1,0,0,1256
+decision,transfer,b,Advertising Standards Authority,decision,3,2,0,1,1,3,2,2,2,0,0,0,0,1130
+decision,transfer,b,Law Enforcement Conduct Commission,decision,3,2,0,0,0,0,0,1,0,2,3,0,0,0
+decision,transfer,b,NSW Department of Education,decision,3,3,2,0,0,2,2,2,0,1,1,0,0,1208
+decision,transfer,b,NSW Ombudsman,decision,3,1,0,0,1,2,1,2,1,0,1,0,0,858
+decision,transfer,b,all,spacing,12,7,0,0,2,5,3,7,0,4,7,0,0,1556
+decision,transfer,b,agreed,spacing,12,7,0,0,2,5,3,7,0,4,7,0,0,1556
+decision,transfer,b,all,add,12,7,0,0,2,5,3,7,3,4,7,0,0,2175
+decision,transfer,b,agreed,add,12,7,0,0,2,5,3,7,3,4,7,0,0,2175
+decision,transfer,b,all,hold,12,6,0,1,1,4,3,7,0,3,5,3,0,1182
+decision,transfer,b,agreed,hold,12,6,0,1,1,4,3,7,0,3,5,3,0,1182

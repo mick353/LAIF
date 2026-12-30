@@ -1,7 +1,7 @@
 """How often are complete reference spans visible for a correct label? No decision or citation changes."""
 import sys
 from pathlib import Path
-from score import cases, compare, ev, load, records, reference, write
+from score import cases, compare, ev, load, records, reference, verify_locks, write
 from scripts import laif_citation_review as cr
 
 
@@ -53,15 +53,17 @@ def measure(row, text, pred):
 
 
 def run(root, out):
+    verify_locks(root/"authority-30")
     rows = [dict(sample="development", **measure(*r)) for r in compare.records(root)]
-    for name in ("a", "b"):
-        work = root/"authority-30"
-        refs = records(work/f"fresh/private/{name}.jsonl")
-        for uid, component, text in cases(root, "fresh"):
-            pred = load(work/"blind/fresh"/uid/"default/prediction.json")
-            row = reference(uid, component, text, refs[uid])
-            rows.append(dict(sample=name, **measure(row, text, pred)))
-    for sample in ("development", "a", "b"):
+    work = root/"authority-30"
+    for group, folder in (("fresh", "blind"), ("transfer", "sector")):
+        for name in ("a", "b"):
+            refs = records(work/group/f"private/{name}.jsonl")
+            for uid, component, text in cases(root, group):
+                pred = load(work/folder/group/uid/"default/prediction.json")
+                row = reference(uid, component, text, refs[uid])
+                rows.append(dict(sample=group+"-"+name, **measure(row, text, pred)))
+    for sample in dict.fromkeys(r["sample"] for r in rows):
         data = [r for r in rows if r["sample"] == sample]
         print(sample, {k:sum(int(bool(r[k])) if k == "roles" else r[k] for r in data)
                        for k in list(data[0])[3:]})

@@ -74,3 +74,34 @@ to the modal "may". A comma alone cannot close the qualification. This
 is a potentially broad source span, so check where the qualification ends.
 Existing v1 downloads verify using their original method. They can have
 shortened hints and should be reopened from source for a current review.
+
+## Did the quotation leave something out?
+
+Use the original file with either a Site selection download or a PC reading.
+The PC can reconstruct the selection and open an offline page without
+running a model. Use a new local file for the result.
+
+~~~powershell
+python -m scripts.laif_citation_review SOURCE --selection DOWNLOAD.json --html CHECK.html
+python -m scripts.laif_citation_review SOURCE --receipt READING.json --archive CALLS.jsonl --html CHECK.html
+~~~
+
+For inline calls omit the archive argument. The tool checks the saved record
+against the source before writing. Keep the file private. It contains source
+text including the full reading window. Character ranges start at one and
+include both ends. The digest refers to the entire extracted text.
+
+1. Read the highlighted selection. Check who acts and whose conduct, decision
+   or record the action concerns. An official reviewing someone else is
+   different from an official under review.
+2. Look for wording outside the highlight, particularly list introductions,
+   limits on authority and excluded groups. Follow the surrounding passage
+   explanations. A grammar hint may belong to an unrelated action.
+3. Read both sides separately. Shared wording may be needed on both sides
+   or may reflect confusion. Check what changes between the two cases.
+4. Inspect the words between selections. Expand earlier proposals to see
+   what was set aside. Check the original layout for missing context.
+
+Additional wording is for inspection only. It never changes the citation,
+the decision or the assessment. No warning does not ensure completeness.
+See the [coverage and error study](../research/authority-30/README.md).

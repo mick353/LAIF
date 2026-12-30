@@ -150,8 +150,15 @@ def transfer(root, group, method="joint"):
         else:
             new = new_prediction(out if method == "joint" else work/method/group, uid, component, text)
         for pred in (new, default):
-            if pred.get("component") != component or pred.get("input_sha256") != mb.sha(text.encode()):
+            if (pred.get("id", uid) != uid or pred.get("component") != component
+                    or pred.get("input_sha256") != mb.sha(text.encode())):
                 raise ValueError("Incorrect transfer prediction")
+        if not previous:
+            info = sources[uid]
+            page = (directory/info["page"]).read_bytes()
+            if (mb.sha(page) != info["page_sha256"] or mb.sha(text.encode()) != info["passage_sha256"]
+                    or page.decode()[info["start"]:info["end"]] != text):
+                raise ValueError("Passage differs from original page")
         for key, values in labels.items():
             ann = values[uid]
             row = reference(uid, component, text, ann)
