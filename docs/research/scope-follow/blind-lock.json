@@ -1,0 +1,10 @@
+{
+  "fresh/inputs.jsonl": "4fc4f7cc71394dbe0fb0204df011652a0b2fdc784ba406942b19b6cb74bbb090",
+  "fresh/private/a.jsonl": "533f4f46974c8f5a8586a5a77a8d3b09faa6d341c3f7bf93ff626377aaa3bde8",
+  "fresh/private/b.jsonl": "c747bb518bebbf1c115058083ba786829a923cafc3ff64a20154b6f005333f48",
+  "fresh/private/sources.json": "a89af427ef155fe5d1f7b6725c1bb4c3ec19f06e4cf9991659f8776fea09ea01",
+  "blind": {
+    "count": 120,
+    "sha256": "78d0b7905022ae06fe6563e04795ec26efd1c42c385b3ea44fbef5eb9d2bb849"
+  }
+}

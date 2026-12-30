@@ -1,0 +1,242 @@
+{
+  "V01": {
+    "publisher": "Office of the Ombudsman New Zealand",
+    "url": "https://www.ombudsman.parliament.nz/what-ombudsman-can-help/complaints-about-government-agencies/how-ombudsman-works",
+    "observed": "2026-12-30T13:38:48.058311+11:00",
+    "start": 2752,
+    "end": 3941,
+    "raw_sha256": "438d4ea1998bd7b1beb70caff86f3c02aa44f6e73eb3e47248d43a3ff80cce3e",
+    "page_sha256": "e707ce7572c20438f442d004e13032cc8b914a4b75f69329d7c3d95444719147",
+    "passage_sha256": "800b15159b804a3adc5c924a5829d863a90fef9792490213ac4b0450b8de2c43"
+  },
+  "V02": {
+    "publisher": "Broadcasting Standards Authority",
+    "url": "https://www.bsa.govt.nz/all-faqs/complaints/",
+    "observed": "2026-12-30T13:39:06.705762+11:00",
+    "start": 8512,
+    "end": 9104,
+    "raw_sha256": "cf5b1fd52487bd4ff8848508e7a16e9e62c28b735f75be03895726c5f130a584",
+    "page_sha256": "d6df0b875c42dc857d4b5fc9dabb5773e4f757996e20821aed726b6f02543721",
+    "passage_sha256": "f7b549ee73a4b3c6c842f0106acd991af50e83e5e52a56af0a55712d35a01fce"
+  },
+  "V03": {
+    "publisher": "Independent Office for Police Conduct",
+    "url": "https://www.policeconduct.gov.uk/about-us",
+    "observed": "2026-12-30T13:38:49.837817+11:00",
+    "start": 1137,
+    "end": 2038,
+    "raw_sha256": "5312ad6fa2c1982d9d6b6326f3c02f9c572dc217120d891c074d3f1b5072ecdf",
+    "page_sha256": "07c4698d3b689a666b86ae17efabba589cc0dff749ed1dcf954785acaecdcfaa",
+    "passage_sha256": "967f8a1334bcbab82edf91fb9efa64acdc4339cbd7401dec748994046b4ba082"
+  },
+  "V04": {
+    "publisher": "Victorian Ombudsman",
+    "url": "https://www.ombudsman.vic.gov.au/complaints/",
+    "observed": "2026-12-30T13:38:48.974708+11:00",
+    "start": 1241,
+    "end": 1804,
+    "raw_sha256": "0de6c595b2db13e4da3dcdeeb6398906cb6fb6f6e45c383a40c245bcbb9c7a21",
+    "page_sha256": "46bfaca28adf9b9aa7e74edf680a6defe5564e64e915b07e2f6ddf3c796626b2",
+    "passage_sha256": "f82706b14164af8f3950022549197788d3629d088d765c14eaa7e86d94f4c089"
+  },
+  "V05": {
+    "publisher": "US Department of Justice Office of the Inspector General",
+    "url": "https://oig.justice.gov/jurisdiction-and-relationship-office-professional-responsibility",
+    "observed": "2026-12-30T13:38:48.424625+11:00",
+    "start": 1158,
+    "end": 2618,
+    "raw_sha256": "686d12ed0a84b447bd535e973f37f60fdf3ded71ffc6f1cb064555eb1c96af43",
+    "page_sha256": "9006b200bd5d99214a88cffd348169a4a4553022c13f59365798449430d0c6cf",
+    "passage_sha256": "71f3780d00ef815e5075dc723712042bdffc13d8b6f79f5dc9d5a8b2e96f90cd"
+  },
+  "V06": {
+    "publisher": "Alberta Ombudsman",
+    "url": "https://www.ombudsman.ab.ca/complaint-checker/consumer-issues/",
+    "observed": "2026-12-30T13:38:49.962316+11:00",
+    "start": 1722,
+    "end": 2660,
+    "raw_sha256": "89e1d5c83d94de6393f2eb18096f11d03aaeb73791d718f747ec3bcce28e62e5",
+    "page_sha256": "83674d570caab424f998bf4e80c4a4ec13666208e41746a13788467b00f20598",
+    "passage_sha256": "5de23f4159a29b863ce5833c4cdcb028c5937cb3fff3b11ba38f987528273471"
+  },
+  "V07": {
+    "publisher": "Professional Standards Authority for Health and Social Care",
+    "url": "https://www.professionalstandards.org.uk/organisations-we-oversee/our-work-regulators/our-performance-reviews-regulators",
+    "observed": "2026-12-30T13:38:49.095232+11:00",
+    "start": 3835,
+    "end": 4351,
+    "raw_sha256": "78c528a1dd37fb681640afd7f852710cb7355f5a2ed5b61873fa8498aaa35457",
+    "page_sha256": "ca3b127102af393fad41b5366510c76a281d874873037eb9d35a956f03b49245",
+    "passage_sha256": "c737e133d0987c1a13bf9d60fa2c8f56d882b6617ecb8ec8dfda322f61f06770"
+  },
+  "V08": {
+    "publisher": "Inspector-General of Intelligence and Security",
+    "url": "https://www.igis.gov.au/making-complaint",
+    "observed": "2026-12-30T13:38:49.260077+11:00",
+    "start": 4777,
+    "end": 5539,
+    "raw_sha256": "1810c927606f76dfd51351efdb6ef4ad225f5df2e24ad34ae5bd0f23cc5a7108",
+    "page_sha256": "9befd2ed31a4d88059743e213c73db6451a036111a233e7773f561f5756f8a88",
+    "passage_sha256": "4b1f8118a2c989bfe252f324ba405e9acf35cf48ebb1bc0bd961a3da1d5c978b"
+  },
+  "V09": {
+    "publisher": "GOV.UK / Ofqual",
+    "url": "https://www.gov.uk/guidance/exam-procedures-review-service",
+    "observed": "2026-12-30T13:39:06.302366+11:00",
+    "start": 2108,
+    "end": 3535,
+    "raw_sha256": "f187406f63ba57b44e026d92734976d654c39671b2e0f4373a39ca71a21ed8a2",
+    "page_sha256": "5a7bdbd0337dddbd3755709897702a2f1eeae6bba2f6a61030dbb229ece5086b",
+    "passage_sha256": "80bbe45a7d834b2f0f26dc60a95c579a44f0dc94f5fecf7ce7eabe01bd8506af"
+  },
+  "V10": {
+    "publisher": "Victorian Ombudsman",
+    "url": "https://www.ombudsman.vic.gov.au/investigations/",
+    "observed": "2026-12-30T13:38:48.873150+11:00",
+    "start": 707,
+    "end": 1770,
+    "raw_sha256": "79931a0e04c8996e701a0c7887d3a72dc549baab2179d384c6d6c6689fc59b11",
+    "page_sha256": "f24269e420a3446c86787a85abac3dbf9024d81575f5a99a5998f9bf5557ff29",
+    "passage_sha256": "ead23a5dcf037cf0b97f9f4b7fd93a68ed2d6f1d3d3a2f0bfde93167a1897b9f"
+  },
+  "V11": {
+    "publisher": "Financial Ombudsman Service",
+    "url": "https://www.financial-ombudsman.org.uk/who-we-are/make-decisions",
+    "observed": "2026-12-30T13:39:08.891012+11:00",
+    "start": 6555,
+    "end": 7494,
+    "raw_sha256": "9d44644d7b3bf0e08807644b6473ddd462ecccbe458456f2fc8602bf93e824ff",
+    "page_sha256": "5f8de689f06a65dc636b6cc6c2676ec6775c785f246477dbbb6b36d58ad631b6",
+    "passage_sha256": "b193e70989671a1c9789d2353ab5ecbcef01ebdda02544e0a2ec2d2915d01b14"
+  },
+  "V12": {
+    "publisher": "Australian Communications and Media Authority",
+    "url": "https://www.acma.gov.au/broadcasting-complaint-outcomes",
+    "observed": "2026-12-30T13:39:06.469864+11:00",
+    "start": 2656,
+    "end": 3742,
+    "raw_sha256": "0a110ff7d78bd54c95dec21d42caeb0e697a3c6818e557e9f86ab08f009b241f",
+    "page_sha256": "a9995c25b00a20eaf9a7e8024350c00bddc9325408dfc2f97483e3b61a7cb5da",
+    "passage_sha256": "e739a756742a3a0e6d0689a75176e7f404d50ffe648257fc1b9ef34d84c37ba2"
+  },
+  "V13": {
+    "publisher": "Financial Ombudsman Service",
+    "url": "https://www.financial-ombudsman.org.uk/who-we-are/make-decisions",
+    "observed": "2026-12-30T13:39:08.891012+11:00",
+    "start": 7495,
+    "end": 8553,
+    "raw_sha256": "9d44644d7b3bf0e08807644b6473ddd462ecccbe458456f2fc8602bf93e824ff",
+    "page_sha256": "5f8de689f06a65dc636b6cc6c2676ec6775c785f246477dbbb6b36d58ad631b6",
+    "passage_sha256": "6afef58df6cc35c47b54220269e8b00eb90897aeaadb83ddb9471a2b3c52f8f7"
+  },
+  "V14": {
+    "publisher": "Broadcasting Standards Authority",
+    "url": "https://www.bsa.govt.nz/all-faqs/complaints/",
+    "observed": "2026-12-30T13:39:06.705762+11:00",
+    "start": 9105,
+    "end": 9898,
+    "raw_sha256": "cf5b1fd52487bd4ff8848508e7a16e9e62c28b735f75be03895726c5f130a584",
+    "page_sha256": "d6df0b875c42dc857d4b5fc9dabb5773e4f757996e20821aed726b6f02543721",
+    "passage_sha256": "c43f5c2a2da2217ed98b4a8af9ba3436c2f9d35c6e23711f2f08f3dbb16481d9"
+  },
+  "V15": {
+    "publisher": "Inspector-General of Intelligence and Security",
+    "url": "https://www.igis.gov.au/making-complaint",
+    "observed": "2026-12-30T13:38:49.260077+11:00",
+    "start": 7851,
+    "end": 9082,
+    "raw_sha256": "1810c927606f76dfd51351efdb6ef4ad225f5df2e24ad34ae5bd0f23cc5a7108",
+    "page_sha256": "9befd2ed31a4d88059743e213c73db6451a036111a233e7773f561f5756f8a88",
+    "passage_sha256": "16448d1d8b8392b398aa54d86c4c0d47e7495019eb8619e880e285978136edf2"
+  },
+  "V16": {
+    "publisher": "Legal Ombudsman",
+    "url": "https://www.legalombudsman.org.uk/for-legal-service-providers/complaints-process/",
+    "observed": "2026-12-30T13:39:06.099378+11:00",
+    "start": 9794,
+    "end": 10643,
+    "raw_sha256": "76fbd74653f57f6efa35dc883acecd0edabd2b2bc9e11c023b5375289d7bee8e",
+    "page_sha256": "fb1d5cfcfe7c5aac0304b1fe704d27ba3fb3dd682c1d39766a4b30ab809c3a4b",
+    "passage_sha256": "891d7404cb6c5b073aa2a444f1384d8688213510bb4a22d8739d32acca54c01e"
+  },
+  "V17": {
+    "publisher": "GOV.UK / Ofqual",
+    "url": "https://www.gov.uk/appeal-qualification-result/appeal-a-review",
+    "observed": "2026-12-30T13:39:06.067229+11:00",
+    "start": 1807,
+    "end": 2531,
+    "raw_sha256": "36e03f7416b711654522198ec0c2dbc6792c7ad37babb35136c462ac4fcbb26e",
+    "page_sha256": "ee162f2dd7d5e9a1bad457929d31f3bf32e15090c2e11b874194f04373f1f754",
+    "passage_sha256": "607378a3048c5bd7ab5111b6ae4fcb79c7164c78b6adf8476c1738b9543d6c3d"
+  },
+  "V18": {
+    "publisher": "Australian Communications and Media Authority",
+    "url": "https://www.acma.gov.au/how-complain-tv-or-radio-broadcaster",
+    "observed": "2026-12-30T13:39:06.174916+11:00",
+    "start": 5819,
+    "end": 6504,
+    "raw_sha256": "de11100a8807f1611b6cd6543506634aa7d3f79249d75dfd5442f5eef657d55d",
+    "page_sha256": "7f9c21735362a7eb51f0b4a1dc389551bd899150e7973104963d4a854b31adb0",
+    "passage_sha256": "94786a622c95c489359df19591298a3653f69d74f26ead6225749670cfda89f8"
+  },
+  "V19": {
+    "publisher": "Legal Ombudsman",
+    "url": "https://www.legalombudsman.org.uk/information-centre/data-centre/ombudsman-decision-data/policy-statement-publishing-our-decisions/",
+    "observed": "2026-12-30T13:39:06.114134+11:00",
+    "start": 5847,
+    "end": 7605,
+    "raw_sha256": "7e7a582aa41019d3b130eeb65b009966d309d77bda0192ccf8a1c6379d34c593",
+    "page_sha256": "26c1c76e2edf5689683c01ff1199c209f6e140271130da2f8f4225a1e36cfcbc",
+    "passage_sha256": "24283fb0fb75395ac819feff1ad8891fda18525a8507bd9dae3fd62b75a95f4a"
+  },
+  "V20": {
+    "publisher": "Inspector-General of Intelligence and Security",
+    "url": "https://www.igis.gov.au/making-complaint",
+    "observed": "2026-12-30T13:38:49.260077+11:00",
+    "start": 15751,
+    "end": 16423,
+    "raw_sha256": "1810c927606f76dfd51351efdb6ef4ad225f5df2e24ad34ae5bd0f23cc5a7108",
+    "page_sha256": "9befd2ed31a4d88059743e213c73db6451a036111a233e7773f561f5756f8a88",
+    "passage_sha256": "d342ccf3e6f88d3ac27d11b8e96292a6c53fb6dc27d63466b4d9bcaa1fcedbf3"
+  },
+  "V21": {
+    "publisher": "Victorian Ombudsman",
+    "url": "https://www.ombudsman.vic.gov.au/investigations/",
+    "observed": "2026-12-30T13:38:48.873150+11:00",
+    "start": 1771,
+    "end": 2634,
+    "raw_sha256": "79931a0e04c8996e701a0c7887d3a72dc549baab2179d384c6d6c6689fc59b11",
+    "page_sha256": "f24269e420a3446c86787a85abac3dbf9024d81575f5a99a5998f9bf5557ff29",
+    "passage_sha256": "e00945c8ef110b89237e962a87abaed8c5c60051ec854837f0c0840571920e0f"
+  },
+  "V22": {
+    "publisher": "Broadcasting Standards Authority",
+    "url": "https://www.bsa.govt.nz/all-faqs/complaints/",
+    "observed": "2026-12-30T13:39:06.705762+11:00",
+    "start": 6291,
+    "end": 7689,
+    "raw_sha256": "cf5b1fd52487bd4ff8848508e7a16e9e62c28b735f75be03895726c5f130a584",
+    "page_sha256": "d6df0b875c42dc857d4b5fc9dabb5773e4f757996e20821aed726b6f02543721",
+    "passage_sha256": "49665887a4093b311ac5dc194da8cc5c2c38fca7025d1c12da2d778bfc77dfd1"
+  },
+  "V23": {
+    "publisher": "Professional Standards Authority for Health and Social Care",
+    "url": "https://www.professionalstandards.org.uk/organisations-we-oversee/our-work-regulators/our-performance-reviews-regulators",
+    "observed": "2026-12-30T13:38:49.095232+11:00",
+    "start": 4352,
+    "end": 5046,
+    "raw_sha256": "78c528a1dd37fb681640afd7f852710cb7355f5a2ed5b61873fa8498aaa35457",
+    "page_sha256": "ca3b127102af393fad41b5366510c76a281d874873037eb9d35a956f03b49245",
+    "passage_sha256": "ab0ad17f68791953f9292873c7585ab65cc5261a6e4269fdcacbe158a6402737"
+  },
+  "V24": {
+    "publisher": "Legal Ombudsman",
+    "url": "https://www.legalombudsman.org.uk/for-legal-service-providers/complaints-process/",
+    "observed": "2026-12-30T13:39:06.099378+11:00",
+    "start": 8252,
+    "end": 9165,
+    "raw_sha256": "76fbd74653f57f6efa35dc883acecd0edabd2b2bc9e11c023b5375289d7bee8e",
+    "page_sha256": "fb1d5cfcfe7c5aac0304b1fe704d27ba3fb3dd682c1d39766a4b30ab809c3a4b",
+    "passage_sha256": "0595ae7b78590d91b6293a181ce31f95fc1807c20e11e0b345983e4441bea22a"
+  }
+}
