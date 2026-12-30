@@ -20,5 +20,13 @@
   "decision": {
     "count": 63,
     "sha256": "ca49a2012a9cedb90a6d0ae7a1a0f5598b92eda803b5ffc61a13da898c6e1c86"
+  },
+  "transfer/inputs.jsonl": "0ec92d6ddd5544a25124332748f1067e09b108c99663a4357c13c00fa0058a4f",
+  "transfer/private/a.jsonl": "90183e9743f991c37b4df5bb9d656fa3c31fea7a4ff668182046dffcdc59687a",
+  "transfer/private/b.jsonl": "1d870c5dd6ff864428f5afbe2d168cdef895fdf2ee8182b7f26ab8c5fcf9c48a",
+  "transfer/private/sources.json": "968bf3f8b31c28f644b3460a979dfb654153889ece5e0f390247875e76992156",
+  "sector": {
+    "count": 24,
+    "sha256": "f1676b19c5e4e203a1d554aca9b5076ac35d901a635f0401867ede0fe2d0effb"
   }
 }
