@@ -1,0 +1,20 @@
+{
+  "fresh/inputs.jsonl": "47c4bd5350ec52acf0c53d0ede29eb9958ddbd32ab55c1d09a85830ace5399e4",
+  "fresh/private/a.jsonl": "3bd1960636d18f086092c648e2907b154d5c3066e953e2d99ae0435df0bfc74f",
+  "fresh/private/b.jsonl": "51f26e4bab4a8029a14faa2c00de14701bf3ac20ae166ee4649b249fb603893c",
+  "fresh/private/sources.json": "6eb346296a36298e9d5609ecad4d412fb953e3f00620dbffec70aa75094d61d8",
+  "pairs/inputs.jsonl": "901f9b66ba9463e66f106963b35ec8a4654661be59a60bd4b945d69a7702b78f",
+  "pairs/private/key.jsonl": "61eb72d5a447c053fe91f25cd3e651fbd72363f02ba785081ff70f64345b792d",
+  "first": {
+    "count": 47,
+    "sha256": "388220ac630e15ac0bd929496c1539e1ba648f17ff774d94ee010ebd2912dae4"
+  },
+  "blind": {
+    "count": 32,
+    "sha256": "5d04c3eae7ade1bff6c1cd810ffbbbe7e150b4eb6c7b80b91ffaa4cbfb818957"
+  },
+  "compact": {
+    "count": 63,
+    "sha256": "f60a433a3772d91a28911bebd97433739f08bf5e08fd3d9bde2140574cf9bb49"
+  }
+}
