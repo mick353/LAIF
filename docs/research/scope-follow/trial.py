@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import roles
+import frames
 import run
 from run import mb, local, swift
 
@@ -69,7 +70,7 @@ def main(args):
                 if name in ("default", "decision"):
                     r = run.execute(path, uid, component, text, name, worker)
                 else:
-                    r = execute(path, uid, component, text, worker, roles.read)
+                    r = execute(path, uid, component, text, worker, frames.read if name == "frames" else roles.read)
                 print(i, g, uid, name, "error" if r.get("error") else "ok", flush=True)
     finally:
         if worker:
@@ -81,6 +82,6 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("groups", nargs="+", choices=["prior", "pairs", "blind"])
-    p.add_argument("--methods", nargs="+", choices=["roles", "decision", "default"], default=["roles"])
+    p.add_argument("--methods", nargs="+", choices=["roles", "decision", "default", "frames"], default=["roles"])
     p.add_argument("--replay", action="store_true")
     main(p.parse_args())
