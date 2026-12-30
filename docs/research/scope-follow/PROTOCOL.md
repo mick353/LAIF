@@ -43,3 +43,17 @@ choices in the instruction, using the same schema, cases, model and resolver
 as frames. On all synthetic pairs also reverse the three choice lists, both
 with and without the instruction. Compare output labels and fields, including
 unavailable results. Neither test identifies the backend's internal workings.
+
+## Additional diagnostic checks
+
+A third session marks just the authority evidence, blind to all answers
+and both procedure annotations. Compare containment of its minimum words
+(ignoring whitespace) in each reader's final quotations and, where present,
+in the explicit role pointers. Count firm calls on excerpts with no role
+basis according to this session. Overlap cannot establish correct identity,
+a valid power or a correct rule. This exploratory check uses one AI reference.
+
+For the already disclosed T07, compare the original excerpt with the
+contiguous charter body through Feedback. The earlier identity and remit
+may change what can be established. Do not rescore the enlarged context
+against the original labels or use it to change any reported outcome.

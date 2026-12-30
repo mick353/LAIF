@@ -80,9 +80,21 @@ def rows(root, group):
         roles = load(path/uid/"roles/prediction.json")
         other = root/"scope-follow/typed/prior" if group == "prior" else path
         frames = load(other/uid/"frames/prediction.json")
-        methods = dict(default=default, decision=decision, roles=roles, frames=frames)
+        named_path = root/"scope-follow/ordered/prior" if group == "prior" else path
+        named = load(named_path/uid/"named/prediction.json")
+        methods = dict(default=default, decision=decision, roles=roles, frames=frames, named=named)
+        different = int(len({v["label"] for v in methods.values()}) > 1)
         for method, pred in methods.items():
-            yield dict(group=ref, source=source, method=method, **assess(row, text, pred))
+            record = dict(group=ref, source=source, method=method, **assess(row, text, pred))
+            record.update(disagreement=different, required_chars="", matched_chars="")
+            if ref != "historical":
+                gold = row["labels"][0]["evidence"]
+                required = {(k, i) for k, options in gold.items() for w in options[0]
+                            for i in range(w["start"], w["end"])}
+                supplied = {(w["polarity"], i) for w in pred["witnesses"]
+                            for i in range(w["start"], w["end"])}
+                record.update(required_chars=len(required), matched_chars=len(required & supplied))
+            yield record
 
 
 def summary(data):
@@ -100,10 +112,38 @@ def summary(data):
             if base.keys() != subset.keys():
                 raise ValueError("Unpaired answers")
             for name, ids in groups.items():
-                yield dict(reference=ref, subset=name, method=method, **stats.measures(base, subset, ids))
+                values = stats.measures(base, subset, ids)
+                differing = [subset[i] for i in ids if subset[i]["disagreement"]]
+                values.update(disagreements=len(differing), wrong_flagged=sum(r["wrong"] for r in differing))
+                for field in ("required_chars", "matched_chars"):
+                    values[field] = sum(subset[i][field] for i in ids) if ref != "historical" else ""
+                yield dict(reference=ref, subset=name, method=method, **values)
+
+
+def fingerprint(work, group):
+    if group == "blind":
+        folders = {"blind": 120}
+        files = ["fresh/inputs.jsonl", "fresh/private/a.jsonl", "fresh/private/b.jsonl", "fresh/private/sources.json"]
+    else:
+        folders = {"development": 99, "typed": 99, "ordered": 171}
+        files = []
+    data = {k: mb.sha((work/k).read_bytes()) for k in files}
+    for folder, size in folders.items():
+        items = sorted((p.relative_to(work).as_posix(), mb.sha(p.read_bytes()))
+                       for p in (work/folder).rglob("prediction.json"))
+        if len(items) != size:
+            raise ValueError("Incomplete predictions for "+folder)
+        data[folder] = dict(count=size, sha256=mb.sha(mb.canonical(items)))
+    return data
+
+
+def check_lock(work, group):
+    if load(HERE/(group+"-lock.json")) != fingerprint(work, group):
+        raise ValueError("Inputs or predictions changed")
 
 
 def main(root, group, out):
+    check_lock(root/"scope-follow", group)
     result = list(rows(root, group))
     if len({r["id"] for r in result}) != (63 if group == "prior" else 24):
         raise ValueError("Wrong denominator")
