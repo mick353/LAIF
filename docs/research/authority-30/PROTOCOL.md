@@ -32,3 +32,12 @@ These are not independent human judgments.
 Design influences: [document-level argument extraction](https://aclanthology.org/2021.naacl-main.69/)
 and [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/).
 Both motivate tests. Neither establishes validity on governance documents.
+
+## Secondary test recorded before inspecting the new references
+
+After checking the disclosed errors and seeing incomplete generations,
+test one relation at a time, separate proof of provision from proof of
+refusal and request only bounded unit pointers. Run on the same 25+10+16
+and all 36 synthetic questions. Keep the joint results including failures.
+This is a secondary development comparison. It cannot qualify a reader.
+Count all rows and compare the same alternatives to the default.

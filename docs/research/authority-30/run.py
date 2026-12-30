@@ -12,6 +12,19 @@ from scripts import laif_reader_benchmark as bench
 import matrix
 
 
+class AuditReplay(windows.WindowReplay):
+    """A sealed refusal or failed generation must also be consumed and reproduced."""
+
+    def generate(self, system, prompt, schema, max_tokens):
+        try:
+            return super().generate(system, prompt, schema, max_tokens)
+        except mb.BackendError:
+            key = mb.request_digest(mb._request(self._identity, system, prompt, schema, max_tokens))
+            if key in self.records and "backend_error" in self.records[key]["response"]:
+                self.used.add(key)
+            raise
+
+
 def inputs(root, group):
     if group == "development":
         for name in ("r3", "r4", "r5", "r9"):
@@ -53,7 +66,7 @@ def execute(path, uid, component, text, kind, worker):
     if source.read_bytes() != text.encode():
         raise ValueError("Source changed")
     archive = path/"calls.jsonl"
-    backend = windows.WindowReplay(archive) if replay else mb.RecordingBackend(worker, archive)
+    backend = AuditReplay(archive) if replay else mb.RecordingBackend(worker, archive)
     row = dict(id=uid, component=component, input_sha256=mb.sha(text.encode()))
     try:
         if kind == "default":
