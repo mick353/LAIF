@@ -16,5 +16,9 @@
   "compact": {
     "count": 63,
     "sha256": "f60a433a3772d91a28911bebd97433739f08bf5e08fd3d9bde2140574cf9bb49"
+  },
+  "decision": {
+    "count": 63,
+    "sha256": "ca49a2012a9cedb90a6d0ae7a1a0f5598b92eda803b5ffc61a13da898c6e1c86"
   }
 }

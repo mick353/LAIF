@@ -1,0 +1,162 @@
+{
+  "U01": {
+    "publisher": "New York State Commission on Judicial Conduct",
+    "url": "https://www.cjc.ny.gov/General.Information/overview.html",
+    "observed": "2026-12-30T12:57:57.494750+11:00",
+    "start": 620,
+    "end": 1743,
+    "raw_sha256": "1ab6a54120a4adbffdfa8ad5f2043c70ccfb7694e36c36c64ba0478f661286a4",
+    "page_sha256": "95a3b4625f1367c46bd4efef2734716c1decd9d89159cb76f7214efff8ea483e",
+    "passage_sha256": "902a764e4af1d1f1340fc55dbcd27208b3f2b26c2c08371862f7f0aca12ee747"
+  },
+  "U02": {
+    "publisher": "Judicial Commission of Victoria",
+    "url": "https://www.judicialcommission.vic.gov.au/complaints/",
+    "observed": "2026-12-30T12:57:56.934047+11:00",
+    "start": 3717,
+    "end": 4244,
+    "raw_sha256": "9e624f4f01295cbcba0b1b141f07e622796a3bff4952052f1fffac9f691ac1c7",
+    "page_sha256": "92a150309858cb76b458e13280d0de9116472b6c9099de622306a227fc7bc6bc",
+    "passage_sha256": "6522c434a4239216c1f65e4f23f48f9de59423e1695719838524aa7f72bb088a"
+  },
+  "U03": {
+    "publisher": "Judicial Commission of NSW",
+    "url": "https://www.judcom.nsw.gov.au/complaints",
+    "observed": "2026-12-30T12:57:37.202732+11:00",
+    "start": 10813,
+    "end": 11463,
+    "raw_sha256": "952479525c4b7219711350fc8e5a4dcfce439f389d38763e808a3aaebf44aaf3",
+    "page_sha256": "35316006823c5eff4bceb7cc1e2c6e85e0be669e1d20323aeec10f5d05d7c4db",
+    "passage_sha256": "4bece47db41620fe25c8dec83e47fbcdacc05569ee5d206beaa6219fb79859d2"
+  },
+  "U04": {
+    "publisher": "Judicial Conduct Investigations Office",
+    "url": "https://www.complaints.judicialconduct.gov.uk/makeacomplaint/",
+    "observed": "2026-12-30T12:57:38.360913+11:00",
+    "start": 542,
+    "end": 1350,
+    "raw_sha256": "bffc9fda5cae55ec0a8762ed6014e0fcd565484cdc3c3482787121dea09b8b0a",
+    "page_sha256": "cf2121babd787a514a60e53032ad6e5faa85c049985389410f237f5887a27394",
+    "passage_sha256": "a6fe7231e62edf0928425494a7a435747ba71e1318d396247c5506272c39f1d0"
+  },
+  "U05": {
+    "publisher": "NSW Civil and Administrative Tribunal",
+    "url": "https://ncat.nsw.gov.au/how-ncat-works/appeal-an-ncat-decision.html",
+    "observed": "2026-12-30T12:57:56.479433+11:00",
+    "start": 19558,
+    "end": 20876,
+    "raw_sha256": "0f0afa83e18571d8e2d35f81f9347b9857c761e11bcc18d5a0a3bc8dbb2a97d1",
+    "page_sha256": "62416ef8baf48920b888418fc839425cb75cd42e902f34a23eabaa1260b23163",
+    "passage_sha256": "abd671ae73126e3c7a5e7dfe46e5ab3c52dbad80af66c597d5135e9508317c22"
+  },
+  "U06": {
+    "publisher": "Social Security Tribunal of Canada",
+    "url": "https://sst-tss.gc.ca/en/your-appeal/old-age-security-and-guaranteed-income-supplement-appeal-division-your-decision?wbdisable=false",
+    "observed": "2026-12-30T12:58:22.663095+11:00",
+    "start": 1711,
+    "end": 2219,
+    "raw_sha256": "70862be98aa14b42ca2a2fdfdc0d66b04865d1b49ec56db9653cd5c73fd27053",
+    "page_sha256": "c7f2d28364f166025cb147785b1828afea2eabd1e3c604b5a248fbdd643cd2cd",
+    "passage_sha256": "f595a0233a1b936849ecd93d0389752adec4d243bc45d84d35efa7f4b67ac5d3"
+  },
+  "U07": {
+    "publisher": "Judicial Commission of Victoria",
+    "url": "https://www.judicialcommission.vic.gov.au/complaints/",
+    "observed": "2026-12-30T12:57:56.934047+11:00",
+    "start": 1889,
+    "end": 2798,
+    "raw_sha256": "9e624f4f01295cbcba0b1b141f07e622796a3bff4952052f1fffac9f691ac1c7",
+    "page_sha256": "92a150309858cb76b458e13280d0de9116472b6c9099de622306a227fc7bc6bc",
+    "passage_sha256": "e4e28ef07072d61ca221ea845225f3338e61ec023cc2273ac5ca9f9744b0a205"
+  },
+  "U08": {
+    "publisher": "Judicial Commission of NSW",
+    "url": "https://www.judcom.nsw.gov.au/complaints",
+    "observed": "2026-12-30T12:57:37.202732+11:00",
+    "start": 11905,
+    "end": 12618,
+    "raw_sha256": "952479525c4b7219711350fc8e5a4dcfce439f389d38763e808a3aaebf44aaf3",
+    "page_sha256": "35316006823c5eff4bceb7cc1e2c6e85e0be669e1d20323aeec10f5d05d7c4db",
+    "passage_sha256": "d85d14b514454a3c25d2270a57e56669d80283d64337b97947f5f501a95ccb9f"
+  },
+  "U09": {
+    "publisher": "New York State Commission on Judicial Conduct",
+    "url": "https://www.cjc.ny.gov/General.Information/overview.html",
+    "observed": "2026-12-30T12:57:57.494750+11:00",
+    "start": 2411,
+    "end": 3184,
+    "raw_sha256": "1ab6a54120a4adbffdfa8ad5f2043c70ccfb7694e36c36c64ba0478f661286a4",
+    "page_sha256": "95a3b4625f1367c46bd4efef2734716c1decd9d89159cb76f7214efff8ea483e",
+    "passage_sha256": "97b1426e0187289a8cd0f7787bb42120a049686cb1831136bf1637612349ac91"
+  },
+  "U10": {
+    "publisher": "Judicial Commission of NSW",
+    "url": "https://www.judcom.nsw.gov.au/complaints",
+    "observed": "2026-12-30T12:57:37.202732+11:00",
+    "start": 13067,
+    "end": 13649,
+    "raw_sha256": "952479525c4b7219711350fc8e5a4dcfce439f389d38763e808a3aaebf44aaf3",
+    "page_sha256": "35316006823c5eff4bceb7cc1e2c6e85e0be669e1d20323aeec10f5d05d7c4db",
+    "passage_sha256": "c0f834afd2cd9144d6ef4b69ca1b26301eceaaf81653ac97a7230b499391a189"
+  },
+  "U11": {
+    "publisher": "NSW Civil and Administrative Tribunal",
+    "url": "https://ncat.nsw.gov.au/how-ncat-works/appeal-an-ncat-decision.html",
+    "observed": "2026-12-30T12:57:56.479433+11:00",
+    "start": 10299,
+    "end": 11773,
+    "raw_sha256": "0f0afa83e18571d8e2d35f81f9347b9857c761e11bcc18d5a0a3bc8dbb2a97d1",
+    "page_sha256": "62416ef8baf48920b888418fc839425cb75cd42e902f34a23eabaa1260b23163",
+    "passage_sha256": "244751e93dec6c30abecd8508a8154135170d0821c85e011093d1e1b5cb4c6a1"
+  },
+  "U12": {
+    "publisher": "Judicial Conduct Investigations Office",
+    "url": "https://www.complaints.judicialconduct.gov.uk/what_can_you_expect_from_us/",
+    "observed": "2026-12-30T12:58:21.591034+11:00",
+    "start": 1555,
+    "end": 2023,
+    "raw_sha256": "3afee07e9789cefdb6cc210efe60db4a3733d9c2b9cb662b1ef1697292c0ca3f",
+    "page_sha256": "1dc85522d84a63a480eae45d20c7be184639641ee10a89c4481c4ef9acbcaef5",
+    "passage_sha256": "1a0cc01e9997e2ab3242cca90e77fd83e94134139bbf6f9cabdd683d9887ce83"
+  },
+  "U13": {
+    "publisher": "Social Security Tribunal of Canada",
+    "url": "https://www.sst-tss.gc.ca/en/decisions-laws-rules-and-policies/what-decisions-social-security-tribunal-publishes",
+    "observed": "2026-12-30T12:58:25.380246+11:00",
+    "start": 523,
+    "end": 1113,
+    "raw_sha256": "a5499363d8119849f01141b78724e683fb02582f54c3ef9f6d374aaac655df95",
+    "page_sha256": "7a000cbc321479fc232d215832652b44bf5224381967dde3aae3619b821f1c8f",
+    "passage_sha256": "6a41ae072e5a4fdba1aaec700d2d44d5950632599dacbbd4d136fe4fdc2a09ea"
+  },
+  "U14": {
+    "publisher": "Judicial Conduct Investigations Office",
+    "url": "https://www.complaints.judicialconduct.gov.uk/what_can_you_expect_from_us/",
+    "observed": "2026-12-30T12:58:21.591034+11:00",
+    "start": 552,
+    "end": 1480,
+    "raw_sha256": "3afee07e9789cefdb6cc210efe60db4a3733d9c2b9cb662b1ef1697292c0ca3f",
+    "page_sha256": "1dc85522d84a63a480eae45d20c7be184639641ee10a89c4481c4ef9acbcaef5",
+    "passage_sha256": "6689d5db4e6f378c60d55a8d9d91a065f327bcde29846e79fb0ae4b429b69f45"
+  },
+  "U15": {
+    "publisher": "Judicial Conduct Investigations Office",
+    "url": "https://www.complaints.judicialconduct.gov.uk/disciplinarystatements/",
+    "observed": "2026-12-30T12:58:22.004060+11:00",
+    "start": 19966,
+    "end": 21172,
+    "raw_sha256": "4b9a5549b40e1b83d2e120102fc87c2a806283676b7a351a4a3173528ec2f258",
+    "page_sha256": "0e1a1a30f6d8a05c47826a48803427eee4ade65bfe5ba7ee48eb517fb2e73ecf",
+    "passage_sha256": "85997098286677aeb07206818979050ec71c49c615b46f03ef54d6222668cf58"
+  },
+  "U16": {
+    "publisher": "NSW Civil and Administrative Tribunal",
+    "url": "https://ncat.nsw.gov.au/how-ncat-works/appeal-an-ncat-decision.html",
+    "observed": "2026-12-30T12:57:56.479433+11:00",
+    "start": 21467,
+    "end": 22293,
+    "raw_sha256": "0f0afa83e18571d8e2d35f81f9347b9857c761e11bcc18d5a0a3bc8dbb2a97d1",
+    "page_sha256": "62416ef8baf48920b888418fc839425cb75cd42e902f34a23eabaa1260b23163",
+    "passage_sha256": "9f89348601aec5e58d826fa34832bbbb2dd5921a25d8cb3291338ad88a230ae7"
+  }
+}

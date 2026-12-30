@@ -41,3 +41,13 @@ refusal and request only bounded unit pointers. Run on the same 25+10+16
 and all 36 synthetic questions. Keep the joint results including failures.
 This is a secondary development comparison. It cannot qualify a reader.
 Count all rows and compare the same alternatives to the default.
+
+## Post-blind follow-up
+
+After scoring the first 16, test a decision before evidence pointers with
+a separate Boolean for each side. Use empty lists for unsupported sides.
+Keep the first 16 as disclosed development cases for this profile. Freeze
+decision.py at c4673ac. On 12 further English extracts (four per function,
+different publishers and domains), compare only this profile and the current
+default live. Retain the same metrics, add/hold/spacing controls and two
+separate AI judgments. No adjudication, promotion or qualification.

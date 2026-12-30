@@ -49,7 +49,7 @@ def inputs(root, group):
 
 def cases(root, group):
     rows = list(inputs(root, group))
-    if (len(rows) != {"development": 25, "fresh": 16, "pairs": 12, "previous": 10}[group]
+    if (len(rows) != {"development": 25, "fresh": 16, "pairs": 12, "previous": 10, "transfer": 12}[group]
             or len({r[0] for r in rows}) != len(rows)
             or any(not uid.replace("-", "").isalnum() or c not in matrix.COLUMNS.values()
                    or not t.strip() or len(t.encode()) > local.MAX_SOURCE_BYTES for uid, c, t in rows)):
@@ -72,6 +72,9 @@ def execute(path, uid, component, text, kind, worker):
         if kind == "default":
             receipt = linked.read_with_backend(source, component, backend)
             result = bench.to_prediction(row, text, receipt)
+        elif kind == "decision":
+            import decision
+            result = dict(id=uid, **decision.read(text, component, backend))
         else:
             result = dict(row, **matrix.read(text, backend))
     except (ValueError, mb.BackendError) as exc:
@@ -97,7 +100,8 @@ def main(args):
             worker = swift.SwiftBackend(mb.DEFAULT_BASE_URL, mb.DEFAULT_MODEL, options=opts,
                                         weights_sha256=mb.SWIFT_PIN)
         for index, (group, uid, component, text) in enumerate(requests, 1):
-            for kind in (["matrix", "default"] if group == "fresh" else ["matrix"]):
+            readers = {"transfer": ["decision", "default"], "fresh": ["matrix", "default"]}
+            for kind in readers.get(group, ["matrix"]):
                 r = execute(args.out/group/uid/kind, uid, component, text, kind, worker)
                 print(index, len(requests), group, uid, kind, "unavailable" if r.get("error") else "recorded",
                       flush=True)
@@ -110,6 +114,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("groups", nargs="+", choices=["development", "previous", "fresh", "pairs"])
+    p.add_argument("groups", nargs="+", choices=["development", "previous", "fresh", "pairs", "transfer"])
     p.add_argument("--replay", action="store_true")
     main(p.parse_args())
