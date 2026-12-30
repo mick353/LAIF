@@ -57,3 +57,17 @@ For the already disclosed T07, compare the original excerpt with the
 contiguous charter body through Feedback. The earlier identity and remit
 may change what can be established. Do not rescore the enlarged context
 against the original labels or use it to change any reported outcome.
+
+## Final directional check after the 24 were scored
+
+On the 24 disclosed cases, testing both directions separately with a
+three-of-five threshold improved the exact label count by three. This is
+exploratory. Freeze this rule on a further 12 unseen cases before inspecting
+any of their answers. Use all five methods, separately checking provision
+and exclusion. If both have at least three positive votes, report mixed.
+Preserve review or unavailable responses. For the primary directional result
+require two methods citing the same character for that side, keep any
+intervening whitespace, and defer if a side has no overlapping alphanumeric
+evidence. Separately report the union as a high-volume evidence control.
+No method changes or reference edits after seeing the follow-up. All five
+methods are correlated. Preserve the individual results and original marks.

@@ -22,8 +22,9 @@ def inputs(root, group):
         for uid, _, text in run.cases(root, "pairs"):
             for k, c in roles.matrix.COLUMNS.items():
                 yield uid+"-"+k, c, text
-    elif group == "blind":
-        path = root/"scope-follow/fresh/inputs.jsonl"
+    elif group in ("blind", "followup"):
+        folder = "fresh" if group == "blind" else "followup"
+        path = root/"scope-follow"/folder/"inputs.jsonl"
         for line in path.read_bytes().splitlines():
             obj = json.loads(line, object_pairs_hook=roles.matrix.unique)
             yield obj["id"], obj["component"], obj["text"]
@@ -33,7 +34,7 @@ def inputs(root, group):
 
 def cases(root, group):
     rows = list(inputs(root, group))
-    if (len(rows) != {"prior": 63, "pairs": 36, "blind": 24}[group]
+    if (len(rows) != {"prior": 63, "pairs": 36, "blind": 24, "followup": 12}[group]
             or len({uid for uid, _, _ in rows}) != len(rows)
             or any(not uid.replace("-", "").isalnum() or not uid.isascii() or c not in roles.QUESTIONS
                    or not text.strip() or len(text.encode()) > local.MAX_SOURCE_BYTES for uid, c, text in rows)):
@@ -89,7 +90,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("groups", nargs="+", choices=["prior", "pairs", "blind"])
+    p.add_argument("groups", nargs="+", choices=["prior", "pairs", "blind", "followup"])
     p.add_argument("--methods", nargs="+", choices=["decision", "default", *READERS], default=["roles"])
     p.add_argument("--replay", action="store_true")
     main(p.parse_args())
