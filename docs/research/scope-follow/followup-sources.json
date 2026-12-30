@@ -1,0 +1,122 @@
+{
+  "W01": {
+    "publisher": "ICANN",
+    "url": "https://www.icann.org/resources/pages/mechanisms-2014-03-20-en",
+    "observed": "2026-12-30T13:54:03.316452+11:00",
+    "start": 13589,
+    "end": 15049,
+    "raw_sha256": "40317d506895497dbcbec7fab3aef2c5f466e43d2bbe02716cfaf9814c4ea48f",
+    "page_sha256": "5cebad75e6a103d32627fe9a77f2187b163fd5b80af1d24166255be76732a225",
+    "passage_sha256": "0908a0aba251d55b35e59449d10021d02408772a2398842a8987be027cee4364"
+  },
+  "W02": {
+    "publisher": "IFRS Foundation",
+    "url": "https://www.ifrs.org/groups/due-process-oversight-committee/contact-the-dpoc/",
+    "observed": "2026-12-30T13:54:02.381996+11:00",
+    "start": 5169,
+    "end": 6176,
+    "raw_sha256": "ae52c356f67ce1b4a84c42701cf29ad741d094d859e47a4eea299e797aced4bb",
+    "page_sha256": "3bd08f38d2d67d8c11bd8f02b64403a4a90821ec952dd837c7b07aa2a5debf5b",
+    "passage_sha256": "a2f548c5dd1b3ef32dc00113e21e3fbe5c0517051298ca9f6d66c35da23be6ff"
+  },
+  "W03": {
+    "publisher": "Court of Arbitration for Sport",
+    "url": "https://www.tas-cas.org/en/arbitration/code-procedural-rules",
+    "observed": "2026-12-30T13:54:03.108956+11:00",
+    "start": 8028,
+    "end": 9577,
+    "raw_sha256": "5f3ad7a49de0f2505a65c8778bbe9457c96b00bd45656dd4d8055a46199094d3",
+    "page_sha256": "ae218cac77598853a56ea28bb4bf7916c33ccb86c0d2e62fd5d0e31c1e3a8f2a",
+    "passage_sha256": "36c1630c2ea9e333a5564999e624940f7bce6d857c9ae298ae3e62c73f9f0584"
+  },
+  "W04": {
+    "publisher": "Australian Charities and Not-for-profits Commission",
+    "url": "https://www.acnc.gov.au/about/corporate-information/corporate-policies/commissioners-policy-statement-complaints-about-charities",
+    "observed": "2026-12-30T13:54:01.951793+11:00",
+    "start": 3582,
+    "end": 5133,
+    "raw_sha256": "d58098881a2774bb2995e3a3b1005ca43643760ec6fd7f09656be6dbd5c976c9",
+    "page_sha256": "ef5cbc37fab5577ff9cff32e6bdc3726839300feea828efc62f4c694450a56de",
+    "passage_sha256": "1d96ec54b8f84dff0479c4caa93a8920b0a210a650e23d4e1efd8e0b46f1e553"
+  },
+  "W05": {
+    "publisher": "Oversight Board",
+    "url": "https://www.oversightboard.com/our-work/",
+    "observed": "2026-12-30T13:54:04.802542+11:00",
+    "start": 517,
+    "end": 1440,
+    "raw_sha256": "672287f3a5db3beb982d12d0493c6d64c565916a9efa8868022751e9a1aa72c0",
+    "page_sha256": "c5d9fa51d4fa702e6d7d59254608bd6ff9b37fac470c689e21694a6d50bc4aff",
+    "passage_sha256": "445036c0bdfce2ab4246f2a6b90031e53d42e0383610455b63b67b199e002bef"
+  },
+  "W06": {
+    "publisher": "Creative Commons",
+    "url": "https://creativecommons.org/code-of-conduct/",
+    "observed": "2026-12-30T13:54:01.990996+11:00",
+    "start": 4527,
+    "end": 5078,
+    "raw_sha256": "8f0994830824d96d7a03cf26e20ea288f95e9b90692d73ee80ee9badc4ea0ff4",
+    "page_sha256": "0c299429980f34a39a9f99919830dab4ef639199a320e5f576d0567b987b60a8",
+    "passage_sha256": "341d6b81e3a7584c020fceaa333835b5061176d474abe0e065de69fa01e66d4d"
+  },
+  "W07": {
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://datatracker.ietf.org/doc/statement-iesg-statement-on-the-conflict-resolution-and-appeals-processes/",
+    "observed": "2026-12-30T13:54:01.459317+11:00",
+    "start": 2419,
+    "end": 3864,
+    "raw_sha256": "5f29fa6fe6745fcc2c5603542391993991fddbcd3a219dbbfab1868edafb581b",
+    "page_sha256": "610108c23fcf89a908eb7c7f44fab7fb0d32dc4a18a9c940e11ddc5d1435f942",
+    "passage_sha256": "fe41101f9ae096a29f757eedd0b9467339b4da48106af12378b386bcade4b366"
+  },
+  "W08": {
+    "publisher": "Court of Arbitration for Sport",
+    "url": "https://www.tas-cas.org/en/arbitration/code-procedural-rules",
+    "observed": "2026-12-30T13:54:03.108956+11:00",
+    "start": 30265,
+    "end": 31511,
+    "raw_sha256": "5f3ad7a49de0f2505a65c8778bbe9457c96b00bd45656dd4d8055a46199094d3",
+    "page_sha256": "ae218cac77598853a56ea28bb4bf7916c33ccb86c0d2e62fd5d0e31c1e3a8f2a",
+    "passage_sha256": "58d82f5107a396be5e20bbe0d9e12f6eb1ce7256266a11588f8eb53c606a9d76"
+  },
+  "W09": {
+    "publisher": "IFRS Foundation",
+    "url": "https://www.ifrs.org/groups/due-process-oversight-committee/contact-the-dpoc/",
+    "observed": "2026-12-30T13:54:02.381996+11:00",
+    "start": 6177,
+    "end": 7256,
+    "raw_sha256": "ae52c356f67ce1b4a84c42701cf29ad741d094d859e47a4eea299e797aced4bb",
+    "page_sha256": "3bd08f38d2d67d8c11bd8f02b64403a4a90821ec952dd837c7b07aa2a5debf5b",
+    "passage_sha256": "8b38ab52bd6deeda04a06f2cbce027e2b877022c6463711fd8f0e58a687e4896"
+  },
+  "W10": {
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://datatracker.ietf.org/doc/statement-iesg-statement-on-the-conflict-resolution-and-appeals-processes/",
+    "observed": "2026-12-30T13:54:01.459317+11:00",
+    "start": 7806,
+    "end": 9594,
+    "raw_sha256": "5f29fa6fe6745fcc2c5603542391993991fddbcd3a219dbbfab1868edafb581b",
+    "page_sha256": "610108c23fcf89a908eb7c7f44fab7fb0d32dc4a18a9c940e11ddc5d1435f942",
+    "passage_sha256": "6a997bc79fbada486d2e8d10a5b7b3766bd9be61a37b7784a06ac6ea4622b5c0"
+  },
+  "W11": {
+    "publisher": "Australian Charities and Not-for-profits Commission",
+    "url": "https://www.acnc.gov.au/about/corporate-information/corporate-policies/commissioners-policy-statement-complaints-about-charities",
+    "observed": "2026-12-30T13:54:01.951793+11:00",
+    "start": 7046,
+    "end": 8116,
+    "raw_sha256": "d58098881a2774bb2995e3a3b1005ca43643760ec6fd7f09656be6dbd5c976c9",
+    "page_sha256": "ef5cbc37fab5577ff9cff32e6bdc3726839300feea828efc62f4c694450a56de",
+    "passage_sha256": "0c4a1361e5194b9dfaeb063e318fd135482c8b08ed1ca2bfee5cc4366a7e34a4"
+  },
+  "W12": {
+    "publisher": "Court of Arbitration for Sport",
+    "url": "https://www.tas-cas.org/en/arbitration/code-procedural-rules",
+    "observed": "2026-12-30T13:54:03.108956+11:00",
+    "start": 45816,
+    "end": 46964,
+    "raw_sha256": "5f3ad7a49de0f2505a65c8778bbe9457c96b00bd45656dd4d8055a46199094d3",
+    "page_sha256": "ae218cac77598853a56ea28bb4bf7916c33ccb86c0d2e62fd5d0e31c1e3a8f2a",
+    "passage_sha256": "0a04a73589dd2b8331a8a22af02aed004c101d223545428963ae69b82599e0f4"
+  }
+}
